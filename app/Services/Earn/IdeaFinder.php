@@ -51,7 +51,7 @@ class IdeaFinder
      * Three to five packs that fit, best first, each with the reasons it fits.
      *
      * @param  array{skills: list<string>, enjoys?: list<string>, hours: string, budget: string, device: string, place: string}  $answers
-     * @return Collection<int, array{pack: BusinessPack, score: int, why: list<string>}>
+     * @return Collection<int, array{pack: BusinessPack, score: int, why: array<int, string>}>
      */
     public function match(array $answers): Collection
     {
@@ -60,7 +60,8 @@ class IdeaFinder
         $hours = (int) $answers['hours'];
         $budget = (int) $answers['budget'] * 100;
 
-        return BusinessPack::query()->published()->get()
+        /** @var Collection<int, array{pack: BusinessPack, score: int, why: array<int, string>}> $matches */
+        $matches = BusinessPack::query()->published()->get()
             ->map(function (BusinessPack $pack) use ($skills, $enjoys, $hours, $budget, $answers) {
                 if ($pack->starts_with === 'laptop' && $answers['device'] === 'phone') {
                     return null;   // honest: it needs a laptop the person does not have
@@ -102,6 +103,8 @@ class IdeaFinder
             ->sortByDesc(fn (array $m) => $m['score'] * 1000 - $m['pack']->id)
             ->take(5)
             ->values();
+
+        return $matches;
     }
 
     /** Keeps a person's answers and matches because they asked to; only the newest few are kept. */
