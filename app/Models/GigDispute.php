@@ -5,7 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** A disagreement about delivered work, decided by a moderator: pay the earner, refund the business, or split the held money (R-76 P1). */
+/**
+ * A disagreement about delivered work, decided by a moderator: pay the earner, refund the business, or split the held money (R-76 P1).
+ *
+ * @property \Illuminate\Support\Carbon|null $decided_at
+ */
 class GigDispute extends Model
 {
     public const OPEN = 'open';

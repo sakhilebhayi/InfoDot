@@ -23,6 +23,21 @@ use Illuminate\Support\Str;
  * @property string $status
  * @property int $price_cents
  * @property int $fee_cents
+ * @property int $release_cents
+ * @property int $refund_cents
+ * @property int $change_requests
+ * @property \Illuminate\Support\Carbon $due_on
+ * @property \Illuminate\Support\Carbon|null $chosen_at
+ * @property \Illuminate\Support\Carbon|null $paid_at
+ * @property \Illuminate\Support\Carbon|null $delivered_at
+ * @property \Illuminate\Support\Carbon|null $auto_release_at
+ * @property \Illuminate\Support\Carbon|null $completed_at
+ * @property \Illuminate\Support\Carbon|null $released_at
+ * @property \Illuminate\Support\Carbon|null $release_sent_at
+ * @property \Illuminate\Support\Carbon|null $release_failed_at
+ * @property \Illuminate\Support\Carbon|null $refunded_at
+ * @property \Illuminate\Support\Carbon|null $refund_sent_at
+ * @property \Illuminate\Support\Carbon|null $cancelled_at
  */
 class Gig extends Model
 {
