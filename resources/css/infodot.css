@@ -13515,3 +13515,27 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-gig__track .ix-start__head { padding: 14px 16px; }
 .ix-gig__track .ix-start__done { font-size: var(--dot-text-body-sm-size); padding: 3px 7px 1px; }
 .ix-gig__act > .ix-h2, .ix-gig__act > h2 { margin: 0 0 10px; font-size: var(--dot-text-h3-size); font-weight: 600; line-height: 1.25; }
+
+/* R-76 P2, Earn: the Earn page, the idea finder and the business packs. Same Yard primitives; the numbered rows reuse the stencil numerals. */
+.ix-earn__paths, .ix-earn__packs { margin: 0 0 24px; padding: 0; list-style: none; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-earn__paths li + li, .ix-earn__packs li + li { border-top: 1px solid var(--ix-rule); }
+.ix-earn__paths a, .ix-earn__packs a { display: grid; gap: 2px; padding: 14px 20px; color: inherit; text-decoration: none; }
+.ix-earn__paths a:hover strong, .ix-earn__packs a:hover strong { text-decoration: underline; }
+.ix-earn__paths a:focus-visible, .ix-earn__packs a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: -2px; }
+.ix-earn__paths strong, .ix-earn__packs strong { font-size: var(--dot-text-body-lg-size); font-weight: 600; overflow-wrap: break-word; }
+.ix-earn__paths span, .ix-earn__packs span { color: var(--ix-text-2); max-width: 70ch; }
+.ix-earn__q legend { display: flex; align-items: baseline; gap: 12px; font-weight: 600; font-size: var(--dot-text-body-lg-size); }
+.ix-earn__qno { font-family: var(--ix-stencil-font); font-weight: 700; font-size: var(--dot-text-h3-size); color: var(--ix-text-3); font-variant-numeric: tabular-nums; }
+.ix-earn__matches { margin: 0 0 24px; padding: 0; list-style: none; }
+.ix-earn__match { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--ix-rule); }
+.ix-earn__match:first-child { border-top: 3px solid var(--area); }
+.ix-earn__matchbody { min-width: 0; max-width: 72ch; }
+.ix-earn__matchtitle { margin: 0 0 4px; font-size: var(--dot-text-h3-size); font-weight: 600; overflow-wrap: break-word; }
+.ix-earn__matchbody h3 { margin: 14px 0 4px; font-size: var(--dot-text-body-size); font-weight: 600; }
+.ix-earn__matchbody ul, .ix-earn__matchbody ol { margin: 0; padding-left: 1.25em; }
+.ix-earn__pack ul { margin: 0; padding: 0; list-style: none; }
+.ix-earn__pack li { margin: 4px 0; }
+@media (max-width: 1023px) {
+    .ix-earn__pack > h2 { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); font-size: var(--dot-text-body-lg-size); font-weight: 600; }
+    .ix-earn__pack li + li { margin-top: 8px; }
+}

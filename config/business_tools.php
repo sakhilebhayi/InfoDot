@@ -171,10 +171,12 @@ return [
         'earn' => [
             'title' => 'Earn',
             'heading' => 'No business idea yet? Start by earning.',
-            'line' => 'Small paid tasks from verified businesses, paid through InfoDot, so your first income does not wait for a business plan.',
+            'line' => 'Find an idea that fits what you already have, start from a reviewed business pack, or do small paid tasks for verified businesses.',
             'feel' => 'A first step you can take this week, with nothing to pay to begin.',
             'note' => 'Taking part is free. What you earn depends on the work you take and deliver; nothing here promises income, work or customers.',
             'infodot' => [
+                ['title' => 'Find an idea that fits you', 'body' => 'Six questions about your skills, time and budget, and three to five small businesses you could start this week. No account needed.', 'route' => 'earn.finder', 'feature' => 'idea_finder'],
+                ['title' => 'Pick a ready-made business', 'body' => 'Reviewed packs with example prices, a first-customer script, templates and the legal and tax basics.', 'route' => 'earn.packs', 'feature' => 'business_packs'],
                 ['title' => 'Do a paid gig', 'body' => 'Verified businesses post small tasks: a flyer, social posts, a translation, data capture. The business pays first and the money is held until it accepts your work.', 'route' => 'gigs.index', 'feature' => 'gigs'],
             ],
             'tools' => [],

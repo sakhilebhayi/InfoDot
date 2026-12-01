@@ -29,6 +29,8 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CspReportController;
+use App\Http\Controllers\Earn\EarnController;
+use App\Http\Controllers\Earn\PackReviewController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ExpertiseSharingController;
 use App\Http\Controllers\Gigs\GigModerationController;
@@ -112,6 +114,12 @@ Route::post('/business/{team:uuid}/track/{action}', [BusinessInsightsController:
 // R-64 phase 8: stopping the daily summary from the email itself. Signed, so only a message we sent can use it; no sign-in needed.
 Route::get('/notifications/unsubscribe/{user}', [NotificationPreferencesController::class, 'unsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,notices.unsubscribe'])->name('notices.unsubscribe');
 Route::post('/notifications/unsubscribe/{user}', [NotificationPreferencesController::class, 'confirmUnsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:120,1,notices.unsubscribe.confirm']);
+// R-76 P2: the Earn page, the idea finder (works signed out; answers stay in the session unless saved) and the published business packs.
+Route::get('/earn', [EarnController::class, 'index'])->middleware('throttle:120,1,earn')->name('earn');
+Route::get('/earn/idea-finder', [EarnController::class, 'finder'])->middleware('throttle:60,1,earn.finder')->name('earn.finder');
+Route::post('/earn/idea-finder', [EarnController::class, 'find'])->middleware('throttle:30,1,earn.finder')->name('earn.find');
+Route::get('/earn/packs', [EarnController::class, 'packs'])->middleware('throttle:120,1,earn.packs')->name('earn.packs');
+Route::get('/earn/packs/{pack:slug}', [EarnController::class, 'pack'])->middleware('throttle:120,1,earn.packs')->name('earn.pack');
 // R-76 P1: the gig board. Anyone may browse open gigs; applying asks for a sign-in. 404 until the `gigs` feature is open.
 Route::get('/gigs', [GigsController::class, 'index'])->middleware('throttle:120,1,gigs.index')->name('gigs.index');
 Route::get('/gigs/{gig}', [GigsController::class, 'show'])->whereUuid('gig')->middleware('throttle:120,1,gigs.show')->name('gigs.show');
@@ -554,6 +562,19 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/moderation/gigs', [GigModerationController::class, 'index'])->name('moderation.gigs');
     Route::post('/moderation/gigs/{gig}/decide', [GigModerationController::class, 'decide'])->whereUuid('gig')->middleware('throttle:20,1,moderation.gigs')->name('moderation.gigs.decide');
     Route::post('/moderation/gig-reports/{report}', [GigModerationController::class, 'resolve'])->whereNumber('report')->middleware('throttle:30,1,moderation.gigs')->name('moderation.gigs.resolve');
+
+    // R-76 P2: saving idea-finder results, rating and improving packs, the Earn data export, and the pack review queue.
+    Route::post('/earn/idea-finder/save', [EarnController::class, 'save'])->middleware('throttle:10,1,earn.save')->name('earn.save');
+    Route::post('/earn/saved/{result}/delete', [EarnController::class, 'forget'])->whereNumber('result')->middleware('throttle:20,1,earn.save')->name('earn.forget');
+    Route::get('/earn/export', [EarnController::class, 'export'])->middleware('throttle:10,1,earn.export')->name('earn.export');
+    Route::post('/earn/packs/{pack:slug}/rate', [EarnController::class, 'rate'])->middleware('throttle:20,1,earn.rate')->name('earn.pack.rate');
+    Route::post('/earn/packs/{pack:slug}/suggest', [EarnController::class, 'suggest'])->middleware('throttle:10,1,earn.suggest')->name('earn.pack.suggest');
+    Route::get('/moderation/packs', [PackReviewController::class, 'index'])->name('earn.review');
+    Route::get('/moderation/packs/{pack:slug}', [PackReviewController::class, 'edit'])->name('earn.review.edit');
+    Route::post('/moderation/packs/{pack:slug}', [PackReviewController::class, 'update'])->middleware('throttle:30,1,earn.review')->name('earn.review.update');
+    Route::post('/moderation/packs/{pack:slug}/publish', [PackReviewController::class, 'publish'])->middleware('throttle:30,1,earn.review')->name('earn.review.publish');
+    Route::post('/moderation/packs/{pack:slug}/withdraw', [PackReviewController::class, 'withdraw'])->middleware('throttle:30,1,earn.review')->name('earn.review.withdraw');
+    Route::post('/moderation/pack-suggestions/{suggestion}', [PackReviewController::class, 'suggestion'])->whereNumber('suggestion')->middleware('throttle:30,1,earn.review')->name('earn.review.suggestion');
 });
 
 // -------------------------------------------------------
