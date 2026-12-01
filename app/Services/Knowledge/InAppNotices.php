@@ -5,6 +5,7 @@ namespace App\Services\Knowledge;
 use App\Jobs\SendNoticeEmail;
 use App\Models\Booking;
 use App\Models\Enquiry;
+use App\Models\Gig;
 use App\Models\Questions;
 use App\Models\Seminar;
 use App\Models\Solutions;
@@ -327,6 +328,10 @@ class InAppNotices
             return $this->booking($notice) ?? $gone;
         }
 
+        if ($notice->subject_type === 'gig') {
+            return $this->gig($notice) ?? $gone;
+        }
+
         return $gone;
     }
 
@@ -522,6 +527,42 @@ class InAppNotices
      *
      * @return array{text: string, url: string}|null
      */
+    /**
+     * A gig (R-76 P1). The words name the gig and the business, never the other person, and point to the gig's own page (or the moderators' queue).
+     *
+     * @return array{text: string, url: ?string}|null
+     */
+    private function gig(UserNotice $notice): ?array
+    {
+        $gig = Gig::with('team:id,name')->find($notice->subject_id);
+
+        if ($gig === null || $gig->team === null) {
+            return null;
+        }
+
+        $title = '“'.Str::limit((string) $gig->title, 70, '…', true).'”';
+        $business = Str::limit((string) $gig->team->name, 60, '…', true);
+        $paid = Gig::money((int) $gig->release_cents);
+
+        $text = match ($notice->kind) {
+            UserNotice::GIG_APPLICATION => "Someone applied for your gig $title.",
+            UserNotice::GIG_CHOSEN => "$business chose you for $title. Work starts once their payment is held.",
+            UserNotice::GIG_PAID => "The payment for $title is held. You can start the work.",
+            UserNotice::GIG_DELIVERED => "Work was handed in for $title. Accept it or ask for changes.",
+            UserNotice::GIG_CHANGES => "$business asked for changes to $title.",
+            UserNotice::GIG_COMPLETED => "$title is completed. $paid is on its way to the earner.",
+            UserNotice::GIG_PAID_OUT => "$paid for $title has been paid into your bank account.",
+            UserNotice::GIG_PAYOUT_FAILED => "The payment for $title could not reach your bank account. Check your payout details.",
+            UserNotice::GIG_DISPUTED => "A review was opened on $title. A moderator will decide how the held payment is shared.",
+            UserNotice::GIG_DISPUTE_DECIDED => "The review of $title has been decided.",
+            UserNotice::GIG_CANCELLED => "$title was cancelled. Any held payment goes back to the business.",
+            UserNotice::GIG_QUEUE => "A gig needs a moderator: $title.",
+            default => "There is news on the gig $title.",
+        };
+
+        return ['text' => $text, 'url' => $notice->kind === UserNotice::GIG_QUEUE ? route('moderation.gigs') : route('gigs.show', $gig)];
+    }
+
     private function booking(UserNotice $notice): ?array
     {
         $booking = Booking::with(['team', 'appointmentType'])->find($notice->subject_id);

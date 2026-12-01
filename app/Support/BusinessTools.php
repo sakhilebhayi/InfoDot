@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\PlatformFeature;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -107,11 +108,13 @@ final class BusinessTools
                     $tools[] = self::tool($toolKey, (array) $copy['tools'][$toolKey]);
                 }
             }
-            $infodot = array_map(fn (array $item): array => [
+            // R-76: an item that needs an InfoDot feature (R-61) shows only while that feature is available.
+            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => ! isset($item['feature']) || self::featureAvailable((string) $item['feature']));
+            $infodot = array_values(array_map(fn (array $item): array => [
                 'title' => (string) $item['title'],
                 'body' => (string) $item['body'],
                 'url' => route((string) $item['route']),
-            ], (array) ($stage['infodot'] ?? []));
+            ], $items));
 
             $lead = null;
             if (is_array($stage['lead'] ?? null)) {
@@ -147,6 +150,12 @@ final class BusinessTools
         }
 
         return $stages;
+    }
+
+    /** Whether an InfoDot feature row (R-61) is available. A missing row is not: features open only when an administrator opens them. */
+    private static function featureAvailable(string $key): bool
+    {
+        return PlatformFeature::query()->where('platform_key', 'infodot')->where('key', $key)->first()?->isAvailable() === true;
     }
 
     /**
