@@ -138,9 +138,24 @@ need_tools() { # $1 = what for; the tools every backup/restore needs
 # always the key (pres -> press, sheets -> sheet, doc -> docs) and the app folder is not always named after it (Files
 # lives in "dotfiles"), so the single `artisan` under the docroot (two levels at most) is the app, as in
 # tools/apply-secrets.sh. ~/.dot-backup/apps.list ("key /absolute/path" per line) overrides or adds apps.
+# After the docroot move (SECURITY_ASSESSMENT.md S-2e) the host docroot can be a symlink into <app>/public, with the app
+# folder above it: when the resolved docroot is ".../public" and its parent (inside $HOME) holds artisan, that parent is
+# the app. Otherwise the search starts at the docroot, following it when it is itself a symlink (find -H).
+real_dir() { # absolute physical path of a directory, or nothing
+  local r
+  r="$(readlink -f "$1" 2>/dev/null)" && [ -n "$r" ] && [ -d "$r" ] && { printf '%s' "$r"; return 0; }
+  (cd -P "$1" 2>/dev/null && pwd -P)
+}
 emit_for() { # key docroot
-  local found n
-  found="$(find "$2" -maxdepth 2 -name artisan -type f 2>/dev/null | sort)"
+  local found n real home app
+  real="$(real_dir "$2")" || real=""
+  case "$real" in
+    */public)
+      app="${real%/public}"; home="$(real_dir "$HOME")" || home="$HOME"
+      # reported under $HOME as the other apps are (the physical home can differ, e.g. /home2 behind /home)
+      case "$app/" in "$home"/?*/) if [ -f "$app/artisan" ]; then printf '%s\t%s\tok\n' "$1" "$HOME${app#"$home"}"; return 0; fi ;; esac ;;
+  esac
+  found="$(find -H "$2" -maxdepth 2 -name artisan -type f 2>/dev/null | sort)"
   n="$(printf '%s\n' "$found" | grep -c . || true)"
   if [ "$n" = 1 ]; then printf '%s\t%s\tok\n' "$1" "${found%/artisan}"
   elif [ "$n" = 0 ]; then printf '%s\t%s\tnone\n' "$1" "$2"
