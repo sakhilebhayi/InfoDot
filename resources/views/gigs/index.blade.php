@@ -21,7 +21,7 @@
 
     <form class="ix-gigs__filter" method="get" action="{{ route('gigs.index') }}" aria-label="Filter gigs">
         <label class="ix-label" for="category">Kind of work</label>
-        <select class="ix-select" id="category" name="category" onchange="this.form.requestSubmit()">
+        <select class="ix-select" id="category" name="category" x-data x-on:change="$el.form.requestSubmit()">
             <option value="">All kinds</option>
             @foreach (config('gigs.categories') as $key => $words)
                 <option value="{{ $key }}" @selected($category === $key)>{{ $words }}</option>

@@ -511,13 +511,13 @@ class GigBoard
             return 'duplicate';
         }
 
-        $outcome = $gig === null ? 'unknown_gig' : $this->applyPaymentEvent($gig, $event['type'], (int) ($event['amount_cents'] ?? 0), $event['key'] ?? null);
+        $outcome = $gig === null ? 'unknown_gig' : $this->settleGigPaymentEvent($gig, $event['type'], (int) ($event['amount_cents'] ?? 0), $event['key'] ?? null);
         $row->forceFill(['outcome' => $outcome])->save();
 
         return $outcome;
     }
 
-    private function applyPaymentEvent(Gig $gig, string $type, int $amount, ?string $key): string
+    private function settleGigPaymentEvent(Gig $gig, string $type, int $amount, ?string $key): string
     {
         switch ($type) {
             case 'charge.paid':
