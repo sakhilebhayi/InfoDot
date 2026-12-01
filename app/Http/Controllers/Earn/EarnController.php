@@ -7,6 +7,7 @@ use App\Models\BusinessPack;
 use App\Models\BusinessPackRating;
 use App\Models\BusinessPackSuggestion;
 use App\Models\IdeaFinderResult;
+use App\Models\StarterKit;
 use App\Models\User;
 use App\Services\Earn\EarnFeatures;
 use App\Services\Earn\IdeaFinder;
@@ -141,6 +142,7 @@ class EarnController extends Controller
         $payload = [
             'saved_ideas' => IdeaFinderResult::where('user_id', $user->getKey())->get(['answers', 'pack_slugs', 'created_at'])->toArray(),
             'pack_ratings' => BusinessPackRating::where('user_id', $user->getKey())->get(['business_pack_id', 'score', 'updated_at'])->toArray(),
+            'starter_kits' => StarterKit::with('team:id,name')->where('user_id', $user->getKey())->get()->map(fn ($k) => ['pack' => $k->pack_slug, 'business' => $k->team?->name, 'steps_ticked' => $k->ticked, 'created_at' => $k->created_at?->toIso8601String()])->all(),
             'pack_suggestions' => BusinessPackSuggestion::where('user_id', $user->getKey())->get(['business_pack_id', 'suggestion', 'status', 'created_at'])->toArray(),
         ];
 
