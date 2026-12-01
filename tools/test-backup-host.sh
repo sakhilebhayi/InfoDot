@@ -334,6 +334,30 @@ echo "ambig $H/ambig.$D/a" > "$H/.dot-backup/apps.list"
 runout bk run ambig; check "apps.list in .dot-backup resolves it" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q 'ambig: ok'"
 rm -f "$H/.dot-backup/apps.list"; rm -rf "$H/ambig.$D" "$BKR/ambig"
 
+# ---- 16b. docroots moved to <app>/public (Press, Docs, Control after the S-2e docroot move) -----------------------
+# a) the host docroot is a symlink into <app>/public; the app folder sits above the docroot
+mkapp "$H/hosts/control/control"; mkdir -p "$H/hosts/control/control/public"; echo 'DB_CONNECTION=null' > "$H/hosts/control/control/.env"
+ln -s "$H/hosts/control/control/public" "$H/control.$D"
+# b) the host docroot is a symlink to a folder that holds the app folder (find must follow the start path)
+mkapp "$H/real-linked/linked"; echo 'DB_CONNECTION=null' > "$H/real-linked/linked/.env"; ln -s "$H/real-linked" "$H/linked.$D"
+# c) ambiguous: the docroot resolves to a public/ whose parent has no artisan, and two apps sit under it
+mkdir -p "$H/amb2/public/a" "$H/amb2/public/b"; : > "$H/amb2/public/a/artisan"; : > "$H/amb2/public/b/artisan"; ln -s "$H/amb2/public" "$H/amb2.$D"
+# d) a public/ symlink target outside $HOME is never taken as an app, even with artisan beside it
+mkapp "$W/outside/app"; mkdir -p "$W/outside/app/public"; ln -s "$W/outside/app/public" "$H/outside.$D"
+runout bk inventory
+check "a docroot symlinked into <app>/public resolves to the app folder above it" "echo \"\$OUT\" | grep -E '^control +hosts/control/control ' | grep -qv AMBIGUOUS"
+check "a symlinked docroot holding the app folder is followed" "echo \"\$OUT\" | grep -qE '^linked +linked.$D/linked '"
+check "two apps under a resolved public/ with no app above it is AMBIGUOUS, not guessed" "echo \"\$OUT\" | grep '^amb2 ' | grep -q AMBIGUOUS"
+check "a public/ outside the home folder is not backed up; control and linked are not listed as missing" "echo \"\$OUT\" | grep 'docroots without a Laravel app' | grep -q outside && ! echo \"\$OUT\" | grep 'docroots without a Laravel app' | grep -qE ' (control|linked)( |\$)'"
+check "the apps found before the move are all still found, at the same folders" "( for a in 'tasks +tasks.$D/tasks' 'press +pres.$D/press' 'docs +doc.$D/docs' 'files +files.$D/dotfiles' 'sheet +sheets.$D/sheet' 'mines +mines.$D/mines' 'projects +projects.$D/projects'; do echo \"\$OUT\" | grep -qE \"^\$a \" || exit 1; done )"
+runout bk run control linked
+check "run backs up both moved apps" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q 'control: ok' && echo \"\$OUT\" | grep -q 'linked: ok'"
+runout bk verify control linked; check "verify passes for both moved apps" "[ $RC = 0 ]"
+echo "control $H/hosts/control/control" > "$H/.dot-backup/apps.list"; echo "amb2 $H/amb2/public/a" >> "$H/.dot-backup/apps.list"
+runout bk inventory
+check "apps.list still overrides discovery (and resolves the ambiguous public/)" "echo \"\$OUT\" | grep -qE '^control +hosts/control/control ' && echo \"\$OUT\" | grep -E '^amb2 +amb2/public/a ' | grep -qv AMBIGUOUS"
+rm -f "$H/.dot-backup/apps.list" "$H/control.$D" "$H/linked.$D" "$H/amb2.$D" "$H/outside.$D"; rm -rf "$H/hosts" "$H/real-linked" "$H/amb2" "$W/outside" "$BKR/control" "$BKR/linked"
+
 # ---- 17. schedule: one flocked cron line, nothing else touched ----------------------------------------------------
 { echo "*/5 * * * * /home/u/charts/analytics/run.sh # charts-analytics-keepalive"; echo "* * * * * $HOME/bin/dot-cron-runner > x 2>&1 # dot-cron-runner"; } > "$CRONTAB_FILE"
 runout bk schedule
