@@ -6,6 +6,7 @@ use App\Models\EarnerProfile;
 use App\Models\Gig;
 use App\Models\GigApplication;
 use App\Models\GigReport;
+use App\Models\PartnerCommission;
 use App\Models\User;
 
 /**
@@ -28,6 +29,10 @@ class GigDataEraser
 
         if ($posted > 0) {
             return 'A business you own has '.$posted.' gig'.($posted === 1 ? '' : 's').' with a payment held or on its way. Finish or settle them first.';
+        }
+
+        if (PartnerCommission::where('partner_user_id', $user->getKey())->where('status', PartnerCommission::PAYING)->exists()) {
+            return 'A partner commission payout is on its way to you. Delete your account once it has arrived.';
         }
 
         $unpaid = Gig::where('earner_user_id', $user->getKey())->where('status', Gig::COMPLETED)->whereNull('released_at')->where('release_cents', '>', 0)->count();

@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\Earn\PartnerProgramme;
 use App\Services\Gigs\GigBoard;
 use App\Support\Knowledge\Signature;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * POST /api/finance/gig-escrow-events: Dot.Finance's signed payment events about held gig payments (R-76 P1; contract in
@@ -16,6 +18,9 @@ use Illuminate\Http\Request;
 class GigEscrowEventsController extends Controller
 {
     private const TYPES = ['charge.paid', 'charge.failed', 'release.succeeded', 'release.failed', 'refund.succeeded', 'refund.failed'];
+
+    /** Payouts not tied to a gig (R-76 P4, partner commission): they carry a payout_ref and no gig_ref. */
+    private const PAYOUT_TYPES = ['payout.succeeded', 'payout.failed'];
 
     public function __invoke(Request $request, GigBoard $board): JsonResponse
     {
@@ -27,6 +32,18 @@ class GigEscrowEventsController extends Controller
 
         $event = json_decode($request->getContent(), true);
         $uuid = '/\A[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\z/';
+
+        if (is_array($event) && in_array($event['type'] ?? null, self::PAYOUT_TYPES, true)) {
+            if (! is_string($event['event_id'] ?? null) || ! preg_match($uuid, $event['event_id']) || ! is_string($event['payout_ref'] ?? null) || ! preg_match($uuid, $event['payout_ref'])) {
+                return response()->json(['error' => 'invalid_event'], 422);
+            }
+
+            if (! Cache::add('gig-escrow-event:'.strtolower($event['event_id']), 1, now()->addDays(30))) {
+                return response()->json(['ok' => true, 'outcome' => 'duplicate']);
+            }
+
+            return response()->json(['ok' => true, 'outcome' => app(PartnerProgramme::class)->payoutEvent($event['type'], strtolower($event['payout_ref']))]);
+        }
 
         if (! is_array($event) || ! is_string($event['event_id'] ?? null) || ! preg_match($uuid, $event['event_id'])
             || ! in_array($event['type'] ?? null, self::TYPES, true) || ! is_string($event['gig_ref'] ?? null) || ! preg_match($uuid, $event['gig_ref'])

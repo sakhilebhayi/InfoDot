@@ -7,6 +7,8 @@ use App\Models\BusinessPack;
 use App\Models\BusinessPackRating;
 use App\Models\BusinessPackSuggestion;
 use App\Models\IdeaFinderResult;
+use App\Models\PartnerCommission;
+use App\Models\PartnerProfile;
 use App\Models\StarterKit;
 use App\Models\User;
 use App\Services\Earn\EarnFeatures;
@@ -26,7 +28,7 @@ class EarnController extends Controller
 
     public function index(Request $request): View
     {
-        $open = array_filter([EarnFeatures::IDEA_FINDER, EarnFeatures::PACKS, EarnFeatures::GIGS], fn (string $k) => $this->features->available($k));
+        $open = array_filter([EarnFeatures::IDEA_FINDER, EarnFeatures::PACKS, EarnFeatures::GIGS, 'sell_what_you_know', 'partners'], fn (string $k) => $this->features->available($k));
         abort_if($open === [], 404);
         $user = $request->user();
 
@@ -143,6 +145,8 @@ class EarnController extends Controller
             'saved_ideas' => IdeaFinderResult::where('user_id', $user->getKey())->get(['answers', 'pack_slugs', 'created_at'])->toArray(),
             'pack_ratings' => BusinessPackRating::where('user_id', $user->getKey())->get(['business_pack_id', 'score', 'updated_at'])->toArray(),
             'starter_kits' => StarterKit::with('team:id,name')->where('user_id', $user->getKey())->get()->map(fn ($k) => ['pack' => $k->pack_slug, 'business' => $k->team?->name, 'steps_ticked' => $k->ticked, 'created_at' => $k->created_at?->toIso8601String()])->all(),
+            'partner' => PartnerProfile::where('user_id', $user->getKey())->first(['code', 'adult_confirmed_at', 'terms_version', 'terms_accepted_at', 'payout_last4'])?->toArray(),
+            'partner_commissions' => PartnerCommission::where('partner_user_id', $user->getKey())->get(['payment_minor', 'commission_minor', 'status', 'hold_until', 'paid_at'])->toArray(),
             'pack_suggestions' => BusinessPackSuggestion::where('user_id', $user->getKey())->get(['business_pack_id', 'suggestion', 'status', 'created_at'])->toArray(),
         ];
 

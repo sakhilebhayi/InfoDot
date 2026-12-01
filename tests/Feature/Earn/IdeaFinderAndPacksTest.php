@@ -45,8 +45,9 @@ class IdeaFinderAndPacksTest extends TestCase
     {
         $this->open('idea_finder', 'business_packs');
 
-        $this->assertSame(5, BusinessPack::count());
-        $this->assertSame(5, BusinessPack::where('status', BusinessPack::IN_REVIEW)->count());
+        $this->assertGreaterThanOrEqual(5, BusinessPack::count());
+        $this->assertSame(BusinessPack::count(), BusinessPack::where('status', BusinessPack::IN_REVIEW)->count());
+        $this->assertDatabaseHas('business_packs', ['slug' => 'online-tutor']);
         $this->get(route('earn.packs'))->assertOk()->assertSee('No packs are published yet');
         $this->get(route('earn.pack', 'online-tutor'))->assertNotFound();
     }

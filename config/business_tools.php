@@ -177,6 +177,8 @@ return [
             'infodot' => [
                 ['title' => 'Find an idea that fits you', 'body' => 'Six questions about your skills, time and budget, and three to five small businesses you could start this week. No account needed.', 'route' => 'earn.finder', 'feature' => 'idea_finder'],
                 ['title' => 'Pick a ready-made business', 'body' => 'Reviewed packs with example prices, a first-customer script, templates and the legal and tax basics.', 'route' => 'earn.packs', 'feature' => 'business_packs'],
+                ['title' => 'Sell what you know', 'body' => 'Turn helpful answers into seminars and lessons: help first, host a free seminar, then charge once you have shown what you know.', 'route' => 'earn.sell', 'feature' => 'sell_what_you_know'],
+                ['title' => 'Become a Dot partner', 'body' => 'Help local businesses get set up on InfoDot and earn a share of their paid licences for a year. Never for sign-ups.', 'route' => 'earn.partners', 'feature' => 'partners'],
                 ['title' => 'Do a paid gig', 'body' => 'Verified businesses post small tasks: a flyer, social posts, a translation, data capture. The business pays first and the money is held until it accepts your work.', 'route' => 'gigs.index', 'feature' => 'gigs'],
             ],
             'tools' => [],

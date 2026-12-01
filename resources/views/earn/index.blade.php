@@ -17,6 +17,12 @@
         @if (in_array('gigs', $open, true))
             <li><a href="{{ route('gigs.index') }}"><strong>Do a paid gig</strong><span>Small tasks from verified businesses. The business pays first; the money is held until it accepts your work.</span></a></li>
         @endif
+        @if (app(\App\Services\Earn\EarnFeatures::class)->available('sell_what_you_know'))
+            <li><a href="{{ route('earn.sell') }}"><strong>Sell what you know</strong><span>Turn helpful answers into seminars and lessons, one step at a time.</span></a></li>
+        @endif
+        @if (app(\App\Services\Earn\EarnFeatures::class)->available('partners'))
+            <li><a href="{{ route('earn.partners') }}"><strong>Become a Dot partner</strong><span>Help local businesses get set up on InfoDot and earn a share of their paid licences.</span></a></li>
+        @endif
     </ol>
 
     @if ($saved->isNotEmpty())
