@@ -34,3 +34,13 @@ POST {GIG_ESCROW_INFODOT_URL default https://infodot.co.za/api/finance/gig-escro
 charge.paid only after Finance verifies (Paystack webhook charge.success, re-verified with transaction/verify) that the amount paid equals
 total_cents and currency matches. Transfer events from Paystack transfer.success / transfer.failed / transfer.reversed webhooks.
 InfoDot answers 2xx when stored (idempotent on event_id).
+
+## Platform payouts (R-76 P4, Dot partner commissions)
+7. POST /api/gig-escrow/payouts {"payout_ref":"uuid","recipient_id":123,"amount_cents":12000,"reason":"partner_commission","description":"<=140 chars"}
+   -> {"status":"sending"}   Same signing, secret and GIG_ESCROW_ENABLED gate as 1-6. Paystack transfer from the PLATFORM balance to an
+   existing recipient (from /recipients). Not tied to a charge. Idempotent on payout_ref (same ref returns the existing payout, never a
+   second transfer; same ref with a different amount/recipient/reason = 409). amount_cents 100..10,000,000; reason must be one of
+   ["partner_commission"] (422 otherwise). Unknown recipient_id 422; an inactive (replaced) recipient 409.
+   Replays answer the payout's current status: sending | sent | failed | reversed.
+Events: type "payout.succeeded" | "payout.failed" through the same outbox, with "gig_ref": null (present, null) and a new field
+"payout_ref":"uuid"; "key" is null. A transfer.reversed on a payout is reported as payout.failed. Other event types carry no payout_ref.

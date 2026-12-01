@@ -78,6 +78,13 @@ class GigPayments
         $this->send('POST', '/api/gig-escrow/charges/'.rawurlencode($gigRef).'/refund', ['amount_cents' => $amountCents, 'refund_key' => $refundKey]);
     }
 
+    /** A transfer from the platform balance that is not tied to a gig: Dot partner commission (R-76 P4). Idempotent on the payout ref. */
+    public function payout(string $payoutRef, int $recipientId, int $amountCents, string $reason, string $description): void
+    {
+        $this->send('POST', '/api/gig-escrow/payouts', ['payout_ref' => $payoutRef, 'recipient_id' => $recipientId, 'amount_cents' => $amountCents,
+            'reason' => $reason, 'description' => mb_substr($description, 0, 140)]);
+    }
+
     public function cancel(string $gigRef): void
     {
         $this->send('POST', '/api/gig-escrow/charges/'.rawurlencode($gigRef).'/cancel', []);

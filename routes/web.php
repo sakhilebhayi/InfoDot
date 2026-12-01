@@ -31,6 +31,7 @@ use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PackReviewController;
+use App\Http\Controllers\Earn\PartnerController;
 use App\Http\Controllers\Earn\StarterKitController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ExpertiseSharingController;
@@ -121,6 +122,10 @@ Route::get('/earn/idea-finder', [EarnController::class, 'finder'])->middleware('
 Route::post('/earn/idea-finder', [EarnController::class, 'find'])->middleware('throttle:30,1,earn.finder')->name('earn.find');
 Route::get('/earn/packs', [EarnController::class, 'packs'])->middleware('throttle:120,1,earn.packs')->name('earn.packs');
 Route::get('/earn/packs/{pack:slug}', [EarnController::class, 'pack'])->middleware('throttle:120,1,earn.packs')->name('earn.pack');
+// R-76 P4: Sell what you know, the partner page and a partner's link (works signed out).
+Route::get('/earn/sell-what-you-know', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::get('/earn/partners', [PartnerController::class, 'index'])->middleware('throttle:60,1,earn.partners')->name('earn.partners');
+Route::get('/p/{code}', [PartnerController::class, 'link'])->where('code', '[A-Za-z0-9]{4,16}')->middleware('throttle:60,1,earn.partner-link')->name('earn.partner.link');
 // R-76 P1: the gig board. Anyone may browse open gigs; applying asks for a sign-in. 404 until the `gigs` feature is open.
 Route::get('/gigs', [GigsController::class, 'index'])->middleware('throttle:120,1,gigs.index')->name('gigs.index');
 Route::get('/gigs/{gig}', [GigsController::class, 'show'])->whereUuid('gig')->middleware('throttle:120,1,gigs.show')->name('gigs.show');
@@ -570,6 +575,11 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/earn/export', [EarnController::class, 'export'])->middleware('throttle:10,1,earn.export')->name('earn.export');
     Route::post('/earn/packs/{pack:slug}/rate', [EarnController::class, 'rate'])->middleware('throttle:20,1,earn.rate')->name('earn.pack.rate');
     Route::post('/earn/packs/{pack:slug}/suggest', [EarnController::class, 'suggest'])->middleware('throttle:10,1,earn.suggest')->name('earn.pack.suggest');
+    // R-76 P4: joining as a partner, naming a business's partner, the partner's payout account and payouts.
+    Route::post('/earn/partners', [PartnerController::class, 'join'])->middleware('throttle:10,1,earn.partners.join')->name('earn.partners.join');
+    Route::post('/earn/partners/payout-account', [PartnerController::class, 'savePayout'])->middleware('throttle:5,1,earn.partners.payout')->name('earn.partners.payout-account');
+    Route::post('/earn/partners/payout', [PartnerController::class, 'payout'])->middleware('throttle:5,1,earn.partners.payout')->name('earn.partners.payout');
+    Route::post('/business/{team:uuid}/partner', [PartnerController::class, 'claim'])->middleware('throttle:10,1,earn.partners.claim')->name('earn.partners.claim');
     // R-76 P3: starter kits.
     Route::get('/earn/packs/{pack:slug}/kit', [StarterKitController::class, 'show'])->name('earn.kit');
     Route::post('/earn/packs/{pack:slug}/kit', [StarterKitController::class, 'store'])->middleware('throttle:5,1,earn.kit')->name('earn.kit.store');
