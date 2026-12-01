@@ -23,6 +23,12 @@
         @if (app(\App\Services\Earn\EarnFeatures::class)->available('partners'))
             <li><a href="{{ route('earn.partners') }}"><strong>Become a Dot partner</strong><span>Help local businesses get set up on InfoDot and earn a share of their paid licences.</span></a></li>
         @endif
+        @if (app(\App\Services\Earn\EarnFeatures::class)->available('copy_a_business'))
+            <li><a href="{{ route('earn.models') }}"><strong>Copy a business that works</strong><span>How verified businesses started, shared by choice, so you can start the same where you live.</span></a></li>
+        @endif
+        @if (app(\App\Services\Earn\EarnFeatures::class)->available('first_income_challenge'))
+            <li><a href="{{ route('earn.challenge') }}"><strong>Take the 30-day challenge</strong><span>One small task a day, from choosing an idea to your first paid job.</span></a></li>
+        @endif
     </ol>
 
     @if ($saved->isNotEmpty())
