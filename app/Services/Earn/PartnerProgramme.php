@@ -79,7 +79,7 @@ class PartnerProgramme
             return;
         }
 
-        $cookie = request()?->cookie((string) config('earn.partners.cookie'));
+        $cookie = request()->cookie((string) config('earn.partners.cookie'));
 
         if (is_string($cookie) && ($partner = $this->byCode($cookie))) {
             $this->link($team, $partner, 'link');

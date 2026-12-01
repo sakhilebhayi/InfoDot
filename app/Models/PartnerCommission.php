@@ -4,9 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
-/** A partner's share of one paid licence payment (R-76 P4): held for the referral hold, then payable, then paid out by Dot.Finance. */
+/**
+ * A partner's share of one paid licence payment (R-76 P4): held for the referral hold, then payable, then paid out by Dot.Finance.
+ *
+ * @property string $status
+ * @property int $commission_minor
+ * @property int $payment_minor
+ * @property Carbon $hold_until
+ * @property Carbon|null $paid_at
+ */
 class PartnerCommission extends Model
 {
     public const HELD = 'held';

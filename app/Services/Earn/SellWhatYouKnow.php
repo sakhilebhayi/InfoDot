@@ -22,7 +22,7 @@ class SellWhatYouKnow
         $needVerified = (int) config('earn.sell.min_verified_solutions');
 
         return [
-            'accepted' => (int) $counts['accepted'], 'verified' => (int) $counts['verified'], 'hosted' => (int) ($this->seminars->hostStats($user)['hosted'] ?? 0),
+            'accepted' => (int) $counts['accepted'], 'verified' => (int) $counts['verified'], 'hosted' => (int) $this->seminars->hostStats($user)['hosted'],
             'reached' => $counts['accepted'] >= $needAccepted || $counts['verified'] >= $needVerified,
             'need_accepted' => $needAccepted, 'need_verified' => $needVerified,
         ];
