@@ -13486,3 +13486,32 @@ body[data-area="home"] .ix-btn--primary:hover,
     transition: color var(--ix-dur-scene-slow) var(--ix-ease);
 }
 @media (prefers-reduced-motion: reduce) { .lp-hero__what { transition: none; } }
+
+/* ==========================================================================================================================================
+   R-76 P1, the gig board. Hallmark app screen inside DESIGN.md "The Yard" (locked system): shape: app screen · area mustard (platforms, GIGS)
+   · signature: the gig's track, a numbered ledger of where the money is (reuses ix-start) · states: empty, refused, awaiting payment, held,
+   delivered, review, completed, cancelled. Critique: ledger before cards; one primary action per state; no figure the gig does not hold.
+   ========================================================================================================================================== */
+.ix-gigs__filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
+.ix-gigs__filter .ix-select { max-width: 320px; }
+.ix-gig__pay { margin: 0 0 12px; color: var(--ix-text-2); }
+.ix-gig__amount { display: block; color: var(--ix-text); font-family: var(--ix-stencil-font); font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ix-gig__brief { max-width: 70ch; white-space: pre-line; overflow-wrap: break-word; }
+.ix-gig__act { margin-top: 28px; padding-top: 16px; border-top: 3px solid var(--area); }
+.ix-gig__act form + form { margin-top: 12px; }
+.ix-gig__applicant { padding: 14px 0; border-top: 1px solid var(--ix-rule); }
+.ix-gig__applicant:first-of-type { border-top: 0; }
+.ix-gig__applicant h3 { margin: 0 0 2px; font-size: var(--dot-text-body-lg-size); font-weight: 600; overflow-wrap: break-word; min-width: 0; }
+.ix-gig__applicant p { margin: 4px 0; max-width: 70ch; overflow-wrap: break-word; }
+.ix-gig__delivery { padding: 12px 16px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); background: var(--ix-panel); overflow-wrap: break-word; }
+.ix-gig__report { margin-top: 24px; }
+.ix-gig__report summary { cursor: pointer; color: var(--ix-text-2); }
+.ix-gig__report summary:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-gig__score { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.ix-gig__terms { margin: 0; padding-left: 1.25em; max-width: 70ch; }
+.ix-gig__terms li { margin: 6px 0; }
+.ix-gig__sechead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.ix-gig__track .ix-start__steps li { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 10px 16px; }
+.ix-gig__track .ix-start__head { padding: 14px 16px; }
+.ix-gig__track .ix-start__done { font-size: var(--dot-text-body-sm-size); padding: 3px 7px 1px; }
+.ix-gig__act > .ix-h2, .ix-gig__act > h2 { margin: 0 0 10px; font-size: var(--dot-text-h3-size); font-weight: 600; line-height: 1.25; }

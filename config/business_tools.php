@@ -165,6 +165,20 @@ return [
             'infodot' => [],
             'tools' => ['mines', 'tutor', 'design', 'auction', 'emall', 'ehail', 'charts'],
         ],
+        // R-76 (owner decision 2026-12-01): "Earn" is its own sixth journey, for people who want to earn and have no business idea yet.
+        // Each item names the InfoDot feature it needs (R-61 `infodot` feature rows); an item shows only while its feature is available, so
+        // the journey stays off the homepage until the owner opens the first of them.
+        'earn' => [
+            'title' => 'Earn',
+            'heading' => 'No business idea yet? Start by earning.',
+            'line' => 'Small paid tasks from verified businesses, paid through InfoDot, so your first income does not wait for a business plan.',
+            'feel' => 'A first step you can take this week, with nothing to pay to begin.',
+            'note' => 'Taking part is free. What you earn depends on the work you take and deliver; nothing here promises income, work or customers.',
+            'infodot' => [
+                ['title' => 'Do a paid gig', 'body' => 'Verified businesses post small tasks: a flyer, social posts, a translation, data capture. The business pays first and the money is held until it accepts your work.', 'route' => 'gigs.index', 'feature' => 'gigs'],
+            ],
+            'tools' => [],
+        ],
     ],
 
     'needs' => [

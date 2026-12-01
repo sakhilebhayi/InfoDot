@@ -31,6 +31,8 @@ use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ExpertiseSharingController;
+use App\Http\Controllers\Gigs\GigModerationController;
+use App\Http\Controllers\Gigs\GigsController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JoinLinkController;
 use App\Http\Controllers\Knowledge\PickerController;
@@ -110,6 +112,9 @@ Route::post('/business/{team:uuid}/track/{action}', [BusinessInsightsController:
 // R-64 phase 8: stopping the daily summary from the email itself. Signed, so only a message we sent can use it; no sign-in needed.
 Route::get('/notifications/unsubscribe/{user}', [NotificationPreferencesController::class, 'unsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,notices.unsubscribe'])->name('notices.unsubscribe');
 Route::post('/notifications/unsubscribe/{user}', [NotificationPreferencesController::class, 'confirmUnsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:120,1,notices.unsubscribe.confirm']);
+// R-76 P1: the gig board. Anyone may browse open gigs; applying asks for a sign-in. 404 until the `gigs` feature is open.
+Route::get('/gigs', [GigsController::class, 'index'])->middleware('throttle:120,1,gigs.index')->name('gigs.index');
+Route::get('/gigs/{gig}', [GigsController::class, 'show'])->whereUuid('gig')->middleware('throttle:120,1,gigs.show')->name('gigs.show');
 Route::get('/business/{team:uuid}', [BusinessProfileController::class, 'show'])->middleware('throttle:120,1,business.show')->name('business.show');
 // R-63 phase 3: anyone may look at a business's appointment calendar; signing in is asked for only when they choose a time. 404 until the feature is open.
 Route::get('/business/{team:uuid}/book', [BookingPublicController::class, 'show'])->middleware('throttle:60,1,business.book.view')->name('business.book');
@@ -520,6 +525,35 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/moderation/library', ModerationLibrary::class)->middleware('moderator')->name('moderation.library');
     Route::post('/moderation/library', [LibraryEntryController::class, 'store'])->middleware(['moderator', 'throttle:30,1,moderation.library.add'])->name('moderation.library.add');
 
+    // -------------------------------------------------------
+    // R-76 P1: the gig board, the signed-in side. Every screen is a 404 until the `gigs` feature is open (the export and the moderators' queue
+    // excepted: data rights and held money do not wait for the board).
+    // -------------------------------------------------------
+    Route::get('/gigs/mine', [GigsController::class, 'mine'])->name('gigs.mine');
+    Route::get('/gigs/export', [GigsController::class, 'export'])->middleware('throttle:10,1,gigs.export')->name('gigs.export');
+    Route::get('/gigs/start', [GigsController::class, 'earner'])->name('gigs.earner');
+    Route::post('/gigs/start', [GigsController::class, 'becomeEarner'])->middleware('throttle:10,1,gigs.earner')->name('gigs.earner.store');
+    Route::get('/gigs/payout', [GigsController::class, 'payout'])->name('gigs.payout');
+    Route::post('/gigs/payout', [GigsController::class, 'savePayout'])->middleware('throttle:5,1,gigs.payout')->name('gigs.payout.store');
+    Route::get('/business/{team:uuid}/gigs/new', [GigsController::class, 'create'])->name('gigs.create');
+    Route::post('/business/{team:uuid}/gigs', [GigsController::class, 'store'])->middleware('throttle:20,1,gigs.store')->name('gigs.store');
+    Route::post('/gigs/{gig}/apply', [GigsController::class, 'apply'])->whereUuid('gig')->middleware('throttle:20,1,gigs.apply')->name('gigs.apply');
+    Route::post('/gigs/{gig}/withdraw', [GigsController::class, 'withdraw'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.withdraw');
+    Route::post('/gigs/{gig}/choose/{application}', [GigsController::class, 'choose'])->whereUuid('gig')->whereNumber('application')->middleware('throttle:10,1,gigs.pay')->name('gigs.choose');
+    Route::post('/gigs/{gig}/pay', [GigsController::class, 'pay'])->whereUuid('gig')->middleware('throttle:10,1,gigs.pay')->name('gigs.pay');
+    Route::post('/gigs/{gig}/cancel', [GigsController::class, 'cancel'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.cancel');
+    Route::post('/gigs/{gig}/step-away', [GigsController::class, 'stepAway'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.step-away');
+    Route::post('/gigs/{gig}/deliver', [GigsController::class, 'deliver'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.deliver');
+    Route::post('/gigs/{gig}/accept', [GigsController::class, 'accept'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.accept');
+    Route::post('/gigs/{gig}/changes', [GigsController::class, 'changes'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.changes');
+    Route::post('/gigs/{gig}/dispute', [GigsController::class, 'dispute'])->whereUuid('gig')->middleware('throttle:10,1,gigs.act')->name('gigs.dispute');
+    Route::post('/gigs/{gig}/dispute/reply', [GigsController::class, 'disputeReply'])->whereUuid('gig')->middleware('throttle:10,1,gigs.act')->name('gigs.dispute.reply');
+    Route::post('/gigs/{gig}/rate', [GigsController::class, 'rate'])->whereUuid('gig')->middleware('throttle:20,1,gigs.act')->name('gigs.rate');
+    Route::post('/gigs/{gig}/report', [GigsController::class, 'report'])->whereUuid('gig')->middleware('throttle:10,1,gigs.report')->name('gigs.report');
+    Route::post('/gigs/{gig}/block', [GigsController::class, 'block'])->whereUuid('gig')->middleware('throttle:10,1,gigs.act')->name('gigs.block');
+    Route::get('/moderation/gigs', [GigModerationController::class, 'index'])->name('moderation.gigs');
+    Route::post('/moderation/gigs/{gig}/decide', [GigModerationController::class, 'decide'])->whereUuid('gig')->middleware('throttle:20,1,moderation.gigs')->name('moderation.gigs.decide');
+    Route::post('/moderation/gig-reports/{report}', [GigModerationController::class, 'resolve'])->whereNumber('report')->middleware('throttle:30,1,moderation.gigs')->name('moderation.gigs.resolve');
 });
 
 // -------------------------------------------------------
