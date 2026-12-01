@@ -344,6 +344,8 @@ mkapp "$H/real-linked/linked"; echo 'DB_CONNECTION=null' > "$H/real-linked/linke
 mkdir -p "$H/amb2/public/a" "$H/amb2/public/b"; : > "$H/amb2/public/a/artisan"; : > "$H/amb2/public/b/artisan"; ln -s "$H/amb2/public" "$H/amb2.$D"
 # d) a public/ symlink target outside $HOME is never taken as an app, even with artisan beside it
 mkapp "$W/outside/app"; mkdir -p "$W/outside/app/public"; ln -s "$W/outside/app/public" "$H/outside.$D"
+# e) empty duplicate docroots that map to the same key (press.* beside pres.*, docs.* beside doc.*) must not hide the app
+mkdir -p "$H/press.$D" "$H/docs.$D"
 runout bk inventory
 check "a docroot symlinked into <app>/public resolves to the app folder above it" "echo \"\$OUT\" | grep -E '^control +hosts/control/control ' | grep -qv AMBIGUOUS"
 check "a symlinked docroot holding the app folder is followed" "echo \"\$OUT\" | grep -qE '^linked +linked.$D/linked '"
@@ -351,12 +353,13 @@ check "two apps under a resolved public/ with no app above it is AMBIGUOUS, not 
 check "a public/ outside the home folder is not backed up; control and linked are not listed as missing" "echo \"\$OUT\" | grep 'docroots without a Laravel app' | grep -q outside && ! echo \"\$OUT\" | grep 'docroots without a Laravel app' | grep -qE ' (control|linked)( |\$)'"
 check "the apps found before the move are all still found, at the same folders" "( for a in 'tasks +tasks.$D/tasks' 'press +pres.$D/press' 'docs +doc.$D/docs' 'files +files.$D/dotfiles' 'sheet +sheets.$D/sheet' 'mines +mines.$D/mines' 'projects +projects.$D/projects'; do echo \"\$OUT\" | grep -qE \"^\$a \" || exit 1; done )"
 runout bk run control linked
+check "an empty press.* / docs.* docroot does not hide the real app (and is not listed as missing)" "! echo \"\$OUT\" | grep 'docroots without a Laravel app' | grep -qE ' (press|docs)( |\$)'"
 check "run backs up both moved apps" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q 'control: ok' && echo \"\$OUT\" | grep -q 'linked: ok'"
 runout bk verify control linked; check "verify passes for both moved apps" "[ $RC = 0 ]"
 echo "control $H/hosts/control/control" > "$H/.dot-backup/apps.list"; echo "amb2 $H/amb2/public/a" >> "$H/.dot-backup/apps.list"
 runout bk inventory
 check "apps.list still overrides discovery (and resolves the ambiguous public/)" "echo \"\$OUT\" | grep -qE '^control +hosts/control/control ' && echo \"\$OUT\" | grep -E '^amb2 +amb2/public/a ' | grep -qv AMBIGUOUS"
-rm -f "$H/.dot-backup/apps.list" "$H/control.$D" "$H/linked.$D" "$H/amb2.$D" "$H/outside.$D"; rm -rf "$H/hosts" "$H/real-linked" "$H/amb2" "$W/outside" "$BKR/control" "$BKR/linked"
+rmdir "$H/press.$D" "$H/docs.$D"; rm -f "$H/.dot-backup/apps.list" "$H/control.$D" "$H/linked.$D" "$H/amb2.$D" "$H/outside.$D"; rm -rf "$H/hosts" "$H/real-linked" "$H/amb2" "$W/outside" "$BKR/control" "$BKR/linked"
 
 # ---- 17. schedule: one flocked cron line, nothing else touched ----------------------------------------------------
 { echo "*/5 * * * * /home/u/charts/analytics/run.sh # charts-analytics-keepalive"; echo "* * * * * $HOME/bin/dot-cron-runner > x 2>&1 # dot-cron-runner"; } > "$CRONTAB_FILE"

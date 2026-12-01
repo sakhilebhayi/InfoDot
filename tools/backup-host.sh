@@ -137,7 +137,8 @@ need_tools() { # $1 = what for; the tools every backup/restore needs
 # Prints "key<TAB>folder<TAB>state" (state ok | none | ambiguous), one line per host docroot. The host label is not
 # always the key (pres -> press, sheets -> sheet, doc -> docs) and the app folder is not always named after it (Files
 # lives in "dotfiles"), so the single `artisan` under the docroot (two levels at most) is the app, as in
-# tools/apply-secrets.sh. ~/.dot-backup/apps.list ("key /absolute/path" per line) overrides or adds apps.
+# tools/apply-secrets.sh. Two docroots can map to one key (doc.* and docs.*, pres.* and press.*): an empty one never
+# hides the one that holds the app. ~/.dot-backup/apps.list ("key /absolute/path" per line) overrides or adds apps.
 # After the docroot move (SECURITY_ASSESSMENT.md S-2e) the host docroot can be a symlink into <app>/public, with the app
 # folder above it: when the resolved docroot is ".../public" and its parent (inside $HOME) holds artisan, that parent is
 # the app. Otherwise the search starts at the docroot, following it when it is itself a symlink (find -H).
@@ -164,6 +165,7 @@ emit_for() { # key docroot
 discover() {
   local d label key k p
   {
+  {
     for d in "$HOME"/*."$BASE"; do
       [ -d "$d" ] || continue
       label="${d##*/}"; label="${label%."$BASE"}"
@@ -172,6 +174,7 @@ discover() {
       emit_for "$key" "$d"
     done
     if [ ! -d "$HOME/infodot.$BASE" ] && [ -d "$HOME/public_html" ]; then emit_for infodot "$HOME/public_html"; fi
+  } | awk -F'\t' '{ if (!($1 in m) || $3 != "none" || m[$1] ~ /\tnone$/) m[$1] = $0 } END { for (k in m) print m[k] }'
     if [ -f "$EXTRA" ]; then
       while read -r k p; do
         case "$k" in ''|'#'*) continue ;; esac
