@@ -279,6 +279,8 @@ class SeminarRefundsAndTaxTest extends TestCase
 
     public function test_a_month_of_refunds_is_a_credit_note_and_numbers_do_not_repeat(): void
     {
+        // Pin to mid-year: invoice numbers restart each year, so run in December the next month is a new year.
+        $this->travelTo(Carbon::create(now()->year, 6, 10, 12));
         $host = $this->host();
         $s = $this->seminar($host, 90);
         $reg = $this->paidTicket($s);
