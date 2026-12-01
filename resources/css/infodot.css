@@ -13539,3 +13539,4 @@ body[data-area="home"] .ix-btn--primary:hover,
     .ix-earn__pack > h2 { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); font-size: var(--dot-text-body-lg-size); font-weight: 600; }
     .ix-earn__pack li + li { margin-top: 8px; }
 }
+.ix-earn__kitact { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }

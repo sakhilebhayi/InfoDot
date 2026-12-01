@@ -31,6 +31,7 @@ use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PackReviewController;
+use App\Http\Controllers\Earn\StarterKitController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ExpertiseSharingController;
 use App\Http\Controllers\Gigs\GigModerationController;
@@ -569,6 +570,10 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/earn/export', [EarnController::class, 'export'])->middleware('throttle:10,1,earn.export')->name('earn.export');
     Route::post('/earn/packs/{pack:slug}/rate', [EarnController::class, 'rate'])->middleware('throttle:20,1,earn.rate')->name('earn.pack.rate');
     Route::post('/earn/packs/{pack:slug}/suggest', [EarnController::class, 'suggest'])->middleware('throttle:10,1,earn.suggest')->name('earn.pack.suggest');
+    // R-76 P3: starter kits.
+    Route::get('/earn/packs/{pack:slug}/kit', [StarterKitController::class, 'show'])->name('earn.kit');
+    Route::post('/earn/packs/{pack:slug}/kit', [StarterKitController::class, 'store'])->middleware('throttle:5,1,earn.kit')->name('earn.kit.store');
+    Route::post('/earn/packs/{pack:slug}/kit/tick', [StarterKitController::class, 'tick'])->middleware('throttle:30,1,earn.kit')->name('earn.kit.tick');
     Route::get('/moderation/packs', [PackReviewController::class, 'index'])->name('earn.review');
     Route::get('/moderation/packs/{pack:slug}', [PackReviewController::class, 'edit'])->name('earn.review.edit');
     Route::post('/moderation/packs/{pack:slug}', [PackReviewController::class, 'update'])->middleware('throttle:30,1,earn.review')->name('earn.review.update');

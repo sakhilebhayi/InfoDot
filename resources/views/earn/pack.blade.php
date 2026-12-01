@@ -32,7 +32,10 @@
     </div>
 
     <p class="ix-hint">Prices are examples, not promises: what you earn depends on you and your customers. Legal and tax notes are general information, not advice. Reviewed {{ $pack->reviewed_at?->format('j M Y') }}, version {{ $pack->version }}.</p>
-    @if ($gigsOpen)<p><a class="ix-btn" href="{{ route('gigs.index') }}">Look for paid gigs while you start</a></p>@endif
+    <div class="ix-actions">
+        @if (app(\App\Services\Earn\EarnFeatures::class)->available('starter_kits'))<a class="ix-btn ix-btn--primary" href="{{ route('earn.kit', $pack) }}">Set up my starter kit</a>@endif
+        @if ($gigsOpen)<a class="ix-btn" href="{{ route('gigs.index') }}">Look for paid gigs while you start</a>@endif
+    </div>
 
     @auth
         <section class="ix-gig__act" aria-labelledby="rate-h">
