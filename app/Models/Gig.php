@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -26,18 +27,18 @@ use Illuminate\Support\Str;
  * @property int $release_cents
  * @property int $refund_cents
  * @property int $change_requests
- * @property \Illuminate\Support\Carbon $due_on
- * @property \Illuminate\Support\Carbon|null $chosen_at
- * @property \Illuminate\Support\Carbon|null $paid_at
- * @property \Illuminate\Support\Carbon|null $delivered_at
- * @property \Illuminate\Support\Carbon|null $auto_release_at
- * @property \Illuminate\Support\Carbon|null $completed_at
- * @property \Illuminate\Support\Carbon|null $released_at
- * @property \Illuminate\Support\Carbon|null $release_sent_at
- * @property \Illuminate\Support\Carbon|null $release_failed_at
- * @property \Illuminate\Support\Carbon|null $refunded_at
- * @property \Illuminate\Support\Carbon|null $refund_sent_at
- * @property \Illuminate\Support\Carbon|null $cancelled_at
+ * @property Carbon $due_on
+ * @property Carbon|null $chosen_at
+ * @property Carbon|null $paid_at
+ * @property Carbon|null $delivered_at
+ * @property Carbon|null $auto_release_at
+ * @property Carbon|null $completed_at
+ * @property Carbon|null $released_at
+ * @property Carbon|null $release_sent_at
+ * @property Carbon|null $release_failed_at
+ * @property Carbon|null $refunded_at
+ * @property Carbon|null $refund_sent_at
+ * @property Carbon|null $cancelled_at
  */
 class Gig extends Model
 {
