@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * How a verified InfoDot business started, published by its own choice so someone elsewhere can start the same (R-76 P5). Figures are the
  * business's own, shown as reported. Reviewed before publishing; the owner can withdraw it at any time.
+ *
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $reviewed_at
+ * @property \Illuminate\Support\Carbon|null $published_at
  */
 class BusinessModel extends Model
 {
