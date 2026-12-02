@@ -11,6 +11,10 @@
         ['label' => 'Business tools', 'href' => route('business-tools'), 'current' => request()->routeIs('business-tools')],
         ['label' => 'Businesses', 'href' => route('businesses.index'), 'current' => request()->routeIs('businesses.*', 'business.show')],
     ];
+    // R-76: the Earn entry shows only while at least one Earn part is open.
+    if ($places !== [] && app(\App\Services\Earn\EarnFeatures::class)->anyOpen()) {
+        $places[] = ['label' => 'Earn', 'href' => route('earn'), 'current' => request()->routeIs('earn*')];
+    }
 
     if (auth()->check()) {
         // A signed-in visitor on a public page: one way back into the app.
