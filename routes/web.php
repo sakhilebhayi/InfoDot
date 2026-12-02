@@ -29,6 +29,7 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CspReportController;
+use App\Http\Controllers\Earn\CopyAndChallengeController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PackReviewController;
 use App\Http\Controllers\Earn\PartnerController;
@@ -126,6 +127,10 @@ Route::get('/earn/packs/{pack:slug}', [EarnController::class, 'pack'])->middlewa
 Route::get('/earn/sell-what-you-know', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
 Route::get('/earn/partners', [PartnerController::class, 'index'])->middleware('throttle:60,1,earn.partners')->name('earn.partners');
 Route::get('/p/{code}', [PartnerController::class, 'link'])->where('code', '[A-Za-z0-9]{4,16}')->middleware('throttle:60,1,earn.partner-link')->name('earn.partner.link');
+// R-76 P5: published business models and the 30-day challenge page (both readable signed out).
+Route::get('/earn/models', [CopyAndChallengeController::class, 'models'])->middleware('throttle:60,1,earn.models')->name('earn.models');
+Route::get('/earn/models/{model}', [CopyAndChallengeController::class, 'model'])->whereNumber('model')->middleware('throttle:60,1,earn.models')->name('earn.model');
+Route::get('/earn/challenge', [CopyAndChallengeController::class, 'challenge'])->middleware('throttle:60,1,earn.challenge')->name('earn.challenge');
 // R-76 P1: the gig board. Anyone may browse open gigs; applying asks for a sign-in. 404 until the `gigs` feature is open.
 Route::get('/gigs', [GigsController::class, 'index'])->middleware('throttle:120,1,gigs.index')->name('gigs.index');
 Route::get('/gigs/{gig}', [GigsController::class, 'show'])->whereUuid('gig')->middleware('throttle:120,1,gigs.show')->name('gigs.show');
@@ -580,6 +585,16 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/earn/partners/payout-account', [PartnerController::class, 'savePayout'])->middleware('throttle:5,1,earn.partners.payout')->name('earn.partners.payout-account');
     Route::post('/earn/partners/payout', [PartnerController::class, 'payout'])->middleware('throttle:5,1,earn.partners.payout')->name('earn.partners.payout');
     Route::post('/business/{team:uuid}/partner', [PartnerController::class, 'claim'])->middleware('throttle:10,1,earn.partners.claim')->name('earn.partners.claim');
+    // R-76 P5: starting a business like a published model, a business sharing its own, the review queue, and the challenge.
+    Route::post('/earn/models/{model}/copy', [CopyAndChallengeController::class, 'copy'])->whereNumber('model')->middleware('throttle:10,1,earn.models.copy')->name('earn.model.copy');
+    Route::get('/business/{team:uuid}/model', [CopyAndChallengeController::class, 'share'])->name('earn.share');
+    Route::post('/business/{team:uuid}/model', [CopyAndChallengeController::class, 'submit'])->middleware('throttle:10,1,earn.share')->name('earn.share.submit');
+    Route::post('/business/{team:uuid}/model/withdraw', [CopyAndChallengeController::class, 'withdrawModel'])->middleware('throttle:10,1,earn.share')->name('earn.share.withdraw');
+    Route::get('/moderation/models', [CopyAndChallengeController::class, 'reviewQueue'])->name('earn.models.review');
+    Route::post('/moderation/models/{model}/publish', [CopyAndChallengeController::class, 'publish'])->whereNumber('model')->middleware('throttle:30,1,earn.review')->name('earn.models.publish');
+    Route::post('/earn/challenge', [CopyAndChallengeController::class, 'start'])->middleware('throttle:10,1,earn.challenge.start')->name('earn.challenge.start');
+    Route::post('/earn/challenge/tick', [CopyAndChallengeController::class, 'tick'])->middleware('throttle:60,1,earn.challenge.tick')->name('earn.challenge.tick');
+    Route::post('/earn/challenge/leave', [CopyAndChallengeController::class, 'leave'])->middleware('throttle:10,1,earn.challenge.start')->name('earn.challenge.leave');
     // R-76 P3: starter kits.
     Route::get('/earn/packs/{pack:slug}/kit', [StarterKitController::class, 'show'])->name('earn.kit');
     Route::post('/earn/packs/{pack:slug}/kit', [StarterKitController::class, 'store'])->middleware('throttle:5,1,earn.kit')->name('earn.kit.store');

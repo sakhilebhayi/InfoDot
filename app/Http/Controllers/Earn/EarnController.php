@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Earn;
 
 use App\Http\Controllers\Controller;
+use App\Models\BusinessModelCopy;
 use App\Models\BusinessPack;
 use App\Models\BusinessPackRating;
 use App\Models\BusinessPackSuggestion;
+use App\Models\ChallengeEnrolment;
 use App\Models\IdeaFinderResult;
 use App\Models\PartnerCommission;
 use App\Models\PartnerProfile;
@@ -28,7 +30,7 @@ class EarnController extends Controller
 
     public function index(Request $request): View
     {
-        $open = array_filter([EarnFeatures::IDEA_FINDER, EarnFeatures::PACKS, EarnFeatures::GIGS, 'sell_what_you_know', 'partners'], fn (string $k) => $this->features->available($k));
+        $open = array_filter([EarnFeatures::IDEA_FINDER, EarnFeatures::PACKS, EarnFeatures::GIGS, 'sell_what_you_know', 'partners', 'copy_a_business', 'first_income_challenge'], fn (string $k) => $this->features->available($k));
         abort_if($open === [], 404);
         $user = $request->user();
 
@@ -147,6 +149,8 @@ class EarnController extends Controller
             'starter_kits' => StarterKit::with('team:id,name')->where('user_id', $user->getKey())->get()->map(fn ($k) => ['pack' => $k->pack_slug, 'business' => $k->team?->name, 'steps_ticked' => $k->ticked, 'created_at' => $k->created_at?->toIso8601String()])->all(),
             'partner' => PartnerProfile::where('user_id', $user->getKey())->first(['code', 'adult_confirmed_at', 'terms_version', 'terms_accepted_at', 'payout_last4'])?->toArray(),
             'partner_commissions' => PartnerCommission::where('partner_user_id', $user->getKey())->get(['payment_minor', 'commission_minor', 'status', 'hold_until', 'paid_at'])->toArray(),
+            'challenge' => ChallengeEnrolment::where('user_id', $user->getKey())->first(['started_on', 'done', 'content_consent', 'first_income_at'])?->toArray(),
+            'business_models_started' => BusinessModelCopy::where('user_id', $user->getKey())->get(['business_model_id', 'town', 'created_at'])->toArray(),
             'pack_suggestions' => BusinessPackSuggestion::where('user_id', $user->getKey())->get(['business_pack_id', 'suggestion', 'status', 'created_at'])->toArray(),
         ];
 
