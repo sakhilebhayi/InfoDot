@@ -156,8 +156,10 @@ class SelfHostedAssetsTest extends TestCase
         foreach (['Archivo', 'Big Shoulders', 'Inter', 'Manrope', 'font-weight: 650'] as $gone) {
             $this->assertStringNotContainsString($gone, preg_replace('#/\*.*?\*/#s', '', $css), 'infodot.css still names '.$gone);
         }
-        $this->assertStringNotContainsString('Inter', (string) file_get_contents(base_path('tailwind.config.js')));
-        $this->assertStringContainsString('dot-ui/tailwind/tailwind-preset.cjs', (string) file_get_contents(base_path('tailwind.config.js')));
+        // Tailwind 4 has no JS config: the type scale comes from the shared dot-ui theme file imported by the stylesheet entry.
+        $entry = (string) file_get_contents(resource_path('css/app.css'));
+        $this->assertStringContainsString('dot-ui/tailwind/tailwind-theme.css', $entry);
+        $this->assertStringNotContainsString('Inter', (string) file_get_contents(base_path('dot-ui/tailwind/tailwind-theme.css')));
         $package = (string) file_get_contents(base_path('package.json'));
         $this->assertStringNotContainsString('fontsource', $package);
 
