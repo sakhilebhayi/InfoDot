@@ -30,6 +30,7 @@ class BusinessPack extends Model
 
     /** The editable words of a pack, in the order a reader meets them. */
     public const SECTIONS = [
+        'steps' => 'Step by step',
         'who_buys' => 'Who buys it',
         'price_note' => 'What people charge',
         'needs' => 'What you need',
@@ -37,6 +38,7 @@ class BusinessPack extends Model
         'templates' => 'Templates',
         'legal_tax' => 'Legal and tax',
         'first_1000' => 'Your first R1 000',
+        'sources' => 'Sources and further reading',
     ];
 
     protected $guarded = [];

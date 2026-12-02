@@ -16,9 +16,12 @@
 
     <div class="ix-prose--ledger ix-earn__pack">
         @foreach (\App\Models\BusinessPack::SECTIONS as $field => $heading)
+            @continue(trim((string) $pack->getAttribute($field)) === '')
             <h2 id="sec-{{ $field }}">{{ $heading }}</h2>
             <div>
-                @if (count($pack->lines($field)) > 1)
+                @if ($field === 'steps')
+                    <ol>@foreach ($pack->lines($field) as $line)<li>{{ $line }}</li>@endforeach</ol>
+                @elseif (count($pack->lines($field)) > 1)
                     <ul>@foreach ($pack->lines($field) as $line)<li>{{ $line }}</li>@endforeach</ul>
                 @else
                     <p>{{ $pack->getAttribute($field) }}</p>
