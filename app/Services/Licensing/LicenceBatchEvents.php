@@ -6,6 +6,7 @@ use App\Models\LicenceBatch;
 use App\Models\PlatformPaymentConfirmation;
 use App\Models\Team;
 use App\Services\Demo\DemoRegistry;
+use App\Services\Earn\PartnerProgramme;
 use App\Services\Platforms\PaymentEventRefused;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -98,6 +99,9 @@ class LicenceBatchEvents
             $batch->forceFill($change['set'] + ['last_event_at' => $occurred, 'payment_ref' => mb_substr((string) $body['paystack_reference'], 0, 120)])->save();
             $this->ledger->record($team, null, $change['audit'], $batch->uuid, $change['details'] + ['event_id' => $eventId, 'quantity' => $batch->quantity]);
             $this->lifecycle->rebalance($team->refresh(), $change['immediate'] ?? false);
+
+            // R-76 P4: a Dot partner earns their share of a paid licence payment of a business they set up (and loses it on a refund).
+            app(PartnerProgramme::class)->onLicenceEvent($type, $team, $batch, (int) ($body['amount_minor'] ?? 0), $eventId);
 
             return self::APPLIED;
         });

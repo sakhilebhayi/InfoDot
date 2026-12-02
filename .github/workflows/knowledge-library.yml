@@ -17,13 +17,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: status (validate and list, writes nothing) | publish
+        description: status (validate and list, writes nothing) | publish | consolidate-dry (list what would move from the old account) | consolidate (move it, verify info@, delete the old account)
         required: true
         default: status
         type: choice
-        options: [status, publish]
+        options: [status, publish, consolidate-dry, consolidate]
       confirm:
-        description: 'publish changes the live site: type "publish" to confirm'
+        description: 'publish and consolidate change the live site: type the mode (publish or consolidate) to confirm'
         required: false
         default: ''
 
@@ -46,9 +46,12 @@ jobs:
           MODE: ${{ inputs.mode }}
           CONFIRM: ${{ inputs.confirm }}
         run: |
-          case "$MODE" in status|publish) ;; *) echo "::error::unknown mode"; exit 1 ;; esac
+          case "$MODE" in status|publish|consolidate-dry|consolidate) ;; *) echo "::error::unknown mode"; exit 1 ;; esac
           if [ "$MODE" = publish ] && [ "$CONFIRM" != publish ]; then
             echo '::error::publish needs confirm=publish'; exit 1
+          fi
+          if [ "$MODE" = consolidate ] && [ "$CONFIRM" != consolidate ]; then
+            echo '::error::consolidate needs confirm=consolidate'; exit 1
           fi
 
       - uses: actions/checkout@v4
@@ -99,6 +102,8 @@ jobs:
           case "$MODE" in
             status)  "$PHP_BIN" artisan knowledge:seed --dry --no-interaction ;;
             publish) "$PHP_BIN" artisan knowledge:seed --no-interaction ;;
+            consolidate-dry) "$PHP_BIN" artisan knowledge:consolidate-account --dry --no-interaction ;;
+            consolidate) "$PHP_BIN" artisan knowledge:consolidate-account --no-interaction ;;
             *) echo "unknown mode"; exit 2 ;;
           esac
           RC=$?

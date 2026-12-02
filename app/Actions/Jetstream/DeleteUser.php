@@ -7,6 +7,7 @@ use App\Services\Notifications\AccountMail;
 use App\Services\Participation\ParticipationClient;
 use App\Services\Points\RewardOutbox;
 use App\Services\Privacy\BookingDataEraser;
+use App\Services\Privacy\GigDataEraser;
 use App\Services\Privacy\SeminarDataEraser;
 use App\Services\Sso\BackchannelLogoutService;
 use Illuminate\Support\Collection;
@@ -70,6 +71,7 @@ class DeleteUser implements DeletesUsers
             app(SeminarDataEraser::class)->erase($user);
             app(BookingDataEraser::class)->erase($user);
             $this->closePointsAccount($user);
+            app(GigDataEraser::class)->erase($user);
             $this->deleteTeams($user);
             $user->deleteProfilePhoto();
             $user->tokens->each->delete();
@@ -113,6 +115,11 @@ class DeleteUser implements DeletesUsers
 
         if ($businesses->isNotEmpty()) {
             throw ValidationException::withMessages(['account' => self::refusal($businesses)]);
+        }
+
+        // R-76: a payment held for a gig must reach the right person before the account goes.
+        if ($why = app(GigDataEraser::class)->whyNot($user)) {
+            throw ValidationException::withMessages(['account' => $why]);
         }
     }
 

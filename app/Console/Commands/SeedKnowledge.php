@@ -71,6 +71,11 @@ class SeedKnowledge extends Command
             $this->line(sprintf('%-40s %s', $entry['key'], $outcome));
         }
 
+        $madePublic = $seeder->publiciseAll($official);
+        if ($madePublic > 0) {
+            $this->line(sprintf('%d other solution(s) of this account were not public and are now.', $madePublic));
+        }
+
         $this->info(sprintf('%d entries processed as %s (#%d), %d skipped.', count($entries), $official->name, $official->id, $skipped));
 
         return self::SUCCESS;

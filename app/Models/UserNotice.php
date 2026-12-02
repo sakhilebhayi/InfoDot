@@ -132,6 +132,36 @@ class UserNotice extends Model
 
     public const BOOKING_REMINDER = 'booking_reminder';
 
+    /** R-76 P1, the gig board: one kind per thing that happened to a gig; the gig is the subject. */
+    public const GIG_APPLICATION = 'gig_application';
+
+    public const GIG_CHOSEN = 'gig_chosen';
+
+    public const GIG_PAID = 'gig_paid';
+
+    public const GIG_DELIVERED = 'gig_delivered';
+
+    public const GIG_CHANGES = 'gig_changes';
+
+    public const GIG_COMPLETED = 'gig_completed';
+
+    public const GIG_PAID_OUT = 'gig_paid_out';
+
+    public const GIG_PAYOUT_FAILED = 'gig_payout_failed';
+
+    public const GIG_DISPUTED = 'gig_disputed';
+
+    public const GIG_DISPUTE_DECIDED = 'gig_dispute_decided';
+
+    public const GIG_CANCELLED = 'gig_cancelled';
+
+    public const GIG_QUEUE = 'gig_queue';
+
+    public const GIG_KINDS = [
+        self::GIG_APPLICATION, self::GIG_CHOSEN, self::GIG_PAID, self::GIG_DELIVERED, self::GIG_CHANGES, self::GIG_COMPLETED, self::GIG_PAID_OUT,
+        self::GIG_PAYOUT_FAILED, self::GIG_DISPUTED, self::GIG_DISPUTE_DECIDED, self::GIG_CANCELLED, self::GIG_QUEUE,
+    ];
+
     public const BOOKING_KINDS = [
         self::BOOKING_RECEIVED, self::BOOKING_SUBMITTED, self::BOOKING_CONFIRMED, self::BOOKING_REJECTED, self::BOOKING_CANCELLED, self::BOOKING_RESCHEDULED,
         self::BOOKING_RESCHEDULE_REQUESTED, self::BOOKING_RESCHEDULE_DECLINED, self::BOOKING_EXPIRED, self::BOOKING_REMINDER,
@@ -151,6 +181,7 @@ class UserNotice extends Model
         self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP,
         self::PLATFORM_ENTITLEMENT, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
+        ...self::GIG_KINDS,
     ];
 
     public const KINDS = [
@@ -166,6 +197,7 @@ class UserNotice extends Model
         self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP,
         self::PLATFORM_ENTITLEMENT, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
+        ...self::GIG_KINDS,
     ];
 
     /**
@@ -178,6 +210,7 @@ class UserNotice extends Model
         'invitations' => 'Invitations',
         'business' => 'Business workspace',
         'bookings' => 'Bookings and appointments',
+        'gigs' => 'Gigs',
         'knowledge' => 'Questions and solutions',
         'seminars' => 'Seminars',
         'platforms' => 'Platforms',
@@ -190,6 +223,7 @@ class UserNotice extends Model
             in_array($kind, [self::IDENTITY_CONFLICT, self::IDENTITY_ALERT], true) => 'security',
             $kind === self::TEAM_INVITATION => 'invitations',
             in_array($kind, self::BOOKING_KINDS, true) => 'bookings',
+            in_array($kind, self::GIG_KINDS, true) => 'gigs',
             in_array($kind, [self::PLATFORM_ENTITLEMENT], true) => 'platforms',
             str_starts_with($kind, 'seminar_') => 'seminars',
             in_array($kind, [self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED, self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP], true) => 'business',
