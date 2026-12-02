@@ -67,7 +67,7 @@ class ConsolidateOfficialAccount extends Command
 
         $fromTeams = Team::where('user_id', $from->id)->where('personal_team', true)->pluck('id')->all();
 
-        $toTeamId = $to?->current_team_id ?? ($to ? Team::where('user_id', $to->id)->where('personal_team', true)->value('id') : null);
+        $toTeamId = $this->teamIdOf($to);
 
         $userRefs = $this->references('users', 'id', $from->id);
         $teamRefs = $fromTeams === [] ? [] : $this->references('teams', 'id', $fromTeams);
@@ -129,6 +129,15 @@ class ConsolidateOfficialAccount extends Command
         $this->info('Done. '.$fromEmail.' is gone; everything it held is on '.$toEmail.', which is verified.');
 
         return self::SUCCESS;
+    }
+
+    private function teamIdOf(?User $user): ?int
+    {
+        if ($user === null) {
+            return null;
+        }
+
+        return $user->current_team_id ?? Team::where('user_id', $user->id)->where('personal_team', true)->value('id');
     }
 
     private function ensureOfficial(KnowledgeSeeder $seeder, bool $dry): string
