@@ -9,6 +9,7 @@
         </figure>
 
         <h2>Why it exists</h2>
+        <p class="pg-promise"><strong>Business is hard enough. Getting the support you need shouldn't be.</strong> We can't make running a business easy. We can make the help easier to reach.</p>
         <p>A growing business has a sales system, an accounting package, a stock sheet, a job board and a few WhatsApp groups. Each holds a slice of the truth, and what the business has learned lives in people's heads. The people who have to decide are never quite sure the figure is current, or that anyone has solved the same problem before. InfoDot is where a business, and the businesses around it, write down what they know so the next person does not start from nothing.</p>
         <p>None of this is a lack of ambition. It is a lack of access: to knowledge, to the right tools and to the people who could help. InfoDot exists to close that gap, and to put what you learn and what you do within reach of the same account.</p>
 
@@ -26,7 +27,7 @@
         <p>What members have in common is that they would rather not work it all out alone. They share what they learn, keep their tools connected and reach out to other businesses, so the business keeps moving even when one person is away.</p>
 
         <h2>Where things stand</h2>
-        <p>Today you can ask a question, answer one, write a solution as steps, have a moderator verify it, and find it again by topic or reference. A business can have a page in the directory, receive messages in its inbox, and take appointment bookings or requests. One account opens the Dot platforms your business can use, grouped by what you want to get done. Which ones you can open depends on your business and how access is arranged. We describe what is there now, not what is planned.</p>
+        <p>Today you can ask a question, answer one, write a solution as steps, have a moderator verify it, and find it again by topic or reference. A business can have a page in the directory, receive messages in its inbox, and take appointment bookings or requests. One account opens the Dot platforms your business can use, grouped by what you want to get done. Which ones you can open depends on your business and how access is arranged; to ask what yours can open, <a href="{{ route('contact') }}">use the contact form</a>. We describe what is there now, not what is planned.</p>
 
         <h2>How it is run</h2>
         <ul>

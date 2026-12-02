@@ -6,17 +6,23 @@ use App\Http\Controllers\Controller;
 use App\Models\PlatformCatalogue;
 use App\Models\PlatformFeature;
 use App\Models\Team;
+use App\Models\User;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\Input;
 use App\Support\PlatformSecret;
+use App\Support\TeamRoles;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 /**
  * Lets a Dot platform ask what a company holds (R-50): on its own sign-in path ("is this company still entitled to
  * me?") and for Dot.Analytics' "Your business platforms". Server to server, proved by the calling platform's own
- * secret, exactly as the code redemption is. The answer is about the company only: no person, no price, no plan.
+ * secret, exactly as the code redemption is. The answer is about the company: no price, no plan. One question about a
+ * person may be added: `member={their uuid}` asks whether that person is still in the company and in what role, so a
+ * platform's own copy of the membership follows InfoDot after a central sign-in (Dot.Sheet R-1). The answer is
+ * `member: {role}` (the same role value the code redemption gives) or `member: null`; nothing else about the person.
  */
 class CompanyPlatformsController extends Controller
 {
@@ -30,6 +36,11 @@ class CompanyPlatformsController extends Controller
 
         if (! PlatformSecret::live($caller)) {
             return $this->refuse($caller, 'platform not registered or not live');
+        }
+
+        $member = $request->query('member');
+        if ($member !== null && (! is_string($member) || ! Str::isUuid($member))) {
+            return response()->json(['error' => 'invalid_request'], 422);
         }
 
         $team = Team::where('uuid', $uuid)->first();
@@ -64,7 +75,24 @@ class CompanyPlatformsController extends Controller
             'platform' => $caller,
             'company' => ['uuid' => $team->uuid, 'personal' => (bool) $team->personal_team],
             'platforms' => $platforms,
+            ...($member !== null ? ['member' => $this->membership($team, $member)] : []),
         ]);
+    }
+
+    /**
+     * The person's role in the company, or null when they are not in it (no such person, suspended, or not a member).
+     *
+     * @return array{role: string}|null
+     */
+    private function membership(Team $team, string $personUuid): ?array
+    {
+        $person = User::where('uuid', $personUuid)->first();
+
+        if ($person === null || $person->isSuspended() || ! $person->belongsToTeam($team)) {
+            return null;
+        }
+
+        return ['role' => TeamRoles::payload($person->ownsTeam($team) ? 'owner' : ($person->teamRole($team)?->key))['role']];
     }
 
     private function refuse(string $platform, string $reason, int $status = 403): JsonResponse
