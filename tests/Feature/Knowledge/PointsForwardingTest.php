@@ -8,6 +8,7 @@ use App\Models\Topic;
 use App\Models\User;
 use App\Services\Knowledge\AnswerService;
 use App\Services\Points\PointsClient;
+use App\Services\Points\PointsRequestSigner;
 use App\Services\Points\RewardOutbox;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
@@ -125,7 +126,8 @@ class PointsForwardingTest extends TestCase
 
         Http::assertSent(function (Request $request) {
             $timestamp = $request->header('X-InfoDot-Timestamp')[0];
-            $expected = 'sha256='.hash_hmac('sha256', $timestamp.'.'.$request->body(), self::SECRET);
+            $canonical = PointsRequestSigner::canonical($timestamp, $request->header('X-InfoDot-Nonce')[0] ?? '', 'POST', '/api/ingest/contributions', [], $request->body());
+            $expected = 'sha256='.hash_hmac('sha256', $canonical, self::SECRET);
 
             return $request->url() === 'https://dopemine.test/api/ingest/contributions'
                 && hash_equals($expected, $request->header('X-InfoDot-Signature')[0])
