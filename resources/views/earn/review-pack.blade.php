@@ -15,7 +15,7 @@
             <div class="ix-field"><label class="ix-label" for="title">Title</label><input class="ix-input" id="title" name="title" maxlength="120" value="{{ old('title', $pack->title) }}" required></div>
             <div class="ix-field"><label class="ix-label" for="offer">The offer in one sentence</label><textarea class="ix-textarea" id="offer" name="offer" rows="2" maxlength="400" required>{{ old('offer', $pack->offer) }}</textarea></div>
             @foreach (\App\Models\BusinessPack::SECTIONS as $field => $heading)
-                <div class="ix-field"><label class="ix-label" for="{{ $field }}">{{ $heading }}</label><textarea class="ix-textarea" id="{{ $field }}" name="{{ $field }}" rows="5" maxlength="5000" required>{{ old($field, $pack->getAttribute($field)) }}</textarea><p class="ix-hint">One point per line.</p></div>
+                <div class="ix-field"><label class="ix-label" for="{{ $field }}">{{ $heading }}</label><textarea class="ix-textarea" id="{{ $field }}" name="{{ $field }}" rows="5" maxlength="5000" @required(! in_array($field, ['steps', 'sources'], true))>{{ old($field, $pack->getAttribute($field)) }}</textarea><p class="ix-hint">One point per line.</p></div>
             @endforeach
             <div class="ix-actions"><button class="ix-btn" type="submit">Save changes</button></div>
             <p class="ix-hint">Saving a change to a published pack takes it back to review until it is published again.</p>

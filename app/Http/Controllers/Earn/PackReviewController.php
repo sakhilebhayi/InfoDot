@@ -45,7 +45,8 @@ class PackReviewController extends Controller
         $rules = ['title' => ['required', 'string', 'max:120'], 'offer' => ['required', 'string', 'max:400']];
 
         foreach (array_keys(BusinessPack::SECTIONS) as $section) {
-            $rules[$section] = ['required', 'string', 'max:5000'];
+            // The step-by-step path and the sources are optional: the first ten packs have neither.
+            $rules[$section] = [in_array($section, ['steps', 'sources'], true) ? 'nullable' : 'required', 'string', 'max:5000'];
         }
 
         $this->review->edit($reviewer, $pack, $request->validate($rules));

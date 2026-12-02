@@ -184,10 +184,11 @@ class PartnersAndSellTest extends TestCase
         $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Reach the level to charge')->assertSee('not a promise of income');
     }
 
-    public function test_all_ten_packs_are_drafted_and_none_promises_income(): void
+    public function test_every_pack_is_drafted_in_review_in_tests_and_none_promises_income(): void
     {
-        $this->assertSame(10, BusinessPack::count());
-        $this->assertSame(10, BusinessPack::where('status', 'in_review')->count());
+        // Ten from the first two batches and nine from the third (the migrations load them as drafts; only the live site publishes them).
+        $this->assertSame(19, BusinessPack::count());
+        $this->assertSame(19, BusinessPack::where('status', 'in_review')->count());
         foreach (BusinessPack::all() as $pack) {
             $this->assertStringContainsString('SARS', $pack->legal_tax, $pack->slug);
             $this->assertStringNotContainsString('guarantee', strtolower($pack->offer.$pack->price_note.$pack->first_1000), $pack->slug);
