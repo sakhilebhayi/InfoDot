@@ -21,7 +21,7 @@
         .ixa-stamp { font-family: var(--ix-font); font-size: var(--dot-text-caption-size); color: var(--ix-text-3); }
         .ixa-verdict { min-width: 0; }
         .ixa-verdict b { display: block; }
-        .ixa-verdict span { display: block; margin-top: 2px; font-weight: 400; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); }
+        .ixa-verdict span { display: block; margin-top: 2px; font-weight: 400; font-size: var(--dot-text-body-sm-size); }
         .ixa-stat-sub { display: block; margin-top: 2px; font-family: var(--ix-font); font-size: var(--dot-text-caption-size); color: var(--ix-text-2); }
         .ixa-stat-sub small { display: block; font-size: var(--dot-text-caption-size); color: var(--ix-text-3); }
         .ixa-trend { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }

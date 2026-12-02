@@ -11,7 +11,8 @@ import Alpine from 'alpinejs';
 
 // The site logo, platform logos and landing photographs are emitted into the build (public/build is the one folder every host serves from),
 // so Blade can reach them with Vite::asset().
-import.meta.glob(['../img/platforms/*.png', '../img/apps/*.png', '../img/landing/*.jpg', '../img/pages/*.jpg', '../img/pages/*.webp', '../img/auth/*.jpg', '../img/landing/platforms/*.png', '../img/arrow-mask.png', '../img/brand/logo_white.png', '../img/brand/logo_dark.png']);
+// Exported so the bundler keeps the glob: vite 8 drops a glob whose result nothing uses, and with it the images.
+export const emittedImages = import.meta.glob(['../img/platforms/*.png', '../img/apps/*.png', '../img/landing/*.jpg', '../img/pages/*.jpg', '../img/pages/*.webp', '../img/auth/*.jpg', '../img/landing/platforms/*.png', '../img/arrow-mask.png', '../img/brand/logo_white.png', '../img/brand/logo_dark.png']);
 
 // The Analytics trend chart. The charting library is large, so it is fetched only on a page that has a chart to draw.
 const trendChart = document.getElementById('activityChart');
