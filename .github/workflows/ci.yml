@@ -123,7 +123,7 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: php artisan key:generate
       - name: Run tests with coverage
-        run: php -d memory_limit=1G -d pcov.directory=app vendor/bin/phpunit --coverage-clover coverage.xml --coverage-text=coverage.txt --colors=never
+        run: php -d pcov.directory=app vendor/bin/phpunit --coverage-clover coverage.xml --coverage-text=coverage.txt --colors=never
       - name: Summarise
         run: |
           { echo '### Line coverage of app/'; echo; grep -m1 -E '^\s*Lines:' coverage.txt || tail -n 12 coverage.txt; } >> "$GITHUB_STEP_SUMMARY"
