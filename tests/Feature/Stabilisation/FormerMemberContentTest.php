@@ -28,6 +28,8 @@ class FormerMemberContentTest extends TestCase
         $author = $this->person('Leaver');
         $question = $this->question($author);
         app(DeletesUsers::class)->delete($author->fresh());
+        // Closing the account queues its own closure event; this test is about what reporting or approving sends afterwards.
+        DB::table('reward_outbox')->delete();
 
         $report = app(AnswerService::class)->report($question->fresh(), $this->person('Reporter'), 'spam');
 
@@ -41,6 +43,8 @@ class FormerMemberContentTest extends TestCase
         $author = $this->person('Leaver');
         $question = $this->question($author);
         app(DeletesUsers::class)->delete($author->fresh());
+        // Closing the account queues its own closure event; this test is about what reporting or approving sends afterwards.
+        DB::table('reward_outbox')->delete();
 
         $this->assertTrue(app(ModerationService::class)->approve($question->fresh(), $this->moderator()));
 
