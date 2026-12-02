@@ -90,6 +90,103 @@ return [
     ],
 
     /* "What does your business need help with?": every need points at platforms whose catalogue capabilities cover it. */
+    /*
+     * R-73: the homepage's "imagine what your business could become" journey. Each stage says what a business is trying to do, what
+     * InfoDot itself does there (only features that work today, linked to a page a visitor can open, or to sign-up when the feature
+     * needs an account), and which platforms belong to it. Platform facts are not restated: names, problems, what each does, its value
+     * and any limit come from the 'tools' entries below and the catalogue, and a platform appears only when BusinessTools::shown() allows.
+     */
+    // R-74 (owner brief 2026-11-26): five journeys. Start begins with InfoDot itself; Manage, Connect and Special Platforms
+    // follow the owner's exact lists and order; Grow holds every other live platform. A platform shows only when
+    // BusinessTools::shown() allows it (live, public, catalogued, with its logo and screen), so nothing unfinished is promoted.
+    'journey' => [
+        'start' => [
+            'title' => 'Start',
+            'line' => 'Build your business. Begin with InfoDot: answers, researched steps, resources and the people and tools around you.',
+            // R-75 add-on: how this stage should feel, one sentence under the line.
+            'feel' => "You don't need everything figured out before you begin.",
+            'infodot' => [
+                ['title' => 'Ask in plain words', 'body' => 'Describe what you are stuck on and hear from people who have been there. The answer that solved it is stamped, so the next person sees it first.', 'route' => 'solution_search_results'],
+                ['title' => 'Follow researched steps', 'body' => 'Solutions written as numbered steps, from sources that are named and dated: registering, tax, pricing, hiring your first person.', 'route' => 'solution_search_results'],
+            ],
+            'lead' => [
+                'name' => 'InfoDot',
+                'role' => 'Where your business starts',
+                'outcome' => 'Knowledge, resources and the whole ecosystem behind one account.',
+                'problem' => 'A new business has a hundred questions and no obvious place to ask them. Advice is scattered, and every tool needs its own account.',
+                'why' => 'InfoDot puts business knowledge, researched step-by-step solutions, a directory of businesses and a page of your own in one place, and the same account opens every Dot platform when you need it.',
+                'route' => 'register',
+                'route_params' => ['from' => 'start'],
+                'cta' => 'Start with InfoDot',
+            ],
+            'tools' => [],
+        ],
+        'manage' => [
+            'title' => 'Manage',
+            'line' => 'Run your business. Money, people, work and information, in tools that know about each other.',
+            // R-75 add-on: how this stage should feel, one sentence under the line.
+            'feel' => 'Fewer places to look, so the day-to-day feels more organised.',
+            'infodot' => [
+                ['title' => 'One sign-in for every tool', 'body' => 'Open the tools your business uses with your InfoDot account. Nobody keeps a separate password for each, and people leave the business in one step.', 'route' => 'business-tools'],
+            ],
+            'tools' => ['finance', 'hr', 'projects', 'files', 'tasks', 'docs', 'press', 'sheet'],
+        ],
+        'connect' => [
+            'title' => 'Connect',
+            'line' => 'Build relationships and visibility. Reach the people who matter, and keep in touch with them.',
+            // R-75 add-on: how this stage should feel, one sentence under the line.
+            'feel' => "The people you need are easier to find when they're in one place.",
+            'infodot' => [
+                ['title' => 'A page people can find', 'body' => 'Give your business a page with what you offer and where you work, listed in a directory people search by need and by place.', 'route' => 'businesses.index'],
+                ['title' => 'Messages and appointments', 'body' => 'Customers and other businesses message you from your page or ask for an appointment, and every reply lands in one inbox.', 'route' => 'businesses.index'],
+            ],
+            'tools' => ['pulse', 'engage', 'notify'],
+        ],
+        'grow' => [
+            'title' => 'Grow',
+            'line' => 'Develop and expand your business: know your numbers, take bookings, see what brings people to you and keep learning.',
+            // R-75 add-on: how this stage should feel, one sentence under the line.
+            'feel' => 'Progress one step at a time, with the numbers that matter in view.',
+            'infodot' => [
+                ['title' => 'Take bookings online', 'body' => 'Publish your appointment types and opening hours, and customers book a time straight from your business page.', 'route' => 'register'],
+                ['title' => 'See what brings people to you', 'body' => 'Your page’s insights show its views, the searches that found you and the enquiries that followed, day by day.', 'route' => 'register'],
+                ['title' => 'Learn and share at seminars', 'body' => 'Join seminars to learn from other businesses, or run one to share what you know.', 'route' => 'register'],
+                ['title' => 'Knowledge that adds up', 'body' => 'What your business learns is kept with your company and improved over time, with earlier versions kept, so the next person starts from the answer.', 'route' => 'register'],
+            ],
+            'tools' => ['analytics', 'forms'],
+        ],
+        'special' => [
+            'title' => 'Special Platforms',
+            'heading' => 'Not every opportunity starts with a business idea.',
+            'line' => 'Explore specialised platforms that open up different ways to earn, create, offer services, develop skills and make the most of your opportunities.',
+            // R-75 add-on: how this stage should feel, one sentence under the line.
+            'feel' => 'Ways to put your skills to work, without needing a business plan first.',
+            'note' => 'What you earn depends on you, your market and the platform’s own rules. Signing up is a start, not a promise of income, work or customers.',
+            'infodot' => [],
+            'tools' => ['mines', 'tutor', 'design', 'auction', 'emall', 'ehail', 'charts'],
+        ],
+        // R-76 (owner decision 2026-12-01): "Earn" is its own sixth journey, for people who want to earn and have no business idea yet.
+        // Each item names the InfoDot feature it needs (R-61 `infodot` feature rows); an item shows only while its feature is available, so
+        // the journey stays off the homepage until the owner opens the first of them.
+        'earn' => [
+            'title' => 'Earn',
+            'heading' => 'No business idea yet? Start by earning.',
+            'line' => 'Find an idea that fits what you already have, start from a reviewed business pack, or do small paid tasks for verified businesses.',
+            'feel' => 'A first step you can take this week, with nothing to pay to begin.',
+            'note' => 'Taking part is free. What you earn depends on the work you take and deliver; nothing here promises income, work or customers.',
+            'infodot' => [
+                ['title' => 'Find an idea that fits you', 'body' => 'Six questions about your skills, time and budget, and three to five small businesses you could start this week. No account needed.', 'route' => 'earn.finder', 'feature' => 'idea_finder'],
+                ['title' => 'Pick a ready-made business', 'body' => 'Reviewed packs with example prices, a first-customer script, templates and the legal and tax basics.', 'route' => 'earn.packs', 'feature' => 'business_packs'],
+                ['title' => 'Sell what you know', 'body' => 'Turn helpful answers into seminars and lessons: help first, host a free seminar, then charge once you have shown what you know.', 'route' => 'earn.sell', 'feature' => 'sell_what_you_know'],
+                ['title' => 'Become a Dot partner', 'body' => 'Help local businesses get set up on InfoDot and earn a share of their paid licences for a year. Never for sign-ups.', 'route' => 'earn.partners', 'feature' => 'partners'],
+                ['title' => 'Copy a business that works', 'body' => 'Verified businesses share how they started, by choice and with their own figures, so you can start the same where you live.', 'route' => 'earn.models', 'feature' => 'copy_a_business'],
+                ['title' => 'Take the 30-day challenge', 'body' => 'One small task a day, from choosing an idea to your first paid job. Free, at your own pace.', 'route' => 'earn.challenge', 'feature' => 'first_income_challenge'],
+                ['title' => 'Do a paid gig', 'body' => 'Verified businesses post small tasks: a flyer, social posts, a translation, data capture. The business pays first and the money is held until it accepts your work.', 'route' => 'gigs.index', 'feature' => 'gigs'],
+            ],
+            'tools' => [],
+        ],
+    ],
+
     'needs' => [
         ['label' => 'I want to understand my business performance', 'tools' => ['analytics', 'sheet']],
         ['label' => 'I need to manage my finances', 'tools' => ['finance', 'sheet']],
@@ -120,6 +217,7 @@ return [
             'why' => 'Dot.Charts runs a strategy against historical prices and reports the result with its drawdown and risk notes, so you can see how a rule would have behaved before you rely on it.',
             'growth' => 'For anyone who studies markets, a hunch becomes a tested rule that you can refine, and the saved results let you compare one version with the next.',
             'outcome' => 'Evidence before commitment.',
+            'opportunity' => 'Study the markets: test a trading rule against past prices before you put money behind it.',
             'note' => 'A backtest describes the past. It does not predict what will happen, and it is not financial advice.',
         ],
         'finance' => [
@@ -213,6 +311,7 @@ return [
             'why' => 'Dot.Design is a studio in the browser. Start from a brief or a template, pick a format, edit and export. Brand kits keep your colours, fonts and logos consistent, and designs carry versions, comments and review.',
             'growth' => 'A consistent look makes a small business easier to recognise, and staff can produce what they need without waiting for someone else.',
             'outcome' => 'A consistent brand. Made in-house.',
+            'opportunity' => 'Offer design work: posters, social posts and brand kits for clients, made in a studio in your browser.',
         ],
         'notify' => [
             'pillars' => ['manage'],
@@ -249,6 +348,7 @@ return [
             'why' => 'Dot.Emall is a multi-seller marketplace. A seller opens a storefront, lists products with variants and stock, and fulfils orders from a seller desk. Buyers search, check out with or without an account, and can follow orders, returns and refunds.',
             'growth' => 'You reach online buyers from the start, and the orders and sales ledger show you what sells.',
             'outcome' => 'A storefront from day one.',
+            'opportunity' => 'Sell products online from your own storefront, without building or paying for a shop first.',
         ],
         'auction' => [
             'pillars' => ['grow'],
@@ -258,6 +358,7 @@ return [
             'why' => 'On Dot.Auction a seller lists lots with a starting price, an optional reserve and a closing time, and buyers browse, watch and bid. The reserve is never shown to buyers, bids are kept in an append-only record, and the winner settles the sale after the auction closes.',
             'growth' => 'A timed sale brings bidders to your lots at a set time and leaves a clear record for both sides.',
             'outcome' => 'Competitive bidding. A clear record.',
+            'opportunity' => 'Sell items you own or source by timed auction, with a starting price, an optional reserve and every bid on record.',
         ],
         'mines' => [
             'pillars' => ['manage'],
@@ -267,6 +368,7 @@ return [
             'why' => 'Dot.Mines holds machines, positions and telemetry, fuel, maintenance, geofences and operators, and shows them on a live map. Other systems read the same records through an API.',
             'growth' => 'Current records let a fleet controller catch maintenance and fuel issues earlier and keep operators and their licences in order.',
             'outcome' => 'One current fleet record.',
+            'opportunity' => 'If you run or service a mining fleet, keep machines, fuel, maintenance and operators on one live record.',
         ],
         'ehail' => [
             'pillars' => ['manage', 'grow'],
@@ -276,6 +378,7 @@ return [
             'why' => 'On Dot.Ehail passengers request a ride and see the fare before booking, drivers receive ride offers one at a time, and the operator watches rides, drivers and incidents from an operations desk. Drivers need approved documents before they can go online.',
             'growth' => 'An operator can add drivers and vehicles without losing sight of safety, because verification and incidents are part of the same system.',
             'outcome' => 'Bookings, drivers and safety in one place.',
+            'opportunity' => 'Run a ride-hailing operation: take bookings, approve drivers and handle safety from one desk.',
             'note' => 'Fares need a routing service and a published tariff, which the operator sets up.',
         ],
         'tutor' => [
@@ -286,6 +389,7 @@ return [
             'why' => 'On Dot.Tutor learners search by subject and level, book lessons and attend them in an online classroom. Tutors publish their offerings, courses and resources. Guardians approve bookings and purchases for younger learners, and tutors are reviewed before they are listed.',
             'growth' => 'Learners find tutors they can check, and tutors run their teaching from one place, with courses and quizzes alongside lessons.',
             'outcome' => 'Learning that is easy to find and easy to run.',
+            'opportunity' => 'Teach what you know. Once you are reviewed, publish lessons and courses and take bookings from learners.',
         ],
     ],
 ];

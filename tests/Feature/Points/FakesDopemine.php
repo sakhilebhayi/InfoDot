@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Points;
 
+use App\Services\Points\PointsRequestSigner;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -89,6 +90,11 @@ trait FakesDopemine
 
         $this->assertMatchesRegularExpression('/\A\d{10}\z/', $timestamp);
         $this->assertEqualsWithDelta(time(), (int) $timestamp, 5);
-        $this->assertSame('sha256='.hash_hmac('sha256', $timestamp.'.'.$request->body(), self::SECRET), $signature);
+        $nonce = $request->header('X-InfoDot-Nonce')[0] ?? '';
+        $this->assertSame('2', $request->header('X-InfoDot-Signature-Version')[0] ?? null);
+        $this->assertMatchesRegularExpression('/\A[A-Za-z0-9_-]{16,64}\z/', $nonce);
+        parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+        $canonical = PointsRequestSigner::canonical($timestamp, $nonce, $request->method(), (string) parse_url($request->url(), PHP_URL_PATH), $query, $request->body());
+        $this->assertSame('sha256='.hash_hmac('sha256', $canonical, self::SECRET), $signature);
     }
 }

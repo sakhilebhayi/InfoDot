@@ -6,6 +6,7 @@ use App\Models\BusinessProfileEvent;
 use App\Models\Team;
 use App\Models\TeamProfile;
 use App\Models\User;
+use App\Services\Earn\PartnerProgramme;
 use App\Services\Growth\OnboardingEvents;
 use App\Support\Industry;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -78,6 +79,9 @@ class CreateTeam implements CreatesTeams
         if (filled($input['description'] ?? null)) {
             $events->record($user, 'profile_established', $team);
         }
+
+        // R-76 P4: a business set up through a Dot partner's link is linked to that partner (only while the partner programme is open).
+        app(PartnerProgramme::class)->attributeNewBusiness($team);
 
         return $this->created = $team;
     }

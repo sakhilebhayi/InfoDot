@@ -4,7 +4,7 @@
     "name": "motion"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BOVcplXe.css",
+    "file": "assets/app-BA8dlcpb.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -72,10 +72,6 @@
     "file": "assets/hr-BO-2lgM3.png",
     "src": "resources/img/apps/hr.png"
   },
-  "resources/img/apps/infodot.png": {
-    "file": "assets/infodot-Bgj5iiFj.png",
-    "src": "resources/img/apps/infodot.png"
-  },
   "resources/img/apps/memory.png": {
     "file": "assets/memory-DyWZLu4o.png",
     "src": "resources/img/apps/memory.png"
@@ -127,6 +123,10 @@
   "resources/img/auth/auth-start-here.jpg": {
     "file": "assets/auth-start-here-D4zObs-z.jpg",
     "src": "resources/img/auth/auth-start-here.jpg"
+  },
+  "resources/img/brand/logo_dark.png": {
+    "file": "assets/logo_dark-CXSd8Ol_.png",
+    "src": "resources/img/brand/logo_dark.png"
   },
   "resources/img/brand/logo_white.png": {
     "file": "assets/logo_white-C3-KiFFF.png",
@@ -196,10 +196,6 @@
     "file": "assets/hr-CUdojrnF.png",
     "src": "resources/img/landing/platforms/hr.png"
   },
-  "resources/img/landing/platforms/infodot.png": {
-    "file": "assets/infodot-abSzFYkd.png",
-    "src": "resources/img/landing/platforms/infodot.png"
-  },
   "resources/img/landing/platforms/memory.png": {
     "file": "assets/memory-Cp_QPlPx.png",
     "src": "resources/img/landing/platforms/memory.png"
@@ -264,17 +260,33 @@
     "file": "assets/jhb-city-1600-BLguxLno.jpg",
     "src": "resources/img/pages/jhb-city-1600.jpg"
   },
+  "resources/img/pages/jhb-city-1600.webp": {
+    "file": "assets/jhb-city-1600-DyGdT7no.webp",
+    "src": "resources/img/pages/jhb-city-1600.webp"
+  },
   "resources/img/pages/jhb-city-800.jpg": {
     "file": "assets/jhb-city-800-EefOTQB1.jpg",
     "src": "resources/img/pages/jhb-city-800.jpg"
+  },
+  "resources/img/pages/jhb-city-800.webp": {
+    "file": "assets/jhb-city-800-yUUfOtQi.webp",
+    "src": "resources/img/pages/jhb-city-800.webp"
   },
   "resources/img/pages/jhb-skyline-1920.jpg": {
     "file": "assets/jhb-skyline-1920-CMrK0gfF.jpg",
     "src": "resources/img/pages/jhb-skyline-1920.jpg"
   },
+  "resources/img/pages/jhb-skyline-1920.webp": {
+    "file": "assets/jhb-skyline-1920-C73dHRf3.webp",
+    "src": "resources/img/pages/jhb-skyline-1920.webp"
+  },
   "resources/img/pages/jhb-skyline-960.jpg": {
     "file": "assets/jhb-skyline-960-BUiVDxop.jpg",
     "src": "resources/img/pages/jhb-skyline-960.jpg"
+  },
+  "resources/img/pages/jhb-skyline-960.webp": {
+    "file": "assets/jhb-skyline-960-5CwfxfW2.webp",
+    "src": "resources/img/pages/jhb-skyline-960.webp"
   },
   "resources/img/pages/kalkbay-boats-800.jpg": {
     "file": "assets/kalkbay-boats-800-CVvZ-ML8.jpg",
@@ -325,7 +337,7 @@
     "src": "resources/img/platforms/files.png"
   },
   "resources/js/analytics-chart.js": {
-    "file": "assets/analytics-chart-DshRq_rj.js",
+    "file": "assets/analytics-chart-DW9E08FE.js",
     "name": "analytics-chart",
     "src": "resources/js/analytics-chart.js",
     "isDynamicEntry": true,
@@ -334,7 +346,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DceE0jUR.js",
+    "file": "assets/app-CTwTbzZ6.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -343,7 +355,7 @@
     ]
   },
   "resources/js/landing.js": {
-    "file": "assets/landing-BaEvjzAv.js",
+    "file": "assets/landing-Bd4nAipT.js",
     "name": "landing",
     "src": "resources/js/landing.js",
     "isEntry": true,
