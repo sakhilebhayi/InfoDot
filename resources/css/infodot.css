@@ -187,9 +187,11 @@ body.ix {
     caret-color: var(--ix-signal);
 }
 
-:where(.ix) a {
-    color: inherit;
-    text-decoration: none;
+@layer base {
+    :where(.ix) a {
+        color: inherit;
+        text-decoration: none;
+    }
 }
 
 .ix :focus-visible {
