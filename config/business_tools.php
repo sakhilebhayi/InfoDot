@@ -165,6 +165,26 @@ return [
             'infodot' => [],
             'tools' => ['mines', 'tutor', 'design', 'auction', 'emall', 'ehail', 'charts'],
         ],
+        // R-76 (owner decision 2026-12-01): "Earn" is its own sixth journey, for people who want to earn and have no business idea yet.
+        // Each item names the InfoDot feature it needs (R-61 `infodot` feature rows); an item shows only while its feature is available, so
+        // the journey stays off the homepage until the owner opens the first of them.
+        'earn' => [
+            'title' => 'Earn',
+            'heading' => 'No business idea yet? Start by earning.',
+            'line' => 'Find an idea that fits what you already have, start from a reviewed business pack, or do small paid tasks for verified businesses.',
+            'feel' => 'A first step you can take this week, with nothing to pay to begin.',
+            'note' => 'Taking part is free. What you earn depends on the work you take and deliver; nothing here promises income, work or customers.',
+            'infodot' => [
+                ['title' => 'Find an idea that fits you', 'body' => 'Six questions about your skills, time and budget, and three to five small businesses you could start this week. No account needed.', 'route' => 'earn.finder', 'feature' => 'idea_finder'],
+                ['title' => 'Pick a ready-made business', 'body' => 'Reviewed packs with example prices, a first-customer script, templates and the legal and tax basics.', 'route' => 'earn.packs', 'feature' => 'business_packs'],
+                ['title' => 'Sell what you know', 'body' => 'Turn helpful answers into seminars and lessons: help first, host a free seminar, then charge once you have shown what you know.', 'route' => 'earn.sell', 'feature' => 'sell_what_you_know'],
+                ['title' => 'Become a Dot partner', 'body' => 'Help local businesses get set up on InfoDot and earn a share of their paid licences for a year. Never for sign-ups.', 'route' => 'earn.partners', 'feature' => 'partners'],
+                ['title' => 'Copy a business that works', 'body' => 'Verified businesses share how they started, by choice and with their own figures, so you can start the same where you live.', 'route' => 'earn.models', 'feature' => 'copy_a_business'],
+                ['title' => 'Take the 30-day challenge', 'body' => 'One small task a day, from choosing an idea to your first paid job. Free, at your own pace.', 'route' => 'earn.challenge', 'feature' => 'first_income_challenge'],
+                ['title' => 'Do a paid gig', 'body' => 'Verified businesses post small tasks: a flyer, social posts, a translation, data capture. The business pays first and the money is held until it accepts your work.', 'route' => 'gigs.index', 'feature' => 'gigs'],
+            ],
+            'tools' => [],
+        ],
     ],
 
     'needs' => [

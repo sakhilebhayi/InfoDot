@@ -133,7 +133,7 @@ return [
     | sign-in sync stays as the backstop. Comma-separated in ECOSYSTEM_MEMBERSHIP_PLATFORMS.
     */
 
-    'membership_platforms' => array_values(array_filter(array_map('trim', explode(',', (string) env('ECOSYSTEM_MEMBERSHIP_PLATFORMS', 'files,docs'))))),
+    'membership_platforms' => array_values(array_filter(array_map('trim', explode(',', (string) env('ECOSYSTEM_MEMBERSHIP_PLATFORMS', 'files,docs,press'))))),
 
     /*
     |--------------------------------------------------------------------------

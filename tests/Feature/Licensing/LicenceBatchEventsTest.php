@@ -394,7 +394,7 @@ class LicenceBatchEventsTest extends LicenceTestCase
         $batch = $this->paid($team, 1);
         $one = $this->join($team);
 
-        $this->travel(31)->days();   // just past the paid month, no event from Finance
+        $this->travelTo($batch->period_end->copy()->addDay());   // just past the paid month (a month can be 31 days), no event from Finance
         $this->artisan('licence:sweep')->assertSuccessful();
 
         $this->assertSame('grace', $batch->fresh()->status);

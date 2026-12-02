@@ -48,7 +48,7 @@ return [
     | moderator and cannot verify its own entries — that stays with human moderators.
     */
     'official' => [
-        'email' => env('KNOWLEDGE_OFFICIAL_EMAIL', 'library@infodot.co.za'),
+        'email' => env('KNOWLEDGE_OFFICIAL_EMAIL', 'info@infodot.co.za'),
         'name' => env('KNOWLEDGE_OFFICIAL_NAME', 'InfoDot'),
     ],
 ];
