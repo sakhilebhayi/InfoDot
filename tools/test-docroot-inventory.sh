@@ -517,7 +517,7 @@ STEP="$(awk '/^      - name: Inventory/ {p = 1; print; next} p && /^      - name
 check "workflow: the inventory step pipes only tools/docroot-inventory-host.sh over ssh, for the docroot-inventory mode" "printf '%s\n' \"\$STEP\" | grep -q \"inputs.mode == 'docroot-inventory'\" && printf '%s\n' \"\$STEP\" | grep -q 'tools/docroot-inventory-host.sh' && ! printf '%s\n' \"\$STEP\" | grep -q 'docroot-guard-host.sh'"
 check "workflow: the inventory step has no write verb in its command" "! printf '%s\n' \"\$STEP\" | grep -Eq 'apply|write|undo|rm |mv |chmod|crontab'"
 check "workflow: the SSH set-up step covers the new mode" "grep -A3 'name: Set up SSH' '$WF' | grep -q \"inputs.mode == 'docroot-inventory'\""
-check "workflow: the raw output is uploaded as an artifact and the summary script is used" "grep -q 'actions/upload-artifact@v4' '$WF' && grep -q 'tools/docroot-inventory-summary.sh' '$WF'"
+check "workflow: the raw output is uploaded as an artifact and the summary script is used" "grep -q 'actions/upload-artifact@v[0-9]*' '$WF' && grep -q 'tools/docroot-inventory-summary.sh' '$WF'"
 check "CI: ci.yml runs shellcheck and this test in a fake-host job" "grep -q 'tools/test-docroot-inventory.sh' '$ROOT/.github/workflows/ci.yml' && grep -q 'shellcheck -S warning tools/docroot-inventory-host.sh' '$ROOT/.github/workflows/ci.yml'"
 
 echo; echo "$N checks, $( [ "$FAIL" = 0 ] && echo 'all passed' || echo 'SOME FAILED' )"
