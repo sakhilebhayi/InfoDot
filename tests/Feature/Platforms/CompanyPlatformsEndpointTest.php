@@ -249,4 +249,60 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
     {
         $this->read($this->company()->uuid)->assertOk()->assertJsonPath('contract', 2);
     }
+
+    // ---- member= : is this person still in the company? (Dot.Sheet R-1) --------------------------------------------
+
+    private function readMember(string $uuid, string $member, ?string $secret = self::FORMS)
+    {
+        return $this->withHeaders($secret === null ? [] : ['Authorization' => 'Bearer '.$secret])
+            ->getJson('/api/ecosystem/companies/'.$uuid.'/platforms?platform=forms&member='.$member);
+    }
+
+    public function test_without_the_question_the_answer_says_nothing_about_a_person(): void
+    {
+        $team = $this->company();
+
+        $this->assertArrayNotHasKey('member', $this->read($team->uuid)->assertOk()->json());
+    }
+
+    public function test_a_member_is_answered_with_their_role(): void
+    {
+        $team = $this->company();
+        $member = $this->memberOf($team, 'member');
+        $admin = $this->memberOf($team, 'admin');
+
+        $this->readMember($team->uuid, $member->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor']);
+        $this->readMember($team->uuid, $admin->uuid)->assertOk()->assertJsonPath('member', ['role' => 'admin']);
+        $this->readMember($team->uuid, $team->owner->uuid)->assertOk()->assertJsonPath('member', ['role' => 'owner']);
+    }
+
+    public function test_someone_not_in_the_company_is_answered_with_null(): void
+    {
+        $team = $this->company();
+        $removed = $this->memberOf($team, 'member');
+        $team->removeUser($removed);
+        $outsider = $this->person();
+
+        $this->readMember($team->uuid, $removed->uuid)->assertOk()->assertJsonPath('member', null);
+        $this->readMember($team->uuid, $outsider->uuid)->assertOk()->assertJsonPath('member', null);
+        $this->readMember($team->uuid, (string) Str::uuid())->assertOk()->assertJsonPath('member', null);
+    }
+
+    public function test_a_suspended_member_is_answered_with_null(): void
+    {
+        $team = $this->company();
+        $member = $this->memberOf($team, 'member', ['suspended_at' => now()]);
+
+        $this->readMember($team->uuid, $member->uuid)->assertOk()->assertJsonPath('member', null);
+    }
+
+    public function test_the_member_question_needs_the_platform_secret_and_a_uuid(): void
+    {
+        $team = $this->company();
+        $member = $this->memberOf($team, 'member');
+
+        $this->readMember($team->uuid, $member->uuid, null)->assertUnauthorized()->assertJsonMissingPath('member');
+        $this->readMember($team->uuid, $member->uuid, 'wrong')->assertUnauthorized();
+        $this->readMember($team->uuid, 'not-a-uuid')->assertUnprocessable()->assertJsonMissingPath('member');
+    }
 }

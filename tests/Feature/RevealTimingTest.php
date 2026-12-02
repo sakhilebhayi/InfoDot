@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -21,7 +22,7 @@ class RevealTimingTest extends TestCase
         ];
     }
 
-    /** @dataProvider scripts */
+    #[DataProvider('scripts')]
     public function test_one_shot_reveals_start_as_the_element_reaches_the_screen(string $path): void
     {
         $source = file_get_contents(base_path($path));

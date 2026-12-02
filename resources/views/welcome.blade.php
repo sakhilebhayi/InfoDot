@@ -1,27 +1,9 @@
 @php
-    // Every live platform that has a logo of its own, in the config's order. The files are the platforms' logos trimmed to their artwork, so they all fill their tile alike.
-    $platforms = collect(config('ecosystem.platforms', []))
-        // Only logos that carry the platform's name: the Dot.Agents mark has no wording, so it is left out of the wall.
-        ->reject(fn ($p, $key) => $key === 'agents')
-        ->filter(fn ($p, $key) => ($p['active'] ?? false) && ! ($p['internal'] ?? false) && $key !== 'infodot' && file_exists(resource_path('img/landing/platforms/'.$key.'.png')))
-        ->map(fn ($p, $key) => ['key' => $key, 'name' => $p['name'], 'logo' => \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$key.'.png')])->values();
-    // The tools, grouped by what a person wants to get done. Only platforms that are live, public and have their own logo appear;
-    // a group with none of its platforms live disappears. Which of them a given business may open is decided after sign-in.
-    $tool = $platforms->keyBy('key');
-    $groups = collect([
-        ['title' => 'Understand your business', 'keys' => ['analytics', 'charts', 'pulse']],
-        ['title' => 'Manage your money', 'keys' => ['finance']],
-        ['title' => 'Manage your people', 'keys' => ['hr']],
-        ['title' => 'Organise your work', 'keys' => ['projects', 'tasks']],
-        ['title' => 'Create and collaborate', 'keys' => ['design', 'docs', 'sheet', 'forms', 'press']],
-        ['title' => 'Manage information', 'keys' => ['files', 'memory']],
-        ['title' => 'Communicate and connect', 'keys' => ['notify', 'engage']],
-        ['title' => 'Access specialised solutions', 'keys' => ['mines', 'auction', 'ehail', 'emall', 'tutor']],
-    ])->map(fn ($g) => ['title' => $g['title'], 'tools' => collect($g['keys'])->map(fn ($k) => $tool->get($k))->filter()->values()])
-      ->filter(fn ($g) => $g['tools']->isNotEmpty())->values();
     $examples = ['How do I register a business?', 'How do I price my work?', 'How do I find customers?', 'How do I track my cash?', 'How do I hire my first person?'];
     $search = fn (string $words) => route('solution_search_results', ['search' => $words]);
     $tools = route('business-tools');
+    // R-73: the journey (Start, Manage, Connect, Grow), from the same verified data as the Business Tools page.
+    $journey = \App\Support\BusinessTools::journey();
     $first = auth()->check() ? \Illuminate\Support\Str::of(auth()->user()->name)->before(' ')->toString() : null;
     // The researched library: public solutions published by the official InfoDot account (R-14/R-23).
     // Real rows from the database — the section disappears entirely when none exist yet.
@@ -44,147 +26,199 @@
     {{-- 1. The hero says what InfoDot is and what to do next. The search stays. The picture side moves through three compositions; the words never move. --}}
     @include('partials.home-hero')
 
-    {{-- 2. The reality (R-67). The owner's own heading: provocative on purpose. The list and the turn below it stand with the
-         reader: ambition is not the problem, access is. No statistics; every line is a situation an owner will recognise. --}}
+    {{-- 2. The dream (R-73): the person behind the business. The hero's line is not repeated here; this section answers it, then meets
+         the reader wherever they are starting from, and hands over to what makes building hard. --}}
+    <section class="lp-split hp-who hp-dream" id="ambition" aria-labelledby="dream-title">
+        <figure class="lp-photo" data-reveal>
+            <div class="lp-photo__frame" data-parallax>
+                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-vegetables-1200.jpg') }}" width="1200" height="800" alt="A vegetable stall at a Cape Town market: tomatoes, avocados, fennel, radishes and herbs in boxes" loading="lazy" decoding="async">
+            </div>
+        </figure>
+        <div class="lp-split__body">
+            <h2 id="dream-title" class="hp-dream__title" data-reveal>Every business starts with someone who decided to try.</h2>
+            <p class="lp-lede" data-reveal>Maybe it began as an idea you kept coming back to. A skill people were already paying you for. The wish to work for yourself, or to build something your family can be proud of. However yours began, starting took courage, and what you are building deserves the room to become what you imagine.</p>
+            <h3 class="hp-dream__sub" data-reveal>Wherever you're starting from, there's a next step.</h3>
+            <ol class="hp-who__list" role="list" data-journey data-vertical>
+                <li data-stage><a href="{{ route('solution_search_results', ['topic' => 'starting-a-business']) }}"><strong>You have a business idea and don't know where to start</strong><span>Read the first steps other people wrote down.</span></a></li>
+                <li data-stage><a href="{{ $search('register') }}"><strong>You're starting your first business</strong><span>Registration, pricing and your first customers, in the words of people who did it.</span></a></li>
+                <li data-stage><a href="#ecosystem"><strong>You run a small business and want an affordable way to manage it</strong><span>Money, people, work and files in tools that connect.</span></a></li>
+                <li data-stage><a href="#ecosystem"><strong>Your business is growing and needs better tools and processes</strong><span>Add tools as your needs change, without starting again.</span></a></li>
+                <li data-stage><a href="{{ $tools }}"><strong>You lead an established organisation</strong><span>One sign-in across connected tools, and knowledge your teams keep.</span></a></li>
+                <li data-stage><a href="{{ route('solution_search_results') }}"><strong>You're not sure what you need yet</strong><span>Ask in plain words, or see what other businesses needed first.</span></a></li>
+            </ol>
+            <p class="hp-dream__turn" data-reveal>Ambition gets a business started. Keeping it moving, day after day, is the hard part.</p>
+        </div>
+    </section>
+
+    {{-- 3. The reality (R-73, replacing R-67's heading at the owner's request). It names what makes the work hard without calling anyone
+         incapable: even businesses that are doing well lose time to these. It ends by turning towards the support that follows. --}}
     <section class="hp-reality" aria-labelledby="reality-title">
         <div class="hp-reality__head">
-            <h2 id="reality-title" class="hp-reality__title" data-reveal>The truth is, most businesses don't really know what they're doing. <span class="hp-reality__turn">InfoDot is here to change that.</span></h2>
-            <p class="lp-lede" data-reveal>Nobody hands you a manual when you start a business. So most of us learn the expensive way, one decision at a time. If you run a business, some of this will sound familiar.</p>
+            <h2 id="reality-title" class="hp-reality__title" data-reveal>You started this business to build something. Not to spend every day figuring everything out.</h2>
+            <p class="lp-lede" data-reveal>Every owner knows the feeling, and it isn't only new businesses. Even ones that are doing well lose hours to things that should be simpler. Some of this may sound familiar.</p>
         </div>
         <ul class="hp-reality__list" role="list">
-            <li data-reveal>You make big decisions without knowing who to ask, or whether the advice you found is any good.</li>
-            <li data-reveal>The business runs on spreadsheets, WhatsApp threads, email and a phone full of files.</li>
-            <li data-reveal>You fix the same problem twice, because nobody wrote down how it was solved the first time.</li>
-            <li data-reveal>You know there must be a better tool for the job. You just don't know which one.</li>
-            <li data-reveal>The supplier, partner or customer you need is out there. You can't see them from where you stand.</li>
-            <li data-reveal>You want to grow, but nobody can tell you what the next step is.</li>
+            <li data-reveal>A big decision arrives before you know who to ask, or whether the advice you found will hold up.</li>
+            <li data-reveal>What you need to know is spread across a dozen sites, and none of them knows your business.</li>
+            <li data-reveal>The work lives in spreadsheets, WhatsApp threads, email and a phone full of files.</li>
+            <li data-reveal>You know a better tool must exist. Finding the right one is a project of its own.</li>
+            <li data-reveal>The supplier, partner or customer you need is out there. You just can't see them from where you stand.</li>
+            <li data-reveal>You have plans to grow, but the next step isn't always clear.</li>
         </ul>
-        <p class="hp-reality__close" data-reveal><strong>None of this is a lack of ambition. It's a lack of access.</strong> To knowledge, to the right tools and to the people who could help. That is the gap InfoDot fills.</p>
+        <p class="hp-reality__close" data-reveal><strong>None of this means you're doing it wrong.</strong> It means the knowledge, tools and people a business needs are harder to reach than they should be. It doesn't have to be this way.</p>
     </section>
 
-    {{-- 3. The answer: four things every business needs, each a tension and what InfoDot gives instead. Every promise is something that works today. --}}
-    <section class="hp-pillars hp-pillars--four" id="pillars" aria-labelledby="pillars-title">
-        <div class="hp-pillars__intro">
-            <h2 id="pillars-title" data-reveal>Four things every business needs. One place to find them.</h2>
-            <p class="lp-lede" data-reveal>InfoDot brings knowledge, tools and other businesses together, and helps you act on what you find. Start with whichever you need today.</p>
-        </div>
-
-        <div class="hp-pillars__list">
-            <article class="hp-pillar hp-pillar--discover" id="knowledge" data-pillar aria-labelledby="knowledge-title">
-                <h3 id="knowledge-title" class="hp-pillar__plate" style="--pillar-img: url('{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-jars-800.jpg') }}')"><span class="hp-pillar__word">Knowledge</span><span class="hp-pillar__tag">Stop figuring it out alone</span></h3>
-                <div class="hp-pillar__body">
-                    <p class="hp-pillar__lede" data-reveal>Ask in plain words and hear from people who have been there. Follow researched solutions, step by step, with their sources named and dated.</p>
-                    <ul class="lp-checks hp-pillar__list">
-                        <li>Ask a question; other businesses answer.</li>
-                        <li>See which answer solved it, and which have been checked.</li>
-                        <li>Follow researched steps on tax, hiring, pricing and more.</li>
-                    </ul>
-                    <p class="hp-pillar__actions" data-reveal><a href="{{ route('solution_search_results') }}" class="ix-btn lp-btn">Search business solutions</a><a href="{{ route('seek') }}" class="hp-textlink">Ask a question</a></p>
-                </div>
-            </article>
-
-            <article class="hp-pillar hp-pillar--manage" id="tools-pillar" data-pillar aria-labelledby="tools-pillar-title">
-                <h3 id="tools-pillar-title" class="hp-pillar__plate" style="--pillar-img: url('{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-burger-800.jpg') }}')"><span class="hp-pillar__word">Tools</span><span class="hp-pillar__tag">Stop juggling disconnected apps</span></h3>
-                <div class="hp-pillar__body">
-                    <p class="hp-pillar__lede" data-reveal>One InfoDot account signs you in to the Dot tools your business uses, built to work together instead of living in separate corners.</p>
-                    <ul class="lp-checks hp-pillar__list">
-                        <li>Keep your books and send invoices.</li>
-                        <li>Look after your people and their records.</li>
-                        <li>Plan projects, share tasks, keep documents and files.</li>
-                    </ul>
-                    <p class="hp-pillar__actions" data-reveal><a href="#tools" class="ix-btn lp-btn">See the tools by goal</a></p>
-                </div>
-            </article>
-
-            <article class="hp-pillar hp-pillar--connect" id="connections" data-pillar aria-labelledby="connections-title">
-                <h3 id="connections-title" class="hp-pillar__plate" style="--pillar-img: url('{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/houtbay-street-800.jpg') }}')"><span class="hp-pillar__word">Connections</span><span class="hp-pillar__tag">Stop missing what you can't see</span></h3>
-                <div class="hp-pillar__body">
-                    <p class="hp-pillar__lede" data-reveal>Find businesses by what they do and where they work. Message them as your company, or ask for an appointment, straight from their page.</p>
-                    <ul class="lp-checks hp-pillar__list">
-                        <li>Give your business a page people can find.</li>
-                        <li>Search the directory by need and place.</li>
-                        <li>Message, book or request an appointment.</li>
-                    </ul>
-                    <p class="hp-pillar__actions" data-reveal><a href="{{ route('businesses.index') }}" class="ix-btn lp-btn">Browse businesses</a></p>
-                </div>
-            </article>
-
-            <article class="hp-pillar hp-pillar--grow" id="progress" data-pillar aria-labelledby="progress-title">
-                <h3 id="progress-title" class="hp-pillar__plate" style="--pillar-img: url('{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/kalkbay-boats-800.jpg') }}')"><span class="hp-pillar__word">Progress</span><span class="hp-pillar__tag">Turn what you learn into what you do</span></h3>
-                <div class="hp-pillar__body">
-                    <p class="hp-pillar__lede" data-reveal>Knowledge only counts once it changes how you work. InfoDot keeps what your business learns, so the next person starts from the answer, not from zero.</p>
-                    <ul class="lp-checks hp-pillar__list">
-                        <li>Keep your company's questions and solutions together.</li>
-                        <li>Improve a solution over time; earlier versions are kept.</li>
-                        <li>Add people and tools as the business grows.</li>
-                    </ul>
-                    <p class="hp-pillar__actions" data-reveal>@guest<a href="{{ route('register') }}" class="ix-btn lp-btn">Start for free</a>@else<a href="{{ route('seek') }}" class="ix-btn lp-btn">Ask a question</a>@endguest</p>
-                </div>
-            </article>
+    {{-- R-75 add-on: the brand promise, said once, between the reality and the support that answers it. Honest by design: it does
+         not promise that business gets easy, only that the help gets easier to reach. --}}
+    <section class="hp-promise" aria-labelledby="promise-title">
+        <div class="hp-promise__inner">
+            <h2 id="promise-title" class="hp-promise__title" data-reveal>Business is hard enough. <span class="hp-promise__turn">Getting the support you need shouldn't be.</span></h2>
+            <p class="hp-promise__line" data-reveal>We can't make running a business easy. We can make it easier to find the help that moves it forward.</p>
         </div>
     </section>
 
-    {{-- 4. The possibilities, made ordinary: five days, each using something InfoDot does today. The line fills as the visitor scrolls. --}}
-    <section class="hp-how hp-week" id="how-it-works" aria-labelledby="how-title">
-        <div class="hp-how__head">
-            <h2 id="how-title" data-reveal>What a week with InfoDot can look like.</h2>
-            <p class="lp-lede" data-reveal>Five ordinary days. Each one uses something InfoDot does today.</p>
+    {{-- 4. The support (R-73). The answer to the reality above: what a connected ecosystem gives a business, by what it helps it do, not by
+         platform name. Every line is something InfoDot or its platforms do today. --}}
+    <section class="hp-support" id="support" aria-labelledby="support-title">
+        <div class="hp-support__head">
+            <h2 id="support-title" data-reveal>Behind every business is a dream. Behind every growing business is the right support.</h2>
+            <p class="lp-lede" data-reveal>You shouldn't have to search for every answer, tool and contact on your own. InfoDot brings them closer together, so moving forward takes less searching and more building.</p>
+            <figure class="hp-support__photo" data-reveal>
+                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-jars-800.jpg') }}" width="800" height="532" alt="Jars of home-made sauces and bottles of chilli sauce set out on a stall's table at an outdoor market" loading="lazy" decoding="async">
+            </figure>
         </div>
-        <ol class="hp-steps hp-steps--week" role="list" data-journey>
-            <li data-stage>
-                <span class="hp-steps__n" aria-hidden="true">Mon</span>
-                <h3><span class="ix-sr">Monday: </span>Sort out tax.</h3>
-                <p>You search "SARS", open a researched solution and work through its steps, with the sources beside them.</p>
-            </li>
-            <li data-stage>
-                <span class="hp-steps__n" aria-hidden="true">Tue</span>
-                <h3><span class="ix-sr">Tuesday: </span>Send an invoice.</h3>
-                <p>You open Dot.Finance with the same InfoDot sign-in and bill the customer you finished for last week.</p>
-            </li>
-            <li data-stage>
-                <span class="hp-steps__n" aria-hidden="true">Wed</span>
-                <h3><span class="ix-sr">Wednesday: </span>Find a supplier.</h3>
-                <p>You need a printer for a launch. You find one in the directory and ask for an appointment from their page.</p>
-            </li>
-            <li data-stage>
-                <span class="hp-steps__n" aria-hidden="true">Thu</span>
-                <h3><span class="ix-sr">Thursday: </span>Bring someone in.</h3>
-                <p>A new person starts. You add them to your company, and they sign in with a login of their own.</p>
-            </li>
-            <li data-stage>
-                <span class="hp-steps__n" aria-hidden="true">Fri</span>
-                <h3><span class="ix-sr">Friday: </span>Write it down.</h3>
-                <p>A customer's question stumped you this week. You record how you solved it, so nobody solves it twice.</p>
-            </li>
-        </ol>
-        @guest
-            <p class="hp-how__cta" data-reveal><a href="{{ route('register') }}" class="ix-btn ix-btn--primary lp-btn">Join InfoDot for free</a></p>
-        @endguest
+        <div class="hp-support__body">
+        <ul class="hp-support__list" role="list">
+            <li class="hp-support__item" style="--tone: var(--ix-knowledge)" data-reveal><h3>Knowledge you can act on</h3><p>Questions answered by people who have been there, and researched solutions with their sources named.</p></li>
+            <li class="hp-support__item" style="--tone: var(--ix-platforms)" data-reveal><h3>Tools for the work itself</h3><p>Money, people, projects, documents and files, each in a tool built for the job.</p></li>
+            <li class="hp-support__item" style="--tone: var(--ix-people)" data-reveal><h3>Other businesses within reach</h3><p>A directory to find suppliers, partners and customers, and a page of your own so they can find you.</p></li>
+            <li class="hp-support__item" style="--tone: var(--ix-documents)" data-reveal><h3>Resources ready to use</h3><p>Step-by-step solutions, a researched library and the experience of businesses like yours.</p></li>
+            <li class="hp-support__item" style="--tone: var(--ix-analytics)" data-reveal><h3>Room to learn and keep going</h3><p>Seminars, shared knowledge and a record of what your business has learned, so each step builds on the last.</p></li>
+        </ul>
+        <p class="hp-support__close" data-reveal>This isn't a pile of separate apps. It's one connected place: one account, one sign-in, and tools and knowledge that know about each other, whatever stage your business is at.</p>
+        </div>
     </section>
 
-    {{-- 4. The tools, by what you want to get done. Names are there for recognition, not as a directory to read. --}}
-    <section class="hp-tools" id="tools" aria-labelledby="tools-title">
-        <div class="hp-tools__head">
-            <h2 id="tools-title" data-reveal>Your business. Your tools. One connected ecosystem.</h2>
-            <p class="lp-lede" data-reveal>Grouped by what you want to get done, and opened with your one InfoDot account. Use the ones your business needs and add more when it needs them.</p>
-            <p class="hp-tools__note" data-reveal>Which tools you can open depends on your business and how access is arranged; not every tool comes with every account.</p>
-            <p data-reveal><a href="{{ $tools }}" class="ix-btn ix-btn--primary lp-btn">Explore Business Tools</a></p>
+    {{-- 5. The possibility (R-73). The ecosystem by the journey a business is on: Start, Manage, Connect, Grow. Each stage shows what
+         InfoDot does itself and its live platforms (App\Support\BusinessTools::journey(), the same facts the Business Tools page shows,
+         set-up limits included). Without JavaScript every stage is shown in turn; with it, the stages become tabs. --}}
+    <section class="hp-journey" id="ecosystem" aria-labelledby="journey-title">
+        <div class="hp-journey__head">
+            <h2 id="journey-title" data-reveal>Imagine what your business could become with the right things behind it.</h2>
+            <p class="lp-lede" data-reveal>Start with what you need today. This is what InfoDot and its platforms can do at each stage of the journey.</p>
         </div>
-        <div class="hp-tools__groups">
-            @foreach ($groups as $group)
-                <div class="hp-group" data-group>
-                    <h3 data-reveal>{{ $group['title'] }}</h3>
-                    <ul class="lp-logos" aria-label="{{ $group['title'] }}">
-                        @foreach ($group['tools'] as $platform)
-                            <li data-logo><img src="{{ $platform['logo'] }}" alt="{{ $platform['name'] }}" loading="lazy" decoding="async"></li>
-                        @endforeach
-                    </ul>
-                </div>
+        <div class="hp-journey__tabs" role="tablist" aria-label="Stages of the journey" data-journey-tabs hidden>
+            @foreach ($journey as $stage)
+                <button type="button" role="tab" id="stage-tab-{{ $stage['key'] }}" aria-controls="stage-{{ $stage['key'] }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}" @class(["hp-journey__tab", "hp-journey__tab--special" => $stage["key"] === "special"]) data-journey-tab>{{ $stage["title"] }}</button>
             @endforeach
         </div>
+        @foreach ($journey as $stage)
+            @php $special = $stage['key'] === 'special'; @endphp
+            <section @class(['hp-stage', 'hp-stage--special' => $special, 'hp-stage--plain' => $stage['tools'] === [] && $stage['lead'] === null]) id="stage-{{ $stage['key'] }}" role="tabpanel" aria-labelledby="stage-h-{{ $stage['key'] }}" data-stage-panel>
+                <div class="hp-stage__intro">
+                    <h3 id="stage-h-{{ $stage['key'] }}" class="hp-stage__title">{{ $stage['heading'] !== '' ? $stage['heading'] : $stage['title'] }}</h3>
+                    <p class="hp-stage__line">{{ $stage['line'] }}</p>
+                    @if ($stage['feel'] !== '')
+                        <p class="hp-stage__feel">{{ $stage['feel'] }}</p>
+                    @endif
+                    @if ($stage['note'] !== '')
+                        <p class="hp-stage__note">{{ $stage['note'] }}</p>
+                    @endif
+                    @if ($stage['infodot'] !== [])
+                        <ul class="hp-stage__own" role="list">
+                            @foreach ($stage['infodot'] as $item)
+                                <li><a href="{{ $item['url'] }}"><strong>{{ $item['title'] }}</strong><span>{{ $item['body'] }}</span></a></li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+                @if ($stage['lead'] !== null)
+                    @php $lead = $stage['lead']; @endphp
+                    <div class="hp-stage__tools">
+                        <p class="hp-stage__label">Where to begin</p>
+                        <article class="hp-lead" aria-labelledby="lead-{{ $stage['key'] }}">
+                            <div class="hp-lead__head">
+                                <picture class="hp-lead__logo"><source media="(prefers-color-scheme: dark)" srcset="{{ $lead['logo_on_dark'] }}"><img src="{{ $lead['logo'] }}" alt="" width="98" height="40" loading="lazy" decoding="async"></picture>
+                                <span class="hp-tool__name" id="lead-{{ $stage['key'] }}">{{ $lead['name'] }}<span class="hp-tool__role">{{ $lead['role'] }}</span></span>
+                            </div>
+                            <p class="hp-lead__value">{{ $lead['outcome'] }}</p>
+                            <dl class="hp-tool__body">
+                                <div><dt>The problem</dt><dd>{{ $lead['problem'] }}</dd></div>
+                                <div><dt>What you can do</dt><dd>{{ $lead['why'] }}</dd></div>
+                            </dl>
+                            <a href="{{ $lead['url'] }}" class="ix-btn ix-btn--primary lp-btn">{{ $lead['cta'] }}</a>
+                        </article>
+                    </div>
+                @elseif ($stage['tools'] !== [])
+                    <div class="hp-stage__tools">
+                        <p class="hp-stage__label">{{ $special ? 'Platforms to explore' : 'Platforms for this stage' }}</p>
+                        <ul class="hp-stage__list" role="list">
+                            @foreach ($stage['tools'] as $tool)
+                                <li>
+                                    <details class="hp-tool">
+                                        <summary>
+                                            <img src="{{ $tool['logo'] }}" alt="" width="60" height="40" loading="lazy" decoding="async">
+                                            <span class="hp-tool__name">{{ $tool['name'] }}<span class="hp-tool__role">{{ $tool['role'] }}</span></span>
+                                            <span class="hp-tool__value">{{ $special && filled($tool['opportunity'] ?? null) ? $tool['opportunity'] : $tool['outcome'] }}</span>
+                                        </summary>
+                                        <dl class="hp-tool__body">
+                                            <div><dt>The problem</dt><dd>{{ $tool['problem'] }}</dd></div>
+                                            <div><dt>What you can do</dt><dd>{{ $tool['why'] }}</dd></div>
+                                            @if (filled($tool['note'] ?? null))
+                                                <div class="hp-tool__note"><dt>Good to know</dt><dd>{{ $tool['note'] }}</dd></div>
+                                            @endif
+                                        </dl>
+                                        <a class="hp-textlink" href="{{ route('business-tools') }}#tool-{{ $tool['key'] }}">More about {{ $tool['name'] }}</a>
+                                    </details>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </section>
+        @endforeach
+        <div class="hp-journey__more" data-reveal>
+            <p>Which tools you can open depends on your business and how access is arranged. Business Tools describes every platform, what it does and what it needs before you start. To ask what your business can open, <a href="{{ route('contact') }}">use the contact form</a>.</p>
+            <a href="{{ $tools }}" class="ix-btn lp-btn">Explore Business Tools</a>
+        </div>
+
+        <div class="hp-journey__week">
+            <h3 id="how-it-works" data-reveal>An ordinary week can look like this.</h3>
+            <ol class="hp-steps hp-steps--week" role="list" data-journey>
+                <li data-stage><span class="hp-steps__n" aria-hidden="true">Mon</span><h4><span class="ix-sr">Monday: </span>Sort out tax.</h4><p>You search "SARS" and work through a researched solution, sources beside the steps.</p></li>
+                <li data-stage><span class="hp-steps__n" aria-hidden="true">Tue</span><h4><span class="ix-sr">Tuesday: </span>Send an invoice.</h4><p>You open Dot.Finance with the same sign-in and bill last week's customer.</p></li>
+                <li data-stage><span class="hp-steps__n" aria-hidden="true">Wed</span><h4><span class="ix-sr">Wednesday: </span>Find a supplier.</h4><p>You find a printer in the directory and ask for an appointment from their page.</p></li>
+                <li data-stage><span class="hp-steps__n" aria-hidden="true">Fri</span><h4><span class="ix-sr">Friday: </span>Write it down.</h4><p>You record how you solved this week's tricky question, so nobody solves it twice.</p></li>
+            </ol>
+        </div>
+
+        {{-- R-75 add-on: the habit the week above shows, made explicit. Four everyday needs, each a real door. --}}
+        <section class="hp-first" aria-labelledby="first-title">
+            <h3 id="first-title" class="hp-first__title" data-reveal>When something comes up, check InfoDot first.</h3>
+            <ul class="hp-first__list" role="list">
+                <li data-reveal><a href="{{ route('solution_search_results') }}"><span class="hp-first__need">A business question</span><span class="hp-first__go">Search the answers<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span></a></li>
+                <li data-reveal><a href="{{ $tools }}"><span class="hp-first__need">A tool for the work</span><span class="hp-first__go">Explore Business Tools<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span></a></li>
+                <li data-reveal><a href="{{ route('businesses.index') }}"><span class="hp-first__need">A supplier or partner</span><span class="hp-first__go">Browse businesses<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span></a></li>
+                <li data-reveal><a href="{{ route('solution_search_results', ['topic' => 'starting-a-business']) }}"><span class="hp-first__need">Not sure what comes next</span><span class="hp-first__go">Start with the first steps<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span></a></li>
+            </ul>
+        </section>
     </section>
 
-    {{-- 5. The proof: how a question becomes something a business can rely on, and the researched library. --}}
+    {{-- 6. The opportunity (R-73). Access, not a promise of outcomes: what InfoDot puts within reach, for any size and stage. The knowledge
+         chain, the researched library and the aim that follow are the evidence for it. --}}
+    <section class="hp-access" id="access" aria-labelledby="access-title">
+        <div class="hp-access__head">
+            <h2 id="access-title" data-reveal>You deserve access to the knowledge, resources and opportunities that help businesses move forward.</h2>
+            <p class="lp-lede" data-reveal>Good advice, useful tools and the right contacts shouldn't depend on who you already know or how big you are. InfoDot can't promise how things turn out. What it can do is put more of what helps within your reach.</p>
+        </div>
+        <dl class="hp-access__list">
+            <div data-reveal><dt>Whatever your size</dt><dd>A sole trader and a company of hundreds search the same knowledge and the same directory.</dd></div>
+            <div data-reveal><dt>Wherever you're starting from</dt><dd>You don't need a company, a plan or any experience to join.</dd></div>
+            <div data-reveal><dt>Whatever you already know</dt><dd>Ask in plain words. Every answer shows how it earned its place, so you know how far to rely on it.</dd></div>
+        </dl>
+    </section>
+
+    {{-- 6a. The evidence: how a question becomes something a business can rely on, and the researched library. --}}
     <section class="hp-chain" id="how-knowledge-grows" aria-labelledby="chain-title">
         <div class="hp-chain__head">
             <h2 id="chain-title" data-reveal>How a question becomes knowledge</h2>
@@ -217,7 +251,7 @@
             <div class="lp-library__head">
                 <div>
                     <h2 id="library-title" data-reveal>A library you can act on</h2>
-                    <p class="ix-pubsec__lede" data-reveal>Researched business solutions, published under InfoDot's official account: numbered steps you can follow, written from sources that are named and dated — SARS, National Treasury, the Information Regulator, and the people who study each subject. Where a figure changes yearly, the entry says so and shows when it was last verified.</p>
+                    <p class="ix-pubsec__lede" data-reveal>Researched business solutions, published under InfoDot's official account: numbered steps you can follow, written from sources that are named and dated: SARS, National Treasury, the Information Regulator, and the people who study each subject. Where a figure changes yearly, the entry says so and shows when it was last verified.</p>
                 </div>
                 <p class="lp-library__tally" data-reveal><span class="ix-stencil-num lp-library__num">{{ $libraryCount }}</span><span class="lp-library__word">researched<br>entries</span></p>
             </div>
@@ -237,51 +271,13 @@
             </ol>
             <div class="lp-library__foot" data-reveal>
                 <a href="{{ route('solutions') }}" class="ix-btn lp-btn">Browse all solutions</a>
-                <p class="lp-library__note">Reading one asks you to sign in first — the account is free, and you come straight back to the entry.</p>
+                <p class="lp-library__note">Reading one asks you to sign in first. The account is free, and you come straight back to the entry.</p>
             </div>
         </section>
     @endif
 
-    {{-- 6. Who it is for: every stage, no experience needed. --}}
-    <section class="lp-split hp-who" aria-labelledby="who-title">
-        <figure class="lp-photo" data-reveal>
-            <div class="lp-photo__frame" data-parallax>
-                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-vegetables-1200.jpg') }}" width="1200" height="800" alt="A vegetable stall at a Cape Town market: tomatoes, avocados, fennel, radishes and herbs in boxes" loading="lazy" decoding="async">
-            </div>
-        </figure>
-        <div class="lp-split__body">
-            <h2 id="who-title" data-reveal>Wherever you are, there's a next step.</h2>
-            <p class="lp-lede" data-reveal>You don't need a company, a plan or any experience to join. Start from where your business is today.</p>
-            <ol class="hp-who__list" role="list" data-journey data-vertical>
-                <li data-stage><a href="{{ route('solution_search_results', ['topic' => 'getting-started']) }}"><strong>You have a business idea and don't know where to start</strong><span>Read the first steps other people wrote down.</span></a></li>
-                <li data-stage><a href="{{ $search('register') }}"><strong>You're starting your first business</strong><span>Registration, pricing and your first customers, in the words of people who did it.</span></a></li>
-                <li data-stage><a href="#tools"><strong>You run a small business and want an affordable way to manage it</strong><span>Money, people, work and files in tools that connect.</span></a></li>
-                <li data-stage><a href="#tools"><strong>Your business is growing and needs better tools and processes</strong><span>Add tools as your needs change, without starting again.</span></a></li>
-                <li data-stage><a href="{{ route('about') }}"><strong>You lead an established organisation</strong><span>One sign-in across connected tools, and knowledge your teams keep.</span></a></li>
-            </ol>
-        </div>
-    </section>
-
     {{-- 6b. The aim (R-70): where InfoDot is going, just before what joining opens. --}}
     @include('partials.aim', ['id' => 'aim'])
-
-    {{-- 7. The invitation: what is waiting on the other side of "Join", in one place. Only what works today; the account is free. --}}
-    <section class="hp-join" id="join" aria-labelledby="join-title">
-        <div class="hp-join__head">
-            <h2 id="join-title" data-reveal>What opens when you join.</h2>
-            <p class="lp-lede" data-reveal>Creating an InfoDot account is free. This is what is waiting on the other side.</p>
-            @guest
-                <p class="hp-join__actions" data-reveal><a href="{{ route('register') }}" class="ix-btn ix-btn--primary lp-btn">Join InfoDot for free</a><a href="{{ route('login') }}" class="hp-textlink">I already have an account</a></p>
-            @endguest
-        </div>
-        <dl class="hp-join__list">
-            <div data-reveal><dt>Answers when you need them</dt><dd>Ask questions, search what other businesses learned and follow researched solutions.</dd></div>
-            <div data-reveal><dt>Your business, easy to find</dt><dd>A business page with your logo, photographs and what you offer, listed in the directory.</dd></div>
-            <div data-reveal><dt>Your team in one place</dt><dd>Bring in the people who work with you, each with a login of their own.</dd></div>
-            <div data-reveal><dt>A way to reach other businesses</dt><dd>Message businesses, book or request appointments, and keep every reply in your inbox.</dd></div>
-            <div data-reveal><dt>One sign-in for the Dot tools</dt><dd>Open the tools your business uses without creating a new account for each one.</dd></div>
-        </dl>
-    </section>
 
     {{-- 8. Trust: what is true today, in plain words. Detail lives on the pages linked below. --}}
     <section class="ix-pubsec ix-pubsec--tint hp-trust" aria-labelledby="trust-title">
@@ -301,20 +297,37 @@
         </ul>
     </section>
 
-    {{-- 9. The close: the promise, made personal. --}}
-    <section class="ix-pubcta hp-cta" aria-labelledby="cta-title">
-        <div class="ix-pubcta__inner">
-            <h2 id="cta-title" data-cta-title>Build your business with InfoDot in your corner.</h2>
-            <p class="hp-cta__lede" data-reveal>You won't have every answer on day one. Nobody does. But you won't have to find them alone.</p>
-            <div class="ix-pubhero__actions" data-reveal>
-                @auth
-                    <a href="{{ route('seek') }}" class="ix-btn ix-btn--primary">Ask a question</a>
-                @else
-                    <a href="{{ route('register') }}" class="ix-btn ix-btn--primary">Join InfoDot for free</a>
-                    <a href="{{ route('login') }}" class="ix-btn">Sign in</a>
-                @endauth
+    {{-- 7. The action (R-73): the story's last step, in the owner's words. What joining opens is said here once, beside the two choices:
+         join, or keep exploring. Each join link says which part of the page it came from (?from=), counted with the sign-up. --}}
+    <section class="ix-pubcta hp-cta" id="join" aria-labelledby="cta-title">
+        <div class="ix-pubcta__inner hp-cta__inner">
+            <div class="hp-cta__main">
+                <h2 id="cta-title" data-cta-title>Your business has a future. Let's help you build towards it.</h2>
+                <p class="hp-cta__lede" data-reveal>Start with one question, one tool or one connection. Wherever you begin, you won't be building it alone.</p>
+                <p class="hp-cta__invite" data-reveal>Whatever stage your business is at, InfoDot is a good place to start.</p>
+                <div class="ix-pubhero__actions" data-reveal>
+                    @auth
+                        <a href="{{ route('seek') }}" class="ix-btn ix-btn--primary">Ask a question</a>
+                        <a href="#ecosystem" class="ix-btn">Explore the ecosystem</a>
+                    @else
+                        <a href="{{ route('register', ['from' => 'close']) }}" class="ix-btn ix-btn--primary">Join InfoDot for free</a>
+                        <a href="#ecosystem" class="ix-btn">Explore the ecosystem</a>
+                    @endauth
+                </div>
+                @guest
+                    <p class="hp-cta__support" data-reveal>Creating an account is free. Already have one? <a href="{{ route('login') }}">Sign in</a>.</p>
+                @endguest
             </div>
-            <p class="hp-cta__support" data-reveal>Free to join. Start where you are.</p>
+            <div class="hp-cta__opens">
+                <h3>What opens when you join</h3>
+                <dl class="hp-cta__list">
+                    <div data-reveal><dt>Answers when you need them</dt><dd>Ask questions, search what other businesses learned and follow researched solutions.</dd></div>
+                    <div data-reveal><dt>Your business, easy to find</dt><dd>A business page with your logo, photographs and what you offer, listed in the directory.</dd></div>
+                    <div data-reveal><dt>Your team in one place</dt><dd>Bring in the people who work with you, each with a login of their own.</dd></div>
+                    <div data-reveal><dt>A way to reach other businesses</dt><dd>Message businesses, book or request appointments, and keep every reply in your inbox.</dd></div>
+                    <div data-reveal><dt>One sign-in for the Dot tools</dt><dd>Open the tools your business uses without creating a new account for each one.</dd></div>
+                </dl>
+            </div>
         </div>
     </section>
 

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\PlatformFeature;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -86,6 +87,75 @@ final class BusinessTools
         }
 
         return ['pillars' => (array) $copy['pillars'], 'groups' => $groups, 'needs' => $needs, 'tools' => $tools];
+    }
+
+    /**
+     * R-73/R-74: the homepage journey (Start, Manage, Connect, Grow, Special Platforms). Start leads with InfoDot itself. Each stage carries InfoDot's own features and its live platforms, built
+     * with the same tool() data the Business Tools page uses, so the homepage and that page can never describe a platform differently.
+     * A platform that is not shown() is left out; a stage left with nothing at all is dropped.
+     *
+     * @return list<array{key: string, title: string, heading: string, line: string, note: string, infodot: list<array{title: string, body: string, url: string}>, lead: array<string, string>|null, tools: list<array<string, mixed>>}>
+     */
+    public static function journey(): array
+    {
+        $copy = (array) config('business_tools');
+        $stages = [];
+
+        foreach ((array) ($copy['journey'] ?? []) as $key => $stage) {
+            $tools = [];
+            foreach ((array) ($stage['tools'] ?? []) as $toolKey) {
+                if (self::shown($toolKey) && isset($copy['tools'][$toolKey])) {
+                    $tools[] = self::tool($toolKey, (array) $copy['tools'][$toolKey]);
+                }
+            }
+            // R-76: an item that needs an InfoDot feature (R-61) shows only while that feature is available.
+            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => ! isset($item['feature']) || self::featureAvailable((string) $item['feature']));
+            $infodot = array_values(array_map(fn (array $item): array => [
+                'title' => (string) $item['title'],
+                'body' => (string) $item['body'],
+                'url' => route((string) $item['route']),
+            ], $items));
+
+            $lead = null;
+            if (is_array($stage['lead'] ?? null)) {
+                $l = $stage['lead'];
+                $lead = [
+                    'name' => (string) $l['name'],
+                    'role' => (string) $l['role'],
+                    'outcome' => (string) $l['outcome'],
+                    'problem' => (string) $l['problem'],
+                    'why' => (string) $l['why'],
+                    'url' => route((string) $l['route'], (array) ($l['route_params'] ?? [])),
+                    'cta' => (string) $l['cta'],
+                    // Owner rule 2026-11-26: the yellow-and-white logo on dark grounds, its dark-lettered twin on light grounds.
+                    'logo' => Vite::asset('resources/img/brand/logo_dark.png'),
+                    'logo_on_dark' => Vite::asset('resources/img/brand/logo_white.png'),
+                ];
+            }
+
+            if ($tools === [] && $infodot === [] && $lead === null) {
+                continue;
+            }
+            $stages[] = [
+                'key' => (string) $key,
+                'title' => (string) $stage['title'],
+                'heading' => (string) ($stage['heading'] ?? ''),
+                'line' => (string) $stage['line'],
+                'feel' => (string) ($stage['feel'] ?? ''),
+                'note' => (string) ($stage['note'] ?? ''),
+                'infodot' => $infodot,
+                'lead' => $lead,
+                'tools' => $tools,
+            ];
+        }
+
+        return $stages;
+    }
+
+    /** Whether an InfoDot feature row (R-61) is available. A missing row is not: features open only when an administrator opens them. */
+    private static function featureAvailable(string $key): bool
+    {
+        return PlatformFeature::query()->where('platform_key', 'infodot')->where('key', $key)->first()?->isAvailable() === true;
     }
 
     /**

@@ -47,6 +47,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('reputation:detect-rings')->dailyAt('03:10')->withoutOverlapping(30)->onOneServer();
         $schedule->command('reputation:recalculate --resume --budget=80')->everyTenMinutes()->between('03:40', '06:40')->withoutOverlapping(30)->onOneServer();
         $schedule->command('seminars:invoice-commission')->monthlyOn(1, '04:15')->withoutOverlapping(30)->onOneServer();
+        // R-76: not essential (payouts also happen whenever a gig is opened); runs only when full cron is restarted.
+        $schedule->command('gigs:release-due')->everyFifteenMinutes()->withoutOverlapping(30)->onOneServer();
         $schedule->command('seminars:sweep-payments')->everyFiveMinutes()->withoutOverlapping(30)->onOneServer();
         $schedule->command('seminars:prune')->dailyAt('03:50')->withoutOverlapping(30)->onOneServer();
         $schedule->command('seminars:remind')->everyTenMinutes()->withoutOverlapping(30)->onOneServer();

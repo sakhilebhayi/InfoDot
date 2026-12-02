@@ -184,6 +184,36 @@ MD;
         $response->assertSee('<br />', false); // the summary's paragraphs survive rendering
     }
 
+    public function test_a_run_makes_every_solution_of_the_official_account_public(): void
+    {
+        $this->entry();
+        $seeder = app(KnowledgeSeeder::class);
+        $official = $seeder->officialAccount();
+        $draft = new Solutions;
+        $draft->user_id = $official->id;
+        $draft->team_id = $official->current_team_id;
+        $draft->visibility = Solutions::VISIBILITY_COMPANY;
+        $draft->solution_title = 'A private draft';
+        $draft->solution_description = 'Draft';
+        $draft->tags = 'draft';
+        $draft->duration = 1;
+        $draft->duration_type = 'hours';
+        $draft->steps = 0;
+        $draft->save();
+
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir])->assertExitCode(0);
+
+        $this->assertSame(Solutions::VISIBILITY_PUBLIC, Solutions::withoutGlobalScopes()->findOrFail($draft->id)->visibility);
+        $this->assertSame(0, $seeder->publiciseAll($official));
+    }
+
+    public function test_an_existing_official_account_is_shown_as_infodot(): void
+    {
+        User::factory()->create(['email' => 'info@infodot.co.za', 'name' => 'Someone Else']);
+
+        $this->assertSame('InfoDot', app(KnowledgeSeeder::class)->officialAccount()->fresh()->name);
+    }
+
     public function test_every_shipped_entry_validates(): void
     {
         $files = glob(database_path('knowledge/*/*.md')) ?: [];

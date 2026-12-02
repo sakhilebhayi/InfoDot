@@ -43,7 +43,6 @@ class AchievementEvaluatorTest extends TestCase
         ];
     }
 
-    /** @dataProvider boundaries */
     #[DataProvider('boundaries')]
     public function test_each_milestone_is_met_exactly_at_its_threshold(string $metric, int $count, string $key, bool $expected): void
     {

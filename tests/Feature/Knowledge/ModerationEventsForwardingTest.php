@@ -11,6 +11,7 @@ use App\Models\Team;
 use App\Models\Topic;
 use App\Services\Knowledge\AnswerService;
 use App\Services\Knowledge\ModerationService;
+use App\Services\Points\PointsRequestSigner;
 use App\Services\Points\RewardOutbox;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
@@ -238,7 +239,7 @@ class ModerationEventsForwardingTest extends TestCase
         Http::assertSent(function (Request $request) {
             $timestamp = $request->header('X-InfoDot-Timestamp')[0];
 
-            return hash_equals('sha256='.hash_hmac('sha256', $timestamp.'.'.$request->body(), 'shared-secret-for-tests'), $request->header('X-InfoDot-Signature')[0])
+            return hash_equals('sha256='.hash_hmac('sha256', PointsRequestSigner::canonical($timestamp, $request->header('X-InfoDot-Nonce')[0] ?? '', 'POST', '/api/ingest/contributions', [], $request->body()), 'shared-secret-for-tests'), $request->header('X-InfoDot-Signature')[0])
                 && $request['type'] === 'infodot.solution.verified';
         });
     }

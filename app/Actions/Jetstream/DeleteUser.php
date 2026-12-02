@@ -5,7 +5,9 @@ namespace App\Actions\Jetstream;
 use App\Models\Team;
 use App\Services\Notifications\AccountMail;
 use App\Services\Participation\ParticipationClient;
+use App\Services\Points\RewardOutbox;
 use App\Services\Privacy\BookingDataEraser;
+use App\Services\Privacy\GigDataEraser;
 use App\Services\Privacy\SeminarDataEraser;
 use App\Services\Sso\BackchannelLogoutService;
 use Illuminate\Support\Collection;
@@ -68,6 +70,8 @@ class DeleteUser implements DeletesUsers
 
             app(SeminarDataEraser::class)->erase($user);
             app(BookingDataEraser::class)->erase($user);
+            $this->closePointsAccount($user);
+            app(GigDataEraser::class)->erase($user);
             $this->deleteTeams($user);
             $user->deleteProfilePhoto();
             $user->tokens->each->delete();
@@ -112,6 +116,11 @@ class DeleteUser implements DeletesUsers
         if ($businesses->isNotEmpty()) {
             throw ValidationException::withMessages(['account' => self::refusal($businesses)]);
         }
+
+        // R-76: a payment held for a gig must reach the right person before the account goes.
+        if ($why = app(GigDataEraser::class)->whyNot($user)) {
+            throw ValidationException::withMessages(['account' => $why]);
+        }
     }
 
     /**
@@ -119,8 +128,29 @@ class DeleteUser implements DeletesUsers
      * the account: if Memory cannot be reached, its own retention removes what it holds.
      *
      * @param  mixed  $user
-     * @return void
      */
+    /**
+     * Tells Dot.Dopemine the person's account is closed (Dopemine EA-4, D-02): it pays, spends and delivers nothing for
+     * this uuid again and withdraws pending expiry heads-ups and digests. Queued in the deletion's own transaction
+     * through the points outbox, so it is sent (and retried) even if Dopemine is down right now. The uuid is the only
+     * thing sent; once this row is gone, nothing in Dopemine identifies the person.
+     */
+    protected function closePointsAccount($user): void
+    {
+        $uuid = (string) $user->uuid;
+        if ($uuid === '') {
+            return;
+        }
+
+        app(RewardOutbox::class)->enqueue([
+            'event_id' => 'infodot.user.closed:'.$uuid,
+            'type' => 'infodot.user.closed',
+            'occurred_at' => now()->toIso8601String(),
+            'user_uuid' => $uuid,
+            'contribution_ref' => 'account:'.$uuid,
+        ]);
+    }
+
     protected function eraseFromMemory($user)
     {
         if (! $user->sharesExpertise()) {
