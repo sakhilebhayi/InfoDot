@@ -236,6 +236,26 @@ class KnowledgeSeeder
     }
 
     /**
+     * Owner rule (2026-12-02): every solution of the official account is public. Anything the account holds that is not
+     * (a private draft, a company-only entry) is made public and re-indexed. Returns how many were changed.
+     */
+    public function publiciseAll(User $official): int
+    {
+        $changed = 0;
+
+        Solutions::withoutGlobalScopes()
+            ->where('user_id', $official->id)
+            ->where('visibility', '!=', Solutions::VISIBILITY_PUBLIC)
+            ->each(function (Solutions $solution) use (&$changed): void {
+                $solution->visibility = Solutions::VISIBILITY_PUBLIC;
+                $solution->save();
+                $changed++;
+            });
+
+        return $changed;
+    }
+
+    /**
      * Publish or update one parsed entry. Returns 'created', 'updated', or a "skipped: ..." reason. Each entry is one
      * transaction: a failure part-way leaves nothing half-written.
      */

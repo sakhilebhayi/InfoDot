@@ -19,7 +19,7 @@ What already existed, and is reused unchanged:
 Gaps found, and the smallest implementation chosen (brief §10):
 
 1. **No official account existed.** `knowledge:seed` creates one from `config/knowledge.php` →
-   `official` (default `library@infodot.co.za`, name “InfoDot”): verified, random password nobody
+   `official` (default `info@infodot.co.za`, name “InfoDot”): verified, random password nobody
    holds, its own personal workspace, no moderator flag. `User::isOfficialAccount()` identifies it;
    the solutions list and detail pages show an “Official” chip beside its name.
 2. **No idempotency key.** `solutions.seed_key` (nullable, unique; migration `2026_10_30_100005`)
@@ -108,7 +108,7 @@ limit, prescribed interest) carry "as at" wording and their official source.
 
 ## 4. Still requires review (owner)
 
-- The official account's address: `library@infodot.co.za` by default (`KNOWLEDGE_OFFICIAL_EMAIL`
+- The official account's address: `info@infodot.co.za` by default (`KNOWLEDGE_OFFICIAL_EMAIL`
   overrides). The mailbox need not exist; the account cannot be signed into (random password), but
   password reset would email that address — point it somewhere the owner controls or leave it
   unrouted.
