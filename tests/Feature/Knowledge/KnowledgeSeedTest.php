@@ -207,6 +207,13 @@ MD;
         $this->assertSame(0, $seeder->publiciseAll($official));
     }
 
+    public function test_an_existing_official_account_is_shown_as_infodot(): void
+    {
+        User::factory()->create(['email' => 'info@infodot.co.za', 'name' => 'Someone Else']);
+
+        $this->assertSame('InfoDot', app(KnowledgeSeeder::class)->officialAccount()->fresh()->name);
+    }
+
     public function test_every_shipped_entry_validates(): void
     {
         $files = glob(database_path('knowledge/*/*.md')) ?: [];

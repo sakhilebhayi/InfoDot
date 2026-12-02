@@ -212,6 +212,12 @@ class KnowledgeSeeder
         $user = User::where('email', $email)->first();
 
         if ($user) {
+            // Owner order 2026-12-02: the official account is shown as the platform ("InfoDot"), whatever it was called before.
+            $name = (string) config('knowledge.official.name', 'InfoDot');
+            if ($user->name !== $name) {
+                $user->forceFill(['name' => $name])->save();
+            }
+
             return $user;
         }
 
