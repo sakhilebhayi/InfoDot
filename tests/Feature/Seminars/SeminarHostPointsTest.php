@@ -7,6 +7,7 @@ use App\Models\SeminarFeedback;
 use App\Models\SeminarRegistration;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Points\PointsRequestSigner;
 use App\Services\Points\RewardOutbox;
 use App\Services\Seminars\SeminarHostPoints;
 use App\Services\Seminars\SeminarService;
@@ -122,7 +123,7 @@ class SeminarHostPointsTest extends TestCase
             }
 
             return $request->url() === 'https://dopemine.test/api/ingest/contributions'
-                && hash_equals('sha256='.hash_hmac('sha256', $timestamp.'.'.$body, self::SECRET), $request->header('X-InfoDot-Signature')[0])
+                && hash_equals('sha256='.hash_hmac('sha256', PointsRequestSigner::canonical($timestamp, $request->header('X-InfoDot-Nonce')[0] ?? '', 'POST', '/api/ingest/contributions', [], $body), self::SECRET), $request->header('X-InfoDot-Signature')[0])
                 && json_decode($body, true)['facts'] === ['attendee_count' => 4, 'rating_count' => 4, 'average_rating' => 4.8]
                 && ! str_contains($body, 'actor_uuid') && ! str_contains($body, 'tenant_uuid');
         });

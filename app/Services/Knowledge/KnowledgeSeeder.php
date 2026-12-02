@@ -212,6 +212,12 @@ class KnowledgeSeeder
         $user = User::where('email', $email)->first();
 
         if ($user) {
+            // Owner order 2026-12-02: the official account is shown as the platform ("InfoDot"), whatever it was called before.
+            $name = (string) config('knowledge.official.name', 'InfoDot');
+            if ($user->name !== $name) {
+                $user->forceFill(['name' => $name])->save();
+            }
+
             return $user;
         }
 
@@ -233,6 +239,26 @@ class KnowledgeSeeder
 
             return $user;
         });
+    }
+
+    /**
+     * Owner rule (2026-12-02): every solution of the official account is public. Anything the account holds that is not
+     * (a private draft, a company-only entry) is made public and re-indexed. Returns how many were changed.
+     */
+    public function publiciseAll(User $official): int
+    {
+        $changed = 0;
+
+        Solutions::withoutGlobalScopes()
+            ->where('user_id', $official->id)
+            ->where('visibility', '!=', Solutions::VISIBILITY_PUBLIC)
+            ->each(function (Solutions $solution) use (&$changed): void {
+                $solution->visibility = Solutions::VISIBILITY_PUBLIC;
+                $solution->save();
+                $changed++;
+            });
+
+        return $changed;
     }
 
     /**

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\EcosystemRedeemController;
 use App\Http\Controllers\Api\FinancePlatformPlansController;
+use App\Http\Controllers\Api\GigEscrowEventsController;
 use App\Http\Controllers\Api\KnowledgeCandidatesController;
 use App\Http\Controllers\Api\LicenceReconcileController;
 use App\Http\Controllers\Api\PlatformSubscriptionEventsController;
@@ -47,6 +48,11 @@ Route::get('/knowledge/candidates', KnowledgeCandidatesController::class)
     ->name('api.knowledge.candidates');
 
 // Dot.Finance reports a paid or refunded seminar ticket. Signed with the callback secret; see SeminarTicketEventsController.
+// R-76: Dot.Finance's signed events about held gig payments.
+Route::post('/finance/gig-escrow-events', GigEscrowEventsController::class)
+    ->middleware('throttle:finance-callbacks')
+    ->name('api.finance.gig-escrow-events');
+
 Route::post('/finance/ticket-events', SeminarTicketEventsController::class)
     ->middleware('throttle:finance-callbacks')
     ->name('api.finance.ticket-events');

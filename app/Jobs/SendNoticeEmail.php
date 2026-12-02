@@ -27,7 +27,7 @@ class SendNoticeEmail implements ShouldQueue
     use Queueable;
 
     /** Kinds that tell a reviewer their queue grew: useful once, noise when many arrive together. */
-    public const QUEUE_KINDS = [UserNotice::VERIFICATION_QUEUE, UserNotice::BUSINESS_TRUST_QUEUE, UserNotice::IDENTITY_CONFLICT];
+    public const QUEUE_KINDS = [UserNotice::VERIFICATION_QUEUE, UserNotice::BUSINESS_TRUST_QUEUE, UserNotice::IDENTITY_CONFLICT, UserNotice::GIG_QUEUE];
 
     public int $tries = 3;
 
@@ -44,7 +44,7 @@ class SendNoticeEmail implements ShouldQueue
     {
         $category = UserNotice::categoryOf($kind);
 
-        return $category === 'security'
+        return $category === 'security' || $category === 'gigs'
             || ($category === 'business' && ! in_array($kind, [UserNotice::ENQUIRY_RECEIVED, UserNotice::ENQUIRY_REPLY, UserNotice::ENQUIRY_ASSIGNED, UserNotice::ENQUIRY_FOLLOW_UP], true));
     }
 

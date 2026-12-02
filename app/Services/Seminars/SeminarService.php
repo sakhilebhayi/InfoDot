@@ -15,6 +15,7 @@ use App\Models\SeminarTicketSale;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Demo\DemoRegistry;
+use App\Services\Earn\SellWhatYouKnow;
 use App\Services\Knowledge\InAppNotices;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
@@ -596,6 +597,11 @@ class SeminarService
 
         if (! config('seminars.paid.enabled')) {
             throw ValidationException::withMessages(['price' => 'Paid seminars are not available yet.']);
+        }
+
+        // R-76 P4: once Sell what you know is open, charging needs work someone else accepted or verified.
+        if ($why = app(SellWhatYouKnow::class)->whyNotCharge($host)) {
+            throw ValidationException::withMessages(['price' => $why]);
         }
 
         if (! SeminarPayoutAccount::where('user_id', $host->id)->where('status', 'active')->exists()) {

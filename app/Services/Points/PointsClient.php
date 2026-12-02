@@ -10,12 +10,13 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
+use Psr\Http\Message\RequestInterface;
 use Throwable;
 
 /**
- * InfoDot's client for the Dot Points service (Dot.Dopemine). Server to server only: every request is signed
- * with HMAC-SHA256 over "{timestamp}.{raw body}" (the same scheme as Notify and Analytics), and nothing a browser
- * sends ever reaches the ledger.
+ * InfoDot's client for the Dot Points service (Dot.Dopemine). Server to server only: every request is signed with
+ * signature version 2 (PointsRequestSigner: HMAC-SHA256 over the method, path, query, body hash and a single-use
+ * nonce), and nothing a browser sends ever reaches the ledger.
  */
 class PointsClient
 {
@@ -488,13 +489,12 @@ class PointsClient
         Cache::forget('points:summary:'.$userUuid);
     }
 
+    /** A client for one call. It is signed (version 2) by PointsRequestSigner on the request exactly as it is sent. */
     private function request(string $body)
     {
-        $timestamp = time();
+        $secret = (string) config('services.dopemine.secret');
 
-        return Http::withHeaders([
-            'X-InfoDot-Timestamp' => (string) $timestamp,
-            'X-InfoDot-Signature' => 'sha256='.hash_hmac('sha256', $timestamp.'.'.$body, (string) config('services.dopemine.secret')),
-        ])->acceptJson()->connectTimeout(3)->timeout((int) config('services.dopemine.timeout', 5));
+        return Http::withRequestMiddleware(fn (RequestInterface $request) => PointsRequestSigner::sign($request, $secret))
+            ->acceptJson()->connectTimeout(3)->timeout((int) config('services.dopemine.timeout', 5));
     }
 }
