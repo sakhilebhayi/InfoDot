@@ -1,6 +1,8 @@
 /*
- * Tailwind v4 entry. The cascade is kept as v3 had it: InfoDot's own stylesheets used to come BEFORE Tailwind, so Tailwind's utilities
- * beat a plain class of equal weight. Here they are placed in the components layer, which sits under utilities and over preflight.
+ * Tailwind v4 entry. InfoDot's own stylesheets (infodot.css, shell.css) are deliberately NOT in a layer. They have to compete with the
+ * shared dot-ui stylesheet and the inline <style> blocks as they always did: a layered rule loses to every unlayered one whatever its
+ * specificity, which pushed the sign-in buttons into the middle of the header. (Tailwind's own output is layered; see the one rule in
+ * infodot.css that is put in the base layer so it does not override a utility.)
  *
  * No automatic source detection: `source(none)` plus the @source lines are the old `content` globs from tailwind.config.js.
  * Everything under "v3 compatibility" exists so no page changes: see the same block in Dot.Central.
@@ -9,8 +11,8 @@
 @import 'tailwindcss' source(none);
 @import './tailwind-v3-palette.css';
 @import '../../dot-ui/tailwind/tailwind-theme.css';
-@import './infodot.css' layer(components);
-@import './shell.css' layer(components);
+@import './infodot.css';
+@import './shell.css';
 
 @source '../views/**/*.blade.php';
 @source '../views/vendor/**/*.blade.php';
