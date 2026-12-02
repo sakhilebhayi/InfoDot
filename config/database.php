@@ -61,6 +61,16 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'strict' => true,
+            // Laravel's own strict mode, spelled out. The tntsearch driver replaces Laravel's MySQL connector and, without
+            // this list, sets a mode that includes NO_AUTO_CREATE_USER, which MySQL 8 rejects.
+            'modes' => [
+                'ONLY_FULL_GROUP_BY',
+                'STRICT_TRANS_TABLES',
+                'NO_ZERO_IN_DATE',
+                'NO_ZERO_DATE',
+                'ERROR_FOR_DIVISION_BY_ZERO',
+                'NO_ENGINE_SUBSTITUTION',
+            ],
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
