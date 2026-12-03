@@ -104,3 +104,6 @@ document.addEventListener('click', (event) => {
     body.append('_token', token);
     navigator.sendBeacon(link.dataset.track, body);
 });
+
+// A business pack's route (ticks and the rail) is only needed on the pack page.
+if (document.querySelector('[data-route]')) import('./pack');
