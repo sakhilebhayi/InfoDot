@@ -127,6 +127,18 @@
 }
 
 /*
+ * The header's "More" menu lists its nested groups (Knowledge, Network, Platforms) flat, by forcing their hidden panels
+ * to display with `!important` (dot-ui, dot-header.css). Preflight's `[hidden] { display: none !important }` is in the base
+ * layer, and for `!important` declarations a LAYERED rule beats an unlayered one, so the links stayed hidden and More showed
+ * only three headings. Restating the rule in the same layer lets specificity decide again.
+ */
+@layer base {
+    .dh-more__list [data-dh-menu] > .dh-menu[hidden] {
+        display: block !important;
+    }
+}
+
+/*
  * v3 compatibility: transition property lists. v4 adds outline-color (a focus
  * outline would now fade in over 150ms where v3 snapped) and the gradient variables
  * to `transition` and `transition-colors`. These are the v3 lists, plus
