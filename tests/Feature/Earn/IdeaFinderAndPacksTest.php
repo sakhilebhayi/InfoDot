@@ -93,13 +93,14 @@ class IdeaFinderAndPacksTest extends TestCase
         $this->publishAll();
         $reviewer = $this->reviewer();
         $pack = BusinessPack::where('slug', 'online-tutor')->firstOrFail();
+        $before = $pack->version; // the upgrade migration (2026-12-03) already moved the first ten packs to version 2
         $words = ['title' => $pack->title, 'offer' => 'You help learners with one subject, online.'] + collect(BusinessPack::SECTIONS)->keys()->mapWithKeys(fn ($k) => [$k => $pack->getAttribute($k)])->all();
 
         $this->actingAs($reviewer)->post(route('earn.review.update', $pack), $words)->assertRedirect();
 
         $pack->refresh();
         $this->assertSame(BusinessPack::IN_REVIEW, $pack->status);
-        $this->assertSame(2, $pack->version);
+        $this->assertSame($before + 1, $pack->version);
         $this->get(route('earn.pack', $pack))->assertNotFound();
     }
 
