@@ -15,11 +15,9 @@ class ThirdPackBatchTest extends TestCase
     private function packs(): array
     {
         $all = [];
-        foreach (['a', 'b', 'c'] as $part) {
-            $path = database_path("earn/packs_batch3_{$part}.php");
-            if (is_file($path)) {
-                $all += (array) require $path;
-            }
+        // The third batch (new packs) and the fourth (the first ten, upgraded to the same standard).
+        foreach ((array) glob(database_path('earn/packs_batch[34]_*.php')) as $path) {
+            $all += (array) require $path;
         }
 
         return $all;
@@ -68,6 +66,9 @@ class ThirdPackBatchTest extends TestCase
     public function test_every_pack_in_the_batch_fits_the_idea_finder_and_the_kit(): void
     {
         foreach ($this->packs() as $slug => $p) {
+            if (! isset($p['starts_with'])) {
+                continue; // an upgraded pack carries words only: its matching fields stay as first written
+            }
             $this->assertContains($p['starts_with'], ['phone', 'laptop', 'skill'], $slug);
             $this->assertContains((int) $p['budget'], [0, 500, 2000], $slug);
             $this->assertContains((int) $p['hours'], [3, 6, 10], $slug);
