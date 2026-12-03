@@ -136,7 +136,7 @@ class PackView
             $head = $url !== null ? trim((string) strstr($line, $url, true)) : $line;
             $tail = $url !== null ? trim(substr((string) strstr($line, $url), strlen($url)), ' :') : '';
             $parts = array_map('trim', explode(':', rtrim($head, ': ')));
-            $out[] = ['title' => $parts[0] ?? $line, 'publisher' => $parts[1] ?? '', 'url' => $url, 'date' => $tail];
+            $out[] = ['title' => $parts[0], 'publisher' => $parts[1] ?? '', 'url' => $url, 'date' => $tail];
         }
 
         return $out;
