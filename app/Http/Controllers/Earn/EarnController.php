@@ -89,12 +89,16 @@ class EarnController extends Controller
     {
         $this->features->abortUnless(EarnFeatures::PACKS);
         $q = trim((string) $request->query('q', ''));
+        $with = array_key_exists((string) $request->query('with'), BusinessPack::STARTS_WITH) ? (string) $request->query('with') : '';
+        $nothing = $request->boolean('nothing');
 
         $packs = BusinessPack::published()
             ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w->where('title', 'like', '%'.$q.'%')->orWhere('offer', 'like', '%'.$q.'%')->orWhere('who_buys', 'like', '%'.$q.'%')))
+            ->when($with !== '', fn ($query) => $query->where('starts_with', $with))
+            ->when($nothing, fn ($query) => $query->where('budget_cents', 0))
             ->orderBy('title')->get();
 
-        return view('earn.packs', ['packs' => $packs, 'q' => $q]);
+        return view('earn.packs', ['packs' => $packs, 'q' => $q, 'with' => $with, 'nothing' => $nothing]);
     }
 
     public function pack(Request $request, BusinessPack $pack): View
