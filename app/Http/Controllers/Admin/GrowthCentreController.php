@@ -8,6 +8,7 @@ use App\Models\ReferralEvent;
 use App\Models\ReferralTier;
 use App\Services\Growth\GrowthMetrics;
 use App\Services\Growth\OnboardingInsights;
+use App\Services\Journey\JourneyMailReport;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -16,7 +17,7 @@ use Illuminate\View\View;
 /** R-59 Phase 1D: the Growth Centre. Platform administrators only; every figure is counted from real records. */
 class GrowthCentreController extends Controller
 {
-    private const TABS = ['overview' => 'Overview', 'funnel' => 'Funnel', 'channels' => 'Channels', 'geography' => 'Geography', 'platforms' => 'Platforms', 'referrals' => 'Referrals', 'targets' => 'Targets'];
+    private const TABS = ['overview' => 'Overview', 'funnel' => 'Funnel', 'channels' => 'Channels', 'geography' => 'Geography', 'platforms' => 'Platforms', 'referrals' => 'Referrals', 'emails' => 'Journey emails', 'targets' => 'Targets'];
 
     public function show(Request $request, GrowthMetrics $metrics, OnboardingInsights $insights, string $tab = 'overview'): View
     {
@@ -46,6 +47,7 @@ class GrowthCentreController extends Controller
             'geography' => $tab === 'geography' ? $metrics->geography() : null,
             'platforms' => $tab === 'platforms' ? $metrics->platforms() : null,
             'referrals' => $tab === 'referrals' ? $metrics->referrals() : null,
+            'journeyMail' => $tab === 'emails' ? JourneyMailReport::summary($from, $to) : null,
             'targets' => $tab === 'targets' ? $metrics->targets() : null,
         ]);
     }
