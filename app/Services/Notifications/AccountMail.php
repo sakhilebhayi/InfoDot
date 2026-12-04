@@ -42,6 +42,35 @@ class AccountMail
         $this->deliver($user, new SecurityNotice($suspended ? SecurityNotice::SUSPENDED : SecurityNotice::RESTORED, $user, $this->now(), (string) $reason), 'sec:susp:'.($suspended ? 'on' : 'off').':'.$user->getKey(), 300);
     }
 
+    /** Someone, signed in as the person, tried to change the password and gave the wrong current one. At most one message an hour. */
+    public function passwordChangeRefused(User $user): void
+    {
+        $this->deliver($user, new SecurityNotice(SecurityNotice::PASSWORD_CHANGE_REFUSED, $user, $this->now()), 'sec:pwfail:'.$user->getKey(), 3600);
+    }
+
+    /** New two-factor recovery codes were made; the old ones stopped working. */
+    public function recoveryCodes(User $user): void
+    {
+        $this->deliver($user, new SecurityNotice(SecurityNotice::RECOVERY_CODES, $user, $this->now()), 'sec:codes:'.$user->getKey(), 300);
+    }
+
+    /** The person used "sign out of my other browsers". */
+    public function otherBrowsersSignedOut(User $user): void
+    {
+        $this->deliver($user, new SecurityNotice(SecurityNotice::OTHER_BROWSERS, $user, $this->now()), 'sec:browsers:'.$user->getKey(), 300);
+    }
+
+    /** A company changed hands: both people hear it, whoever made the change. */
+    public function ownershipTransferred(User $formerOwner, User $newOwner, Team $team, string $formerOwnerRole): void
+    {
+        if ($team->personal_team) {
+            return;
+        }
+        $company = MembershipChanged::plainName($team);
+        $this->deliver($newOwner, new MembershipChanged(MembershipChanged::OWNER_NOW, $newOwner, $company), 'member:owner:'.$team->getKey().':'.$newOwner->getKey(), 3600);
+        $this->deliver($formerOwner, new MembershipChanged(MembershipChanged::OWNER_NO_LONGER, $formerOwner, $company, $formerOwnerRole), 'member:ownerold:'.$team->getKey().':'.$formerOwner->getKey(), 3600);
+    }
+
     /** R-72 (E-04): someone else changed the person's role in a company. */
     public function roleChanged(User $user, Team $team, string $roleName, ?User $actor): void
     {
@@ -75,7 +104,7 @@ class AccountMail
         }
 
         try {
-            Mail::to($email)->send(new AccountClosed($name, $this->now()));
+            Mail::to($email)->sendNow(new AccountClosed($name, $this->now()));
         } catch (\Throwable $e) {
             Log::error('account.mail_failed', ['category' => 'mail', 'mail' => AccountClosed::class, 'exception' => $e::class]);
         }
@@ -108,8 +137,11 @@ class AccountMail
         }
 
         try {
-            Mail::to($user->email)->send($mail);
+            // Sent now, not queued: an account message must not wait on a queue worker that may not be running (it was the reason a changed password
+            // went unannounced). Only the one request pays for the mail server, and a failure is logged, never shown.
+            Mail::to($user->email)->sendNow($mail);
         } catch (\Throwable $e) {
+            Cache::forget('account-mail:'.$throttleKey); // a message that never left must not block the next try
             // R-72 (E-09): at error level, so the ops alert counts it; the class only, never the message (it can hold the address).
             Log::error('account.mail_failed', ['category' => 'mail', 'mail' => $mail::class, 'exception' => $e::class]);
         }

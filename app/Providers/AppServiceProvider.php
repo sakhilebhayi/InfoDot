@@ -44,6 +44,7 @@ use App\Support\Input;
 use App\Support\LazyLoadLog;
 use App\Support\PlatformSecret;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\OtherDeviceLogout;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -64,6 +65,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\NotPwnedVerifier;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Cashier\Cashier;
+use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
 use Laravel\Fortify\Events\TwoFactorAuthenticationEnabled;
 use Laravel\Jetstream\Events\TeamMemberAdded;
@@ -205,6 +207,8 @@ class AppServiceProvider extends ServiceProvider
         // R-64 phase 7: account protection and company membership, told to the person they are about.
         Event::listen(TwoFactorAuthenticationEnabled::class, fn ($e) => $e->user instanceof User && app(AccountMail::class)->twoFactor($e->user, true));
         Event::listen(TwoFactorAuthenticationDisabled::class, fn ($e) => $e->user instanceof User && app(AccountMail::class)->twoFactor($e->user, false));
+        Event::listen(RecoveryCodesGenerated::class, fn ($e) => $e->user instanceof User && app(AccountMail::class)->recoveryCodes($e->user));
+        Event::listen(OtherDeviceLogout::class, fn ($e) => $e->user instanceof User && app(AccountMail::class)->otherBrowsersSignedOut($e->user));
         Event::listen(TeamMemberAdded::class, function (TeamMemberAdded $e): void {
             if ($e->user instanceof User && $e->team instanceof Team) {
                 app(AccountMail::class)->membership($e->user, $e->team, true, auth()->user());

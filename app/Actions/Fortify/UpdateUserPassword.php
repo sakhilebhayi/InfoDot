@@ -36,6 +36,7 @@ class UpdateUserPassword implements UpdatesUserPasswords
         ])->after(function ($validator) use ($user, $input) {
             if (! isset($input['current_password']) || ! Hash::check($input['current_password'], $user->password)) {
                 RateLimiter::hit('update-password:'.$user->getAuthIdentifier(), 600);
+                app(AccountMail::class)->passwordChangeRefused($user);
                 $validator->errors()->add('current_password', __('The provided password does not match your current password.'));
             }
         })->validateWithBag('updatePassword');

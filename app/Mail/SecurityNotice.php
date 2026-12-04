@@ -38,6 +38,13 @@ class SecurityNotice extends Mailable implements ShouldQueue
 
     public const RESTORED = 'restored';
 
+    /** Someone signed in as the person tried to change the password and did not know the current one. */
+    public const PASSWORD_CHANGE_REFUSED = 'password_change_refused';
+
+    public const RECOVERY_CODES = 'recovery_codes';
+
+    public const OTHER_BROWSERS = 'other_browsers';
+
     public int $tries = 3;
 
     /** An account deleted before the job runs means there is nobody to tell. */
@@ -59,6 +66,9 @@ class SecurityNotice extends Mailable implements ShouldQueue
             self::NEW_SIGN_IN => 'A new sign-in to your '.config('app.name').' account',
             self::SUSPENDED => 'Your '.config('app.name').' account has been suspended',
             self::RESTORED => 'Your '.config('app.name').' account is open again',
+            self::PASSWORD_CHANGE_REFUSED => 'Someone tried to change your '.config('app.name').' password',
+            self::RECOVERY_CODES => 'New two-factor recovery codes were made for your '.config('app.name').' account',
+            self::OTHER_BROWSERS => 'Your other browsers were signed out of '.config('app.name'),
             default => 'Two-factor sign-in was turned off for your '.config('app.name').' account',
         });
     }
@@ -80,13 +90,16 @@ class SecurityNotice extends Mailable implements ShouldQueue
                 self::NEW_SIGN_IN => 'Someone signed in to your account from '.MailText::safe($this->detail, 'a new browser'),
                 self::SUSPENDED => 'Your account was suspended by InfoDot',
                 self::RESTORED => 'Your account was opened again by InfoDot',
+                self::PASSWORD_CHANGE_REFUSED => 'Someone signed in as you tried to change your password but did not know the current one',
+                self::RECOVERY_CODES => 'New two-factor recovery codes were made for your account, and the old ones stopped working',
+                self::OTHER_BROWSERS => 'Your account was signed out of every other browser',
                 default => 'Two-factor sign-in was turned off for your account',
             },
             'kind' => $this->kind,
             'reason' => in_array($this->kind, [self::SUSPENDED, self::RESTORED], true) ? MailText::safe($this->detail, '', 400) : '',
             'at' => $this->at,
             'resetUrl' => route('password.request'),
-            'wasPassword' => $this->kind === self::PASSWORD_CHANGED,
+            'wasPassword' => in_array($this->kind, [self::PASSWORD_CHANGED, self::PASSWORD_CHANGE_REFUSED], true),
         ]);
     }
 }
