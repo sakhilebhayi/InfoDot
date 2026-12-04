@@ -5,13 +5,15 @@
 | The support desk (the contact page)
 |--------------------------------------------------------------------------
 | Who an enquiry goes to is decided here, from what the person chose in the list, never from anything they type. Each department has the
-| setting that holds its mailbox; none is written into the code. A department with no mailbox falls back to `general`, and if that is not
-| set either, the enquiry is still saved and waits in the staff desk, marked as not yet emailed to anyone.
+| setting that holds its mailbox. A department with no mailbox of its own goes to `general`, which is support@infodot.co.za unless
+| SUPPORT_TO_GENERAL says otherwise. If no mailbox at all is usable, the enquiry is still saved and waits in the staff desk, marked as not yet
+| emailed to anyone.
 |
 | Set on the host (.env), for example:  SUPPORT_TO_GENERAL=...  SUPPORT_TO_TECHNICAL=...  SUPPORT_TO_BILLING=...
 */
 return [
-    'general_to' => env('SUPPORT_TO_GENERAL', env('CONTACT_TO_ADDRESS')),
+    // Every team's enquiries go to InfoDot's support mailbox unless a team has a mailbox of its own set below (owner decision, 2026-12-05).
+    'general_to' => env('SUPPORT_TO_GENERAL') ?: (env('CONTACT_TO_ADDRESS') ?: 'support@infodot.co.za'),
 
     // key => [label shown, what the person is told it is routed to, the setting that holds the mailbox and its value, hint shown under the choice]
     'departments' => [

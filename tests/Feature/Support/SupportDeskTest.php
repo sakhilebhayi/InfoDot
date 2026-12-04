@@ -356,4 +356,23 @@ class SupportDeskTest extends TestCase
 
         $this->assertSame(0, SupportEnquiry::count());
     }
+
+    public function test_with_nothing_set_every_team_goes_to_the_support_mailbox(): void
+    {
+        // The defaults, as shipped: no team has its own mailbox and nothing overrides the general one.
+        $config = require base_path('config/support.php');
+        $this->assertSame('support@infodot.co.za', $config['general_to']);
+        foreach ($config['departments'] as $key => $department) {
+            $this->assertEmpty($department['to'], "$key has no mailbox of its own by default");
+        }
+
+        config(['support.general_to' => $config['general_to'], 'support.departments.technical.to' => null, 'support.departments.billing.to' => null]);
+
+        foreach (['technical', 'billing', 'executive', 'other'] as $i => $department) {
+            $this->post('/contact-send', $this->form(['department' => $department, 'email' => "person{$i}@example.org", 'message' => "A message number {$i} for the {$department} team."]));
+        }
+
+        Mail::assertSent(EnquiryReceived::class, 4);
+        Mail::assertNotSent(EnquiryReceived::class, fn ($m) => ! $m->hasTo('support@infodot.co.za'));
+    }
 }
