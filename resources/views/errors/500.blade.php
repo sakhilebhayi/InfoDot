@@ -7,10 +7,10 @@
 @endphp
 
 @if (is_string($reference) && $reference !== '')
-    @section('message', "That's on us, not you — an unexpected error interrupted this page. Try again in a moment; if it keeps happening, contact support and quote this reference so we can find exactly what failed.")
+    @section('message', "That is on us, not you. An unexpected error interrupted this page. Try again in a moment; if it keeps happening, contact support and quote this reference so we can find exactly what failed.")
     @section('reference', $reference)
 @else
-    @section('message', "That's on us, not you — an unexpected error interrupted this page. Try again in a moment; if it keeps happening, let us know and we'll take a look.")
+    @section('message', "That is on us, not you. An unexpected error interrupted this page. Try again in a moment; if it keeps happening, let us know and we'll take a look.")
 @endif
 
 @section('actions')

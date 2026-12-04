@@ -22,7 +22,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Event</th><th>Platform</th><th>Company</th><th>Change</th><th class="num">Attempts</th><th>{{ $state === 'delivered' ? 'Delivered' : 'Next attempt' }}</th><th>Last answer</th>@unless ($state === 'delivered')<th><span class="ix-sr">Retry</span></th>@endunless</tr></thead>
+                    <thead><tr><th scope="col">Event</th><th scope="col">Platform</th><th scope="col">Company</th><th scope="col">Change</th><th scope="col" class="num">Attempts</th><th scope="col">{{ $state === 'delivered' ? 'Delivered' : 'Next attempt' }}</th><th scope="col">Last answer</th>@unless ($state === 'delivered')<th scope="col"><span class="ix-sr">Retry</span></th>@endunless</tr></thead>
                     <tbody>
                         @foreach ($rows as $row)
                             @php

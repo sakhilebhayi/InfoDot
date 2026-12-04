@@ -19,7 +19,7 @@ class EnsureModerator
             return RequireTwoFactorForRole::refuse($request, 'moderation');
         }
 
-        abort_unless($user?->isModerator(), 403, 'Only moderators can open this page.');
+        abort_unless($user?->isModerator(), 403, 'This page is for InfoDot moderators. If you should have access, ask an administrator.');
 
         return $next($request);
     }

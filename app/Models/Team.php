@@ -242,7 +242,8 @@ class Team extends JetstreamTeam
 
         return match ($this->visibility()) {
             TeamProfile::PUBLIC => true,
-            TeamProfile::MEMBERS => $user !== null,
+            // "Members only" means people who proved they own an email address: a throwaway sign-up does not count.
+            TeamProfile::MEMBERS => $user !== null && ($user->hasVerifiedEmail() || $user->belongsToTeam($this)),
             default => $user !== null && ($user->belongsToTeam($this) || $user->isModerator()),
         };
     }
@@ -251,7 +252,7 @@ class Team extends JetstreamTeam
     public function scopeListedFor(Builder $query, ?User $user): void
     {
         $query->where('personal_team', false)
-            ->whereHas('profile', fn ($p) => $p->whereIn('visibility', $user ? [TeamProfile::PUBLIC, TeamProfile::MEMBERS] : [TeamProfile::PUBLIC])
+            ->whereHas('profile', fn ($p) => $p->whereIn('visibility', $user?->hasVerifiedEmail() ? [TeamProfile::PUBLIC, TeamProfile::MEMBERS] : [TeamProfile::PUBLIC])
                 // A listing with nothing in it helps no one: a business is listed once it says what it does.
                 ->whereNotNull('description')->where('description', '!=', '')
                 ->whereNull('restricted_at'));

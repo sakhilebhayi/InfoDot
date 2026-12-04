@@ -25,7 +25,14 @@
             </x-slot>
 
             <x-slot name="content">
-                {{ __('Are you sure you want to delete this company? Everything it owns, its business page included, will be permanently deleted.') }}
+                {{ __('Are you sure you want to delete this company? Everything it owns, its business page included, will be permanently deleted, for everyone in it.') }}
+
+                <div class="mt-4">
+                    <x-jet-label for="delete_team_password" value="{{ __('Your password') }}" />
+                    <x-jet-input id="delete_team_password" type="password" class="block w-full" autocomplete="current-password" wire:model="password" wire:keydown.enter="deleteTeam" required />
+                    <p class="ix-hint">{{ __('Asked for again because this cannot be undone.') }}</p>
+                    <x-jet-input-error for="password" />
+                </div>
             </x-slot>
 
             <x-slot name="footer">

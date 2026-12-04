@@ -24,7 +24,7 @@
         </div>
         <div class="ix-tablewrap">
             <table class="ix-table ix-adm__table">
-                <thead><tr><th>Active businesses</th><th class="num">Points</th><th>Where it stands</th></tr></thead>
+                <thead><tr><th scope="col">Active businesses</th><th scope="col" class="num">Points</th><th scope="col">Where it stands</th></tr></thead>
                 <tbody>
                     @foreach ($tiers as $tier)
                         @php($reward = $rewards->firstWhere('tier_id', $tier->id))

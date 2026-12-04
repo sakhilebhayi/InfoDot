@@ -103,7 +103,7 @@ class BusinessVerificationController extends Controller
 
         $this->verification->addEvidence($request->user(), $open, $this->evidence($data['evidence']));
 
-        return back()->with('status', 'Added to the application.');
+        return back()->with('status', 'Saved. Your addition is now part of the application.');
     }
 
     public function resubmit(Request $request, Team $team): RedirectResponse

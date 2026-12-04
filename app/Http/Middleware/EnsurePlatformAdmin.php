@@ -19,7 +19,7 @@ class EnsurePlatformAdmin
             return RequireTwoFactorForRole::refuse($request, 'platform administration');
         }
 
-        abort_unless($user?->can('administer-platforms'), 403, 'Only platform administrators can open this page.');
+        abort_unless($user?->can('administer-platforms'), 403, 'This page is for InfoDot administrators. Go back to your dashboard.');
 
         return $next($request);
     }

@@ -16,7 +16,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table">
-                        <thead><tr><th>Reference</th><th>Business</th><th>Appointment</th><th>When</th><th>Status</th><th></th></tr></thead>
+                        <thead><tr><th scope="col">Reference</th><th scope="col">Business</th><th scope="col">Appointment</th><th scope="col">When</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
                         <tbody>
                             @foreach ($rows as $b)
                                 @php($zone = ($b->team->bookingSetting ?? \App\Models\BookingSetting::forTeam($b->team))->zone())

@@ -16,7 +16,7 @@
             <p class="ix-hint ix-panel__body">No open reports.</p>
         @else
             <div class="ix-tablewrap"><table class="ix-table">
-                <thead><tr><th>Priority</th><th>Business</th><th>Concern</th><th>Received</th></tr></thead>
+                <thead><tr><th scope="col">Priority</th><th scope="col">Business</th><th scope="col">Concern</th><th scope="col">Received</th></tr></thead>
                 <tbody>
                     @foreach ($reports as $r)
                         <tr>
@@ -37,7 +37,7 @@
             <p class="ix-hint ix-panel__body">No open investigations.</p>
         @else
             <div class="ix-tablewrap"><table class="ix-table">
-                <thead><tr><th>Business</th><th>Concern</th><th class="num">Reports</th><th>Directory</th><th>Opened</th></tr></thead>
+                <thead><tr><th scope="col">Business</th><th scope="col">Concern</th><th scope="col" class="num">Reports</th><th scope="col">Directory</th><th scope="col">Opened</th></tr></thead>
                 <tbody>
                     @foreach ($investigations as $i)
                         <tr>
@@ -59,7 +59,7 @@
             <p class="ix-hint ix-panel__body">No open appeals.</p>
         @else
             <div class="ix-tablewrap"><table class="ix-table">
-                <thead><tr><th>Business</th><th>Against</th><th>Received</th></tr></thead>
+                <thead><tr><th scope="col">Business</th><th scope="col">Against</th><th scope="col">Received</th></tr></thead>
                 <tbody>
                     @foreach ($appeals as $a)
                         <tr>
@@ -79,7 +79,7 @@
             <p class="ix-hint ix-panel__body">No requests and no placements running.</p>
         @else
             <div class="ix-tablewrap"><table class="ix-table">
-                <thead><tr><th>Business</th><th>State</th><th>Decide</th></tr></thead>
+                <thead><tr><th scope="col">Business</th><th scope="col">State</th><th scope="col">Decide</th></tr></thead>
                 <tbody>
                     @foreach ($featureRequests as $req)
                         <tr>
@@ -118,7 +118,7 @@
         <section class="ix-panel ix-panel--clip" aria-labelledby="done-h">
             <div class="ix-panel__head"><h2 id="done-h">Recently concluded</h2></div>
             <div class="ix-tablewrap"><table class="ix-table">
-                <thead><tr><th>Business</th><th>Outcome</th><th>When</th></tr></thead>
+                <thead><tr><th scope="col">Business</th><th scope="col">Outcome</th><th scope="col">When</th></tr></thead>
                 <tbody>
                     @foreach ($recent as $i)
                         <tr><td><a class="title" href="{{ route('moderation.trust.investigation', $i) }}">{{ $i->team?->name }}</a></td><td>{{ $i->statusLabel() }}</td><td class="muted">{{ $i->decided_at?->format('j M Y') }}</td></tr>

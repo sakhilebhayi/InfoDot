@@ -51,7 +51,7 @@
                 </div>
                 <p class="ix-trend__axis"><span>{{ \Illuminate\Support\Carbon::parse($r['series'][0]['day'])->format('j M') }}</span><span>Peak {{ $peak }}</span><span>Today</span></p>
                 <details class="ix-vgap"><summary>The numbers as a table</summary>
-                    <div class="ix-tablewrap"><table class="ix-table"><thead><tr><th>Day</th><th class="num">Views</th><th class="num">In searches</th></tr></thead><tbody>
+                    <div class="ix-tablewrap"><table class="ix-table"><thead><tr><th scope="col">Day</th><th scope="col" class="num">Views</th><th scope="col" class="num">In searches</th></tr></thead><tbody>
                         @foreach (array_reverse($r['series']) as $d)<tr><td>{{ \Illuminate\Support\Carbon::parse($d['day'])->format('D j M') }}</td><td class="num">{{ $d['view'] }}</td><td class="num">{{ $d['search'] }}</td></tr>@endforeach
                     </tbody></table></div>
                 </details>

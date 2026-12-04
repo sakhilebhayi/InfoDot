@@ -42,7 +42,7 @@
     <section class="ix-panel ix-panel--clip" aria-label="Recommended platforms">
         <div class="ix-tablewrap">
             <table class="ix-table ix-adm__table">
-                <thead><tr><th>Platform</th><th>What it does</th><th>Why it is here</th><th></th></tr></thead>
+                <thead><tr><th scope="col">Platform</th><th scope="col">What it does</th><th scope="col">Why it is here</th><th scope="col"></th></tr></thead>
                 <tbody>
                     @foreach ($recommendations as $item)
                         <tr>

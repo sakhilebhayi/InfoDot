@@ -130,7 +130,7 @@
                         <div id="activityChart" class="ixa-chart" data-solutions="{{ $solutionTrend->values()->toJson() }}" data-questions="{{ $questionTrend->values()->toJson() }}" data-months="{{ $monthLabels->values()->toJson() }}" role="img" aria-label="Line chart of solutions and questions created per month over the last six months. The same values are listed in the table that follows."></div>
                         <table class="ix-sr">
                             <caption>Created per month</caption>
-                            <thead><tr><th>Month</th><th>Solutions</th><th>Questions</th></tr></thead>
+                            <thead><tr><th scope="col">Month</th><th scope="col">Solutions</th><th scope="col">Questions</th></tr></thead>
                             <tbody>
                                 @foreach($monthLabels->values() as $i => $label)
                                     <tr><td>{{ $label }}</td><td>{{ $solutionTrend->values()[$i] }}</td><td>{{ $questionTrend->values()[$i] }}</td></tr>

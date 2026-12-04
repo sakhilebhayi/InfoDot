@@ -61,7 +61,7 @@
             @if ($commissions->isNotEmpty())
                 <div class="ix-tablewrap">
                     <table class="ix-table">
-                        <thead><tr><th>Business</th><th class="num">Payment</th><th class="num">Your share</th><th>Status</th></tr></thead>
+                        <thead><tr><th scope="col">Business</th><th scope="col" class="num">Payment</th><th scope="col" class="num">Your share</th><th scope="col">Status</th></tr></thead>
                         <tbody>
                             @foreach ($commissions as $c)
                                 <tr>
@@ -83,7 +83,7 @@
             @if ($businesses->isNotEmpty())
                 <div class="ix-tablewrap">
                     <table class="ix-table">
-                        <thead><tr><th>Business</th><th>Commission runs until</th></tr></thead>
+                        <thead><tr><th scope="col">Business</th><th scope="col">Commission runs until</th></tr></thead>
                         <tbody>
                             @foreach ($businesses as $b)
                                 <tr><td data-label="Business">{{ $b->team?->name }}</td><td data-label="Runs until">{{ $b->ends_at ? $b->ends_at->format('j M Y') : 'Starts with its first licence payment' }}</td></tr>

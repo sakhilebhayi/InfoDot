@@ -16,7 +16,7 @@ class RefuseDemonstrationAccount
 
     public function handle(Request $request, Closure $next)
     {
-        abort_if($this->demo->isDemoUser($request->user()), 403, 'Demonstration accounts cannot be paid, billed or redeem Dot Points.');
+        abort_if($this->demo->isDemoUser($request->user()), 403, 'This is a demonstration account, so payments and Dot Points are switched off. Create a real account to use them.');
 
         return $next($request);
     }

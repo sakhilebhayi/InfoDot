@@ -30,7 +30,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
-                        <thead><tr><th>Plan</th><th>Kind</th><th>Price</th><th>Trial</th><th>On sale</th></tr></thead>
+                        <thead><tr><th scope="col">Plan</th><th scope="col">Kind</th><th scope="col">Price</th><th scope="col">Trial</th><th scope="col">On sale</th></tr></thead>
                         <tbody>
                             @foreach ($plans as $plan)
                                 <tr>
@@ -90,7 +90,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Feature</th><th>Key</th><th>Label</th><th>State</th><th>Change</th></tr></thead>
+                    <thead><tr><th scope="col">Feature</th><th scope="col">Key</th><th scope="col">Label</th><th scope="col">State</th><th scope="col">Change</th></tr></thead>
                     <tbody>
                         @foreach ($features as $feature)
                             <tr>

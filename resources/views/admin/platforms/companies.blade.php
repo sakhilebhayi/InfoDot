@@ -26,7 +26,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Company</th><th>Owner</th><th class="num">People</th><th>Platforms beyond the core</th></tr></thead>
+                    <thead><tr><th scope="col">Company</th><th scope="col">Owner</th><th scope="col" class="num">People</th><th scope="col">Platforms beyond the core</th></tr></thead>
                     <tbody>
                         @foreach ($companies as $company)
                             @php $own = $held[$company->id] ?? collect(); @endphp

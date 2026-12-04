@@ -132,7 +132,7 @@
                 @else
                     <div class="ix-tablewrap">
                         <table class="ix-table">
-                            <thead><tr><th>Reference</th><th>Solution</th><th class="num">Steps</th></tr></thead>
+                            <thead><tr><th scope="col">Reference</th><th scope="col">Solution</th><th scope="col" class="num">Steps</th></tr></thead>
                             <tbody>
                             @foreach ($solutions as $s)
                                 <tr>

@@ -193,7 +193,7 @@
                         <div class="ix-form__row">
                             <div class="ix-field">
                                 <label class="ix-label" for="phone">Business telephone</label>
-                                <input id="phone" name="phone" class="ix-input" maxlength="40" value="{{ old('phone', $profile?->contact_phone) }}">
+                                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="ix-input" maxlength="40" value="{{ old('phone', $profile?->contact_phone) }}">
                             </div>
                             <div class="ix-field">
                                 <label class="ix-label" for="address">Operating address</label>
@@ -240,7 +240,7 @@
                             <li>
                                 <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
                                 <span class="ix-evidence__name">{{ $team->name }} is a {{ strtolower($kinds[$link->kind] ?? $link->kind) }} of <a href="{{ route('business.show', $link->parent) }}">{{ $link->parent->name }}</a><small>{{ $link->status === 'confirmed' ? 'Confirmed by '.$link->parent->name.' on '.$link->decided_at?->format('j M Y') : 'Waiting for '.$link->parent->name.' to confirm' }}</small></span>
-                                <form method="post" action="{{ route('business.relationships.end', [$team, $link]) }}">@csrf @method('DELETE')<button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">{{ $link->status === 'pending' ? 'Withdraw' : 'End link' }}</button></form>
+                                <form method="post" action="{{ route('business.relationships.end', [$team, $link]) }}" data-confirm="{{ $link->status === 'pending' ? 'Withdraw this request? The other business is told.' : 'End this link? The other business is told.' }}" data-confirm-label="{{ $link->status === 'pending' ? 'Withdraw' : 'End link' }}">@csrf @method('DELETE')<button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">{{ $link->status === 'pending' ? 'Withdraw' : 'End link' }}</button></form>
                             </li>
                         @endforeach
                         @foreach ($incoming as $link)
@@ -253,7 +253,7 @@
                                         <form method="post" action="{{ route('business.relationships.decide', [$team, $link, 'decline']) }}">@csrf<button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Decline</button></form>
                                     </span>
                                 @else
-                                    <form method="post" action="{{ route('business.relationships.end', [$team, $link]) }}">@csrf @method('DELETE')<button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">End link</button></form>
+                                    <form method="post" action="{{ route('business.relationships.end', [$team, $link]) }}" data-confirm="{{ $link->status === 'pending' ? 'Withdraw this request? The other business is told.' : 'End this link? The other business is told.' }}" data-confirm-label="{{ $link->status === 'pending' ? 'Withdraw' : 'End link' }}">@csrf @method('DELETE')<button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">End link</button></form>
                                 @endif
                             </li>
                         @endforeach

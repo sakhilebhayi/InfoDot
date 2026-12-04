@@ -16,7 +16,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Platform</th><th>Sign-in client</th><th>Branding</th><th class="num">Version</th></tr></thead>
+                    <thead><tr><th scope="col">Platform</th><th scope="col">Sign-in client</th><th scope="col">Branding</th><th scope="col" class="num">Version</th></tr></thead>
                     <tbody>
                         @foreach ($platforms as $platform)
                             <tr>

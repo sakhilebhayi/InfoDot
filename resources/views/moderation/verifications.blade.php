@@ -21,7 +21,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table">
-                        <thead><tr><th>Business</th><th>Status</th><th>Kind</th><th class="num">Documents</th><th>Since</th></tr></thead>
+                        <thead><tr><th scope="col">Business</th><th scope="col">Status</th><th scope="col">Kind</th><th scope="col" class="num">Documents</th><th scope="col">Since</th></tr></thead>
                         <tbody>
                             @foreach ($rows as $v)
                                 <tr>

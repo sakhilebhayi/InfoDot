@@ -31,7 +31,7 @@ class BusinessRelationshipController extends Controller
 
         $parent = Team::where('code', strtoupper($data['code']))->where('personal_team', false)->first();
         if (! $parent) {
-            return back()->withErrors(['code' => 'No business has that owner code.'])->withInput();
+            return back()->withErrors(['code' => 'We could not find a business with that owner code. Check the code with the other business and try again.'])->withInput();
         }
 
         $this->identity->claim($request->user(), $team, $parent, $data['kind'], $data['note'] ?? null);
@@ -46,7 +46,7 @@ class BusinessRelationshipController extends Controller
         }
         $this->identity->decide($request->user(), $relationship, $decision === 'confirm');
 
-        return back()->with('status', $decision === 'confirm' ? 'Confirmed. The two businesses are linked.' : 'Declined.');
+        return back()->with('status', $decision === 'confirm' ? 'Confirmed. The two businesses are linked.' : 'You declined the link. The other business has been told.');
     }
 
     public function end(Request $request, Team $team, BusinessRelationship $relationship): RedirectResponse

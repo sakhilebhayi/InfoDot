@@ -26,7 +26,7 @@
         <section class="ix-panel ix-panel--clip" aria-label="Providers">
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Name customers see</th><th>Account (only your team sees this)</th><th>Hours</th><th>Status</th><th></th></tr></thead>
+                    <thead><tr><th scope="col">Name customers see</th><th scope="col">Account (only your team sees this)</th><th scope="col">Hours</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
                     <tbody>
                         @foreach ($providers as $provider)
                             <tr>

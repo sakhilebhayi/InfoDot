@@ -39,7 +39,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Gig</th><th>Business</th><th>Kind</th><th class="num">Pays</th><th>Due</th></tr></thead>
+                    <thead><tr><th scope="col">Gig</th><th scope="col">Business</th><th scope="col">Kind</th><th scope="col" class="num">Pays</th><th scope="col">Due</th></tr></thead>
                     <tbody>
                         @foreach ($gigs as $gig)
                             <tr>
