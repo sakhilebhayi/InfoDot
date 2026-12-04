@@ -26,7 +26,7 @@
         <div class="col-span-6 sm:col-span-4">
             <x-jet-label for="team_name" value="{{ __('Company name') }}" />
 
-            <x-jet-input id="team_name"
+            <x-jet-input id="team_name" required
                         type="text"
                         class="block w-full"
                         wire:model.defer="state.name"

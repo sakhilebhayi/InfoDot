@@ -34,7 +34,7 @@ class EnforceOidcRules
         if ($reason !== null) {
             Log::info('sso.authorize_rejected', ['reason' => $reason, 'client_id' => Input::text($request->query('client_id'))]);
 
-            abort(400, 'This sign-in request was not accepted. The requesting platform must retry with a valid request.');
+            abort(400, 'We could not sign you in from that app. Go back to it and try again. If it keeps failing, contact support.');
         }
 
         return $next($request);

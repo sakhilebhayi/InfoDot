@@ -26,7 +26,7 @@ final class RedemptionRecord
         return match ($status) {
             'pending' => 'Pending',
             'fulfilled' => 'Fulfilled',
-            'failed' => 'Failed',
+            'failed' => 'Did not go through',
             'cancelled' => 'Cancelled',
             default => ucfirst($status),
         };

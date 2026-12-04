@@ -409,7 +409,7 @@ class VerificationService
     private function assertReviewer(User $reviewer, BusinessVerification $v): void
     {
         if (! $this->canReview($reviewer, $v->team)) {
-            abort(403, 'Verification is decided by an InfoDot reviewer who is not part of the business.');
+            abort(403, 'Only an InfoDot reviewer can decide this application. A business cannot review its own.');
         }
     }
 

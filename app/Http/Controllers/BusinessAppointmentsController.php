@@ -270,7 +270,7 @@ class BusinessAppointmentsController extends Controller
     {
         $this->featureOpen();
         $this->belongs($team, $booking);
-        abort_unless($this->user()->can('manage', $booking), 403);
+        abort_unless($this->user()->can('manage', $booking), 403, 'You can change only the appointments that are yours, or all of them if you run the business.');
     }
 
     /** @param  Closure(Booking, User): mixed  $do */
@@ -281,7 +281,7 @@ class BusinessAppointmentsController extends Controller
         try {
             $do($booking, $this->user());
         } catch (BookingRefused $refused) {
-            abort_if($refused->reason === BookingRefused::NOT_ALLOWED, 403);
+            abort_if($refused->reason === BookingRefused::NOT_ALLOWED, 403, 'You are not allowed to do that with this appointment.');
 
             return redirect()->route('business.appointments.show', [$team, $booking])->withErrors(['action' => $refused->getMessage()]);
         }
@@ -299,7 +299,7 @@ class BusinessAppointmentsController extends Controller
         $this->featureOpen();
         $provider = $request->query('provider');
         $board = BookingBoard::for($this->user(), $team, is_string($provider) ? $provider : null);
-        abort_unless($board->canUse(), 403);
+        abort_unless($board->canUse(), 403, 'Bookings are not switched on for this business.');
 
         return $board;
     }

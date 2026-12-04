@@ -66,6 +66,11 @@ Still open after round 3: **directory and header search in SQL** (the PHP scorin
 - **Empty state** on the booking report's "most booked" list. The other lists the audit named are fixed option lists, not data.
 - **Browser accessibility pass:** the Playwright and axe suite that opens every signed-in screen at three widths already runs in CI and has passed on every PR this week.
 
+
+## Round 5 (the smaller items)
+
+Reworded the last terse messages (verification review, sign-in refusal, recommended solutions, redemption status "Did not go through"); `abort()` calls in booking, inbox, comments and invitation-link code now carry a sentence (the error pages deliberately never show it: a test proves a secret in an abort message cannot reach the page); two mail subjects say more (notice, welcome); labels for the two moderation reason fields; `required` and autocomplete on the profile, company name and add-person fields; lazy loading on below-the-fold photographs and fixed size on the profile photo. Checked and found already fine: every table header has `scope`, the search fields all have names, and the 429 page already has a way back. **Left as it is, on purpose:** the header search (four results, cached for a minute; FULLTEXT needs MySQL-only SQL and measurement on live data), the unrouted notifications view and controller (a test uses the controller), the lazy-loading guard (logs in production; an experiment found one real N+1, fixed).
+
 ## Notifications and email (verified earlier in this session)
 
 - Saves now raise a pop-up on every signed-in page (PR 375, live).

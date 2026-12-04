@@ -28,7 +28,7 @@ class BusinessInboxController extends Controller
     public function index(Request $request, Team $team): View
     {
         $user = $request->user();
-        abort_if($team->personal_team || ! $user->belongsToTeam($team), 403);
+        abort_if($team->personal_team || ! $user->belongsToTeam($team), 403, 'The inbox is for the people in this business.');
         $manager = Gate::allows('updateProfile', $team);
 
         $f = $request->validate([

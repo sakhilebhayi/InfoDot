@@ -77,7 +77,7 @@ class Answers extends Component
         $rows = json_decode($json, true);
 
         if (! is_array($rows) || count($rows) > 3) {
-            throw ValidationException::withMessages(['recommendations' => 'The recommended solutions could not be read. Remove them and pick again.']);
+            throw ValidationException::withMessages(['recommendations' => 'We could not use the solutions you picked. Remove them and choose them again.']);
         }
 
         $ids = collect($rows)->map(fn ($row) => (int) (is_array($row) ? ($row['id'] ?? 0) : 0))->filter(fn ($id) => $id > 0)->unique()->values();

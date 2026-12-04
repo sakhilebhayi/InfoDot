@@ -45,7 +45,7 @@
                     " />
                     {{-- The saved picture when it can load; the initial when there is none or its file is gone. --}}
                     @if ($photo = $this->user->photoUrl())
-                        <img src="{{ $photo }}" alt="{{ $this->user->name }}" class="h-20 w-20 cursor-pointer rounded-full object-cover" style="border: 1px solid var(--ix-rule-strong);">
+                        <img src="{{ $photo }}" alt="{{ $this->user->name }}" width="80" height="80" class="h-20 w-20 cursor-pointer rounded-full object-cover" style="border: 1px solid var(--ix-rule-strong);">
                     @else
                         <span class="ix-avatar" style="width: 80px; height: 80px; font-size: var(--dot-text-h2-size); cursor: pointer;">{{ $this->user->initial() }}</span>
                     @endif
@@ -75,14 +75,14 @@
         <!-- Name -->
         <div class="col-span-6 sm:col-span-4">
             <x-jet-label for="name" value="{{ __('Name') }}" />
-            <x-jet-input id="name" type="text" class="block w-full" wire:model.defer="state.name" autocomplete="name" />
+            <x-jet-input id="name" type="text" class="block w-full" wire:model.defer="state.name" autocomplete="name" required />
             <x-jet-input-error for="name" />
         </div>
 
         <!-- Email -->
         <div class="col-span-6 sm:col-span-4" x-data="{ original: @js($this->user->email), changed: false }">
             <x-jet-label for="email" value="{{ __('Email') }}" />
-            <x-jet-input id="email" type="email" class="block w-full" wire:model.defer="state.email" x-on:input="changed = $event.target.value.trim() !== original" />
+            <x-jet-input id="email" type="email" class="block w-full" wire:model.defer="state.email" x-on:input="changed = $event.target.value.trim() !== original"  required autocomplete="email" />
             <x-jet-input-error for="email" />
 
             {{-- R-72 (E-07): a new email address is where password resets go, so changing it needs the current password. --}}
