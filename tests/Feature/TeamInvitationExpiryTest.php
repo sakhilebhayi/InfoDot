@@ -55,6 +55,11 @@ class TeamInvitationExpiryTest extends TestCase
         return URL::signedRoute('team-invitations.accept', ['invitation' => $invitation]);
     }
 
+    private function joinUrl(TeamInvitation $invitation): string
+    {
+        return URL::signedRoute('team-invitations.join', ['invitation' => $invitation]);
+    }
+
     public function test_a_new_invitation_runs_for_fourteen_days(): void
     {
         $this->freezeTime();
@@ -70,7 +75,9 @@ class TeamInvitationExpiryTest extends TestCase
         $joiner = User::factory()->create(['email' => 'joiner@example.test']);
 
         $this->travel(13)->days();
-        $this->actingAs($joiner)->get($this->acceptUrl($invitation))->assertRedirect();
+        $this->actingAs($joiner)->get($this->acceptUrl($invitation))->assertOk()->assertSee('Nothing has changed yet');
+        $this->assertFalse($this->company->fresh()->hasUser($joiner), 'opening the link must not join');
+        $this->actingAs($joiner)->post($this->joinUrl($invitation))->assertRedirect();
 
         $this->assertTrue($this->company->fresh()->hasUser($joiner));
         $this->assertSame(0, TeamInvitation::count());
@@ -123,7 +130,7 @@ class TeamInvitationExpiryTest extends TestCase
 
         // And it can be accepted again.
         $again = User::factory()->create(['email' => 'again@example.test']);
-        $this->actingAs($again)->get($this->acceptUrl($fresh))->assertRedirect();
+        $this->actingAs($again)->post($this->joinUrl($fresh))->assertRedirect();
         $this->assertTrue($this->company->fresh()->hasUser($again));
     }
 

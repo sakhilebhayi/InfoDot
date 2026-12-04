@@ -59,6 +59,7 @@ class GigsController extends Controller
 
         return view('gigs.show', [
             'gig' => $gig, 'manages' => $manages, 'isEarner' => $isEarner,
+            'canCommit' => $user instanceof User && $this->board->commitsMoneyFor($user, $gig),
             'applications' => $manages ? $gig->applications()->with('user:id,name')->whereIn('status', [GigApplication::PENDING, GigApplication::CHOSEN])->orderBy('id')->get() : collect(),
             'records' => $manages ? fn (User $u) => $this->board->earnerRecord($u) : null,
             'mine' => $user instanceof User ? GigApplication::where('gig_id', $gig->id)->where('user_id', $user->getKey())->first() : null,

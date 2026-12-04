@@ -25,9 +25,9 @@ class HomeController extends Controller
         $team = $user->currentTeam;
 
         return view('home', [
-            'unsolved' => Questions::query()->where('status', '!=', 1)->withCount('comments')->with('user')->latest()->limit(5)->get(),
+            'unsolved' => Questions::query()->where('status', '!=', 1)->withCount('comments')->with(['user', 'team'])->latest()->limit(5)->get(),
             'unsolvedTotal' => Questions::query()->where('status', '!=', 1)->count(),
-            'solutions' => Solutions::query()->with('user')->latest()->limit(5)->get(),
+            'solutions' => Solutions::query()->with(['user', 'team'])->latest()->limit(5)->get(),
             'team' => $team,
             'people' => $team ? $team->allUsers()->take(8)->values() : collect([$user]),
             'memberCount' => $team ? $team->allUsers()->count() : 1,

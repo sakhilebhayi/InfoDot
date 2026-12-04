@@ -51,7 +51,13 @@ class CompanyPlatformsController extends Controller
 
         $features = PlatformFeature::where('platform_key', $caller)->orderBy('key')->get()->mapWithKeys(fn (PlatformFeature $f) => [$f->key => ['state' => $f->state, 'message' => $f->unavailableMessage()]])->all();
 
+        // A platform's secret opens only what that platform needs. For a company that does not hold the caller, the answer is the caller's own
+        // line ("not entitled") and nothing else: no list of what else the company has, and no member roles. So a leaked secret cannot be used
+        // to map every company. (Owner decision 2026-12-04.)
+        $holdsCaller = $access->companyHolds($team, $caller);
+
         $platforms = $access->catalogue()
+            ->filter(fn ($entry) => $holdsCaller || $entry->key === $caller)
             ->filter(fn ($entry) => $entry->discoverable && config('ecosystem.platforms.'.$entry->key) !== null && $access->governs($entry->key) || $entry->key === 'infodot')
             ->map(fn ($entry) => [
                 'key' => $entry->key,
@@ -75,7 +81,7 @@ class CompanyPlatformsController extends Controller
             'platform' => $caller,
             'company' => ['uuid' => $team->uuid, 'personal' => (bool) $team->personal_team],
             'platforms' => $platforms,
-            ...($member !== null ? ['member' => $this->membership($team, $member)] : []),
+            ...($member !== null ? ['member' => $holdsCaller ? $this->membership($team, $member) : null] : []),
         ]);
     }
 

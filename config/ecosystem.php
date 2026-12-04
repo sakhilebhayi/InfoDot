@@ -110,6 +110,16 @@ return [
         ->all(),
 
     /*
+    | The replacement secret, accepted alongside the current one while a platform's secret is being rotated
+    | (ECOSYSTEM_SECRET_<KEY>_NEXT). Set it here first, change the platform to send it, then make it the current secret and remove this
+    | line. See docs/programme/runbooks/platform-secret-rotation.md.
+    */
+    'service_secrets_next' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
+        ->mapWithKeys(fn ($key) => [$key => env('ECOSYSTEM_SECRET_'.strtoupper($key).'_NEXT')])
+        ->filter()
+        ->all(),
+
+    /*
     |--------------------------------------------------------------------------
     | Platforms read (GET /api/ecosystem/companies/{uuid}/platforms)
     |--------------------------------------------------------------------------

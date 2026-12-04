@@ -235,7 +235,7 @@
 
                             <div class="flex shrink-0 items-center gap-2">
                                 <!-- Manage Team Member Role -->
-                                @if (Gate::check('updateTeamMember', $team) && Laravel\Jetstream\Jetstream::hasRoles())
+                                @if (Gate::check('updateTeamMember', $team) && \App\Support\TeamRoles::canChange(auth()->user(), $team, $user) && Laravel\Jetstream\Jetstream::hasRoles())
                                     <button class="ix-btn ix-btn--sm" wire:click="manageRole('{{ $user->id }}')">
                                         {{ (Laravel\Jetstream\Jetstream::findRole(\App\Support\TeamRoles::normalise($user->membership->role))?->name ?? ucfirst($user->membership->role)) }}
                                     </button>
@@ -252,7 +252,7 @@
                                     </button>
 
                                 <!-- Remove Team Member -->
-                                @elseif (Gate::check('removeTeamMember', $team))
+                                @elseif (Gate::check('removeTeamMember', $team) && \App\Support\TeamRoles::canChange(auth()->user(), $team, $user))
                                     <button class="ix-btn ix-btn--sm ix-btn--ghost" style="color: var(--ix-danger);" wire:click="confirmTeamMemberRemoval('{{ $user->id }}')">
                                         {{ __('Remove') }}
                                     </button>

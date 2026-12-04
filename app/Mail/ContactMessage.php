@@ -16,7 +16,7 @@ class ContactMessage extends Mailable
     {
         return new Envelope(
             replyTo: [new Address($this->senderEmail, $this->senderName)],
-            subject: 'InfoDot contact form: '.mb_substr(preg_replace('/\s+/', ' ', $this->senderName), 0, 60),
+            subject: 'Contact form: '.mb_substr(preg_replace('/\s+/', ' ', $this->senderName), 0, 40).' wrote about '.mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags($this->body))), 0, 50),
         );
     }
 

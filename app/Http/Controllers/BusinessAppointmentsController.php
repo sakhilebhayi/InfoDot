@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
@@ -237,7 +238,9 @@ class BusinessAppointmentsController extends Controller
 
         if ($data['provider'] !== 'any') {
             $valid = ctype_digit($data['provider']) && $booking->appointmentType->providers()->active()->whereKey((int) $data['provider'])->exists();
-            abort_unless($valid, 422);
+            if (! $valid) {
+                throw ValidationException::withMessages(['provider' => 'Choose someone from the list of people who can take this booking.']);
+            }
             $providerId = (int) $data['provider'];
         }
 

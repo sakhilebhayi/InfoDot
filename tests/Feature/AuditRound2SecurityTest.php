@@ -51,7 +51,7 @@ class AuditRound2SecurityTest extends TestCase
         $stranger = User::factory()->create();
 
         $url = URL::signedRoute('team-invitations.accept', ['invitation' => $invitation]);
-        $this->actingAs($stranger)->get($url)->assertRedirect();
+        $this->actingAs($stranger)->post(URL::signedRoute('team-invitations.join', ['invitation' => $invitation]))->assertRedirect();
 
         $this->assertFalse($invited->fresh()->belongsToTeam($team));
         $this->assertFalse($stranger->fresh()->belongsToTeam($team));
@@ -64,7 +64,7 @@ class AuditRound2SecurityTest extends TestCase
         $invitation = $team->teamInvitations()->create(['email' => 'invited@example.org', 'role' => 'member']);
 
         $url = URL::signedRoute('team-invitations.accept', ['invitation' => $invitation]);
-        $this->actingAs($squatter)->get($url)->assertRedirect();
+        $this->actingAs($squatter)->post(URL::signedRoute('team-invitations.join', ['invitation' => $invitation]))->assertRedirect();
 
         $this->assertFalse($squatter->fresh()->belongsToTeam($team));
     }
@@ -76,7 +76,9 @@ class AuditRound2SecurityTest extends TestCase
         $invitation = $team->teamInvitations()->create(['email' => 'invited@example.org', 'role' => 'member']);
 
         $url = URL::signedRoute('team-invitations.accept', ['invitation' => $invitation]);
-        $this->actingAs($invited)->get($url)->assertRedirect();
+        $this->actingAs($invited)->get($url)->assertOk();
+        $this->assertFalse($invited->fresh()->belongsToTeam($team), 'opening the link must not join');
+        $this->actingAs($invited)->post(URL::signedRoute('team-invitations.join', ['invitation' => $invitation]))->assertRedirect();
 
         $this->assertTrue($invited->fresh()->belongsToTeam($team));
     }

@@ -58,11 +58,35 @@ final class TeamRoles
         return $user->ownsTeam($team) || $user->hasTeamRole($team, self::ADMIN);
     }
 
-    /** The roles this person may give to someone else. A manager can only bring people in as members. */
+    /**
+     * May this person change or remove that member's role? The owner may change anyone. An administrator may change managers and
+     * members, never another administrator and never the owner, so one administrator cannot lock out the others.
+     */
+    public static function canChange(User $actor, Team $team, User $target): bool
+    {
+        if ($target->ownsTeam($team)) {
+            return false;
+        }
+
+        if ($actor->ownsTeam($team)) {
+            return true;
+        }
+
+        return $actor->hasTeamRole($team, self::ADMIN) && ! $target->hasTeamRole($team, self::ADMIN);
+    }
+
+    /**
+     * The roles this person may give to someone else. Only the owner makes administrators; an administrator can bring people in as
+     * managers or members, and a manager only as members.
+     */
     public static function assignableBy(User $user, Team $team): array
     {
-        if (self::manages($user, $team)) {
+        if ($user->ownsTeam($team)) {
             return self::ASSIGNABLE;
+        }
+
+        if ($user->hasTeamRole($team, self::ADMIN)) {
+            return [self::MANAGER, self::MEMBER];
         }
 
         return $user->hasTeamRole($team, self::MANAGER) ? [self::MEMBER] : [];

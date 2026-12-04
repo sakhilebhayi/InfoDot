@@ -55,6 +55,7 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
     public function test_the_states_follow_the_records(): void
     {
         $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
         $state = fn (string $key) => collect($this->read($team->uuid)->json('platforms'))->firstWhere('key', $key)['status'];
         $row = fn (array $values) => PlatformEntitlement::updateOrCreate(['team_id' => $team->id, 'platform_key' => 'hr'], $values + ['source' => 'paid', 'access_mode' => 'everyone']);
 
@@ -142,16 +143,27 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
         $this->read($this->company()->uuid)->assertForbidden();
     }
 
-    public function test_a_personal_workspace_holds_the_core_only(): void
+    public function test_a_personal_workspace_holds_the_core_only_and_forms_hears_only_about_itself(): void
     {
         $person = $this->person();
 
+        // Forms is not core, so a personal workspace does not hold it: Forms is told "not entitled" and nothing else (no list, no roles).
         $platforms = collect($this->read($person->currentTeam->uuid)->assertOk()->assertJsonPath('company.personal', true)->json('platforms'))->keyBy('key');
 
-        $this->assertTrue($platforms['files']['entitled']);
-        $this->assertSame('included', $platforms['files']['status']);
+        $this->assertSame(['forms'], $platforms->keys()->all());
         $this->assertFalse($platforms['forms']['entitled']);
         $this->assertSame('company_required', $platforms['forms']['status']);
+    }
+
+    public function test_a_platform_learns_nothing_more_about_a_company_that_does_not_hold_it(): void
+    {
+        $team = $this->company();
+        $member = $this->memberOf($team, 'member');
+
+        $answer = $this->readMember($team->uuid, $member->uuid)->assertOk();
+
+        $this->assertSame(['forms'], collect($answer->json('platforms'))->pluck('key')->all());
+        $answer->assertJsonPath('member', null);
     }
 
     public function test_it_has_its_own_named_limiter_and_none_of_the_shared_ones(): void
@@ -268,6 +280,7 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
     public function test_a_member_is_answered_with_their_role(): void
     {
         $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
         $member = $this->memberOf($team, 'member');
         $admin = $this->memberOf($team, 'admin');
 
@@ -304,5 +317,16 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
         $this->readMember($team->uuid, $member->uuid, null)->assertUnauthorized()->assertJsonMissingPath('member');
         $this->readMember($team->uuid, $member->uuid, 'wrong')->assertUnauthorized();
         $this->readMember($team->uuid, 'not-a-uuid')->assertUnprocessable()->assertJsonMissingPath('member');
+    }
+
+    public function test_a_replacement_secret_is_accepted_alongside_the_current_one_during_a_rotation(): void
+    {
+        $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
+        config(['ecosystem.service_secrets_next' => ['forms' => 'replacement-secret-for-forms-0123456789abcdef']]);
+
+        $this->read($team->uuid, 'forms', self::FORMS)->assertOk();
+        $this->read($team->uuid, 'forms', 'replacement-secret-for-forms-0123456789abcdef')->assertOk();
+        $this->read($team->uuid, 'forms', 'a-secret-that-is-neither')->assertUnauthorized();
     }
 }

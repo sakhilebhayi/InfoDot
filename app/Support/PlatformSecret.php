@@ -6,17 +6,27 @@ use Illuminate\Http\Request;
 
 /**
  * Proves that a server to server call really comes from the platform it names: the bearer token must equal that
- * platform's own secret (ECOSYSTEM_SECRET_<KEY>), compared in constant time. One check for every endpoint a platform
+ * platform's own secret (ECOSYSTEM_SECRET_<KEY>, or ECOSYSTEM_SECRET_<KEY>_NEXT during a rotation), compared in constant time. One check for every endpoint a platform
  * calls with its secret (code redemption, the platforms read), so they cannot drift apart.
  */
 final class PlatformSecret
 {
     public static function proves(Request $request, string $platform): bool
     {
-        $secret = (string) config('ecosystem.service_secrets.'.$platform, '');
         $bearer = (string) $request->bearerToken();
 
-        return $secret !== '' && $bearer !== '' && hash_equals($secret, $bearer);
+        if ($bearer === '') {
+            return false;
+        }
+
+        // The current secret, and the replacement while a rotation is under way (two values, so changing a secret never means downtime).
+        foreach ([(string) config('ecosystem.service_secrets.'.$platform, ''), (string) config('ecosystem.service_secrets_next.'.$platform, '')] as $secret) {
+            if ($secret !== '' && hash_equals($secret, $bearer)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** Registered in the registry and switched on. */

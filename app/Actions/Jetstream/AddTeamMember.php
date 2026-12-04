@@ -4,8 +4,10 @@ namespace App\Actions\Jetstream;
 
 use App\Services\Licensing\LicenceAssignments;
 use App\Services\Licensing\SeatLedger;
+use App\Support\TeamRoles;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Laravel\Jetstream\Contracts\AddsTeamMembers;
 use Laravel\Jetstream\Events\AddingTeamMember;
 use Laravel\Jetstream\Events\TeamMemberAdded;
@@ -26,6 +28,10 @@ class AddTeamMember implements AddsTeamMembers
         Gate::forUser($user)->authorize('addTeamMember', $team);
 
         $this->validate($team, $email, $role);
+
+        if ($role !== null && ! in_array(TeamRoles::normalise($role), TeamRoles::assignableBy($user, $team), true)) {
+            throw ValidationException::withMessages(['role' => __('You can add people as :roles only.', ['roles' => implode(', ', TeamRoles::assignableBy($user, $team))])])->errorBag('addTeamMember');
+        }
 
         $newTeamMember = Jetstream::findUserByEmailOrFail($email);
 

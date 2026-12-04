@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
@@ -117,7 +118,9 @@ class BusinessInboxController extends Controller
 
         if ($manager && $request->has('assigned_to')) {
             $assignee = filled($data['assigned_to'] ?? null) ? User::find($data['assigned_to']) : null;
-            abort_if(filled($data['assigned_to'] ?? null) && $assignee === null, 422);
+            if (filled($data['assigned_to'] ?? null) && $assignee === null) {
+                throw ValidationException::withMessages(['assigned_to' => 'Choose someone from your team.']);
+            }
             $this->enquiries->assign($enquiry, $user, $assignee);
         }
 
