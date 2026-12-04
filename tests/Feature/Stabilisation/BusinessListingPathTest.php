@@ -119,6 +119,8 @@ class BusinessListingPathTest extends TestCase
         $this->assertStringContainsString('Not listed', $html);
         $this->assertStringContainsString('Choose Anyone or InfoDot users', $html);
 
+        // The create form's "saved" note was flashed by a component test (no session aging), so it would still be on the next page as a pop-up.
+        $this->flushSession();
         $this->actingAs(User::factory()->withPersonalTeam()->create())->get('/businesses?all=1')->assertDontSee('Karoo Boreholes');
         $this->signOut();
         $this->get('/businesses?all=1')->assertDontSee('Karoo Boreholes');
