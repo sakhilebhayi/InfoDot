@@ -5,6 +5,7 @@ namespace App\Services\Journey;
 use App\Mail\JourneyMail;
 use App\Models\EmailSuppression;
 use App\Models\JourneyEmail;
+use App\Models\SavedSolution;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Mail;
@@ -101,6 +102,15 @@ class JourneyMailer
                 continue;
             }
 
+            if ($key === 'education') {
+                $due = $this->education($user, $now, (int) $sequence['after_days']);
+                if ($due !== null && ! $this->already($user, 'education', $due['step'])) {
+                    return $due;
+                }
+
+                continue;
+            }
+
             if ($key === 'inactive') {
                 $active = $user->last_active_at;
                 if ($active === null || $verified === null) {
@@ -153,6 +163,43 @@ class JourneyMailer
                 'action' => $next['action'],
             ],
             'url' => $next['url'],
+            'extra' => [],
+        ];
+    }
+
+    /**
+     * One reading suggestion, once the person has been here a while and has saved nothing: the first knowledge category that answers a challenge they
+     * named (or suits their stage) and has at least one solution under it. Never promises results; it says where to read.
+     *
+     * @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null
+     */
+    private function education(User $user, CarbonInterface $now, int $afterDays): ?array
+    {
+        $verified = $user->email_verified_at;
+        $active = $user->last_active_at;
+
+        if ($verified === null || $active === null || $verified->gt($now->copy()->subDays($afterDays)) || $verified->lt($now->copy()->subDays((int) config('journey_mail.max_age_days')))) {
+            return null;
+        }
+        if ($active->lte($now->copy()->subDays(30)) || SavedSolution::query()->where('user_id', $user->id)->exists()) {
+            return null;
+        }
+
+        $pick = collect(JourneyKnowledge::for($user))->first(fn ($c) => $c['why'] !== null && $c['solutions'] > 0);
+
+        if ($pick === null) {
+            return null;
+        }
+
+        return [
+            'sequence' => 'education', 'step' => 'education_'.$pick['slug'],
+            'copy' => [
+                'subject' => 'A place to start reading: '.mb_strtolower($pick['name']),
+                'heading' => $pick['name'],
+                'lines' => [$pick['about'].' InfoDot has '.$pick['solutions'].' '.($pick['solutions'] === 1 ? 'solution' : 'solutions').' on this from other businesses.', 'This is general information, not professional advice. Save the ones you want to come back to.'],
+                'action' => 'Read about '.mb_strtolower($pick['name']),
+            ],
+            'url' => route('topics.show', $pick['topic']),
             'extra' => [],
         ];
     }

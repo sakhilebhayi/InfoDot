@@ -13828,3 +13828,7 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-journey__stages li.is-skipped,.ix-journey__stages li.is-untracked{opacity:.8}
 .ix-journey__name{font-weight:600}
 .ix-journey__state,.ix-journey__milestone{font-size:var(--dot-text-body-sm-size)}
+
+/* R-78 phase 3: knowledge page and save button. */
+.ix-detail__save{margin:0 0 1rem}
+.ix-inline{display:inline;margin-left:.5rem}
