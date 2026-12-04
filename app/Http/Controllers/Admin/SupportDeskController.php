@@ -95,15 +95,19 @@ class SupportDeskController extends Controller
         return redirect()->route('admin.support.show', $enquiry)->with('status', 'Note saved. Only staff can see it.');
     }
 
-    public function status(Request $request, SupportEnquiry $enquiry): RedirectResponse
+    public function status(Request $request, SupportEnquiry $enquiry, SupportMailer $mailer): RedirectResponse
     {
         $data = $request->validate(['status' => ['required', Rule::in(array_keys((array) config('support.statuses')))]]);
+        $before = $enquiry->status;
         $this->desk->setStatus($enquiry, $request->user(), $data['status']);
+        if ($before !== $enquiry->fresh()->status) {
+            $mailer->tellStatus($enquiry->fresh());
+        }
 
         return redirect()->route('admin.support.show', $enquiry)->with('status', 'Status is now '.config('support.statuses.'.$data['status']).'.');
     }
 
-    public function assign(Request $request, SupportEnquiry $enquiry): RedirectResponse
+    public function assign(Request $request, SupportEnquiry $enquiry, SupportMailer $mailer): RedirectResponse
     {
         $data = $request->validate(['assignee' => ['nullable', 'integer', 'exists:users,id']]);
         $to = isset($data['assignee']) ? User::find($data['assignee']) : null;
@@ -113,6 +117,7 @@ class SupportDeskController extends Controller
         }
 
         $this->desk->assign($enquiry, $request->user(), $to);
+        $mailer->tellAssignee($enquiry->fresh(), $to, $request->user());
 
         return redirect()->route('admin.support.show', $enquiry)->with('status', $to ? 'Assigned to '.$to->name.'.' : 'The enquiry is unassigned.');
     }

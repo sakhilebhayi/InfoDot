@@ -157,6 +157,23 @@ class UserNotice extends Model
 
     public const GIG_QUEUE = 'gig_queue';
 
+    /** The support desk (the contact page): the person's side (we have it, InfoDot replied, its status changed) and staff's side (new, replied, assigned). */
+    public const SUPPORT_RECEIVED = 'support_received';
+
+    public const SUPPORT_REPLY = 'support_reply';
+
+    public const SUPPORT_STATUS = 'support_status';
+
+    public const SUPPORT_NEW = 'support_new';
+
+    public const SUPPORT_PERSON_REPLIED = 'support_person_replied';
+
+    public const SUPPORT_ASSIGNED = 'support_assigned';
+
+    public const SUPPORT_KINDS = [
+        self::SUPPORT_RECEIVED, self::SUPPORT_REPLY, self::SUPPORT_STATUS, self::SUPPORT_NEW, self::SUPPORT_PERSON_REPLIED, self::SUPPORT_ASSIGNED,
+    ];
+
     public const GIG_KINDS = [
         self::GIG_APPLICATION, self::GIG_CHOSEN, self::GIG_PAID, self::GIG_DELIVERED, self::GIG_CHANGES, self::GIG_COMPLETED, self::GIG_PAID_OUT,
         self::GIG_PAYOUT_FAILED, self::GIG_DISPUTED, self::GIG_DISPUTE_DECIDED, self::GIG_CANCELLED, self::GIG_QUEUE,
@@ -182,6 +199,7 @@ class UserNotice extends Model
         self::PLATFORM_ENTITLEMENT, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
         ...self::GIG_KINDS,
+        ...self::SUPPORT_KINDS,
     ];
 
     public const KINDS = [
@@ -198,6 +216,7 @@ class UserNotice extends Model
         self::PLATFORM_ENTITLEMENT, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
         ...self::GIG_KINDS,
+        ...self::SUPPORT_KINDS,
     ];
 
     /**
@@ -211,6 +230,7 @@ class UserNotice extends Model
         'business' => 'Business workspace',
         'bookings' => 'Bookings and appointments',
         'gigs' => 'Gigs',
+        'support' => 'Support',
         'knowledge' => 'Questions and solutions',
         'seminars' => 'Seminars',
         'platforms' => 'Platforms',
@@ -224,6 +244,7 @@ class UserNotice extends Model
             $kind === self::TEAM_INVITATION => 'invitations',
             in_array($kind, self::BOOKING_KINDS, true) => 'bookings',
             in_array($kind, self::GIG_KINDS, true) => 'gigs',
+            in_array($kind, self::SUPPORT_KINDS, true) => 'support',
             in_array($kind, [self::PLATFORM_ENTITLEMENT], true) => 'platforms',
             str_starts_with($kind, 'seminar_') => 'seminars',
             in_array($kind, [self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED, self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP], true) => 'business',

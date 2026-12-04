@@ -1,4 +1,4 @@
-<x-public-layout title="Contact" band="CONTACT" crumb="Contact" bleed description="Write to InfoDot: technical help, your account, billing, security and privacy, partnerships or the executive office. Every message is saved with a reference number.">
+<x-public-layout title="Contact" band="CONTACT" crumb="Contact" bleed toasts description="Write to InfoDot: technical help, your account, billing, security and privacy, partnerships or the executive office. Every message is saved with a reference number.">
     @php
         $img = fn (string $n) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$n.'.jpg');
         $hints = collect($departments)->map(fn ($d) => $d['hint'])->all();

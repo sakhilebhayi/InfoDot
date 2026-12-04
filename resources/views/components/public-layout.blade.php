@@ -1,4 +1,4 @@
-@props(['title' => 'InfoDot', 'band' => null, 'crumb' => null, 'description' => null, 'landing' => false, 'motion' => null, 'reveal' => false, 'bleed' => false])
+@props(['title' => 'InfoDot', 'band' => null, 'crumb' => null, 'description' => null, 'landing' => false, 'motion' => null, 'reveal' => false, 'bleed' => false, 'toasts' => false])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dot-roboto">
 <head>
@@ -54,6 +54,10 @@
         @endif
 
         <main id="main" @class(['ix-page' => ! $landing && ! $motion && ! $bleed, 'ix-bleed' => $bleed])>{{ $slot }}</main>
+
+        @if ($toasts && auth()->check())
+            <x-ix.toasts :flash="\App\Support\Toast::fromSession()" :url="route('notices.arrivals')" :last="app(\App\Services\Knowledge\InAppNotices::class)->bellSummary(auth()->user())['latest']" />
+        @endif
 
         @include('layouts.app-footer')
     </div>

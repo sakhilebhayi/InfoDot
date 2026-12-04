@@ -101,3 +101,19 @@ Scale 0 to 10. "Basis" says what stands behind the number. None of these is an i
 2. Rendered pass of every signed-in screen at three widths with axe, and the seven personas against a seeded copy (R73-V1, R73-A3).
 3. Required markers, empty states and the remaining messages (R73-U6..U8).
 4. Image compression to WebP (R73-P2).
+
+
+## Contact page and support desk notifications
+
+Every step of an enquiry now tells people two ways, the email and the bell with its pop-up, and neither carries the message itself, only the reference.
+
+| What happens | The person | Staff |
+| --- | --- | --- |
+| A message is sent | Pop-up on the thank-you page (signed in), a bell notice, the confirmation email | A bell notice for every administrator who can open the desk, and the email to the team's mailbox |
+| Staff reply | Email with the reply, and a bell notice | none (nobody is told of their own act) |
+| The person replies | none | Bell notice and email to the assignee, or to the team and every administrator when nobody is assigned |
+| Marked in progress or open | Bell notice | none |
+| Marked resolved or closed | Bell notice and an email | none |
+| Assigned | none | Bell notice and an email to the person it was given to (not when they assign it to themselves) |
+
+The notification settings page has a Support category. Replies to your own enquiry are emailed whatever you choose, because you asked for them.

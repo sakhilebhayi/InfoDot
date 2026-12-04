@@ -1,4 +1,4 @@
-<x-public-layout title="Message received" band="CONTACT" crumb="Message received" bleed description="Your message to InfoDot was received." >
+<x-public-layout title="Message received" band="CONTACT" crumb="Message received" bleed toasts description="Your message to InfoDot was received." >
     @php
         $img = fn (string $n) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$n.'.jpg');
         $others = collect($tools)->reject(fn ($t) => $t['key'] === $enquiry->platform)->take(6);

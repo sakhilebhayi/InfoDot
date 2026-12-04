@@ -15,7 +15,7 @@ use Illuminate\Validation\ValidationException;
  */
 final class SupportDesk
 {
-    public function __construct(private readonly SupportAttachments $files, private readonly SupportRouting $routing) {}
+    public function __construct(private readonly SupportAttachments $files, private readonly SupportRouting $routing, private readonly SupportNotices $notices) {}
 
     /**
      * Save a new enquiry, once. The same `submission_token` twice gives back the first enquiry, so a double click or a refresh cannot make two.
@@ -81,6 +81,11 @@ final class SupportDesk
 
             $this->log($enquiry, $author, $staff ? 'staff_replied' : 'person_replied');
 
+            // After the work is committed, so a rolled-back reply tells nobody.
+            DB::afterCommit(fn () => $staff
+                ? $this->notices->staffReplied($enquiry->fresh(), $message->id, $author)
+                : $this->notices->personReplied($enquiry->fresh(), $message->id, $author));
+
             return $message;
         });
     }
@@ -116,7 +121,8 @@ final class SupportDesk
         }
 
         $enquiry->forceFill($changes)->save();
-        $this->log($enquiry, $staff, 'status_changed', ['from' => $from, 'to' => $status]);
+        $event = $this->log($enquiry, $staff, 'status_changed', ['from' => $from, 'to' => $status]);
+        $this->notices->statusChanged($enquiry->fresh(), $event->id, $staff);
     }
 
     public function assign(SupportEnquiry $enquiry, User $staff, ?User $to): void
@@ -127,13 +133,14 @@ final class SupportDesk
             $enquiry->forceFill(['status' => SupportEnquiry::OPEN])->save();
         }
 
-        $this->log($enquiry, $staff, 'assigned', ['to' => $to?->id]);
+        $event = $this->log($enquiry, $staff, 'assigned', ['to' => $to?->id]);
+        $this->notices->assigned($enquiry->fresh(), $to, $event->id, $staff);
     }
 
     /** @param  array<string, mixed>|null  $detail */
-    public function log(SupportEnquiry $enquiry, ?User $actor, string $type, ?array $detail = null): void
+    public function log(SupportEnquiry $enquiry, ?User $actor, string $type, ?array $detail = null): SupportEvent
     {
-        SupportEvent::create(['support_enquiry_id' => $enquiry->id, 'actor_user_id' => $actor?->id, 'type' => $type, 'detail' => $detail]);
+        return SupportEvent::create(['support_enquiry_id' => $enquiry->id, 'actor_user_id' => $actor?->id, 'type' => $type, 'detail' => $detail]);
     }
 
     private function nullable(mixed $value): ?string

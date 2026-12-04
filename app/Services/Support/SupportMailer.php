@@ -2,12 +2,15 @@
 
 namespace App\Services\Support;
 
+use App\Mail\Support\Assigned;
 use App\Mail\Support\EnquiryConfirmation;
 use App\Mail\Support\EnquiryReceived;
 use App\Mail\Support\PersonReplied;
 use App\Mail\Support\StaffReplied;
+use App\Mail\Support\StatusChanged;
 use App\Models\SupportEnquiry;
 use App\Models\SupportMessage;
+use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -60,6 +63,33 @@ final class SupportMailer
             Log::error('support.mail_failed', ['category' => 'mail', 'exception' => $e::class]);
 
             return false;
+        }
+    }
+
+    /** Resolved and closed are emailed to the person; the other steps are in-app only. */
+    public function tellStatus(SupportEnquiry $enquiry): void
+    {
+        if (! in_array($enquiry->status, [SupportEnquiry::RESOLVED, SupportEnquiry::CLOSED], true)) {
+            return;
+        }
+
+        try {
+            Mail::to($enquiry->email)->sendNow(new StatusChanged($enquiry));
+        } catch (\Throwable $e) {
+            Log::error('support.mail_failed', ['category' => 'mail', 'exception' => $e::class]);
+        }
+    }
+
+    public function tellAssignee(SupportEnquiry $enquiry, ?User $assignee, ?User $actor): void
+    {
+        if ($assignee === null || $assignee->is($actor)) {
+            return;
+        }
+
+        try {
+            Mail::to($assignee->email)->sendNow(new Assigned($enquiry));
+        } catch (\Throwable $e) {
+            Log::error('support.mail_failed', ['category' => 'mail', 'exception' => $e::class]);
         }
     }
 

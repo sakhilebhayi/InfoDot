@@ -7,9 +7,11 @@ use App\Rules\DeliverableEmailDomain;
 use App\Services\Support\SupportAttachments;
 use App\Services\Support\SupportDesk;
 use App\Services\Support\SupportMailer;
+use App\Services\Support\SupportNotices;
 use App\Services\Support\SupportRouting;
 use App\Support\BusinessTools;
 use App\Support\Platforms;
+use App\Support\Toast;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -101,6 +103,8 @@ class ContactController extends Controller
 
         // Saved. Only now is anything emailed, and a failure there is recorded on the enquiry, never shown as a failure to the person.
         $mailer->deliver($enquiry);
+        app(SupportNotices::class)->received($enquiry);
+        Toast::flash('Your message was sent. Your reference is '.$enquiry->reference.'.', 'ok', 'Sent');
 
         return $this->toThanks($enquiry);
     }
