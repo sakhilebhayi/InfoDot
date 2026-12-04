@@ -8,6 +8,7 @@ use App\Models\ModerationAppeal;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Services\Knowledge\ModerationService;
+use App\Support\Toast;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -40,6 +41,7 @@ class HiddenNotice extends Component
             $moderation->fileAppeal($this->item($moderation), Auth::user(), $this->appealText);
             $this->reset('appealText');
             $this->resetErrorBag();
+            $this->dispatch('ix-toast', text: 'Your appeal was sent. A moderator will look at it.', tone: 'ok', label: 'Sent');
         } catch (ValidationException $e) {
             $this->resetErrorBag();
             $this->addError('appealText', collect($e->errors())->flatten()->first());
@@ -50,6 +52,7 @@ class HiddenNotice extends Component
     {
         $item = $this->item($moderation);
         $moderation->restore($item, Auth::user());
+        Toast::flash('This is visible again.');
 
         // The rest of the page was drawn while the item was hidden, so load it again.
         $this->redirect(match (true) {

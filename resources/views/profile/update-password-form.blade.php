@@ -28,7 +28,7 @@
     </x-slot>
 
     <x-slot name="actions">
-        <x-jet-action-message on="saved">
+        <x-jet-action-message on="saved" toast="Your password was changed.">
             {{ __('Saved.') }}
         </x-jet-action-message>
 

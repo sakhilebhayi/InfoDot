@@ -35,7 +35,7 @@
         </x-slot>
 
         <x-slot name="actions">
-            <x-jet-action-message on="created">
+            <x-jet-action-message on="created" toast="Your access token was created. Copy it now; it is shown once.">
                 {{ __('Created.') }}
             </x-jet-action-message>
 

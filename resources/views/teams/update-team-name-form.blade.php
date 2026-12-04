@@ -51,7 +51,7 @@
 
     @if (Gate::check('update', $team))
         <x-slot name="actions">
-            <x-jet-action-message on="saved">
+            <x-jet-action-message on="saved" toast="The company name was saved.">
                 {{ __('Saved.') }}
             </x-jet-action-message>
 
