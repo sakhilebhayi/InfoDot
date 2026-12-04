@@ -18,6 +18,7 @@ use App\Http\Middleware\RecordUxSignals;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\RefuseDemonstrationAccount;
 use App\Http\Middleware\RememberPendingAuthorize;
+use App\Http\Middleware\RequestTiming;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ThrottleAccountForms;
 use App\Http\Middleware\TrimStrings;
@@ -58,6 +59,7 @@ class Kernel extends HttpKernel
         // \App\Http\Middleware\TrustHosts::class,
         TrustProxies::class,
         AssignRequestId::class,
+        RequestTiming::class,
         HandleCors::class,
         PreventRequestsDuringMaintenance::class,
         ValidatePostSize::class,
