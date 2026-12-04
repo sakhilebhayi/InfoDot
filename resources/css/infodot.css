@@ -13675,3 +13675,13 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-platecard__foot { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 12px 16px; border-top: 1px solid var(--ix-rule); color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
 .ix-platecard__foot b { color: var(--ix-text); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ix-platecard { transition: none; } .ix-platecard:hover { transform: none; } }
+
+/* R-73: a field the form will not accept empty says so in words, not by a colour or an asterisk alone. Entry pages (sign in, register) keep their own plainer look. */
+.ix-page .ix-label:has(+ :is(input, select, textarea):required)::after,
+.ix-page .ix-label:has(+ .ix-input:required)::after {
+    content: ' (required)';
+    color: var(--ix-text-3);
+    font-weight: 400;
+    font-size: var(--dot-text-caption-size);
+}
+.ix-entry .ix-label::after { content: none; }

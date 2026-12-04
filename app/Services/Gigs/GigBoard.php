@@ -77,6 +77,12 @@ class GigBoard
         return null;
     }
 
+    /** Choosing someone and paying commit the company's money, so only its owner may. (Owner decision, 2026-12-04.) */
+    public function commitsMoneyFor(User $user, Gig $gig): bool
+    {
+        return $gig->team !== null && $user->ownsTeam($gig->team);
+    }
+
     public function managesGig(User $user, Gig $gig): bool
     {
         $team = $gig->team;
@@ -231,6 +237,7 @@ class GigBoard
     public function choose(User $actor, Gig $gig, GigApplication $application): string
     {
         $this->mustManage($actor, $gig);
+        $this->mustBeOwner($actor, $gig);
 
         if ($gig->status !== Gig::OPEN || (int) $application->gig_id !== (int) $gig->getKey() || $application->status !== GigApplication::PENDING) {
             throw new GigRefused('That application cannot be chosen now.');
@@ -260,6 +267,7 @@ class GigBoard
     public function resumePayment(User $actor, Gig $gig): string
     {
         $this->mustManage($actor, $gig);
+        $this->mustBeOwner($actor, $gig);
 
         if ($gig->status !== Gig::AWAITING_PAYMENT) {
             throw new GigRefused('This gig is not waiting for a payment.');
@@ -714,6 +722,13 @@ class GigBoard
         });
         $this->log($gig, $actor, $why);
         $this->notifier->cancelled($gig, $actor);
+    }
+
+    private function mustBeOwner(User $actor, Gig $gig): void
+    {
+        if (! $this->commitsMoneyFor($actor, $gig)) {
+            throw new GigRefused('Only the owner of the company can choose someone for a gig and pay for it. Ask the owner to do this.');
+        }
     }
 
     private function mustManage(User $actor, Gig $gig): void

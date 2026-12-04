@@ -99,7 +99,7 @@ class TeamLicencesScreensTest extends LicenceTestCase
         app(InviteTeamMember::class)->invite($owner, $team, 'second@example.test', 'member');
         $invitation = TeamInvitation::firstOrFail();
         $invitee = User::factory()->create(['email' => 'second@example.test', 'email_verified_at' => now()]);
-        $this->actingAs($invitee)->get(URL::signedRoute('team-invitations.accept', ['invitation' => $invitation]))->assertRedirect();
+        $this->actingAs($invitee)->post(URL::signedRoute('team-invitations.join', ['invitation' => $invitation]))->assertRedirect();
         $this->assertTrue($team->fresh()->hasUserWithEmail('second@example.test'));
         $this->assertSame(0, app(SeatLedger::class)->summary($team->fresh())['available']);
     }

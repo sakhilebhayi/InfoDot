@@ -36,6 +36,11 @@ Route::group(['middleware' => config('jetstream.middleware', ['web'])], function
             Route::get('/team-invitations/{invitation}', [TeamInvitationController::class, 'accept'])
                 ->middleware(['signed'])
                 ->name('team-invitations.accept');
+
+            // The button on that page. Signed too, so it cannot be built by hand.
+            Route::post('/team-invitations/{invitation}', [TeamInvitationController::class, 'join'])
+                ->middleware(['signed'])
+                ->name('team-invitations.join');
         }
     });
 });

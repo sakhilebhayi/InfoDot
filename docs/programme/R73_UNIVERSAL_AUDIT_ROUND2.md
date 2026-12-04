@@ -26,7 +26,7 @@ Audited: `main` after PR 375 (pop-ups on saves) and with PR 376 (account emails 
 
 ## Open: decisions for the owner
 
-1. **Administrators can demote or remove other administrators** and create new ones; only the owner is protected. Least privilege would make admin changes owner-only. This changes how companies run, so it is not changed without a yes.
+1. (Decided, built in round 3.) **Administrators can demote or remove other administrators** and create new ones; only the owner is protected. Least privilege would make admin changes owner-only. This changes how companies run, so it is not changed without a yes.
 2. **Gig board: a manager can choose an applicant and start a charge in the company's name.** Licence buying is owner-only. Unverified who completes the payment; the gig board is switched off for now, so decide before it opens.
 3. **Invitation links change state on a plain link click (GET).** Signed and single-use, but a confirmation step ("Join this company") would be safer. Small build.
 4. **A leaked platform secret exposes every company's platform list and member roles** (by design for the ecosystem API). Option: limit each platform to companies that have switched it on.
@@ -43,6 +43,20 @@ Audited: `main` after PR 375 (pop-ups on saves) and with PR 376 (account emails 
 | R73-U8 | Low | Bare `abort(403/404/422)` with no sentence in about 15 places; contact-form mail subject says nothing about the message |
 | R73-A3 | Low | Dropdown component has no Escape handler (R-72 B-02 still unverified); some images lack width and height |
 | R73-V1 | Medium | The seven user types have not been run against a live copy; only code reading and the existing 3,200 tests back isolation |
+
+
+## Round 3 (owner decisions of 2026-12-04, PR 378)
+
+| Decision | What changed |
+| --- | --- |
+| Only the owner makes, demotes or removes administrators | `TeamRoles::canChange` and `assignableBy`; `UpdateTeamMemberRole` and `RemoveTeamMember` enforce it; the people list hides the buttons an administrator cannot use. Anyone can still leave. |
+| Only the owner chooses someone for a gig and pays | `GigBoard::choose` and `resumePayment` refuse everyone else; managers and administrators see a line saying to ask the owner |
+| Invitation links need a "Join this company" step | The emailed link shows the invitation and changes nothing; the button (a signed POST) joins. The invite-by-link flow already worked this way. |
+| A platform's secret opens only what that platform needs | The platforms read answers only the caller's own line (and no member roles) for a company that does not hold the caller. A second accepted secret per platform (`ECOSYSTEM_SECRET_<KEY>_NEXT`) makes rotation safe; steps are in `runbooks/platform-secret-rotation.md`. **The secrets themselves have not been rotated: they live in host `.env` files and need the owner (see the runbook).** |
+
+Other open items closed in round 3: ten photos recompressed (about 45 percent smaller, same pixel size); "(required)" shown on labels of fields marked required, and the company name field marked; Escape closes the dropdown; two 422 error pages became form messages; the contact-form mail subject now says what it is about; the business directory photo loads lazily; the home page no longer loads each question's company one by one.
+
+Still open after round 3: **directory and header search in SQL** (the PHP scoring is kept on purpose: moving it to FULLTEXT changes result order and cannot be tested on SQLite, so it needs a measured before and after on the live data size, R73-P1); lazy-loading guard in tests (an experiment showed one real N+1, now fixed, and many single-request loads that would need no change); the seven user types against a live copy (R73-V1); empty states and the remaining bare aborts (the 403/404 pages already explain themselves).
 
 ## Notifications and email (verified earlier in this session)
 

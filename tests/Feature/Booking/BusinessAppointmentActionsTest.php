@@ -194,8 +194,8 @@ class BusinessAppointmentActionsTest extends AppointmentsTestCase
 
         $this->mk('2026-11-30 08:00:00', Booking::CONFIRMED, $this->b);
         $this->act('/'.$b->id.'/assign', ['provider' => (string) $this->b->id])->assertSessionHasErrors('action');
-        $this->act('/'.$b->id.'/assign', ['provider' => '999999'])->assertStatus(422);
-        $this->act('/'.$b->id.'/assign', ['provider' => 'abc'])->assertStatus(422);
+        $this->act('/'.$b->id.'/assign', ['provider' => '999999'])->assertSessionHasErrors(['provider' => 'Choose someone from the list of people who can take this booking.']);
+        $this->act('/'.$b->id.'/assign', ['provider' => 'abc'])->assertSessionHasErrors('provider');
         $this->act('/'.$b->id.'/assign')->assertSessionHasErrors('provider');
     }
 

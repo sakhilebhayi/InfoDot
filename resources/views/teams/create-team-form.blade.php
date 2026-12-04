@@ -23,7 +23,7 @@
 
         <div class="col-span-6 sm:col-span-4">
             <x-jet-label for="name" value="Company name" />
-            <x-jet-input id="name" type="text" class="block w-full" wire:model.defer="state.name" autofocus />
+            <x-jet-input id="name" type="text" class="block w-full" wire:model.defer="state.name" autofocus required autocomplete="organization" />
             <x-jet-input-error for="name" />
         </div>
 

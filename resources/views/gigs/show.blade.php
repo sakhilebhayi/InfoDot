@@ -103,7 +103,8 @@
                                 <p class="ix-hint">{{ $record['completed'] === 0 ? 'No completed gigs yet.' : $record['completed'].' completed '.($record['completed'] === 1 ? 'gig' : 'gigs').($record['average'] !== null ? ', rated '.$record['average'].' out of 5 by '.$record['ratings'].' '.($record['ratings'] === 1 ? 'business' : 'businesses') : '').'.' }}</p>
                                 <p>{{ $application->pitch }}</p>
                                 <div class="ix-actions">
-                                    <form method="post" action="{{ route('gigs.choose', [$gig, $application->id]) }}" data-confirm="Choose {{ $application->user->name }}? You will pay {{ $money($gig->totalCents()) }} ({{ $money($gig->price_cents) }} for the work and {{ $money($gig->fee_cents) }} InfoDot fee). It is held until you accept the work." data-confirm-label="Choose and pay">@csrf<button class="ix-btn ix-btn--primary ix-btn--sm" type="submit" @disabled(! $paymentsReady)>Choose and pay</button></form>
+                                    @unless ($canCommit)<p class="ix-hint">Only the owner of the company chooses and pays. Ask them to choose this person.</p>@endunless
+                                    @if ($canCommit)<form method="post" action="{{ route('gigs.choose', [$gig, $application->id]) }}" data-confirm="Choose {{ $application->user->name }}? You will pay {{ $money($gig->totalCents()) }} ({{ $money($gig->price_cents) }} for the work and {{ $money($gig->fee_cents) }} InfoDot fee). It is held until you accept the work." data-confirm-label="Choose and pay">@csrf<button class="ix-btn ix-btn--primary ix-btn--sm" type="submit" @disabled(! $paymentsReady)>Choose and pay</button></form>@endif
                                     <form method="post" action="{{ route('gigs.block', $gig) }}" data-confirm="Block {{ $application->user->name }}? They will not see your business's gigs again." data-confirm-label="Block">@csrf<input type="hidden" name="user" value="{{ $application->user_id }}"><button class="ix-btn ix-btn--ghost ix-btn--sm" type="submit">Block</button></form>
                                 </div>
                             </article>
@@ -112,7 +113,7 @@
                         @endforelse
                     @elseif ($gig->status === 'awaiting_payment')
                         <p>You chose {{ $gig->earner?->name }}. They start once your payment of {{ $money($gig->totalCents()) }} is held.</p>
-                        <form method="post" action="{{ route('gigs.pay', $gig) }}">@csrf<button class="ix-btn ix-btn--primary" type="submit">Pay {{ $money($gig->totalCents()) }}</button></form>
+                        @if ($canCommit)<form method="post" action="{{ route('gigs.pay', $gig) }}">@csrf<button class="ix-btn ix-btn--primary" type="submit">Pay {{ $money($gig->totalCents()) }}</button></form>@else<p class="ix-hint">Only the owner of the company pays. Ask them to pay for this gig.</p>@endif
                     @elseif ($gig->status === 'in_progress')
                         <p>{{ $gig->earner?->name }} is working on it. Your payment is held until you accept the work.</p>
                     @elseif ($gig->status === 'delivered')

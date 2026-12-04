@@ -2,6 +2,7 @@
 
 namespace App\Actions\Jetstream;
 
+use App\Support\TeamRoles;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -39,8 +40,11 @@ class RemoveTeamMember implements RemovesTeamMembers
      */
     protected function authorize($user, $team, $teamMember)
     {
-        if (! Gate::forUser($user)->check('removeTeamMember', $team) &&
-            $user->id !== $teamMember->id) {
+        if ($user->id === $teamMember->id) {
+            return; // leaving is always allowed (the owner cannot: see ensureUserDoesNotOwnTeam)
+        }
+
+        if (! Gate::forUser($user)->check('removeTeamMember', $team) || ! TeamRoles::canChange($user, $team, $teamMember)) {
             throw new AuthorizationException;
         }
     }

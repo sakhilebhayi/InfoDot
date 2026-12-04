@@ -237,6 +237,26 @@ class GigBoardTest extends TestCase
             && $r['fee_cents'] === 5000 && $r['gig_ref'] === $gig->uuid && $r->hasHeader(Signature::SIGNATURE_HEADER));
     }
 
+    public function test_only_the_owner_can_choose_someone_or_pay_for_a_gig(): void
+    {
+        $gig = $this->postGig(500);
+        $this->earnerReady($this->earner);
+        $this->actingAs($this->earner)->post(route('gigs.apply', $gig), ['pitch' => 'I design menus and price lists for local shops.']);
+        $application = GigApplication::firstOrFail();
+
+        foreach (['admin', 'manager'] as $role) {
+            $boss = User::factory()->withPersonalTeam()->create(['email_verified_at' => now()]);
+            $this->acme->users()->attach($boss, ['role' => $role]);
+            $this->actingAs($boss)->post(route('gigs.choose', [$gig, $application->id]))->assertSessionHasErrors('gig');
+            $this->assertSame(Gig::OPEN, $gig->fresh()->status);
+        }
+
+        $this->actingAs($this->owner)->post(route('gigs.choose', [$gig, $application->id]))->assertRedirect('https://checkout.paystack.com/abc');
+
+        $admin = $this->acme->users()->wherePivot('role', 'admin')->first();
+        $this->actingAs($admin)->post(route('gigs.pay', $gig))->assertSessionHasErrors('gig');
+    }
+
     public function test_a_payment_event_must_be_signed_and_the_amount_must_match(): void
     {
         $gig = $this->postGig();
