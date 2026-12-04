@@ -19,6 +19,7 @@ use App\Listeners\RecordInAppNotice;
 use App\Listeners\RefreshAchievements;
 use App\Listeners\SkipMailToReservedDomains;
 use App\Livewire\Profile\UpdateProfileInformationForm;
+use App\Livewire\Teams\DeleteTeamForm;
 use App\Livewire\Teams\TeamMemberManager;
 use App\Livewire\Teams\TransferOwnershipForm;
 use App\Models\BusinessAppeal;
@@ -156,6 +157,8 @@ class AppServiceProvider extends ServiceProvider
         Livewire::component('teams.team-member-manager', TeamMemberManager::class);
         // R-49: the owner hands a company to one of its members (app/Livewire/Teams/TransferOwnershipForm.php).
         Livewire::component('teams.transfer-ownership-form', TransferOwnershipForm::class);
+        // The owner's password is asked for before a company is deleted.
+        Livewire::component('teams.delete-team-form', DeleteTeamForm::class);
         // Jetstream's profile form, returning to the account page after a picture is saved (app/Livewire/Profile/UpdateProfileInformationForm.php).
         Livewire::component('profile.update-profile-information-form', UpdateProfileInformationForm::class);
 

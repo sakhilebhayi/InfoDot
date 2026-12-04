@@ -13,7 +13,7 @@
             @if ($rows->isNotEmpty())
                 <div class="ix-tablewrap">
                     <table class="ix-table">
-                        <thead><tr><th>Pack</th><th class="num">Version</th><th>Last reviewed</th></tr></thead>
+                        <thead><tr><th scope="col">Pack</th><th scope="col" class="num">Version</th><th scope="col">Last reviewed</th></tr></thead>
                         <tbody>
                             @foreach ($rows as $pack)
                                 <tr>

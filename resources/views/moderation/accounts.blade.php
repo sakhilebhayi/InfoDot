@@ -27,7 +27,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Email address</th><th>Companies</th><th>Standing</th></tr></thead>
+                    <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Joined</th><th scope="col">Email address</th><th scope="col">Companies</th><th scope="col">Standing</th></tr></thead>
                     <tbody>
                         @foreach ($people as $person)
                             @php

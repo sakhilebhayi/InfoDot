@@ -53,7 +53,7 @@ class Queue extends Component
     /** Runs on the first load and on every later click, so a moderator who is demoted loses the desk at once. */
     public function boot(): void
     {
-        abort_unless(Auth::user()?->isModerator(), 403, 'Only moderators can open this page.');
+        abort_unless(Auth::user()?->isModerator(), 403, 'This page is for InfoDot moderators. If you should have access, ask an administrator.');
     }
 
     public function updatedStatus(): void

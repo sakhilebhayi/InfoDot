@@ -36,7 +36,7 @@
             <div class="ix-panel__body"><h2 class="ix-h2" id="saved-h">Your saved ideas</h2><p class="ix-hint">Only you can see these.</p></div>
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Saved</th><th>Ideas</th><th></th></tr></thead>
+                    <thead><tr><th scope="col">Saved</th><th scope="col">Ideas</th><th scope="col"></th></tr></thead>
                     <tbody>
                         @foreach ($saved as $result)
                             <tr>

@@ -37,7 +37,7 @@
         <div class="ix-panel__head"><h2 id="held-h">Platforms</h2><span class="ix-hint">{{ $entitlements->count() }} beyond the core</span></div>
         <div class="ix-tablewrap">
             <table class="ix-table ix-adm__table">
-                <thead><tr><th>Platform</th><th>Standing</th><th>Held as</th><th>For</th><th>Since</th><th>Until</th><th><span class="ix-sr">Manage</span></th></tr></thead>
+                <thead><tr><th scope="col">Platform</th><th scope="col">Standing</th><th scope="col">Held as</th><th scope="col">For</th><th scope="col">Since</th><th scope="col">Until</th><th scope="col"><span class="ix-sr">Manage</span></th></tr></thead>
                 <tbody>
                     @foreach ($entitlements as $entitlement)
                         <tr @if ($selected?->id === $entitlement->id) aria-current="true" @endif>

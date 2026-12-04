@@ -49,7 +49,7 @@
         <section class="ix-panel ix-panel--clip" aria-label="Onboarding funnel">
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Step</th><th class="num">People</th><th>Follows</th><th class="num">Share of that step</th><th class="num">Share of all who signed up</th></tr></thead>
+                    <thead><tr><th scope="col">Step</th><th scope="col" class="num">People</th><th scope="col">Follows</th><th scope="col" class="num">Share of that step</th><th scope="col" class="num">Share of all who signed up</th></tr></thead>
                     <tbody>
                         @foreach ($funnel as $row)
                             <tr>
@@ -71,7 +71,7 @@
             <div class="ix-panel__head"><h2>Sign-ups by homepage button</h2></div>
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Came from</th><th class="num">Accounts</th>@foreach (\App\Services\Growth\OnboardingFunnel::SOURCE_STEPS as $step)<th class="num">{{ config('onboarding.steps.'.$step) }}</th>@endforeach</tr></thead>
+                    <thead><tr><th scope="col">Came from</th><th scope="col" class="num">Accounts</th>@foreach (\App\Services\Growth\OnboardingFunnel::SOURCE_STEPS as $step)<th scope="col" class="num">{{ config('onboarding.steps.'.$step) }}</th>@endforeach</tr></thead>
                     <tbody>
                         @foreach ($sources as $row)
                             <tr><td class="title">{{ $row['label'] }}</td><td class="num">{{ number_format($row['accounts']) }}</td>@foreach ($row['steps'] as $people)<td class="num">{{ number_format($people) }}</td>@endforeach</tr>
@@ -86,7 +86,7 @@
             <div class="ix-panel__head"><h2>How companies were set up</h2></div>
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Way</th><th class="num">Started</th><th class="num">Confirmed</th><th class="num">Still open</th></tr></thead>
+                    <thead><tr><th scope="col">Way</th><th scope="col" class="num">Started</th><th scope="col" class="num">Confirmed</th><th scope="col" class="num">Still open</th></tr></thead>
                     <tbody>
                         @foreach ($capture as $row)
                             <tr><td class="title">{{ ['manual' => 'Typed by hand', 'website' => 'Read from a website', 'document' => 'Read from a document'][$row['source']] }}</td><td class="num">{{ number_format($row['started']) }}</td><td class="num">{{ number_format($row['confirmed']) }}</td><td class="num">{{ number_format($row['open']) }}</td></tr>
@@ -100,7 +100,7 @@
                 <div class="ix-panel__head"><h2>Where people stopped</h2></div>
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
-                        <thead><tr><th>Last step reached</th><th class="num">People</th></tr></thead>
+                        <thead><tr><th scope="col">Last step reached</th><th scope="col" class="num">People</th></tr></thead>
                         <tbody>@foreach ($insights['stopped'] as $row)<tr><td class="title">{{ $row['label'] }}</td><td class="num">{{ number_format($row['people']) }}</td></tr>@endforeach</tbody>
                     </table>
                 </div>
@@ -126,7 +126,7 @@
                 @else
                     <div class="ix-tablewrap">
                         <table class="ix-table ix-adm__table">
-                            <thead><tr><th>Field</th><th class="num">Found</th><th class="num">Kept as found</th><th class="num">Changed by the person</th></tr></thead>
+                            <thead><tr><th scope="col">Field</th><th scope="col" class="num">Found</th><th scope="col" class="num">Kept as found</th><th scope="col" class="num">Changed by the person</th></tr></thead>
                             <tbody>@foreach ($insights['website'] as $row)<tr><td class="title">{{ str_replace('_', ' ', $row['field']) }}</td><td class="num">{{ number_format($row['found']) }}</td><td class="num">{{ number_format($row['kept']) }}</td><td class="num">{{ number_format($row['changed']) }}</td></tr>@endforeach</tbody>
                         </table>
                     </div>
@@ -140,7 +140,7 @@
                 @else
                     <div class="ix-tablewrap">
                         <table class="ix-table ix-adm__table">
-                            <thead><tr><th>Signed in again at least</th><th class="num">Accounts old enough</th><th class="num">Did</th><th class="num">Share</th></tr></thead>
+                            <thead><tr><th scope="col">Signed in again at least</th><th scope="col" class="num">Accounts old enough</th><th scope="col" class="num">Did</th><th scope="col" class="num">Share</th></tr></thead>
                             <tbody>@foreach ($insights['retention']['windows'] as $w)<tr><td class="title">{{ $w['days'] }} {{ \Illuminate\Support\Str::plural('day', $w['days']) }} after signing up</td><td class="num">{{ number_format($w['cohort']) }}</td><td class="num">{{ number_format($w['returned']) }}</td><td class="num">{{ $w['share'] === null ? 'Not yet' : $w['share'].'%' }}</td></tr>@endforeach</tbody>
                         </table>
                     </div>
@@ -156,7 +156,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
-                        <thead><tr><th>Channel</th><th class="num">People</th><th class="num">Share of recorded arrivals</th></tr></thead>
+                        <thead><tr><th scope="col">Channel</th><th scope="col" class="num">People</th><th scope="col" class="num">Share of recorded arrivals</th></tr></thead>
                         <tbody>
                             @foreach ($channels['rows'] as $row)
                                 <tr><td class="title">{{ ucfirst(str_replace('_', ' ', $row['channel'])) }}</td><td class="num">{{ number_format($row['people']) }}</td><td class="num">{{ $row['share'] }}%</td></tr>
@@ -174,7 +174,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
-                        <thead><tr><th>Country</th><th class="num">Businesses</th></tr></thead>
+                        <thead><tr><th scope="col">Country</th><th scope="col" class="num">Businesses</th></tr></thead>
                         <tbody>
                             @foreach ($geography['rows'] as $row)
                                 <tr><td class="title">{{ $row['country'] }}</td><td class="num">{{ number_format($row['businesses']) }}</td></tr>
@@ -192,7 +192,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
-                        <thead><tr><th>Platform</th><th class="num">Businesses holding it</th></tr></thead>
+                        <thead><tr><th scope="col">Platform</th><th scope="col" class="num">Businesses holding it</th></tr></thead>
                         <tbody>
                             @foreach ($platforms as $row)
                                 <tr><td class="title">{{ config('ecosystem.platforms.'.$row['platform'].'.name', $row['platform']) }}</td><td class="num">{{ number_format($row['businesses']) }}</td></tr>

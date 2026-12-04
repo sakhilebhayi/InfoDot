@@ -1,0 +1,76 @@
+# R-73: universal security, UX and design audit, InfoDot round 2
+
+Brief: `~/Dot/briefs/UNIVERSAL_SECURITY_UX_AUDIT.md` (owner, 2026-12-04). Builds on `R72_ENTERPRISE_AUDIT.md` (6.9 / 10 at the start of R-72); R-72 findings are not repeated here.
+Audited: `main` after PR 375 (pop-ups on saves) and with PR 376 (account emails sent at once) open.
+
+## How this round was done, and what it is not
+
+- Three read-only code audits ran in parallel: access control and company data isolation; wording and forms; performance, images and accessibility. Each claim in the fixed list below was checked against the code by hand before it was changed.
+- These audits are static (reading code). No axe run, no response-time measurement, no live penetration test, and no testing of the seven user types against a running copy happened in this round. Where a score below depends on that, it says so.
+- The local test suite shows 68 failures, all present on an unmodified `main` on this machine too (platform and environment tests); this round adds none. CI is the authority and runs clean.
+
+## Fixed in this round (PR 377)
+
+| ID | Severity | Finding | Fix |
+| --- | --- | --- | --- |
+| R73-S1 | Medium | A "members only" business page (and its brochures and pictures) was open to any signed-in account, including a throwaway sign-up whose email was never confirmed | Visible only to confirmed accounts, and to the business's own people before they confirm (`Team::isVisibleTo`, `scopeListedFor`) |
+| R73-S2 | Medium | Deleting a company needed one click in an owner's open session, while handing it over needed the password | Password required (`App\Livewire\Teams\DeleteTeamForm`), with the wording on the form |
+| R73-S3 | Low | An invitation was accepted for the account that owns the invited address, whoever clicked, and without that address being confirmed | The clicker must be that account and the address must be confirmed (`TeamInvitationController`) |
+| R73-U1 | Medium | Error pages used long dashes against the house style; 503 said "scheduled maintenance" even for an outage | Reworded (419, 500, 503, shared layout title) |
+| R73-U2 | Medium | Terse refusals ("Only moderators can open this page", "Declined.", "No business has that owner code") | Reworded to say what happened and what to do next (10 messages) |
+| R73-U3 | Medium | Phone and address fields were plain text with no autocomplete hints | `type="tel"`, `autocomplete` and `inputmode` on phone, street, town, province, postal code, country |
+| R73-U4 | Medium | Posting an answer or reply could be double-submitted with no feedback | Submit buttons disabled while the request runs |
+| R73-U5 | Medium | "Withdraw" and "End link" on business relationships had no confirmation | Confirmation dialog that says the other business is told |
+| R73-A1 | Medium | 49 table header cells had no `scope` (46 table heads) | `scope="col"` on every `<thead>` header |
+| R73-A2 | Low | The solutions filter field had only a placeholder | Accessible name added |
+
+## Open: decisions for the owner
+
+1. **Administrators can demote or remove other administrators** and create new ones; only the owner is protected. Least privilege would make admin changes owner-only. This changes how companies run, so it is not changed without a yes.
+2. **Gig board: a manager can choose an applicant and start a charge in the company's name.** Licence buying is owner-only. Unverified who completes the payment; the gig board is switched off for now, so decide before it opens.
+3. **Invitation links change state on a plain link click (GET).** Signed and single-use, but a confirmation step ("Join this company") would be safer. Small build.
+4. **A leaked platform secret exposes every company's platform list and member roles** (by design for the ecosystem API). Option: limit each platform to companies that have switched it on.
+
+## Open: build work
+
+| ID | Sev | Finding |
+| --- | --- | --- |
+| R73-P1 | High | Directory word search still loads every match with four relations and sorts in PHP; header search is `LIKE '%q%'` (R-72 P-20..P-23, still open) |
+| R73-P2 | Medium | 10 photos over 300 KB (largest 675 KB); no WebP for most |
+| R73-P3 | Medium | Lazy-load guard only logs in production, so N+1 regressions can merge unseen |
+| R73-U6 | Medium | Required fields are not marked on the Jetstream forms (company, team members, profile); some placeholders carry the only hint |
+| R73-U7 | Medium | Empty states missing on a few lists (referrals, booking reports, admin platform audit, some Earn pages) |
+| R73-U8 | Low | Bare `abort(403/404/422)` with no sentence in about 15 places; contact-form mail subject says nothing about the message |
+| R73-A3 | Low | Dropdown component has no Escape handler (R-72 B-02 still unverified); some images lack width and height |
+| R73-V1 | Medium | The seven user types have not been run against a live copy; only code reading and the existing 3,200 tests back isolation |
+
+## Notifications and email (verified earlier in this session)
+
+- Saves now raise a pop-up on every signed-in page (PR 375, live).
+- Account emails (password changed, wrong-password attempt, two-factor, recovery codes, other browsers, new sign-in, suspension, role, membership, ownership, welcome, account closed) are sent at once, not queued (PR 376). **Delivery from the live host is unproven**: the host's mail settings cannot be seen from the repository, and the queue cron log for this app was last written about 2.5 days before the check on 2026-12-04.
+
+## Scorecard (evidence-limited; not inflated)
+
+Scale 0 to 10. "Basis" says what stands behind the number. None of these is an independent verification.
+
+| Category | Score | Basis |
+| --- | ---: | --- |
+| Security | 8.0 | R-72 fixes, three more closed here; two owner decisions open; no live penetration test |
+| Data protection | 8.0 | Private disk, byte-checked uploads, escaped output, nonce CSP (read, not attacked) |
+| Authentication and authorization | 8.0 | Company routes traced clean by reading; admin-on-admin and gig roles open; seven personas not run live |
+| UI/UX | 7.5 | Pack and settings pages reworked; signed-in screens not yet rendered at three widths |
+| Psychological design | 7.0 | Plain, respectful wording mostly; required-field and empty-state gaps |
+| Copywriting and communication | 7.5 | Ten messages and four error pages fixed; about 15 bare aborts remain |
+| Notifications and email | 7.0 | Coverage now complete and tested; live delivery unproven |
+| Functionality | 8.0 | Full suite green in CI; no live journey run this round |
+| Performance | 5.5 | Search still PHP-side; nothing measured |
+| Accessibility | 7.0 | Static checks clean on motion, labels, headings; axe not run this round |
+| Cross-platform consistency | 6.5 | InfoDot only in this round |
+| Overall enterprise readiness | 7.3 | Weighted by the above; the live-delivery, performance and live-persona checks cap it |
+
+## Next round (one PR each)
+
+1. Directory and header search in SQL with FULLTEXT, and a measured before and after (R73-P1).
+2. Rendered pass of every signed-in screen at three widths with axe, and the seven personas against a seeded copy (R73-V1, R73-A3).
+3. Required markers, empty states and the remaining messages (R73-U6..U8).
+4. Image compression to WebP (R73-P2).

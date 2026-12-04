@@ -15,7 +15,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Level</th><th>Account</th><th>Matches verified</th><th class="num">Score</th><th>Found</th></tr></thead>
+                    <thead><tr><th scope="col">Level</th><th scope="col">Account</th><th scope="col">Matches verified</th><th scope="col" class="num">Score</th><th scope="col">Found</th></tr></thead>
                     <tbody>
                         @foreach ($open as $c)
                             <tr>
@@ -39,7 +39,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Account</th><th>Verified business</th><th>Outcome</th><th>When</th></tr></thead>
+                    <thead><tr><th scope="col">Account</th><th scope="col">Verified business</th><th scope="col">Outcome</th><th scope="col">When</th></tr></thead>
                     <tbody>
                         @foreach ($recent as $c)
                             <tr>

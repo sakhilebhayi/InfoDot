@@ -28,7 +28,7 @@
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table">
-                        <thead><tr><th>Gig</th><th>Business</th><th class="num">Price</th><th>Status</th>@if ($empty === null)<th class="num">New applications</th>@endif</tr></thead>
+                        <thead><tr><th scope="col">Gig</th><th scope="col">Business</th><th scope="col" class="num">Price</th><th scope="col">Status</th>@if ($empty === null)<th scope="col" class="num">New applications</th>@endif</tr></thead>
                         <tbody>
                             @foreach ($rows as $gig)
                                 <tr>
@@ -51,7 +51,7 @@
             <div class="ix-panel__body"><h2 class="ix-h2" id="applied-h">Applied for</h2></div>
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Gig</th><th>Business</th><th>Your application</th></tr></thead>
+                    <thead><tr><th scope="col">Gig</th><th scope="col">Business</th><th scope="col">Your application</th></tr></thead>
                     <tbody>
                         @foreach ($applied as $a)
                             <tr>

@@ -32,7 +32,7 @@
         <section class="ix-panel ix-panel--clip" aria-label="Appointment types">
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>Name</th><th>Length</th><th>Fee</th><th>Format</th><th>Who takes it</th><th>Status</th><th></th></tr></thead>
+                    <thead><tr><th scope="col">Name</th><th scope="col">Length</th><th scope="col">Fee</th><th scope="col">Format</th><th scope="col">Who takes it</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
                     <tbody>
                         @foreach ($types as $type)
                             <tr>

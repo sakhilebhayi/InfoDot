@@ -21,7 +21,7 @@
     <section class="ix-panel ix-panel--clip" aria-label="Platforms">
         <div class="ix-tablewrap">
             <table class="ix-table ix-adm__table">
-                <thead><tr><th>Platform</th><th>Working</th><th>Shown to businesses</th><th>Pricing</th><th class="num">Companies using it</th></tr></thead>
+                <thead><tr><th scope="col">Platform</th><th scope="col">Working</th><th scope="col">Shown to businesses</th><th scope="col">Pricing</th><th scope="col" class="num">Companies using it</th></tr></thead>
                 <tbody>
                     @foreach ($entries as $entry)
                         @php

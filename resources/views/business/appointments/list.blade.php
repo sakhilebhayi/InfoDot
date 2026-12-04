@@ -15,7 +15,7 @@
         <section class="ix-panel ix-panel--clip" aria-label="{{ $titles[$tab] }}">
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>When</th><th>Reference</th><th>Customer</th><th>Appointment</th><th>Who</th><th>Status</th><th></th></tr></thead>
+                    <thead><tr><th scope="col">When</th><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Appointment</th><th scope="col">Who</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
                     <tbody>
                         @foreach ($rows as $b)
                             @php

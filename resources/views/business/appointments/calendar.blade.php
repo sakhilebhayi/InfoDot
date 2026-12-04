@@ -66,7 +66,7 @@
                 @else
                     <div class="ix-tablewrap">
                         <table class="ix-table">
-                            <thead><tr><th>Time</th><th>Customer</th><th>Appointment</th><th>Who</th><th>Status</th></tr></thead>
+                            <thead><tr><th scope="col">Time</th><th scope="col">Customer</th><th scope="col">Appointment</th><th scope="col">Who</th><th scope="col">Status</th></tr></thead>
                             <tbody>
                                 @foreach ($day['bookings'] as $b)
                                     <tr>

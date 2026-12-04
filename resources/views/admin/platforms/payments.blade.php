@@ -29,7 +29,7 @@
         <section class="ix-panel ix-panel--clip ix-vgap" aria-label="Confirmed events">
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>When</th><th>Event</th><th>Company</th><th>Platform</th><th>Plan</th><th class="num">Amount</th><th>Paid to</th><th>Reference</th><th>Result</th></tr></thead>
+                    <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">Company</th><th scope="col">Platform</th><th scope="col">Plan</th><th scope="col" class="num">Amount</th><th scope="col">Paid to</th><th scope="col">Reference</th><th scope="col">Result</th></tr></thead>
                     <tbody>
                         @foreach ($confirmations as $c)
                             <tr>

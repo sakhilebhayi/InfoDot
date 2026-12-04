@@ -101,7 +101,7 @@
                     </div>
                     <div class="ix-field">
                         <x-jet-label for="contact_phone" value="Business phone" />
-                        <x-jet-input id="contact_phone" type="text" name="contact_phone" :value="old('contact_phone', $p['contact_phone'] ?? '')" maxlength="40" />
+                        <x-jet-input id="contact_phone" type="tel" inputmode="tel" autocomplete="tel" name="contact_phone" :value="old('contact_phone', $p['contact_phone'] ?? '')" maxlength="40" />
                         @isset($p['contact_phone'])<p class="ix-hint">Read from {{ $isDoc ? 'your document' : $site }}.</p>@endisset
                     </div>
                     <div class="ix-field">

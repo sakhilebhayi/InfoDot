@@ -32,7 +32,7 @@
         <section class="ix-panel ix-panel--clip" aria-label="Upcoming closures">
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>What</th><th>From</th><th>Until</th><th>Applies to</th><th>Note</th><th></th></tr></thead>
+                    <thead><tr><th scope="col">What</th><th scope="col">From</th><th scope="col">Until</th><th scope="col">Applies to</th><th scope="col">Note</th><th scope="col"></th></tr></thead>
                     <tbody>
                         @foreach ($closures as $closure)
                             @php

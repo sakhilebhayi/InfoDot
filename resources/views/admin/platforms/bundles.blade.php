@@ -16,7 +16,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">
-                    <thead><tr><th>Bundle</th><th>Platforms</th><th>Price</th><th>On sale</th></tr></thead>
+                    <thead><tr><th scope="col">Bundle</th><th scope="col">Platforms</th><th scope="col">Price</th><th scope="col">On sale</th></tr></thead>
                     <tbody>
                         @foreach ($bundles as $bundle)
                             @php $onSale = $bundle->active && $bundle->approved_at && $bundle->amount_minor !== null && $bundle->currency !== null; @endphp

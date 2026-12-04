@@ -49,7 +49,7 @@ class TransferOwnershipForm extends Component
         if (! Hash::check($this->password, (string) $owner->password)) {
             $this->password = '';
 
-            throw ValidationException::withMessages(['password' => __('This password does not match our records.')]);
+            throw ValidationException::withMessages(['password' => __('That password is not right. Try again, or reset it from the sign-in page.')]);
         }
 
         $role = $action->transfer($owner, $this->team, $candidate);

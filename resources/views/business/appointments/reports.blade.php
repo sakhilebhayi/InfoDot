@@ -83,7 +83,7 @@
                 <p class="ix-hint">Requests made in the period, and appointments that fall in it (not cancelled, rejected or expired).{{ $report['trend']['unit'] === 'week' ? ' Weeks start on Monday.' : '' }}</p></div>
             <div class="ix-tablewrap">
                 <table class="ix-table">
-                    <thead><tr><th>{{ $report['trend']['unit'] === 'week' ? 'Week of' : 'Day' }}</th><th>Requested</th><th>Appointments</th></tr></thead>
+                    <thead><tr><th scope="col">{{ $report['trend']['unit'] === 'week' ? 'Week of' : 'Day' }}</th><th scope="col">Requested</th><th scope="col">Appointments</th></tr></thead>
                     <tbody>
                         @foreach ($report['trend']['rows'] as $r)
                             @if ($r['made'] > 0 || $r['held'] > 0)

@@ -67,7 +67,7 @@
                         <option value="harmful">Harmful or misleading</option>
                         <option value="other">Something else</option>
                     </select>
-                    <button type="submit" class="ix-btn">Send report</button>
+                    <button type="submit" class="ix-btn" wire:loading.attr="disabled">Send report</button>
                     <button type="button" class="ix-link" wire:click="$set('reporting', null)">Cancel</button>
                     @error('report') <p class="ix-error" role="alert">{{ $message }}</p> @enderror
                 </form>
@@ -120,7 +120,7 @@
 
             @include('attachments._uploader', ['idPrefix' => 'answer', 'payloadModel' => 'attachmentsPayload', 'clearEvent' => 'answer-attachments-clear', 'label' => 'Show your answer'])
             @error('attachments') <p class="ix-error" role="alert">{{ $message }}</p> @enderror
-            <button type="submit" class="ix-btn ix-btn--primary">Post your answer</button>
+            <button type="submit" class="ix-btn ix-btn--primary" wire:loading.attr="disabled" wire:target="publish">Post your answer</button>
         </form>
     @endif
 </section>
