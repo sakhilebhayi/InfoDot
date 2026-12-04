@@ -202,6 +202,28 @@
                 </div>
             @endif
         </section>
+    @elseif ($tab === 'emails')
+        <section class="ix-panel" aria-labelledby="jm-h" data-journey-mail>
+            <div class="ix-panel__head"><h2 id="jm-h">Journey emails</h2></div>
+            <div class="ix-panel__body">
+                <p class="ix-hint">
+                    @if (config('journey_mail.enabled')) Sending is on. @else Sending is switched off (JOURNEY_MAIL_ENABLED). Nothing below has been sent yet. @endif
+                    Counts are emails recorded by the engine. Opens and clicks are not tracked: we do not use tracking pixels. People who asked to stop guidance emails: {{ number_format($journeyMail['opted_out']) }}. Suppressed addresses: {{ number_format($journeyMail['suppressed']) }}.
+                </p>
+                @if ($journeyMail['rows'] === [])
+                    <p>No journey email has been recorded yet.</p>
+                @else
+                    <table class="ix-table">
+                        <thead><tr><th scope="col">Sequence</th><th scope="col">Email</th><th scope="col">Sent</th><th scope="col">Failed</th></tr></thead>
+                        <tbody>
+                            @foreach ($journeyMail['rows'] as $row)
+                                <tr><td>{{ $row['label'] }}</td><td>{{ $row['step'] }}</td><td>{{ number_format($row['sent']) }}</td><td>{{ number_format($row['failed']) }}</td></tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @endif
+            </div>
+        </section>
     @elseif ($tab === 'referrals')
         <section class="ix-panel" aria-label="Referrals">
             <div class="ix-panel__body">

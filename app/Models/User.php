@@ -44,6 +44,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'suspended_at' => 'datetime',
         'getting_started_dismissed_at' => 'datetime',
         'platform_opened_at' => 'datetime',
+        'last_active_at' => 'datetime',
+        'journey_emails_off_at' => 'datetime',
         'points_expiry_emails' => 'boolean',
         'achievements_public' => 'boolean',
         'badges_visible' => 'boolean',

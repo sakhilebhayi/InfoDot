@@ -21,6 +21,7 @@ use App\Http\Middleware\RememberPendingAuthorize;
 use App\Http\Middleware\RequestTiming;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ThrottleAccountForms;
+use App\Http\Middleware\TouchLastActive;
 use App\Http\Middleware\TrimStrings;
 use App\Http\Middleware\TrustProxies;
 use App\Http\Middleware\VerifyCsrfToken;
@@ -106,6 +107,7 @@ class Kernel extends HttpKernel
             AddQueuedCookiesToResponse::class,
             StartSession::class,
             AuthenticateSession::class,
+            TouchLastActive::class,
             EndSuspendedSession::class, // a suspended account's open session ends on its next request
             ShareErrorsFromSession::class,
             VerifyCsrfToken::class,

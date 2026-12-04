@@ -27,5 +27,6 @@ return [
         'business:enquiry-follow-ups',
         'business:verifications',
         'support:retry-mail',
+        'journey:mail',
     ],
 ];
