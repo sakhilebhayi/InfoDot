@@ -49,6 +49,7 @@ use App\Http\Controllers\MyBookingsController;
 use App\Http\Controllers\NoticesController;
 use App\Http\Controllers\NotificationPreferencesController;
 use App\Http\Controllers\Onboarding\BusinessController;
+use App\Http\Controllers\Onboarding\DiscoveryController;
 use App\Http\Controllers\Onboarding\RecommendationsController;
 use App\Http\Controllers\PeopleController;
 use App\Http\Controllers\PlatformAccessController;
@@ -203,6 +204,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/onboarding/business', [BusinessController::class, 'store'])->middleware('throttle:10,1,onboarding.business')->name('onboarding.business.store');
 
     // R-59 Phase 1B: the platforms that fit what the business told us, each with the reason it was chosen.
+    Route::get('/journey/discovery', [DiscoveryController::class, 'show'])->name('journey.discovery');
+    Route::post('/journey/discovery', [DiscoveryController::class, 'update'])->middleware('throttle:20,1,journey.discovery')->name('journey.discovery.update');
     Route::get('/onboarding/recommendations', [RecommendationsController::class, 'show'])->name('onboarding.recommendations');
     Route::post('/onboarding/recommendations', [RecommendationsController::class, 'update'])->middleware('throttle:20,1,onboarding.recommendations')->name('onboarding.recommendations.update');
     Route::post('/onboarding/platforms', [RecommendationsController::class, 'activate'])->middleware('throttle:10,1,onboarding.platforms')->name('onboarding.platforms.activate');

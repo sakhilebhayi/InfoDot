@@ -1,0 +1,33 @@
+@props(['journey'])
+@php
+    $labels = [
+        'done' => 'Done', 'current' => 'Now', 'upcoming' => 'Next', 'skipped' => 'Not needed for your stage', 'untracked' => 'Not tracked yet',
+    ];
+@endphp
+<section class="ix-panel ix-journey" aria-labelledby="journey-h" data-journey data-ix-reveal>
+    <div class="ix-panel__body">
+        <h2 class="ix-h2" id="journey-h">Your business journey</h2>
+        @if ($journey['next'])
+            <div class="ix-journey__next" data-journey-next="{{ $journey['next']['stage'] }}">
+                <p class="ix-journey__kicker">Your next step</p>
+                <h3 class="ix-h3">{{ $journey['next']['title'] }}</h3>
+                <p>{{ $journey['next']['why'] }}</p>
+                <p><a class="ix-btn ix-btn--primary" href="{{ $journey['next']['url'] }}">{{ $journey['next']['action'] }}</a></p>
+            </div>
+        @else
+            <p data-journey-all-done>Every step we can measure today is done. Revenue and growth will show here once connected platforms report real figures.</p>
+        @endif
+
+        <x-progress.bar label="Journey" :value="$journey['done']" :max="max(1, $journey['counted'])" :value-text="$journey['done'].' of '.$journey['counted'].' steps done'" size="sm" />
+
+        <ol class="ix-journey__stages" aria-label="Journey stages">
+            @foreach ($journey['stages'] as $stage)
+                <li class="is-{{ $stage['state'] }}" data-stage="{{ $stage['key'] }}" @if ($stage['state'] === 'current') aria-current="step" @endif>
+                    <span class="ix-journey__name">{{ $stage['label'] }}</span>
+                    <span class="ix-journey__state">{{ $labels[$stage['state']] }}</span>
+                    @if ($stage['state'] === 'done')<span class="ix-journey__milestone">{{ $stage['milestone'] }}</span>@endif
+                </li>
+            @endforeach
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Services\Journey;
+
+use App\Models\Enquiry;
+use App\Models\Team;
+use App\Models\User;
+use App\Support\GettingStarted;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Where a person's business stands on the journey from sign-up to growth, and the one thing to do next.
+ *
+ * Every stage is judged from facts already in the database (a company, its essentials, answers given, platforms held, a colleague, an enquiry
+ * received). A stage is done only when its action happened, never because a page was opened. Stages with no fact to read yet are "untracked",
+ * and are never shown as done. A stage that does not apply to this business (planning, for one that is already running) is "skipped".
+ */
+final class Journey
+{
+    public const DONE = 'done';
+
+    public const CURRENT = 'current';
+
+    public const UPCOMING = 'upcoming';
+
+    public const SKIPPED = 'skipped';
+
+    public const UNTRACKED = 'untracked';
+
+    /**
+     * @return array{stages: list<array{key: string, label: string, state: string, milestone: string}>, done: int, counted: int, next: array{stage: string, title: string, why: string, url: string, action: string}|null, business: ?Team}
+     */
+    public static function for(User $user): array
+    {
+        $business = GettingStarted::managedBusiness($user);
+        $profile = $business?->profile()->first();
+        $held = $business === null ? [] : self::heldPlatforms($business);
+
+        $facts = [
+            'account' => $user->hasVerifiedEmail(),
+            'profile' => $business !== null && self::essentialsComplete($business),
+            'discovery' => $profile !== null && filled($profile->stage) && filled($profile->offering) && (! empty($profile->challenges) || ! empty($profile->objectives)),
+            'planning' => array_intersect($held, (array) config('journey.planning_platforms')) !== [],
+            'tools' => $held !== [],
+            'operations' => $business !== null && $held !== [] && $user->platform_opened_at !== null && ($business->users()->exists() || $business->teamInvitations()->exists()),
+            'customers' => $business !== null && Enquiry::query()->where('team_id', $business->id)->exists(),
+        ];
+        $untracked = ['revenue', 'growth'];
+        $planningNeeded = in_array($profile?->stage, (array) config('journey.planning_stages'), true);
+
+        $stages = [];
+        $currentSet = false;
+        $done = 0;
+        $counted = 0;
+
+        foreach (config('journey.stages') as $key => $meta) {
+            if (in_array($key, $untracked, true)) {
+                $state = self::UNTRACKED;
+            } elseif ($key === 'planning' && ! $planningNeeded) {
+                $state = self::SKIPPED;
+            } else {
+                $counted++;
+                if ($facts[$key]) {
+                    $state = self::DONE;
+                    $done++;
+                } elseif (! $currentSet) {
+                    $state = self::CURRENT;
+                    $currentSet = true;
+                } else {
+                    $state = self::UPCOMING;
+                }
+            }
+            $stages[] = ['key' => $key, 'label' => $meta['label'], 'state' => $state, 'milestone' => $meta['milestone']];
+        }
+
+        $current = collect($stages)->firstWhere('state', self::CURRENT);
+
+        return [
+            'stages' => $stages,
+            'done' => $done,
+            'counted' => $counted,
+            'next' => $current === null ? null : self::nextAction($current['key'], $business),
+            'business' => $business,
+        ];
+    }
+
+    /** @return array{stage: string, title: string, why: string, url: string, action: string} */
+    private static function nextAction(string $stage, ?Team $business): array
+    {
+        $needsCompany = $business === null;
+
+        return match (true) {
+            $stage === 'profile' && $needsCompany => ['stage' => $stage, 'title' => 'Create your company profile', 'why' => 'Your company is what you manage on InfoDot: its page, its people and its platforms. A name and a sentence is enough to start.', 'url' => route('onboarding.business'), 'action' => 'Create your company'],
+            $stage === 'profile' => ['stage' => $stage, 'title' => 'Finish your business profile', 'why' => 'A complete profile shows customers and partners who you are, and helps InfoDot suggest what fits.', 'url' => route('business.edit', $business), 'action' => 'Complete the profile'],
+            $stage === 'discovery' => ['stage' => $stage, 'title' => 'Tell us where your business is', 'why' => 'A few questions (about two minutes) let InfoDot suggest the right knowledge and tools. You can skip any you are not sure about and change them later.', 'url' => route('journey.discovery'), 'action' => 'Answer a few questions'],
+            $stage === 'planning' => ['stage' => $stage, 'title' => 'Start planning your business', 'why' => 'Write the plan and work out the numbers in Dot.Docs, Dot.Sheet or Dot.Projects. Switching one on is free and buys nothing.', 'url' => route('onboarding.recommendations'), 'action' => 'Choose a planning tool'],
+            $stage === 'tools' => ['stage' => $stage, 'title' => 'Switch on your first tools', 'why' => 'Pick the platforms that fit what you told us. Each one is explained before you switch it on.', 'url' => route('onboarding.recommendations'), 'action' => 'See the suggestions'],
+            $stage === 'account' => ['stage' => $stage, 'title' => 'Confirm your email address', 'why' => 'It keeps your account safe and lets us reach you about your business.', 'url' => route('verification.notice'), 'action' => 'Confirm my email'],
+            $stage === 'customers' => ['stage' => $stage, 'title' => 'Help customers find you', 'why' => 'A published business page that accepts enquiries is how customers write to you. Check that yours says what you offer.', 'url' => route('business.edit', $business), 'action' => 'Review the business page'],
+            default => ['stage' => $stage, 'title' => 'Bring your team in', 'why' => 'Running a business should not mean doing everything alone. Invite a colleague and open one of your platforms; you decide who can see what.', 'url' => $business === null ? route('onboarding.business') : route('teams.show', $business).'#members', 'action' => 'Invite someone'],
+        };
+    }
+
+    /** @return list<string> keys of platforms the company has switched on beyond the core */
+    private static function heldPlatforms(Team $business): array
+    {
+        return DB::table('platform_entitlements')->where('team_id', $business->id)
+            ->whereIn('status', ['active', 'trial'])->where('source', '!=', 'core')
+            ->pluck('platform_key')->unique()->values()->all();
+    }
+
+    private static function essentialsComplete(Team $business): bool
+    {
+        $profile = $business->profile()->first();
+
+        return filled($profile?->description)
+            && filled($business->industry) && $business->industry !== 'general'
+            && (filled($profile->website) || filled($profile->contact_email) || filled($profile->contact_phone))
+            && $business->logo()->exists();
+    }
+}
