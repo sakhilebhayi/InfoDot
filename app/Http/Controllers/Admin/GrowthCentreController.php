@@ -7,6 +7,7 @@ use App\Models\GrowthTarget;
 use App\Models\ReferralEvent;
 use App\Models\ReferralTier;
 use App\Services\Growth\GrowthMetrics;
+use App\Services\Growth\OnboardingFunnel;
 use App\Services\Growth\OnboardingInsights;
 use App\Services\Journey\JourneyMailReport;
 use Illuminate\Http\RedirectResponse;
@@ -35,6 +36,7 @@ class GrowthCentreController extends Controller
             'overview' => $tab === 'overview' ? $metrics->overview($from, $to) : null,
             'unmeasured' => $metrics->unmeasured(),
             'funnel' => $tab === 'funnel' ? $metrics->funnel($from, $to) : null,
+            'dropOffs' => $tab === 'funnel' ? app(OnboardingFunnel::class)->biggestDropOffs($metrics->funnel($from, $to)) : null,
             'capture' => $tab === 'funnel' ? $metrics->captureMethods($from, $to) : null,
             'sources' => $tab === 'funnel' ? $metrics->signupSources($from, $to) : null,
             'insights' => $tab === 'funnel' ? [

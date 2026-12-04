@@ -24,6 +24,13 @@
                 <x-demo-mark :of="$solution" />
             </p>
             <h1 class="ix-detail__title">{{ $solution->solution_title }}</h1>
+            @auth
+                @php($savedRow = \App\Models\SavedSolution::where(['user_id' => auth()->id(), 'solution_id' => $solution->id])->first())
+                <form method="POST" action="{{ route('solutions.save', $solution->id) }}" class="ix-detail__save" data-save-solution>
+                    @csrf
+                    <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm" aria-pressed="{{ $savedRow ? 'true' : 'false' }}">{{ $savedRow ? 'Saved: remove from my list' : 'Save for later' }}</button>
+                </form>
+            @endauth
 
             <livewire:hidden-notice kind="solution" :item-id="$solution->id" />
             {{-- Written as plain text; nl2br keeps the author's paragraphs (official library entries rely on it). --}}

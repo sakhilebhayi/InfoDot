@@ -71,6 +71,12 @@ return [
             'steps' => [],  // one email per stage, built from the person's actual next step
             'after_idle_days' => 7,
         ],
+        'education' => [
+            'label' => 'Business knowledge',
+            'transactional' => false,
+            'steps' => [],  // one email per knowledge category, chosen from what the person said they need
+            'after_days' => 10,
+        ],
         'inactive' => [
             'label' => 'Gone quiet',
             'transactional' => false,

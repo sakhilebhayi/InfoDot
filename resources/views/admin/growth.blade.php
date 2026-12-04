@@ -46,6 +46,18 @@
             </div>
         </section>
     @elseif ($tab === 'funnel')
+        @if ($dropOffs !== [])
+            <section class="ix-panel" aria-labelledby="drop-h" data-drop-offs>
+                <div class="ix-panel__body">
+                    <h2 class="ix-h3" id="drop-h">Where most people stop</h2>
+                    <ol>
+                        @foreach ($dropOffs as $d)
+                            <li>{{ $d['label'] }}: {{ number_format($d['lost']) }} {{ $d['lost'] === 1 ? 'person' : 'people' }} reached "{{ $d['parent'] }}" but not this step{{ $d['of_parent'] === null ? '' : ' ('.$d['of_parent'].'% went on)' }}.</li>
+                        @endforeach
+                    </ol>
+                </div>
+            </section>
+        @endif
         <section class="ix-panel ix-panel--clip" aria-label="Onboarding funnel">
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">

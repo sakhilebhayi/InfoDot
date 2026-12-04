@@ -37,10 +37,24 @@ class OnboardingFunnel
                 'parent' => $parent === null ? null : $labels[$parent],
                 'of_parent' => $parentPeople === null || $parentPeople === 0 ? null : min(100.0, round($people / $parentPeople * 100, 1)),
                 'of_first' => $first > 0 ? round($people / $first * 100, 1) : null,
+                'lost' => $parentPeople === null ? null : max(0, $parentPeople - $people),
             ];
         }
 
         return $out;
+    }
+
+    /**
+     * Where most people stop: the steps that lost the most people between the step they follow and themselves, biggest first. Only steps that
+     * lost somebody are listed; a step with nobody before it says nothing.
+     *
+     * @param  list<array<string, mixed>>  $rows  the result of steps()
+     * @return list<array{label: string, parent: string, lost: int, of_parent: ?float}>
+     */
+    public function biggestDropOffs(array $rows, int $limit = 3): array
+    {
+        return collect($rows)->filter(fn ($r) => ($r['lost'] ?? 0) > 0)->sortByDesc('lost')->take($limit)
+            ->map(fn ($r) => ['label' => $r['label'], 'parent' => (string) $r['parent'], 'lost' => (int) $r['lost'], 'of_parent' => $r['of_parent']])->values()->all();
     }
 
     /** R-73: where a sign-up came from on the homepage, and the steps after it that mean the person actually got going. */
