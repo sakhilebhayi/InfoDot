@@ -70,8 +70,8 @@ class StructuralUxItemsTest extends TestCase
         $this->assertMatchesRegularExpression('/@media \(max-width: 899px\)\s*\{.*?\.ix-settings__up\s*\{[^}]*position:\s*sticky;[^}]*min-height:\s*44px;/s', $css);
     }
 
-    public function test_the_contact_page_opens_on_a_hero_and_one_lane_per_reason_to_write(): void
+    public function test_the_contact_page_is_a_form_with_a_team_for_each_reason_to_write_and_a_way_to_the_help_centre(): void
     {
-        $this->get('/contact')->assertOk()->assertSee('class="pg-hero"', false)->assertSee('privacy@infodot.co.za')->assertSee('support@infodot.co.za');
+        $this->get('/contact')->assertOk()->assertSee('class="ix-cs"', false)->assertSee('Security and privacy')->assertSee('Account and registration')->assertSee(route('help'), false);
     }
 }

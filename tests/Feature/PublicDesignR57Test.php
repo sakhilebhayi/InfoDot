@@ -14,25 +14,22 @@ class PublicDesignR57Test extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_contact_offers_a_lane_for_each_reason_and_each_lane_goes_somewhere_real(): void
+    public function test_contact_is_a_split_page_with_the_form_and_a_way_to_every_kind_of_help(): void
     {
         $html = $this->get('/contact')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertSame(5, substr_count($html, 'class="pg-route"'));
-        foreach (['mailto:support@infodot.co.za', 'mailto:privacy@infodot.co.za', route('complains'), route('security'), route('faqs')] as $href) {
+        $this->assertStringContainsString('class="ix-cs"', $html);
+        foreach ([route('help'), route('faqs'), route('status'), route('business-tools'), route('security')] as $href) {
             $this->assertStringContainsString('href="'.$href.'"', $html);
         }
         $this->assertStringNotContainsString('Photograph by', $html, 'credits live on the Photo credits section of the About page, not on the picture');
-        $this->assertStringContainsString('Please do not send passwords', $html);
+        $this->assertStringContainsString('Please do not write passwords', $html);
     }
 
-    public function test_the_contact_form_only_appears_when_a_mailbox_is_connected(): void
+    public function test_the_contact_form_is_always_there_with_its_hidden_trap_for_bots(): void
     {
-        config(['mail.contact_to' => null]);
-        $this->get('/contact')->assertOk()->assertDontSee('name="website"', false);
-
-        config(['mail.contact_to' => 'hello@example.test']);
+        config(['mail.contact_to' => null, 'support.general_to' => null]);
         $this->get('/contact')->assertOk()->assertSee('name="website"', false)->assertSee('Send message');
     }
 

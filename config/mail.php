@@ -96,8 +96,8 @@ return [
     | Contact form recipient
     |--------------------------------------------------------------------------
     |
-    | Where messages from the public contact form are delivered. Until it is set (CONTACT_TO_ADDRESS) the form is not
-    | shown and the page lists the published addresses instead, so no message is ever accepted and dropped.
+    | The older single mailbox for the contact form. The form is always shown now and every message is saved in the support desk first
+    | (config/support.php); this address is only the fallback for the general team when SUPPORT_TO_GENERAL is not set.
     */
     'contact_to' => env('CONTACT_TO_ADDRESS'),
 

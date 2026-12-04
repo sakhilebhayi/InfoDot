@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Platforms\CatalogueController;
 use App\Http\Controllers\Admin\Platforms\CompaniesController;
 use App\Http\Controllers\Admin\Platforms\InfrastructureController;
 use App\Http\Controllers\Admin\Platforms\RecordsController;
+use App\Http\Controllers\Admin\SupportDeskController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -68,3 +69,15 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
     Route::post('/targets', [GrowthCentreController::class, 'updateTargets'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.targets');
 });
 Route::post('/admin/growth/tiers', [GrowthCentreController::class, 'updateTiers'])->middleware(['web', 'auth:sanctum', 'verified', 'platform.admin', 'throttle:30,1,admin.growth.act'])->name('admin.growth.tiers');
+
+// The support desk: enquiries from the contact page. Same gate as the rest of the admin centre.
+Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix('/admin/support')->name('admin.support')->controller(SupportDeskController::class)->group(function () {
+    Route::get('/', 'index')->middleware('throttle:60,1,admin.support.view');
+    Route::get('/{enquiry}', 'show')->middleware('throttle:60,1,admin.support.view')->name('.show');
+    Route::post('/{enquiry}/reply', 'reply')->middleware('throttle:30,1,admin.support.act')->name('.reply');
+    Route::post('/{enquiry}/note', 'note')->middleware('throttle:30,1,admin.support.act')->name('.note');
+    Route::post('/{enquiry}/status', 'status')->middleware('throttle:30,1,admin.support.act')->name('.status');
+    Route::post('/{enquiry}/assign', 'assign')->middleware('throttle:30,1,admin.support.act')->name('.assign');
+    Route::post('/{enquiry}/resend', 'resend')->middleware('throttle:10,1,admin.support.act')->name('.resend');
+    Route::get('/{enquiry}/files/{attachment}', 'attachment')->whereNumber('attachment')->middleware('throttle:30,1,admin.support.view')->name('.attachment');
+});

@@ -1,4 +1,4 @@
-@props(['title' => 'InfoDot', 'band' => null, 'crumb' => null, 'description' => null, 'landing' => false, 'motion' => null, 'reveal' => false])
+@props(['title' => 'InfoDot', 'band' => null, 'crumb' => null, 'description' => null, 'landing' => false, 'motion' => null, 'reveal' => false, 'bleed' => false])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dot-roboto">
 <head>
@@ -53,7 +53,7 @@
             </div>
         @endif
 
-        <main id="main" @class(['ix-page' => ! $landing && ! $motion])>{{ $slot }}</main>
+        <main id="main" @class(['ix-page' => ! $landing && ! $motion && ! $bleed, 'ix-bleed' => $bleed])>{{ $slot }}</main>
 
         @include('layouts.app-footer')
     </div>
