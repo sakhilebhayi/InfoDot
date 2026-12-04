@@ -29,7 +29,11 @@ class HelpAndLinksTest extends TestCase
             $this->get('/help/'.$slug)->assertOk()->assertSee($a['title'])->assertSee('Still stuck?');
 
             foreach ($a['links'] as [$label, $target]) {
-                $this->assertTrue(Route::has($target), "$slug links to a route that exists: $target");
+                if (str_starts_with($target, '/')) {
+                    $this->get($target)->assertOk();
+                } else {
+                    $this->assertTrue(Route::has($target), "$slug links to a route that exists: $target");
+                }
             }
         }
 
