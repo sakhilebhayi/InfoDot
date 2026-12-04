@@ -13805,3 +13805,15 @@ body[data-area="home"] .ix-btn--primary:hover,
 }
 .ix-cs:not(.ix-cs--thanks) .ix-cs__img { object-position: 38% 78%; }
 .ix-cs--thanks .ix-cs__side { height: auto; }
+
+.ix-cs__mail { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.22); }
+.ix-cs__mail h3 { margin: 0; font-size: var(--dot-text-body-lg-size); font-weight: 700; color: #fff; }
+.ix-cs__mail p { margin: 0; font-size: var(--dot-text-body-sm-size); }
+.ix-cs__mail dl { display: grid; gap: 0; margin: 4px 0 0; }
+.ix-cs__mail dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 6px 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+.ix-cs__mail dt { color: #d3d0c6; font-size: var(--dot-text-body-sm-size); }
+.ix-cs__mail dd { margin: 0; }
+.ix-cs__mail a { color: #fff; font-weight: 500; text-underline-offset: 3px; }
+.ix-cs__mail a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ix-cs__side { justify-content: safe flex-end; }
+@media (min-width: 900px) { .ix-cs:not(.ix-cs--thanks) .ix-cs__side { overflow-y: auto; } }

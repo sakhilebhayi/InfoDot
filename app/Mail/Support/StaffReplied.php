@@ -14,6 +14,11 @@ class StaffReplied extends SupportMail
         parent::__construct($enquiry);
     }
 
+    protected function toPerson(): bool
+    {
+        return true;
+    }
+
     protected function subjectLine(): string
     {
         return 'Re: '.MailText::safe($this->enquiry->title(), 'Your enquiry', 80).' ['.$this->enquiry->reference.']';

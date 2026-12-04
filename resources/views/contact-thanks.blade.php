@@ -36,6 +36,9 @@
                         We could not send the confirmation email just now. Your enquiry is safe: keep the reference above.
                     @endif
                 </li>
+                @if ($mailbox)
+                    <li>If you need to add something, reply on your enquiries page or write to <a href="mailto:{{ $mailbox }}">{{ $mailbox }}</a> and quote {{ $enquiry->reference }}.</li>
+                @endif
                 <li>
                     @if ($response !== '')
                         {{ $response }}

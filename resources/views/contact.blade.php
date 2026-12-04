@@ -119,6 +119,15 @@
                     <li><a href="{{ route('security') }}">Report a security problem</a></li>
                     @auth<li><a href="{{ route('support.index') }}">Your earlier enquiries</a></li>@endauth
                 </ul>
+                <div class="ix-cs__mail">
+                    <h3>Prefer to write by email?</h3>
+                    <p>These go to the same team, but the form gives you a reference number and lets you follow the reply.</p>
+                    <dl>
+                        @foreach ($mailboxes as $address => $teams)
+                            <div><dt>{{ implode(', ', $teams) }}</dt><dd><a href="mailto:{{ $address }}">{{ $address }}</a></dd></div>
+                        @endforeach
+                    </dl>
+                </div>
             </div>
         </aside>
     </div>

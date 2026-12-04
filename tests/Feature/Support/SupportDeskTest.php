@@ -8,9 +8,11 @@ use App\Mail\Support\StaffReplied;
 use App\Models\SupportEnquiry;
 use App\Models\User;
 use App\Services\Support\SupportDesk;
+use App\Services\Support\SupportRouting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Mail\MailManager;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
@@ -89,6 +91,7 @@ class SupportDeskTest extends TestCase
 
     public function test_a_department_without_its_own_mailbox_uses_the_general_one_and_with_none_the_enquiry_waits_in_the_desk(): void
     {
+        config(['support.departments.security.to' => null]);
         $this->post('/contact-send', $this->form(['department' => 'security']));
         Mail::assertSent(EnquiryReceived::class, fn ($m) => $m->hasTo('general@desk.example.org'));
 
@@ -357,22 +360,66 @@ class SupportDeskTest extends TestCase
         $this->assertSame(0, SupportEnquiry::count());
     }
 
-    public function test_with_nothing_set_every_team_goes_to_the_support_mailbox(): void
+    public function test_each_team_goes_to_its_own_mailbox_as_shipped_and_the_rest_to_support(): void
     {
-        // The defaults, as shipped: no team has its own mailbox and nothing overrides the general one.
-        $config = require base_path('config/support.php');
-        $this->assertSame('support@infodot.co.za', $config['general_to']);
-        foreach ($config['departments'] as $key => $department) {
-            $this->assertEmpty($department['to'], "$key has no mailbox of its own by default");
+        $expected = [
+            'general' => 'support@infodot.co.za', 'technical' => 'support@infodot.co.za', 'customer' => 'support@infodot.co.za', 'account' => 'support@infodot.co.za',
+            'platform' => 'support@infodot.co.za', 'other' => 'support@infodot.co.za', 'billing' => 'billing@infodot.co.za', 'security' => 'security@infodot.co.za',
+            'privacy' => 'privacy@infodot.co.za', 'partnerships' => 'partners@infodot.co.za', 'sales' => 'sales@infodot.co.za',
+            'management' => 'management@infodot.co.za', 'executive' => 'executive@infodot.co.za',
+        ];
+
+        // Thirteen sends from one address: the per-address rate limit is tested on its own.
+        $this->withoutMiddleware(ThrottleRequests::class);
+
+        // The shipped settings, with nothing from the test set-up on top.
+        $shipped = require base_path('config/support.php');
+        config(['support' => $shipped]);
+        $routing = app(SupportRouting::class);
+
+        $this->assertEqualsCanonicalizing(array_keys($expected), array_keys($routing->departments()));
+        foreach ($expected as $department => $address) {
+            $this->assertSame($address, $routing->recipient($department), $department);
         }
 
-        config(['support.general_to' => $config['general_to'], 'support.departments.technical.to' => null, 'support.departments.billing.to' => null]);
-
-        foreach (['technical', 'billing', 'executive', 'other'] as $i => $department) {
-            $this->post('/contact-send', $this->form(['department' => $department, 'email' => "person{$i}@example.org", 'message' => "A message number {$i} for the {$department} team."]));
+        foreach (array_keys($expected) as $i => $department) {
+            $this->post('/contact-send', $this->form(['department' => $department, 'email' => "p{$i}@example.org", 'message' => "A message number {$i} for the {$department} team, please."]));
         }
 
-        Mail::assertSent(EnquiryReceived::class, 4);
-        Mail::assertNotSent(EnquiryReceived::class, fn ($m) => ! $m->hasTo('support@infodot.co.za'));
+        foreach ($expected as $department => $address) {
+            Mail::assertSent(EnquiryReceived::class, fn ($m) => $m->hasTo($address) && str_contains($m->envelope()->subject, config("support.departments.{$department}.label")));
+        }
+    }
+
+    public function test_a_setting_still_overrides_a_teams_mailbox(): void
+    {
+        config(['support.departments.billing.to' => 'finance-desk@example.org']);
+
+        $this->post('/contact-send', $this->form(['department' => 'billing']));
+
+        Mail::assertSent(EnquiryReceived::class, fn ($m) => $m->hasTo('finance-desk@example.org'));
+    }
+
+    public function test_the_contact_page_lists_the_mailboxes_and_the_privacy_team_exists(): void
+    {
+        config(['support' => require base_path('config/support.php')]);
+
+        $html = $this->get('/contact')->assertOk()->assertSee('Privacy and your information')->assertSee('Prefer to write by email?')->getContent();
+
+        foreach (['support', 'billing', 'security', 'privacy', 'partners', 'sales', 'management', 'executive'] as $box) {
+            $this->assertStringContainsString('href="mailto:'.$box.'@infodot.co.za"', $html);
+        }
+    }
+
+    public function test_emails_to_the_person_come_from_infodot_support_and_replies_go_to_the_teams_own_mailbox(): void
+    {
+        config(['support.departments.billing.to' => 'billing@infodot.co.za']);
+        $response = $this->post('/contact-send', $this->form(['department' => 'billing']));
+
+        Mail::assertSent(EnquiryConfirmation::class, function ($m) {
+            return $m->hasTo('thandi@example.org') && $m->hasFrom(config('mail.from.address'), 'InfoDot Support') && $m->hasReplyTo('billing@infodot.co.za')
+                && str_contains($m->render(), 'write to billing@infodot.co.za');
+        });
+        $this->get($response->headers->get('Location'))->assertOk()->assertSee('billing@infodot.co.za');
     }
 }
