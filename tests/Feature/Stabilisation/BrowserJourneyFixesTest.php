@@ -151,7 +151,8 @@ class BrowserJourneyFixesTest extends TestCase
         // R-52: the company is named in the account menu button's accessible name's menu and in the drawer, and the company menu popover is gone.
         $this->assertMatchesRegularExpression('/<span class="dh-menu__sub" title="Kestrel Drilling · Company">Kestrel Drilling · Company<\/span>/', $home);
         $this->assertStringNotContainsString('Company menu: ', $home);
-        $this->assertMatchesRegularExpression('/aria-label="Account menu: [^"]+"/', $home, 'the account button is named for the person');
+        // dot-ui 0.6.2 (WCAG 2.5.3): the name is a visually hidden span inside the button, not an aria-label.
+        $this->assertMatchesRegularExpression('/<span class="dh-sr">Account menu: [^<]+<\/span>/', $home, 'the account button is named for the person');
         // The quick links sit inside the suggestions list box, so they are options like everything else in it.
         $this->assertSame(5, substr_count($home, 'class="dsr-chip" role="option"'));
 
