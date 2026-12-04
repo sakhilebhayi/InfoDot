@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ContactMessage;
+use App\Mail\Support\EnquiryConfirmation;
+use App\Mail\Support\EnquiryReceived;
+use App\Models\SupportEnquiry;
 use App\Support\BusinessTools;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /** The pages a visitor can open: what InfoDot is today, said plainly, and a contact form that never accepts a message it cannot deliver. */
@@ -214,7 +218,7 @@ class PublicPagesTest extends TestCase
             '/features' => ['What InfoDot does', 'Company first, public by choice'],
             '/faqs' => ['Questions people ask', 'Who can see my question?'],
             '/complains' => ['How to complain', 'Information Regulator'],
-            '/contact' => ['Tell us what you need.', 'privacy@infodot.co.za'],
+            '/contact' => ['Tell us how we can help.', 'Who would you like to contact?'],
         ];
 
         foreach ($pages as $path => [$heading, $text]) {
@@ -257,51 +261,58 @@ class PublicPagesTest extends TestCase
         }
     }
 
-    public function test_without_a_mailbox_the_contact_form_is_not_offered_and_a_post_is_refused_honestly(): void
+    public function test_the_contact_form_is_always_offered_and_a_message_is_saved_even_with_no_mailbox_set(): void
     {
-        config(['mail.contact_to' => null]);
+        config(['mail.contact_to' => null, 'support.general_to' => null, 'support.limits.min_fill_seconds' => 0]);
         Mail::fake();
 
-        $this->get('/contact')->assertOk()->assertDontSee('Send message')->assertSee('privacy@infodot.co.za');
+        $this->get('/contact')->assertOk()->assertSee('Send message');
 
-        $response = $this->post('/contact-send', ['name' => 'Thandi', 'email' => 't@example.test', 'message' => 'Hello, can you help me?']);
+        $this->post('/contact-send', $this->contactForm())->assertRedirect()->assertSessionHasNoErrors();
 
-        $response->assertRedirect(route('contact'));
-        $response->assertSessionHasErrors('message');
-        $response->assertSessionMissing('success');
-        Mail::assertNothingSent();
+        $enquiry = SupportEnquiry::sole();
+        $this->assertSame('unrouted', $enquiry->department_mail, 'nobody to email yet, so it waits in the staff desk');
+        Mail::assertSent(EnquiryConfirmation::class);
     }
 
     public function test_with_a_mailbox_a_message_is_delivered_with_the_sender_as_reply_to(): void
     {
-        config(['mail.contact_to' => 'inbox@example.test']);
+        config(['support.general_to' => 'inbox@example.test', 'support.limits.min_fill_seconds' => 0]);
         Mail::fake();
 
-        $this->get('/contact')->assertOk()->assertSee('Send message');
-        $this->post('/contact-send', ['name' => 'Thandi', 'email' => 't@example.test', 'message' => 'Hello, can you help me?'])
-            ->assertRedirect(route('contact'))->assertSessionHas('success');
+        $this->post('/contact-send', $this->contactForm())->assertRedirect();
 
-        Mail::assertSent(ContactMessage::class, fn (ContactMessage $m) => $m->hasTo('inbox@example.test') && $m->hasReplyTo('t@example.test') && $m->body === 'Hello, can you help me?');
+        Mail::assertSent(EnquiryReceived::class, fn ($m) => $m->hasTo('inbox@example.test') && $m->hasReplyTo('t@example.test'));
     }
 
     public function test_the_contact_form_checks_its_input_and_ignores_bots(): void
     {
-        config(['mail.contact_to' => 'inbox@example.test']);
+        config(['support.general_to' => 'inbox@example.test', 'support.limits.min_fill_seconds' => 0]);
         Mail::fake();
 
-        $this->post('/contact-send', ['name' => '', 'email' => 'nope', 'message' => 'short'])->assertSessionHasErrors(['name', 'email', 'message']);
-        $this->post('/contact-send', ['name' => 'Bot', 'email' => 'b@example.test', 'message' => 'Buy things now please', 'website' => 'http://spam.test'])->assertSessionHasErrors('website');
+        $this->post('/contact-send', ['name' => '', 'email' => 'nope', 'message' => 'short'] + $this->contactForm())->assertSessionHasErrors(['name', 'email', 'message']);
+        $this->post('/contact-send', $this->contactForm(['website' => 'http://spam.test']))->assertSessionHasErrors('website');
 
         Mail::assertNothingSent();
     }
 
-    public function test_a_failed_send_is_reported_to_the_person_and_not_called_a_success(): void
+    public function test_a_failed_send_never_loses_the_message_and_the_person_is_not_told_it_failed(): void
     {
-        config(['mail.contact_to' => 'inbox@example.test']);
+        config(['support.general_to' => 'inbox@example.test', 'support.limits.min_fill_seconds' => 0]);
         Mail::shouldReceive('to')->andThrow(new \RuntimeException('smtp down'));
 
-        $this->post('/contact-send', ['name' => 'Thandi', 'email' => 't@example.test', 'message' => 'Hello, can you help me?'])
-            ->assertSessionHasErrors('message')->assertSessionMissing('success');
+        $this->post('/contact-send', $this->contactForm())->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->assertSame('failed', SupportEnquiry::sole()->department_mail);
+    }
+
+    /** @return array<string, string> */
+    private function contactForm(array $over = []): array
+    {
+        return $over + [
+            'name' => 'Thandi', 'email' => 't@example.test', 'department' => 'general', 'message' => 'Hello, can you help me?',
+            'submission_token' => (string) Str::uuid(), 'started' => Crypt::encryptString((string) now()->subMinute()->timestamp),
+        ];
     }
 
     public function test_every_search_button_is_the_arrow_from_the_infodot_logo(): void

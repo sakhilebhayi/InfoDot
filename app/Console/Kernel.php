@@ -59,6 +59,9 @@ class Kernel extends ConsoleKernel
         // nothing queued earlier is stranded. With the default "sync" queue and an empty table there is nothing to do.
         $schedule->command('queue:work database --stop-when-empty --max-time=50 --tries=3 --timeout=60')->everyMinute()->withoutOverlapping(10)->onOneServer()->runInBackground()
             ->when(fn () => config('queue.default') !== 'sync' || (Schema::hasTable('jobs') && DB::table('jobs')->exists()));
+        // The support desk: emails that did not go the first time are sent again (this sends mail, so it keeps running), and closed enquiries are removed after the retention period.
+        $schedule->command('support:retry-mail')->everyTenMinutes()->withoutOverlapping(30)->onOneServer();
+        $schedule->command('support:prune')->dailyAt('03:35')->withoutOverlapping(30)->onOneServer();
         $schedule->command('notices:digest')->dailyAt('07:30')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:retention')->dailyAt('03:40')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:expire-pending')->everyFifteenMinutes()->withoutOverlapping(30)->onOneServer();

@@ -16,4 +16,24 @@ final class MailText
 
         return $text === '' ? $fallback : mb_substr($text, 0, $limit);
     }
+
+    /**
+     * A longer message, line by line, each line made safe on its own so paragraphs survive. Blank lines are kept as paragraph breaks.
+     *
+     * @return list<string>
+     */
+    public static function lines(string $text, int $maxLines = 60, int $limit = 600): array
+    {
+        $out = [];
+
+        foreach (array_slice(preg_split('/\R/u', trim($text)) ?: [], 0, $maxLines) as $line) {
+            $line = self::safe($line, '', $limit);
+            if ($line === '' && ($out === [] || end($out) === '')) {
+                continue;
+            }
+            $out[] = $line;
+        }
+
+        return $out;
+    }
 }

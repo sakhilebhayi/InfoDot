@@ -9,6 +9,7 @@ use App\Models\Gig;
 use App\Models\Questions;
 use App\Models\Seminar;
 use App\Models\Solutions;
+use App\Models\SupportEnquiry;
 use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
@@ -330,6 +331,10 @@ class InAppNotices
 
         if ($notice->subject_type === 'gig') {
             return $this->gig($notice) ?? $gone;
+        }
+
+        if ($notice->subject_type === 'support') {
+            return $this->support($notice) ?? $gone;
         }
 
         return $gone;
@@ -677,6 +682,46 @@ class InAppNotices
         };
     }
 
+    /**
+     * Support desk notices. Only the reference and the team or status appear, never the message or a name. The person's notices open their own
+     * enquiry; staff notices open the desk, and are shown only while the reader may still use it.
+     *
+     * @return array{text: string, url: string}|null
+     */
+    private function support(UserNotice $notice): ?array
+    {
+        $enquiry = SupportEnquiry::find($notice->subject_id);
+        $reader = $this->recipientOf($notice);
+
+        if ($enquiry === null || $reader === null) {
+            return null;
+        }
+
+        $ref = $enquiry->reference;
+        $staffKinds = [UserNotice::SUPPORT_NEW, UserNotice::SUPPORT_PERSON_REPLIED, UserNotice::SUPPORT_ASSIGNED];
+
+        if (in_array($notice->kind, $staffKinds, true)) {
+            if (! $reader->isPlatformAdmin()) {
+                return null;
+            }
+            $text = match ($notice->kind) {
+                UserNotice::SUPPORT_NEW => "New enquiry $ref for {$enquiry->teamLabel()}.",
+                UserNotice::SUPPORT_PERSON_REPLIED => "The person replied on enquiry $ref.",
+                default => "Enquiry $ref was assigned to you.",
+            };
+
+            return ['text' => $text, 'url' => route('admin.support.show', $enquiry)];
+        }
+
+        $text = match ($notice->kind) {
+            UserNotice::SUPPORT_REPLY => "InfoDot replied to your enquiry $ref.",
+            UserNotice::SUPPORT_STATUS => "Your enquiry $ref is now: ".mb_strtolower($enquiry->statusLabel()).'.',
+            default => "We received your enquiry $ref. It has gone to {$enquiry->teamLabel()}.",
+        };
+
+        return ['text' => $text, 'url' => route('support.show', $enquiry)];
+    }
+
     private function gone(string $kind): string
     {
         return match ($kind) {
@@ -685,6 +730,7 @@ class InAppNotices
             UserNotice::SOLUTION_VERIFIED => 'A solution of yours was verified; it is no longer available.',
             UserNotice::KNOWLEDGE_REUSED => 'Some of your work was added to the knowledge library; it is no longer available.',
             UserNotice::COMMENT_RECEIVED => 'Someone commented on something of yours that is no longer available.',
+            UserNotice::SUPPORT_RECEIVED, UserNotice::SUPPORT_REPLY, UserNotice::SUPPORT_STATUS, UserNotice::SUPPORT_NEW, UserNotice::SUPPORT_PERSON_REPLIED, UserNotice::SUPPORT_ASSIGNED => 'A support enquiry that is no longer available.',
             UserNotice::SEMINAR_REMINDER, UserNotice::SEMINAR_CHANGED, UserNotice::SEMINAR_CANCELLED, UserNotice::SEMINAR_SPOT_OPEN, UserNotice::SEMINAR_REFUNDED, UserNotice::SEMINAR_DISPUTE, UserNotice::SEMINAR_LINK_BROKEN, UserNotice::SEMINAR_DEBT_OPENED, UserNotice::SEMINAR_DEBT_CLEARED, UserNotice::SEMINAR_DEBT_REOPENED, UserNotice::SEMINAR_DEBT_WRITTEN_OFF, UserNotice::SEMINAR_REMOVED, UserNotice::SEMINAR_REINSTATED, UserNotice::SEMINAR_APPEAL_DECIDED, UserNotice::SEMINAR_REPORT_DECIDED => 'A seminar notice that is no longer available.',
             default => 'Something happened to your work that is no longer available.',
         };
