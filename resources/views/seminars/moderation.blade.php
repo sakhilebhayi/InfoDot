@@ -42,7 +42,7 @@
                         @if ($r->about_name)
                             @forelse ($registrants($seminar, $r->about_name) as $who)
                                 <form method="POST" action="{{ route('moderation.seminars.bar', [$seminar, $who->id]) }}" style="display: flex; gap: 6px; margin-top: 6px;">@csrf
-                                    <input class="ix-input" name="note" type="text" minlength="5" maxlength="500" placeholder="Why {{ $who->name }} is barred from the room" required>
+                                    <input class="ix-input" name="note" type="text" minlength="5" maxlength="500" placeholder="Why {{ $who->name }} is barred from the room" aria-label="Reason for barring {{ $who->name }}" required>
                                     <button class="ix-btn ix-btn--sm ix-btn--danger" type="submit">Bar {{ $who->name }}</button>
                                 </form>
                             @empty
@@ -50,7 +50,7 @@
                             @endforelse
                         @endif
                         <form method="POST" action="{{ route('moderation.seminars.dismiss', $r) }}" style="display: flex; gap: 6px; margin-top: 6px;">@csrf
-                            <input class="ix-input" name="note" type="text" minlength="5" maxlength="500" placeholder="Why this report is dismissed" required>
+                            <input class="ix-input" name="note" type="text" minlength="5" maxlength="500" placeholder="Why this report is dismissed" aria-label="Reason for dismissing this report" required>
                             <button class="ix-btn ix-btn--sm" type="submit">Dismiss</button>
                         </form>
                     </li>

@@ -26,7 +26,7 @@ class NoticeMail extends Mailable
     {
         return new Envelope(subject: $this->security
             ? 'A security warning on your '.config('app.name').' account'
-            : MailText::safe($this->text, 'News from '.config('app.name'), 120));
+            : MailText::safe($this->text, 'You have a new notice on '.config('app.name'), 120));
     }
 
     public function content(): Content

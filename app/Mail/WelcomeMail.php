@@ -35,7 +35,7 @@ class WelcomeMail extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Welcome to '.config('app.name'));
+        return new Envelope(subject: 'Welcome to '.config('app.name').'. Here is how to get started');
     }
 
     public function content(): Content

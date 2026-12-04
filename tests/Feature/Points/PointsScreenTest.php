@@ -91,7 +91,7 @@ class PointsScreenTest extends TestCase
         $this->assertStringContainsString('Off your next invoice.', $html);
         $this->assertStringContainsString('Unavailable right now', $html); // the sticker pack
         $this->assertStringContainsString('Your points were returned.', $html);
-        $this->assertStringContainsString('Failed', $html);
+        $this->assertStringContainsString('Did not go through', $html);
         $this->assertStringContainsString('22 Oct 2026', $html);
         $this->assertStringContainsString('no cash value', $html);
         $this->assertStringContainsString('12 months after it was granted', $html);

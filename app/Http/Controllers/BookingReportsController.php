@@ -46,7 +46,7 @@ class BookingReportsController extends Controller
     public function export(Request $request, Team $team): StreamedResponse
     {
         $board = $this->board($request, $team);
-        abort_unless($board->manages(), 403);
+        abort_unless($board->manages(), 403, 'Booking reports are for the owner and administrators of this business.');
         [$from, $to, $typeId] = $this->range($request, $team);
 
         $count = $this->report->count($board, $team, $from, $to, $typeId);
@@ -64,7 +64,7 @@ class BookingReportsController extends Controller
         $this->featureOpen();
         $provider = $request->query('provider');
         $board = BookingBoard::for($this->user(), $team, is_string($provider) ? $provider : null);
-        abort_unless($board->canUse(), 403);
+        abort_unless($board->canUse(), 403, 'Bookings are not switched on for this business.');
 
         return $board;
     }

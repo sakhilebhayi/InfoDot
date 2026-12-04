@@ -47,7 +47,7 @@
                         @if ($team?->code)<div><span class="ix-ref">{{ $team->code }}</span></div>@endif
                     </div>
                 </div>
-                @if ($cover)<img class="ix-idpair__cover" src="{{ route('attachments.show', $cover) }}" alt="{{ $team?->name }} cover photograph">@endif
+                @if ($cover)<img class="ix-idpair__cover" src="{{ route('attachments.show', $cover) }}" alt="{{ $team?->name }} cover photograph" loading="lazy" decoding="async">@endif
                 <dl class="ix-biz__facts ix-vgap">
                     <div><dt>Trading as</dt><dd>{{ $team?->profile?->trading_name ?: '—' }}</dd></div>
                     <div><dt>Registered in</dt><dd>{{ $team?->profile?->registration_country ?: '—' }}</dd></div>

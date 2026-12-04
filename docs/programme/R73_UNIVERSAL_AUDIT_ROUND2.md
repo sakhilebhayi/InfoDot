@@ -58,6 +58,19 @@ Other open items closed in round 3: ten photos recompressed (about 45 percent sm
 
 Still open after round 3: **directory and header search in SQL** (the PHP scoring is kept on purpose: moving it to FULLTEXT changes result order and cannot be tested on SQLite, so it needs a measured before and after on the live data size, R73-P1); lazy-loading guard in tests (an experiment showed one real N+1, now fixed, and many single-request loads that would need no change); the seven user types against a live copy (R73-V1); empty states and the remaining bare aborts (the 403/404 pages already explain themselves).
 
+
+## Round 4 (build work)
+
+- **Directory search (R73-P1):** with words, the database now scores, sorts and pages (same weights and tie-breaks as before: a word counts once where it matters most; verified first on a tie; newest, then id). Only the 24 shown are loaded, with their reasons worked out in PHP. A test pins the order and shows the query count stays the same with 60 matches as with 3. The header search box is unchanged (it is capped and cached for 60 seconds); moving it to FULLTEXT is a MySQL-only migration that needs measuring on live data.
+- **The seven user types (R73-V1), in process:** `PersonaAccessMatrixTest` runs owner, administrator, invited employee, plain member, a stranger with their own login and a signed-out visitor against five private company pages and the company's people powers. No leak found. Booking and licence pages sit behind feature switches and keep their own tests. This is not the same as a run against the live site with real accounts, which was not done.
+- **Empty state** on the booking report's "most booked" list. The other lists the audit named are fixed option lists, not data.
+- **Browser accessibility pass:** the Playwright and axe suite that opens every signed-in screen at three widths already runs in CI and has passed on every PR this week.
+
+
+## Round 5 (the smaller items)
+
+Reworded the last terse messages (verification review, sign-in refusal, recommended solutions, redemption status "Did not go through"); `abort()` calls in booking, inbox, comments and invitation-link code now carry a sentence (the error pages deliberately never show it: a test proves a secret in an abort message cannot reach the page); two mail subjects say more (notice, welcome); labels for the two moderation reason fields; `required` and autocomplete on the profile, company name and add-person fields; lazy loading on below-the-fold photographs and fixed size on the profile photo. Checked and found already fine: every table header has `scope`, the search fields all have names, and the 429 page already has a way back. **Left as it is, on purpose:** the header search (four results, cached for a minute; FULLTEXT needs MySQL-only SQL and measurement on live data), the unrouted notifications view and controller (a test uses the controller), the lazy-loading guard (logs in production; an experiment found one real N+1, fixed).
+
 ## Notifications and email (verified earlier in this session)
 
 - Saves now raise a pop-up on every signed-in page (PR 375, live).

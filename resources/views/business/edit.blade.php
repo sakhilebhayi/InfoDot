@@ -112,7 +112,7 @@
                 <h2>Cover photograph</h2>
                 <p class="ix-hint">The wide picture across the top of the page: the premises, the workshop, the people, the work itself. At least 800×250.</p>
                 @if ($cover)
-                    <img class="ix-biz__coverprev" src="{{ route('attachments.show', $cover) }}" alt="Current cover photograph">
+                    <img class="ix-biz__coverprev" src="{{ route('attachments.show', $cover) }}" alt="Current cover photograph" loading="lazy" decoding="async">
                 @endif
                 <form method="post" action="{{ route('business.media', $team) }}" enctype="multipart/form-data" class="ix-form" data-crop-form data-crop-aspect="3.2">
                     @csrf
@@ -348,7 +348,7 @@
                         @foreach ($gallery as $shot)
                             <li>
                                 <figure>
-                                    <img src="{{ route('attachments.show', $shot) }}" alt="{{ $shot->caption ?: 'Gallery photograph' }}" loading="lazy">
+                                    <img src="{{ route('attachments.show', $shot) }}" alt="{{ $shot->caption ?: 'Gallery photograph' }}" loading="lazy" decoding="async">
                                     @if ($shot->caption)<figcaption>{{ $shot->caption }}</figcaption>@endif
                                 </figure>
                                 <form method="post" action="{{ route('business.media.remove', [$team, $shot]) }}">

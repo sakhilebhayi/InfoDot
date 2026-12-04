@@ -70,8 +70,8 @@ class TeamMemberManager extends JetstreamTeamMemberManager
     public function createInviteLink(): void
     {
         Gate::authorize('addTeamMember', $this->team);
-        abort_unless(TeamRoles::manages(Auth::user(), $this->team), 403);
-        abort_if($this->team->personal_team, 403);
+        abort_unless(TeamRoles::manages(Auth::user(), $this->team), 403, 'Only the owner and administrators make invitation links.');
+        abort_if($this->team->personal_team, 403, 'Your personal workspace has no team to invite people to.');
 
         [$link, $token] = TeamInviteLink::issue($this->team, Auth::user(), $this->linkDays, $this->linkMaxUses);
         $this->newLink = route('join.show', $token);
@@ -84,7 +84,7 @@ class TeamMemberManager extends JetstreamTeamMemberManager
     public function revokeInviteLink(int $linkId): void
     {
         Gate::authorize('addTeamMember', $this->team);
-        abort_unless(TeamRoles::manages(Auth::user(), $this->team), 403);
+        abort_unless(TeamRoles::manages(Auth::user(), $this->team), 403, 'Only the owner and administrators turn invitation links off.');
 
         $link = TeamInviteLink::where('team_id', $this->team->id)->whereKey($linkId)->firstOrFail();
         if ($link->revoked_at === null) {

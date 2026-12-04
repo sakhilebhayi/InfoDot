@@ -63,7 +63,7 @@ class Comments extends Component
     {
         // The button is only drawn for the asker, but a Livewire method can be
         // called by anyone signed in, so the owner check lives here too.
-        abort_unless(Auth::id() === $this->model->user_id, 403);
+        abort_unless(Auth::id() === $this->model->user_id, 403, 'Only the person who wrote this can change it.');
 
         $this->model->update(['status' => 1]);
 
