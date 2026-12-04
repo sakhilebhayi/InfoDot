@@ -31,7 +31,7 @@
             <x-progress.bar label="Business page essentials" :value="$f['essentials']['done']" :max="$f['essentials']['total']" :value-text="$f['essentials']['done'].' of '.$f['essentials']['total'].' in'" size="sm" />
             <x-progress.bar label="Platforms switched on" :value="$f['platforms']" :max="max(1, $f['switchable'])" :value-text="$f['platforms'].' of '.$f['switchable'].' you could switch on'" size="sm" />
             <dl class="ix-facts">
-                <div><dt>People in the business</dt><dd>{{ $f['people'] }}@if ($f['pending_invites'] > 0), plus {{ $f['pending_invites'] }} invited@endif</dd></div>
+                <div><dt>People in the business</dt><dd>{{ $f['people'] }}{{ $f['pending_invites'] > 0 ? ', plus '.$f['pending_invites'].' invited' : '' }}</dd></div>
                 <div><dt>Enquiries received</dt><dd>{{ $f['enquiries']['total'] }} ({{ $f['enquiries']['last_30_days'] }} in the last 30 days)</dd></div>
                 <div><dt>Enquiries replied to</dt><dd>{{ $f['enquiries']['answered'] }}</dd></div>
                 <div><dt>Waiting for a first reply</dt><dd>{{ $f['enquiries']['waiting'] }}</dd></div>

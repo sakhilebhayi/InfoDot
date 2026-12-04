@@ -18,7 +18,7 @@
             <p data-journey-all-done>Every step we can measure today is done. Revenue and growth will show here once connected platforms report real figures.</p>
         @endif
 
-        <p><a href="{{ route('journey.knowledge') }}">Business knowledge for your stage</a></p>
+        <p><a href="{{ route('journey.knowledge') }}">Business knowledge for your stage</a> · <a href="{{ route('journey.customers') }}">Find customers</a> · <a href="{{ route('journey.growth') }}">How the business is doing</a></p>
 
         <x-progress.bar label="Journey" :value="$journey['done']" :max="max(1, $journey['counted'])" :value-text="$journey['done'].' of '.$journey['counted'].' steps done'" size="sm" />
 

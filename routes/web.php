@@ -50,6 +50,7 @@ use App\Http\Controllers\NoticesController;
 use App\Http\Controllers\NotificationPreferencesController;
 use App\Http\Controllers\Onboarding\BusinessController;
 use App\Http\Controllers\Onboarding\DiscoveryController;
+use App\Http\Controllers\Onboarding\GrowthController;
 use App\Http\Controllers\Onboarding\KnowledgeController;
 use App\Http\Controllers\Onboarding\RecommendationsController;
 use App\Http\Controllers\PeopleController;
@@ -207,6 +208,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/onboarding/business', [BusinessController::class, 'store'])->middleware('throttle:10,1,onboarding.business')->name('onboarding.business.store');
 
     // R-59 Phase 1B: the platforms that fit what the business told us, each with the reason it was chosen.
+    Route::get('/journey/growth', [GrowthController::class, 'dashboard'])->middleware('throttle:60,1,journey.growth')->name('journey.growth');
+    Route::get('/journey/customers', [GrowthController::class, 'customers'])->middleware('throttle:60,1,journey.customers')->name('journey.customers');
     Route::get('/journey/knowledge', [KnowledgeController::class, 'index'])->name('journey.knowledge');
     Route::post('/solution/{id}/save', [KnowledgeController::class, 'toggle'])->whereNumber('id')->middleware('throttle:60,1,solutions.save')->name('solutions.save');
     Route::post('/solution/{id}/save/done', [KnowledgeController::class, 'done'])->whereNumber('id')->middleware('throttle:60,1,solutions.save.done')->name('solutions.save.done');
