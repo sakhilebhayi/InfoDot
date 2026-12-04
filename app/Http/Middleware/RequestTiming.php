@@ -24,10 +24,14 @@ class RequestTiming
         $this->m['start'] = defined('LARAVEL_START') ? (float) LARAVEL_START : $now;
         $this->m['boot_ms'] = max(0.0, ($now - $this->m['start']) * 1000);
 
-        DB::listen(function ($query) {
-            $this->m['db_ms'] += (float) $query->time;
-            $this->m['queries']++;
-        });
+        try {
+            DB::listen(function ($query) {
+                $this->m['db_ms'] += (float) $query->time;
+                $this->m['queries']++;
+            });
+        } catch (\Throwable) {
+            // measuring must never be the reason a page fails (the database may be unreachable or replaced in a test)
+        }
 
         $response = $next($request);
 
