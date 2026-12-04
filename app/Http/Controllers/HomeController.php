@@ -6,6 +6,7 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\Journey;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Support\GettingStarted;
 use Illuminate\Contracts\View\View;
@@ -32,6 +33,7 @@ class HomeController extends Controller
             'people' => $team ? $team->allUsers()->take(8)->values() : collect([$user]),
             'memberCount' => $team ? $team->allUsers()->count() : 1,
             'role' => $team ? ($user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name) : null,
+            'journey' => Journey::for($user),
             'gettingStarted' => GettingStarted::stepsToShow($user),
             'company' => $this->companySummary($user, $team instanceof Team ? $team : null),
         ]);

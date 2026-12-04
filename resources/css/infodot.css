@@ -13817,3 +13817,14 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-cs__mail a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .ix-cs__side { justify-content: safe flex-end; }
 @media (min-width: 900px) { .ix-cs:not(.ix-cs--thanks) .ix-cs__side { overflow-y: auto; } }
+
+/* R-78 phase 1: the business journey on Home. */
+.ix-journey__next{border-left:4px solid var(--ix-accent,#f5c400);padding:.25rem 0 .25rem 1rem;margin:0 0 1rem}
+.ix-journey__kicker{font-size:var(--dot-text-caption-size,var(--dot-text-body-sm-size));letter-spacing:.08em;text-transform:uppercase;margin:0 0 .25rem;opacity:.7}
+.ix-journey__stages{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
+.ix-journey__stages li{display:flex;flex-direction:column;gap:.15rem;padding:.6rem .75rem;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);border-radius:.5rem}
+.ix-journey__stages li.is-current{border-color:var(--ix-accent,#f5c400);border-width:2px}
+.ix-journey__stages li.is-done .ix-journey__state{font-weight:600}
+.ix-journey__stages li.is-skipped,.ix-journey__stages li.is-untracked{opacity:.8}
+.ix-journey__name{font-weight:600}
+.ix-journey__state,.ix-journey__milestone{font-size:var(--dot-text-body-sm-size)}
