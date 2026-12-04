@@ -1,7 +1,7 @@
 @props(['journey'])
 @php
     $labels = [
-        'done' => 'Done', 'current' => 'Now', 'upcoming' => 'Next', 'skipped' => 'Not needed for your stage', 'untracked' => 'Not tracked yet',
+        'done' => 'Done', 'current' => 'Now', 'upcoming' => 'Next', 'skipped' => 'Not needed for your stage', 'untracked' => 'Not tracked yet', 'set_aside' => 'Set aside by you',
     ];
 @endphp
 <section class="ix-panel ix-journey" aria-labelledby="journey-h" data-journey data-ix-reveal>
@@ -12,7 +12,15 @@
                 <p class="ix-journey__kicker">Your next step</p>
                 <h3 class="ix-h3">{{ $journey['next']['title'] }}</h3>
                 <p>{{ $journey['next']['why'] }}</p>
-                <p><a class="ix-btn ix-btn--primary" href="{{ $journey['next']['url'] }}">{{ $journey['next']['action'] }}</a></p>
+                <p>
+                    <a class="ix-btn ix-btn--primary" href="{{ $journey['next']['url'] }}">{{ $journey['next']['action'] }}</a>
+                    @if (in_array($journey['next']['stage'], \App\Services\Journey\Journey::SKIPPABLE, true))
+                        <form method="POST" action="{{ route('journey.skip', $journey['next']['stage']) }}" class="ix-inline" data-skip>
+                            @csrf
+                            <button type="submit" class="ix-btn ix-btn--ghost">Not now</button>
+                        </form>
+                    @endif
+                </p>
             </div>
         @else
             <p data-journey-all-done>Every step we can measure today is done. Revenue and growth will show here once connected platforms report real figures.</p>
@@ -27,7 +35,16 @@
                 <li class="is-{{ $stage['state'] }}" data-stage="{{ $stage['key'] }}" @if ($stage['state'] === 'current') aria-current="step" @endif>
                     <span class="ix-journey__name">{{ $stage['label'] }}</span>
                     <span class="ix-journey__state">{{ $labels[$stage['state']] }}</span>
-                    @if ($stage['state'] === 'done')<span class="ix-journey__milestone">{{ $stage['milestone'] }}</span>@endif
+                    @if ($stage['state'] === 'done')
+                        <span class="ix-journey__milestone">{{ $stage['milestone'] }}</span>
+                        @if ($stage['url'])<a href="{{ $stage['url'] }}">Revisit</a>@endif
+                    @endif
+                    @if ($stage['state'] === 'set_aside')
+                        <form method="POST" action="{{ route('journey.restore', $stage['key']) }}" data-restore>
+                            @csrf
+                            <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Bring back</button>
+                        </form>
+                    @endif
                 </li>
             @endforeach
         </ol>
