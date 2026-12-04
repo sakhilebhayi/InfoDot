@@ -132,6 +132,15 @@ class Comments extends Component
             ->latest()
             ->get();
 
+        // Every one of these comments is on this question or solution: say so, instead of asking the database once per comment.
+        $attach = function ($rows) use (&$attach): void {
+            foreach ($rows as $row) {
+                $row->setRelation('commentable', $this->model);
+                $attach($row->children);
+            }
+        };
+        $attach($comments);
+
         return view('livewire.comments', ['comments' => $comments]);
     }
 }

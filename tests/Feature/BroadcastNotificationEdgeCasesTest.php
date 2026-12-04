@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Notifications\NotificationController;
 use App\Models\User;
 use App\Notifications\DatabaseNotificationChannel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -98,13 +97,5 @@ class BroadcastNotificationEdgeCasesTest extends TestCase
         $channel = new DatabaseNotificationChannel;
 
         $this->assertTrue((bool) $channel->send($notifiable, $notification));
-    }
-
-    public function test_notification_controller_returns_notifications_view(): void
-    {
-        $controller = new NotificationController;
-        $view = $controller->index();
-
-        $this->assertSame('notifications.index', $view->name());
     }
 }

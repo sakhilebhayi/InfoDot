@@ -71,6 +71,13 @@ Still open after round 3: **directory and header search in SQL** (the PHP scorin
 
 Reworded the last terse messages (verification review, sign-in refusal, recommended solutions, redemption status "Did not go through"); `abort()` calls in booking, inbox, comments and invitation-link code now carry a sentence (the error pages deliberately never show it: a test proves a secret in an abort message cannot reach the page); two mail subjects say more (notice, welcome); labels for the two moderation reason fields; `required` and autocomplete on the profile, company name and add-person fields; lazy loading on below-the-fold photographs and fixed size on the profile photo. Checked and found already fine: every table header has `scope`, the search fields all have names, and the 429 page already has a way back. **Left as it is, on purpose:** the header search (four results, cached for a minute; FULLTEXT needs MySQL-only SQL and measurement on live data), the unrouted notifications view and controller (a test uses the controller), the lazy-loading guard (logs in production; an experiment found one real N+1, fixed).
 
+
+## Round 6 (the items left alone, now dealt with)
+
+- **Header search:** on MySQL it asks the FULLTEXT indexes the tables already had (word starts, up to six words, three letters or more); under three letters, off MySQL, or if the database refuses, it is the plain match as before. The boolean-mode text is built from letters and digits only, so no operator can be passed through. The MySQL path could not be run locally (no MySQL here); it is guarded by a fallback and its text rules are unit tested. **Check one quick search on the live site after this deploys.**
+- **Unused notifications controller and view:** removed, with the single test that only checked that the unused controller returned its unused view.
+- **Lazy loading:** a real N+1 found and fixed (every comment on a question or solution asked the database for its parent; now it is told). A new test opens the busiest pages with several rows of everything and lazy loading forbidden, so one query per row fails the build. Making the guard throw for the whole suite was tried: it fails 50 more tests, most of them single loads in test set-up rather than page code, so it stays a log on the live site.
+
 ## Notifications and email (verified earlier in this session)
 
 - Saves now raise a pop-up on every signed-in page (PR 375, live).

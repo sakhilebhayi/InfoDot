@@ -9,10 +9,13 @@ use App\Support\EcosystemHandoff;
 use App\Support\Industry;
 use App\Support\PlatformSearch;
 use App\Support\Reference;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -126,11 +129,9 @@ class Search extends Component
         $like = '%'.$this->escapeLike(trim($this->query)).'%';
 
         // Typing the same thing again (or the same word by two people's keystrokes) is answered from memory for a minute, per person.
-        return Cache::remember('search:s:u'.Auth::id().':t'.(Auth::user()->current_team_id ?? 0).':'.md5($like), 60, fn () => Solutions::where(function ($q) use ($like) {
-            $q->where('solution_title', 'like', $like)
-                ->orWhere('solution_description', 'like', $like)
-                ->orWhere('tags', 'like', $like);
-        })->latest()->limit(4)->get());
+        return Cache::remember('search:s:u'.Auth::id().':t'.(Auth::user()->current_team_id ?? 0).':'.md5($like), 60, fn () => $this->findText(
+            fn () => Solutions::query(), ['solution_title', 'solution_description', 'tags'], $like
+        ));
     }
 
     #[Computed]
@@ -142,10 +143,9 @@ class Search extends Component
 
         $like = '%'.$this->escapeLike(trim($this->query)).'%';
 
-        return Cache::remember('search:q:u'.Auth::id().':t'.(Auth::user()->current_team_id ?? 0).':'.md5($like), 60, fn () => Questions::where(function ($q) use ($like) {
-            $q->where('question', 'like', $like)
-                ->orWhere('description', 'like', $like);
-        })->latest()->limit(4)->get());
+        return Cache::remember('search:q:u'.Auth::id().':t'.(Auth::user()->current_team_id ?? 0).':'.md5($like), 60, fn () => $this->findText(
+            fn () => Questions::query(), ['question', 'description'], $like
+        ));
     }
 
     /**
@@ -229,6 +229,55 @@ class Search extends Component
         }
 
         return new HtmlString($safe);
+    }
+
+    /**
+     * The newest four rows whose text columns match what was typed. On MySQL this uses the FULLTEXT indexes the tables were made with (word
+     * starts, not a scan of every long text); anywhere else, or for words under three letters (which a FULLTEXT index does not hold), or if the
+     * database refuses the index search, it is the plain substring match it always was.
+     *
+     * @param  \Closure  $base  returns the model's query builder
+     * @param  list<string>  $columns
+     */
+    private function findText(\Closure $base, array $columns, string $like): Collection
+    {
+        $boolean = $this->booleanQuery(trim($this->query));
+
+        if ($boolean !== null) {
+            try {
+                return $base()->whereRaw('match('.implode(', ', $columns).') against (? in boolean mode)', [$boolean])->latest()->limit(4)->get();
+            } catch (QueryException $e) {
+                report($e); // the index may be missing on this copy: fall back to the plain match below
+            }
+        }
+
+        return $base()->where(function ($q) use ($columns, $like) {
+            foreach ($columns as $column) {
+                $q->orWhere($column, 'like', $like);
+            }
+        })->latest()->limit(4)->get();
+    }
+
+    /** "+pay* +slip*" for a MySQL boolean-mode search, or null when FULLTEXT cannot be used (not MySQL, or a word under three letters). */
+    private function booleanQuery(string $text): ?string
+    {
+        if (DB::connection()->getDriverName() !== 'mysql' || ! config('search.fulltext', true)) {
+            return null;
+        }
+
+        return self::booleanFor($text);
+    }
+
+    /** The boolean-mode text for what was typed, or null when a FULLTEXT index cannot answer it. Public so the rules can be tested without MySQL. */
+    public static function booleanFor(string $text): ?string
+    {
+        $words = preg_split('/[^\p{L}\p{N}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        if ($words === [] || count($words) > 6 || collect($words)->contains(fn (string $w) => mb_strlen($w) < 3 || mb_strlen($w) > 40)) {
+            return null;
+        }
+
+        return collect($words)->unique(fn (string $w) => mb_strtolower($w))->map(fn (string $w) => '+'.$w.'*')->implode(' ');
     }
 
     private function escapeLike(string $value): string
