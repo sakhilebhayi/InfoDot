@@ -27,6 +27,12 @@ final class Journey
 
     public const UNTRACKED = 'untracked';
 
+    /** The person chose to leave this step for now. It is not counted as done, and it can be brought back. */
+    public const SET_ASIDE = 'set_aside';
+
+    /** Steps a person may set aside. The account step cannot be: an unconfirmed address blocks everything else. */
+    public const SKIPPABLE = ['profile', 'discovery', 'planning', 'tools', 'operations', 'customers'];
+
     /**
      * @return array{stages: list<array{key: string, label: string, state: string, milestone: string}>, done: int, counted: int, next: array{stage: string, title: string, why: string, url: string, action: string}|null, business: ?Team}
      */
@@ -46,6 +52,7 @@ final class Journey
             'customers' => $business !== null && Enquiry::query()->where('team_id', $business->id)->exists(),
         ];
         $untracked = ['revenue', 'growth'];
+        $setAside = DB::table('journey_skips')->where('user_id', $user->id)->pluck('stage')->all();
         $planningNeeded = in_array($profile?->stage, (array) config('journey.planning_stages'), true);
 
         $stages = [];
@@ -58,6 +65,8 @@ final class Journey
                 $state = self::UNTRACKED;
             } elseif ($key === 'planning' && ! $planningNeeded) {
                 $state = self::SKIPPED;
+            } elseif (in_array($key, $setAside, true) && ! $facts[$key]) {
+                $state = self::SET_ASIDE;
             } else {
                 $counted++;
                 if ($facts[$key]) {
@@ -70,7 +79,7 @@ final class Journey
                     $state = self::UPCOMING;
                 }
             }
-            $stages[] = ['key' => $key, 'label' => $meta['label'], 'state' => $state, 'milestone' => $meta['milestone']];
+            $stages[] = ['key' => $key, 'label' => $meta['label'], 'state' => $state, 'milestone' => $meta['milestone'], 'url' => self::stageUrl($key, $business), 'can_set_aside' => in_array($key, self::SKIPPABLE, true)];
         }
 
         $current = collect($stages)->firstWhere('state', self::CURRENT);
@@ -84,6 +93,20 @@ final class Journey
         ];
     }
 
+    /** Where a person goes to look at, or change, what a stage is about. Null when there is nothing to open yet. */
+    private static function stageUrl(string $stage, ?Team $business): ?string
+    {
+        return match ($stage) {
+            'profile' => $business === null ? route('onboarding.business') : route('business.edit', $business),
+            'discovery' => $business === null ? null : route('journey.discovery'),
+            'planning', 'tools' => $business === null ? null : route('onboarding.recommendations'),
+            'operations' => $business === null ? null : route('teams.show', $business).'#members',
+            'customers' => $business === null ? null : route('journey.customers'),
+            'revenue', 'growth' => $business === null ? null : route('journey.growth'),
+            default => null,
+        };
+    }
+
     /** @return array{stage: string, title: string, why: string, url: string, action: string} */
     private static function nextAction(string $stage, ?Team $business): array
     {
@@ -93,7 +116,7 @@ final class Journey
             $stage === 'profile' && $needsCompany => ['stage' => $stage, 'title' => 'Create your company profile', 'why' => 'Your company is what you manage on InfoDot: its page, its people and its platforms. A name and a sentence is enough to start.', 'url' => route('onboarding.business'), 'action' => 'Create your company'],
             $stage === 'profile' => ['stage' => $stage, 'title' => 'Finish your business profile', 'why' => 'A complete profile shows customers and partners who you are, and helps InfoDot suggest what fits.', 'url' => route('business.edit', $business), 'action' => 'Complete the profile'],
             $stage === 'discovery' => ['stage' => $stage, 'title' => 'Tell us where your business is', 'why' => 'A few questions (about two minutes) let InfoDot suggest the right knowledge and tools. You can skip any you are not sure about and change them later.', 'url' => route('journey.discovery'), 'action' => 'Answer a few questions'],
-            $stage === 'planning' => ['stage' => $stage, 'title' => 'Start planning your business', 'why' => 'Write the plan and work out the numbers in Dot.Docs, Dot.Sheet or Dot.Projects. Switching one on is free and buys nothing.', 'url' => route('onboarding.recommendations'), 'action' => 'Choose a planning tool'],
+            $stage === 'planning' => ['stage' => $stage, 'title' => 'Start planning your business', 'why' => 'Write the plan and work out the numbers in Dot.Docs, Dot.Sheet or Dot.Projects. Switching one on costs nothing and can be switched off again.', 'url' => route('onboarding.recommendations'), 'action' => 'Choose a planning tool'],
             $stage === 'tools' => ['stage' => $stage, 'title' => 'Switch on your first tools', 'why' => 'Pick the platforms that fit what you told us. Each one is explained before you switch it on.', 'url' => route('onboarding.recommendations'), 'action' => 'See the suggestions'],
             $stage === 'account' => ['stage' => $stage, 'title' => 'Confirm your email address', 'why' => 'It keeps your account safe and lets us reach you about your business.', 'url' => route('verification.notice'), 'action' => 'Confirm my email'],
             $stage === 'customers' => ['stage' => $stage, 'title' => 'Help customers find you', 'why' => 'A published business page that accepts enquiries is how customers write to you. Check that yours says what you offer.', 'url' => route('business.edit', $business), 'action' => 'Review the business page'],

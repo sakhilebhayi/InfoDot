@@ -78,6 +78,10 @@ class JourneyMailer
         foreach (config('journey_mail.sequences') as $key => $sequence) {
             $transactional = (bool) $sequence['transactional'];
 
+            if (! JourneyMailSettings::sequenceEnabled($key)) {
+                continue;
+            }
+
             if (! $transactional && ($user->journey_emails_off_at !== null || $verified === null)) {
                 continue;
             }
@@ -87,9 +91,9 @@ class JourneyMailer
 
             $anchor = match ($key) {
                 'verify' => $verified === null && $user->created_at >= $maxAge ? $user->created_at : null,
-                'profile' => $verified !== null && $verified >= $maxAge && $states['profile'] !== Journey::DONE ? $verified : null,
-                'platforms' => $verified !== null && $verified >= $maxAge && $states['profile'] === Journey::DONE && $states['tools'] !== Journey::DONE ? $verified : null,
-                'team' => $verified !== null && $verified >= $maxAge && $states['tools'] === Journey::DONE && $states['operations'] !== Journey::DONE ? $verified : null,
+                'profile' => $verified !== null && $verified >= $maxAge && ! in_array($states['profile'], [Journey::DONE, Journey::SET_ASIDE], true) ? $verified : null,
+                'platforms' => $verified !== null && $verified >= $maxAge && $states['profile'] === Journey::DONE && ! in_array($states['tools'], [Journey::DONE, Journey::SET_ASIDE], true) ? $verified : null,
+                'team' => $verified !== null && $verified >= $maxAge && $states['tools'] === Journey::DONE && ! in_array($states['operations'], [Journey::DONE, Journey::SET_ASIDE], true) ? $verified : null,
                 default => null,
             };
 
@@ -116,8 +120,10 @@ class JourneyMailer
                 if ($active === null || $verified === null) {
                     continue;
                 }
-                foreach ($sequence['steps'] as $step => $copy) {
-                    if ($active->lte($now->copy()->subDays((int) $copy['after_days'])) && ! $this->already($user, 'inactive', $step)) {
+                foreach ($sequence['steps'] as $step => $builtIn) {
+                    $copy = JourneyMailSettings::step('inactive', $step, $builtIn);
+
+                    if ($copy !== null && $active->lte($now->copy()->subDays((int) $copy['after_days'])) && ! $this->already($user, 'inactive', $step)) {
                         return ['sequence' => 'inactive', 'step' => $step, 'copy' => $copy, 'url' => route('dashboard'), 'extra' => []];
                     }
                 }
@@ -129,8 +135,10 @@ class JourneyMailer
                 continue;
             }
 
-            foreach ($sequence['steps'] as $step => $copy) {
-                if ($anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
+            foreach ($sequence['steps'] as $step => $builtIn) {
+                $copy = JourneyMailSettings::step($key, $step, $builtIn);
+
+                if ($copy !== null && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
                     return ['sequence' => $key, 'step' => $step, 'copy' => $copy, 'url' => $this->urlFor($key, $journey), 'extra' => []];
                 }
             }
