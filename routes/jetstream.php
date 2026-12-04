@@ -33,7 +33,7 @@ Route::group(['middleware' => config('jetstream.middleware', ['web'])], function
             Route::get('/teams/{team}', [TeamController::class, 'show'])->name('teams.show');
             Route::put('/current-team', [CurrentTeamController::class, 'update'])->name('current-team.update');
 
-            Route::get('/team-invitations/{invitation}', [TeamInvitationController::class, 'accept'])
+            Route::get('/team-invitations/{invitation}', [TeamInvitationController::class, 'show'])
                 ->middleware(['signed'])
                 ->name('team-invitations.accept');
 

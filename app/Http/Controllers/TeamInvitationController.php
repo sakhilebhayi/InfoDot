@@ -22,7 +22,7 @@ use Laravel\Jetstream\Jetstream;
 class TeamInvitationController extends JetstreamTeamInvitationController
 {
     /** Step one: show the invitation. Changes nothing. */
-    public function accept(Request $request, $invitationId)
+    public function show(Request $request, $invitationId)
     {
         $invitation = Jetstream::teamInvitationModel()::whereKey($invitationId)->firstOrFail();
 
@@ -33,7 +33,7 @@ class TeamInvitationController extends JetstreamTeamInvitationController
         return view('teams.invitation-confirm', [
             'invitation' => $invitation,
             'company' => $invitation->team->name,
-            'role' => Jetstream::findRole(TeamRoles::normalise((string) $invitation->role))?->name ?? ucfirst((string) $invitation->role),
+            'role' => Jetstream::findRole(TeamRoles::normalise((string) $invitation->role))->name ?? ucfirst((string) $invitation->role),
             'joinUrl' => URL::temporarySignedRoute('team-invitations.join', now()->addMinutes(30), ['invitation' => $invitation->getKey()]),
         ]);
     }
