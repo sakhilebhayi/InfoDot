@@ -27,5 +27,9 @@ We read every message and answer as soon as we can. We cannot promise a time, so
 
 While you wait, the [Help centre]({{ $helpUrl }}) has step-by-step answers to the most common problems. If you have an InfoDot account, you can [see this enquiry and our replies]({{ $mineUrl }}) after you sign in.
 
+@if ($mailbox !== '')
+You can reply to this email, or write to {{ $mailbox }}, and quote {{ $enquiry->reference }}.
+
+@endif
 Please do not reply with a password or any other secret. No one at InfoDot will ever ask for one.
 @endcomponent

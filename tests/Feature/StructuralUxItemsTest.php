@@ -72,6 +72,6 @@ class StructuralUxItemsTest extends TestCase
 
     public function test_the_contact_page_is_a_form_with_a_team_for_each_reason_to_write_and_a_way_to_the_help_centre(): void
     {
-        $this->get('/contact')->assertOk()->assertSee('class="ix-cs"', false)->assertSee('Security and privacy')->assertSee('Account and registration')->assertSee(route('help'), false);
+        $this->get('/contact')->assertOk()->assertSee('class="ix-cs"', false)->assertSee('Privacy and your information')->assertSee('Account and registration')->assertSee(route('help'), false);
     }
 }

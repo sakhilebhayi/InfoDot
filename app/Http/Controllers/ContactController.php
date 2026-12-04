@@ -40,6 +40,7 @@ class ContactController extends Controller
             'user' => $user,
             'prefillDepartment' => $request->query('about') && $routing->isDepartment((string) $request->query('about')) ? $request->query('about') : null,
             'prefillPlatform' => $request->query('platform') && array_key_exists((string) $request->query('platform'), $routing->platforms()) ? $request->query('platform') : null,
+            'mailboxes' => $routing->mailboxes(),
             'maxFiles' => (int) config('support.attachments.max_files'),
             'maxMb' => (int) config('support.attachments.max_kb') / 1024,
         ]);
@@ -123,6 +124,7 @@ class ContactController extends Controller
             'enquiry' => $enquiry,
             'tools' => $this->tools(),
             'response' => (string) config('support.response_target'),
+            'mailbox' => app(SupportRouting::class)->recipient($enquiry->routed_to),
         ]);
     }
 

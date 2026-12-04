@@ -3,7 +3,9 @@
 namespace App\Mail\Support;
 
 use App\Models\SupportEnquiry;
+use App\Services\Support\SupportRouting;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Facades\Log;
@@ -23,9 +25,25 @@ abstract class SupportMail extends Mailable
     /** @return array<string, mixed> */
     abstract protected function data(): array;
 
+    /** True for the emails a person receives: they come from "InfoDot Support" and a reply goes to the team's own mailbox. */
+    protected function toPerson(): bool
+    {
+        return false;
+    }
+
     public function envelope(): Envelope
     {
-        return new Envelope(subject: $this->subjectLine());
+        if (! $this->toPerson()) {
+            return new Envelope(subject: $this->subjectLine());
+        }
+
+        $replyTo = app(SupportRouting::class)->recipient($this->enquiry->routed_to);
+
+        return new Envelope(
+            from: new Address((string) config('mail.from.address'), 'InfoDot Support'),
+            replyTo: $replyTo ? [new Address($replyTo, 'InfoDot '.$this->enquiry->teamLabel())] : [],
+            subject: $this->subjectLine(),
+        );
     }
 
     public function content(): Content

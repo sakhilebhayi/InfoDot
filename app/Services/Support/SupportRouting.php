@@ -39,6 +39,34 @@ final class SupportRouting
     }
 
     /**
+     * The mailboxes people may also write to directly, one line each, for the contact page: the team (or teams) and the address.
+     *
+     * @return array<string, list<string>> address => team labels
+     */
+    public function mailboxes(): array
+    {
+        $out = [];
+
+        foreach (array_keys($this->departments()) as $key) {
+            $address = $this->recipient($key);
+            if ($address === null || in_array($key, ['other', 'platform'], true)) {
+                continue;
+            }
+            $label = (string) config('support.departments.'.$key.'.team');
+            $out[$address] = array_values(array_unique(array_merge($out[$address] ?? [], [$label])));
+        }
+
+        // One address that serves several teams is shown once, under a name that says what it is for.
+        foreach ($out as $address => $teams) {
+            if (count($teams) > 1) {
+                $out[$address] = ['Help, errors, accounts and general questions'];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * What the "platform concerned" list offers: the wider ecosystem, InfoDot, and every platform that is live and shown to people.
      *
      * @return array<string, string> key => name
