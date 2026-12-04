@@ -15,6 +15,18 @@ Open InfoDot
 @endcomponent
 
 If you did not expect this, ask the person who runs {{ $company }}.
+@elseif ($kind === 'owner_now')
+**{{ $company }}** on InfoDot now belongs to you. You decide who is in it, which platforms it uses and what it pays for.
+
+@component('mail::button', ['url' => $url])
+Open InfoDot
+@endcomponent
+
+If you did not expect this, contact InfoDot through the contact page.
+@elseif ($kind === 'owner_no_longer')
+You handed **{{ $company }}** on InfoDot to a new owner. You are still in the company, with the role of **{{ $role }}**.
+
+If you did not do this, contact InfoDot through the contact page straight away.
 @elseif ($kind === 'company_deleted')
 **{{ $company }}** was deleted from InfoDot by its owner. Its pages, people and platforms are gone. Your own account, and your questions and answers outside the company, stay as they were.
 @else

@@ -31,6 +31,11 @@ class MembershipChanged extends Mailable implements ShouldQueue
 
     public const COMPANY_DELETED = 'company_deleted';
 
+    /** The company changed hands: the person now owns it, or no longer does (and holds the role in `detail`). */
+    public const OWNER_NOW = 'owner_now';
+
+    public const OWNER_NO_LONGER = 'owner_no_longer';
+
     public int $tries = 3;
 
     /** An account or company deleted before the job runs means there is nobody to tell. */
@@ -50,6 +55,8 @@ class MembershipChanged extends Mailable implements ShouldQueue
             self::ADDED => 'You were added to '.$this->companyName,
             self::ROLE_CHANGED => 'Your role in '.$this->companyName.' changed',
             self::COMPANY_DELETED => $this->companyName.' was deleted from InfoDot',
+            self::OWNER_NOW => 'You now own '.$this->companyName,
+            self::OWNER_NO_LONGER => 'You no longer own '.$this->companyName,
             default => 'You were removed from '.$this->companyName,
         });
     }

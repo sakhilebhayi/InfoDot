@@ -8,10 +8,12 @@ use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
 use App\Services\Licensing\LicenceAssignments;
 use App\Services\Licensing\SeatLedger;
+use App\Services\Notifications\AccountMail;
 use App\Support\TeamRoles;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
+use Laravel\Jetstream\Jetstream;
 
 /**
  * Hands a business to one of its existing members (R-49). It exists because an owner who wants to leave InfoDot had
@@ -64,6 +66,8 @@ class TransferTeamOwnership
         });
 
         $team->refresh()->unsetRelations();
+
+        app(AccountMail::class)->ownershipTransferred($owner, $newOwner, $team, (string) (Jetstream::findRole($role)->name ?? ucfirst($role)));
 
         // A notice holds no words and no names; the reference carries which side the reader is on.
         $stamp = now()->format('YmdHis');

@@ -156,7 +156,7 @@ class NoticeEmailTest extends TestCase
         Mail::assertNotQueued(SecurityNotice::class);
 
         $signIn($safari);
-        Mail::assertQueued(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::NEW_SIGN_IN && $m->hasTo($user->email)
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::NEW_SIGN_IN && $m->hasTo($user->email)
             && str_contains($m->render(), 'Safari'));
         $this->assertSame(2, DB::table('user_devices')->where('user_id', $user->id)->count());
     }
@@ -174,12 +174,12 @@ class NoticeEmailTest extends TestCase
         $mail->accountClosed($member->email, $member->name);
         event(new Verified($member));
 
-        Mail::assertQueued(MembershipChanged::class, fn ($m) => $m->kind === MembershipChanged::ROLE_CHANGED && $m->hasTo($member->email));
-        Mail::assertQueued(MembershipChanged::class, fn ($m) => $m->kind === MembershipChanged::COMPANY_DELETED && $m->hasTo($member->email));
+        Mail::assertSent(MembershipChanged::class, fn ($m) => $m->kind === MembershipChanged::ROLE_CHANGED && $m->hasTo($member->email));
+        Mail::assertSent(MembershipChanged::class, fn ($m) => $m->kind === MembershipChanged::COMPANY_DELETED && $m->hasTo($member->email));
         Mail::assertNotQueued(MembershipChanged::class, fn ($m) => $m->kind === MembershipChanged::COMPANY_DELETED && $m->hasTo($owner->email));
-        Mail::assertQueued(SecurityNotice::class, fn ($m) => $m->kind === SecurityNotice::SUSPENDED);
-        Mail::assertQueued(AccountClosed::class, fn ($m) => $m->hasTo($member->email) && str_contains($m->render(), 'South African time'));
-        Mail::assertQueued(WelcomeMail::class, fn ($m) => $m->hasTo($member->email));
+        Mail::assertSent(SecurityNotice::class, fn ($m) => $m->kind === SecurityNotice::SUSPENDED);
+        Mail::assertSent(AccountClosed::class, fn ($m) => $m->hasTo($member->email) && str_contains($m->render(), 'South African time'));
+        Mail::assertSent(WelcomeMail::class, fn ($m) => $m->hasTo($member->email));
     }
 
     public function test_the_framework_emails_use_infodots_words(): void

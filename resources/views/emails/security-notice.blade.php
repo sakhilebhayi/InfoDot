@@ -24,7 +24,7 @@ The note given: {{ $reason }}
 @else
 If this was you, there is nothing more to do.
 
-@if ($wasPassword || $kind === 'new_sign_in')
+@if ($wasPassword || $kind === 'new_sign_in' || $kind === 'other_browsers')
 If it was not you, someone else may have your password. Reset it now, and every device that was signed in will be signed out:
 
 @component('mail::button', ['url' => $resetUrl])

@@ -9,6 +9,7 @@ use App\Mail\SecurityNotice;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Notifications\AccountMail;
+use Illuminate\Auth\Events\OtherDeviceLogout;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\Markdown;
@@ -18,6 +19,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
 use Laravel\Fortify\Events\TwoFactorAuthenticationEnabled;
 use Laravel\Jetstream\Events\TeamMemberAdded;
@@ -60,8 +63,8 @@ class AccountMailTest extends TestCase
         $new = $this->secret('new');
         app(UpdateUserPassword::class)->update($user, ['current_password' => $this->oldSecret, 'password' => $new, 'password_confirmation' => $new]);
 
-        Mail::assertQueuedCount(1);
-        Mail::assertQueued(SecurityNotice::class, function (SecurityNotice $m) use ($user, $new) {
+        Mail::assertSentCount(1);
+        Mail::assertSent(SecurityNotice::class, function (SecurityNotice $m) use ($user, $new) {
             $html = $m->render();
 
             return $m->hasTo($user->email) && $m->kind === SecurityNotice::PASSWORD_CHANGED
@@ -79,7 +82,7 @@ class AccountMailTest extends TestCase
         $new = $this->secret('new');
         app(ResetUserPassword::class)->reset($user, ['password' => $new, 'password_confirmation' => $new]);
 
-        Mail::assertQueued(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::PASSWORD_CHANGED && $m->hasTo($user->email));
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::PASSWORD_CHANGED && $m->hasTo($user->email));
     }
 
     public function test_turning_two_factor_on_or_off_tells_the_account(): void
@@ -90,8 +93,8 @@ class AccountMailTest extends TestCase
         TwoFactorAuthenticationEnabled::dispatch($user);
         TwoFactorAuthenticationDisabled::dispatch($user);
 
-        Mail::assertQueued(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::TWO_FACTOR_ON && str_contains($m->envelope()->subject, 'turned on'));
-        Mail::assertQueued(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::TWO_FACTOR_OFF && str_contains($m->envelope()->subject, 'turned off'));
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::TWO_FACTOR_ON && str_contains($m->envelope()->subject, 'turned on'));
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::TWO_FACTOR_OFF && str_contains($m->envelope()->subject, 'turned off'));
     }
 
     public function test_a_security_message_goes_to_an_unconfirmed_address_too(): void
@@ -101,7 +104,7 @@ class AccountMailTest extends TestCase
 
         app(AccountMail::class)->passwordChanged($user);
 
-        Mail::assertQueued(SecurityNotice::class, fn (SecurityNotice $m) => $m->hasTo($user->email));
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->hasTo($user->email));
     }
 
     public function test_a_failed_send_never_breaks_what_the_person_was_doing(): void
@@ -121,12 +124,12 @@ class AccountMailTest extends TestCase
 
         $this->actingAs($owner);
         TeamMemberAdded::dispatch($team, $member);
-        Mail::assertQueued(MembershipChanged::class, fn (MembershipChanged $m) => $m->hasTo($member->email) && $m->kind === MembershipChanged::ADDED && str_contains($m->envelope()->subject, 'You were added to Northwind Finance') && str_contains($m->render(), route('dashboard')));
+        Mail::assertSent(MembershipChanged::class, fn (MembershipChanged $m) => $m->hasTo($member->email) && $m->kind === MembershipChanged::ADDED && str_contains($m->envelope()->subject, 'You were added to Northwind Finance') && str_contains($m->render(), route('dashboard')));
 
         Mail::fake();
         $this->actingAs($member);
         TeamMemberAdded::dispatch($team, $member);
-        Mail::assertNothingQueued();
+        Mail::assertNothingSent();
     }
 
     public function test_being_removed_by_someone_else_is_mailed_but_leaving_is_not(): void
@@ -137,12 +140,12 @@ class AccountMailTest extends TestCase
 
         $this->actingAs($owner);
         TeamMemberRemoved::dispatch($team, $member);
-        Mail::assertQueued(MembershipChanged::class, fn (MembershipChanged $m) => $m->kind === MembershipChanged::REMOVED && str_contains($m->envelope()->subject, 'removed from Northwind Finance'));
+        Mail::assertSent(MembershipChanged::class, fn (MembershipChanged $m) => $m->kind === MembershipChanged::REMOVED && str_contains($m->envelope()->subject, 'removed from Northwind Finance'));
 
         Mail::fake();
         $this->actingAs($member);
         TeamMemberRemoved::dispatch($team, $member);
-        Mail::assertNothingQueued();
+        Mail::assertNothingSent();
     }
 
     public function test_nobody_unconfirmed_and_no_personal_workspace_is_mailed_about_membership(): void
@@ -157,7 +160,7 @@ class AccountMailTest extends TestCase
         TeamMemberAdded::dispatch($team, $unconfirmed);
         TeamMemberAdded::dispatch($personal, $member);
 
-        Mail::assertNothingQueued();
+        Mail::assertNothingSent();
     }
 
     public function test_a_company_name_cannot_inject_markup_into_the_message(): void
@@ -225,7 +228,7 @@ class AccountMailTest extends TestCase
         foreach (range(1, 4) as $i) {
             app(AccountMail::class)->passwordChanged($user);
         }
-        Mail::assertQueuedCount(1);
+        Mail::assertSentCount(1);
 
         Mail::fake();
         $this->actingAs($owner);
@@ -233,7 +236,7 @@ class AccountMailTest extends TestCase
             TeamMemberAdded::dispatch($team, $user);
             TeamMemberRemoved::dispatch($team, $user);
         }
-        Mail::assertQueued(MembershipChanged::class, 2); // one "added" and one "removed" that day, not six
+        Mail::assertSent(MembershipChanged::class, 2); // one "added" and one "removed" that day, not six
     }
 
     public function test_an_unconfirmed_address_is_greeted_without_the_name_someone_typed_and_names_cannot_make_links(): void
@@ -269,5 +272,58 @@ class AccountMailTest extends TestCase
         // R-72 (owner decision): mail goes through the queue; the deploy pins it on the host.
         $this->assertStringContainsString('QUEUE_CONNECTION=database', (string) file_get_contents(base_path('.env.example')));
         $this->assertStringContainsString('QUEUE_CONNECTION=database', (string) file_get_contents(base_path('.github/workflows/deploy.yml')));
+    }
+
+    public function test_account_messages_are_sent_at_once_even_when_a_queue_is_configured(): void
+    {
+        config(['queue.default' => 'database']);
+        Mail::fake();
+        $user = $this->person();
+
+        app(AccountMail::class)->passwordChanged($user);
+
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::PASSWORD_CHANGED && $m->hasTo($user->email));
+        Mail::assertNothingQueued();
+    }
+
+    public function test_a_wrong_current_password_tells_the_account_once_an_hour(): void
+    {
+        Mail::fake();
+        $user = $this->person();
+        $new = $this->secret('new');
+
+        foreach ([1, 2] as $_) {
+            try {
+                app(UpdateUserPassword::class)->update($user, ['current_password' => 'not-the-password', 'password' => $new, 'password_confirmation' => $new]);
+            } catch (ValidationException) {
+            }
+        }
+
+        Mail::assertSent(SecurityNotice::class, 1);
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::PASSWORD_CHANGE_REFUSED && str_contains($m->envelope()->subject, 'tried to change'));
+    }
+
+    public function test_new_recovery_codes_and_signing_out_other_browsers_tell_the_account(): void
+    {
+        Mail::fake();
+        $user = $this->person();
+
+        RecoveryCodesGenerated::dispatch($user);
+        event(new OtherDeviceLogout('web', $user));
+
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::RECOVERY_CODES);
+        Mail::assertSent(SecurityNotice::class, fn (SecurityNotice $m) => $m->kind === SecurityNotice::OTHER_BROWSERS);
+    }
+
+    public function test_handing_over_a_company_tells_both_people(): void
+    {
+        Mail::fake();
+        [$team, $owner] = $this->company();
+        $next = $this->person(['name' => 'Next Owner', 'email' => 'next-owner@example.org']);
+
+        app(AccountMail::class)->ownershipTransferred($owner, $next, $team, 'Administrator');
+
+        Mail::assertSent(MembershipChanged::class, fn (MembershipChanged $m) => $m->kind === MembershipChanged::OWNER_NOW && $m->hasTo($next->email) && str_contains($m->render(), 'now belongs to you'));
+        Mail::assertSent(MembershipChanged::class, fn (MembershipChanged $m) => $m->kind === MembershipChanged::OWNER_NO_LONGER && $m->hasTo($owner->email) && str_contains($m->render(), 'Administrator'));
     }
 }
