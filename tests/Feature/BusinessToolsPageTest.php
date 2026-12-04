@@ -200,7 +200,7 @@ class BusinessToolsPageTest extends TestCase
         $this->assertSame(['hr'], $keys('people'));
         $this->assertContains('pulse', $keys('customers'), 'Pulse introduces businesses, so it sits with customers and partners');
         $this->assertNotContains('pulse', $keys('understand'));
-        $this->assertEqualsCanonicalizing(['mines', 'ehail', 'tutor'], $keys('specialised'));
+        $this->assertEqualsCanonicalizing(['assets', 'mines', 'ehail', 'tutor'], $keys('specialised'));
         $placed = collect($groups)->flatMap(fn ($g) => $g['tools'])->all();
         $this->assertSame(count($placed), count(array_unique($placed)), 'a platform sits in one group only');
     }

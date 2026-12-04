@@ -35,6 +35,7 @@ return [
         'infodot' => ['name' => 'InfoDot', 'url' => env('DOT_INFODOT_URL', 'https://infodot.co.za'), 'icon' => 'home', 'accent' => '#2f8fd6', 'active' => true],
         'agents' => ['name' => 'Dot.Agents', 'url' => env('DOT_AGENTS_URL', 'https://agents.infodot.co.za'), 'icon' => 'smart_toy', 'accent' => '#f1c62e', 'active' => true],
         'analytics' => ['name' => 'Dot.Analytics', 'url' => env('DOT_ANALYTICS_URL', 'https://analytics.infodot.co.za'), 'icon' => 'insights', 'accent' => '#f1c62e', 'active' => true],
+        'assets' => ['name' => 'Dot.Assets', 'url' => env('DOT_ASSETS_URL', 'https://assets.infodot.co.za'), 'icon' => 'checklist', 'accent' => '#e8b923', 'active' => true],
         'auction' => ['name' => 'Dot.Auction', 'url' => env('DOT_AUCTION_URL', 'https://auction.infodot.co.za'), 'icon' => 'gavel', 'accent' => '#f1c62e', 'active' => true],
         'central' => ['name' => 'Dot.Central', 'url' => env('DOT_CENTRAL_URL', 'https://central.infodot.co.za'), 'icon' => 'hub', 'accent' => '#e8bd3d', 'active' => true],
         'charts' => ['name' => 'Dot.Charts', 'url' => env('DOT_CHARTS_URL', 'https://charts.infodot.co.za'), 'icon' => 'candlestick_chart', 'accent' => '#f1c62e', 'active' => true, 'sso' => false],
@@ -104,7 +105,7 @@ return [
     | with no secret here cannot redeem anything.
     */
 
-    'service_secrets' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
+    'service_secrets' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'assets', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
         ->mapWithKeys(fn ($key) => [$key => env('ECOSYSTEM_SECRET_'.strtoupper($key))])
         ->filter()
         ->all(),
@@ -114,7 +115,7 @@ return [
     | (ECOSYSTEM_SECRET_<KEY>_NEXT). Set it here first, change the platform to send it, then make it the current secret and remove this
     | line. See docs/programme/runbooks/platform-secret-rotation.md.
     */
-    'service_secrets_next' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
+    'service_secrets_next' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'assets', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
         ->mapWithKeys(fn ($key) => [$key => env('ECOSYSTEM_SECRET_'.strtoupper($key).'_NEXT')])
         ->filter()
         ->all(),

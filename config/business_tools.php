@@ -85,7 +85,7 @@ return [
             'title' => 'Run specialised operations',
             'problem' => 'Some industries need tools made for them. A general app cannot follow a machine across a pit or a ride across a city.',
             'together' => 'Platforms built around one kind of operation, each with the records that operation depends on.',
-            'tools' => ['mines', 'ehail', 'tutor'],
+            'tools' => ['assets', 'mines', 'ehail', 'tutor'],
         ],
     ],
 
@@ -129,7 +129,7 @@ return [
             'infodot' => [
                 ['title' => 'One sign-in for every tool', 'body' => 'Open the tools your business uses with your InfoDot account. Nobody keeps a separate password for each, and people leave the business in one step.', 'route' => 'business-tools'],
             ],
-            'tools' => ['finance', 'hr', 'projects', 'files', 'tasks', 'docs', 'press', 'sheet'],
+            'tools' => ['finance', 'hr', 'projects', 'files', 'tasks', 'assets', 'docs', 'press', 'sheet'],
         ],
         'connect' => [
             'title' => 'Connect',
@@ -380,6 +380,15 @@ return [
             'outcome' => 'Bookings, drivers and safety in one place.',
             'opportunity' => 'Run a ride-hailing operation: take bookings, approve drivers and handle safety from one desk.',
             'note' => 'Fares need a routing service and a published tariff, which the operator sets up.',
+        ],
+        'assets' => [
+            'pillars' => ['manage'],
+            'role' => 'Keeps the register of what you own',
+            'headline' => 'Know what you own, where it is and who has it.',
+            'problem' => 'Equipment is bought, moved, lent and written off, and the list in the spreadsheet stops matching the shelves.',
+            'why' => 'Dot.Assets keeps one register of assets with a location, a custodian and a cost centre. Counts are done by scanning, the register is compared with the finance ledger, and every change that matters needs a second person to approve it.',
+            'growth' => 'A register that matches reality makes audits shorter, and the audit trail shows who changed what and when.',
+            'outcome' => 'A register you can trust, and a count you can show.',
         ],
         'tutor' => [
             'pillars' => ['discover', 'grow'],
