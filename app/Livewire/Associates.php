@@ -22,11 +22,13 @@ class Associates extends Component
 
         if ($connect) {
             $connect->delete();
+            $this->dispatch('ix-toast', text: 'You no longer follow '.($this->user->name ?? 'this person').'.', tone: 'info', label: 'Done');
         } else {
             AssociatesModel::create([
                 'user_id' => Auth::id(),
                 'associate_id' => $this->user->id,
             ]);
+            $this->dispatch('ix-toast', text: 'You now follow '.($this->user->name ?? 'this person').'.', tone: 'ok', label: 'Done');
         }
     }
 

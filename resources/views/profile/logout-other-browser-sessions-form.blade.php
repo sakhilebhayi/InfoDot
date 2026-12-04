@@ -44,7 +44,7 @@
                 {{ __('Log out other browser sessions') }}
             </x-jet-secondary-button>
 
-            <x-jet-action-message on="loggedOut">
+            <x-jet-action-message on="loggedOut" toast="You were signed out of your other browsers.">
                 {{ __('Done.') }}
             </x-jet-action-message>
         </div>

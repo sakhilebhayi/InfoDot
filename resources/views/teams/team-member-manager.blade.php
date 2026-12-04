@@ -81,7 +81,7 @@
             </x-slot>
 
             <x-slot name="actions">
-                <x-jet-action-message on="saved">
+                <x-jet-action-message on="saved" toast="The person was added or invited.">
                     {{ __('Added.') }}
                 </x-jet-action-message>
 
