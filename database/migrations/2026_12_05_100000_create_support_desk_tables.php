@@ -17,7 +17,8 @@ return new class extends Migration
             $table->id();
             $table->string('reference', 24)->unique();
             $table->string('submission_token', 64)->unique();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
             $table->string('name', 120);
             $table->string('email', 190)->index();
             $table->string('business_name', 120)->nullable();
@@ -28,7 +29,8 @@ return new class extends Migration
             $table->string('subject', 150)->nullable();
             $table->text('message');
             $table->string('status', 24)->default('received')->index();
-            $table->foreignId('assigned_to')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('assigned_to')->nullable();
+            $table->foreign('assigned_to')->references('id')->on('users')->nullOnDelete();
             $table->string('department_mail', 16)->default('pending');
             $table->string('confirmation_mail', 16)->default('pending');
             $table->unsignedSmallInteger('mail_attempts')->default(0);
@@ -45,7 +47,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('support_enquiry_id')->constrained()->cascadeOnDelete();
             $table->string('author_kind', 12);   // person, staff
-            $table->foreignId('author_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('author_user_id')->nullable();
+            $table->foreign('author_user_id')->references('id')->on('users')->nullOnDelete();
             $table->boolean('internal')->default(false);   // a staff note: never shown to the person
             $table->text('body');
             $table->timestamp('emailed_at')->nullable();
@@ -68,7 +71,8 @@ return new class extends Migration
         Schema::create('support_events', function (Blueprint $table) {
             $table->id();
             $table->foreignId('support_enquiry_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('actor_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('actor_user_id')->nullable();
+            $table->foreign('actor_user_id')->references('id')->on('users')->nullOnDelete();
             $table->string('type', 40);
             $table->json('detail')->nullable();
             $table->timestamp('created_at')->useCurrent();
