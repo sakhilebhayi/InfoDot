@@ -24,7 +24,7 @@ class PlatformRegistryConsistencyTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const KEYS = ['agents', 'analytics', 'auction', 'central', 'charts', 'design', 'docs', 'dopemine', 'ehail', 'emall', 'engage', 'files', 'finance', 'forms', 'hr', 'infodot', 'memory', 'mines', 'notify', 'press', 'projects', 'pulse', 'sheet', 'tasks', 'tutor'];
+    private const KEYS = ['agents', 'analytics', 'assets', 'auction', 'central', 'charts', 'design', 'docs', 'dopemine', 'ehail', 'emall', 'engage', 'files', 'finance', 'forms', 'hr', 'infodot', 'memory', 'mines', 'notify', 'press', 'projects', 'pulse', 'sheet', 'tasks', 'tutor'];
 
     private function user(): User
     {

@@ -13,6 +13,7 @@
 return [
     'agents' => ['primary' => '#f0c23a', 'secondary' => '#121018', 'accent' => '#4fbf94', 'mode' => 'dark'],
     'analytics' => ['primary' => '#2338d8', 'secondary' => '#10151c', 'accent' => '#12704a', 'mode' => 'light'],
+    'assets' => ['primary' => '#b87500', 'secondary' => '#14161a', 'accent' => '#f2a70b', 'mode' => 'light'],
     'auction' => ['primary' => '#f1c62e', 'secondary' => '#d71016', 'accent' => '#1c2120', 'mode' => 'light'],
     'central' => ['primary' => '#f2a70b', 'secondary' => '#0b0e12', 'accent' => '#f2a70b', 'mode' => 'dark'],
     'charts' => ['primary' => '#f2a70b', 'secondary' => '#01040d', 'accent' => '#8ec9dc', 'mode' => 'dark'],

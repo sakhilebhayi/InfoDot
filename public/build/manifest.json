@@ -392,5 +392,13 @@
     "imports": [
       "_motion-DC9j2D52.js"
     ]
+  },
+  "resources/img/apps/assets.png": {
+    "file": "assets/assets-DqBGf1ay.png",
+    "src": "resources/img/apps/assets.png"
+  },
+  "resources/img/landing/platforms/assets.png": {
+    "file": "assets/assets-Ddj-iLGn.png",
+    "src": "resources/img/landing/platforms/assets.png"
   }
 }
