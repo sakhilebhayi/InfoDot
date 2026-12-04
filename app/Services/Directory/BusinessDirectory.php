@@ -108,16 +108,31 @@ final class BusinessDirectory
             return ['results' => new LengthAwarePaginator($items, $total, self::PER_PAGE, $page, $options), 'reasons' => [], 'words' => $words, 'location' => $location ?: null, 'service_hits' => []];
         }
 
-        // With words, every match is scored (no cap, so nothing beyond the first few hundred is lost); only what scoring reads is
-        // loaded for all of them, and the pictures and standing only for the page shown.
-        $candidates = $query->setEagerLoads([])->with(['profile', 'categories', 'services', 'standing'])->get();
+        // With words, the database scores every match and sorts and pages them (R73-P1), so a search costs the same however many businesses match: only
+        // the page shown is loaded, and only for those 24 does PHP work out the reasons. The score is the one `score()` explains in words.
+        [$scoreSql, $scoreBindings] = $this->scoreSql($words);
+        $verifiedSql = 'exists (select 1 from business_verifications bv where bv.team_id = teams.id and bv.status = ? and bv.expires_at > ? and bv.id = '
+            .'(select max(bv2.id) from business_verifications bv2 where bv2.team_id = teams.id and bv2.verified_at is not null))';
+
+        $ranked = $query->setEagerLoads([])->select('teams.*')
+            ->selectRaw($scoreSql.' as directory_score', $scoreBindings)
+            ->selectRaw($verifiedSql.' as directory_verified', [BusinessVerification::VERIFIED, now()->toDateTimeString()]);
+
+        $total = (clone $query)->setEagerLoads([])->toBase()->getCountForPagination();
+
+        $ordered = match ($sort) {
+            'name' => $ranked->orderByRaw('lower(teams.name)')->orderBy('teams.id'),
+            'newest' => $ranked->orderByDesc('teams.created_at')->orderByDesc('teams.id'),
+            default => $ranked->orderByDesc('directory_score')->orderByDesc('directory_verified')->orderByDesc('teams.created_at')->orderByDesc('teams.id'),
+        };
+
+        $items = $ordered->forPage($page, self::PER_PAGE)->get();
+        (new EloquentCollection($items->all()))->load(['profile', 'categories', 'services', 'standing', 'logo']);
 
         $reasons = [];
-        $scores = [];
         $serviceHits = [];
-        foreach ($candidates as $team) {
-            [$score, $why] = $this->score($team, $words);
-            $scores[$team->id] = $score;
+        foreach ($items as $team) {
+            [, $why] = $this->score($team, $words);
             $reasons[$team->id] = $why;
             // Which of its services the words found, for the business's "popular services" insight.
             $serviceHits[$team->id] = $team->services
@@ -125,17 +140,7 @@ final class BusinessDirectory
                 ->pluck('id')->all();
         }
 
-        $sorted = match ($sort) {
-            'name' => $candidates->sortBy(fn (Team $t) => [mb_strtolower($t->name), $t->id]),
-            'newest' => $candidates->sortByDesc(fn (Team $t) => [$t->created_at?->getTimestamp() ?? 0, $t->id]),
-            default => $candidates->sortByDesc(fn (Team $t) => [$scores[$t->id], (int) $t->isVerified(), $t->created_at?->getTimestamp() ?? 0, $t->id]),
-        };
-
-        $items = $sorted->values()->forPage($page, self::PER_PAGE)->values();
-        (new EloquentCollection($items->all()))->load('logo');
-        $results = new LengthAwarePaginator($items, $sorted->count(), self::PER_PAGE, $page, $options);
-
-        return ['results' => $results, 'reasons' => $reasons, 'words' => $words, 'location' => $location ?: null, 'service_hits' => $serviceHits];
+        return ['results' => new LengthAwarePaginator($items, $total, self::PER_PAGE, $page, $options), 'reasons' => $reasons, 'words' => $words, 'location' => $location ?: null, 'service_hits' => $serviceHits];
     }
 
     /** What to show before anyone searches: categories with listed businesses, the newest, and services on offer. @return array{categories: Collection<int, BusinessCategory>, newest: Collection<int, Team>, services: Collection<int, object>} */
@@ -258,6 +263,42 @@ final class BusinessDirectory
         }
 
         return [array_values(array_unique($words)), $location];
+    }
+
+    /**
+     * The same score as score(), worked out by the database: for each word the weight of the first place it is found, in the order name, category,
+     * service, industry, service description, offering, description; the words added together.
+     *
+     * @param  list<string>  $words
+     * @return array{0: string, 1: list<string>}
+     */
+    private function scoreSql(array $words): array
+    {
+        $categories = (new Team)->categories();
+        $pivot = $categories->getTable();
+        $teamKey = $categories->getForeignPivotKeyName();
+        $categoryKey = $categories->getRelatedPivotKeyName();
+        $categoryTable = (new BusinessCategory)->getTable();
+        $services = (new BusinessService)->getTable();
+        $profiles = (new TeamProfile)->getTable();
+
+        $parts = [];
+        $bindings = [];
+        foreach ($words as $w) {
+            $like = '%'.self::escapeLike($w).'%';
+            $parts[] = 'case'
+                ." when teams.name like ? or exists (select 1 from {$profiles} p where p.team_id = teams.id and p.trading_name like ?) then ".self::WEIGHTS['name']
+                ." when exists (select 1 from {$pivot} bc join {$categoryTable} c on c.id = bc.{$categoryKey} where bc.{$teamKey} = teams.id and c.name like ?) then ".self::WEIGHTS['category']
+                ." when exists (select 1 from {$services} sv where sv.team_id = teams.id and sv.name like ?) then ".self::WEIGHTS['service']
+                ." when exists (select 1 from {$profiles} p where p.team_id = teams.id and (p.industry like ? or p.category like ?)) then ".self::WEIGHTS['industry']
+                ." when exists (select 1 from {$services} sv where sv.team_id = teams.id and sv.description like ?) then ".self::WEIGHTS['service_detail']
+                ." when exists (select 1 from {$profiles} p where p.team_id = teams.id and p.products_services like ?) then ".self::WEIGHTS['offering']
+                ." when exists (select 1 from {$profiles} p where p.team_id = teams.id and p.description like ?) then ".self::WEIGHTS['description']
+                .' else 0 end';
+            array_push($bindings, $like, $like, $like, $like, $like, $like, $like, $like, $like);
+        }
+
+        return ['('.implode(' + ', $parts).')', $bindings];
     }
 
     /** @param list<string> $words @return array{0: int, 1: list<string>} */

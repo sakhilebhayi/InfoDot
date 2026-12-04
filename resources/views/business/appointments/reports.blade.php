@@ -71,9 +71,11 @@
             <div class="ix-panel__body">
                 <h2 id="rp-types" class="ix-h2">Most booked</h2>
                 <ul class="ix-list">
-                    @foreach ($report['types'] as $t)
+                    @forelse ($report['types'] as $t)
                         <li>{{ $t['name'] }}: <b>{{ $t['count'] }}</b> <x-progress.bar :label="$t['name']" :value="$t['count']" :max="$mostType" hide-label size="sm" /></li>
-                    @endforeach
+                    @empty
+                        <li class="ix-hint">No bookings in this period yet. When people book, the services they choose most appear here.</li>
+                    @endforelse
                 </ul>
             </div>
         </section>
