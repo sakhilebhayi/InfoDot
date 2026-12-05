@@ -279,3 +279,14 @@ if (root.classList.contains('has-motion') && !reduce && !shownAlready) {
 
     window.addEventListener('load', () => ScrollTrigger.refresh());
 }
+
+// On a phone the join button stays within reach once the hero has scrolled away, and steps aside at the close.
+const bar = document.querySelector('[data-hs-bar]');
+if (bar && hq && 'IntersectionObserver' in window) {
+    const state = { hero: true, close: false };
+    const update = () => { bar.hidden = state.hero || state.close; };
+    // The hero counts as gone once only its last sliver is left under the top bar.
+    new IntersectionObserver(([entry]) => { state.hero = entry.isIntersecting; update(); }, { rootMargin: '-35% 0px 0px 0px' }).observe(hq);
+    const close = document.querySelector('.hs-close');
+    if (close) new IntersectionObserver(([entry]) => { state.close = entry.isIntersecting; update(); }).observe(close);
+}

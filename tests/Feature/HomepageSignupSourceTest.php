@@ -44,7 +44,9 @@ class HomepageSignupSourceTest extends TestCase
         $this->assertStringContainsString('href="'.route('register', ['from' => 'start']).'"', $html);
         $this->assertStringContainsString('Start with InfoDot', $html);
         // R-80 (owner wording): the two join calls are now "Let's move your business forward" at the top and "Start building with InfoDot" at the close.
-        $this->assertSame(1, substr_count(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5), "Let's move your business forward"));
+        // The hero's call is repeated once, in the join bar a phone keeps at the bottom of the screen (owner 2026-12-06), with the hero's source.
+        $this->assertSame(2, substr_count(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5), "Let's move your business forward"));
+        $this->assertSame(2, substr_count($html, 'href="'.route('register', ['from' => 'hero']).'"'));
         $this->assertSame(1, substr_count(strip_tags($html), 'Start building with InfoDot'));
     }
 

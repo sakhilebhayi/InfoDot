@@ -28,7 +28,7 @@ class HomepageStoryTest extends TestCase
         $this->assertSame(1, substr_count($html, '<h1'), 'one main heading');
         $this->assertMatchesRegularExpression('#<h1[^>]*>How\'s business going\? <span[^>]*>Really\.</span></h1>#', $html);
         $this->assertSame(5, substr_count($html, 'data-hq-slide '));
-        foreach (['What would you build if you knew where to start?', 'What would your week look like with help?', 'Where could your business be a year from now?', 'Things are working. How far could they go?'] as $question) {
+        foreach (['Who are you building this for?', 'Remember the day you decided to start?', 'Who gets the first call when it goes well?', 'What will your name be on in five years?'] as $question) {
             $this->assertStringContainsString($question, $html);
         }
         $this->assertStringContainsString('InfoDot connects you to the knowledge, tools and business opportunities that help you start, manage and grow your business.', $html);
@@ -41,10 +41,11 @@ class HomepageStoryTest extends TestCase
         $text = preg_replace('/\s+/', ' ', strip_tags($this->html()));
 
         $order = [
-            'Picture the business you had in mind.',
+            "Picture what it's all for.",
             'Most days look more like this.',
             "What if you didn't have to work it all out alone?",
             'A better and connected way to build business.',
+            'Try it before you join.',
             "Here's how InfoDot and the Dot platforms get you there.",
             'One connected ecosystem. Different tools for the different things your business needs.',
             'Is this for a business like mine?',
@@ -60,8 +61,15 @@ class HomepageStoryTest extends TestCase
             $at = $found;
         }
 
-        foreach (['Customers who come back', 'Invoices that go out on time', "A team that knows what today's job is", 'A Sunday evening that belongs to you'] as $want) {
-            $this->assertGreaterThanOrEqual(2, substr_count($text, $want), 'the dream line is answered: '.$want);
+        // Owner's choice 2026-12-06 (Idea A): each dream line is said once, then answered under a shorter form of itself.
+        foreach ([
+            'Your mother telling people what you do.' => 'People telling others what you do',
+            'School fees paid without checking the balance twice.' => 'School fees paid without checking twice',
+            'Paying someone their first salary.' => 'Paying someone their first salary',
+            'Your name on something that outlasts this month.' => 'Something that outlasts this month',
+        ] as $dream => $want) {
+            $this->assertStringContainsString($dream, $text);
+            $this->assertGreaterThan(strpos($text, $dream), strrpos($text, $want), 'the dream line is answered: '.$want);
         }
     }
 
@@ -69,7 +77,7 @@ class HomepageStoryTest extends TestCase
     {
         $html = $this->html();
 
-        $this->assertStringContainsString("So, how's business going?", $html);
+        $this->assertStringContainsString('They believed in it before it made sense.', $html);
         $this->assertStringContainsString('href="'.route('register', ['from' => 'close']).'"', $html);
         $this->assertStringContainsString('Start building with InfoDot', $html);
         $this->assertStringContainsString('Explore the Dot.Ecosystem', $html);
@@ -150,5 +158,25 @@ class HomepageStoryTest extends TestCase
 
         $this->assertSame(['hero_cta', 'hero_explore', 'close_cta', 'close_explore'], $buttons[1]);
         $this->assertSame(HomepageEventController::SECTIONS, $sections[1]);
+    }
+
+    public function test_a_visitor_is_told_what_joining_costs_and_can_try_things_first(): void
+    {
+        $html = $this->html();
+
+        // The join extras (owner 2026-12-06): things to try without an account, the plain facts about joining, and answers to three doubts.
+        $this->assertStringContainsString('Try it before you join.', $html);
+        $this->assertStringContainsString('href="'.route('businesses.index').'"', $html);
+        $this->assertStringContainsString('Free. No card. Start with one question.', $html);
+        foreach (['Do I need a registered company?', 'Who sees what I ask?', 'What if I only want answers?'] as $doubt) {
+            $this->assertStringContainsString($doubt, $html);
+        }
+        $this->assertStringContainsString('data-hs-bar', $html);
+        // Nothing here is written for the founder until he has written it himself.
+        $this->assertStringNotContainsString('Why I built InfoDot', $html);
+
+        $member = (string) $this->actingAs(User::factory()->create(['email_verified_at' => now()]))->get('/')->getContent();
+        $this->assertStringNotContainsString('data-hs-bar', $member);
+        $this->assertStringNotContainsString('Free. No card.', $member);
     }
 }

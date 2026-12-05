@@ -36,12 +36,12 @@
     {{-- 2. The dream: four things an owner wants. Each one is answered, by name, in section 5. --}}
     <section class="hs-dream" id="dream" aria-labelledby="dream-title" data-hp-reach="dream">
         <div class="hs-dream__inner">
-            <h2 id="dream-title" class="hs-dream__title" data-reveal>Picture the business you had in mind.</h2>
+            <h2 id="dream-title" class="hs-dream__title" data-reveal>Picture what it's all for.</h2>
             <ol class="hs-dream__list" role="list">
-                <li data-reveal>Customers who come back, and send their friends.</li>
-                <li data-reveal>Invoices that go out on time and get paid.</li>
-                <li data-reveal>A team that knows what today's job is.</li>
-                <li data-reveal>A Sunday evening that belongs to you.</li>
+                <li data-reveal>Your mother telling people what you do.</li>
+                <li data-reveal>School fees paid without checking the balance twice.</li>
+                <li data-reveal>Paying someone their first salary.</li>
+                <li data-reveal>Your name on something that outlasts this month.</li>
             </ol>
         </div>
     </section>
@@ -73,6 +73,18 @@
         </div>
     </section>
 
+    {{-- Three things a visitor can do without an account, before being asked to join. --}}
+        <section class="hs-who hs-try" aria-labelledby="try-title">
+            <h2 id="try-title" data-reveal>Try it before you join.</h2>
+            <ul class="hs-who__list" role="list">
+                @if ($ideaFinder)
+                    <li data-reveal><a href="{{ route('earn.finder') }}"><strong>Find a business idea that fits you</strong><span class="hs-who__text">Six questions about your skills, time and budget. No account needed.</span><x-ix.arrow /></a></li>
+                @endif
+                <li data-reveal><a href="{{ route('solution_search_results') }}"><strong>Search the answers</strong><span class="hs-who__text">Type the thing you're stuck on and see what's already written down.</span><x-ix.arrow /></a></li>
+                <li data-reveal><a href="{{ route('businesses.index') }}"><strong>Look through the directory</strong><span class="hs-who__text">See the businesses already listed, and what a page of your own could look like.</span><x-ix.arrow /></a></li>
+            </ul>
+        </section>
+
     {{-- 5. The solution: each line of the dream, answered by what InfoDot or a live Dot platform does today. A platform's row is drawn only
          while the registry says it is live (BusinessTools::shown), and its words are the catalogue's. --}}
     <section class="hs-solve" id="support" aria-labelledby="solve-title" data-hp-reach="solve">
@@ -81,38 +93,38 @@
         </div>
         <ol class="hs-solve__list" role="list">
             <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
-                <p class="hs-solve__want">Customers who come back</p>
+                <p class="hs-solve__want">People telling others what you do</p>
                 <div class="hs-solve__does">
                     <h3>Your business page and the directory</h3>
-                    <p>List your business with your logo, photographs and what you offer. People can message you or ask for an appointment from your page, and you can look through the directory for the supplier or partner you need.</p>
+                    <p>Give them a page to send people to. List your business with your logo, photographs and what you offer. People can message you or ask for an appointment from your page, and you can look through the directory for the supplier or partner you need.</p>
                     <a class="hp-textlink" href="{{ route('businesses.index') }}">Browse businesses</a>
                 </div>
             </li>
             @if ($shown('finance'))
                 <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
-                    <p class="hs-solve__want">Invoices that go out on time</p>
+                    <p class="hs-solve__want">School fees paid without checking twice</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('finance') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Finance</h3>
-                        <p>Quotes, invoices and credit notes, bank reconciliation and VAT preparation, kept in one place and opened with the same sign-in.</p>
+                        <p>See what has been paid and what is still owed before the fees are due. Quotes, invoices and credit notes, bank reconciliation and VAT preparation, kept in one place and opened with the same sign-in.</p>
                         <a class="hp-textlink" href="{{ $tools }}#tool-finance">More about Dot.Finance</a>
                     </div>
                 </li>
             @endif
             @if ($shown('tasks') || $shown('projects') || $shown('hr'))
                 <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
-                    <p class="hs-solve__want">A team that knows what today's job is</p>
+                    <p class="hs-solve__want">Paying someone their first salary</p>
                     <div class="hs-solve__does">
                         <h3>@foreach (['tasks', 'projects', 'hr'] as $key)@if ($shown($key))<img src="{{ $logo($key) }}" alt="" width="60" height="40" loading="lazy" decoding="async">@endif @endforeach{{ collect(['tasks' => 'Dot.Tasks', 'projects' => 'Dot.Projects', 'hr' => 'Dot.HR'])->filter(fn ($name, $key) => $shown($key))->join(', ', ' and ') }}</h3>
-                        <p>@if ($shown('tasks'))Boards with assignees, priorities and due dates in Dot.Tasks. @endif @if ($shown('projects'))Projects and milestones in Dot.Projects. @endif @if ($shown('hr'))Leave, shifts and timesheets in Dot.HR. @endif One sign-in opens all of them.</p>
+                        <p>When the first person joins, they need to know what the job is and you need their hours in order. @if ($shown('tasks'))Boards with assignees, priorities and due dates in Dot.Tasks. @endif @if ($shown('projects'))Projects and milestones in Dot.Projects. @endif @if ($shown('hr'))Leave, shifts and timesheets in Dot.HR. @endif One sign-in opens all of them.</p>
                         <a class="hp-textlink" href="{{ $tools }}">Explore Business Tools</a>
                     </div>
                 </li>
             @endif
             <li class="hs-solve__row hs-solve__row--know" style="--tone: var(--ix-knowledge)" data-reveal>
-                <p class="hs-solve__want">A Sunday evening that belongs to you</p>
+                <p class="hs-solve__want">Something that outlasts this month</p>
                 <div class="hs-solve__does">
                     <h3>Answers already worked out</h3>
-                    <p>Look the question up before you start from scratch. Solutions are written as steps, and the researched ones name their sources.</p>
+                    <p>The problem in front of you has usually been solved by someone already. Look it up before you start from scratch. Solutions are written as steps, and the researched ones name their sources.</p>
                     <form class="lp-search" action="{{ route('solution_search_results') }}" method="GET" role="search">
                         <label for="lp-q" class="ix-sr">Search practical business solutions</label>
                         <span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span>
@@ -285,7 +297,7 @@
          page it came from (?from=), counted with the sign-up. --}}
     <section class="ix-pubcta hp-cta hs-close" id="join" aria-labelledby="cta-title" data-hp-reach="close">
         <div class="ix-pubcta__inner hs-close__inner">
-            <p class="hs-close__ask" data-reveal>So, how's business going? Whatever the honest answer is, you don't have to work on it alone.</p>
+            <p class="hs-close__ask" data-reveal>They believed in it before it made sense.</p>
             <h2 id="cta-title" data-cta-title>That business you've been dreaming about? <span class="hs-close__turn">Let's give it somewhere to grow.</span></h2>
             <div class="ix-pubhero__actions" data-reveal>
                 @auth
@@ -297,9 +309,22 @@
                 @endauth
             </div>
             @guest
-                <p class="hp-cta__support" data-reveal>Creating an account is free. Already have one? <a href="{{ route('login') }}">Sign in</a>.</p>
+                <p class="hp-cta__support" data-reveal>Creating an account is free. You won't be asked for a card. <a href="{{ route('register', ['from' => 'close']) }}">Start by asking your first question</a>. Already have an account? <a href="{{ route('login') }}">Sign in</a>.</p>
             @endguest
+                <dl class="hs-doubts">
+                    <div data-reveal><dt>Do I need a registered company?</dt><dd>No. A company here can be just you.</dd></div>
+                    <div data-reveal><dt>Who sees what I ask?</dt><dd>Only your company, unless you choose to make it public.</dd></div>
+                    <div data-reveal><dt>What if I only want answers?</dt><dd>Then only use the answers. The tools are there when you need them.</dd></div>
+                </dl>
         </div>
     </section>
+
+    {{-- On a phone, the join button stays in reach between the hero and the close (landing.js shows and hides it). --}}
+        @guest
+            <div class="hs-bar" data-hs-bar hidden>
+                <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">Let's move your business forward</a>
+                <span>Free. No card.</span>
+            </div>
+        @endguest
 
 </x-public-layout>

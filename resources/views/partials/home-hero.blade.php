@@ -5,10 +5,10 @@
     $img = fn (string $name) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$name);
     $slides = $first ? [] : [
         ['q' => "How's business going?", 'turn' => 'Really.', 'line' => 'You started it to have something of your own: your name on the door and work you are proud of. Whatever the honest answer is today, that is still worth building towards.', 'photo' => 'rosebank', 'pos' => '38% 50%'],
-        ['q' => 'What would you build if you knew where to start?', 'turn' => null, 'line' => 'A shop, a studio, a service with your name on it. You don\'t need a registered company to begin. The first steps are written down, in order.', 'photo' => 'market-door', 'pos' => '50% 50%'],
-        ['q' => 'What would your week look like with help?', 'turn' => null, 'line' => 'Less of it spent on invoices and admin. More of it on the work you started the business to do.', 'photo' => 'camps-bay-cafe', 'pos' => '50% 50%'],
-        ['q' => 'Where could your business be a year from now?', 'turn' => null, 'line' => 'More customers, a second pair of hands, a month that ends ahead. Pick the next step and see what helps with it.', 'photo' => 'jhb-city', 'pos' => '50% 40%'],
-        ['q' => 'Things are working. How far could they go?', 'turn' => null, 'line' => 'A business that runs well on spreadsheets and WhatsApp can run better with InfoDot.', 'photo' => 'bokaap-mural', 'pos' => '50% 50%'],
+        ['q' => 'Who are you building this for?', 'turn' => null, 'line' => "Your children, or the parents who backed you. They're why the long days make sense.", 'photo' => 'market-door', 'pos' => '50% 50%'],
+        ['q' => 'Remember the day you decided to start?', 'turn' => null, 'line' => 'You were sure of it then. You were right to try.', 'photo' => 'camps-bay-cafe', 'pos' => '50% 50%'],
+        ['q' => 'Who gets the first call when it goes well?', 'turn' => null, 'line' => "Let's give you more reasons to make that call.", 'photo' => 'jhb-city', 'pos' => '50% 40%'],
+        ['q' => 'What will your name be on in five years?', 'turn' => null, 'line' => 'A shopfront, a van, a payslip. Start on the next step towards it.', 'photo' => 'bokaap-mural', 'pos' => '50% 50%'],
     ];
 @endphp
 <section @class(['hq', 'hq--member' => (bool) $first]) data-hq data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title" @unless ($first) aria-roledescription="carousel" @endunless>
@@ -53,6 +53,9 @@
                 <a href="#support" class="ix-btn lp-btn" data-hp-event="hero_explore">Explore what InfoDot can do</a>
             @endauth
         </div>
+        @guest
+            <p class="hq__free">Free. No card. Start with one question.</p>
+        @endguest
 
         @if ($slides !== [])
             <div class="hq__ctl" role="group" aria-label="Hero questions" data-hq-ctl hidden>

@@ -56,7 +56,7 @@ class HomepageAddOnMessagesTest extends TestCase
     {
         $html = $this->html();
 
-        $this->assertStringContainsString("Whatever the honest answer is, you don't have to work on it alone.", $html);
+        $this->assertStringContainsString('They believed in it before it made sense.', $html);
         $this->assertStringNotContainsStringIgnoringCase('guarantee', $html);
         $this->assertStringNotContainsString('—', strip_tags($html));
     }

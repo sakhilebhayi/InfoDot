@@ -17,7 +17,7 @@ the story.
 | # | Section | Heading | What it is built from |
 |---|---|---|---|
 | 1 | Hero | "How's business going? Really." and four more questions | Five slides; the sentence saying what InfoDot is and the two buttons stay still |
-| 2 | Dream | "Picture the business you had in mind." | Four dream lines |
+| 2 | Dream | "Picture what it's all for." | Four dream lines |
 | 3 | Day | "Most days look more like this." | One day by the clock; examples, not claims |
 | 4 | Turn | "What if you didn't have to work it all out alone?" | The owner's proposition, on the promise band |
 | 5 | Solution | "Here's how InfoDot and the Dot platforms get you there." | Each dream line answered by the directory, Dot.Finance, Dot.Tasks/Projects/HR, and the knowledge search and library |
@@ -32,6 +32,21 @@ list, the ordinary week, "check InfoDot first", the access section and the knowl
 
 The aim stays, before Trust, with new wording the owner chose on 2026-12-06: "One million businesses is where we're headed. We start
 with yours." The same partial is used on Business Tools, so both pages changed together.
+
+## Owner's choices, 2026-12-06
+
+After seeing three more emotional directions in the browser, the owner chose the one about who the business is for, and asked for the
+extras that make joining easier:
+
+- Hero questions 2 to 5: "Who are you building this for?", "Remember the day you decided to start?", "Who gets the first call when it
+  goes well?", "What will your name be on in five years?". The first question is unchanged.
+- The dream lines are about what the business is for (a mother telling people what you do, school fees, a first salary, something that
+  lasts). The solution section answers each one, and the close opens with "They believed in it before it made sense."
+- "Try it before you join" sits after the turn: the idea finder (only while it is open), the answer search and the directory.
+- Under the hero buttons: "Free. No card. Start with one question." The close answers three doubts (registered company, who sees a
+  question, only wanting answers).
+- On a phone a join bar stays at the bottom between the hero and the close. Signed-in people never see it.
+- A founder's note was previewed with blanks. It is not on the page; it goes in once the owner has written it.
 
 ## Rules the page keeps
 

@@ -32,7 +32,7 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion', $html);
         // R-80 (owner brief 2026-12-05): the story sells the dream, names the day, turns, then answers. HomepageStoryTest holds the order.
         foreach ([
-            "How's business going?", 'Picture the business you had in mind.', 'Most days look more like this.',
+            "How's business going?", "Picture what it's all for.", 'Most days look more like this.',
             "What if you didn't have to work it all out alone?", "Here's how InfoDot and the Dot platforms get you there.",
             'One connected ecosystem. Different tools for the different things your business needs.', 'Is this for a business like mine?',
             'What happens when I join?', 'Can I trust it?', "That business you've been dreaming about? Let's give it somewhere to grow.",
