@@ -116,7 +116,7 @@
                 <p class="hs-solve__want">Where is the next customer coming from?</p>
                 <div class="hs-solve__does">
                     <h3>Bookings and your page's insights</h3>
-                    <p>Publish your appointment types and opening hours, and customers book a time straight from your business page. Its insights show the page's views, the searches that found you and the enquiries that followed.@if ($shown('pulse')) Dot.Pulse introduces businesses whose needs match what you offer.@endif</p>
+                    <p>Publish your appointment types and opening hours, and customers book a time straight from your business page. Its insights show the page's views, the searches that found you and the enquiries that followed. @if ($shown('pulse')) Dot.Pulse introduces businesses whose needs match what you offer. @endif</p>
                     <a class="hp-textlink" href="{{ route('businesses.index') }}">See how businesses are listed</a>
                 </div>
             </li>
@@ -132,8 +132,8 @@
                 <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
                     <p class="hs-solve__want">Is the whole business still in your head?</p>
                     <div class="hs-solve__does">
-                        <h3><img src="{{ $logo('tasks') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Tasks@if ($shown('files')) and <img src="{{ $logo('files') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Files@endif</h3>
-                        <p>Put the work on a board with an assignee, a priority and a due date, so it carries on when you are not there.@if ($shown('files')) Keep the company's files in Dot.Files, where the current version can be found and earlier ones are kept.@endif</p>
+                        <h3><img src="{{ $logo('tasks') }}" alt="" width="60" height="40" loading="lazy" decoding="async">{{ 'Dot.Tasks' }} @if ($shown('files')) and <img src="{{ $logo('files') }}" alt="" width="60" height="40" loading="lazy" decoding="async">{{ 'Dot.Files' }} @endif</h3>
+                        <p>Put the work on a board with an assignee, a priority and a due date, so it carries on when you are not there. @if ($shown('files')) Keep the company's files in Dot.Files, where the current version can be found and earlier ones are kept. @endif</p>
                         <a class="hp-textlink" href="{{ $tools }}#tool-tasks">More about Dot.Tasks</a>
                     </div>
                 </li>
