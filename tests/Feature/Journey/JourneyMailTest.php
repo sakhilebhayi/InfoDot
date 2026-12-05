@@ -196,4 +196,16 @@ class JourneyMailTest extends TestCase
         $this->actingAs($admin)->get('/admin/growth/emails')->assertOk()->assertSee('Journey emails');
         $this->actingAs($this->person())->get('/admin/growth/emails')->assertForbidden();
     }
+
+    public function test_the_go_live_check_flags_a_mailer_that_cannot_send_and_sends_one_sample_only(): void
+    {
+        config(['mail.default' => 'log']);
+        $this->artisan('journey:mail-check')->expectsOutputToContain('nothing would leave the server')->assertExitCode(1);
+        Mail::assertNothingSent();
+
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.example.org', 'mail.from.address' => 'no-reply@infodot.co.za']);
+        $this->artisan('journey:mail-check', ['--send-to' => 'me@infodot.co.za'])->assertExitCode(0);
+        Mail::assertSent(JourneyMail::class, 1);
+        $this->assertSame(0, JourneyEmail::count());
+    }
 }
