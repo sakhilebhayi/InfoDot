@@ -52,6 +52,9 @@ return [
         // Request timings (App\Http\Middleware\RequestTiming), read by `php artisan perf:summary`. No personal data.
         'perf' => ['driver' => 'daily', 'path' => storage_path('logs/perf.log'), 'level' => 'info', 'days' => 14, 'replace_placeholders' => true],
 
+        // Sign-in security events (App\Listeners\RecordAuthEvents): event, account id, request address, short hash of the email tried. Kept 90 days.
+        'auth_audit' => ['driver' => 'daily', 'path' => storage_path('logs/auth-audit.log'), 'level' => 'info', 'days' => 90, 'replace_placeholders' => true],
+
         'stack' => [
             'driver' => 'stack',
             // One file a day, kept 14 days (LOG_DAILY_DAYS). A single file grew without limit (37 MB on the host).
