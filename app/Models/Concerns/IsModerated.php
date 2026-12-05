@@ -30,8 +30,9 @@ trait IsModerated
 
             $table = $builder->getModel()->getTable();
 
+            // Hidden by a moderator, or withdrawn by its author: either takes it off public view. The author still sees it (to bring it back, or to appeal).
             $builder->where(function (Builder $q) use ($table, $user) {
-                $q->whereNull($table.'.hidden_at');
+                $q->where(fn (Builder $open) => $open->whereNull($table.'.hidden_at')->whereNull($table.'.withdrawn_at'));
 
                 if ($user) {
                     $q->orWhere($table.'.user_id', $user->id);
@@ -42,11 +43,17 @@ trait IsModerated
 
     public function initializeIsModerated(): void
     {
-        $this->mergeCasts(['hidden_at' => 'datetime']);
+        $this->mergeCasts(['hidden_at' => 'datetime', 'edited_at' => 'datetime', 'withdrawn_at' => 'datetime']);
     }
 
     public function isHidden(): bool
     {
         return $this->hidden_at !== null;
+    }
+
+    /** Taken down by its author. A moderator's hide is a separate, stronger state: it outranks a withdrawal. */
+    public function isWithdrawn(): bool
+    {
+        return $this->withdrawn_at !== null;
     }
 }

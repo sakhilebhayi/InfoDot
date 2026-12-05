@@ -25,6 +25,8 @@ use Laravel\Scout\Searchable;
  * @property string|null $solution_description
  * @property string|null $tags
  * @property Carbon|null $hidden_at
+ * @property Carbon|null $withdrawn_at
+ * @property Carbon|null $edited_at
  * @property int|null $hidden_by
  * @property string|null $hidden_reason
  * @property-read User $user
@@ -73,7 +75,7 @@ class Solutions extends Model
     public function shouldBeSearchable(): bool
     {
         // A company's private items are never indexed: the index has no notion of who may read what.
-        return ! $this->isHidden() && $this->isPublic();
+        return ! $this->isHidden() && ! $this->isWithdrawn() && $this->isPublic();
     }
 
     /** A moderator other than the author has checked that the procedure works. */

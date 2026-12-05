@@ -20,6 +20,7 @@
             @endif
 
             <div class="ix-prose">{!! nl2br(e($answer->body)) !!}</div>
+            @include('content._author-actions', ['item' => $answer, 'kind' => 'answer', 'statusFor' => false])
 
             @include('partials.mention-chips', ['item' => $answer])
 

@@ -66,7 +66,7 @@ class AnswerService
         }
 
         $subject = $item instanceof Answer ? $item->question : $item;
-        $hidden = ($subject instanceof Questions || $subject instanceof Solutions) && $subject->isHidden();
+        $hidden = ($subject instanceof Questions || $subject instanceof Solutions) && ($subject->isHidden() || $subject->isWithdrawn());
 
         return ! $hidden || $subject->user_id === $user->id || $user->isModerator();
     }
@@ -76,7 +76,7 @@ class AnswerService
         $body = trim($body);
 
         abort_unless($this->canSee($question, $author), 403);
-        abort_if($question->isHidden(), 403);
+        abort_if($question->isHidden() || $question->isWithdrawn(), 403);
 
         if (mb_strlen($body) < self::MIN_LENGTH || mb_strlen($body) > self::MAX_LENGTH) {
             throw ValidationException::withMessages(['body' => 'Write a proper answer: at least '.self::MIN_LENGTH.' characters, with the steps or the reasoning.']);
