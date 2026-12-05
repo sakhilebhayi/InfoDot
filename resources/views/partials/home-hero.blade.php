@@ -2,9 +2,18 @@
      behind it. The sentence that says what InfoDot is and the two buttons never move. Without the script the first question stands alone;
      with reduced motion nothing changes by itself and the buttons still work. A signed-in person is greeted instead. --}}
 @php
+    $live = fn (string $key) => \App\Support\BusinessTools::shown($key);
+    $logo = fn (string $key) => \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$key.'.png');
     $img = fn (string $name) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$name);
     $slides = $first ? [] : [
         ['q' => "How's business going?", 'turn' => 'Really.', 'line' => 'You started it to have something of your own: your name on the door and work you are proud of. Whatever the honest answer is today, that is still worth building towards.', 'photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%'],
+        // The frustrations (owner, 2026-12-06): each question names something that wears an owner down, and its line says what helps. The
+        // panel beside it names that help. A question about a platform is asked only while the registry says the platform is live.
+        ...($live('finance') ? [['q' => 'Still chasing people to pay you?', 'turn' => null, 'line' => 'Send the invoice from Dot.Finance and see which ones are still outstanding.', 'answer' => ['name' => 'Dot.Finance', 'logo' => 'finance', 'does' => 'Quotes and invoices, with the outstanding ones in view.']]] : []),
+        ['q' => 'Where is the next customer coming from?', 'turn' => null, 'line' => 'Give people a page to find you on and book from, and see which searches brought them.', 'answer' => ['name' => 'Your business page', 'logo' => null, 'does' => 'Found in the directory. Booked from the page.']],
+        ['q' => 'Tired of working it all out alone?', 'turn' => null, 'line' => 'Ask it here. People who have been through it answer, and the answer that solved it is marked.', 'answer' => ['name' => 'Questions and answers', 'logo' => null, 'does' => 'Asked in plain words. Answered by people who have done it.']],
+        ...($live('tasks') ? [['q' => 'Is the whole business still in your head?', 'turn' => null, 'line' => 'Put the work on a board in Dot.Tasks, so it carries on when you are not there.', 'answer' => ['name' => 'Dot.Tasks', 'logo' => 'tasks', 'does' => 'Who has what, and when it is due.']]] : []),
+        // Then what it is all for.
         ['q' => 'Who are you building this for?', 'turn' => null, 'line' => "Your children, or the parents who backed you. They're why the long days make sense.", 'photo' => 'bokaap-street', 'widths' => [800], 'pos' => '50% 50%'],
         ['q' => 'Remember the day you decided to start?', 'turn' => null, 'line' => 'You were sure of it then. You were right to try.', 'photo' => 'market-jars', 'widths' => [800], 'pos' => '50% 50%'],
         ['q' => 'Who gets the first call when it goes well?', 'turn' => null, 'line' => "Let's give you more reasons to make that call.", 'photo' => 'vineyard', 'widths' => [800], 'pos' => '50% 50%'],
@@ -15,6 +24,16 @@
     {{-- Each photograph is used in one place only (R-57) and is offered as WebP first, with the JPEG as the fallback (R-75). --}}
     <div class="hq__stage" aria-hidden="true">
         @foreach ($slides ?: [['photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%']] as $slide)
+            @if (isset($slide['answer']))
+                <figure @class(['hq__photo', 'hq__answer', 'is-on' => $loop->first]) data-hq-photo>
+                    <div class="hq__answer-in">
+                        <p class="hq__answer-label">What helps</p>
+                        <p class="hq__answer-name">@if ($slide['answer']['logo'])<img src="{{ $logo($slide['answer']['logo']) }}" alt="" width="60" height="40" loading="lazy" decoding="async">@endif{{ $slide['answer']['name'] }}</p>
+                        <p class="hq__answer-does">{{ $slide['answer']['does'] }}</p>
+                    </div>
+                </figure>
+                @continue
+            @endif
             @php
                 $set = fn (string $ext) => collect($slide['widths'])->map(fn (int $w) => $img($slide['photo'].'-'.$w.'.'.$ext).' '.$w.'w')->join(', ');
                 $largest = max($slide['widths']);

@@ -99,7 +99,49 @@
         <div class="hs-solve__head">
             <h2 id="solve-title" data-reveal>Here's how InfoDot and the Dot platforms get you there.</h2>
         </div>
-        <ol class="hs-solve__list" role="list">
+        {{-- First what gets in the way: the hero's four frustrations, each answered by something that exists today (owner, 2026-12-06). --}}
+        <p class="hs-solve__group" id="solve-way" data-reveal>The things in your way</p>
+        <ol class="hs-solve__list" role="list" aria-labelledby="solve-way">
+            @if ($shown('finance'))
+                <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
+                    <p class="hs-solve__want">Still chasing people to pay you?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('finance') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Finance</h3>
+                        <p>Send quotes and invoices from one place. Dot.Finance shows which invoices are outstanding and which are overdue, so you know who to follow up with.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-finance">More about Dot.Finance</a>
+                    </div>
+                </li>
+            @endif
+            <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
+                <p class="hs-solve__want">Where is the next customer coming from?</p>
+                <div class="hs-solve__does">
+                    <h3>Bookings and your page's insights</h3>
+                    <p>Publish your appointment types and opening hours, and customers book a time straight from your business page. Its insights show the page's views, the searches that found you and the enquiries that followed.@if ($shown('pulse')) Dot.Pulse introduces businesses whose needs match what you offer.@endif</p>
+                    <a class="hp-textlink" href="{{ route('businesses.index') }}">See how businesses are listed</a>
+                </div>
+            </li>
+            <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
+                <p class="hs-solve__want">Tired of working it all out alone?</p>
+                <div class="hs-solve__does">
+                    <h3>Ask people who have done it</h3>
+                    <p>Describe what you are stuck on in plain words and hear from people who have been there. The answer that solved it is marked, so the next person sees it first.</p>
+                    <a class="hp-textlink" href="{{ route('solution_search_results') }}">Browse public answers</a>
+                </div>
+            </li>
+            @if ($shown('tasks'))
+                <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
+                    <p class="hs-solve__want">Is the whole business still in your head?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('tasks') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Tasks@if ($shown('files')) and <img src="{{ $logo('files') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Files@endif</h3>
+                        <p>Put the work on a board with an assignee, a priority and a due date, so it carries on when you are not there.@if ($shown('files')) Keep the company's files in Dot.Files, where the current version can be found and earlier ones are kept.@endif</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-tasks">More about Dot.Tasks</a>
+                    </div>
+                </li>
+            @endif
+        </ol>
+
+        <p class="hs-solve__group" id="solve-for" data-reveal>The things it's all for</p>
+        <ol class="hs-solve__list" role="list" aria-labelledby="solve-for">
             <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
                 <p class="hs-solve__want">People telling others what you do</p>
                 <div class="hs-solve__does">
@@ -113,17 +155,17 @@
                     <p class="hs-solve__want">School fees paid without checking twice</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('finance') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Finance</h3>
-                        <p>See what has been paid and what is still owed before the fees are due. Quotes, invoices and credit notes, bank reconciliation and VAT preparation, kept in one place and opened with the same sign-in.</p>
+                        <p>Know what the month looks like before the fees are due. Bank reconciliation and VAT preparation sit in the same set of books as your quotes and invoices, opened with the same sign-in.</p>
                         <a class="hp-textlink" href="{{ $tools }}#tool-finance">More about Dot.Finance</a>
                     </div>
                 </li>
             @endif
-            @if ($shown('tasks') || $shown('projects') || $shown('hr'))
+            @if ($shown('hr') || $shown('projects'))
                 <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
                     <p class="hs-solve__want">Paying someone their first salary</p>
                     <div class="hs-solve__does">
-                        <h3>@foreach (['tasks', 'projects', 'hr'] as $key)@if ($shown($key))<img src="{{ $logo($key) }}" alt="" width="60" height="40" loading="lazy" decoding="async">@endif @endforeach{{ collect(['tasks' => 'Dot.Tasks', 'projects' => 'Dot.Projects', 'hr' => 'Dot.HR'])->filter(fn ($name, $key) => $shown($key))->join(', ', ' and ') }}</h3>
-                        <p>When the first person joins, they need to know what the job is and you need their hours in order. @if ($shown('tasks'))Boards with assignees, priorities and due dates in Dot.Tasks. @endif @if ($shown('projects'))Projects and milestones in Dot.Projects. @endif @if ($shown('hr'))Leave, shifts and timesheets in Dot.HR. @endif One sign-in opens all of them.</p>
+                        <h3>@foreach (['hr', 'projects'] as $key)@if ($shown($key))<img src="{{ $logo($key) }}" alt="" width="60" height="40" loading="lazy" decoding="async">@endif @endforeach{{ collect(['hr' => 'Dot.HR', 'projects' => 'Dot.Projects'])->filter(fn ($name, $key) => $shown($key))->join(' and ') }}</h3>
+                        <p>When the first person joins, you need their hours in order and they need to know what the job is. @if ($shown('hr'))Leave, shifts and timesheets in Dot.HR, and a jobs board for the hire after that. @endif @if ($shown('projects'))Projects and milestones in Dot.Projects. @endif One sign-in opens them.</p>
                         <a class="hp-textlink" href="{{ $tools }}">Explore Business Tools</a>
                     </div>
                 </li>

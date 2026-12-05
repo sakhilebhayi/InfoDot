@@ -82,14 +82,16 @@ class PublicDesignR57Test extends TestCase
         $this->assertStringNotContainsString("addEventListener('scroll'", $js);
     }
 
-    public function test_the_home_hero_has_one_heading_one_search_and_five_questions_with_a_pause_button(): void
+    public function test_the_home_hero_has_one_heading_one_search_and_nine_questions_with_a_pause_button(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once, not once per scene');
         $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
         // R-80: the three picture scenes became five questions, each with its own photograph.
-        $this->assertSame(5, substr_count($html, 'data-hq-photo'));
+        // Five carry a photograph; the four frustrations carry a panel naming what helps.
+        $this->assertSame(9, substr_count($html, 'data-hq-photo'));
+        $this->assertSame(4, substr_count($html, 'hq__answer-name'));
         $this->assertStringContainsString('data-hq-pause', $html, 'the changing questions can always be paused');
         $this->assertStringContainsString('aria-label="Pause the changing questions"', $html);
         $this->assertStringNotContainsString('Photograph by', $html, 'credits live on the About page');

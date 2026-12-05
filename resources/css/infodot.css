@@ -13864,6 +13864,13 @@ body[data-area="home"] .ix-btn--primary:hover,
 .hq__photo.is-on { visibility: visible; opacity: 1; }
 .hq__photo picture { display: contents; }
 .hq__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A frustration question has no photograph: the panel beside it names what helps. */
+.hq__answer { display: grid; align-content: center; padding: 64px 72px 96px 120px; background: #232b2f; }
+.hq__answer-in { max-width: 30ch; padding-top: 28px; border-top: 4px solid var(--ix-stencil); }
+.hq__answer-label { margin: 0 0 14px; color: var(--ix-top-ink-2); font-weight: 600; font-size: var(--dot-text-body-size); }
+.hq__answer-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 16px; color: #fff; font-weight: 700; font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.025em; }
+.hq__answer-name img { width: auto; height: 48px; }
+.hq__answer-does { margin: 0; color: var(--ix-top-ink); font-size: var(--dot-text-h3-size); line-height: 1.4; text-wrap: pretty; }
 /* The photograph meets the graphite without a hard seam on its inner edge. */
 .hq__stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 96px; background: linear-gradient(90deg, var(--ix-top), rgb(27 33 36 / 0)); pointer-events: none; }
 
@@ -13938,6 +13945,10 @@ body[data-area="home"] .ix-btn--primary:hover,
     .hq__actions { margin-top: 20px; }
     .hq__actions .ix-btn { flex: 1 1 100%; justify-content: center; }
     .hq__ctl { position: static; margin: 20px 0 0 -4px; }
+    .hq__dot { flex: 1 1 0; min-width: 0; width: auto; }
+    .hq__dot::before, .hq__dot::after { left: 2px; right: 2px; }
+    .hq__answer { padding: 40px 20px 32px; }
+    .hq__answer-name img { height: 36px; }
 }
 
 /* 2. The dream: four lines, set large, each ruled off like a manifest. */
@@ -13969,6 +13980,8 @@ body[data-area="home"] .ix-btn--primary:hover,
 .hs-solve { max-width: 1280px; margin-inline: auto; padding: 112px 24px 96px; }
 .hs-solve__head h2 { margin: 0 0 40px; max-width: 20ch; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
 .hs-solve__list { margin: 0; padding: 0; list-style: none; }
+.hs-solve__group { margin: 0 0 16px; color: var(--ix-text-2); font-weight: 600; font-size: var(--dot-text-h3-size); line-height: 1.3; }
+.hs-solve__list + .hs-solve__group { margin-top: 56px; }
 .hs-solve__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 64px; padding: 32px 0 44px; border-top: 3px solid var(--tone); }
 .hs-solve__want { margin: 0; font-weight: 600; font-size: var(--dot-text-h2-size); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
 .hs-solve__does { display: grid; gap: 12px; justify-items: start; max-width: 62ch; }
