@@ -121,6 +121,18 @@ class HomepageStoryTest extends TestCase
         $this->assertSame(0, $totals['close_cta']);
     }
 
+    public function test_the_growth_centre_shows_the_homepage_counts_in_plain_words(): void
+    {
+        $this->post(route('home.track', 'hero_cta_q3'), [], ['User-Agent' => 'Mozilla/5.0 (Macintosh) Safari/605.1.15'])->assertNoContent();
+        $admin = User::factory()->create(['is_platform_admin' => true, 'two_factor_secret' => encrypt('test-secret'), 'two_factor_confirmed_at' => now(), 'email_verified_at' => now()]);
+
+        $this->actingAs($admin)->get('/admin/growth/funnel')->assertOk()
+            ->assertSee('Homepage activity')
+            ->assertSee('Hero button pressed under question 3')
+            ->assertSee('Read as far as: dream')
+            ->assertSee('Closing button pressed');
+    }
+
     public function test_crawlers_and_unknown_events_are_not_counted(): void
     {
         $this->post(route('home.track', 'reach_dream'), [], ['User-Agent' => 'Googlebot/2.1'])->assertNoContent();
