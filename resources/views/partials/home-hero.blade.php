@@ -1,43 +1,73 @@
-<section class="lp-hero hd" data-hd data-scene="b" aria-labelledby="hero-title">
-    <div class="hd__stage" aria-hidden="true">
-        <div class="hd__scene hd__scene--a" data-scene-id="a">
-            {{-- R-75 P3: WebP first (about 60% lighter on a shared host that serves files slowly), the JPEG stays the fallback. --}}
-            <picture>
-            <source type="image/webp" srcset="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/jhb-skyline-960.webp') }} 960w, {{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/jhb-skyline-1920.webp') }} 1920w" sizes="100vw">
-            <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/jhb-skyline-1920.jpg') }}" srcset="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/jhb-skyline-960.jpg') }} 960w, {{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/jhb-skyline-1920.jpg') }} 1920w" sizes="100vw" alt="" width="1920" height="1280" decoding="async">
-            </picture>
-        </div>
-        <div class="hd__scene hd__scene--b" data-scene-id="b">
-            <div class="hd__ground">
-                <span class="hd__ref">INFO-S-000021</span>
-                <span class="ix-stamp hd__stamp">Solved</span>
-            </div>
-            <figure class="hd__photo">
-                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/rosebank-1600.jpg') }}" srcset="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/rosebank-800.jpg') }} 800w, {{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/rosebank-1600.jpg') }} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="" width="1600" height="1067" decoding="async" fetchpriority="high">
+{{-- R-80: the hero asks a question before it says anything about InfoDot. Five questions, one for each kind of visitor, each with the dream
+     behind it. The sentence that says what InfoDot is and the two buttons never move. Without the script the first question stands alone;
+     with reduced motion nothing changes by itself and the buttons still work. A signed-in person is greeted instead. --}}
+@php
+    $img = fn (string $name) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$name);
+    $slides = $first ? [] : [
+        ['q' => "How's business going?", 'turn' => 'Really.', 'line' => 'You started it to have something of your own: your name on the door and work you are proud of. Whatever the honest answer is today, that is still worth building towards.', 'photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%'],
+        ['q' => 'Who are you building this for?', 'turn' => null, 'line' => "Your children, or the parents who backed you. They're why the long days make sense.", 'photo' => 'bokaap-street', 'widths' => [800], 'pos' => '50% 50%'],
+        ['q' => 'Remember the day you decided to start?', 'turn' => null, 'line' => 'You were sure of it then. You were right to try.', 'photo' => 'market-jars', 'widths' => [800], 'pos' => '50% 50%'],
+        ['q' => 'Who gets the first call when it goes well?', 'turn' => null, 'line' => "Let's give you more reasons to make that call.", 'photo' => 'vineyard', 'widths' => [800], 'pos' => '50% 50%'],
+        ['q' => 'What will your name be on in five years?', 'turn' => null, 'line' => 'A shopfront, a van, a payslip. Start on the next step towards it.', 'photo' => 'jhb-skyline', 'widths' => [960, 1920], 'pos' => '50% 50%'],
+    ];
+@endphp
+<section @class(['hq', 'hq--member' => (bool) $first]) data-hq data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title" @unless ($first) aria-roledescription="carousel" @endunless>
+    {{-- Each photograph is used in one place only (R-57) and is offered as WebP first, with the JPEG as the fallback (R-75). --}}
+    <div class="hq__stage" aria-hidden="true">
+        @foreach ($slides ?: [['photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%']] as $slide)
+            @php
+                $set = fn (string $ext) => collect($slide['widths'])->map(fn (int $w) => $img($slide['photo'].'-'.$w.'.'.$ext).' '.$w.'w')->join(', ');
+                $largest = max($slide['widths']);
+            @endphp
+            <figure @class(['hq__photo', 'is-on' => $loop->first]) data-hq-photo>
+                <picture>
+                    <source type="image/webp" srcset="{{ $set('webp') }}" sizes="(max-width: 900px) 100vw, 46vw">
+                    <img src="{{ $img($slide['photo'].'-'.$largest.'.jpg') }}" srcset="{{ $set('jpg') }}" sizes="(max-width: 900px) 100vw, 46vw" alt="" width="{{ $largest }}" height="{{ (int) round($largest * 2 / 3) }}" decoding="async" style="object-position: {{ $slide['pos'] }}" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                </picture>
             </figure>
-        </div>
-        <div class="hd__scene hd__scene--c" data-scene-id="c">
-            <div class="hd__ground"></div>
-            <ul class="hd__tiles" role="presentation">
-                <li class="hd__tile hd__tile--1"><img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/bokaap-street-800.jpg') }}" alt="" width="800" height="533" decoding="async"><span class="pg-plate" style="--pg-tone: var(--ix-knowledge)">Knowledge</span></li>
-                <li class="hd__tile hd__tile--2"><img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/kalkbay-sign-800.jpg') }}" alt="" width="800" height="533" decoding="async"><span class="pg-plate pg-plate--mustard" style="--pg-tone: var(--ix-platforms)">Tools</span></li>
-                <li class="hd__tile hd__tile--3"><img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/vineyard-800.jpg') }}" alt="" width="800" height="533" decoding="async"><span class="pg-plate" style="--pg-tone: var(--ix-people)">Connections</span></li>
-            </ul>
-        </div>
+        @endforeach
     </div>
 
-    <div class="hd__grid">
-@include('partials.home-hero-copy')
-    </div>
+    <div class="hq__copy" data-hero-inner>
+        @if ($first)
+            <h1 id="hero-title" class="hq__q">Welcome back, {{ $first }}.</h1>
+            <p class="hq__line">What do you want to solve today?</p>
+        @else
+            <div class="hq__slides" data-hq-slides>
+                @foreach ($slides as $slide)
+                    <div @class(['hq__slide', 'is-on' => $loop->first]) data-hq-slide role="group" aria-roledescription="slide" aria-label="Question {{ $loop->iteration }} of {{ $loop->count }}">
+                        @if ($loop->first)
+                            <h1 id="hero-title" class="hq__q">{{ $slide['q'] }} <span class="hq__turn">{{ $slide['turn'] }}</span></h1>
+                        @else
+                            <h2 class="hq__q">{{ $slide['q'] }}</h2>
+                        @endif
+                        <p class="hq__line">{{ $slide['line'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+            <p class="hq__what">InfoDot connects you to the knowledge, tools and business opportunities that help you start, manage and grow your business.</p>
+        @endif
 
-    <div class="hd__ledger">@include('partials.home-hero-ledger')</div>
+        <div class="hq__actions">
+            @auth
+                <a href="{{ route('seek') }}" class="ix-btn ix-btn--primary lp-btn">Ask a question</a>
+                <a href="{{ route('dashboard') }}" class="ix-btn lp-btn">Go to your Home</a>
+            @else
+                <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary lp-btn" data-hp-event="hero_cta">Let's move your business forward</a>
+                <a href="#support" class="ix-btn lp-btn" data-hp-event="hero_explore">Explore what InfoDot can do</a>
+            @endauth
+        </div>
+        @guest
+            <p class="hq__free">Free. No card. Start with one question.</p>
+        @endguest
 
-    @include('partials.home-hero-panel')
-
-    <div class="hd__ctl" role="group" aria-label="Hero pictures" data-hd-ctl hidden>
-        <button type="button" class="hd__pause" data-hd-pause aria-pressed="false" aria-label="Pause the changing pictures"><svg class="hd__ico hd__ico--pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><svg class="hd__ico hd__ico--play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
-        <button type="button" class="hd__dot" data-hd-dot="a" aria-label="Picture 1 of 3: the market photograph"></button>
-        <button type="button" class="hd__dot" data-hd-dot="b" aria-label="Picture 2 of 3: the library beside the photograph" aria-current="true"></button>
-        <button type="button" class="hd__dot" data-hd-dot="c" aria-label="Picture 3 of 3: knowledge, tools and connections"></button>
+        @if ($slides !== [])
+            <div class="hq__ctl" role="group" aria-label="Hero questions" data-hq-ctl hidden>
+                <button type="button" class="hq__pause" data-hq-pause aria-pressed="false" aria-label="Pause the changing questions"><svg class="hq__ico hq__ico--pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><svg class="hq__ico hq__ico--play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+                @foreach ($slides as $slide)
+                    <button type="button" class="hq__dot" data-hq-dot="{{ $loop->index }}" aria-label="Question {{ $loop->iteration }} of {{ $loop->count }}: {{ $slide['q'] }}" @if ($loop->first) aria-current="true" @endif></button>
+                @endforeach
+            </div>
+        @endif
     </div>
 </section>

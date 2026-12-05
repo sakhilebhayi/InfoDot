@@ -41,6 +41,7 @@ use App\Http\Controllers\ExpertiseSharingController;
 use App\Http\Controllers\Gigs\GigModerationController;
 use App\Http\Controllers\Gigs\GigsController;
 use App\Http\Controllers\HelpController;
+use App\Http\Controllers\HomepageEventController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JoinLinkController;
 use App\Http\Controllers\Knowledge\PickerController;
@@ -115,6 +116,9 @@ Route::get('/ready', ReadinessController::class)->middleware('throttle:60,1,read
 Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
+
+// R-80: the homepage reports what it is doing as counts (button presses, how far the story is read). Nothing about the visitor is kept.
+Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('event', HomepageEventController::events())->middleware('throttle:60,1,home.track')->name('home.track');
 
 // The public pages a crawler may index (R-17 §13). Everything else is behind sign-in.
 // The business directory and business pages (R-33): open to visitors for businesses that chose

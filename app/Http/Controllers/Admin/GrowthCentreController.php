@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\HomepageEventController;
 use App\Models\GrowthTarget;
 use App\Models\ReferralEvent;
 use App\Models\ReferralTier;
@@ -41,6 +42,7 @@ class GrowthCentreController extends Controller
             'dropOffs' => $tab === 'funnel' ? app(OnboardingFunnel::class)->biggestDropOffs($metrics->funnel($from, $to)) : null,
             'capture' => $tab === 'funnel' ? $metrics->captureMethods($from, $to) : null,
             'sources' => $tab === 'funnel' ? $metrics->signupSources($from, $to) : null,
+            'homepage' => $tab === 'funnel' ? HomepageEventController::totals($from, $to) : null,
             'insights' => $tab === 'funnel' ? [
                 'website' => $insights->websiteFields($from, $to),
                 'time' => $insights->timeToFirstCompany($from, $to),

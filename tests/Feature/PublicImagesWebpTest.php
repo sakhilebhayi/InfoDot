@@ -16,12 +16,21 @@ class PublicImagesWebpTest extends TestCase
         return (string) file_get_contents(resource_path('views/'.$view));
     }
 
-    public function test_the_homepage_hero_offers_the_skyline_as_webp_with_a_jpeg_fallback(): void
+    public function test_the_homepage_hero_offers_every_photograph_as_webp_with_a_jpeg_fallback(): void
     {
         $html = $this->source('partials/home-hero.blade.php');
 
-        $this->assertMatchesRegularExpression("#<source type=\"image/webp\" srcset=\"[^\"]*jhb-skyline-960\\.webp'\\) }} 960w, [^\"]*jhb-skyline-1920\\.webp'\\) }} 1920w\"#", $html);
-        $this->assertStringContainsString("resources/img/pages/jhb-skyline-1920.jpg') }}\" srcset=", $html);
+        // R-80: the hero has five photographs, one for each question. Each is drawn from its list of widths, WebP first.
+        $this->assertStringContainsString('<source type="image/webp" srcset="{{ $set(\'webp\') }}"', $html);
+        $this->assertStringContainsString('srcset="{{ $set(\'jpg\') }}"', $html);
+        preg_match_all("#'photo' => '([a-z0-9-]+)', 'widths' => \\[([0-9, ]+)\\]#", $html, $photos, PREG_SET_ORDER);
+        $this->assertGreaterThanOrEqual(5, count($photos));
+        foreach ($photos as [, $name, $widths]) {
+            foreach (array_map('trim', explode(',', $widths)) as $width) {
+                $this->assertFileExists(resource_path("img/pages/{$name}-{$width}.webp"));
+                $this->assertFileExists(resource_path("img/pages/{$name}-{$width}.jpg"));
+            }
+        }
     }
 
     public function test_the_features_photo_is_responsive_and_webp_first(): void
