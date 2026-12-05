@@ -8,7 +8,7 @@
         ['q' => 'What would you build if you knew where to start?', 'turn' => null, 'line' => 'A shop, a studio, a service with your name on it. You don\'t need a registered company to begin. The first steps are written down, in order.', 'photo' => 'market-door', 'pos' => '50% 50%'],
         ['q' => 'What would your week look like with help?', 'turn' => null, 'line' => 'Less of it spent on invoices and admin. More of it on the work you started the business to do.', 'photo' => 'camps-bay-cafe', 'pos' => '50% 50%'],
         ['q' => 'Where could your business be a year from now?', 'turn' => null, 'line' => 'More customers, a second pair of hands, a month that ends ahead. Pick the next step and see what helps with it.', 'photo' => 'jhb-city', 'pos' => '50% 40%'],
-        ['q' => 'Things are working. How far could they go?', 'turn' => null, 'line' => 'A business that runs well on spreadsheets and WhatsApp can run better on tools that share one sign-in.', 'photo' => 'bokaap-mural', 'pos' => '50% 50%'],
+        ['q' => 'Things are working. How far could they go?', 'turn' => null, 'line' => 'A business that runs well on spreadsheets and WhatsApp can run better with InfoDot.', 'photo' => 'bokaap-mural', 'pos' => '50% 50%'],
     ];
 @endphp
 <section @class(['hq', 'hq--member' => (bool) $first]) data-hq data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title" @unless ($first) aria-roledescription="carousel" @endunless>

@@ -1,12 +1,19 @@
 {
-  "_motion-DC9j2D52.js": {
-    "file": "assets/motion-DC9j2D52.js",
+  "_motion-DLzqulUo.js": {
+    "file": "assets/motion-DLzqulUo.js",
     "name": "motion"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BA8dlcpb.css",
+    "file": "assets/app-RG2g2WBk.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
     "src": "resources/css/app.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/material-symbols-rounded-oGcp1CHd.woff2"
+    ]
   },
   "resources/fonts/material-symbols-rounded.woff2": {
     "file": "assets/material-symbols-rounded-oGcp1CHd.woff2",
@@ -19,6 +26,10 @@
   "resources/img/apps/analytics.png": {
     "file": "assets/analytics-ZIeO9uWH.png",
     "src": "resources/img/apps/analytics.png"
+  },
+  "resources/img/apps/assets.png": {
+    "file": "assets/assets-DqBGf1ay.png",
+    "src": "resources/img/apps/assets.png"
   },
   "resources/img/apps/auction.png": {
     "file": "assets/auction--cADeQ4I.png",
@@ -117,11 +128,11 @@
     "src": "resources/img/auth/auth-cafe.jpg"
   },
   "resources/img/auth/auth-market-hall.jpg": {
-    "file": "assets/auth-market-hall-DSb0KaFv.jpg",
+    "file": "assets/auth-market-hall-89O0O4xK.jpg",
     "src": "resources/img/auth/auth-market-hall.jpg"
   },
   "resources/img/auth/auth-start-here.jpg": {
-    "file": "assets/auth-start-here-D4zObs-z.jpg",
+    "file": "assets/auth-start-here-LomGXlnS.jpg",
     "src": "resources/img/auth/auth-start-here.jpg"
   },
   "resources/img/brand/logo_dark.png": {
@@ -133,7 +144,7 @@
     "src": "resources/img/brand/logo_white.png"
   },
   "resources/img/landing/market.jpg": {
-    "file": "assets/market-WTcKys8c.jpg",
+    "file": "assets/market-BCwW_jIR.jpg",
     "src": "resources/img/landing/market.jpg"
   },
   "resources/img/landing/platforms/agents.png": {
@@ -143,6 +154,10 @@
   "resources/img/landing/platforms/analytics.png": {
     "file": "assets/analytics-BEOtlzxx.png",
     "src": "resources/img/landing/platforms/analytics.png"
+  },
+  "resources/img/landing/platforms/assets.png": {
+    "file": "assets/assets-Ddj-iLGn.png",
+    "src": "resources/img/landing/platforms/assets.png"
   },
   "resources/img/landing/platforms/auction.png": {
     "file": "assets/auction-CwxhHLJ0.png",
@@ -233,7 +248,7 @@
     "src": "resources/img/landing/platforms/tutor.png"
   },
   "resources/img/pages/bokaap-mural-1600.jpg": {
-    "file": "assets/bokaap-mural-1600-ry0lEaGv.jpg",
+    "file": "assets/bokaap-mural-1600-D-9e7v6B.jpg",
     "src": "resources/img/pages/bokaap-mural-1600.jpg"
   },
   "resources/img/pages/bokaap-mural-800.jpg": {
@@ -245,7 +260,7 @@
     "src": "resources/img/pages/bokaap-street-800.jpg"
   },
   "resources/img/pages/camps-bay-cafe-1600.jpg": {
-    "file": "assets/camps-bay-cafe-1600-CgJIdYiV.jpg",
+    "file": "assets/camps-bay-cafe-1600-B51_kSsj.jpg",
     "src": "resources/img/pages/camps-bay-cafe-1600.jpg"
   },
   "resources/img/pages/camps-bay-cafe-800.jpg": {
@@ -257,7 +272,7 @@
     "src": "resources/img/pages/houtbay-street-800.jpg"
   },
   "resources/img/pages/jhb-city-1600.jpg": {
-    "file": "assets/jhb-city-1600-BLguxLno.jpg",
+    "file": "assets/jhb-city-1600-Bg-0AKzf.jpg",
     "src": "resources/img/pages/jhb-city-1600.jpg"
   },
   "resources/img/pages/jhb-city-1600.webp": {
@@ -273,7 +288,7 @@
     "src": "resources/img/pages/jhb-city-800.webp"
   },
   "resources/img/pages/jhb-skyline-1920.jpg": {
-    "file": "assets/jhb-skyline-1920-CMrK0gfF.jpg",
+    "file": "assets/jhb-skyline-1920-BR0Jr15e.jpg",
     "src": "resources/img/pages/jhb-skyline-1920.jpg"
   },
   "resources/img/pages/jhb-skyline-1920.webp": {
@@ -301,7 +316,7 @@
     "src": "resources/img/pages/market-burger-800.jpg"
   },
   "resources/img/pages/market-door-1600.jpg": {
-    "file": "assets/market-door-1600-DniZDpCD.jpg",
+    "file": "assets/market-door-1600-BGto0ony.jpg",
     "src": "resources/img/pages/market-door-1600.jpg"
   },
   "resources/img/pages/market-door-800.jpg": {
@@ -313,11 +328,11 @@
     "src": "resources/img/pages/market-jars-800.jpg"
   },
   "resources/img/pages/market-vegetables-1200.jpg": {
-    "file": "assets/market-vegetables-1200-BNLmmiQW.jpg",
+    "file": "assets/market-vegetables-1200-CJJZmUo-.jpg",
     "src": "resources/img/pages/market-vegetables-1200.jpg"
   },
   "resources/img/pages/rosebank-1600.jpg": {
-    "file": "assets/rosebank-1600-C7cY1jor.jpg",
+    "file": "assets/rosebank-1600-De8QhmO2.jpg",
     "src": "resources/img/pages/rosebank-1600.jpg"
   },
   "resources/img/pages/rosebank-800.jpg": {
@@ -337,7 +352,7 @@
     "src": "resources/img/platforms/files.png"
   },
   "resources/js/analytics-chart.js": {
-    "file": "assets/analytics-chart-DW9E08FE.js",
+    "file": "assets/analytics-chart-DtAd2zPN.js",
     "name": "analytics-chart",
     "src": "resources/js/analytics-chart.js",
     "isDynamicEntry": true,
@@ -346,59 +361,58 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CTwTbzZ6.js",
+    "file": "assets/app-DGIzTpq2.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
-      "resources/js/analytics-chart.js"
+      "resources/js/analytics-chart.js",
+      "resources/js/pack.js"
     ]
   },
   "resources/js/landing.js": {
-    "file": "assets/landing-Bd4nAipT.js",
+    "file": "assets/landing-BZRQYy86.js",
     "name": "landing",
     "src": "resources/js/landing.js",
     "isEntry": true,
     "imports": [
-      "_motion-DC9j2D52.js"
+      "_motion-DLzqulUo.js"
     ]
   },
+  "resources/js/pack.js": {
+    "file": "assets/pack-DK5VbiXq.js",
+    "name": "pack",
+    "src": "resources/js/pack.js",
+    "isDynamicEntry": true
+  },
   "resources/js/pages.js": {
-    "file": "assets/pages-CvpLp_QQ.js",
+    "file": "assets/pages-B0lJ3Vsn.js",
     "name": "pages",
     "src": "resources/js/pages.js",
     "isEntry": true,
     "imports": [
-      "_motion-DC9j2D52.js"
+      "_motion-DLzqulUo.js"
     ]
   },
   "resources/js/seminar-p2p.js": {
-    "file": "assets/seminar-p2p-BAQwTf-p.js",
+    "file": "assets/seminar-p2p-BQNNnHZ0.js",
     "name": "seminar-p2p",
     "src": "resources/js/seminar-p2p.js",
     "isEntry": true
   },
   "resources/js/seminar-room.js": {
-    "file": "assets/seminar-room-D59fAbVh.js",
+    "file": "assets/seminar-room-BVzXY458.js",
     "name": "seminar-room",
     "src": "resources/js/seminar-room.js",
     "isEntry": true
   },
   "resources/js/tools.js": {
-    "file": "assets/tools-BOVw_KIN.js",
+    "file": "assets/tools-CNoJqQMP.js",
     "name": "tools",
     "src": "resources/js/tools.js",
     "isEntry": true,
     "imports": [
-      "_motion-DC9j2D52.js"
+      "_motion-DLzqulUo.js"
     ]
-  },
-  "resources/img/apps/assets.png": {
-    "file": "assets/assets-DqBGf1ay.png",
-    "src": "resources/img/apps/assets.png"
-  },
-  "resources/img/landing/platforms/assets.png": {
-    "file": "assets/assets-Ddj-iLGn.png",
-    "src": "resources/img/landing/platforms/assets.png"
   }
 }
