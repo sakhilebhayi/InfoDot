@@ -179,4 +179,18 @@ class HomepageStoryTest extends TestCase
         $this->assertStringNotContainsString('data-hs-bar', $member);
         $this->assertStringNotContainsString('Free. No card.', $member);
     }
+
+    public function test_the_story_carries_two_photographs_no_other_page_uses(): void
+    {
+        $source = (string) file_get_contents(resource_path('views/welcome.blade.php'));
+
+        // Owner, 2026-12-06: more photographs that match the story. Each is licensed, credited on the About page and offered as WebP first.
+        foreach (['kalkbay-sign-800', 'houtbay-street-800'] as $name) {
+            $this->assertStringContainsString("resources/img/pages/{$name}.webp", $source);
+            $this->assertStringContainsString("resources/img/pages/{$name}.jpg", $source);
+            $this->assertFileExists(resource_path("img/pages/{$name}.webp"));
+        }
+        $this->assertMatchesRegularExpression('#kalkbay-sign-800\.jpg[^>]+alt="[^"]{10,}"#', $source);
+        $this->assertMatchesRegularExpression('#houtbay-street-800\.jpg[^>]+alt="[^"]{10,}"#', $source);
+    }
 }

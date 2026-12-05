@@ -36,7 +36,15 @@
     {{-- 2. The dream: four things an owner wants. Each one is answered, by name, in section 5. --}}
     <section class="hs-dream" id="dream" aria-labelledby="dream-title" data-hp-reach="dream">
         <div class="hs-dream__inner">
-            <h2 id="dream-title" class="hs-dream__title" data-reveal>Picture what it's all for.</h2>
+            <div class="hs-dream__head">
+                <h2 id="dream-title" class="hs-dream__title" data-reveal>Picture what it's all for.</h2>
+                <figure class="hs-dream__photo" data-reveal>
+                    <picture>
+                        <source type="image/webp" srcset="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/kalkbay-sign-800.webp') }}">
+                        <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/kalkbay-sign-800.jpg') }}" width="533" height="800" alt="A hand-painted shop sign hanging over a street in Kalk Bay" loading="lazy" decoding="async">
+                    </picture>
+                </figure>
+            </div>
             <ol class="hs-dream__list" role="list">
                 <li data-reveal>Your mother telling people what you do.</li>
                 <li data-reveal>School fees paid without checking the balance twice.</li>
@@ -251,6 +259,12 @@
     {{-- 7. Who it is for: nobody needs a registered company or a big operation to begin. Every row is a real public page. --}}
     <section class="hs-who" id="for" aria-labelledby="who-title" data-hp-reach="who">
         <h2 id="who-title" data-reveal>Is this for a business like mine?</h2>
+        <figure class="hs-who__photo" data-reveal>
+            <picture>
+                <source type="image/webp" srcset="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/houtbay-street-800.webp') }}">
+                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/houtbay-street-800.jpg') }}" width="800" height="530" alt="A street of small businesses at Hout Bay harbour, with the mountain behind" loading="lazy" decoding="async">
+            </picture>
+        </figure>
         <ul class="hs-who__list" role="list">
             <li data-reveal><a href="{{ $ideaFinder ? route('earn.finder') : route('solution_search_results', ['topic' => 'starting-a-business']) }}"><strong>Still an idea</strong><span class="hs-who__text">Read the first steps.@if ($ideaFinder) If you haven't settled on an idea, try the idea finder.@endif</span><x-ix.arrow /></a></li>
             <li data-reveal><a href="{{ route('solution_search_results') }}"><strong>Just you</strong><span class="hs-who__text">Ask questions and use the tools on your own. A company here can be one person.</span><x-ix.arrow /></a></li>
