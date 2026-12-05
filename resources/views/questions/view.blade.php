@@ -19,6 +19,7 @@
             <h1 class="ix-detail__title">{{ $question->question }}</h1>
 
             <livewire:hidden-notice kind="question" :item-id="$question->id" />
+            @include('content._author-actions', ['item' => $question, 'kind' => 'question'])
 
             @if (filled($question->description))
                 {{-- Written as plain text; nl2br keeps the author's paragraphs. --}}

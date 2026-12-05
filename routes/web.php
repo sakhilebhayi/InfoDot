@@ -5,6 +5,7 @@ use App\Http\Controllers\AchievementsController;
 use App\Http\Controllers\Analytics\AnalyticsController;
 use App\Http\Controllers\AppointmentRequestController;
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\AuthorContentController;
 use App\Http\Controllers\BookingClosuresController;
 use App\Http\Controllers\BookingHoursController;
 use App\Http\Controllers\BookingProvidersController;
@@ -442,6 +443,13 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/questions/ask', 'App\Http\Controllers\Questions\QuestionsController@seek')->name('seek');
     Route::post('/questions/add', 'App\Http\Controllers\Questions\QuestionsController@add_question')->middleware('throttle:10,1,questions.add')->name('questions.add');
     Route::get('/question/view/{qid}', 'App\Http\Controllers\Questions\QuestionsController@view')->name('questions.view');
+    // Authors edit, withdraw and bring back their own question, answer or solution; the rules and InfoDot's last say are in AuthorContent (R-79 INF-FUN-001).
+    Route::prefix('/content/{kind}/{id}')->whereIn('kind', ['question', 'answer', 'solution'])->whereNumber('id')->controller(AuthorContentController::class)->middleware('throttle:30,1,author-content')->group(function () {
+        Route::get('/edit', 'edit')->name('content.edit');
+        Route::put('/', 'update')->name('content.update');
+        Route::post('/withdraw', 'withdraw')->name('content.withdraw');
+        Route::post('/reinstate', 'reinstate')->name('content.reinstate');
+    });
     Route::post('/question/{qid}/topics', [TopicAssignmentController::class, 'question'])->whereNumber('qid')->middleware(['moderator', 'throttle:30,1,questions.topics'])->name('questions.topics');
     Route::post('/solution/{id}/topics', [TopicAssignmentController::class, 'solution'])->whereNumber('id')->middleware(['moderator', 'throttle:30,1,solutions.topics'])->name('solutions.topics');
 

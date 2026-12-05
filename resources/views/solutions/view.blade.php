@@ -33,6 +33,7 @@
             @endauth
 
             <livewire:hidden-notice kind="solution" :item-id="$solution->id" />
+            @include('content._author-actions', ['item' => $solution, 'kind' => 'solution'])
             {{-- Written as plain text; nl2br keeps the author's paragraphs (official library entries rely on it). --}}
             <div class="ix-statement"><p class="ix-prose">{!! nl2br(e($solution->solution_description)) !!}</p></div>
 

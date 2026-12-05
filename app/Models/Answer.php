@@ -14,6 +14,8 @@ use Illuminate\Support\Str;
 
 /**
  * @property Carbon|null $accepted_at
+ * @property Carbon|null $withdrawn_at
+ * @property Carbon|null $edited_at
  */
 class Answer extends Model
 {
