@@ -7,7 +7,7 @@ Audited: `main` at `eed2fb8` (2026-12-05), from scratch. Six read-only audits ra
 InfoDot is a well-built, honestly documented product that is **not yet enterprise-ready**. Overall **6.1 / 10** (unweighted mean of 27 category scores, section 3).
 
 - **No P0.** Nothing found is an active exposure or data loss in progress.
-- **148 findings** across the six reports: P0 0, P1 20, P2 about 70, P3 about 58. Some are the same issue seen from two reports (backups, DMARC, performance), so the distinct P1 count is 14 (section 4).
+- **149 finding IDs** across the six reports (single index: `09_REMEDIATION_REGISTER.md`): P0 0, P1 21, P2 68, P3 60. Some are the same issue seen from two reports (backups, DMARC, performance), so the P1 issues collapse to 8 merged priorities (section 4).
 - **Strongest areas:** engineering discipline (CI gates, PHPStan level 5 with a halved baseline, 177 targeted tests green, strong test culture), visual design (8.0), security controls as enforced in code (7.5), a deploy path that backs up first.
 - **Weakest areas:** scalability (4.0), performance (4.5), international readiness (4.5), AI (2.5), and everything that has never been *proven*: restore, live payment, live mail, load.
 
@@ -20,7 +20,14 @@ The pattern across all six reports is the same: **controls and designs exist, ev
 | Nightly backups are paused by the cron switch | **Confirmed in code.** `config/dot_cron.php:8` defaults `DOT_CRON_ESSENTIAL_ONLY` to true and its header says backups are paused. What the host's `.env` sets is **not verified**: it needs one command on the host (`php artisan dot:cron-status`). |
 | Positioning line missing from the homepage | **Partly wrong.** Live H1 is "A better, more connected way to build your business." (not the owner's "A better & connected way to build business."). "start, manage and grow" does appear in body copy, lower case, inside a sentence. The capitalised "Start. Manage. Grow." mark does not. |
 | "Free" used loosely | **Confirmed live:** "free business answers and connected tools", "free account, so you can start, manage and grow", "free business answers, connected tools and a directory". Breaks the owner's rule to name what is free. |
-| `/pricing` is 404 | Reported by two agents independently; not re-fetched by me. |
+| `/pricing` is 404 | **Confirmed live** (HTTP 404). |
+| No `og:image`/`twitter:image`; card type `summary` | **Confirmed live** (0 matches; `twitter:card` = summary). |
+| Solutions, library and questions disallowed to crawlers | **Confirmed** in live `robots.txt`. |
+| DMARC `p=none` with no report address; SPF `~all` | **Confirmed** by DNS: `v=DMARC1; p=none;` and SPF ending `~all`. |
+| CSP keeps `unsafe-eval` and `connect-src` allows any https | **Confirmed** in live headers. |
+| Authors cannot edit or delete own questions or solutions | **Confirmed**: no edit/update/delete/withdraw route under question or solution paths. |
+| Tenant global scope covers only a few models | **Confirmed in part**: `HasTeamScope` is used by 4 model files; the agent's "of 44 team-owned" denominator is not re-derived. |
+| Typo search fails ("invoise" vs "invoice") | **Consistent with the live result**: "invoice" returns 4 solutions; "invoise" shows a no-results message. |
 
 ## 3. Scorecard (0 to 10, evidence-based; unverified never scores high)
 
@@ -90,12 +97,14 @@ What reaching 9 means is spelled out per category in each source report.
 - **No production host access.** Backup state, the live `.env`, cache and queue drivers, the search index, real licence data and the Sentry link were not seen.
 - **No load test, no penetration test, no exploit attempts.** Scalability is reasoned from code and the 0.75 s floor.
 - **Competitor facts** come from public pages; Sage, Brabys, SBP, SEDA and Stack Exchange could not be fetched.
+- **About 10 of the 149 findings were re-checked by me** (section 2); the rest are the agents' evidence, cited by file and line in each report.
 - **Some score arithmetic is mine.** The mean is unweighted; the earlier R-72 weighting (6.9) is a different model and is not comparable.
 
 ## 7. Files
 
 | File | Contents |
 | --- | --- |
+| `09_REMEDIATION_REGISTER.md` | Single index of all 149 findings with severity, component and a link to the full finding |
 | `02_SYSTEM_INVENTORY.md` | Measured inventory |
 | `03_TECHNICAL_AUDIT.md` | Architecture, database, performance, scaling scenarios, load-test strategy (28 findings) |
 | `03b_OPERATIONS_PAYMENTS_ECOSYSTEM_AUDIT.md` | Backups, CI/CD, email, payments, ecosystem, governance, RTO/RPO (26) |
