@@ -15,6 +15,7 @@ use App\Events\Knowledge\SolutionUnverified;
 use App\Events\Knowledge\SolutionVerified;
 use App\Listeners\ForwardKnowledgeEventToMemory;
 use App\Listeners\ForwardKnowledgeEventToPoints;
+use App\Listeners\RecordAuthEvents;
 use App\Listeners\RecordInAppNotice;
 use App\Listeners\RefreshAchievements;
 use App\Listeners\SkipMailToReservedDomains;
@@ -170,6 +171,7 @@ class AppServiceProvider extends ServiceProvider
         });
         // R-49: nothing is ever mailed to an address on a reserved domain (the demonstration accounts' addresses are).
         Event::listen(MessageSending::class, SkipMailToReservedDomains::class);
+        Event::subscribe(RecordAuthEvents::class);
 
         // R-59 Phase 1B: the moment an address is confirmed is a step of its own in the funnel.
         Event::listen(Verified::class, function (Verified $e): void {
