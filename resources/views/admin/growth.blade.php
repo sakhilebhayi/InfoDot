@@ -92,7 +92,23 @@
                 </table>
             </div>
         </section>
-        <p class="ix-hint">Recorded from the homepage's two "Join InfoDot for free" buttons since R-73. "Anywhere else" is every other way people signed up.</p>
+        <p class="ix-hint">Recorded from the homepage's join buttons since R-73. "Anywhere else" is every other way people signed up.</p>
+
+        {{-- R-80: what the homepage does for its visitors. Counts of events, not people: nothing about a visitor is kept. --}}
+        <section class="ix-panel ix-panel--clip ix-vgap" aria-label="Homepage activity" data-homepage-events>
+            <div class="ix-panel__head"><h2>Homepage activity</h2></div>
+            <div class="ix-tablewrap">
+                <table class="ix-table ix-adm__table">
+                    <thead><tr><th scope="col">What happened</th><th scope="col" class="num">Times</th></tr></thead>
+                    <tbody>
+                        @foreach ($homepage as $row)
+                            <tr><td class="title">{{ \Illuminate\Support\Str::of($row['event'])->replaceMatches('/^hero_cta_q(\d)$/', 'Hero button pressed under question $1')->replace(['hero_explore', 'close_cta', 'close_explore'], ['Hero "Explore" pressed', 'Closing button pressed', 'Closing "Explore" pressed'])->replaceMatches('/^reach_(\w+)$/', 'Read as far as: $1') }}</td><td class="num">{{ number_format($row['count']) }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p class="ix-hint">Counted since R-80, once per visit to the page for each line. Crawlers are left out.</p>
 
         <section class="ix-panel ix-panel--clip ix-vgap" aria-label="How companies were set up">
             <div class="ix-panel__head"><h2>How companies were set up</h2></div>

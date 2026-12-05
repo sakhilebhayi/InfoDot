@@ -43,7 +43,9 @@ class HomepageSignupSourceTest extends TestCase
         // R-74: InfoDot's card on the Start tab has its own button and its own source, so the join call is still made only twice.
         $this->assertStringContainsString('href="'.route('register', ['from' => 'start']).'"', $html);
         $this->assertStringContainsString('Start with InfoDot', $html);
-        $this->assertSame(2, substr_count(strip_tags($html), 'Join InfoDot for free'), 'the join call is made twice: at the top and at the close');
+        // R-80 (owner wording): the two join calls are now "Let's move your business forward" at the top and "Start building with InfoDot" at the close.
+        $this->assertSame(1, substr_count(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5), "Let's move your business forward"));
+        $this->assertSame(1, substr_count(strip_tags($html), 'Start building with InfoDot'));
     }
 
     public function test_the_source_is_stored_with_the_new_account_and_anything_else_is_ignored(): void

@@ -116,7 +116,7 @@ MD);
         $this->assertStringContainsString('Example', $html);
         // R-72 (F-05): a visitor is told that reading it asks them to sign in; a signed-in person is not.
         $this->assertStringContainsString('Reading it asks you to sign in; the account is free.', $panel);
-        $this->assertStringContainsString('sign in to read', $html);
+        $this->assertStringContainsString('Reading one asks you to sign in first', $html); // R-80: the hero's own library card went with the old hero; the library says it.
         $signedIn = $this->actingAs(User::factory()->create(['email_verified_at' => now()]))->get('/')->getContent();
         $this->assertStringNotContainsString('Reading it asks you to sign in', $signedIn);
     }

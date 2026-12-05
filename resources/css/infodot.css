@@ -13835,3 +13835,209 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-facts{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:1rem 0 0}
 .ix-facts dt{font-size:var(--dot-text-body-sm-size)}
 .ix-facts dd{margin:0;font-weight:600}
+
+/* ===== R-80: the question-led homepage. The hero is a graphite gate that asks one question at a time; the story below sells the dream,
+   names what gets in the way, turns, then answers each line of the dream. Class prefixes: hq (the hero question), hs (the home story). ===== */
+.hq {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    min-height: min(90vh, 860px);
+    overflow: clip;
+    background: var(--ix-top);
+    color: var(--ix-top-ink);
+    isolation: isolate;
+}
+
+.hq ::selection, .hs-dream ::selection { background: var(--ix-stencil); color: #1a1300; }
+
+.hq__copy {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    align-content: center;
+    padding: 96px 56px 120px max(24px, calc((100vw - 1232px) / 2));
+}
+
+.hq__stage { grid-column: 2; grid-row: 1; position: relative; min-height: 320px; }
+.hq__photo { position: absolute; inset: 0; margin: 0; overflow: hidden; visibility: hidden; opacity: 0; }
+.hq__photo.is-on { visibility: visible; opacity: 1; }
+.hq__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The photograph meets the graphite without a hard seam on its inner edge. */
+.hq__stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 96px; background: linear-gradient(90deg, var(--ix-top), rgb(27 33 36 / 0)); pointer-events: none; }
+
+/* Every question shares one cell, so the hero keeps the height of its longest question and nothing below it moves. */
+.hq__slides { display: grid; }
+.hq__slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.hq__slide.is-on { visibility: visible; opacity: 1; }
+
+.hq__q {
+    margin: 0 0 24px;
+    max-width: 13ch;
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(2.75rem, 5.4vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.hq__turn { display: block; color: var(--ix-stencil); }
+
+.hq__line {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--ix-top-ink);
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.hq__what {
+    margin: 28px 0 0;
+    padding-top: 20px;
+    max-width: 52ch;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    color: var(--ix-top-ink-2);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.55;
+}
+
+.hq__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+.hq__actions .ix-btn { min-height: 52px; padding: 0 22px; font-size: var(--dot-text-body-size); background: transparent; border-color: rgb(255 255 255 / 0.45); color: var(--ix-top-ink); }
+.hq__actions .ix-btn:hover { background: #2b3439; }
+.hq__actions .ix-btn.ix-btn--primary { background: var(--ix-stencil); border-color: var(--ix-stencil); color: #1a1300; font-weight: 700; }
+.hq__actions .ix-btn.ix-btn--primary:hover { background: #f1b72a; }
+.hq .ix-btn:focus-visible, .hq__dot:focus-visible, .hq__pause:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.hq__ctl { position: absolute; z-index: 2; left: max(24px, calc((100vw - 1232px) / 2)); bottom: 32px; display: flex; align-items: center; gap: 6px; }
+.hq__ctl[hidden] { display: none; }
+.hq__pause { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 6px; padding: 0; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.hq__pause:hover { background: #2b3439; }
+.hq__ico--play, .hq__pause[aria-pressed="true"] .hq__ico--pause { display: none; }
+.hq__pause[aria-pressed="true"] .hq__ico--play { display: block; }
+/* Each question has a bar; the current one fills while its turn runs (set by the script as --hq-fill). */
+.hq__dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.hq__dot::before, .hq__dot::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; }
+.hq__dot::before { background: rgb(255 255 255 / 0.3); }
+.hq__dot::after { background: var(--ix-stencil); transform: scaleX(0); transform-origin: left center; }
+.hq__dot[aria-current="true"]::after { transform: scaleX(var(--hq-fill, 1)); }
+.hq__dot:hover::before { background: rgb(255 255 255 / 0.55); }
+
+.hq--member { min-height: min(56vh, 520px); }
+.hq--member .hq__q { max-width: 16ch; font-size: clamp(2.4rem, 4.4vw, 4rem); }
+
+@media (max-width: 900px) {
+    .hq { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hq__copy { grid-column: 1; grid-row: 1; padding: 44px 20px 28px; }
+    .hq__stage { grid-column: 1; grid-row: 2; min-height: 0; aspect-ratio: 16 / 10; }
+    .hq__stage::after { inset: 0 0 auto 0; width: auto; height: 64px; background: linear-gradient(180deg, var(--ix-top), rgb(27 33 36 / 0)); }
+    .hq__q { max-width: 11ch; font-size: clamp(2.6rem, 12.5vw, 4rem); margin-bottom: 18px; }
+    .hq__what { margin-top: 20px; padding-top: 16px; }
+    .hq__actions { margin-top: 20px; }
+    .hq__actions .ix-btn { flex: 1 1 100%; justify-content: center; }
+    .hq__ctl { position: static; margin: 20px 0 0 -4px; }
+}
+
+/* 2. The dream: four lines, set large, each ruled off like a manifest. */
+.hs-dream { background: var(--ix-bg); }
+.hs-dream__inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 64px; max-width: 1280px; margin-inline: auto; padding: 112px 24px 104px; }
+.hs-dream__title { position: sticky; top: calc(var(--ix-top-h) + 32px); align-self: start; margin: 0; max-width: 12ch; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.hs-dream__list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ix-text); }
+.hs-dream__list li { padding: 28px 0 30px; border-bottom: 1px solid var(--ix-rule-strong); font-weight: 600; font-size: clamp(1.6rem, 3.3vw, 3rem); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+
+/* 3. The day: the clock down the left, what happened beside it, a photograph alongside. */
+.hs-day { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 64px; align-items: center; max-width: 1280px; margin-inline: auto; padding: 24px 24px 112px; }
+.hs-day h2 { margin: 0 0 28px; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.hs-day__list { margin: 0; padding: 0; list-style: none; }
+.hs-day__list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--ix-rule); font-size: var(--dot-text-h3-size); line-height: 1.3; }
+.hs-day__list time { color: var(--ix-text-3); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; transition: color var(--ix-dur-scene) var(--ix-ease-out); }
+.hs-day__list .is-passed time { color: var(--ix-text); }
+.hs-day__close { margin: 28px 0 0; max-width: 56ch; color: var(--ix-text-2); font-size: var(--dot-text-body-lg-size); line-height: 1.6; }
+.hs-day__photo { margin: 0; }
+
+/* 4. The turn sits on the promise band; the question is quieter than the proposition it leads to. */
+.hs-turn .hp-promise__title { max-width: 20ch; }
+
+/* 5. The solution: what you wanted on the left, what does it on the right, under a rule in the colour of the area that answers it. */
+.hs-solve { max-width: 1280px; margin-inline: auto; padding: 112px 24px 96px; }
+.hs-solve__head h2 { margin: 0 0 40px; max-width: 20ch; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.hs-solve__list { margin: 0; padding: 0; list-style: none; }
+.hs-solve__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 64px; padding: 32px 0 44px; border-top: 3px solid var(--tone); }
+.hs-solve__want { margin: 0; font-weight: 600; font-size: var(--dot-text-h2-size); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.hs-solve__does { display: grid; gap: 12px; justify-items: start; max-width: 62ch; }
+.hs-solve__does h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1.25; }
+.hs-solve__does h3 img { width: auto; height: 32px; }
+.hs-solve__does p { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-lg-size); line-height: 1.6; }
+.hs-solve__does .lp-search { width: 100%; max-width: 620px; margin: 8px 0 0; }
+.hs-solve__row--know .hd__panel { grid-column: 2; position: static; width: auto; max-width: 620px; margin-top: 8px; box-shadow: none; visibility: visible; opacity: 1; }
+.hs-solve__library { margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--ix-rule); }
+.hs-solve__library h3 { margin: 0; font-weight: 600; font-size: var(--dot-text-h2-size); line-height: 1.2; }
+
+/* 7. Who it is for: four doors, each a real page. */
+.hs-who { max-width: 1280px; margin-inline: auto; padding: 96px 24px; }
+.hs-who h2, .hs-steps h2 { margin: 0 0 32px; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.hs-who__list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ix-text); }
+.hs-who__list a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; gap: 8px 48px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--ix-rule-strong); color: var(--ix-text); text-decoration: none; transition: padding var(--ix-dur-base) var(--ix-ease-out), background-color var(--ix-dur-base) var(--ix-ease-out); }
+.hs-who__list strong { font-weight: 700; font-size: var(--dot-text-h2-size); line-height: 1.15; letter-spacing: -0.015em; }
+.hs-who__text { color: var(--ix-text-2); font-size: var(--dot-text-body-lg-size); line-height: 1.5; }
+.hs-who__list .ix-arrow { transition: transform var(--ix-dur-base) var(--ix-ease-out); }
+.hs-who__list a:hover { background: var(--ix-hover); padding-inline: 16px; }
+.hs-who__list a:hover .ix-arrow { transform: translateX(4px); }
+.hs-who__list a:focus-visible { outline: 3px solid var(--ix-focus); outline-offset: 2px; }
+
+/* 8. Five steps in order, on the line that fills as they are passed. */
+.hs-steps { max-width: 1280px; margin-inline: auto; padding: 24px 24px 104px; }
+.hs-steps__list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 28px; margin-top: 0; }
+.hs-steps__list p { color: var(--ix-text); font-size: var(--dot-text-body-lg-size); line-height: 1.45; }
+.hs-steps__note { margin: 36px 0 0; font-weight: 600; font-size: var(--dot-text-h3-size); }
+
+.hs-trust__lede { max-width: 68ch; font-size: var(--dot-text-body-lg-size); }
+
+/* 10. The close: the question again, then the dream in the owner's words, as large as the hero. */
+.hs-close__inner { display: grid; justify-content: start; gap: 24px; padding-top: 104px; padding-bottom: 104px; }
+.hs-close__ask { margin: 0; max-width: 46ch; color: var(--ix-top-ink-2); font-size: var(--dot-text-body-lg-size); line-height: 1.55; }
+.hs-close__turn { display: block; color: var(--ix-stencil); }
+.hs-close h2 { max-width: 20ch; font-size: clamp(2.4rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -0.032em; text-wrap: balance; }
+.hs-close .ix-btn { min-height: 52px; }
+.hs-close .ix-btn.ix-btn--primary { background: var(--ix-stencil); border-color: var(--ix-stencil); font-weight: 700; }
+
+@media (max-width: 900px) {
+    .hs-dream__inner { grid-template-columns: minmax(0, 1fr); padding: 64px 20px 56px; }
+    .hs-dream__title { position: static; }
+    .hs-dream__list li { padding: 20px 0 22px; }
+    .hs-day { grid-template-columns: minmax(0, 1fr); padding: 8px 20px 64px; }
+    .hs-day__list li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 12px; }
+    .hs-solve { padding: 64px 20px 56px; }
+    .hs-solve__row { grid-template-columns: minmax(0, 1fr); padding: 24px 0 32px; }
+    .hs-solve__row--know .hd__panel { grid-column: 1; }
+    .hs-who { padding: 56px 20px; }
+    .hs-who__list a { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 20px 0; }
+    .hs-who__list strong { grid-column: 1; grid-row: 1; }
+    .hs-who__text { grid-column: 1; grid-row: 2; }
+    .hs-who__list .ix-arrow { grid-column: 2; grid-row: 1 / span 2; }
+    .hs-steps { padding: 8px 20px 64px; }
+    .hs-steps__list { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 0; }
+    .hs-steps__list::before, .hs-steps__list::after { display: none; }
+    .hs-steps__list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; }
+    .hs-steps__list .hp-steps__n { margin-bottom: 0; }
+    .hs-close__inner { padding-top: 64px; padding-bottom: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hq__dot[aria-current="true"]::after { transform: none; }
+    .hs-who__list a, .hs-who__list .ix-arrow { transition: none; }
+}
+
+/* If the opening motion is late or stalls (a throttled tab), the hero is shown finished rather than left empty. */
+.has-motion.motion-failsafe .hq__slide.is-on > *,
+.has-motion.motion-failsafe .hq--member .hq__q,
+.has-motion.motion-failsafe .hq--member .hq__line,
+.has-motion.motion-failsafe .hq__what,
+.has-motion.motion-failsafe .hq__actions,
+.has-motion.motion-failsafe .hq__photo.is-on {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    clip-path: none !important;
+}

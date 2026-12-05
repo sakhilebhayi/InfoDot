@@ -1,0 +1,142 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\HomepageEventController;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+/**
+ * R-80 (owner brief 2026-12-05): the homepage opens on a question, sells the dream, then answers it with InfoDot and the live Dot
+ * platforms. The owner's wording is fixed here, with the guards the page has always had: no promises, no invented proof.
+ */
+class HomepageStoryTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function html(): string
+    {
+        return html_entity_decode((string) $this->get('/')->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+    }
+
+    public function test_the_hero_opens_on_a_question_and_carries_five_of_them(): void
+    {
+        $html = $this->html();
+
+        $this->assertSame(1, substr_count($html, '<h1'), 'one main heading');
+        $this->assertMatchesRegularExpression('#<h1[^>]*>How\'s business going\? <span[^>]*>Really\.</span></h1>#', $html);
+        $this->assertSame(5, substr_count($html, 'data-hq-slide '));
+        foreach (['What would you build if you knew where to start?', 'What would your week look like with help?', 'Where could your business be a year from now?', 'Things are working. How far could they go?'] as $question) {
+            $this->assertStringContainsString($question, $html);
+        }
+        $this->assertStringContainsString('InfoDot connects you to the knowledge, tools and business opportunities that help you start, manage and grow your business.', $html);
+        $this->assertStringContainsString("Let's move your business forward", $html);
+        $this->assertStringContainsString('Explore what InfoDot can do', $html);
+    }
+
+    public function test_the_story_sells_the_dream_then_answers_each_line_of_it(): void
+    {
+        $text = preg_replace('/\s+/', ' ', strip_tags($this->html()));
+
+        $order = [
+            'Picture the business you had in mind.',
+            'Most days look more like this.',
+            "What if you didn't have to work it all out alone?",
+            'A better and connected way to build business.',
+            "Here's how InfoDot and the Dot platforms get you there.",
+            'One connected ecosystem. Different tools for the different things your business needs.',
+            'Is this for a business like mine?',
+            'What happens when I join?',
+            'Can I trust it?',
+            "That business you've been dreaming about? Let's give it somewhere to grow.",
+        ];
+        $at = -1;
+        foreach ($order as $line) {
+            $found = strpos($text, $line);
+            $this->assertNotFalse($found, $line);
+            $this->assertGreaterThan($at, $found, 'out of order: '.$line);
+            $at = $found;
+        }
+
+        foreach (['Customers who come back', 'Invoices that go out on time', "A team that knows what today's job is", 'A Sunday evening that belongs to you'] as $want) {
+            $this->assertGreaterThanOrEqual(2, substr_count($text, $want), 'the dream line is answered: '.$want);
+        }
+    }
+
+    public function test_the_close_returns_to_the_question_with_the_owners_buttons(): void
+    {
+        $html = $this->html();
+
+        $this->assertStringContainsString("So, how's business going?", $html);
+        $this->assertStringContainsString('href="'.route('register', ['from' => 'close']).'"', $html);
+        $this->assertStringContainsString('Start building with InfoDot', $html);
+        $this->assertStringContainsString('Explore the Dot.Ecosystem', $html);
+    }
+
+    public function test_the_page_makes_no_promises_and_invents_no_proof(): void
+    {
+        $text = strip_tags($this->html());
+
+        foreach (['guarantee', 'our customers', 'trusted by', 'testimonial', '—', '–'] as $banned) {
+            $this->assertStringNotContainsStringIgnoringCase($banned, $text);
+        }
+    }
+
+    public function test_every_link_in_the_story_is_a_real_page(): void
+    {
+        $html = $this->html();
+
+        foreach ([route('businesses.index'), route('business-tools'), route('solution_search_results'), route('policy'), route('terms'), route('about'), route('faqs')] as $url) {
+            $this->assertStringContainsString('href="'.$url.'"', $html);
+            $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_a_signed_in_person_is_greeted_instead_of_asked(): void
+    {
+        $user = User::factory()->create(['name' => 'Thandi Mokoena']);
+
+        $html = html_entity_decode((string) $this->actingAs($user)->get('/')->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+
+        $this->assertStringContainsString('Welcome back, Thandi.', $html);
+        $this->assertStringNotContainsString('data-hq-slide', $html);
+    }
+
+    public function test_homepage_events_are_counted_by_day_with_nothing_about_the_visitor(): void
+    {
+        $agent = ['User-Agent' => 'Mozilla/5.0 (Macintosh) Safari/605.1.15'];
+
+        $this->post(route('home.track', 'hero_cta_q2'), [], $agent)->assertNoContent();
+        $this->post(route('home.track', 'hero_cta_q2'), [], $agent)->assertNoContent();
+        $this->post(route('home.track', 'reach_solve'), [], $agent)->assertNoContent();
+
+        $this->assertSame(2, (int) DB::table('homepage_events')->where('event', 'hero_cta_q2')->value('count'));
+        $this->assertSame(['id', 'day', 'event', 'count'], array_keys((array) DB::table('homepage_events')->first()));
+
+        $totals = collect(HomepageEventController::totals())->pluck('count', 'event');
+        $this->assertSame(2, $totals['hero_cta_q2']);
+        $this->assertSame(1, $totals['reach_solve']);
+        $this->assertSame(0, $totals['close_cta']);
+    }
+
+    public function test_crawlers_and_unknown_events_are_not_counted(): void
+    {
+        $this->post(route('home.track', 'reach_dream'), [], ['User-Agent' => 'Googlebot/2.1'])->assertNoContent();
+        $this->assertSame(0, DB::table('homepage_events')->count());
+
+        $this->post('/home/track/anything_else')->assertNotFound();
+    }
+
+    public function test_every_marked_button_and_section_reports_an_event_the_server_accepts(): void
+    {
+        $html = $this->html();
+
+        preg_match_all('/data-hp-event="([a-z_]+)"/', $html, $buttons);
+        preg_match_all('/data-hp-reach="([a-z]+)"/', $html, $sections);
+
+        $this->assertSame(['hero_cta', 'hero_explore', 'close_cta', 'close_explore'], $buttons[1]);
+        $this->assertSame(HomepageEventController::SECTIONS, $sections[1]);
+    }
+}

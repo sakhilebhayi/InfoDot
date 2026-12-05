@@ -10,11 +10,6 @@ const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const input = document.getElementById('lp-q');
 
-// A person with a pointer and a keyboard can start typing at once; on a touch screen this would only open the keyboard.
-if (input && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    input.focus({ preventScroll: true });
-}
-
 // The placeholder shows what people look up, one at a time, until the visitor focuses or types. Never when motion is reduced.
 if (input && !reduce) {
     let examples = [];
@@ -28,85 +23,134 @@ if (input && !reduce) {
     input.addEventListener('input', () => { if (timer && input.value !== '') window.clearInterval(timer); }, { once: true });
 }
 
-// The hero's picture side moves through three compositions (the market photograph, the library beside it, Knowledge, Tools and Connections).
-// The words and the search never move. Nothing changes by itself when the visitor has asked for reduced motion; the buttons still work.
-const hd = document.querySelector('[data-hd]');
-if (hd) {
-    const order = ['a', 'b', 'c'];
-    const scenes = Object.fromEntries(order.map((id) => [id, hd.querySelector(`[data-scene-id="${id}"]`)]));
-    const dots = [...hd.querySelectorAll('[data-hd-dot]')];
-    const pauseBtn = hd.querySelector('[data-hd-pause]');
-    const ctl = hd.querySelector('[data-hd-ctl]');
-    const ledger = hd.querySelector('.hd__ledger');
-    let current = 'b';
-    let timer = null;
+// R-80: the hero asks five questions, one at a time. The sentence that says what InfoDot is and the buttons never move. Without this script
+// the first question stands alone. Nothing changes by itself when the visitor has asked for reduced motion; the buttons and a swipe still work.
+const hq = document.querySelector('[data-hq]');
+const hqSlides = hq ? [...hq.querySelectorAll('[data-hq-slide]')] : [];
+let hqCurrent = 0;
+if (hq && hqSlides.length > 1) {
+    const photos = [...hq.querySelectorAll('[data-hq-photo]')];
+    const dots = [...hq.querySelectorAll('[data-hq-dot]')];
+    const pauseBtn = hq.querySelector('[data-hq-pause]');
+    const ctl = hq.querySelector('[data-hq-ctl]');
+    const TURN = 7;
     let userPaused = reduce;
+    let held = false;
+    let clock = null;
     let tl = null;
+
+    const mark = () => {
+        hqSlides.forEach((slide, i) => { slide.inert = i !== hqCurrent; });
+        dots.forEach((dot, i) => {
+            dot.setAttribute('aria-current', i === hqCurrent ? 'true' : 'false');
+            dot.style.removeProperty('--hq-fill');
+        });
+    };
+
+    const show = (index) => {
+        const next = (index + hqSlides.length) % hqSlides.length;
+        if (next === hqCurrent) return;
+        const from = hqCurrent;
+        if (tl) tl.progress(1);
+        hqCurrent = next;
+        mark();
+        hqSlides[next].classList.add('is-on');
+        photos[next]?.classList.add('is-on');
+        const done = () => {
+            hqSlides[from].classList.remove('is-on');
+            photos[from]?.classList.remove('is-on');
+            gsap.set([hqSlides[from], hqSlides[next], ...hqSlides[next].children, photos[from], photos[next], photos[next]?.querySelector('img')].filter(Boolean), { clearProps: 'all' });
+        };
+        if (reduce) { done(); return; }
+        // The old question lifts away, the new one rises into its place, and the photograph is drawn across from the right.
+        tl = gsap.timeline({ onComplete: done });
+        tl.to(hqSlides[from], { y: -18, autoAlpha: 0, duration: 0.35, ease: 'power2.in' }, 0)
+            .fromTo(hqSlides[next].children, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.3);
+        if (photos[next]) {
+            gsap.set(photos[next], { zIndex: 1 });
+            tl.fromTo(photos[next], { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.1, ease: 'expo.out' }, 0.1)
+                .fromTo(photos[next].querySelector('img'), { scale: 1.08 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0.1);
+        }
+    };
+
+    function run() {
+        if (clock) { clock.kill(); clock = null; }
+        if (userPaused || held || reduce) return;
+        const dot = dots[hqCurrent];
+        const fill = { v: 0 };
+        clock = gsap.to(fill, {
+            v: 1, duration: TURN, ease: 'none',
+            onUpdate: () => dot?.style.setProperty('--hq-fill', fill.v.toFixed(3)),
+            onComplete: () => { show(hqCurrent + 1); run(); },
+        });
+    }
 
     const setPaused = (paused) => {
         userPaused = paused;
         if (pauseBtn) {
             pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-            pauseBtn.setAttribute('aria-label', paused ? 'Play the changing pictures' : 'Pause the changing pictures');
+            pauseBtn.setAttribute('aria-label', paused ? 'Play the changing questions' : 'Pause the changing questions');
         }
-        schedule();
+        if (paused) dots[hqCurrent]?.style.removeProperty('--hq-fill');
+        run();
     };
 
-    const enter = (id, instant) => {
-        const scene = scenes[id];
-        if (!scene) return;
-        const parts = {
-            a: () => gsap.fromTo(scene.querySelector('img'), { scale: 1.1 }, { scale: 1, duration: 6, ease: 'power1.out' }),
-            b: () => {
-                gsap.fromTo(scene.querySelector('.hd__photo'), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.2, ease: 'expo.out', clearProps: 'clipPath' });
-                gsap.fromTo(scene.querySelector('.hd__stamp'), { scale: 1.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 0.28, duration: 0.5, delay: 0.7, ease: 'power3.in' });
-            },
-            c: () => gsap.fromTo(scene.querySelectorAll('.hd__tile'), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }),
-        };
-        if (!instant && parts[id]) parts[id]();
-    };
-
-    const show = (id, instant = false) => {
-        if (id === current && !instant) return;
-        const from = scenes[current];
-        const to = scenes[id];
-        if (!to) return;
-        if (tl) tl.progress(1);
-        order.forEach((k) => scenes[k].classList.toggle('is-on', k === id || (k === current && !instant)));
-        hd.dataset.scene = id;
-        dots.forEach((d) => d.setAttribute('aria-current', d.dataset.hdDot === id ? 'true' : 'false'));
-        current = id;
-        if (instant || reduce) {
-            order.forEach((k) => scenes[k].classList.toggle('is-on', k === id));
-            gsap.set(Object.values(scenes), { clearProps: 'opacity,visibility' });
-            return;
-        }
-        tl = gsap.timeline({ onComplete: () => { if (from && from !== to) from.classList.remove('is-on'); gsap.set(from, { clearProps: 'opacity,visibility' }); } });
-        tl.fromTo(to, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9, ease: 'power2.inOut' }, 0);
-        if (from && from !== to) tl.to(from, { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 0);
-        enter(id, false);
-    };
-
-    function schedule() {
-        if (timer) { timer.kill(); timer = null; }
-        if (userPaused || reduce) return;
-        timer = gsap.delayedCall(8, () => {
-            show(order[(order.indexOf(current) + 1) % order.length]);
-            schedule();
-        });
-    }
-
-    // The scenes are layered only once the script is running, so a visitor without it sees the finished, still composition.
-    hd.classList.add('hd--live');
-    scenes[current].classList.add('is-on');
+    mark();
     if (ctl) ctl.hidden = false;
-    dots.forEach((d) => d.addEventListener('click', () => { setPaused(true); show(d.dataset.hdDot); }));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { setPaused(true); show(i); }));
     if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!userPaused));
-    // Anyone using the search or the buttons is not asking for the picture to change under them.
-    hd.addEventListener('focusin', (e) => { if (!e.target.closest('[data-hd-ctl]') && timer) { timer.kill(); timer = null; } });
-    hd.addEventListener('focusout', () => { if (!userPaused) schedule(); });
+    // Someone reading a question with the pointer on it, or using the buttons, is not asking for it to change under them.
+    const hold = (on) => { held = on; run(); };
+    hq.addEventListener('focusin', (e) => { if (!e.target.closest('[data-hq-ctl]')) hold(true); });
+    hq.addEventListener('focusout', () => hold(false));
+    hq.querySelector('[data-hq-slides]')?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+    hq.querySelector('[data-hq-slides]')?.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+    // On a touch screen a sideways swipe moves between the questions.
+    let startX = null;
+    let startY = null;
+    hq.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+    hq.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        setPaused(true);
+        show(hqCurrent + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     if (pauseBtn && reduce) setPaused(true);
-    schedule();
+    run();
+}
+
+// R-80: what the homepage is doing for its visitors, as counts only. A click on a marked button and the first time each part of the story
+// comes into view are each sent once, with nothing about the visitor: no cookie, no identifier. The page works the same if nothing arrives.
+const trackBase = document.querySelector('[data-hp-track]')?.dataset.hpTrack;
+const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
+if (trackBase && csrf && navigator.sendBeacon) {
+    const sent = new Set();
+    const send = (event) => {
+        if (sent.has(event)) return;
+        sent.add(event);
+        const body = new FormData();
+        body.append('_token', csrf);
+        navigator.sendBeacon(`${trackBase}/${event}`, body);
+    };
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('[data-hp-event]');
+        if (!link) return;
+        // The hero's main button also says which question was showing when it was pressed.
+        send(link.dataset.hpEvent === 'hero_cta' ? `hero_cta_q${hqCurrent + 1}` : link.dataset.hpEvent);
+    });
+    if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                send(`reach_${entry.target.dataset.hpReach}`);
+                seen.unobserve(entry.target);
+            });
+        }, { rootMargin: '-25% 0px -25% 0px' });
+        document.querySelectorAll('[data-hp-reach]').forEach((el) => seen.observe(el));
+    }
 }
 
 // R-73: the journey's stages become tabs (WAI-ARIA tabs: arrows, Home and End move between them, only the chosen tab is in the Tab
@@ -164,16 +208,13 @@ if (root.classList.contains('has-motion') && !reduce && !shownAlready) {
     const hero = gsap.timeline({ defaults: { ease: 'expo.out' } });
     hero.call(() => window.clearTimeout(failsafe), [], 1.1);
     hero
-        .fromTo('[data-hx-ledger]', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.7)
-        .fromTo('.hx-ledger__list li', { x: 18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, 0.95)
-        .fromTo('.lp-hero__title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.1)
-        .fromTo('.lp-hero__sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.3)
-        .fromTo('.lp-hero__what', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.38)
-        .fromTo('.lp-search', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.45)
-        .fromTo('.hp-hero__actions', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8 }, 0.75);
+        .fromTo('.hq__slide.is-on > *, .hq--member .hq__q, .hq--member .hq__line', { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.1 }, 0.1)
+        .fromTo('.hq__what', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.4)
+        .fromTo('.hq__actions', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8 }, 0.5)
+        .fromTo('.hq__photo.is-on', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.3, clearProps: 'clipPath' }, 0.15);
 
     // Leaving the hero: the photograph drifts down slower than the page, the words lift away a little faster.
-    const heroEnd = { trigger: '.lp-hero', start: 'top top', end: 'bottom top', scrub: true };
+    const heroEnd = { trigger: '.hq', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('[data-hero-inner]', { y: -56, ease: 'none', scrollTrigger: heroEnd });
 
     // Below the hero: whatever comes into view rises into place, grouped so a section's parts arrive one after another.

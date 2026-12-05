@@ -153,7 +153,7 @@ final class BusinessTools
     }
 
     /** Whether an InfoDot feature row (R-61) is available. A missing row is not: features open only when an administrator opens them. */
-    private static function featureAvailable(string $key): bool
+    public static function featureAvailable(string $key): bool
     {
         return PlatformFeature::query()->where('platform_key', 'infodot')->where('key', $key)->first()?->isAvailable() === true;
     }
