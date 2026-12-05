@@ -260,6 +260,9 @@
         <p class="hs-steps__note" data-reveal>You don't have to learn the whole ecosystem first.</p>
     </section>
 
+    {{-- The aim (R-70): where InfoDot is going, in the owner's words. --}}
+    @include('partials.aim', ['id' => 'aim'])
+
     {{-- 9. Trust: what is true today, in plain words. Detail lives on the pages linked below. --}}
     <section class="ix-pubsec ix-pubsec--tint hp-trust" aria-labelledby="trust-title" data-hp-reach="trust">
         <h2 id="trust-title" data-reveal>Can I trust it?</h2>
