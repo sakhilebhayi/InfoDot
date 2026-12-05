@@ -51,7 +51,7 @@ class BusinessToolsPageTest extends TestCase
         $html = $this->get(route('business-tools'))->assertOk()->getContent();
 
         // R-70: the owner's aim, worded as an aim and shown once, before the closing invitation; never as a figure plate.
-        $this->assertStringContainsString('Our aim is to help <span class="hp-aim__mark">one million businesses every year</span> reach the goals they set for themselves.', $html);
+        $this->assertStringContainsString('<span class="hp-aim__mark">One million businesses</span> is where we\'re headed. We start with yours.', $html);
         $this->assertSame(1, substr_count($html, 'class="hp-aim"'));
         $this->assertLessThan(strpos($html, 'id="bt-cta-title"'), strpos($html, 'id="bt-aim-title"'));
         $this->assertStringNotContainsString('1,000,000', $html);

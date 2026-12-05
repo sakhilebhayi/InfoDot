@@ -28,8 +28,10 @@ the story.
 | 10 | Close | "That business you've been dreaming about? Let's give it somewhere to grow." | Returns to the opening question |
 
 Removed from the homepage: the old hero (search, library card, three picture scenes), the ambition and reality sections, the support
-list, the ordinary week, "check InfoDot first", the access section, the knowledge chain and the aim. The aim partial is still used on
-Business Tools.
+list, the ordinary week, "check InfoDot first", the access section and the knowledge chain.
+
+The aim stays, before Trust, with new wording the owner chose on 2026-12-06: "One million businesses is where we're headed. We start
+with yours." The same partial is used on Business Tools, so both pages changed together.
 
 ## Rules the page keeps
 

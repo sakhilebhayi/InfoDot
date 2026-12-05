@@ -37,7 +37,7 @@ class PublicPagesTest extends TestCase
             'One connected ecosystem. Different tools for the different things your business needs.', 'Is this for a business like mine?',
             'What happens when I join?', 'Can I trust it?', "That business you've been dreaming about? Let's give it somewhere to grow.",
             "Let's move your business forward", 'Start building with InfoDot', 'Explore the Dot.Ecosystem', 'Creating an account is free.',
-            'Our aim is to help one million businesses every year reach the goals they set for themselves.'] as $words) {
+            "One million businesses is where we're headed. We start with yours."] as $words) {
             $this->assertStringContainsString($words, preg_replace('/\s+/', ' ', strip_tags(str_replace('&#039;', "'", $html))), $words);
         }
         foreach (['>Discover</span>', '>Manage</span>', '>Grow</span>', 'Discover, Manage and Grow'] as $old) {
