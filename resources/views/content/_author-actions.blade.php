@@ -28,7 +28,7 @@
     <p class="ix-actions" data-author-actions>
         @if ($canEdit)<a class="ix-btn ix-btn--ghost" href="{{ route('content.edit', ['kind' => $kind, 'id' => $item->id]) }}">Edit</a>@endif
         @if ($canWithdraw)
-            <form method="POST" action="{{ route('content.withdraw', ['kind' => $kind, 'id' => $item->id]) }}" class="ix-inline" onsubmit="return confirm('Withdraw this? Only you and moderators will see it. You can bring it back later.')">
+            <form method="POST" action="{{ route('content.withdraw', ['kind' => $kind, 'id' => $item->id]) }}" class="ix-inline" data-confirm="Withdraw this? Only you and moderators will see it. You can bring it back later." data-confirm-label="Withdraw">
                 @csrf
                 <button type="submit" class="ix-btn ix-btn--ghost">Withdraw</button>
             </form>
