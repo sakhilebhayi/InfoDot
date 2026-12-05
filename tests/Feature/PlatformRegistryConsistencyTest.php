@@ -108,7 +108,7 @@ class PlatformRegistryConsistencyTest extends TestCase
 
         preg_match_all('/Dot\.[A-Za-z]+/', $html, $m);
         $names = array_values(array_unique($m[0]));
-        $known = array_merge(array_column(config('ecosystem.platforms'), 'name'), ['Dot.Eco']);   // "Dot.Eco-system" is the ecosystem's own name
+        $known = array_merge(array_column(config('ecosystem.platforms'), 'name'), ['Dot.Eco', 'Dot.Ecosystem']);   // "Dot.Eco-system" and, since R-80, "Dot.Ecosystem" (the owner's button wording) are the ecosystem's own name
 
         $this->assertNotEmpty($names);
         $this->assertSame([], array_values(array_diff($names, $known)));
