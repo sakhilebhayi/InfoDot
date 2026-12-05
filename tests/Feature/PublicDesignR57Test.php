@@ -82,17 +82,16 @@ class PublicDesignR57Test extends TestCase
         $this->assertStringNotContainsString("addEventListener('scroll'", $js);
     }
 
-    public function test_the_home_hero_has_one_heading_one_search_and_three_scenes_with_a_pause_button(): void
+    public function test_the_home_hero_has_one_heading_one_search_and_five_questions_with_a_pause_button(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once, not once per scene');
         $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
-        foreach (['a', 'b', 'c'] as $scene) {
-            $this->assertStringContainsString('data-scene-id="'.$scene.'"', $html);
-        }
-        $this->assertStringContainsString('data-hd-pause', $html, 'the changing pictures can always be paused');
-        $this->assertStringContainsString('aria-label="Pause the changing pictures"', $html);
+        // R-80: the three picture scenes became five questions, each with its own photograph.
+        $this->assertSame(5, substr_count($html, 'data-hq-photo'));
+        $this->assertStringContainsString('data-hq-pause', $html, 'the changing questions can always be paused');
+        $this->assertStringContainsString('aria-label="Pause the changing questions"', $html);
         $this->assertStringNotContainsString('Photograph by', $html, 'credits live on the About page');
 
         $js = (string) file_get_contents(resource_path('js/landing.js'));
@@ -112,7 +111,9 @@ class PublicDesignR57Test extends TestCase
             preg_match_all('#resources/img/(?:pages|landing)/([a-z0-9-]+?)(?:-\d+)?\.jpg#', $source, $m);
             // Some pages name their photographs through a small helper, $img('name-1600'); count those too.
             preg_match_all('#\$img\(\'([a-z0-9-]+?)(?:-\d+)?\'\)#', $source, $helper);
-            foreach (array_unique(array_merge($m[1], $helper[1])) as $name) {
+            // R-80: the hero lists its photographs by name, one for each question.
+            preg_match_all("#'photo' => '([a-z0-9-]+)'#", $source, $listed);
+            foreach (array_unique(array_merge($m[1], $helper[1], $listed[1])) as $name) {
                 $uses[$name][] = basename($file);
             }
         }

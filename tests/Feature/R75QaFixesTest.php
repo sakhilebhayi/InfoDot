@@ -31,7 +31,8 @@ class R75QaFixesTest extends TestCase
     {
         $html = html_entity_decode((string) $this->get('/')->getContent(), ENT_QUOTES | ENT_HTML5);
 
-        $this->assertSame(2, substr_count($html, route('solution_search_results', ['topic' => 'starting-a-business'])));
+        // R-80: one "Still an idea" row now, where the old page had two first-steps links.
+        $this->assertSame(1, substr_count($html, route('solution_search_results', ['topic' => 'starting-a-business'])));
         $this->assertStringNotContainsString('topic=getting-started', $html);
     }
 
@@ -39,7 +40,7 @@ class R75QaFixesTest extends TestCase
     {
         $html = html_entity_decode((string) $this->get('/')->getContent(), ENT_QUOTES | ENT_HTML5);
 
-        $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route('business-tools'), '#').'"><strong>You lead an established organisation#', $html);
+        $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route('business-tools'), '#').'"><strong>Established</strong>#', $html);
     }
 
     public function test_features_links_to_business_tools_not_a_missing_anchor(): void

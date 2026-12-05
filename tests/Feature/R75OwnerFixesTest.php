@@ -25,9 +25,10 @@ class R75OwnerFixesTest extends TestCase
     {
         $text = $this->text('/');
 
-        $this->assertStringContainsString('A better, more connected way to build your business.', $text);
-        $this->assertStringContainsString("Give the business you've been dreaming about a place to grow, and get more of it right the first time.", $text);
-        $this->assertStringContainsString('InfoDot: free business answers, connected tools and a directory of businesses, in one account.', $text);
+        // R-80 (owner brief 2026-12-05): the hero opens on a question, the proposition moved to the turn of the story, and one sentence says what InfoDot is.
+        $this->assertStringContainsString('A better and connected way to build business.', $text);
+        $this->assertStringContainsString("That business you've been dreaming about?", $text);
+        $this->assertStringContainsString('InfoDot connects you to the knowledge, tools and business opportunities that help you start, manage and grow your business.', $text);
         $this->assertStringNotContainsString('grow, get it right the first time', $text);
     }
 

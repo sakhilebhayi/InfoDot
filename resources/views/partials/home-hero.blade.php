@@ -4,24 +4,28 @@
 @php
     $img = fn (string $name) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$name);
     $slides = $first ? [] : [
-        ['q' => "How's business going?", 'turn' => 'Really.', 'line' => 'You started it to have something of your own: your name on the door and work you are proud of. Whatever the honest answer is today, that is still worth building towards.', 'photo' => 'rosebank', 'pos' => '38% 50%'],
-        ['q' => 'Who are you building this for?', 'turn' => null, 'line' => "Your children, or the parents who backed you. They're why the long days make sense.", 'photo' => 'market-door', 'pos' => '50% 50%'],
-        ['q' => 'Remember the day you decided to start?', 'turn' => null, 'line' => 'You were sure of it then. You were right to try.', 'photo' => 'camps-bay-cafe', 'pos' => '50% 50%'],
-        ['q' => 'Who gets the first call when it goes well?', 'turn' => null, 'line' => "Let's give you more reasons to make that call.", 'photo' => 'jhb-city', 'pos' => '50% 40%'],
-        ['q' => 'What will your name be on in five years?', 'turn' => null, 'line' => 'A shopfront, a van, a payslip. Start on the next step towards it.', 'photo' => 'bokaap-mural', 'pos' => '50% 50%'],
+        ['q' => "How's business going?", 'turn' => 'Really.', 'line' => 'You started it to have something of your own: your name on the door and work you are proud of. Whatever the honest answer is today, that is still worth building towards.', 'photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%'],
+        ['q' => 'Who are you building this for?', 'turn' => null, 'line' => "Your children, or the parents who backed you. They're why the long days make sense.", 'photo' => 'bokaap-street', 'widths' => [800], 'pos' => '50% 50%'],
+        ['q' => 'Remember the day you decided to start?', 'turn' => null, 'line' => 'You were sure of it then. You were right to try.', 'photo' => 'market-jars', 'widths' => [800], 'pos' => '50% 50%'],
+        ['q' => 'Who gets the first call when it goes well?', 'turn' => null, 'line' => "Let's give you more reasons to make that call.", 'photo' => 'vineyard', 'widths' => [800], 'pos' => '50% 50%'],
+        ['q' => 'What will your name be on in five years?', 'turn' => null, 'line' => 'A shopfront, a van, a payslip. Start on the next step towards it.', 'photo' => 'jhb-skyline', 'widths' => [960, 1920], 'pos' => '50% 50%'],
     ];
 @endphp
 <section @class(['hq', 'hq--member' => (bool) $first]) data-hq data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title" @unless ($first) aria-roledescription="carousel" @endunless>
+    {{-- Each photograph is used in one place only (R-57) and is offered as WebP first, with the JPEG as the fallback (R-75). --}}
     <div class="hq__stage" aria-hidden="true">
-        @forelse ($slides as $slide)
+        @foreach ($slides ?: [['photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%']] as $slide)
+            @php
+                $set = fn (string $ext) => collect($slide['widths'])->map(fn (int $w) => $img($slide['photo'].'-'.$w.'.'.$ext).' '.$w.'w')->join(', ');
+                $largest = max($slide['widths']);
+            @endphp
             <figure @class(['hq__photo', 'is-on' => $loop->first]) data-hq-photo>
-                <img src="{{ $img($slide['photo'].'-1600.jpg') }}" srcset="{{ $img($slide['photo'].'-800.jpg') }} 800w, {{ $img($slide['photo'].'-1600.jpg') }} 1600w" sizes="(max-width: 900px) 100vw, 46vw" alt="" width="1600" height="1067" decoding="async" style="object-position: {{ $slide['pos'] }}" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                <picture>
+                    <source type="image/webp" srcset="{{ $set('webp') }}" sizes="(max-width: 900px) 100vw, 46vw">
+                    <img src="{{ $img($slide['photo'].'-'.$largest.'.jpg') }}" srcset="{{ $set('jpg') }}" sizes="(max-width: 900px) 100vw, 46vw" alt="" width="{{ $largest }}" height="{{ (int) round($largest * 2 / 3) }}" decoding="async" style="object-position: {{ $slide['pos'] }}" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                </picture>
             </figure>
-        @empty
-            <figure class="hq__photo is-on">
-                <img src="{{ $img('rosebank-1600.jpg') }}" srcset="{{ $img('rosebank-800.jpg') }} 800w, {{ $img('rosebank-1600.jpg') }} 1600w" sizes="(max-width: 900px) 100vw, 46vw" alt="" width="1600" height="1067" decoding="async" fetchpriority="high" style="object-position: 38% 50%">
-            </figure>
-        @endforelse
+        @endforeach
     </div>
 
     <div class="hq__copy" data-hero-inner>
