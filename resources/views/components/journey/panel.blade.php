@@ -23,7 +23,7 @@
                 </p>
             </div>
         @else
-            <p data-journey-all-done>Every step we can measure today is done. Revenue and growth will show here once connected platforms report real figures.</p>
+            <p data-journey-all-done>Every step InfoDot can measure is done. Revenue and growth show here once a connected platform reports real figures. Until then, <a href="{{ route('journey.growth') }}">see how the business is doing</a> or <a href="{{ route('journey.customers') }}">read the guide to finding customers</a>.</p>
         @endif
 
         <p><a href="{{ route('journey.knowledge') }}">Business knowledge for your stage</a> · <a href="{{ route('journey.customers') }}">Find customers</a> · <a href="{{ route('journey.growth') }}">How the business is doing</a></p>

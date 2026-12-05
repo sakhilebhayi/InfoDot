@@ -4,6 +4,7 @@ namespace App\Services\Journey;
 
 use App\Models\Enquiry;
 use App\Models\Team;
+use App\Models\TeamProfile;
 use App\Models\User;
 use App\Support\GettingStarted;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\DB;
  * Where a person's business stands on the journey from sign-up to growth, and the one thing to do next.
  *
  * Every stage is judged from facts already in the database (a company, its essentials, answers given, platforms held, a colleague, an enquiry
- * received). A stage is done only when its action happened, never because a page was opened. Stages with no fact to read yet are "untracked",
+ * received). A stage is done only when its action happened, never because a page was opened. A logo and a team are encouraged on the business page and the teams page but never required to finish a stage. Stages with no fact to read yet are "untracked",
  * and are never shown as done. A stage that does not apply to this business (planning, for one that is already running) is "skipped".
  */
 final class Journey
@@ -48,8 +49,14 @@ final class Journey
             'discovery' => $profile !== null && filled($profile->stage) && filled($profile->offering) && (! empty($profile->challenges) || ! empty($profile->objectives)),
             'planning' => array_intersect($held, (array) config('journey.planning_platforms')) !== [],
             'tools' => $held !== [],
-            'operations' => $business !== null && $held !== [] && $user->platform_opened_at !== null && ($business->users()->exists() || $business->teamInvitations()->exists()),
-            'customers' => $business !== null && Enquiry::query()->where('team_id', $business->id)->exists(),
+            // A solo owner who has switched a platform on and opened it is running the business with it; a colleague is encouraged, never required.
+            'operations' => $business !== null && $held !== [] && $user->platform_opened_at !== null,
+            // Customers can reach the business: a public page that accepts enquiries (or, whatever the settings now, one has already arrived).
+            // Whether anyone writes is not in the owner's hands, so it is not the test.
+            'customers' => $business !== null && (
+                ($profile?->visibility === TeamProfile::PUBLIC && (bool) ($profile->accepts_enquiries ?? false))
+                || Enquiry::query()->where('team_id', $business->id)->exists()
+            ),
         ];
         $untracked = ['revenue', 'growth'];
         $setAside = DB::table('journey_skips')->where('user_id', $user->id)->pluck('stage')->all();
@@ -138,7 +145,6 @@ final class Journey
 
         return filled($profile?->description)
             && filled($business->industry) && $business->industry !== 'general'
-            && (filled($profile->website) || filled($profile->contact_email) || filled($profile->contact_phone))
-            && $business->logo()->exists();
+            && (filled($profile->website) || filled($profile->contact_email) || filled($profile->contact_phone));
     }
 }
