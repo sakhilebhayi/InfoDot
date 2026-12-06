@@ -79,6 +79,37 @@ class LongListsLoadMoreTest extends TestCase
         $this->get(route('earn.pack', $pack))->assertOk()->assertDontSee('Pick another for me')->assertSee('See all the packs');
     }
 
+    public function test_the_earn_landing_counts_its_open_ways_and_opens_the_same_doors_as_the_packs_page(): void
+    {
+        PlatformFeature::query()->where('platform_key', 'infodot')->whereIn('key', ['idea_finder', 'business_packs'])->update(['state' => PlatformFeature::AVAILABLE]);
+        BusinessPack::query()->update(['status' => BusinessPack::PUBLISHED, 'published_at' => now()]);
+        $total = BusinessPack::published()->count();
+        $phone = BusinessPack::published()->where('starts_with', 'phone')->count();
+
+        $html = $this->get(route('earn'))->assertOk()
+            ->assertSee('to start earning without a business idea')
+            ->assertSee('Find one that fits me')
+            ->assertSee('data-yard-lucky', false)
+            ->assertSee('What do you have right now?')
+            ->assertSee('href="'.route('earn.packs', ['with' => 'phone']).'"', false)
+            ->assertSee('<b>'.$phone.'</b> '.($phone === 1 ? 'pack' : 'packs'), false)
+            ->assertSee('<b>'.$total.'</b> '.($total === 1 ? 'pack' : 'packs'), false)
+            ->assertSee('Find an idea that fits you')
+            ->assertSee('Pick a ready-made business')
+            ->assertSee('Nothing here promises income')
+            ->getContent();
+
+        // The headline counts exactly the ways that are open.
+        $ways = substr_count($html, 'class="ix-way"');
+        $this->assertGreaterThanOrEqual(2, $ways);
+        $this->assertStringContainsString($ways.' ways to start earning', $html);
+
+        // With packs closed there are no doors, no pick and one way fewer.
+        PlatformFeature::query()->where('platform_key', 'infodot')->where('key', 'business_packs')->update(['state' => PlatformFeature::DISABLED]);
+        $closed = $this->get(route('earn'))->assertOk()->assertDontSee('What do you have right now?')->assertDontSee('data-yard-lucky', false)->assertDontSee('Pick a ready-made business')->getContent();
+        $this->assertSame($ways - 1, substr_count($closed, 'class="ix-way"'));
+    }
+
     public function test_the_long_lists_are_marked_and_the_script_is_part_of_the_site(): void
     {
         foreach ([

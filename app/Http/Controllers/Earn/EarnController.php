@@ -33,12 +33,31 @@ class EarnController extends Controller
         $open = array_filter([EarnFeatures::IDEA_FINDER, EarnFeatures::PACKS, EarnFeatures::GIGS, 'sell_what_you_know', 'partners', 'copy_a_business', 'first_income_challenge'], fn (string $k) => $this->features->available($k));
         abort_if($open === [], 404);
         $user = $request->user();
+        $packsOpen = $this->features->available(EarnFeatures::PACKS);
 
         return view('earn.index', [
             'open' => array_values($open),
             'saved' => $user instanceof User ? IdeaFinderResult::where('user_id', $user->getKey())->orderByDesc('id')->get() : collect(),
-            'packs' => $this->features->available(EarnFeatures::PACKS) ? BusinessPack::published()->orderBy('title')->get() : collect(),
+            'packs' => $packsOpen ? BusinessPack::published()->orderBy('title')->get() : collect(),
+            'doors' => $packsOpen ? $this->doors() : null,
+            'lucky' => $packsOpen ? BusinessPack::published()->inRandomOrder()->first() : null,
         ]);
+    }
+
+    /**
+     * How many packs sit behind each "what do you have" door, counted over everything published, so a door never promises more than it opens.
+     *
+     * @return array<string, int>
+     */
+    private function doors(): array
+    {
+        $published = BusinessPack::published()->get(['starts_with', 'budget_cents']);
+        $doors = ['total' => $published->count(), 'nothing' => $published->where('budget_cents', 0)->count()];
+        foreach (array_keys(BusinessPack::STARTS_WITH) as $key) {
+            $doors[$key] = $published->where('starts_with', $key)->count();
+        }
+
+        return $doors;
     }
 
     // ---------------------------------------------------------------------------------------------------------------------------- idea finder
@@ -98,14 +117,7 @@ class EarnController extends Controller
             ->when($nothing, fn ($query) => $query->where('budget_cents', 0))
             ->orderBy('title')->get();
 
-        // How many packs sit behind each "what do you have" door, counted over everything published, so a door never promises more than it opens.
-        $published = BusinessPack::published()->get(['starts_with', 'budget_cents']);
-        $doors = ['total' => $published->count(), 'nothing' => $published->where('budget_cents', 0)->count()];
-        foreach (array_keys(BusinessPack::STARTS_WITH) as $key) {
-            $doors[$key] = $published->where('starts_with', $key)->count();
-        }
-
-        return view('earn.packs', ['packs' => $packs, 'q' => $q, 'with' => $with, 'nothing' => $nothing, 'doors' => $doors, 'lucky' => $packs->isEmpty() ? null : $packs->random()]);
+        return view('earn.packs', ['packs' => $packs, 'q' => $q, 'with' => $with, 'nothing' => $nothing, 'doors' => $this->doors(), 'lucky' => $packs->isEmpty() ? null : $packs->random()]);
     }
 
     public function pack(Request $request, BusinessPack $pack): View
