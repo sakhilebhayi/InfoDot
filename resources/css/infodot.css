@@ -14198,3 +14198,37 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (max-width: 420px) {
     .ix-packnext__go { grid-auto-flow: row; }
 }
+
+/* ---- The Earn landing: the same opening as the packs page, then every open way to earn as a tile ---- */
+.ix-ways__h { margin: 0; font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin: 0 0 32px; padding: 0; list-style: none; }
+/* An odd number of ways: the first one takes the whole row, so the last row is never half empty. */
+.ix-ways > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.ix-way { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: 1fr auto; height: 100%; border: 1px solid var(--ix-rule-strong); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); color: inherit; text-decoration: none; overflow: hidden; transition: transform var(--ix-dur-base) var(--ix-ease-out), border-color var(--ix-dur-base) var(--ix-ease), box-shadow var(--ix-dur-base) var(--ix-ease); }
+.ix-way:hover, .ix-way:focus-visible { transform: translateY(-4px); border-color: var(--ix-text); border-top-color: var(--area); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.55); }
+.ix-way:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-way .ix-way__icon.material-symbols-rounded { display: grid; place-items: center; width: 48px; height: 48px; margin: 18px 0 18px 16px; border-radius: var(--ix-radius); background: var(--area); color: var(--area-ink); font-size: 26px; transition: transform var(--ix-dur-slow) var(--ix-ease-out); }
+.ix-way:hover .ix-way__icon, .ix-way:focus-visible .ix-way__icon { transform: rotate(-8deg) scale(1.06); }
+.ix-way__body { padding: 18px 16px 18px 16px; min-width: 0; }
+.ix-way__body strong { display: block; margin: 0 0 6px; font-size: var(--dot-text-h3-size); line-height: 1.22; letter-spacing: -0.005em; text-wrap: balance; }
+.ix-way__body > span { display: block; max-width: 62ch; color: var(--ix-text-2); line-height: 1.5; }
+.ix-way__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; border-top: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); transition: background-color var(--ix-dur-base) var(--ix-ease), color var(--ix-dur-base) var(--ix-ease); }
+.ix-way__fact { color: var(--ix-text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ix-way__fact b { color: var(--ix-text); font-size: var(--dot-text-h4-size); }
+.ix-way__open { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-weight: 600; color: var(--ix-text); }
+.ix-way__open .material-symbols-rounded { font-size: 18px; transition: transform var(--ix-dur-base) var(--ix-ease-out); }
+.ix-way:hover .ix-way__foot, .ix-way:focus-visible .ix-way__foot { background: var(--ix-signal); color: var(--ix-signal-ink); }
+.ix-way:hover .ix-way__foot :is(.ix-way__fact, .ix-way__fact b, .ix-way__open), .ix-way:focus-visible .ix-way__foot :is(.ix-way__fact, .ix-way__fact b, .ix-way__open) { color: inherit; }
+.ix-way:hover .ix-way__open .material-symbols-rounded, .ix-way:focus-visible .ix-way__open .material-symbols-rounded { transform: translateX(4px); }
+.ix-ways__saved { margin-bottom: 24px; }
+.ix-ways__note { max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) {
+    .ix-way, .ix-way__icon, .ix-way__open .material-symbols-rounded { transition: none; }
+    .ix-way:hover, .ix-way:focus-visible, .ix-way:hover .ix-way__icon, .ix-way:focus-visible .ix-way__icon { transform: none; }
+}
+@media (max-width: 720px) {
+    .ix-ways { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
+    .ix-way { grid-template-columns: 54px minmax(0, 1fr); }
+    .ix-way .ix-way__icon.material-symbols-rounded { width: 40px; height: 40px; margin: 16px 0 16px 14px; font-size: 22px; }
+    .ix-way__body { padding: 14px 14px 14px 12px; }
+}
