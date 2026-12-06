@@ -7,6 +7,7 @@
     $sources = $view->sources();
     $tools = $pack->toolNames();
     $stepCount = count($steps);
+    $kitOpen = app(\App\Services\Earn\EarnFeatures::class)->available('starter_kits');
     $rail = array_values(array_filter([
         $stepCount ? ['route', 'The route'] : null,
         trim((string) $pack->who_buys) !== '' ? ['who', 'Who pays'] : null,
@@ -20,24 +21,26 @@
     ]));
 @endphp
 <x-app-layout :title="$pack->title">
-    <header class="ix-packhead">
-        <p class="ix-packhead__back"><a href="{{ route('earn.packs') }}">All business packs</a></p>
-        <h1 class="ix-h1">{{ $pack->title }}</h1>
-        <p class="ix-lede">{{ $pack->offer }}</p>
-        <dl class="ix-plates">
-            <div><dt>Starts with</dt><dd>{{ \App\Models\BusinessPack::STARTS_WITH[$pack->starts_with] ?? $pack->starts_with }}</dd></div>
-            <div><dt>Where</dt><dd>{{ \App\Models\BusinessPack::PLACES[$pack->place] ?? '' }}</dd></div>
-            <div><dt>To start</dt><dd>{{ $pack->budgetLabel() }}</dd></div>
-            <div><dt>Time</dt><dd>{{ $pack->hours_per_week }} hours a week</dd></div>
-            @if ($stepCount)<div><dt>Route</dt><dd>{{ $stepCount }} steps</dd></div>@endif
-            @if ($ratingCount >= 3)<div><dt>Rated</dt><dd>{{ $ratingAverage }} of 5 by {{ $ratingCount }}</dd></div>@endif
-        </dl>
-        <div class="ix-actions">
-            @if (app(\App\Services\Earn\EarnFeatures::class)->available('starter_kits'))<a class="ix-btn ix-btn--primary" href="{{ route('earn.kit', $pack) }}">Set up my starter kit</a>@endif
-            @if ($stepCount)<a class="ix-btn" href="#route">Start at step 1</a>@endif
-            @if ($gigsOpen)<a class="ix-btn" href="{{ route('gigs.index') }}">Look for paid gigs while you start</a>@endif
+    <header class="ix-yard ix-yard--pack">
+        <div class="ix-yard__say">
+            <p class="ix-yard__back"><a href="{{ route('earn.packs') }}"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>All business packs</a></p>
+            <h1 class="ix-yard__h">{{ $pack->title }}</h1>
+            <p class="ix-lede">{{ $pack->offer }}</p>
+        </div>
+        <div class="ix-yard__go">
+            @if ($stepCount)<a class="ix-btn ix-btn--primary" href="#route" data-head-next><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span><span data-head-next-label>Start at step 1</span></a>@endif
+            @if ($kitOpen)<a class="ix-btn" href="{{ route('earn.kit', $pack) }}"><span class="material-symbols-rounded" aria-hidden="true">folder_special</span>Set up my starter kit</a>@endif
+            @if ($gigsOpen)<a class="ix-btn" href="{{ route('gigs.index') }}"><span class="material-symbols-rounded" aria-hidden="true">payments</span>Look for paid gigs while you start</a>@endif
         </div>
     </header>
+    <dl class="ix-packfacts">
+        <div><dt>Starts with</dt><dd>{{ \App\Models\BusinessPack::STARTS_WITH[$pack->starts_with] ?? $pack->starts_with }}</dd></div>
+        <div><dt>Where</dt><dd>{{ \App\Models\BusinessPack::PLACES[$pack->place] ?? '' }}</dd></div>
+        <div @class(['is-free' => $pack->budget_cents === 0])><dt>Money to start</dt><dd>{{ $pack->budget_cents === 0 ? 'R0 extra' : $pack->budgetLabel() }}</dd></div>
+        <div><dt>Time</dt><dd><b>{{ $pack->hours_per_week }}</b> hours a week</dd></div>
+        @if ($stepCount)<div><dt>Route</dt><dd><b>{{ $stepCount }}</b> steps</dd></div>@endif
+        @if ($ratingCount >= 3)<div><dt>Rated</dt><dd><b>{{ $ratingAverage }}</b> of 5 by {{ $ratingCount }}</dd></div>@endif
+    </dl>
     @if (session('status'))<p class="ix-alert" role="status">{{ session('status') }}</p>@endif
     @if ($errors->any())<p class="ix-error" role="alert">{{ $errors->first() }}</p>@endif
 
@@ -47,6 +50,7 @@
                 <div class="ix-route__meter" data-meter>
                     <p class="ix-route__count"><b data-count>0</b> of {{ $stepCount }} steps done</p>
                     <div class="ix-route__bar" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="{{ $stepCount }}" aria-valuenow="0" data-bar><i></i></div>
+                    <p class="ix-route__cheer" data-cheer>Start with step 1.</p>
                     <a class="ix-btn ix-btn--sm" href="#route" data-next hidden>Go to step <span data-next-n>1</span></a>
                 </div>
             @endif
@@ -67,7 +71,7 @@
                     <ol class="ix-legs">
                         @foreach ($steps as $s)
                             <li class="ix-leg" id="step-{{ $s['n'] }}" data-step="{{ $s['n'] }}">
-                                <span class="ix-leg__no" aria-hidden="true">{{ str_pad((string) $s['n'], 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="ix-leg__no" aria-hidden="true"><span class="ix-leg__n">{{ str_pad((string) $s['n'], 2, '0', STR_PAD_LEFT) }}</span><span class="material-symbols-rounded">check</span></span>
                                 <div class="ix-leg__body">
                                     <h3 class="ix-leg__t"><span class="ix-sr">Step {{ $s['n'] }}: </span>{{ $s['title'] }}</h3>
                                     @foreach ($s['sentences'] as $i => $sentence)
@@ -229,4 +233,12 @@
             @endauth
         </div>
     </div>
+
+    <section class="ix-packnext" aria-labelledby="next-h">
+        <h2 class="ix-packnext__h" id="next-h">Not the one for you?</h2>
+        <div class="ix-packnext__go">
+            @if ($another)<a class="ix-btn" href="{{ route('earn.pack', $another) }}" data-yard-lucky><span class="material-symbols-rounded" aria-hidden="true">bolt</span>Pick another for me</a>@endif
+            <a class="ix-btn" href="{{ route('earn.packs') }}"><span class="material-symbols-rounded" aria-hidden="true">grid_view</span>See all the packs</a>
+        </div>
+    </section>
 </x-app-layout>

@@ -13550,16 +13550,6 @@ body[data-area="home"] .ix-btn--primary:hover,
 
 /* R-76 Earn, business pack redesign: a pack is a route you walk. Head with fact plates, a rail that keeps count, numbered legs with
    a tick for "you are done when", then short labelled chapters instead of one long ledger. Reads fine without the script. */
-.ix-packhead { max-width: 72ch; margin: 0 0 28px; }
-.ix-packhead__back { margin: 0 0 8px; font-size: var(--dot-text-body-sm-size); }
-.ix-packhead__back a { color: var(--ix-text-2); }
-.ix-packhead .ix-h1 { margin: 0 0 8px; text-wrap: balance; }
-.ix-packhead .ix-lede { margin: 0 0 20px; max-width: 62ch; }
-.ix-plates { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; }
-.ix-plates > div { min-width: 112px; padding: 8px 14px 9px; border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius); background: var(--ix-panel); }
-.ix-plates dt { margin: 0; color: var(--ix-text-3); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.ix-plates dd { margin: 2px 0 0; font-size: var(--dot-text-body-size); font-weight: 600; color: var(--ix-text); }
-
 .ix-route { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 28px; }
 .ix-route__rail { min-width: 0; }
 @media (min-width: 960px) {
@@ -13604,7 +13594,10 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-leg__donetext { color: var(--ix-text); line-height: 1.5; }
 .ix-leg__donetext b { display: block; color: var(--ix-ok); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .ix-leg.is-done { opacity: 0.66; }
+.ix-leg__no .material-symbols-rounded { display: none; font-size: 24px; font-weight: 700; }
 .ix-leg.is-done .ix-leg__no { background: var(--ix-ok); color: #fff; }
+.ix-leg.is-done .ix-leg__n { display: none; }
+.ix-leg.is-done .ix-leg__no .material-symbols-rounded { display: block; }
 .ix-leg.is-done .ix-leg__t { text-decoration: line-through; text-decoration-thickness: 1px; }
 .ix-route__finish { display: none; align-items: center; gap: 14px; margin: 8px 0 0; padding: 14px 16px; border: 1px solid var(--ix-ok); border-radius: var(--ix-radius); background: var(--ix-ok-wash); }
 .ix-route.is-complete .ix-route__finish { display: flex; }
@@ -14164,4 +14157,44 @@ body[data-area="home"] .ix-btn--primary:hover,
 }
 @media (max-width: 420px) {
     .ix-yard__go { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- The pack page: the same opening as the packs page, a strip of facts, and ticks that feel like progress ---- */
+.ix-yard--pack { align-items: end; margin-bottom: 24px; }
+.ix-yard--pack .ix-yard__h { max-width: 22ch; font-size: var(--dot-text-h1-size); }
+.ix-yard__back { margin: 0 0 12px; font-size: var(--dot-text-body-sm-size); }
+.ix-yard__back a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: var(--ix-text-2); text-decoration: none; }
+.ix-yard__back a:hover { color: var(--ix-text); text-decoration: underline; }
+.ix-yard__back .material-symbols-rounded { font-size: 18px; transition: transform var(--ix-dur-base) var(--ix-ease-out); }
+.ix-yard__back a:hover .material-symbols-rounded { transform: translateX(-3px); }
+@media (min-width: 960px) {
+    .ix-yard--pack .ix-yard__h { font-size: var(--dot-text-display-size); }
+}
+
+.ix-packfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; margin: 0 0 36px; padding: 0; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-rule); overflow: hidden; }
+.ix-packfacts > div { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px 16px 16px; background: var(--ix-panel); }
+.ix-packfacts dt { margin: 0; color: var(--ix-text-3, var(--ix-text-2)); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ix-packfacts dd { margin: 0; font-size: var(--dot-text-body-lg-size); font-weight: 600; line-height: 1.3; color: var(--ix-text); }
+.ix-packfacts dd b { font-size: var(--dot-text-h3-size); font-variant-numeric: tabular-nums; }
+.ix-packfacts .is-free dd { color: var(--ix-ok); }
+
+.ix-route__cheer { margin: 0; font-size: var(--dot-text-body-sm-size); font-weight: 600; color: var(--ix-text); }
+.ix-route.is-complete .ix-route__cheer { color: var(--ix-ok); }
+
+.ix-packnext { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 32px; margin: 12px 0 28px; padding: 20px; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-packnext__h { margin: 0; font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-packnext__go { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.ix-packnext__go .ix-btn { justify-content: center; height: 44px; padding: 0 16px; white-space: nowrap; }
+
+@keyframes ix-tick-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+    .ix-leg.is-fresh .ix-leg__no, .ix-leg.is-fresh .ix-leg__tick { animation: ix-tick-pop var(--ix-dur-slow) var(--ix-ease-out); }
+}
+@media (max-width: 720px) {
+    .ix-packfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 28px; }
+    .ix-packfacts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .ix-packnext { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+    .ix-packnext__go { grid-auto-flow: row; }
 }
