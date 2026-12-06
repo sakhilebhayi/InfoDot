@@ -18,6 +18,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class BusinessPack extends Model
 {
+    /** The idea finder's highest budget answer, in cents. A pack above it shows "More than" instead of a figure. */
+    public const TOP_BUDGET_BAND_CENTS = 200000;
+
     public const IN_REVIEW = 'in_review';
 
     public const PUBLISHED = 'published';
@@ -86,7 +89,27 @@ class BusinessPack extends Model
 
     public function costToStart(): string
     {
+        if ($this->needsMoreThanTheTopBand()) {
+            return 'More than '.Gig::money(self::TOP_BUDGET_BAND_CENTS).' to start: read what you need before you begin';
+        }
+
         return $this->budget_cents === 0 ? 'Nothing to start, beyond what you already have' : 'About '.Gig::money($this->budget_cents).' to start';
+    }
+
+    /** A pack whose real start cost is above the idea finder's highest band (a vehicle, a licence, a fitted kitchen): no figure is promised. */
+    public function needsMoreThanTheTopBand(): bool
+    {
+        return $this->budget_cents > self::TOP_BUDGET_BAND_CENTS;
+    }
+
+    /** The short label on a card and the pack's facts. */
+    public function budgetLabel(): string
+    {
+        if ($this->needsMoreThanTheTopBand()) {
+            return 'More than '.Gig::money(self::TOP_BUDGET_BAND_CENTS);
+        }
+
+        return $this->budget_cents === 0 ? 'R0 extra' : 'About '.Gig::money($this->budget_cents);
     }
 
     /** The Dot platforms in this pack's kit, as their catalogue names. */
