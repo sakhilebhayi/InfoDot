@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Earn;
 
 use App\Http\Controllers\Controller;
 use App\Models\BusinessModel;
+use App\Models\BusinessPack;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Earn\BusinessModels;
@@ -25,7 +26,11 @@ class CopyAndChallengeController extends Controller
     {
         $this->features->abortUnless('copy_a_business');
 
-        return view('earn.models', ['models' => BusinessModel::with('team:id,uuid,name')->where('status', 'published')->withCount('copies')->orderByDesc('published_at')->get()]);
+        $models = BusinessModel::with('team:id,uuid,name')->where('status', 'published')->withCount('copies')->orderByDesc('published_at')->get();
+        // While no business has shared, the page offers the reviewed packs instead of nothing (and only while packs are open).
+        $packs = $models->isEmpty() && $this->features->available(EarnFeatures::PACKS) ? BusinessPack::published()->orderBy('title')->get() : collect();
+
+        return view('earn.models', ['models' => $models, 'packs' => $packs]);
     }
 
     public function model(Request $request, BusinessModel $model): View

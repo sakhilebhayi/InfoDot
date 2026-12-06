@@ -3,6 +3,7 @@
 namespace Tests\Feature\Earn;
 
 use App\Models\BusinessModel;
+use App\Models\BusinessPack;
 use App\Models\BusinessVerification;
 use App\Models\ChallengeEnrolment;
 use App\Models\PlatformFeature;
@@ -43,6 +44,30 @@ class CopyAndChallengeTest extends TestCase
         return ['headline' => 'A home bakery selling to two school tuck shops', 'what_they_sell' => 'Vetkoek, muffins and scones to two tuck shops, five days a week.',
             'startup_costs' => 'About R1 800: a second-hand oven tray set, flour and oil for the first week.', 'where_they_buy' => 'A wholesaler in town, paid in cash weekly.',
             'first_month' => 'About R3 200 in sales and R1 900 in costs, as we counted it.', 'lessons' => 'Ask for payment weekly, not monthly.', 'consent' => '1'];
+    }
+
+    public function test_the_empty_page_offers_the_reviewed_packs_until_a_business_shares(): void
+    {
+        // Packs closed: the page says only that nothing has been shared.
+        $this->get(route('earn.models'))->assertOk()->assertSee('No business has shared its model yet.')->assertDontSee('Businesses you can start now');
+
+        PlatformFeature::query()->where('platform_key', 'infodot')->where('key', 'business_packs')->update(['state' => PlatformFeature::AVAILABLE]);
+        $pack = BusinessPack::query()->orderBy('id')->firstOrFail();
+        $pack->forceFill(['status' => BusinessPack::PUBLISHED, 'published_at' => now()])->save();
+
+        $this->get(route('earn.models'))->assertOk()
+            ->assertSee('Businesses you can start now')
+            ->assertSee($pack->title)
+            ->assertSee('not a business\'s own story', false)
+            ->assertSee(route('earn.pack', $pack), false);
+
+        // Once a real business has shared, its story is the page and the packs step aside.
+        $this->verify();
+        $this->actingAs($this->owner)->post(route('earn.share.submit', $this->team), $this->words())->assertRedirect();
+        BusinessModel::firstOrFail()->forceFill(['status' => 'published', 'published_at' => now()])->save();
+        auth()->guard('web')->logout();
+
+        $this->get(route('earn.models'))->assertOk()->assertSee('A home bakery')->assertDontSee('Businesses you can start now');
     }
 
     public function test_only_a_verified_business_owner_can_share_and_it_waits_for_review(): void

@@ -7,6 +7,17 @@
     </div>
     @if ($models->isEmpty())
         <p>No business has shared its model yet. Businesses publish them when they choose to.</p>
+        {{-- Until a business shares, the visitor is not left with nothing: the reviewed packs are businesses they can start today. They are
+             guides InfoDot wrote and checked, and are never presented as a business's own story. --}}
+        @if ($packs->isNotEmpty())
+            <h2 class="ix-earn__now">Businesses you can start now</h2>
+            <p class="ix-lede ix-earn__nowlede">While you wait for the first one, here {{ $packs->count() === 1 ? 'is a reviewed guide' : 'are '.$packs->count().' reviewed guides' }} to a small business. These are guides written and checked by InfoDot, not a business's own story. Each has what to charge, a script for your first customer and the legal basics.</p>
+            <ol class="ix-plategrid" role="list">
+                @foreach ($packs as $pack)
+                    @include('earn.partials.pack-card', ['pack' => $pack])
+                @endforeach
+            </ol>
+        @endif
     @else
         <ol class="ix-earn__packs" role="list">
             @foreach ($models as $m)
