@@ -49,8 +49,15 @@ function setUp(list) {
 
     button.addEventListener('click', () => {
         const first = rows[shown];
+        const from = shown;
         shown = Math.min(rows.length, shown + step);
         paint();
+
+        // The new rows rise into place a little apart (the stylesheet leaves them still for reduced motion).
+        rows.slice(from, shown).forEach((row, i) => {
+            row.style.setProperty('--ix-more-i', i);
+            row.classList.add('ix-more-new');
+        });
 
         // Keyboard and screen reader users continue from the first new row, not from a button that has moved or gone.
         const target = first?.querySelector('a, button, [tabindex]') || first;
