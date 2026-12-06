@@ -28,5 +28,7 @@ return [
         'business:verifications',
         'support:retry-mail',
         'journey:mail',
+        // R-81, owner decision 2: delivery of people and company changes to the platforms. Access that was withdrawn must reach them.
+        'connect:flush-events',
     ],
 ];
