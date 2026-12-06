@@ -14094,7 +14094,7 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-yard__go { display: grid; gap: 10px; min-width: 15rem; }
 .ix-yard__go .ix-btn { justify-content: flex-start; height: 48px; padding: 0 16px; font-size: var(--dot-text-body-size); }
 .ix-yard__go .ix-btn .material-symbols-rounded { font-size: 22px; }
-[data-yard-lucky] .material-symbols-rounded { transition: transform 320ms var(--ix-ease-out); }
+[data-yard-lucky] .material-symbols-rounded { transition: transform var(--ix-dur-slow) var(--ix-ease-out); }
 [data-yard-lucky]:hover .material-symbols-rounded, [data-yard-lucky]:focus-visible .material-symbols-rounded { transform: scale(1.25) rotate(-12deg); }
 
 .ix-yardfind { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: end; gap: 20px 32px; margin: 0 0 28px; padding: 20px; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
@@ -14145,7 +14145,7 @@ body[data-area="home"] .ix-btn--primary:hover,
 
 /* Rows that "Load more" has just brought in rise into place, a little apart. */
 @media (prefers-reduced-motion: no-preference) {
-    .ix-more-new { animation: ix-more-rise 420ms var(--ix-ease-out) both; animation-delay: calc(var(--ix-more-i, 0) * 28ms); }
+    .ix-more-new { animation: ix-more-rise var(--ix-dur-scene) var(--ix-ease-out) both; animation-delay: calc(var(--ix-more-i, 0) * 28ms); }
     @keyframes ix-more-rise { from { opacity: 0; transform: translateY(14px); } }
 }
 @media (prefers-reduced-motion: reduce) {
