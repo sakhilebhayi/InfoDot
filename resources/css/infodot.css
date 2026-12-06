@@ -14087,3 +14087,13 @@ body[data-area="home"] .ix-btn--primary:hover,
 /* Copy a business that works, while no business has shared: the reviewed packs under their own heading. */
 .ix-earn__now { margin: 40px 0 8px; font-size: var(--dot-text-h2-size, 1.5rem); line-height: 1.25; font-weight: 700; }
 .ix-earn__nowlede { max-width: 64ch; margin: 0 0 24px; }
+
+/* Long lists show a screenful at a time (resources/js/load-more.js). Rows past it are in the page but held back. */
+.ix-more-held { display: none !important; }
+.ix-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 20px 0 32px; padding-top: 16px; border-top: 1px solid var(--ix-rule); }
+.ix-more__status { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.ix-more__btn { min-width: 11rem; }
+@media (max-width: 560px) {
+    .ix-more { flex-direction: column; align-items: stretch; }
+    .ix-more__status { text-align: center; }
+}

@@ -33,7 +33,7 @@
         <p>{{ ($q !== '' || $with !== '' || $nothing) ? 'No pack matches that. Try fewer filters.' : 'No packs are published yet.' }} @if ($q !== '' || $with !== '' || $nothing)<a href="{{ route('earn.packs') }}">Show all packs</a>@endif</p>
     @else
         <p class="ix-hint" role="status">{{ $packs->count() }} {{ \Illuminate\Support\Str::plural('pack', $packs->count()) }}</p>
-        <ol class="ix-plategrid" role="list">
+        <ol class="ix-plategrid" role="list" data-load-more="24" data-load-more-noun="packs">
             @foreach ($packs as $pack)
                 @include('earn.partials.pack-card', ['pack' => $pack])
             @endforeach

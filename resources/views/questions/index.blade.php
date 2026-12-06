@@ -40,7 +40,7 @@
                     </label>
                 </div>
 
-                <ul class="ix-qlist">
+                <ul class="ix-qlist" data-load-more="20" data-load-more-noun="questions">
                     @foreach ($waiting->concat($solved) as $question)
                         @php($isSolved = (int) $question->status === 1)
                         @php($replies = $question->comments_count + $question->answers_count)

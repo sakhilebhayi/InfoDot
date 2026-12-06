@@ -37,7 +37,7 @@
                 </label>
             </div>
 
-            <ul class="ix-library">
+            <ul class="ix-library" data-load-more="20" data-load-more-noun="solutions">
                 @foreach ($solutions as $solution)
                     @php($m = $mins($solution))
                     <li class="ix-sol"
