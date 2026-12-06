@@ -27,7 +27,7 @@
         <dl class="ix-plates">
             <div><dt>Starts with</dt><dd>{{ \App\Models\BusinessPack::STARTS_WITH[$pack->starts_with] ?? $pack->starts_with }}</dd></div>
             <div><dt>Where</dt><dd>{{ \App\Models\BusinessPack::PLACES[$pack->place] ?? '' }}</dd></div>
-            <div><dt>To start</dt><dd>{{ $pack->budget_cents === 0 ? 'R0 extra' : 'About '.\App\Models\Gig::money($pack->budget_cents) }}</dd></div>
+            <div><dt>To start</dt><dd>{{ $pack->budgetLabel() }}</dd></div>
             <div><dt>Time</dt><dd>{{ $pack->hours_per_week }} hours a week</dd></div>
             @if ($stepCount)<div><dt>Route</dt><dd>{{ $stepCount }} steps</dd></div>@endif
             @if ($ratingCount >= 3)<div><dt>Rated</dt><dd>{{ $ratingAverage }} of 5 by {{ $ratingCount }}</dd></div>@endif
