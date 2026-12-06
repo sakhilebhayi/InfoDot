@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CompanyPlatformsController;
+use App\Http\Controllers\Api\Connect\RegistryController;
 use App\Http\Controllers\Api\EcosystemRedeemController;
 use App\Http\Controllers\Api\FinancePlatformPlansController;
 use App\Http\Controllers\Api\GigEscrowEventsController;
@@ -31,6 +32,13 @@ Route::get('/ecosystem/companies/{uuid}/platforms', CompanyPlatformsController::
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:platform-companies')
     ->name('api.ecosystem.companies.platforms');
+
+// R-81 Dot Connect: the one list of Dot platforms, read by the platforms themselves (their own secret, named in X-Dot-Platform). Answers
+// 404 until CONNECT_ENABLED=true. Its own limiter per calling platform, for the same reason as the platforms read above.
+Route::get('/connect/v1/registry', RegistryController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-registry')
+    ->name('api.connect.registry');
 
 // A platform registers (and removes) pointers to the objects it owns. Authenticated by that
 // platform's secret. See ResourceRegistryController.
