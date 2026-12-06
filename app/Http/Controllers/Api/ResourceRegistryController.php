@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Resource;
 use App\Models\Team;
 use App\Support\Input;
+use App\Support\PlatformSecret;
 use App\Support\Reference;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -77,10 +78,13 @@ class ResourceRegistryController extends Controller
     private function platform(Request $request): ?string
     {
         $platform = Input::text($request->input('platform', $request->query('platform', '')));
-        $secret = (string) config('ecosystem.service_secrets.'.$platform, '');
-        $bearer = (string) $request->bearerToken();
+        // The same check as code redemption and the platforms read: the current secret or its replacement during a
+        // rotation, and only for a platform that is registered and switched on.
+        if ($platform === '' || strlen($platform) > 40 || ! PlatformSecret::proves($request, $platform) || ! PlatformSecret::live($platform)) {
+            return null;
+        }
 
-        return $secret !== '' && $bearer !== '' && hash_equals($secret, $bearer) ? $platform : null;
+        return $platform;
     }
 
     private function refuse(int $status, ?string $platform = null, string $reason = 'service secret missing or wrong'): JsonResponse

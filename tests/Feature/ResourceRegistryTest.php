@@ -223,4 +223,23 @@ class ResourceRegistryTest extends TestCase
         $this->actingAs($outsider);
         $this->assertNull(Reference::resolve($text), 'a person outside the company cannot resolve it');
     }
+
+    public function test_the_replacement_secret_is_accepted_during_a_rotation(): void
+    {
+        config(['ecosystem.service_secrets_next' => ['files' => 'files-next-secret-for-tests']]);
+
+        $this->register([], 'files-next-secret-for-tests')->assertCreated();
+        $this->register()->assertCreated();
+        $this->register([], 'neither-secret')->assertStatus(401);
+    }
+
+    public function test_a_platform_that_is_switched_off_cannot_register_or_remove(): void
+    {
+        config(['ecosystem.platforms.files.active' => false]);
+
+        $this->register()->assertStatus(401);
+        $this->withHeaders(['Authorization' => 'Bearer '.self::SECRET])
+            ->deleteJson('/api/ecosystem/resources/'.Str::uuid().'?platform=files')->assertStatus(401);
+        $this->assertSame(0, Resource::count());
+    }
 }
