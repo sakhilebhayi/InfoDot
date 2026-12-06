@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\BusinessPack;
 use App\Models\PlatformFeature;
+use App\Services\Earn\IdeaFinder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -108,6 +109,37 @@ class LongListsLoadMoreTest extends TestCase
         PlatformFeature::query()->where('platform_key', 'infodot')->where('key', 'business_packs')->update(['state' => PlatformFeature::DISABLED]);
         $closed = $this->get(route('earn'))->assertOk()->assertDontSee('What do you have right now?')->assertDontSee('data-yard-lucky', false)->assertDontSee('Pick a ready-made business')->getContent();
         $this->assertSame($ways - 1, substr_count($closed, 'class="ix-way"'));
+    }
+
+    public function test_the_idea_finder_counts_what_fits_with_the_same_facts_the_match_uses(): void
+    {
+        PlatformFeature::query()->where('platform_key', 'infodot')->whereIn('key', ['idea_finder', 'business_packs'])->update(['state' => PlatformFeature::AVAILABLE]);
+        BusinessPack::query()->update(['status' => BusinessPack::PUBLISHED, 'published_at' => now()]);
+        $finder = app(IdeaFinder::class);
+        $facts = $finder->facts();
+        $this->assertCount(BusinessPack::published()->count(), $facts);
+
+        $this->get(route('earn.finder'))->assertOk()
+            ->assertSee('6 questions, then the businesses that fit you')
+            ->assertSee('data-finder', false)
+            ->assertSee('data-fit', false)
+            ->assertSee('class="ix-chip"', false)
+            ->assertSee('Choose at least one thing you are good at.')
+            ->assertSee('Show me ideas');
+
+        // The page's rules (resources/js/finder.js), applied here to the same facts, find a match wherever the server does.
+        $answers = ['skills' => ['design', 'writing'], 'enjoys' => ['creative'], 'hours' => '6', 'budget' => '0', 'device' => 'phone', 'place' => 'both'];
+        $fits = count(array_filter($facts, fn (array $p) => ! ($p['w'] === 'laptop' && $answers['device'] === 'phone') && $p['b'] <= (int) $answers['budget'] * 100
+            && (array_intersect($p['s'], $answers['skills']) !== [] || array_intersect($p['e'], $answers['enjoys']) !== [])));
+        $matches = $finder->match($answers);
+        $this->assertSame(min(5, $fits), $matches->count());
+
+        $script = (string) file_get_contents(resource_path('js/finder.js'));
+        $this->assertStringContainsString("p.w === 'laptop' && device === 'phone'", $script);
+        $this->assertStringContainsString('p.b > budget', $script);
+        $this->assertStringNotContainsString('fetch(', $script, 'no answer leaves the page before the form is sent');
+
+        $this->post(route('earn.find'), $answers)->assertOk()->assertSee('Best fit')->assertSee('Open the route')->assertSee('Open the best fit')->assertSee('not promises');
     }
 
     public function test_the_long_lists_are_marked_and_the_script_is_part_of_the_site(): void

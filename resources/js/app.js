@@ -108,3 +108,5 @@ document.addEventListener('click', (event) => {
 
 // A business pack's route (ticks and the rail) is only needed on the pack page.
 if (document.querySelector('[data-route]')) import('./pack');
+// The idea finder's running count is only needed on its own page.
+if (document.querySelector('[data-finder]')) import('./finder');
