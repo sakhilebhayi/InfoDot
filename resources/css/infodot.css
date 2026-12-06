@@ -13918,14 +13918,15 @@ body[data-area="home"] .ix-btn--primary:hover,
 .hq__actions .ix-btn.ix-btn--primary:hover { background: #f1b72a; }
 .hq .ix-btn:focus-visible, .hq__dot:focus-visible, .hq__pause:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-.hq__ctl { position: absolute; z-index: 2; left: max(24px, calc((100vw - 1232px) / 2)); bottom: 32px; display: flex; align-items: center; gap: 6px; }
+/* The controls stay inside the copy column however many questions there are: the dots share what is left after the pause button. */
+.hq__ctl { position: absolute; z-index: 2; left: max(24px, calc((100vw - 1232px) / 2)); right: 32px; bottom: 32px; display: flex; align-items: center; gap: 6px; }
 .hq__ctl[hidden] { display: none; }
 .hq__pause { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 6px; padding: 0; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
 .hq__pause:hover { background: #2b3439; }
 .hq__ico--play, .hq__pause[aria-pressed="true"] .hq__ico--pause { display: none; }
 .hq__pause[aria-pressed="true"] .hq__ico--play { display: block; }
 /* Each question has a bar; the current one fills while its turn runs (set by the script as --hq-fill). */
-.hq__dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.hq__dot { position: relative; flex: 0 1 32px; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .hq__dot::before, .hq__dot::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; }
 .hq__dot::before { background: rgb(255 255 255 / 0.3); }
 .hq__dot::after { background: var(--ix-stencil); transform: scaleX(0); transform-origin: left center; }
@@ -13944,8 +13945,10 @@ body[data-area="home"] .ix-btn--primary:hover,
     .hq__what { margin-top: 20px; padding-top: 16px; }
     .hq__actions { margin-top: 20px; }
     .hq__actions .ix-btn { flex: 1 1 100%; justify-content: center; }
-    .hq__ctl { position: static; margin: 20px 0 0 -4px; }
-    .hq__dot { flex: 1 1 0; min-width: 0; width: auto; }
+    /* On a phone the pause button takes its own line and the dots sit nine to a row, so each is wide enough to press. */
+    .hq__ctl { position: static; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0; margin: 16px 0 0; }
+    .hq__pause { grid-column: 1 / -1; }
+    .hq__dot { height: 36px; }
     .hq__dot::before, .hq__dot::after { left: 2px; right: 2px; }
     .hq__answer { padding: 40px 20px 32px; }
     .hq__answer-name img { height: 36px; }
@@ -13981,7 +13984,8 @@ body[data-area="home"] .ix-btn--primary:hover,
 .hs-solve__head h2 { margin: 0 0 40px; max-width: 20ch; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
 .hs-solve__list { margin: 0; padding: 0; list-style: none; }
 .hs-solve__group { margin: 0 0 16px; color: var(--ix-text-2); font-weight: 600; font-size: var(--dot-text-h3-size); line-height: 1.3; }
-.hs-solve__list + .hs-solve__group { margin-top: 56px; }
+.hs-solve__list + .hs-solve__group, .hs-solve__note + .hs-solve__group { margin-top: 56px; }
+.hs-solve__note { max-width: 64ch; margin: 20px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-small-size, 0.9rem); line-height: 1.5; }
 .hs-solve__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 64px; padding: 32px 0 44px; border-top: 3px solid var(--tone); }
 .hs-solve__want { margin: 0; font-weight: 600; font-size: var(--dot-text-h2-size); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
 .hs-solve__does { display: grid; gap: 12px; justify-items: start; max-width: 62ch; }

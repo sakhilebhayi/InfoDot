@@ -6,6 +6,7 @@
     $shown = fn (string $key) => \App\Support\BusinessTools::shown($key);
     $logo = fn (string $key) => \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$key.'.png');
     $ideaFinder = \App\Support\BusinessTools::featureAvailable('idea_finder');
+    $earn = fn (string $key) => \App\Support\BusinessTools::featureAvailable($key);
     // R-73: the journey (Start, Manage, Connect, Grow), from the same verified data as the Business Tools page.
     $journey = \App\Support\BusinessTools::journey();
     $first = auth()->check() ? \Illuminate\Support\Str::of(auth()->user()->name)->before(' ')->toString() : null;
@@ -104,7 +105,7 @@
         <ol class="hs-solve__list" role="list" aria-labelledby="solve-way">
             @if ($shown('finance'))
                 <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
-                    <p class="hs-solve__want">Still chasing people to pay you?</p>
+                    <p class="hs-solve__want">Rent is due Friday. Why has the client who owes you gone quiet?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('finance') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Finance</h3>
                         <p>Send quotes and invoices from one place. Dot.Finance shows which invoices are outstanding and which are overdue, so you know who to follow up with.</p>
@@ -113,15 +114,65 @@
                 </li>
             @endif
             <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
-                <p class="hs-solve__want">Where is the next customer coming from?</p>
+                <p class="hs-solve__want">Three days, no customers. How long can you keep the doors open?</p>
                 <div class="hs-solve__does">
                     <h3>Bookings and your page's insights</h3>
                     <p>Publish your appointment types and opening hours, and customers book a time straight from your business page. Its insights show the page's views, the searches that found you and the enquiries that followed. @if ($shown('pulse')) Dot.Pulse introduces businesses whose needs match what you offer. @endif</p>
                     <a class="hp-textlink" href="{{ route('businesses.index') }}">See how businesses are listed</a>
                 </div>
             </li>
+            @if ($shown('engage'))
+                <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
+                    <p class="hs-solve__want">You shook hands and did the job. Now they say they never agreed?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('engage') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Engage</h3>
+                        <p>Write the agreement up, send it to the other side and have everyone sign it in Dot.Engage. Each signed document carries a seal that anyone can check on a public verification page, so there is one version of what was agreed.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-engage">More about Dot.Engage</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('pulse'))
+                <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
+                    <p class="hs-solve__want">Your supplier let you down. Now your customer thinks it was you?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('pulse') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Pulse</h3>
+                        <p>Post what you need and what you offer. Dot.Pulse introduces the businesses that fit and shows why they were matched, and you can ask for a quote in the same conversation.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-pulse">More about Dot.Pulse</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('forms'))
+                <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
+                    <p class="hs-solve__want">They paid the deposit two weeks ago. Where is their order?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('forms') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Forms</h3>
+                        <p>Build an order or request form and share its link. Every response lands on a desk where it is given a status and a person to handle it, so you can see which ones are still waiting.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-forms">More about Dot.Forms</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('hr'))
+                <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
+                    <p class="hs-solve__want">Doors open at 8. It's 7:40 and you're the only one here?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('hr') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.HR</h3>
+                        <p>Staff ask for leave in Dot.HR and you approve or decline it there. The schedule shows who is on which shift, so you can see a gap before the day arrives.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-hr">More about Dot.HR</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('design'))
+                <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
+                    <p class="hs-solve__want">You paid for a poster. The event is tomorrow. Where is it?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('design') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Design</h3>
+                        <p>Start from a template, choose the format and export it. A brand kit keeps your colours, fonts and logo the same on everything you make.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-design">More about Dot.Design</a>
+                    </div>
+                </li>
+            @endif
             <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
-                <p class="hs-solve__want">Tired of working it all out alone?</p>
+                <p class="hs-solve__want">2am, wide awake, doing the sums again. Who do you talk to?</p>
                 <div class="hs-solve__does">
                     <h3>Ask people who have done it</h3>
                     <p>Describe what you are stuck on in plain words and hear from people who have been there. The answer that solved it is marked, so the next person sees it first.</p>
@@ -130,7 +181,7 @@
             </li>
             @if ($shown('tasks'))
                 <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
-                    <p class="hs-solve__want">Is the whole business still in your head?</p>
+                    <p class="hs-solve__want">When did you last take a day off without the phone ringing?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('tasks') }}" alt="" width="60" height="40" loading="lazy" decoding="async">{{ 'Dot.Tasks' }} @if ($shown('files')) and <img src="{{ $logo('files') }}" alt="" width="60" height="40" loading="lazy" decoding="async">{{ 'Dot.Files' }} @endif</h3>
                         <p>Put the work on a board with an assignee, a priority and a due date, so it carries on when you are not there. @if ($shown('files')) Keep the company's files in Dot.Files, where the current version can be found and earlier ones are kept. @endif</p>
@@ -139,6 +190,43 @@
                 </li>
             @endif
         </ol>
+
+        @if ($earn('idea_finder') || $earn('sell_what_you_know') || $earn('first_income_challenge'))
+            <p class="hs-solve__group" id="solve-earn" data-reveal>If you need a way to earn</p>
+            <ol class="hs-solve__list" role="list" aria-labelledby="solve-earn">
+                @if ($earn('idea_finder'))
+                    <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
+                        <p class="hs-solve__want">The salary runs out before the month does. What could you start?</p>
+                        <div class="hs-solve__does">
+                            <h3>The idea finder</h3>
+                            <p>Answer six questions about your skills, your time and your budget, and see the small businesses that fit you. You do not need an account to try it. @if ($earn('business_packs')) Each idea opens a reviewed guide with what to charge, a script for your first customer and the legal and tax basics. @endif</p>
+                            <a class="hp-textlink" href="{{ route('earn.finder') }}">Find an idea that fits you</a>
+                        </div>
+                    </li>
+                @endif
+                @if ($earn('sell_what_you_know'))
+                    <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
+                        <p class="hs-solve__want">Everyone calls you for advice. When did anyone pay for it?</p>
+                        <div class="hs-solve__does">
+                            <h3>Sell what you know</h3>
+                            <p>The answers you give here show what you know. Turn them into seminars and lessons, one step at a time.</p>
+                            <a class="hp-textlink" href="{{ route('earn.sell') }}">See how selling what you know works</a>
+                        </div>
+                    </li>
+                @endif
+                @if ($earn('first_income_challenge'))
+                    <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
+                        <p class="hs-solve__want">You've said 'one day' for years. When is day one?</p>
+                        <div class="hs-solve__does">
+                            <h3>The 30-day challenge</h3>
+                            <p>One small task a day, from choosing an idea to looking for your first paid job. @if ($earn('copy_a_business')) If you would sooner follow someone, read how verified businesses started and begin the same where you live. @endif</p>
+                            <a class="hp-textlink" href="{{ route('earn') }}">See the ways to earn</a>
+                        </div>
+                    </li>
+                @endif
+            </ol>
+            <p class="hs-solve__note" data-reveal>Taking part is free. What you earn depends on the work you do, and nothing here promises income.</p>
+        @endif
 
         <p class="hs-solve__group" id="solve-for" data-reveal>The things it's all for</p>
         <ol class="hs-solve__list" role="list" aria-labelledby="solve-for">

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\HomepageEventController;
+use App\Models\PlatformFeature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -27,19 +28,46 @@ class HomepageStoryTest extends TestCase
 
         $this->assertSame(1, substr_count($html, '<h1'), 'one main heading');
         $this->assertMatchesRegularExpression('#<h1[^>]*>How\'s business going\? <span[^>]*>Really\.</span></h1>#', $html);
-        // Owner, 2026-12-06: four frustrations sit between the opening question and the four about what it is all for.
-        $this->assertSame(9, substr_count($html, 'data-hq-slide '));
+        // Owner, 2026-12-06: nine frustrations sit between the opening question and the four about what it is all for.
+        $this->assertSame(14, substr_count($html, 'data-hq-slide '));
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
-        foreach (['Still chasing people to pay you?', 'Where is the next customer coming from?', 'Tired of working it all out alone?', 'Is the whole business still in your head?'] as $frustration) {
+        foreach (['Rent is due Friday. Why has the client who owes you gone quiet?', 'Three days, no customers. How long can you keep the doors open?', 'You shook hands and did the job. Now they say they never agreed?', 'Your supplier let you down. Now your customer thinks it was you?', 'They paid the deposit two weeks ago. Where is their order?', "Doors open at 8. It's 7:40 and you're the only one here?", 'You paid for a poster. The event is tomorrow. Where is it?', '2am, wide awake, doing the sums again. Who do you talk to?', 'When did you last take a day off without the phone ringing?'] as $frustration) {
             $this->assertGreaterThanOrEqual(2, substr_count($text, $frustration), 'asked in the hero and answered in the story: '.$frustration);
         }
-        $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'Still chasing people to pay you?'));
+        $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'Rent is due Friday. Why has the client who owes you gone quiet?'));
         foreach (['Who are you building this for?', 'Remember the day you decided to start?', 'Who gets the first call when it goes well?', 'What will your name be on in five years?'] as $question) {
             $this->assertStringContainsString($question, $html);
         }
         $this->assertStringContainsString('InfoDot connects you to the knowledge, tools and business opportunities that help you start, manage and grow your business.', $html);
         $this->assertStringContainsString("Let's move your business forward", $html);
         $this->assertStringContainsString('Explore what InfoDot can do', $html);
+    }
+
+    public function test_the_earning_programmes_are_asked_about_and_answered_only_while_they_are_open(): void
+    {
+        $questions = ['The salary runs out before the month does. What could you start?', 'Everyone calls you for advice. When did anyone pay for it?', "You've said 'one day' for years. When is day one?"];
+
+        // A test starts with every Earn part closed: the homepage says nothing about them.
+        $closed = html_entity_decode(strip_tags($this->html()), ENT_QUOTES | ENT_HTML5);
+        foreach ($questions as $question) {
+            $this->assertStringNotContainsString($question, $closed);
+        }
+        $this->assertStringNotContainsString('If you need a way to earn', $closed);
+
+        // Owner, 2026-12-06: the earning programmes are answers too, for the visitor who has no business yet.
+        PlatformFeature::query()->where('platform_key', 'infodot')->whereIn('key', ['idea_finder', 'sell_what_you_know', 'first_income_challenge'])->update(['state' => PlatformFeature::AVAILABLE]);
+        $html = $this->html();
+        $open = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
+
+        $this->assertSame(17, substr_count($html, 'data-hq-slide '));
+        foreach ($questions as $question) {
+            $this->assertGreaterThanOrEqual(2, substr_count($open, $question), 'asked in the hero and answered in the story: '.$question);
+        }
+        $this->assertLessThan(strpos($open, 'Who are you building this for?'), strpos($open, $questions[0]));
+        $this->assertStringContainsString('href="'.route('earn.sell').'"', $html);
+        // The Earn page's own caution travels with them.
+        $this->assertStringContainsString('nothing here promises income', $open);
+        $this->post(route('home.track', 'hero_cta_q17'), [], ['User-Agent' => 'Mozilla/5.0 (Macintosh) Safari/605.1.15'])->assertNoContent();
     }
 
     public function test_the_story_sells_the_dream_then_answers_each_line_of_it(): void
