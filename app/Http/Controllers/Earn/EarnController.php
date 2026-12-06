@@ -98,7 +98,14 @@ class EarnController extends Controller
             ->when($nothing, fn ($query) => $query->where('budget_cents', 0))
             ->orderBy('title')->get();
 
-        return view('earn.packs', ['packs' => $packs, 'q' => $q, 'with' => $with, 'nothing' => $nothing]);
+        // How many packs sit behind each "what do you have" door, counted over everything published, so a door never promises more than it opens.
+        $published = BusinessPack::published()->get(['starts_with', 'budget_cents']);
+        $doors = ['total' => $published->count(), 'nothing' => $published->where('budget_cents', 0)->count()];
+        foreach (array_keys(BusinessPack::STARTS_WITH) as $key) {
+            $doors[$key] = $published->where('starts_with', $key)->count();
+        }
+
+        return view('earn.packs', ['packs' => $packs, 'q' => $q, 'with' => $with, 'nothing' => $nothing, 'doors' => $doors, 'lucky' => $packs->isEmpty() ? null : $packs->random()]);
     }
 
     public function pack(Request $request, BusinessPack $pack): View

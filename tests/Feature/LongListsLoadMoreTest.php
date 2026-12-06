@@ -27,6 +27,29 @@ class LongListsLoadMoreTest extends TestCase
         $this->assertSame($packs, substr_count($html, 'class="ix-platecard"'), 'no pack is left out of the page');
     }
 
+    public function test_the_packs_page_counts_what_is_behind_each_door_and_offers_a_pick(): void
+    {
+        PlatformFeature::query()->where('platform_key', 'infodot')->where('key', 'business_packs')->update(['state' => PlatformFeature::AVAILABLE]);
+        BusinessPack::query()->update(['status' => BusinessPack::PUBLISHED, 'published_at' => now()]);
+        $total = BusinessPack::published()->count();
+        $phone = BusinessPack::published()->where('starts_with', 'phone')->count();
+        $free = BusinessPack::published()->where('budget_cents', 0)->count();
+
+        $this->get(route('earn.packs'))->assertOk()
+            ->assertSee($total.' businesses you could start. Which one is yours?')
+            ->assertSee('What do you have right now?')
+            ->assertSee('<b>'.$phone.'</b> '.($phone === 1 ? 'pack' : 'packs'), false)
+            ->assertSee('<b>'.$free.'</b> '.($free === 1 ? 'pack' : 'packs'), false)
+            ->assertSee('data-yard-lucky', false)
+            ->assertSee('Open the route');
+
+        // A door narrows the list, keeps the whole count in the headline and marks itself as the current one.
+        $html = $this->get(route('earn.packs', ['with' => 'phone']))->assertOk()->assertSee('aria-current="true"', false)->assertSee('Show all '.$total)->getContent();
+        $this->assertSame($phone, substr_count($html, 'class="ix-platecard"'));
+
+        $this->get(route('earn.packs', ['q' => 'zzzz-no-such-work']))->assertOk()->assertSee('No pack matches that yet.')->assertDontSee('data-yard-lucky', false);
+    }
+
     public function test_the_long_lists_are_marked_and_the_script_is_part_of_the_site(): void
     {
         foreach ([
