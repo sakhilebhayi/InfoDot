@@ -5,6 +5,7 @@
     <a href="{{ route('admin.platforms.companies') }}" @if ($current === 'companies') aria-current="page" @endif>Companies</a>
     <a href="{{ route('admin.platforms.branding') }}" @if ($current === 'branding') aria-current="page" @endif>Sign-in branding</a>
     <a href="{{ route('admin.platforms.infrastructure') }}" @if ($current === 'infrastructure') aria-current="page" @endif>Infrastructure</a>
+    <a href="{{ route('admin.platforms.connections') }}" @if ($current === 'connections') aria-current="page" @endif>Connections</a>
     <a href="{{ route('admin.platforms.outbox') }}" @if ($current === 'outbox') aria-current="page" @endif>Deliveries</a>
     <a href="{{ route('admin.platforms.payments') }}" @if ($current === 'payments') aria-current="page" @endif>Confirmed payments</a>
     <a href="{{ route('admin.support') }}" @if ($current === 'support') aria-current="page" @endif>Support desk</a>
