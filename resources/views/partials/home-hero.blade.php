@@ -4,6 +4,7 @@
 @php
     $live = fn (string $key) => \App\Support\BusinessTools::shown($key);
     $logo = fn (string $key) => \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$key.'.png');
+    $earn = fn (string $key) => \App\Support\BusinessTools::featureAvailable($key);
     $img = fn (string $name) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$name);
     $slides = $first ? [] : [
         ['q' => "How's business going?", 'turn' => 'Really.', 'line' => 'You started it to have something of your own: your name on the door and work you are proud of. Whatever the honest answer is today, that is still worth building towards.', 'photo' => 'rosebank', 'widths' => [800, 1600], 'pos' => '38% 50%'],
@@ -19,6 +20,11 @@
         ...($live('design') ? [['q' => "You paid for a poster. The event is tomorrow. Where is it?", 'turn' => null, 'line' => 'You could have made it yourself by now. Start from a template in Dot.Design, in your own colours and with your logo.', 'answer' => ['name' => 'Dot.Design', 'logo' => 'design', 'does' => 'Templates and a brand kit, in your browser.']]] : []),
         ['q' => "2am, wide awake, doing the sums again. Who do you talk to?", 'turn' => null, 'line' => 'You are not the first owner to lie awake over this. Ask it here, and people who have been stuck on the same thing answer.', 'answer' => ['name' => 'Questions and answers', 'logo' => null, 'does' => 'Asked in plain words. Answered by people who have done it.']],
         ...($live('tasks') ? [['q' => "When did you last take a day off without the phone ringing?", 'turn' => null, 'line' => 'The business stops when you do, because the work lives in your head. Put it on a board in Dot.Tasks, with a name against each job.', 'answer' => ['name' => 'Dot.Tasks', 'logo' => 'tasks', 'does' => 'Who has what, and when it is due.']]] : []),
+        // Earning (owner, 2026-12-06): for the visitor who has no business yet. Each is asked only while its Earn feature is open, and none
+        // of them promises income.
+        ...($earn('idea_finder') ? [['q' => 'The salary runs out before the month does. What could you start?', 'turn' => null, 'line' => 'You do not need an idea yet. Answer six questions about your skills, time and budget, and see the small businesses that fit you.', 'answer' => ['name' => 'The idea finder', 'logo' => null, 'does' => 'Small businesses matched to your skills, time and budget.']]] : []),
+        ...($earn('sell_what_you_know') ? [['q' => 'Everyone calls you for advice. When did anyone pay for it?', 'turn' => null, 'line' => 'What you know took you years to learn. Turn your answers here into seminars and lessons, one step at a time.', 'answer' => ['name' => 'Sell what you know', 'logo' => null, 'does' => 'Your answers, turned into seminars and lessons.']]] : []),
+        ...($earn('first_income_challenge') ? [['q' => "You've said 'one day' for years. When is day one?", 'turn' => null, 'line' => 'Another year of planning will not start it. The 30-day challenge gives you one small task a day, beginning with choosing an idea.', 'answer' => ['name' => 'The 30-day challenge', 'logo' => null, 'does' => 'One small task a day, for 30 days.']]] : []),
         // Then what it is all for.
         ['q' => 'Who are you building this for?', 'turn' => null, 'line' => "Your children, or the parents who backed you. They're why the long days make sense.", 'photo' => 'bokaap-street', 'widths' => [800], 'pos' => '50% 50%'],
         ['q' => 'Remember the day you decided to start?', 'turn' => null, 'line' => 'You were sure of it then. You were right to try.', 'photo' => 'market-jars', 'widths' => [800], 'pos' => '50% 50%'],

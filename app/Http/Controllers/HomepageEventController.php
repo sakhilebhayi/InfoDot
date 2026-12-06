@@ -23,7 +23,7 @@ class HomepageEventController extends Controller
     public static function events(): array
     {
         return [
-            ...array_map(fn (int $question): string => 'hero_cta_q'.$question, range(1, 14)),
+            ...array_map(fn (int $question): string => 'hero_cta_q'.$question, range(1, 17)),
             'hero_explore',
             ...array_map(fn (string $section): string => 'reach_'.$section, self::SECTIONS),
             'close_cta',

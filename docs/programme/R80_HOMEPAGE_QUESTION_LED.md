@@ -65,9 +65,20 @@ four about what the business is for, and each is answered again by name under "T
 | 2am, wide awake, doing the sums again. Who do you talk to? | Questions and answers |
 | When did you last take a day off without the phone ringing? | Dot.Tasks and Dot.Files |
 
+The owner then asked for the earning programmes as answers too. Three questions for the visitor who has no business yet follow the nine,
+each asked only while its Earn feature is open, and answered under "If you need a way to earn":
+
+| Question | What answers it |
+|---|---|
+| The salary runs out before the month does. What could you start? | The idea finder, and the business packs |
+| Everyone calls you for advice. When did anyone pay for it? | Sell what you know |
+| You've said 'one day' for years. When is day one? | The 30-day challenge, and copy a business that works |
+
+That group ends with the Earn page's own caution: taking part is free, and nothing promises income.
+
 A frustration slide shows a "What helps" panel in place of a photograph. A question about a platform is asked only while that platform
-is live, so the hero has up to 14 questions and the events run to `hero_cta_q14`. The dots share the width of the text column; on a
-phone the pause button sits on its own line above them.
+is live, so the hero has up to 17 questions and the events run to `hero_cta_q17`. The dots share the width of the text column; on a
+phone the pause button sits on its own line above them and they run nine to a row.
 
 ## Rules the page keeps
 
