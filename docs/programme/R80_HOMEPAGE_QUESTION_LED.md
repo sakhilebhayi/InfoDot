@@ -55,15 +55,15 @@ four about what the business is for, and each is answered again by name under "T
 
 | Question | What answers it |
 |---|---|
-| Still chasing people to pay you? | Dot.Finance |
-| Where is the next customer coming from? | The business page, bookings and its insights |
-| Agreed on a handshake, and now they remember it differently? | Dot.Engage |
-| Let down by a supplier again? | Dot.Pulse |
-| Did an order get lost in your WhatsApp again? | Dot.Forms |
-| Short-staffed today, and nobody told you? | Dot.HR |
-| Need a poster by Friday, and the designer has gone quiet? | Dot.Design |
-| Tired of working it all out alone? | Questions and answers |
-| Is the whole business still in your head? | Dot.Tasks and Dot.Files |
+| You did the work. Why are you still begging to be paid? | Dot.Finance |
+| The phone's been quiet all week. Who knows you're open? | The business page, bookings and its insights |
+| You shook on it. Now it was never the deal? | Dot.Engage |
+| They promised Monday. It's Thursday. Who else can you call? | Dot.Pulse |
+| A customer asks where the order is. Which chat was it in? | Dot.Forms |
+| Doors open at 8. Two people aren't coming. Did you know? | Dot.HR |
+| The market is Saturday. Where's the poster you paid for? | Dot.Design |
+| It's midnight and you're still stuck. Who do you ask? | Questions and answers |
+| Could you switch your phone off for a week? | Dot.Tasks and Dot.Files |
 
 A frustration slide shows a "What helps" panel in place of a photograph. A question about a platform is asked only while that platform
 is live, so the hero has up to 14 questions and the events run to `hero_cta_q14`. The dots share the width of the text column; on a

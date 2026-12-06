@@ -30,10 +30,10 @@ class HomepageStoryTest extends TestCase
         // Owner, 2026-12-06: nine frustrations sit between the opening question and the four about what it is all for.
         $this->assertSame(14, substr_count($html, 'data-hq-slide '));
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
-        foreach (['Still chasing people to pay you?', 'Where is the next customer coming from?', 'Agreed on a handshake, and now they remember it differently?', 'Let down by a supplier again?', 'Did an order get lost in your WhatsApp again?', 'Short-staffed today, and nobody told you?', 'Need a poster by Friday, and the designer has gone quiet?', 'Tired of working it all out alone?', 'Is the whole business still in your head?'] as $frustration) {
+        foreach (['You did the work. Why are you still begging to be paid?', "The phone's been quiet all week. Who knows you're open?", 'You shook on it. Now it was never the deal?', "They promised Monday. It's Thursday. Who else can you call?", 'A customer asks where the order is. Which chat was it in?', "Doors open at 8. Two people aren't coming. Did you know?", "The market is Saturday. Where's the poster you paid for?", "It's midnight and you're still stuck. Who do you ask?", 'Could you switch your phone off for a week?'] as $frustration) {
             $this->assertGreaterThanOrEqual(2, substr_count($text, $frustration), 'asked in the hero and answered in the story: '.$frustration);
         }
-        $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'Still chasing people to pay you?'));
+        $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'You did the work. Why are you still begging to be paid?'));
         foreach (['Who are you building this for?', 'Remember the day you decided to start?', 'Who gets the first call when it goes well?', 'What will your name be on in five years?'] as $question) {
             $this->assertStringContainsString($question, $html);
         }
