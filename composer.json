@@ -47,6 +47,8 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/",
+            "Dot\\Connect\\": "packages/dot-connect/src/",
+            "Dot\\Connect\\Tests\\": "packages/dot-connect/tests/",
             "Dot\\SsoClient\\": "packages/dot-sso-client/src/",
             "Dot\\SsoClient\\Tests\\": "packages/dot-sso-client/tests/"
         }
