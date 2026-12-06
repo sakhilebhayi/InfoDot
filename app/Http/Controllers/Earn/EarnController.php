@@ -66,7 +66,7 @@ class EarnController extends Controller
     {
         $this->features->abortUnless(EarnFeatures::IDEA_FINDER);
 
-        return view('earn.finder', ['answers' => session('idea_finder.answers', [])]);
+        return view('earn.finder', ['answers' => session('idea_finder.answers', []), 'fits' => $this->finder->facts()]);
     }
 
     public function find(Request $request): View
