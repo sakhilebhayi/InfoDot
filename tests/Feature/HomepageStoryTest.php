@@ -45,7 +45,7 @@ class HomepageStoryTest extends TestCase
 
     public function test_the_earning_programmes_are_asked_about_and_answered_only_while_they_are_open(): void
     {
-        $questions = ['The salary runs out before the month does. What could you start?', 'Everyone calls you for advice. When did anyone pay for it?', "You've said 'one day' for years. When is day one?"];
+        $questions = ['The salary runs out before the month does. What could you start?', 'Everyone calls you for advice. When will you teach it to a room?', "You've said 'one day' for years. When is day one?"];
 
         // A test starts with every Earn part closed: the homepage says nothing about them.
         $closed = html_entity_decode(strip_tags($this->html()), ENT_QUOTES | ENT_HTML5);
@@ -65,6 +65,14 @@ class HomepageStoryTest extends TestCase
         }
         $this->assertLessThan(strpos($open, 'Who are you building this for?'), strpos($open, $questions[0]));
         $this->assertStringContainsString('href="'.route('earn.sell').'"', $html);
+        // Said only while true: charging is not open, and no business has shared how it started.
+        $this->assertStringNotContainsString('When did anyone pay for it?', $open);
+        $this->assertStringContainsString('Charging for a seminar is not open yet.', $open);
+        $this->assertStringNotContainsString('read how verified businesses started', $open);
+        config(['seminars.paid.enabled' => true]);
+        $paid = html_entity_decode(strip_tags($this->html()), ENT_QUOTES | ENT_HTML5);
+        $this->assertGreaterThanOrEqual(2, substr_count($paid, 'Everyone calls you for advice. When did anyone pay for it?'));
+        $this->assertStringNotContainsString('not open yet', $paid);
         // The Earn page's own caution travels with them.
         $this->assertStringContainsString('nothing here promises income', $open);
         $this->post(route('home.track', 'hero_cta_q17'), [], ['User-Agent' => 'Mozilla/5.0 (Macintosh) Safari/605.1.15'])->assertNoContent();

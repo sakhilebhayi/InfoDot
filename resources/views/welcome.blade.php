@@ -7,6 +7,9 @@
     $logo = fn (string $key) => \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$key.'.png');
     $ideaFinder = \App\Support\BusinessTools::featureAvailable('idea_finder');
     $earn = fn (string $key) => \App\Support\BusinessTools::featureAvailable($key);
+    // Said only while true: paid seminars are a switch of their own, and "copy a business" has nothing to read until a business has shared its model.
+    $paidSeminars = (bool) config('seminars.paid.enabled');
+    $sharedModels = $earn('copy_a_business') && \App\Models\BusinessModel::query()->where('status', 'published')->exists();
     // R-73: the journey (Start, Manage, Connect, Grow), from the same verified data as the Business Tools page.
     $journey = \App\Support\BusinessTools::journey();
     $first = auth()->check() ? \Illuminate\Support\Str::of(auth()->user()->name)->before(' ')->toString() : null;
@@ -206,10 +209,10 @@
                 @endif
                 @if ($earn('sell_what_you_know'))
                     <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
-                        <p class="hs-solve__want">Everyone calls you for advice. When did anyone pay for it?</p>
+                        <p class="hs-solve__want">Everyone calls you for advice. {{ $paidSeminars ? 'When did anyone pay for it?' : 'When will you teach it to a room?' }}</p>
                         <div class="hs-solve__does">
                             <h3>Sell what you know</h3>
-                            <p>The answers you give here show what you know. Turn them into seminars and lessons, one step at a time.</p>
+                            <p>The answers you give here show what you know. @if ($paidSeminars) Turn them into seminars and lessons, one step at a time. @else Host a free seminar to build your name and your ratings. Charging for a seminar is not open yet. @endif</p>
                             <a class="hp-textlink" href="{{ route('earn.sell') }}">See how selling what you know works</a>
                         </div>
                     </li>
@@ -219,7 +222,7 @@
                         <p class="hs-solve__want">You've said 'one day' for years. When is day one?</p>
                         <div class="hs-solve__does">
                             <h3>The 30-day challenge</h3>
-                            <p>One small task a day, from choosing an idea to looking for your first paid job. @if ($earn('copy_a_business')) If you would sooner follow someone, read how verified businesses started and begin the same where you live. @endif</p>
+                            <p>One small task a day, from choosing an idea to looking for your first paid job. @if ($earn('copy_a_business') && $sharedModels) If you would sooner follow someone, read how verified businesses started and begin the same where you live. @endif</p>
                             <a class="hp-textlink" href="{{ route('earn') }}">See the ways to earn</a>
                         </div>
                     </li>

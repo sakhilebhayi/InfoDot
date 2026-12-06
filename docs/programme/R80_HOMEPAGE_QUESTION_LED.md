@@ -74,6 +74,9 @@ each asked only while its Earn feature is open, and answered under "If you need 
 | Everyone calls you for advice. When did anyone pay for it? | Sell what you know |
 | You've said 'one day' for years. When is day one? | The 30-day challenge, and copy a business that works |
 
+Two of these are said only while true. Until paid seminars are switched on, the advice question ends "When will you teach it to a room?"
+and its answer says charging is not open yet. The sentence about copying a business appears only once a business has published its model.
+
 That group ends with the Earn page's own caution: taking part is free, and nothing promises income.
 
 A frustration slide shows a "What helps" panel in place of a photograph. A question about a platform is asked only while that platform
