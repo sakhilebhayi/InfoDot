@@ -116,7 +116,7 @@ class IdeaFinder
     public function facts(): array
     {
         return BusinessPack::query()->published()->get(['starts_with', 'budget_cents', 'place', 'skills', 'enjoys'])
-            ->map(fn (BusinessPack $pack) => ['w' => (string) $pack->starts_with, 'b' => (int) $pack->budget_cents, 'p' => (string) $pack->place, 's' => array_values((array) $pack->skills), 'e' => array_values((array) $pack->enjoys)])
+            ->map(fn (BusinessPack $pack) => ['w' => (string) $pack->starts_with, 'b' => (int) $pack->budget_cents, 'p' => (string) $pack->place, 's' => $pack->skills, 'e' => $pack->enjoys])
             ->values()->all();
     }
 
