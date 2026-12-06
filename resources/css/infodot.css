@@ -14083,3 +14083,7 @@ body[data-area="home"] .ix-btn--primary:hover,
     .hs-bar .ix-btn { flex: 1 1 auto; min-height: 48px; justify-content: center; background: var(--ix-stencil); border-color: var(--ix-stencil); color: #1a1300; font-weight: 700; }
     .hs-bar span { flex: 0 0 auto; }
 }
+
+/* Copy a business that works, while no business has shared: the reviewed packs under their own heading. */
+.ix-earn__now { margin: 40px 0 8px; font-size: var(--dot-text-h2-size, 1.5rem); line-height: 1.25; font-weight: 700; }
+.ix-earn__nowlede { max-width: 64ch; margin: 0 0 24px; }
