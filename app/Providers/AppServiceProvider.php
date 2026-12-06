@@ -328,6 +328,14 @@ class AppServiceProvider extends ServiceProvider
                 ? Limit::perMinute((int) config('connect.context_per_minute', 1200))->by('connect-context:'.$caller)
                 : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-context-unproven:'.$request->ip());
         });
+        // R-81: the Connect token endpoint. A platform keeps a token for its five minutes, so this is far above normal use.
+        RateLimiter::for('connect-token', function (Request $request) {
+            $caller = Input::text($request->header('X-Dot-Platform'));
+
+            return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
+                ? Limit::perMinute((int) config('connect.token_per_minute', 600))->by('connect-token:'.$caller)
+                : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-token-unproven:'.$request->ip());
+        });
         // Their own buckets, so a burst of payment or room callbacks cannot lock out sign-in redeems, or the reverse. Verification of the
         // signature happens after the limiter, so the allowance is generous: a 200-person room start sends 200 joins in a minute.
         RateLimiter::for('finance-callbacks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
