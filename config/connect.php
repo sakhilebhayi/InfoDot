@@ -33,6 +33,42 @@ return [
     'registry_max_age' => 300,
 
     /*
+    | Tokens (POST /api/connect/v1/token). A token names one caller, one receiver and the permitted scopes, and lives
+    | for `token_ttl` seconds; a platform keeps it until shortly before it runs out and then asks again.
+    */
+    'token_ttl' => 300,
+    'token_per_minute' => 600,
+
+    // A platform may act for a person only if that person has signed in to it through the central sign-in within
+    // this many days. "Sign out everywhere" removes the record, so nothing can be done in their name afterwards.
+    'on_behalf_requires_sign_in' => true,
+    'on_behalf_sign_in_days' => 30,
+
+    /*
+    | Who may call whom, and for what: caller => receiver => scopes. A pair that is not listed gets no token. This is
+    | the pilot group (R-81 phase 2): Sheet and Finance keep their documents in Files, a sheet can be continued in
+    | Finance, and Analytics reads approved summaries. Other platforms are added as each one joins (phase 4).
+    |
+    | Scopes are `<what>.<verb>`. The receiver decides what each one opens; for a person, it also applies that
+    | person's own permissions, so a scope is a ceiling and never a grant on its own.
+    */
+    'connections' => [
+        'sheet' => [
+            'files' => ['documents.read', 'documents.write'],
+            'finance' => ['records.read', 'records.import'],
+        ],
+        'finance' => [
+            'files' => ['documents.read', 'documents.write'],
+            'sheet' => ['documents.read'],
+        ],
+        'analytics' => [
+            'files' => ['summary.read'],
+            'sheet' => ['summary.read'],
+            'finance' => ['summary.read'],
+        ],
+    ],
+
+    /*
     | What each platform is the authority for (the data ownership matrix, R-81 assessment section 9). Another platform
     | may hold a reference to these records (uuid, display label, time read), never a copy of the record itself. A
     | platform that is not listed owns nothing that others reference yet.

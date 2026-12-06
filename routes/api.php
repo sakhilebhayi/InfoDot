@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
 use App\Http\Controllers\Api\Connect\RegistryController;
+use App\Http\Controllers\Api\Connect\TokenController;
 use App\Http\Controllers\Api\EcosystemRedeemController;
 use App\Http\Controllers\Api\FinancePlatformPlansController;
 use App\Http\Controllers\Api\GigEscrowEventsController;
@@ -46,6 +47,12 @@ Route::get('/connect/v1/people/{uuid}/context', PersonContextController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-context')
     ->name('api.connect.people.context');
+
+// R-81 Dot Connect: a short-lived signed token one platform shows another, as itself or for a person. See TokenController.
+Route::post('/connect/v1/token', TokenController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-token')
+    ->name('api.connect.token');
 
 // A platform registers (and removes) pointers to the objects it owns. Authenticated by that
 // platform's secret. See ResourceRegistryController.

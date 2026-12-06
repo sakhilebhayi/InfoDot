@@ -16,6 +16,8 @@ use App\Support\Platforms;
  */
 final class Registry
 {
+    public function __construct(private Connections $connections) {}
+
     /**
      * @return array{contract: int, platforms: list<array<string, mixed>>}
      */
@@ -56,6 +58,8 @@ final class Registry
                 'available' => $key === 'infodot' ? true : (bool) $row?->isUsable(),
                 // The records this platform is the authority for; others hold references to them, never copies.
                 'owns' => array_values((array) ($owns[$key] ?? [])),
+                // The platforms this one may call, and for what (see Connections). A pair that is not here gets no token.
+                'calls' => (object) $this->connections->from($key),
                 'api' => ['connect' => (int) config('connect.version', 1)],
             ];
         }
