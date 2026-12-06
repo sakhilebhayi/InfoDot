@@ -107,6 +107,19 @@ class IdeaFinder
         return $matches;
     }
 
+    /**
+     * What the questionnaire page needs to count, as the person answers, how many published packs still fit. It carries only the public
+     * facts match() filters on, and the page applies the same rules, so the count never promises more than the results show.
+     *
+     * @return list<array{w: string, b: int, p: string, s: list<string>, e: list<string>}>
+     */
+    public function facts(): array
+    {
+        return BusinessPack::query()->published()->get(['starts_with', 'budget_cents', 'place', 'skills', 'enjoys'])
+            ->map(fn (BusinessPack $pack) => ['w' => (string) $pack->starts_with, 'b' => (int) $pack->budget_cents, 'p' => (string) $pack->place, 's' => $pack->skills, 'e' => $pack->enjoys])
+            ->values()->all();
+    }
+
     /** Keeps a person's answers and matches because they asked to; only the newest few are kept. */
     public function save(User $user, array $answers, array $slugs): IdeaFinderResult
     {
