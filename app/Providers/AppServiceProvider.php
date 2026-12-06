@@ -320,6 +320,14 @@ class AppServiceProvider extends ServiceProvider
                 ? Limit::perMinute((int) config('connect.registry_per_minute', 120))->by('connect-registry:'.$caller)
                 : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-registry-unproven:'.$request->ip());
         });
+        // R-81: the Connect context read. A platform asks once per signed-in person per minute at most (it caches the answer for 60 seconds).
+        RateLimiter::for('connect-context', function (Request $request) {
+            $caller = Input::text($request->header('X-Dot-Platform'));
+
+            return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
+                ? Limit::perMinute((int) config('connect.context_per_minute', 1200))->by('connect-context:'.$caller)
+                : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-context-unproven:'.$request->ip());
+        });
         // Their own buckets, so a burst of payment or room callbacks cannot lock out sign-in redeems, or the reverse. Verification of the
         // signature happens after the limiter, so the allowance is generous: a 200-person room start sends 200 joins in a minute.
         RateLimiter::for('finance-callbacks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
