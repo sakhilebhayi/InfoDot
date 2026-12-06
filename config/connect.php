@@ -25,6 +25,10 @@ return [
     'registry_per_minute' => 120,
     'registry_unproven_per_minute' => 20,
 
+    // The context read (GET /api/connect/v1/people/{uuid}/context), per calling platform per minute. A platform caches a person's context for
+    // 60 seconds, so this allows about 1,200 people active on one platform in the same minute.
+    'context_per_minute' => 1200,
+
     // How long a platform may use its copy of the registry before asking again (seconds).
     'registry_max_age' => 300,
 

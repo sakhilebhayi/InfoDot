@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CompanyPlatformsController;
+use App\Http\Controllers\Api\Connect\PersonContextController;
 use App\Http\Controllers\Api\Connect\RegistryController;
 use App\Http\Controllers\Api\EcosystemRedeemController;
 use App\Http\Controllers\Api\FinancePlatformPlansController;
@@ -39,6 +40,12 @@ Route::get('/connect/v1/registry', RegistryController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-registry')
     ->name('api.connect.registry');
+
+// R-81 Dot Connect: one person's business context (companies, roles, active business, business profile) for the platform that asks.
+Route::get('/connect/v1/people/{uuid}/context', PersonContextController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-context')
+    ->name('api.connect.people.context');
 
 // A platform registers (and removes) pointers to the objects it owns. Authenticated by that
 // platform's secret. See ResourceRegistryController.
