@@ -30,10 +30,10 @@ class HomepageStoryTest extends TestCase
         // Owner, 2026-12-06: nine frustrations sit between the opening question and the four about what it is all for.
         $this->assertSame(14, substr_count($html, 'data-hq-slide '));
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
-        foreach (['You did the work. Why are you still begging to be paid?', "The phone's been quiet all week. Who knows you're open?", 'You shook on it. Now it was never the deal?', "They promised Monday. It's Thursday. Who else can you call?", 'A customer asks where the order is. Which chat was it in?', "Doors open at 8. Two people aren't coming. Did you know?", "The market is Saturday. Where's the poster you paid for?", "It's midnight and you're still stuck. Who do you ask?", 'Could you switch your phone off for a week?'] as $frustration) {
+        foreach (['Rent is due Friday. Why has the client who owes you gone quiet?', 'Three days, no customers. How long can you keep the doors open?', 'You shook hands and did the job. Now they say they never agreed?', 'Your supplier let you down. Now your customer thinks it was you?', 'They paid the deposit two weeks ago. Where is their order?', "Doors open at 8. It's 7:40 and you're the only one here?", 'You paid for a poster. The event is tomorrow. Where is it?', '2am, wide awake, doing the sums again. Who do you talk to?', 'When did you last take a day off without the phone ringing?'] as $frustration) {
             $this->assertGreaterThanOrEqual(2, substr_count($text, $frustration), 'asked in the hero and answered in the story: '.$frustration);
         }
-        $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'You did the work. Why are you still begging to be paid?'));
+        $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'Rent is due Friday. Why has the client who owes you gone quiet?'));
         foreach (['Who are you building this for?', 'Remember the day you decided to start?', 'Who gets the first call when it goes well?', 'What will your name be on in five years?'] as $question) {
             $this->assertStringContainsString($question, $html);
         }

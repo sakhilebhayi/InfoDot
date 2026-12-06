@@ -55,15 +55,15 @@ four about what the business is for, and each is answered again by name under "T
 
 | Question | What answers it |
 |---|---|
-| You did the work. Why are you still begging to be paid? | Dot.Finance |
-| The phone's been quiet all week. Who knows you're open? | The business page, bookings and its insights |
-| You shook on it. Now it was never the deal? | Dot.Engage |
-| They promised Monday. It's Thursday. Who else can you call? | Dot.Pulse |
-| A customer asks where the order is. Which chat was it in? | Dot.Forms |
-| Doors open at 8. Two people aren't coming. Did you know? | Dot.HR |
-| The market is Saturday. Where's the poster you paid for? | Dot.Design |
-| It's midnight and you're still stuck. Who do you ask? | Questions and answers |
-| Could you switch your phone off for a week? | Dot.Tasks and Dot.Files |
+| Rent is due Friday. Why has the client who owes you gone quiet? | Dot.Finance |
+| Three days, no customers. How long can you keep the doors open? | The business page, bookings and its insights |
+| You shook hands and did the job. Now they say they never agreed? | Dot.Engage |
+| Your supplier let you down. Now your customer thinks it was you? | Dot.Pulse |
+| They paid the deposit two weeks ago. Where is their order? | Dot.Forms |
+| Doors open at 8. It's 7:40 and you're the only one here? | Dot.HR |
+| You paid for a poster. The event is tomorrow. Where is it? | Dot.Design |
+| 2am, wide awake, doing the sums again. Who do you talk to? | Questions and answers |
+| When did you last take a day off without the phone ringing? | Dot.Tasks and Dot.Files |
 
 A frustration slide shows a "What helps" panel in place of a photograph. A question about a platform is asked only while that platform
 is live, so the hero has up to 14 questions and the events run to `hero_cta_q14`. The dots share the width of the text column; on a

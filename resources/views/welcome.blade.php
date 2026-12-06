@@ -104,7 +104,7 @@
         <ol class="hs-solve__list" role="list" aria-labelledby="solve-way">
             @if ($shown('finance'))
                 <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
-                    <p class="hs-solve__want">You did the work. Why are you still begging to be paid?</p>
+                    <p class="hs-solve__want">Rent is due Friday. Why has the client who owes you gone quiet?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('finance') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Finance</h3>
                         <p>Send quotes and invoices from one place. Dot.Finance shows which invoices are outstanding and which are overdue, so you know who to follow up with.</p>
@@ -113,7 +113,7 @@
                 </li>
             @endif
             <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
-                <p class="hs-solve__want">The phone's been quiet all week. Who knows you're open?</p>
+                <p class="hs-solve__want">Three days, no customers. How long can you keep the doors open?</p>
                 <div class="hs-solve__does">
                     <h3>Bookings and your page's insights</h3>
                     <p>Publish your appointment types and opening hours, and customers book a time straight from your business page. Its insights show the page's views, the searches that found you and the enquiries that followed. @if ($shown('pulse')) Dot.Pulse introduces businesses whose needs match what you offer. @endif</p>
@@ -122,7 +122,7 @@
             </li>
             @if ($shown('engage'))
                 <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
-                    <p class="hs-solve__want">You shook on it. Now it was never the deal?</p>
+                    <p class="hs-solve__want">You shook hands and did the job. Now they say they never agreed?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('engage') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Engage</h3>
                         <p>Write the agreement up, send it to the other side and have everyone sign it in Dot.Engage. Each signed document carries a seal that anyone can check on a public verification page, so there is one version of what was agreed.</p>
@@ -132,7 +132,7 @@
             @endif
             @if ($shown('pulse'))
                 <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
-                    <p class="hs-solve__want">They promised Monday. It's Thursday. Who else can you call?</p>
+                    <p class="hs-solve__want">Your supplier let you down. Now your customer thinks it was you?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('pulse') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Pulse</h3>
                         <p>Post what you need and what you offer. Dot.Pulse introduces the businesses that fit and shows why they were matched, and you can ask for a quote in the same conversation.</p>
@@ -142,7 +142,7 @@
             @endif
             @if ($shown('forms'))
                 <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
-                    <p class="hs-solve__want">A customer asks where the order is. Which chat was it in?</p>
+                    <p class="hs-solve__want">They paid the deposit two weeks ago. Where is their order?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('forms') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Forms</h3>
                         <p>Build an order or request form and share its link. Every response lands on a desk where it is given a status and a person to handle it, so you can see which ones are still waiting.</p>
@@ -152,7 +152,7 @@
             @endif
             @if ($shown('hr'))
                 <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
-                    <p class="hs-solve__want">Doors open at 8. Two people aren't coming. Did you know?</p>
+                    <p class="hs-solve__want">Doors open at 8. It's 7:40 and you're the only one here?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('hr') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.HR</h3>
                         <p>Staff ask for leave in Dot.HR and you approve or decline it there. The schedule shows who is on which shift, so you can see a gap before the day arrives.</p>
@@ -162,7 +162,7 @@
             @endif
             @if ($shown('design'))
                 <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
-                    <p class="hs-solve__want">The market is Saturday. Where's the poster you paid for?</p>
+                    <p class="hs-solve__want">You paid for a poster. The event is tomorrow. Where is it?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('design') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Design</h3>
                         <p>Start from a template, choose the format and export it. A brand kit keeps your colours, fonts and logo the same on everything you make.</p>
@@ -171,7 +171,7 @@
                 </li>
             @endif
             <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
-                <p class="hs-solve__want">It's midnight and you're still stuck. Who do you ask?</p>
+                <p class="hs-solve__want">2am, wide awake, doing the sums again. Who do you talk to?</p>
                 <div class="hs-solve__does">
                     <h3>Ask people who have done it</h3>
                     <p>Describe what you are stuck on in plain words and hear from people who have been there. The answer that solved it is marked, so the next person sees it first.</p>
@@ -180,7 +180,7 @@
             </li>
             @if ($shown('tasks'))
                 <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
-                    <p class="hs-solve__want">Could you switch your phone off for a week?</p>
+                    <p class="hs-solve__want">When did you last take a day off without the phone ringing?</p>
                     <div class="hs-solve__does">
                         <h3><img src="{{ $logo('tasks') }}" alt="" width="60" height="40" loading="lazy" decoding="async">{{ 'Dot.Tasks' }} @if ($shown('files')) and <img src="{{ $logo('files') }}" alt="" width="60" height="40" loading="lazy" decoding="async">{{ 'Dot.Files' }} @endif</h3>
                         <p>Put the work on a board with an assignee, a priority and a due date, so it carries on when you are not there. @if ($shown('files')) Keep the company's files in Dot.Files, where the current version can be found and earlier ones are kept. @endif</p>
