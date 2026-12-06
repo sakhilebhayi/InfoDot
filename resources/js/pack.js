@@ -22,8 +22,21 @@ if (route) {
             el.setAttribute('aria-valuenow', String(n));
         });
         route.classList.toggle('is-complete', total > 0 && n === total);
+        // a line under the bar says where the person stands
+        const left = total - n;
+        route.querySelectorAll('[data-cheer]').forEach((el) => {
+            el.textContent = n === 0 ? 'Start with step 1.' : left === 0 ? 'Every step is ticked.' : `${left} ${left === 1 ? 'step' : 'steps'} to go.`;
+        });
         // the next step to do is the one the rail's button points at
         const next = boxes.find((b) => !b.checked);
+        // the button at the top of the page carries on where the person stopped
+        document.querySelectorAll('[data-head-next]').forEach((a) => {
+            const label = a.querySelector('[data-head-next-label]');
+            if (!next) { a.setAttribute('href', '#plan'); label.textContent = 'Route done: see your first R1 000'; return; }
+            const step = next.closest('[data-step]');
+            a.setAttribute('href', `#${step.id}`);
+            label.textContent = n === 0 ? 'Start at step 1' : `Carry on at step ${step.dataset.step}`;
+        });
         route.querySelectorAll('[data-next]').forEach((a) => {
             if (!next) { a.hidden = true; return; }
             a.hidden = false;
@@ -38,6 +51,7 @@ if (route) {
         step.classList.toggle('is-done', box.checked);
         box.addEventListener('change', () => {
             step.classList.toggle('is-done', box.checked);
+            step.classList.toggle('is-fresh', box.checked);
             box.checked ? done.add(Number(step.dataset.step)) : done.delete(Number(step.dataset.step));
             write(done);
             paint();

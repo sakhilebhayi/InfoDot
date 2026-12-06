@@ -121,6 +121,7 @@ class EarnController extends Controller
             'ratingAverage' => round((float) (clone $ratings)->avg('score'), 1),
             'mine' => $user instanceof User ? (clone $ratings)->where('user_id', $user->getKey())->value('score') : null,
             'gigsOpen' => $this->features->available(EarnFeatures::GIGS),
+            'another' => BusinessPack::published()->whereKeyNot($pack->getKey())->inRandomOrder()->first(),
         ]);
     }
 

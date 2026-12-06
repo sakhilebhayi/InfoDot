@@ -50,6 +50,35 @@ class LongListsLoadMoreTest extends TestCase
         $this->get(route('earn.packs', ['q' => 'zzzz-no-such-work']))->assertOk()->assertSee('No pack matches that yet.')->assertDontSee('data-yard-lucky', false);
     }
 
+    public function test_a_pack_page_opens_with_its_facts_a_way_to_start_and_another_pack_to_try(): void
+    {
+        PlatformFeature::query()->where('platform_key', 'infodot')->where('key', 'business_packs')->update(['state' => PlatformFeature::AVAILABLE]);
+        BusinessPack::query()->update(['status' => BusinessPack::PUBLISHED, 'published_at' => now()]);
+        $pack = BusinessPack::published()->firstOrFail();
+        $steps = count($pack->lines('steps'));
+
+        $html = $this->get(route('earn.pack', $pack))->assertOk()
+            ->assertSee('class="ix-packfacts"', false)
+            ->assertSee('<b>'.$steps.'</b> steps', false)
+            ->assertSee('<b>'.$pack->hours_per_week.'</b> hours a week', false)
+            ->assertSee('Start at step 1')
+            ->assertSee('data-head-next', false)
+            ->assertSee('data-cheer', false)
+            ->assertSee('Not the one for you?')
+            ->assertSee('Pick another for me')
+            ->assertSee('not promises')
+            ->getContent();
+
+        // "Pick another for me" never points back at the pack on screen.
+        preg_match('/href="([^"]+)" data-yard-lucky/', $html, $found);
+        $this->assertNotEmpty($found);
+        $this->assertNotSame(route('earn.pack', $pack), $found[1]);
+
+        // With a single pack published there is no other pack to offer.
+        BusinessPack::query()->whereKeyNot($pack->getKey())->update(['status' => BusinessPack::IN_REVIEW]);
+        $this->get(route('earn.pack', $pack))->assertOk()->assertDontSee('Pick another for me')->assertSee('See all the packs');
+    }
+
     public function test_the_long_lists_are_marked_and_the_script_is_part_of_the_site(): void
     {
         foreach ([
