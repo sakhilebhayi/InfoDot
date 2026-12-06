@@ -120,6 +120,56 @@
                     <a class="hp-textlink" href="{{ route('businesses.index') }}">See how businesses are listed</a>
                 </div>
             </li>
+            @if ($shown('engage'))
+                <li class="hs-solve__row" style="--tone: var(--ix-documents)" data-reveal>
+                    <p class="hs-solve__want">Agreed on a handshake, and now they remember it differently?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('engage') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Engage</h3>
+                        <p>Write the agreement up, send it to the other side and have everyone sign it in Dot.Engage. Each signed document carries a seal that anyone can check on a public verification page, so there is one version of what was agreed.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-engage">More about Dot.Engage</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('pulse'))
+                <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
+                    <p class="hs-solve__want">Let down by a supplier again?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('pulse') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Pulse</h3>
+                        <p>Post what you need and what you offer. Dot.Pulse introduces the businesses that fit and shows why they were matched, and you can ask for a quote in the same conversation.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-pulse">More about Dot.Pulse</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('forms'))
+                <li class="hs-solve__row" style="--tone: var(--ix-platforms)" data-reveal>
+                    <p class="hs-solve__want">Did an order get lost in your WhatsApp again?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('forms') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Forms</h3>
+                        <p>Build an order or request form and share its link. Every response lands on a desk where it is given a status and a person to handle it, so you can see which ones are still waiting.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-forms">More about Dot.Forms</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('hr'))
+                <li class="hs-solve__row" style="--tone: var(--ix-people)" data-reveal>
+                    <p class="hs-solve__want">Short-staffed today, and nobody told you?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('hr') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.HR</h3>
+                        <p>Staff ask for leave in Dot.HR and you approve or decline it there. The schedule shows who is on which shift, so you can see a gap before the day arrives.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-hr">More about Dot.HR</a>
+                    </div>
+                </li>
+            @endif
+            @if ($shown('design'))
+                <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
+                    <p class="hs-solve__want">Need a poster by Friday, and the designer has gone quiet?</p>
+                    <div class="hs-solve__does">
+                        <h3><img src="{{ $logo('design') }}" alt="" width="60" height="40" loading="lazy" decoding="async">Dot.Design</h3>
+                        <p>Start from a template, choose the format and export it. A brand kit keeps your colours, fonts and logo the same on everything you make.</p>
+                        <a class="hp-textlink" href="{{ $tools }}#tool-design">More about Dot.Design</a>
+                    </div>
+                </li>
+            @endif
             <li class="hs-solve__row" style="--tone: var(--ix-knowledge)" data-reveal>
                 <p class="hs-solve__want">Tired of working it all out alone?</p>
                 <div class="hs-solve__does">

@@ -1,5 +1,5 @@
-{{-- R-80: the hero asks a question before it says anything about InfoDot. Five questions, one for each kind of visitor, each with the dream
-     behind it. The sentence that says what InfoDot is and the two buttons never move. Without the script the first question stands alone;
+{{-- R-80: the hero asks a question before it says anything about InfoDot. It opens on one question, names the things that wear an owner down, each with what helps, then asks what it is
+     all for. The sentence that says what InfoDot is and the two buttons never move. Without the script the first question stands alone;
      with reduced motion nothing changes by itself and the buttons still work. A signed-in person is greeted instead. --}}
 @php
     $live = fn (string $key) => \App\Support\BusinessTools::shown($key);
@@ -11,6 +11,12 @@
         // panel beside it names that help. A question about a platform is asked only while the registry says the platform is live.
         ...($live('finance') ? [['q' => 'Still chasing people to pay you?', 'turn' => null, 'line' => 'Send the invoice from Dot.Finance and see which ones are still outstanding.', 'answer' => ['name' => 'Dot.Finance', 'logo' => 'finance', 'does' => 'Quotes and invoices, with the outstanding ones in view.']]] : []),
         ['q' => 'Where is the next customer coming from?', 'turn' => null, 'line' => 'Give people a page to find you on and book from, and see which searches brought them.', 'answer' => ['name' => 'Your business page', 'logo' => null, 'does' => 'Found in the directory. Booked from the page.']],
+        // More frustrations, each answered by another live platform (owner, 2026-12-06). They are written as moments an owner has had.
+        ...($live('engage') ? [['q' => 'Agreed on a handshake, and now they remember it differently?', 'turn' => null, 'line' => 'Put the agreement in Dot.Engage and have both sides sign it. The signed copy can be checked afterwards.', 'answer' => ['name' => 'Dot.Engage', 'logo' => 'engage', 'does' => 'Signed by both sides, with a copy anyone can check.']]] : []),
+        ...($live('pulse') ? [['q' => 'Let down by a supplier again?', 'turn' => null, 'line' => 'Post what you need on Dot.Pulse. It introduces the businesses that fit and shows why they were matched.', 'answer' => ['name' => 'Dot.Pulse', 'logo' => 'pulse', 'does' => 'Introductions matched to what you need.']]] : []),
+        ...($live('forms') ? [['q' => 'Did an order get lost in your WhatsApp again?', 'turn' => null, 'line' => 'Take orders and requests through a Dot.Forms link. Each one gets a status, so you can see which are still waiting.', 'answer' => ['name' => 'Dot.Forms', 'logo' => 'forms', 'does' => 'Every request in one list, with its status.']]] : []),
+        ...($live('hr') ? [['q' => 'Short-staffed today, and nobody told you?', 'turn' => null, 'line' => 'Staff ask for leave in Dot.HR and you approve it there. The schedule shows who is on which shift.', 'answer' => ['name' => 'Dot.HR', 'logo' => 'hr', 'does' => 'Leave requests and the shift schedule.']]] : []),
+        ...($live('design') ? [['q' => 'Need a poster by Friday, and the designer has gone quiet?', 'turn' => null, 'line' => 'Start from a template in Dot.Design and make it yourself, in your own colours and with your logo.', 'answer' => ['name' => 'Dot.Design', 'logo' => 'design', 'does' => 'Templates and a brand kit, in your browser.']]] : []),
         ['q' => 'Tired of working it all out alone?', 'turn' => null, 'line' => 'Ask it here. People who have been through it answer, and the answer that solved it is marked.', 'answer' => ['name' => 'Questions and answers', 'logo' => null, 'does' => 'Asked in plain words. Answered by people who have done it.']],
         ...($live('tasks') ? [['q' => 'Is the whole business still in your head?', 'turn' => null, 'line' => 'Put the work on a board in Dot.Tasks, so it carries on when you are not there.', 'answer' => ['name' => 'Dot.Tasks', 'logo' => 'tasks', 'does' => 'Who has what, and when it is due.']]] : []),
         // Then what it is all for.

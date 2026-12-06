@@ -48,6 +48,27 @@ extras that make joining easier:
 - On a phone a join bar stays at the bottom between the hero and the close. Signed-in people never see it.
 - A founder's note was previewed with blanks. It is not on the page; it goes in once the owner has written it.
 
+## Frustration questions, 2026-12-06
+
+The owner asked for frustrations an owner recognises, each answered by a live platform. They sit between the opening question and the
+four about what the business is for, and each is answered again by name under "The things in your way":
+
+| Question | What answers it |
+|---|---|
+| Still chasing people to pay you? | Dot.Finance |
+| Where is the next customer coming from? | The business page, bookings and its insights |
+| Agreed on a handshake, and now they remember it differently? | Dot.Engage |
+| Let down by a supplier again? | Dot.Pulse |
+| Did an order get lost in your WhatsApp again? | Dot.Forms |
+| Short-staffed today, and nobody told you? | Dot.HR |
+| Need a poster by Friday, and the designer has gone quiet? | Dot.Design |
+| Tired of working it all out alone? | Questions and answers |
+| Is the whole business still in your head? | Dot.Tasks and Dot.Files |
+
+A frustration slide shows a "What helps" panel in place of a photograph. A question about a platform is asked only while that platform
+is live, so the hero has up to 14 questions and the events run to `hero_cta_q14`. The dots share the width of the text column; on a
+phone the pause button sits on its own line above them.
+
 ## Rules the page keeps
 
 - A platform is named only while `BusinessTools::shown()` says it is live and public, and its words come from the platform catalogue.

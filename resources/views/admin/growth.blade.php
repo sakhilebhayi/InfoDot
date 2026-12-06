@@ -102,7 +102,7 @@
                     <thead><tr><th scope="col">What happened</th><th scope="col" class="num">Times</th></tr></thead>
                     <tbody>
                         @foreach ($homepage as $row)
-                            <tr><td class="title">{{ \Illuminate\Support\Str::of($row['event'])->replaceMatches('/^hero_cta_q(\d)$/', 'Hero button pressed under question $1')->replace(['hero_explore', 'close_cta', 'close_explore'], ['Hero "Explore" pressed', 'Closing button pressed', 'Closing "Explore" pressed'])->replaceMatches('/^reach_(\w+)$/', 'Read as far as: $1') }}</td><td class="num">{{ number_format($row['count']) }}</td></tr>
+                            <tr><td class="title">{{ \Illuminate\Support\Str::of($row['event'])->replaceMatches('/^hero_cta_q(\d+)$/', 'Hero button pressed under question $1')->replace(['hero_explore', 'close_cta', 'close_explore'], ['Hero "Explore" pressed', 'Closing button pressed', 'Closing "Explore" pressed'])->replaceMatches('/^reach_(\w+)$/', 'Read as far as: $1') }}</td><td class="num">{{ number_format($row['count']) }}</td></tr>
                         @endforeach
                     </tbody>
                 </table>

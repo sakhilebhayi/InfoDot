@@ -27,10 +27,10 @@ class HomepageStoryTest extends TestCase
 
         $this->assertSame(1, substr_count($html, '<h1'), 'one main heading');
         $this->assertMatchesRegularExpression('#<h1[^>]*>How\'s business going\? <span[^>]*>Really\.</span></h1>#', $html);
-        // Owner, 2026-12-06: four frustrations sit between the opening question and the four about what it is all for.
-        $this->assertSame(9, substr_count($html, 'data-hq-slide '));
+        // Owner, 2026-12-06: nine frustrations sit between the opening question and the four about what it is all for.
+        $this->assertSame(14, substr_count($html, 'data-hq-slide '));
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
-        foreach (['Still chasing people to pay you?', 'Where is the next customer coming from?', 'Tired of working it all out alone?', 'Is the whole business still in your head?'] as $frustration) {
+        foreach (['Still chasing people to pay you?', 'Where is the next customer coming from?', 'Agreed on a handshake, and now they remember it differently?', 'Let down by a supplier again?', 'Did an order get lost in your WhatsApp again?', 'Short-staffed today, and nobody told you?', 'Need a poster by Friday, and the designer has gone quiet?', 'Tired of working it all out alone?', 'Is the whole business still in your head?'] as $frustration) {
             $this->assertGreaterThanOrEqual(2, substr_count($text, $frustration), 'asked in the hero and answered in the story: '.$frustration);
         }
         $this->assertLessThan(strpos($text, 'Who are you building this for?'), strpos($text, 'Still chasing people to pay you?'));

@@ -90,8 +90,8 @@ class PublicDesignR57Test extends TestCase
         $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
         // R-80: the three picture scenes became five questions, each with its own photograph.
         // Five carry a photograph; the four frustrations carry a panel naming what helps.
-        $this->assertSame(9, substr_count($html, 'data-hq-photo'));
-        $this->assertSame(4, substr_count($html, 'hq__answer-name'));
+        $this->assertSame(14, substr_count($html, 'data-hq-photo'));
+        $this->assertSame(9, substr_count($html, 'hq__answer-name'));
         $this->assertStringContainsString('data-hq-pause', $html, 'the changing questions can always be paused');
         $this->assertStringContainsString('aria-label="Pause the changing questions"', $html);
         $this->assertStringNotContainsString('Photograph by', $html, 'credits live on the About page');
