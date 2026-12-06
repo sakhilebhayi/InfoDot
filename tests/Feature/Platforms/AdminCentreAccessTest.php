@@ -9,6 +9,7 @@ use App\Models\PlatformPlan;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Who gets into the admin centre (R-50 section 9): the platform administrator, and nobody else. Every route is
@@ -27,6 +28,8 @@ class AdminCentreAccessTest extends AdminCentreTestCase
 
     private int $featureId;
 
+    private int $connectEventId;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -39,6 +42,7 @@ class AdminCentreAccessTest extends AdminCentreTestCase
         $this->outboxId = (int) DB::table('entitlement_outbox')->value('id');
         $this->featureId = (int) DB::table('platform_features')->where('key', 'ai_breakdown')->value('id');
         DB::table('entitlement_outbox')->update(['failed_at' => now()]);
+        $this->connectEventId = (int) DB::table('connect_outbox')->insertGetId(['event_id' => (string) Str::uuid(), 'platform_key' => 'forms', 'type' => 'company.updated', 'order_key' => $this->team->uuid, 'payload' => '{}', 'failed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
     }
 
     /** Every admin centre route, with the body that makes it succeed. @return list<array{0: string, 1: string, 2: array<string, mixed>}> */
@@ -73,6 +77,8 @@ class AdminCentreAccessTest extends AdminCentreTestCase
             ['POST', $company.'/access', $why + ['platform' => 'forms', 'mode' => 'selected']],
             ['POST', $company.'/cancel', $why + ['platform' => 'forms', 'confirm' => 1]],
             ['GET', '/admin/platforms/infrastructure', []],
+            ['GET', '/admin/platforms/connections', []],
+            ['POST', '/admin/platforms/connections/events/'.$this->connectEventId.'/retry', []],
             ['GET', '/admin/platforms/outbox', []],
             ['POST', '/admin/platforms/outbox/'.$this->outboxId.'/retry', []],
             ['GET', '/admin/platforms/payments', []],
@@ -102,7 +108,7 @@ class AdminCentreAccessTest extends AdminCentreTestCase
         // Each registered route appears in doors() (decision and action routes several times), and each carries the gate.
         // R-54's four sign-in branding routes need a registered platform to act on and are walked, gate included, in
         // tests/Feature/CentralLogin/BrandingAdminTest; the loop below still checks that they carry the gate.
-        $this->assertCount(22, $registered->reject(fn ($route) => str_contains((string) $route->getName(), '.branding')));
+        $this->assertCount(24, $registered->reject(fn ($route) => str_contains((string) $route->getName(), '.branding')));
         $this->assertCount(4, $registered->filter(fn ($route) => str_contains((string) $route->getName(), '.branding')));
 
         foreach ($registered as $route) {

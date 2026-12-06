@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\Platforms\BrandingController;
 use App\Http\Controllers\Admin\Platforms\BundlesController;
 use App\Http\Controllers\Admin\Platforms\CatalogueController;
 use App\Http\Controllers\Admin\Platforms\CompaniesController;
+use App\Http\Controllers\Admin\Platforms\ConnectionsController;
 use App\Http\Controllers\Admin\Platforms\InfrastructureController;
 use App\Http\Controllers\Admin\Platforms\RecordsController;
 use App\Http\Controllers\Admin\SupportDeskController;
@@ -54,6 +55,12 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
 
     // What InfoDot has on record about each platform: read only, and never shown to a business.
     Route::get('/infrastructure', InfrastructureController::class)->middleware('throttle:60,1,admin.platforms.view')->name('.infrastructure');
+
+    // R-81 Dot Connect: which platform may call which, the passes issued and refused, and the people and company changes waiting to be told.
+    Route::controller(ConnectionsController::class)->group(function () {
+        Route::get('/connections', 'index')->middleware('throttle:60,1,admin.platforms.view')->name('.connections');
+        Route::post('/connections/events/{row}/retry', 'retry')->whereNumber('row')->middleware('throttle:30,1,admin.platforms.act')->name('.connections.retry');
+    });
 
     Route::controller(RecordsController::class)->group(function () {
         Route::get('/outbox', 'outbox')->middleware('throttle:60,1,admin.platforms.view')->name('.outbox');
