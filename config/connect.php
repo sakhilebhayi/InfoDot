@@ -69,6 +69,14 @@ return [
     ],
 
     /*
+    | Events (people and company changes told to the platforms, see App\Services\Connect\EventOutbox). Only the
+    | platforms named here are told, and for a company only those it holds. Empty by default: a platform is added
+    | when it can receive (POST /api/connect/v1/events), so nothing is sent to a platform that would only answer 404.
+    | Comma-separated in CONNECT_EVENT_PLATFORMS.
+    */
+    'event_platforms' => array_values(array_filter(array_map('trim', explode(',', (string) env('CONNECT_EVENT_PLATFORMS', ''))))),
+
+    /*
     | What each platform is the authority for (the data ownership matrix, R-81 assessment section 9). Another platform
     | may hold a reference to these records (uuid, display label, time read), never a copy of the record itself. A
     | platform that is not listed owns nothing that others reference yet.

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Listeners\Connect\RecordConnectEvents;
 use App\Listeners\DeactivateBookingProvider;
 use App\Listeners\RecordSeatReleased;
 use App\Listeners\SendMembershipChange;
@@ -9,6 +10,8 @@ use App\Listeners\SendVerificationEmailSafely;
 use App\Listeners\Sso\PropagateCentralLogout;
 use App\Listeners\Sso\RecordPlatformSession;
 use App\Listeners\SyncCompanyToFinance;
+use App\Models\TeamProfile;
+use App\Models\User;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
@@ -16,6 +19,7 @@ use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvi
 use Illuminate\Support\Facades\Event;
 use Laravel\Jetstream\Events\TeamCreated;
 use Laravel\Jetstream\Events\TeamDeleted;
+use Laravel\Jetstream\Events\TeamMemberAdded;
 use Laravel\Jetstream\Events\TeamMemberRemoved;
 use Laravel\Jetstream\Events\TeamMemberUpdated;
 use Laravel\Jetstream\Events\TeamUpdated;
@@ -33,11 +37,13 @@ class EventServiceProvider extends ServiceProvider
             SendVerificationEmailSafely::class,
         ],
         // Platforms that copy a company's membership are told at once (see MembershipWebhook).
-        TeamMemberRemoved::class => [[SendMembershipChange::class, 'handleRemoved'], RecordSeatReleased::class, DeactivateBookingProvider::class],
-        TeamMemberUpdated::class => [[SendMembershipChange::class, 'handleUpdated']],
-        TeamUpdated::class => [[SyncCompanyToFinance::class, 'updated']],
-        TeamDeleted::class => [[SendMembershipChange::class, 'handleDeleted'], [SyncCompanyToFinance::class, 'deleted']],
-        TeamCreated::class => [[SyncCompanyToFinance::class, 'created']],
+        TeamMemberRemoved::class => [[SendMembershipChange::class, 'handleRemoved'], RecordSeatReleased::class, DeactivateBookingProvider::class, [RecordConnectEvents::class, 'memberRemoved']],
+        TeamMemberUpdated::class => [[SendMembershipChange::class, 'handleUpdated'], [RecordConnectEvents::class, 'memberUpdated']],
+        // R-81 Dot Connect: the same changes, and the ones the webhook never carried, as events for every platform (off until CONNECT_ENABLED).
+        TeamMemberAdded::class => [[RecordConnectEvents::class, 'memberAdded']],
+        TeamUpdated::class => [[SyncCompanyToFinance::class, 'updated'], [RecordConnectEvents::class, 'companyUpdated']],
+        TeamDeleted::class => [[SendMembershipChange::class, 'handleDeleted'], [SyncCompanyToFinance::class, 'deleted'], [RecordConnectEvents::class, 'companyClosed']],
+        TeamCreated::class => [[SyncCompanyToFinance::class, 'created'], [RecordConnectEvents::class, 'companyCreated']],
         // R-20: ecosystem single sign-on — session registry and central-logout propagation.
         AccessTokenCreated::class => [RecordPlatformSession::class],
         Logout::class => [[PropagateCentralLogout::class, 'handleLogout']],
@@ -51,7 +57,9 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        // R-81 Dot Connect: a changed business profile and a switched business are model changes, not Jetstream events.
+        TeamProfile::saved(fn (TeamProfile $profile) => app(RecordConnectEvents::class)->profileSaved($profile));
+        User::updated(fn (User $person) => app(RecordConnectEvents::class)->personUpdated($person));
     }
 
     /**
