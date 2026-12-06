@@ -28,7 +28,7 @@
     @if ($mine->isNotEmpty())
         <section aria-labelledby="mine-h">
             <h2 class="ix-label" id="mine-h">You are hosting</h2>
-            <ul class="ix-list">
+            <ul class="ix-list" data-load-more="20" data-load-more-noun="seminars">
                 @foreach ($mine as $s)
                     <li style="padding: 12px 14px;">
                         <a href="{{ route('seminars.show', $s) }}"><strong>{{ $s->title }}</strong></a>
@@ -48,7 +48,7 @@
     @else
         <section aria-labelledby="upcoming-h">
             <h2 class="ix-label" id="upcoming-h">Coming up</h2>
-            <ul class="ix-list">
+            <ul class="ix-list" data-load-more="20" data-load-more-noun="seminars">
                 @foreach ($upcoming as $s)
                     @php($mineStatus = $registered[$s->id] ?? null)
                     <li style="padding: 14px;">
