@@ -3,6 +3,8 @@
     $statusText = ['available' => 'Open', 'full' => 'Full', 'unavailable' => 'Closed', 'outside_window' => '', 'not_offered' => 'Not offered'];
     $dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     $base = $type ? ['type' => $type->id] : [];
+    $public = $team->profile?->visibility === \App\Models\TeamProfile::PUBLIC;
+    $isMember = (bool) auth()->user()?->belongsToTeam($team);
 @endphp
 <x-app-layout :title="'Book an appointment with '.$team->name">
     @push('meta')<meta name="robots" content="noindex">@endpush
@@ -138,4 +140,19 @@
             <section class="ix-panel" aria-label="Terms"><div class="ix-panel__body"><h2 class="ix-h2">Terms</h2><p class="ix-biz__prose">{!! nl2br(e($setting->terms)) !!}</p></div></section>
         @endif
     @endif
+
+    @if ($public && ! $closed)
+        <section class="ix-panel ix-sharebar" aria-labelledby="share-h">
+            <div class="ix-panel__body">
+                <h2 class="ix-h2" id="share-h">{{ $isMember ? 'Send your booking page to customers' : 'Pass this booking page on' }}</h2>
+                @include('business._share', ['url' => route('business.book', $team), 'say' => $isMember ? 'Book an appointment with '.$team->name.':' : 'You can book an appointment with '.$team->name.' here:'])
+            </div>
+        </section>
+    @endif
+
+    @guest
+        @if ($public)
+            <p class="ix-madeon">{{ $team->name }} takes bookings on InfoDot. <a href="{{ route('register') }}">Set it up for your business, free</a></p>
+        @endif
+    @endguest
 </x-app-layout>

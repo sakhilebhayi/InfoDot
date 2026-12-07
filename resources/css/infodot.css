@@ -14493,3 +14493,15 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-yard--gigs .ix-yard__h { max-width: 18ch; }
 .ix-yardfind--kinds { grid-template-columns: minmax(0, 1fr); }
 .ix-yardempty + .ix-hint, .ix-plategrid + .ix-hint { margin-top: 20px; }
+
+/* ---- Passing a business page on: the two buttons, the link itself as text, and the line that says where the page was made ---- */
+.ix-share .ix-reach { margin-bottom: 10px; }
+.ix-share__link { display: block; padding: 8px 10px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius-sm); background: var(--ix-bg); font-family: inherit; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); overflow-wrap: anywhere; user-select: all; }
+.ix-share + .ix-trust__line { margin-top: 10px; }
+.ix-sharebar .ix-h2 { margin-bottom: 12px; }
+.ix-sharebar .ix-reach .ix-btn { flex: 0 1 auto; }
+.ix-madeon { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); }
+.ix-madeon a { font-weight: 600; color: var(--ix-text); }
+@media (max-width: 640px) {
+    .ix-sharebar .ix-reach .ix-btn { flex: 1 1 auto; }
+}
