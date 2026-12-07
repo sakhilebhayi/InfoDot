@@ -14380,3 +14380,11 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (max-width: 720px) {
     .ix-storyparts li { flex-basis: calc(50% - 1px); }
 }
+
+/* ---- Share how you started: each answer a numbered panel, as in the idea finder, and one panel to send it ---- */
+.ix-shareform .ix-fq { scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-shareform .ix-fq__q { cursor: pointer; }
+.ix-shareform .ix-input, .ix-shareform .ix-textarea { display: block; width: 100%; max-width: 76ch; }
+.ix-shareform .ix-fq .ix-error { margin: 8px 0 0; }
+.ix-join--send { margin: 8px 0 0; }
+.ix-join--send .ix-error { margin: -8px 0 0; }
