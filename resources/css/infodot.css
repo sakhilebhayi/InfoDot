@@ -14476,3 +14476,15 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (max-width: 560px) {
     .ix-levels { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- Become a Dot partner: the same opening, the terms or the money as facts, the rules as legs, and one panel for each thing to do ---- */
+.ix-yard--partner .ix-yard__h { max-width: 22ch; }
+.ix-partnerlink { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px dashed var(--ix-rule-strong); border-radius: var(--ix-radius); background: var(--ix-sunken); color: var(--ix-text); font-size: var(--dot-text-body-size); overflow-wrap: anywhere; user-select: all; }
+.ix-partnerpay { margin: 12px 0 20px; }
+.ix-partnerpay .ix-btn { min-height: 48px; height: auto; padding: 8px 18px; white-space: normal; }
+.ix-partnerbank { max-width: 34rem; float: none; }
+.ix-join--claim { margin-top: 12px; }
+.ix-claim { display: grid; gap: 6px; width: 100%; max-width: 26rem; }
+.ix-claim__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.ix-claim__row .ix-input, .ix-join__form .ix-claim__row .ix-btn { height: 44px; }
+.ix-join__form .ix-claim__row .ix-btn { width: auto; padding: 0 16px; font-size: var(--dot-text-body-sm-size); }

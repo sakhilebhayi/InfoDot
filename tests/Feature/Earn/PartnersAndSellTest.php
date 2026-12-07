@@ -179,6 +179,35 @@ class PartnersAndSellTest extends TestCase
         $this->assertNull($sell->whyNotCharge($this->partner));
     }
 
+    public function test_the_partner_page_states_the_terms_before_joining_and_the_money_after(): void
+    {
+        config(['earn.partners.commission_percent' => 20, 'earn.partners.months' => 12, 'earn.partners.hold_days' => 30]);
+
+        // Signed out: the terms as facts, the six rules, and a way in.
+        $html = $this->get(route('earn.partners'))->assertOk()
+            ->assertSee('Get businesses in your area online and earn 20% of their licence payments')
+            ->assertSee('<b>20</b>% of each licence payment', false)->assertSee('<b>12</b> months', false)->assertSee('<b>30</b> days', false)
+            ->assertSee('Free to join')->assertSee('Never take money from a business')->assertSee('declaring what you earn to SARS')
+            ->assertSee('Sign in to join')->assertSee('Create an account')->assertDontSee('Your partner link')
+            ->getContent();
+        $this->assertSame(6, substr_count($html, 'class="ix-leg__no"'));
+
+        // Signed in, not yet a partner: the two boxes to tick.
+        $this->actingAs($this->partner)->get(route('earn.partners'))->assertOk()->assertSee('I am 18 or over')->assertSee('Become a partner')->assertDontSee('Sign in to join');
+
+        // A partner: the money as facts, the link with its copy button, and the rules still on the page.
+        $profile = $this->joined();
+        $this->actingAs($this->partner)->get(route('earn.partners'))->assertOk()
+            ->assertSee('You are a Dot partner')->assertSee('Held for 30 days')->assertSee('Ready to pay')->assertSee('Businesses set up')
+            ->assertSee('data-copy-from="partner-link"', false)->assertSee($profile->code)
+            ->assertSee('Nothing yet. A line appears here each time a business you set up pays for a licence.')
+            ->assertSee('Only paid licences count')->assertDontSee('I am 18 or over');
+
+        $script = (string) file_get_contents(resource_path('js/copy-link.js'));
+        $this->assertStringNotContainsString('fetch(', $script, 'copying the link sends nothing');
+        $this->assertStringContainsString("import('./copy-link')", (string) file_get_contents(resource_path('js/app.js')));
+    }
+
     public function test_the_sell_page_shows_the_path_and_promises_no_income(): void
     {
         $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Reach the level to charge')->assertSee('Nothing here promises income');
