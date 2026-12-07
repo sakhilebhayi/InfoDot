@@ -11,6 +11,7 @@ use App\Rules\DeliverableEmailDomain;
 use App\Services\Identity\IdentityProtection;
 use App\Services\Verification\VerificationService;
 use App\Support\Capture\Capture;
+use App\Support\Capture\Country;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -70,16 +71,18 @@ class BusinessVerificationController extends Controller
         $this->authoriseBusiness($team);
 
         // The website is read into its standard form first, so a bare domain is accepted. A well-formed address proves nothing about ownership.
-        $captured = Capture::read($request, ['website' => 'web']);
+        $phoneCountry = Country::code($request->input('registration_country')) ?? $team->profile?->phoneCountry() ?? Country::HOME;
+        $captured = Capture::read($request, ['website' => 'web', 'registration_country' => 'country', 'phone' => "phone:$phoneCountry"]);
 
         $data = $request->validate([
             'category' => ['required', Rule::in(array_keys(BusinessVerification::CATEGORIES))],
             'registered_name' => ['required', 'string', 'max:160'],
             'trading_name' => ['nullable', 'string', 'max:160'],
             'registration_number' => ['nullable', 'required_if:category,registered_company', 'string', 'max:60'],
-            'registration_country' => ['required', 'string', 'max:60'],
+            // A verification application is a new record, so the country must be one from the list.
+            'registration_country' => Capture::country(required: true),
             'website' => Capture::website(),
-            'phone' => ['nullable', 'string', 'max:40'],
+            'phone' => Capture::phone($phoneCountry),
             'address' => ['nullable', 'string', 'max:500'],
             'applicant_role' => ['required', 'string', 'max:80'],
             'declaration' => ['accepted'],

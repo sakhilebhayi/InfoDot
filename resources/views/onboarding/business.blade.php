@@ -102,7 +102,8 @@
                     </div>
                     <div class="ix-field">
                         <x-jet-label for="contact_phone" value="Business phone" />
-                        <x-jet-input id="contact_phone" type="tel" inputmode="tel" autocomplete="tel" name="contact_phone" :value="old('contact_phone', $p['contact_phone'] ?? '')" maxlength="40" />
+                        <x-jet-input id="contact_phone" type="tel" inputmode="tel" autocomplete="tel" name="contact_phone" :value="old('contact_phone', $p['contact_phone'] ?? '')" maxlength="40" aria-describedby="contact_phone-hint" data-capture="phone" data-capture-url="{{ route('capture.preview') }}" />
+                        @include('partials.capture-hint', ['field' => 'contact_phone', 'id' => 'contact_phone', 'words' => \App\Support\Capture\Phone::hint()])
                         @isset($p['contact_phone'])<p class="ix-hint">Read from {{ $isDoc ? 'your document' : $site }}.</p>@endisset
                     </div>
                     <div class="ix-field">

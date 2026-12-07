@@ -37,6 +37,14 @@ final class SocialProfile
             'label' => 'YouTube', 'hosts' => ['youtube.com', 'youtu.be'], 'handle' => '/^[\p{L}\p{N}._\-]{3,30}$/u',
             'not_profiles' => ['watch', 'shorts', 'playlist', 'results', 'feed', 'embed', 'live'], 'example' => 'youtube.com/@yourbusiness',
         ],
+        'tiktok' => [
+            'label' => 'TikTok', 'hosts' => ['tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'], 'handle' => '/^(?!.*\.$)[A-Za-z0-9._]{2,24}$/',
+            'not_profiles' => ['tag', 'music', 'discover', 'foryou', 'video', 't', 'explore', 'live', 'search', 'embed'], 'example' => 'tiktok.com/@yourbusiness',
+        ],
+        'whatsapp' => [
+            'label' => 'WhatsApp', 'hosts' => ['wa.me', 'whatsapp.com', 'api.whatsapp.com', 'chat.whatsapp.com'], 'handle' => '/^\d{7,15}$/',
+            'not_profiles' => ['channel', 'download', 'business', 'legal', 'privacy'], 'example' => 'wa.me/27820000000',
+        ],
     ];
 
     /** Sub-domains that are the same site: the mobile site, and LinkedIn's country sites. */
@@ -52,12 +60,15 @@ final class SocialProfile
     {
         $label = self::label($platform);
 
-        return $platform === 'linkedin'
-            ? 'Paste the link to your LinkedIn page. We will tidy it for you.'
-            : "Type your $label username or paste the link. We will format it for you.";
+        return match ($platform) {
+            'linkedin' => 'Paste the link to your LinkedIn page. We will tidy it for you.',
+            'whatsapp' => 'Type the number the business uses on WhatsApp, or paste its wa.me link. Without a country code it is read as a number in '.Country::name(Country::HOME).'.',
+            default => "Type your $label username or paste the link. We will format it for you.",
+        };
     }
 
-    public static function resolve(string $platform, mixed $typed): Captured
+    /** @param  string|null  $country  two-letter code of the country a WhatsApp number typed without a code belongs to */
+    public static function resolve(string $platform, mixed $typed, ?string $country = null): Captured
     {
         $text = WebAddress::clean($typed);
         if ($text === '' || ! isset(self::PLATFORMS[$platform])) {
@@ -65,6 +76,9 @@ final class SocialProfile
         }
 
         $link = self::asLink($text);
+        if ($platform === 'whatsapp' && ($link === null || self::platformOf($link['host']) === 'whatsapp')) {
+            return self::whatsapp($text, $link, $country);
+        }
 
         return $link === null ? self::fromHandle($platform, $text) : self::fromLink($platform, $text, $link);
     }
@@ -105,12 +119,12 @@ final class SocialProfile
         $label = self::label($platform);
         $found = self::platformOf($link['host']);
         if ($found === null) {
-            return new Captured($text, message: "That link is not on $label. Type your $label username, or paste the link to your $label page.");
+            return new Captured($text, message: "That link is not on $label. ".ucfirst(self::ask($platform)).($platform === 'linkedin' ? '.' : ", or paste the link to your $label page."));
         }
         if ($found !== $platform) {
             $other = self::label($found);
 
-            return new Captured($text, message: 'That is '.($found === 'x' || $found === 'instagram' ? 'an' : 'a')." $other link. Put it in the $other box, and ".($platform === 'linkedin' ? 'paste the link to your LinkedIn page here.' : "type your $label username here."));
+            return new Captured($text, message: 'That is '.(in_array($found, ['x', 'instagram'], true) ? 'an' : 'a')." $other link. Put it in the $other box, and ".self::ask($platform).' here.');
         }
 
         $segments = $link['path'] === '' ? [] : explode('/', $link['path']);
@@ -118,7 +132,7 @@ final class SocialProfile
         if ($first === '' && ! ($platform === 'facebook' && $link['query'] !== '')) {
             return new Captured($text, message: "That is the $label home page. Add your username, for example ".self::PLATFORMS[$platform]['example']);
         }
-        if (in_array(strtolower($first), self::PLATFORMS[$platform]['not_profiles'], true) || ($platform === 'youtube' && $link['host'] === 'youtu.be')) {
+        if (in_array(strtolower($first), self::PLATFORMS[$platform]['not_profiles'], true) || in_array($link['host'], ['youtu.be', 'vm.tiktok.com', 'vt.tiktok.com'], true)) {
             return new Captured($text, message: "That link opens a post or a page on $label, not your profile. Type your $label username instead.");
         }
 
@@ -154,6 +168,7 @@ final class SocialProfile
             'instagram' => "https://www.instagram.com/$handle/",
             'x' => "https://x.com/$handle",
             'youtube' => "https://www.youtube.com/@$handle",
+            'tiktok' => "https://www.tiktok.com/@$handle",
             default => "https://www.facebook.com/$handle",
         };
 
@@ -218,9 +233,52 @@ final class SocialProfile
         return new Captured($text, message: 'That does not look like a YouTube channel. Type your channel name, or paste its link, for example '.self::PLATFORMS['youtube']['example']);
     }
 
+    /**
+     * A WhatsApp contact: a phone number, or a wa.me link to a number or to a business's short message link.
+     *
+     * @param  array{host: string, path: string, query: string}|null  $link
+     */
+    private static function whatsapp(string $text, ?array $link, ?string $country): Captured
+    {
+        if ($link === null) {
+            $digits = Phone::digits($text, $country);
+
+            return $digits === null
+                ? new Captured($text, message: 'That does not look like a WhatsApp number. Type the number with its country code, for example +27 82 000 0000, or paste the wa.me link.')
+                : new Captured($text, "https://wa.me/$digits", shown: "wa.me/$digits");
+        }
+        if ($link['host'] === 'chat.whatsapp.com') {
+            return new Captured($text, message: 'That link invites people to a group. Type the number the business uses on WhatsApp instead.');
+        }
+        $segments = $link['path'] === '' ? [] : explode('/', $link['path']);
+        parse_str($link['query'], $params);
+        $number = $link['host'] === 'wa.me' ? ($segments[0] ?? '') : (is_string($params['phone'] ?? null) ? $params['phone'] : '');
+        if ($link['host'] === 'wa.me' && strtolower($number) === 'message' && preg_match('/^[A-Za-z0-9]{6,40}$/', $segments[1] ?? '') === 1) {
+            return new Captured($text, 'https://wa.me/message/'.$segments[1], shown: 'wa.me/message/'.$segments[1]);
+        }
+        $digits = preg_match('/^\+?[\d\s\-]{7,20}$/', $number) === 1 ? Phone::digits('+'.ltrim($number, '+'), $country) : null;
+
+        return $digits === null
+            ? new Captured($text, message: 'That WhatsApp link has no phone number in it. Type the number the business uses on WhatsApp, for example +27 82 000 0000.')
+            : new Captured($text, "https://wa.me/$digits", shown: "wa.me/$digits");
+    }
+
+    /** What to type in a platform's box, as the middle of a sentence. */
+    private static function ask(string $platform): string
+    {
+        return match ($platform) {
+            'linkedin' => 'paste the link to your LinkedIn page',
+            'whatsapp' => 'type the number the business uses on WhatsApp',
+            default => 'type your '.self::label($platform).' username',
+        };
+    }
+
     /** The host without the sub-domains that are the same site. */
     private static function site(string $host): string
     {
+        if (self::platformOf($host) !== null) {
+            return $host;
+        }
         $bare = (string) preg_replace(self::SAME_SITE, '', $host);
 
         return self::platformOf($bare) !== null ? $bare : $host;

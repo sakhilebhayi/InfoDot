@@ -10,6 +10,7 @@ use App\Models\BusinessProject;
 use App\Models\BusinessService;
 use App\Models\Team;
 use App\Services\Attachments\TeamMediaService;
+use App\Support\Capture\Capture;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -199,7 +200,7 @@ class BusinessShowcaseController extends Controller
     public function updateLocation(Request $request, Team $team, BusinessLocation $location): RedirectResponse
     {
         $this->owned($request, $team, $location->team_id);
-        $location->fill($this->validateLocation($request))->save();
+        $location->fill($this->validateLocation($request, $location))->save();
         BusinessProfileEvent::record($team, $request->user(), 'location_changed', $location->label.', '.$location->city);
 
         return $this->back($team, 'locations', $location->label.' was saved.');
@@ -215,15 +216,17 @@ class BusinessShowcaseController extends Controller
     }
 
     /** @return array<string, mixed> */
-    private function validateLocation(Request $request): array
+    private function validateLocation(Request $request, ?BusinessLocation $location = null): array
     {
+        Capture::read($request, ['country' => 'country']);
+
         return $request->validate([
             'label' => ['required', 'string', 'min:2', 'max:80'],
             'address' => ['nullable', 'string', 'max:255'],
             'city' => ['required', 'string', 'min:2', 'max:80'],
             'province' => ['nullable', 'string', 'max:80'],
             'postal_code' => ['nullable', 'string', 'max:12'],
-            'country' => ['nullable', 'string', 'max:60'],
+            'country' => Capture::country($location?->country),
             'show_address' => ['nullable', 'boolean'],
         ]) + ['show_address' => false];
     }

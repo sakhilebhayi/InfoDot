@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Services\Identity\IdentityProtection;
 use App\Services\Verification\VerificationService;
+use App\Support\Capture\Country;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -40,7 +41,13 @@ use Illuminate\Support\Carbon;
 class TeamProfile extends Model
 {
     /** The social/professional link slots the profile form offers. */
-    public const LINK_KEYS = ['linkedin', 'facebook', 'instagram', 'x', 'youtube'];
+    public const LINK_KEYS = ['linkedin', 'facebook', 'instagram', 'x', 'youtube', 'tiktok', 'whatsapp'];
+
+    /** The country a phone number typed without a country code is read in: where the business is registered or billed, else the home country. */
+    public function phoneCountry(): string
+    {
+        return Country::code($this->registration_country) ?? Country::code($this->billing_country) ?? Country::HOME;
+    }
 
     /** R-72 (F-04): the business sizes a profile can choose, so the directory's size filter stays consistent. */
     public const SIZE_BANDS = ['Just me', '2 to 10 people', '11 to 50 people', '51 to 200 people', '201 to 500 people', 'More than 500 people'];

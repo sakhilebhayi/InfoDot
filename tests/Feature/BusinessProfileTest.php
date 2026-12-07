@@ -54,10 +54,10 @@ class BusinessProfileTest extends TestCase
 
     public function test_owner_and_admin_shape_the_profile_and_members_and_outsiders_do_not(): void
     {
-        $fields = ['description' => 'We drill and equip boreholes.', 'industry' => 'Water services', 'website' => 'https://acme.example'];
+        $fields = ['description' => 'We drill and equip boreholes.', 'industry' => 'Construction and property', 'website' => 'https://acme.example'];
 
         $this->actingAs($this->owner)->post('/business/'.$this->acme->uuid.'/profile', $fields)->assertRedirect();
-        $this->assertSame('Water services', $this->acme->profile()->first()->industry);
+        $this->assertSame('Construction and property', $this->acme->profile()->first()->industry);
 
         $this->actingAs($this->admin)->post('/business/'.$this->acme->uuid.'/profile', ['description' => 'Updated by the administrator.'])->assertRedirect();
         $this->assertSame('Updated by the administrator.', $this->acme->profile()->first()->fresh()->description);

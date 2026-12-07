@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "giggsey/libphonenumber-for-php": "^9.0",
         "guzzlehttp/guzzle": "^7.10",
         "jeremy379/laravel-openid-connect": "^3.3",
         "laravel/cashier": "^16.6",

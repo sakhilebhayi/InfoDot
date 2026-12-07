@@ -13,6 +13,8 @@ use App\Services\Booking\BookingFeature;
 use App\Services\Booking\BookingRefused;
 use App\Services\Booking\Bookings;
 use App\Support\ActingCompany;
+use App\Support\Capture\Capture;
+use App\Support\Capture\Country;
 use App\Support\LocalDate;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
@@ -147,13 +149,17 @@ class BookingPublicController extends Controller
         $setting = BookingSetting::forTeam($team);
         $hasTerms = filled($setting->terms);
 
+        // The person's number is read in the business's country unless it carries its own country code.
+        $phoneCountry = $team->profile?->phoneCountry() ?? Country::HOME;
+        Capture::read($request, ['phone' => "phone:$phoneCountry"]);
+
         $data = $request->validate([
             'type' => ['required', 'integer'],
             'start' => ['required', 'string', 'regex:'.self::START_FORMAT],
             'name' => ['required', 'string', 'min:2', 'max:120'],
             // The person's own account address is never judged; a different address they type must be one that can receive mail.
             'email' => array_filter(['bail', 'required', strcasecmp(trim((string) $request->input('email')), (string) $user->email) !== 0 ? new DeliverableEmailDomain : null, 'email', 'max:190']),
-            'phone' => ['nullable', 'string', 'max:40'],
+            'phone' => Capture::phone($phoneCountry),
             'company' => ['nullable', 'string', 'max:160'],
             ActingCompany::FIELD => ['nullable', 'string', 'max:20'],
             'reason' => ['nullable', 'string', 'max:1500'],

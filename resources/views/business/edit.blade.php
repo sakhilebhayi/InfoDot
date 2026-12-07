@@ -132,18 +132,28 @@
                 <form method="post" action="{{ route('business.update', $team) }}" class="ix-form">
                     @csrf
                     <div class="ix-form__row"><label class="ix-label" for="trading_name">Trading name</label><input class="ix-input" id="trading_name" name="trading_name" maxlength="160" value="{{ old('trading_name', $profile->trading_name) }}"></div>
-                    <div class="ix-form__row"><label class="ix-label" for="industry">Industry</label><input class="ix-input" id="industry" name="industry" maxlength="80" value="{{ old('industry', $profile->industry) }}"></div>
-                    <div class="ix-form__row"><label class="ix-label" for="category">Category</label><input class="ix-input" id="category" name="category" maxlength="80" value="{{ old('category', $profile->category) }}"></div>
+                    <div class="ix-form__row"><label class="ix-label" for="industry">Industry</label><select class="ix-select" id="industry" name="industry">
+                            <option value="">Not given</option>
+                            @php $industryNow = old('industry', $profile->industry); @endphp
+                            @if (filled($industryNow) && ! in_array($industryNow, $industries, true))<option value="{{ $industryNow }}" selected>{{ $industryNow }} (as given before)</option>@endif
+                            @foreach ($industries as $name)<option value="{{ $name }}" @selected($industryNow === $name)>{{ $name }}</option>@endforeach
+                        </select></div>
+                    <div class="ix-form__row"><label class="ix-label" for="category">Category</label><select class="ix-select" id="category" name="category">
+                            <option value="">Not given</option>
+                            @php $categoryNow = old('category', $profile->category); @endphp
+                            @if (filled($categoryNow) && ! $categories->contains('name', $categoryNow))<option value="{{ $categoryNow }}" selected>{{ $categoryNow }} (as given before)</option>@endif
+                            @foreach ($categories as $c)<option value="{{ $c->name }}" @selected($categoryNow === $c->name)>{{ $c->name }}</option>@endforeach
+                        </select></div>
                     <div class="ix-form__row"><label class="ix-label" for="industries_served">Industries served <span class="ix-hint">who your customers are</span></label><input class="ix-input" id="industries_served" name="industries_served" maxlength="300" value="{{ old('industries_served', $profile->industries_served) }}" placeholder="For example: Mining, agriculture, local government"></div>
                     <div class="ix-form__row"><label class="ix-label" for="products_services">More about what you offer <span class="ix-hint">optional; list each offering under Services and products</span></label><textarea class="ix-textarea" id="products_services" name="products_services" rows="3" maxlength="2000">{{ old('products_services', $profile->products_services) }}</textarea></div>
 
                     <h2 id="facts">Registry facts</h2>
                     <div class="ix-form__row"><label class="ix-label" for="location">Location</label><input class="ix-input" id="location" name="location" maxlength="160" value="{{ old('location', $profile->location) }}" placeholder="Town or city, province"></div>
                     <div class="ix-form__row"><label class="ix-label" for="regions">Service areas</label><input class="ix-input" id="regions" name="regions" maxlength="160" value="{{ old('regions', $profile->regions) }}" placeholder="Where you take work: provinces, towns or regions"></div>
-                    <div class="ix-form__row"><label class="ix-label" for="billing_country">Billing country</label><input class="ix-input" id="billing_country" name="billing_country" maxlength="60" value="{{ old('billing_country', $profile->billing_country) }}" placeholder="Where invoices are issued to"><p class="ix-hint">Used only for invoices. It is never shown on the business page.</p></div>
+                    <div class="ix-form__row"><label class="ix-label" for="billing_country">Billing country</label><div>@include('partials.country-select', ['id' => 'billing_country', 'name' => 'billing_country', 'value' => old('billing_country', $profile->billing_country)])<p class="ix-hint">Where invoices are issued to. Used only for invoices; it is never shown on the business page.</p></div></div>
                     <div class="ix-form__row"><label class="ix-label" for="vat_number">VAT number</label><input class="ix-input" id="vat_number" name="vat_number" maxlength="30" value="{{ old('vat_number', $profile->vat_number) }}" placeholder="Where applicable"><p class="ix-hint">Used only for invoices. It is never shown on the business page.</p></div>
                     <div class="ix-form__row"><label class="ix-label" for="registration_number">Business registration number</label><input class="ix-input" id="registration_number" name="registration_number" maxlength="60" value="{{ old('registration_number', $profile->registration_number) }}" placeholder="Where applicable"></div>
-                    <div class="ix-form__row"><label class="ix-label" for="registration_country">Country of registration</label><input class="ix-input" id="registration_country" name="registration_country" maxlength="60" value="{{ old('registration_country', $profile->registration_country) }}"></div>
+                    <div class="ix-form__row"><label class="ix-label" for="registration_country">Country of registration</label>@include('partials.country-select', ['id' => 'registration_country', 'name' => 'registration_country', 'value' => old('registration_country', $profile->registration_country)])</div>
                     <div class="ix-form__row"><label class="ix-label" for="established_on">Established</label><input class="ix-input" type="date" id="established_on" name="established_on" max="{{ now()->toDateString() }}" value="{{ old('established_on', $profile->established_on?->toDateString()) }}"></div>
                     <div class="ix-form__row">
                         <label class="ix-label" for="size">Business size</label>
@@ -161,17 +171,19 @@
 
                     <h2 id="contact">Contact and links</h2>
                     <p class="ix-hint">Only the business’s own details belong here, never a person’s private number. Untick a detail to keep it on record but off the business page.</p>
-                    @foreach ([['website', 'website', 'Website', 'text'], ['email', 'contact_email', 'Business email', 'email'], ['phone', 'contact_phone', 'Business phone', 'text']] as [$key, $field, $label, $type])
+                    @foreach ([['website', 'website', 'Website', 'text'], ['email', 'contact_email', 'Business email', 'email'], ['phone', 'contact_phone', 'Business phone', 'tel']] as [$key, $field, $label, $type])
                         <div class="ix-form__row">
                             <label class="ix-label" for="{{ $field }}">{{ $label }}</label>
                             <div>
                             <div class="ix-contactrow">
-                                <input class="ix-input" type="{{ $type }}" id="{{ $field }}" name="{{ $field }}" maxlength="{{ $key === 'phone' ? 40 : 255 }}" value="{{ old($field, $profile->{$field}) }}" @if($key === 'website') inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="website-hint" data-capture="web" data-capture-url="{{ route('capture.preview') }}" @error('website') aria-invalid="true" @enderror @endif>
+                                <input class="ix-input" type="{{ $type }}" id="{{ $field }}" name="{{ $field }}" maxlength="{{ $key === 'phone' ? 40 : 255 }}" value="{{ old($field, $profile->{$field}) }}" @if($key === 'website') inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="website-hint" data-capture="web" data-capture-url="{{ route('capture.preview') }}" @error('website') aria-invalid="true" @enderror @endif @if($key === 'phone') inputmode="tel" autocomplete="tel" aria-describedby="contact_phone-hint" data-capture="phone:{{ $profile->phoneCountry() }}" data-capture-url="{{ route('capture.preview') }}" @error('contact_phone') aria-invalid="true" @enderror @endif>
                                 <input type="hidden" name="public_contact[{{ $key }}]" value="0">
                                 <label class="ix-choice__chk"><input type="checkbox" name="public_contact[{{ $key }}]" value="1" @checked(old('public_contact.'.$key, $profile->shows($key)))> Show on the page</label>
                             </div>
                             @if ($key === 'website')
                                 @include('partials.capture-hint', ['field' => 'website', 'id' => 'website', 'words' => \App\Support\Capture\WebAddress::HINT])
+                            @elseif ($key === 'phone')
+                                @include('partials.capture-hint', ['field' => 'contact_phone', 'id' => 'contact_phone', 'words' => \App\Support\Capture\Phone::hint($profile->phoneCountry())])
                             @endif
                             </div>
                         </div>

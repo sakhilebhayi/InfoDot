@@ -166,7 +166,7 @@
                             </div>
                             <div class="ix-field">
                                 <label class="ix-label" for="registration_country">Registered in</label>
-                                <input id="registration_country" name="registration_country" class="ix-input" maxlength="60" required value="{{ old('registration_country', $profile?->registration_country ?? 'South Africa') }}">
+                                @include('partials.country-select', ['id' => 'registration_country', 'name' => 'registration_country', 'required' => true, 'fresh' => true, 'value' => old('registration_country', $profile?->registration_country ?? \App\Support\Capture\Country::name(\App\Support\Capture\Country::HOME))])
                             </div>
                         </div>
                         <div class="ix-form__row">
@@ -194,7 +194,8 @@
                         <div class="ix-form__row">
                             <div class="ix-field">
                                 <label class="ix-label" for="phone">Business telephone</label>
-                                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="ix-input" maxlength="40" value="{{ old('phone', $profile?->contact_phone) }}">
+                                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="ix-input" maxlength="40" value="{{ old('phone', $profile?->contact_phone) }}" aria-describedby="phone-hint" data-capture="phone:{{ $profile?->phoneCountry() ?? \App\Support\Capture\Country::HOME }}" data-capture-url="{{ route('capture.preview') }}" @error('phone') aria-invalid="true" @enderror>
+                                @include('partials.capture-hint', ['field' => 'phone', 'id' => 'phone', 'words' => \App\Support\Capture\Phone::hint($profile?->phoneCountry())])
                             </div>
                             <div class="ix-field">
                                 <label class="ix-label" for="address">Operating address</label>

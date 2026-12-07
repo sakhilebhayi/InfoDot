@@ -23,6 +23,8 @@ use App\Services\Enquiries\AppointmentRequests;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Insights\BusinessInsights;
 use App\Support\Capture\Capture;
+use App\Support\Capture\Country;
+use App\Support\Industry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -127,6 +129,7 @@ class BusinessProfileController extends Controller
             'cover' => Attachment::shown($team->currentMedia('cover')),
             'gallery' => $team->gallery()->filter->onDisk()->values(),
             'categories' => BusinessCategory::where('active', true)->orderBy('sort')->get(),
+            'industries' => array_values(Industry::options()),
             'chosen' => $team->categories()->pluck('business_categories.id')->all(),
             'services' => $team->services()->get(),
             'projects' => $team->projects()->get(),
@@ -187,22 +190,24 @@ class BusinessProfileController extends Controller
 
         // A website or a social profile is read into its standard form first, so a username or a bare domain is accepted.
         $links = Capture::profileLinks();
-        $captured = Capture::read($request, ['website' => 'web'] + $links['fields']);
+        $onRecord = $team->profile;
+        $phoneCountry = Country::code($request->input('registration_country')) ?? $onRecord?->phoneCountry() ?? Country::HOME;
+        $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => "phone:$phoneCountry", 'registration_country' => 'country', 'billing_country' => 'country'] + $links['fields']);
 
         $data = $request->validate([
             'trading_name' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:2000'],
-            'industry' => ['nullable', 'string', 'max:80'],
-            'category' => ['nullable', 'string', 'max:80'],
+            'industry' => ['nullable', 'string', 'max:80', Rule::in([...array_values(Industry::options()), ...array_filter([$onRecord?->industry])])],
+            'category' => ['nullable', 'string', 'max:80', Rule::in([...BusinessCategory::where('active', true)->pluck('name')->all(), ...array_filter([$onRecord?->category])])],
             'products_services' => ['nullable', 'string', 'max:2000'],
             'location' => ['nullable', 'string', 'max:160'],
             'regions' => ['nullable', 'string', 'max:160'],
             'website' => Capture::website(),
             'contact_email' => array_filter(['bail', 'nullable', $request->input('contact_email') !== $team->profile?->contact_email ? new DeliverableEmailDomain : null, 'email', 'max:255']),
-            'contact_phone' => ['nullable', 'string', 'max:40'],
+            'contact_phone' => Capture::phone($phoneCountry, $onRecord?->contact_phone),
             'registration_number' => ['nullable', 'string', 'max:60'],
-            'registration_country' => ['nullable', 'string', 'max:60'],
-            'billing_country' => ['nullable', 'string', 'max:60'],
+            'registration_country' => Capture::country($onRecord?->registration_country),
+            'billing_country' => Capture::country($onRecord?->billing_country),
             'vat_number' => ['nullable', 'string', 'max:30', 'regex:/^[A-Za-z0-9 .\\-]+$/'],
             'established_on' => ['nullable', 'date', 'before_or_equal:today'],
             // An older free-text size may be kept as it is; any change is to one of the bands.

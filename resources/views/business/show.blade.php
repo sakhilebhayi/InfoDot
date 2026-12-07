@@ -383,7 +383,7 @@
                             @if ($phone)<div><dt>Phone</dt><dd>{{ $phone }}</dd></div>@endif
                             @if ($addressed)<div><dt>Address</dt><dd>{{ $addressed->publicLine() }}</dd></div>@endif
                             @foreach ($links as $key => $url)
-                                <div><dt>{{ ['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X', 'youtube' => 'YouTube'][$key] ?? ucfirst($key) }}</dt><dd><a href="{{ $url }}" rel="noopener nofollow">{{ \Illuminate\Support\Str::limit(preg_replace('#^https?://(www\.)?#', '', $url), 40) }}</a></dd></div>
+                                <div><dt>{{ \App\Support\Capture\SocialProfile::label($key) }}</dt><dd><a href="{{ $url }}" rel="noopener nofollow">{{ \Illuminate\Support\Str::limit(preg_replace('#^https?://(www\.)?#', '', $url), 40) }}</a></dd></div>
                             @endforeach
                         </dl>
                         @if ($hidden->isNotEmpty())

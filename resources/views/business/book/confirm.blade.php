@@ -38,7 +38,7 @@
                 <div><label class="ix-label" for="email">Email</label><input class="ix-input" id="email" name="email" type="email" required maxlength="190" autocomplete="email" value="{{ old('email', $user->email) }}"></div>
             </div>
             <div class="ix-form__row">
-                <div><label class="ix-label" for="phone">Phone <span class="ix-hint">optional</span></label><input class="ix-input" id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" value="{{ old('phone') }}"></div>
+                <div><label class="ix-label" for="phone">Phone <span class="ix-hint">optional</span></label><input class="ix-input" id="phone" name="phone" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" value="{{ old('phone') }}" aria-describedby="phone-hint" data-capture="phone:{{ $team->profile?->phoneCountry() ?? \App\Support\Capture\Country::HOME }}" data-capture-url="{{ route('capture.preview') }}" @error('phone') aria-invalid="true" @enderror>@include('partials.capture-hint', ['field' => 'phone', 'id' => 'phone', 'words' => \App\Support\Capture\Phone::hint($team->profile?->phoneCountry())])</div>
                 @if ($companies->isEmpty())
                     <div><label class="ix-label" for="company">Your business <span class="ix-hint">optional</span></label><input class="ix-input" id="company" name="company" type="text" maxlength="160" value="{{ old('company') }}"></div>
                 @endif
