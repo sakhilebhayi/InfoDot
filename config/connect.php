@@ -76,7 +76,7 @@ return [
     */
     'opens' => [
         'sheet' => [
-            ['from' => 'files', 'label' => 'Open in Dot.Sheet', 'extensions' => ['csv', 'xlsx', 'xls', 'ods'], 'path' => '/open/files/{uuid}'],
+            ['from' => 'files', 'label' => 'Open in Dot.Sheet', 'extensions' => ['csv', 'xlsx', 'xls'], 'path' => '/open/files/{uuid}'],
         ],
     ],
 

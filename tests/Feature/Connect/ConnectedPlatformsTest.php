@@ -206,7 +206,7 @@ class ConnectedPlatformsTest extends PlatformTestCase
     {
         $platforms = collect($this->as('sheet', self::SHEET)->getJson('/api/connect/v1/registry')->assertOk()->json('platforms'))->keyBy('key');
 
-        $this->assertSame([['from' => 'files', 'label' => 'Open in Dot.Sheet', 'extensions' => ['csv', 'xlsx', 'xls', 'ods'], 'path' => '/open/files/{uuid}']], $platforms['sheet']['opens']);
+        $this->assertSame([['from' => 'files', 'label' => 'Open in Dot.Sheet', 'extensions' => ['csv', 'xlsx', 'xls'], 'path' => '/open/files/{uuid}']], $platforms['sheet']['opens']);
         $this->assertSame([], $platforms['files']['opens']);
     }
 }
