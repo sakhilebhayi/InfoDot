@@ -126,8 +126,8 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // "anyone"; each page decides who may see it from the business's own setting.
 Route::get('/businesses', [BusinessDirectoryController::class, 'index'])->middleware('throttle:120,1,businesses')->name('businesses.index');
 Route::get('/businesses/featured', [BusinessFeatureController::class, 'rules'])->middleware('throttle:60,1,businesses.featured')->name('businesses.featured');
-// Contact actions on a business page are counted for the business's insights (R-33 §9): a count, nothing about the visitor.
-Route::post('/business/{team:uuid}/track/{action}', [BusinessInsightsController::class, 'track'])->whereIn('action', ['call', 'email', 'website', 'map'])->middleware('throttle:60,1,business.track')->name('business.track');
+// Contact actions on a business page, and passing the page on, are counted for the business's insights (R-33 §9): a count, nothing about the visitor.
+Route::post('/business/{team:uuid}/track/{action}', [BusinessInsightsController::class, 'track'])->whereIn('action', ['call', 'email', 'website', 'map', 'share'])->middleware('throttle:60,1,business.track')->name('business.track');
 // R-64 phase 8: stopping the daily summary from the email itself. Signed, so only a message we sent can use it; no sign-in needed.
 Route::get('/journey/unsubscribe/{user}', [NotificationPreferencesController::class, 'journeyUnsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,journey.unsubscribe'])->name('journey.unsubscribe');
 Route::post('/journey/unsubscribe/{user}', [NotificationPreferencesController::class, 'journeyConfirm'])->whereNumber('user')->middleware(['signed', 'throttle:120,1,journey.unsubscribe.confirm']);

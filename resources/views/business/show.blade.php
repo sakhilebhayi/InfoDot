@@ -40,6 +40,14 @@
         @if ($profile?->description)<meta name="description" content="{{ \Illuminate\Support\Str::limit($profile->description, 155) }}">@endif
         @if ($public && ! $preview && ! $demo)
             <link rel="canonical" href="{{ route('business.show', $team) }}">
+            {{-- What a chat or a feed shows when the page is passed on: the name, what the business does, its logo. --}}
+            <meta property="og:site_name" content="InfoDot">
+            <meta property="og:type" content="website">
+            <meta property="og:title" content="{{ $team->name }}">
+            @if ($profile?->description)<meta property="og:description" content="{{ \Illuminate\Support\Str::limit($profile->description, 155) }}">@endif
+            <meta property="og:url" content="{{ route('business.show', $team) }}">
+            @if ($logo)<meta property="og:image" content="{{ route('attachments.show', $logo) }}">@endif
+            <meta name="twitter:card" content="summary">
         @else
             {{-- Only real businesses listed for everyone may be indexed. --}}
             <meta name="robots" content="noindex">
@@ -384,6 +392,18 @@
                     </section>
                 @endif
 
+                @if (! $demo && ($public || $canEdit))
+                    <section class="ix-biz__card" aria-labelledby="share-h">
+                        <h2 id="share-h">{{ $isMember ? 'Send your page to customers' : 'Pass it on' }}</h2>
+                        @if ($public)
+                            @include('business._share', ['url' => route('business.show', $team), 'say' => $isMember ? 'Find '.$team->name.' on InfoDot:' : 'Have a look at '.$team->name.' on InfoDot:'])
+                            @if ($isMember)<p class="ix-trust__line">Anyone with the link can open the page, signed in or not.</p>@endif
+                        @else
+                            <p class="ix-trust__line">{{ $profile?->visibility === \App\Models\TeamProfile::MEMBERS ? 'Only people signed in to InfoDot can open this page, so a link sent to a customer would ask them to sign in first.' : 'Nobody outside '.$team->name.' can open this page yet, so there is nothing to send.' }} <a href="{{ route('business.edit', $team) }}#directory">Open it to anyone</a></p>
+                        @endif
+                    </section>
+                @endif
+
                 <section class="ix-biz__card" aria-labelledby="trust-h">
                     <h2 id="trust-h">InfoDot verification</h2>
                     @if ($standing?->isCurrent())
@@ -431,5 +451,11 @@
                 @endif
             </aside>
         </div>
+
+        @guest
+            @if ($public && ! $demo)
+                <p class="ix-madeon">{{ $team->name }} made this page on InfoDot. <a href="{{ route('register') }}">Make one for your business, free</a></p>
+            @endif
+        @endguest
     </div>
 </x-app-layout>
