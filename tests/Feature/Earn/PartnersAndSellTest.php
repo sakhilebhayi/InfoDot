@@ -181,7 +181,35 @@ class PartnersAndSellTest extends TestCase
 
     public function test_the_sell_page_shows_the_path_and_promises_no_income(): void
     {
-        $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Reach the level to charge')->assertSee('not a promise of income');
+        $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Reach the level to charge')->assertSee('Nothing here promises income');
+    }
+
+    public function test_the_sell_page_counts_the_steps_and_points_at_the_next_one(): void
+    {
+        config(['earn.sell.min_accepted_answers' => 3, 'earn.sell.min_verified_solutions' => 1, 'seminars.paid.enabled' => false]);
+
+        // Signed out: the path and the level, and a way to sign in.
+        $html = $this->get(route('earn.sell'))->assertOk()
+            ->assertSee('5 steps from your first answer to teaching what you know')
+            ->assertSee('Sign in to see your progress')
+            ->assertSee('3 accepted answers or 1 verified solution')
+            ->assertSee('Not open yet')
+            ->assertDontSee('Your next step')
+            ->getContent();
+        $this->assertSame(5, substr_count($html, 'class="ix-leg__no"'));
+
+        // Signed in with nothing done: the counts, and step 1 as the next step.
+        $html = $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()
+            ->assertSee('<b>0</b> of 3', false)->assertSee('<b>0</b> of 1', false)
+            ->assertSee('Start at step 1')->assertSee('Your next step')->assertSee('Either one is enough.')
+            ->assertSee('<progress max="3" value="0">', false)
+            ->getContent();
+        $this->assertSame(1, substr_count($html, 'is-today'));
+        $this->assertSame(1, substr_count($html, 'is-shut'), 'paid seminars are marked as not open');
+
+        // With paid seminars open, step 4 has its way in.
+        config(['seminars.paid.enabled' => true]);
+        $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Set a ticket price when you create a seminar')->assertDontSee('is-shut', false);
     }
 
     public function test_every_pack_is_drafted_in_review_in_tests_and_none_promises_income(): void
