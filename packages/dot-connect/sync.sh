@@ -103,9 +103,19 @@ text = open(cj).read()
 def ensure(text, section, ns, path):
     key = json.dumps(ns)[1:-1]
     entry = '"%s": "%s"' % (key, path)
-    m = re.search(r'"%s"\s*:\s*\{\s*"psr-4"\s*:\s*\{' % section, text)
+    # psr-4 need not be the first key of the block (a host may list "files" before it): look inside the block's own braces.
+    m = None
+    head_m = re.search(r'"%s"\s*:\s*\{' % section, text)
+    if head_m:
+        depth, i = 1, head_m.end()
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        inner = re.compile(r'"psr-4"\s*:\s*\{').search(text, head_m.end(), i)
+        if inner:
+            m = inner
     if not m:
-        if re.search(r'"%s"\s*:' % section, text):
+        if head_m:
             sys.exit("composer.json has a %s block without psr-4; add the mapping by hand: %s" % (section, entry))
         end = text.rstrip().rfind("}")
         head = text[:end].rstrip()
