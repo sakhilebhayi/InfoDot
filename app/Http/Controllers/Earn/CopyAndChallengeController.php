@@ -111,7 +111,7 @@ class CopyAndChallengeController extends Controller
         $user = $request->user();
         $enrolment = $user instanceof User ? $this->challenge->for($user) : null;
 
-        return view('earn.challenge', ['enrolment' => $enrolment, 'days' => $enrolment ? $this->challenge->days($enrolment) : [],
+        return view('earn.challenge', ['enrolment' => $enrolment, 'days' => $enrolment ? $this->challenge->days($enrolment) : [], 'outline' => $enrolment ? [] : $this->challenge->outline(),
             'today' => $enrolment ? $this->challenge->today($enrolment) : null, 'streak' => $enrolment ? $this->challenge->streak($enrolment) : 0]);
     }
 
@@ -131,7 +131,8 @@ class CopyAndChallengeController extends Controller
         abort_if($enrolment === null, 404);
         $this->challenge->tick($enrolment, (int) $data['day'], (bool) $data['done']);
 
-        return redirect()->route('earn.challenge')->with('status', (int) $data['day'] === 30 && $data['done'] ? 'Your first rand. Well done.' : null);
+        // Back to the day that was ticked, so the person carries on from where they were on a long page.
+        return redirect()->to(route('earn.challenge').'#day-'.(int) $data['day'])->with('status', (int) $data['day'] === 30 && $data['done'] ? 'Your first rand. Well done.' : null);
     }
 
     public function leave(Request $request): RedirectResponse

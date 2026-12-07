@@ -120,6 +120,44 @@ class CopyAndChallengeTest extends TestCase
         $this->actingAs($this->person)->get(route('earn.challenge'))->assertSee('Day 2 of 30')->assertSee('2 days in a row');
     }
 
+    public function test_the_challenge_page_shows_the_30_tasks_before_joining_and_where_the_person_stands_after(): void
+    {
+        // Before joining: all 30 tasks by name, and no task's note.
+        $html = $this->get(route('earn.challenge'))->assertOk()
+            ->assertSee('30 small tasks, one a day, towards your first paid work')
+            ->assertSee('Sign in to join')->assertSee('Create an account')
+            ->assertSee('First rand earned')->assertSee('Nothing here promises income')
+            ->assertDontSee('Leave the challenge')
+            ->getContent();
+        $this->assertSame(30, substr_count($html, 'class="ix-daylist__no"'));
+        $this->actingAs($this->person)->get(route('earn.challenge'))->assertOk()->assertSee('Start day 1')->assertSee('faceless story');
+
+        // Day 4, with day 1 done and days 2 and 3 missed.
+        $this->actingAs($this->person)->post(route('earn.challenge.start'));
+        $this->actingAs($this->person)->post(route('earn.challenge.tick'), ['day' => 1, 'done' => 1])->assertRedirect(route('earn.challenge').'#day-1');
+        $this->travel(3)->days();
+        $html = $this->actingAs($this->person)->get(route('earn.challenge'))->assertOk()
+            ->assertSee('Day 4 of 30')
+            ->assertSee('<b>1</b> of 30 tasks', false)
+            ->assertSee('<b>2</b> tasks', false)
+            ->assertSee('Catch up from day 2')
+            ->assertSee('Mark day 4 done')
+            ->assertSee('Opens on '.now()->addDay()->format('D j M'))
+            ->assertSee('Not yet')
+            ->assertDontSee('Tell three people. Use the first-customer script', false)
+            ->getContent();
+        $this->assertSame(4, substr_count($html, 'name="done"'), 'only the open days can be ticked');
+        $this->assertSame(1, substr_count($html, 'aria-current="true"'));
+
+        // Caught up: the button points at today, then at tomorrow.
+        foreach ([2, 3] as $day) {
+            $this->actingAs($this->person)->post(route('earn.challenge.tick'), ['day' => $day, 'done' => 1]);
+        }
+        $this->actingAs($this->person)->get(route('earn.challenge'))->assertSee('Do today&#039;s task', false)->assertSee('Nothing');
+        $this->actingAs($this->person)->post(route('earn.challenge.tick'), ['day' => 4, 'done' => 1]);
+        $this->actingAs($this->person)->get(route('earn.challenge'))->assertSee('Day 5 opens tomorrow')->assertSee("See tomorrow's task", false)->assertSee('4 days in a row');
+    }
+
     public function test_day_30_records_only_that_the_person_was_paid_and_leaving_deletes_progress(): void
     {
         $this->actingAs($this->person)->post(route('earn.challenge.start'));
