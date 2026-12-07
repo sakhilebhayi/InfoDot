@@ -134,6 +134,32 @@ class CopyAndChallengeTest extends TestCase
         $this->actingAs($this->person)->get(route('earn.models'))->assertOk()->assertSee('<b>1</b> started one like it', false);
     }
 
+    public function test_the_share_page_asks_six_short_answers_and_says_where_the_story_stands(): void
+    {
+        // Not verified: the reason, and no form.
+        $this->actingAs($this->owner)->get(route('earn.share', $this->team))->assertOk()->assertSee('Share how Kasi Bakes started')
+            ->assertSee('Only verified businesses can share their model')->assertDontSee('Send for review');
+
+        $this->verify();
+        $html = $this->actingAs($this->owner)->get(route('earn.share', $this->team))->assertOk()
+            ->assertSee('Not sent yet')->assertSee('Start with one line')->assertSee('What you sell')->assertSee('Your first month')
+            ->assertSee('Send for review')->assertDontSee('Withdraw it')->getContent();
+        $this->assertSame(6, substr_count($html, 'class="ix-fq__no"'));
+
+        // A missing answer is named next to its field, and what was typed is kept.
+        $this->actingAs($this->owner)->from(route('earn.share', $this->team))->post(route('earn.share.submit', $this->team), ['startup_costs' => ''] + $this->words())->assertSessionHasErrors('startup_costs');
+        $this->actingAs($this->owner)->get(route('earn.share', $this->team))->assertSee('aria-invalid="true"', false)->assertSee('A home bakery selling to two school tuck shops');
+
+        $this->actingAs($this->owner)->post(route('earn.share.submit', $this->team), $this->words())->assertRedirect();
+        $this->actingAs($this->owner)->get(route('earn.share', $this->team))->assertSee('Waiting for review')->assertSee('Change what you shared')->assertSee('Withdraw it')->assertDontSee('See it as others do');
+
+        BusinessModel::firstOrFail()->forceFill(['status' => 'published', 'published_at' => now()])->save();
+        $this->actingAs($this->owner)->get(route('earn.share', $this->team))->assertSee('Published')->assertSee('See it as others do')->assertSee('takes it off the page until a reviewer has read it again');
+
+        $this->actingAs($this->owner)->post(route('earn.share.withdraw', $this->team))->assertRedirect();
+        $this->actingAs($this->owner)->get(route('earn.share', $this->team))->assertSee('Withdrawn')->assertSee('Ask for payment weekly, not monthly.')->assertDontSee('Withdraw it');
+    }
+
     public function test_the_challenge_opens_one_day_at_a_time_and_counts_a_streak(): void
     {
         $this->get(route('earn.challenge'))->assertOk()->assertSee('Sign in to join');
