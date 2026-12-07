@@ -163,6 +163,38 @@ class GigBoardTest extends TestCase
             ->assertSee('No open gigs of this kind right now.')->assertSee('Show all 1')->assertDontSee('Design a price list');
     }
 
+    public function test_a_gig_page_opens_with_its_facts_a_way_to_apply_and_where_the_money_is(): void
+    {
+        $gig = $this->postGig(750);
+        $this->app['auth']->forgetGuards();
+
+        // Signed out: the facts, one button to sign in and the six steps the money takes, one of them done.
+        $this->get(route('gigs.show', $gig))->assertOk()
+            ->assertSee('All open gigs')->assertSee('Posted by <b>Acme Salon</b>, a verified business.', false)
+            ->assertSee('class="ix-packfacts"', false)->assertSee('<b>R750</b> in full', false)->assertSee('Held until the work is accepted')
+            ->assertSee($gig->due_on->format('j M Y'))
+            ->assertSee('id="apply"', false)->assertSee('id="track"', false)->assertSee('href="#track"', false)
+            ->assertSee('Where the money is')->assertSee('<b>1</b> of 6 steps done', false)
+            ->assertSee('Sign in to apply')->assertDontSee('href="#apply"', false);
+
+        // An earner who is set up is sent down to the form; one who is not is told what is missing.
+        $this->actingAs($this->other)->get(route('gigs.show', $gig))->assertOk()->assertSee('href="#apply"', false)->assertSee('See what you need to apply')->assertSee('Get set up to earn');
+        $this->earnerReady($this->earner);
+        $this->actingAs($this->earner)->get(route('gigs.show', $gig))->assertOk()->assertSee('Apply for this gig')->assertSee('Send application');
+
+        // The business that posted it has nothing to apply for.
+        $this->actingAs($this->owner)->get(route('gigs.show', $gig))->assertOk()->assertDontSee('href="#apply"', false)->assertDontSee('id="apply"', false)->assertSee('href="#track"', false);
+    }
+
+    public function test_the_track_ticks_each_step_the_money_has_taken(): void
+    {
+        $gig = $this->heldGig();
+
+        $html = $this->actingAs($this->earner)->get(route('gigs.show', $gig))->assertOk()->assertSee('<b>3</b> of 6 steps done', false)->getContent();
+        $this->assertSame(3, substr_count($html, 'class="ix-leg is-done"'));
+        $this->assertSame(3, substr_count($html, '(done)'));
+    }
+
     public function test_anyone_can_browse_open_gigs_signed_out_and_no_income_is_promised(): void
     {
         $gig = $this->postGig(750);
