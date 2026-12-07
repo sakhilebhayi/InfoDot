@@ -67,8 +67,8 @@
                         @if ($loop->iteration === 2)
                             @if ($p)
                                 <div class="ix-levels">
-                                    <label class="ix-level"><span>Accepted answers: <b>{{ $p['accepted'] }}</b> of {{ $needAccepted }}</span><progress max="{{ max(1, $needAccepted) }}" value="{{ min($p['accepted'], max(1, $needAccepted)) }}"></progress></label>
-                                    <label class="ix-level"><span>Verified solutions: <b>{{ $p['verified'] }}</b> of {{ $needVerified }}</span><progress max="{{ max(1, $needVerified) }}" value="{{ min($p['verified'], max(1, $needVerified)) }}"></progress></label>
+                                    <label class="ix-level" for="level-accepted"><span>Accepted answers: <b>{{ $p['accepted'] }}</b> of {{ $needAccepted }}</span><progress id="level-accepted" max="{{ max(1, $needAccepted) }}" value="{{ min($p['accepted'], max(1, $needAccepted)) }}"></progress></label>
+                                    <label class="ix-level" for="level-verified"><span>Verified solutions: <b>{{ $p['verified'] }}</b> of {{ $needVerified }}</span><progress id="level-verified" max="{{ max(1, $needVerified) }}" value="{{ min($p['verified'], max(1, $needVerified)) }}"></progress></label>
                                 </div>
                                 <p class="ix-leg__line">Either one is enough.</p>
                             @else

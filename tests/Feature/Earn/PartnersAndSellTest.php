@@ -202,7 +202,7 @@ class PartnersAndSellTest extends TestCase
         $html = $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()
             ->assertSee('<b>0</b> of 3', false)->assertSee('<b>0</b> of 1', false)
             ->assertSee('Start at step 1')->assertSee('Your next step')->assertSee('Either one is enough.')
-            ->assertSee('<progress max="3" value="0">', false)
+            ->assertSee('<progress id="level-accepted" max="3" value="0">', false)
             ->getContent();
         $this->assertSame(1, substr_count($html, 'is-today'));
         $this->assertSame(1, substr_count($html, 'is-shut'), 'paid seminars are marked as not open');
