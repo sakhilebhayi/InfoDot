@@ -120,12 +120,14 @@
                 </section>
             @endif
 
-            {{-- Someone it is passed to meets the preview: the title, a few words and the way in. --}}
-            @if ($solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn() && ! app(\App\Services\Demo\DemoRegistry::class)->has($solution))
+            {{-- Someone it is passed to meets the preview: the title, a few words and the way in.
+                 A demonstration item goes only between people signed in to InfoDot: the link, and no message to the outside. --}}
+            @if ($solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn())
+                @php($demonstration = app(\App\Services\Demo\DemoRegistry::class)->has($solution))
                 <section class="ix-facts" aria-labelledby="share-h">
-                    <h2 id="share-h">Pass it on</h2>
-                    @include('partials.share', ['url' => route('solutions.view', ['id' => $solution->id]), 'say' => $solution->solution_title.':'])
-                    <p class="ix-hint">They will need an account to read it in full.</p>
+                    <h2 id="share-h">{{ $demonstration ? 'Pass it on inside InfoDot' : 'Pass it on' }}</h2>
+                    @include('partials.share', ['url' => route('solutions.view', ['id' => $solution->id]), 'say' => $solution->solution_title.':', 'whatsapp' => ! $demonstration])
+                    <p class="ix-hint">{{ $demonstration ? 'This is a demonstration, so it is for people already on InfoDot. Send the link to another member; it opens in full once they are signed in.' : 'They will need an account to read it in full.' }}</p>
                 </section>
             @endif
 

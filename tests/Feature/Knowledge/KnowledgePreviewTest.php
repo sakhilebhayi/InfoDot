@@ -8,6 +8,7 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Steps;
 use App\Models\User;
+use App\Services\Demo\DemoRegistry;
 use App\Support\KnowledgePreview;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -111,7 +112,7 @@ class KnowledgePreviewTest extends TestCase
     {
         $this->comment($this->solution, 'COMMENT-ONLY-MEMBERS-READ');
         $url = $this->solutionPage($this->solution);
-        $excerpt = Str::limit(self::LONG, KnowledgePreview::EXCERPT);
+        $excerpt = KnowledgePreview::excerpt(self::LONG);
 
         $this->get($url)->assertOk()
             ->assertViewIs('knowledge.preview')
@@ -152,7 +153,7 @@ class KnowledgePreviewTest extends TestCase
         $this->get($url)->assertOk()
             ->assertViewIs('knowledge.preview')
             ->assertSee('How do I price a call-out fee?')
-            ->assertSee(Str::limit(self::LONG, KnowledgePreview::EXCERPT))
+            ->assertSee(KnowledgePreview::excerpt(self::LONG))
             ->assertSee('Asked by Nomsa Khumalo')
             ->assertSee('Sign in to read the question and its answers')
             ->assertSee('This question has 1 reply.')
@@ -251,6 +252,59 @@ class KnowledgePreviewTest extends TestCase
         $this->assertStringNotContainsString('<loc>'.$this->solutionPage($this->privateSolution).'</loc>', $xml);
         $this->assertStringNotContainsString('<loc>'.$this->questionPage($this->privateQuestion).'</loc>', $xml);
         $this->assertStringNotContainsString('<loc>'.$this->solutionPage($hidden).'</loc>', $xml);
+    }
+
+    public function test_a_preview_never_shows_more_than_half_of_the_text(): void
+    {
+        // Long text: what a search result shows, and no more.
+        $long = str_repeat('Measure twice and cut once. ', 20);
+        $this->assertSame(Str::limit(trim($long), KnowledgePreview::EXCERPT), KnowledgePreview::excerpt($long));
+
+        // Shorter text: half of it, so the rest is still behind sign-in.
+        $short = $this->solution('public', 'Bleed a radiator', 'Open the valve a quarter turn until water comes, SECOND-HALF-STAYS-BEHIND-SIGN-IN then close it.');
+        $this->get($this->solutionPage($short))->assertOk()
+            ->assertSee('Open the valve a quarter turn until water comes')
+            ->assertDontSee('SECOND-HALF-STAYS-BEHIND-SIGN-IN')
+            ->assertDontSee('then close it');
+
+        // Too short for half of it to say anything: the title stands alone, in the page and in what a search engine is given.
+        $tiny = $this->question('public', 'Is VAT charged on a deposit?', 'ONLY-MEMBERS-READ-THIS');
+        $this->get($this->questionPage($tiny))->assertOk()
+            ->assertSee('Is VAT charged on a deposit?')
+            ->assertDontSee('ONLY-MEMBERS')
+            ->assertDontSee('ix-statement', false)
+            ->assertSee('<meta name="description" content="Is VAT charged on a deposit?">', false);
+    }
+
+    public function test_a_demonstration_item_can_be_found_but_is_passed_on_only_inside_infodot(): void
+    {
+        $demo = app(DemoRegistry::class)->recording(fn () => $this->solution('public', 'A demonstration solution', self::LONG));
+        $url = $this->solutionPage($demo);
+        $this->assertTrue(app(DemoRegistry::class)->has($demo));
+
+        // A visitor or search engine: the preview like any other, and nothing to send.
+        $this->get($url)->assertOk()
+            ->assertViewIs('knowledge.preview')
+            ->assertSee('<link rel="canonical" href="'.$url.'">', false)
+            ->assertDontSee('noindex', false)
+            ->assertDontSee('Pass it on')
+            ->assertDontSee('wa.me', false);
+
+        Cache::forget('sitemap.xml');
+        $this->assertStringContainsString('<loc>'.$url.'</loc>', $this->get('/sitemap.xml')->assertOk()->getContent());
+
+        // A member: the link to give another member, and no message to the outside.
+        $this->actingAs(User::factory()->withPersonalTeam()->create())->get($url)->assertOk()
+            ->assertSee('Pass it on inside InfoDot')
+            ->assertSee('Send the link to another member')
+            ->assertSee('data-copy-from="share-link"', false)
+            ->assertDontSee('wa.me', false);
+
+        // What is not a demonstration still goes out on WhatsApp.
+        $this->get($this->solutionPage($this->solution))->assertOk()
+            ->assertSee('Pass it on')
+            ->assertDontSee('Pass it on inside InfoDot')
+            ->assertSee('wa.me', false);
     }
 
     public function test_search_engines_are_allowed_on_the_previews_and_nowhere_new(): void
