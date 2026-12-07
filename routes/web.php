@@ -447,7 +447,6 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/solutions', 'App\Http\Controllers\Solutions\SolutionsController@index')->name('solutions');
     Route::get('/solution/create', 'App\Http\Controllers\Solutions\SolutionsController@create')->name('add');
     Route::post('/solution/add', 'App\Http\Controllers\Solutions\SolutionsController@add_solution')->middleware('throttle:10,1,solutions-add')->name('solutions.add');
-    Route::get('/solution/view/{id}', 'App\Http\Controllers\Solutions\SolutionsController@view_solution')->name('solutions.view');
 
     // -------------------------------------------------------
     // Question Controller
@@ -455,7 +454,6 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/questions', 'App\Http\Controllers\Questions\QuestionsController@index')->name('questions');
     Route::get('/questions/ask', 'App\Http\Controllers\Questions\QuestionsController@seek')->name('seek');
     Route::post('/questions/add', 'App\Http\Controllers\Questions\QuestionsController@add_question')->middleware('throttle:10,1,questions.add')->name('questions.add');
-    Route::get('/question/view/{qid}', 'App\Http\Controllers\Questions\QuestionsController@view')->name('questions.view');
     // Authors edit, withdraw and bring back their own question, answer or solution; the rules and InfoDot's last say are in AuthorContent (R-79 INF-FUN-001).
     Route::prefix('/content/{kind}/{id}')->whereIn('kind', ['question', 'answer', 'solution'])->whereNumber('id')->controller(AuthorContentController::class)->middleware('throttle:30,1,author-content')->group(function () {
         Route::get('/edit', 'edit')->name('content.edit');
@@ -684,6 +682,10 @@ Route::get('/cookies', 'App\Http\Controllers\PagesController@cookies')->name('co
 Route::post('/cookie-consent', CookieConsentController::class)->middleware('throttle:20,1,cookie.consent')->name('cookie-consent');
 Route::get('/security', 'App\Http\Controllers\PagesController@security')->name('security');
 Route::get('/solution-results', 'App\Http\Controllers\PagesController@solution_search_results')->middleware('throttle:30,1,solution-results')->name('solution_search_results');
+// Reading a question or a solution needs an account; finding one does not. A signed-out visitor (or a search engine) who follows a link to
+// something shared with everyone gets a preview and the way in; anything else still sends them to sign in (App\Support\KnowledgePreview).
+Route::get('/solution/view/{id}', 'App\Http\Controllers\Solutions\SolutionsController@view_solution')->whereNumber('id')->middleware('throttle:120,1,solutions.view')->name('solutions.view');
+Route::get('/question/view/{qid}', 'App\Http\Controllers\Questions\QuestionsController@view')->whereNumber('qid')->middleware('throttle:120,1,questions.view')->name('questions.view');
 
 // ===============================================================
 

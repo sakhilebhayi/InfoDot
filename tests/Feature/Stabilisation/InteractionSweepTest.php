@@ -55,7 +55,7 @@ class InteractionSweepTest extends TestCase
      * pages (ask, write, browse, a topic, write to or report a business, a seminar's short link). Anything else a visitor is shown
      * must open for a visitor, so a new sign-in wall is a decision, not an accident.
      */
-    private const VISITOR_SIGN_IN_WALLS = ['/questions/ask', '/solutions', '/question/view/{id}', '/solution/view/{id}', '/solution/create', '/topics', '/topics/*', '/business/{uuid}/message', '/business/{uuid}/report', '/j/*'];
+    private const VISITOR_SIGN_IN_WALLS = ['/questions/ask', '/solutions', '/solution/create', '/topics', '/topics/*', '/business/{uuid}/message', '/business/{uuid}/report', '/j/*'];
 
     /** @var array<string, mixed> */
     private static array $report = [];

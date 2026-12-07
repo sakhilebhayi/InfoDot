@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :title="$solution->solution_title">
     @php
         $ref = \App\Support\Reference::for($solution);
         $tags = collect(explode(',', (string) $solution->tags))->map(fn ($t) => trim($t))->filter()->values();
@@ -117,6 +117,15 @@
                             </li>
                         @endforeach
                     </ul>
+                </section>
+            @endif
+
+            {{-- Someone it is passed to meets the preview: the title, a few words and the way in. --}}
+            @if ($solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn() && ! app(\App\Services\Demo\DemoRegistry::class)->has($solution))
+                <section class="ix-facts" aria-labelledby="share-h">
+                    <h2 id="share-h">Pass it on</h2>
+                    @include('partials.share', ['url' => route('solutions.view', ['id' => $solution->id]), 'say' => $solution->solution_title.':'])
+                    <p class="ix-hint">They will need an account to read it in full.</p>
                 </section>
             @endif
 

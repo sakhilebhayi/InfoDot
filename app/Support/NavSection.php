@@ -94,9 +94,12 @@ class NavSection
             request()->routeIs('dashboard') => [['Home', null]],
             request()->routeIs('questions') => [$knowledge, ['Questions', null]],
             request()->routeIs('seek') => [$knowledge, ['Questions', route('questions')], ['Ask a question', null]],
+            // A signed-out visitor at a preview is pointed at the one Knowledge place open to them, not at lists behind sign-in.
+            request()->routeIs('questions.view') && auth()->guest() => [['Public answers', route('solution_search_results')], [self::title(Questions::class, 'question', request()->route('qid')), null]],
             request()->routeIs('questions.view') => [$knowledge, ['Questions', route('questions')], [self::title(Questions::class, 'question', request()->route('qid')), null]],
             request()->routeIs('solutions') => [$knowledge, ['Solutions', null]],
             request()->routeIs('add') => [$knowledge, ['Solutions', route('solutions')], ['Add a solution', null]],
+            request()->routeIs('solutions.view') && auth()->guest() => [['Public answers', route('solution_search_results')], [self::title(Solutions::class, 'solution_title', request()->route('id')), null]],
             request()->routeIs('solutions.view') => [$knowledge, ['Solutions', route('solutions')], [self::title(Solutions::class, 'solution_title', request()->route('id')), null]],
             request()->routeIs('ecosystem.widget') => [['Platforms', null]],
             request()->routeIs('connected-platforms.*') => [['Platforms', route('ecosystem.widget')], ['Connected platforms', null]],

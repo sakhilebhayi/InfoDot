@@ -12,6 +12,7 @@ use App\Services\Knowledge\MentionService;
 use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
 use App\Support\Input;
+use App\Support\KnowledgePreview;
 use App\Support\Related;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -65,14 +66,22 @@ class QuestionsController extends Controller
 
     public function view($qid, TopicService $topics)
     {
+        $reader = auth()->user();
+        $question = Questions::where('id', $qid)->with(['topics', 'attachments', 'mentions.mentionedUser', 'mentions.mentionedTeam'])->first();
+
+        // A signed-out visitor is given the preview and the way in; reading needs an account.
+        if ($door = KnowledgePreview::door($reader, $question)) {
+            return $door;
+        }
+
         // Not found, not forbidden: do not reveal that another company's question exists.
-        $question = Questions::where('id', $qid)->with(['topics', 'attachments', 'mentions.mentionedUser', 'mentions.mentionedTeam'])->firstOrFail();
+        abort_if($question === null, 404);
 
         return view('questions.view', [
             'question' => $question,
             'related' => Related::questions($question),
             // Only a moderator who may correct this one is given the list to pick from.
-            'topicChoices' => $topics->canCorrect($question, auth()->user()) ? $topics->choicesFor($question) : null,
+            'topicChoices' => $topics->canCorrect($question, $reader) ? $topics->choicesFor($question) : null,
         ]);
     }
 

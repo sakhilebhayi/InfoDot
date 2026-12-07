@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Questions;
+use App\Models\Solutions;
+use App\Models\Steps;
+use App\Models\User;
+use App\Services\Demo\DemoRegistry;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
+
+/**
+ * The door to a question or solution. Reading one needs an account; finding one does not: a signed-out visitor (or a
+ * search engine) who follows a link to something shared with everyone is given a preview, the title and the same few
+ * words a search result shows, and the way in. Everything else is as it always was: a company's own item, a hidden or
+ * withdrawn one and a number that does not exist all send a signed-out visitor to sign in, so the answer never says
+ * whether it is there.
+ */
+final class KnowledgePreview
+{
+    /** How much of the text a preview shows: the same as a search result. */
+    public const EXCERPT = 150;
+
+    /**
+     * What to answer before the page itself is built, or null when the signed-in reader goes on to the full page.
+     * $item is what the visibility scopes found for this request (null when nothing they may see has that number).
+     */
+    public static function door(?User $reader, Questions|Solutions|null $item): View|RedirectResponse|null
+    {
+        if ($reader !== null) {
+            // Both pages sat behind "verified": a signed-in person who has not confirmed their email is still asked to.
+            return $reader->hasVerifiedEmail() ? null : redirect()->route('verification.notice');
+        }
+
+        if ($item === null) {
+            return redirect()->guest(route('login'));
+        }
+
+        // After signing in from the preview, the person lands on the page they came to read.
+        session()->put('url.intended', url()->current());
+
+        return view('knowledge.preview', self::describe($item));
+    }
+
+    /** @return array<string, mixed> */
+    private static function describe(Questions|Solutions $item): array
+    {
+        $isSolution = $item instanceof Solutions;
+        $text = trim((string) preg_replace('/\s+/', ' ', (string) ($isSolution ? $item->solution_description : $item->description)));
+
+        if ($isSolution) {
+            $steps = Steps::where('solution_id', $item->id)->count();
+            $holds = $steps > 0 ? 'This solution has '.$steps.' '.Str::plural('step', $steps).'.' : null;
+        } else {
+            $replies = $item->answers()->count() + $item->comments()->count();
+            $holds = $replies > 0 ? 'This question has '.$replies.' '.Str::plural('reply', $replies).'.' : 'This question is waiting for an answer.';
+        }
+
+        return [
+            'item' => $item,
+            'kind' => $isSolution ? 'solution' : 'question',
+            'title' => $isSolution ? $item->solution_title : $item->question,
+            'excerpt' => Str::limit($text, self::EXCERPT),
+            'holds' => $holds,
+            'solved' => ! $isSolution && (int) $item->status === 1,
+            'verified' => $isSolution && $item->isVerified(),
+            'url' => $isSolution ? route('solutions.view', ['id' => $item->id]) : route('questions.view', ['qid' => $item->id]),
+            // A demonstration item (R-49) is shown to people, never offered to a search engine or passed on.
+            'demo' => app(DemoRegistry::class)->has($item),
+        ];
+    }
+}

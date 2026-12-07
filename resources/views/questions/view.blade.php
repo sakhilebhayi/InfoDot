@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :title="$question->question">
     @php
         $ref = \App\Support\Reference::for($question);
         $solved = (int) $question->status === 1;
@@ -59,6 +59,15 @@
                             </li>
                         @endforeach
                     </ul>
+                </section>
+            @endif
+
+            {{-- Someone it is passed to meets the preview: the title, a few words and the way in. --}}
+            @if ($question->isPublic() && ! $question->isHidden() && ! $question->isWithdrawn() && ! app(\App\Services\Demo\DemoRegistry::class)->has($question))
+                <section class="ix-facts" aria-labelledby="share-h">
+                    <h2 id="share-h">Pass it on</h2>
+                    @include('partials.share', ['url' => route('questions.view', ['qid' => $question->id]), 'say' => $question->question])
+                    <p class="ix-hint">They will need an account to read it in full.</p>
                 </section>
             @endif
 
