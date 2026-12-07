@@ -66,6 +66,25 @@ class ConnectPackageSyncTest extends TestCase
         $this->assertSame(1, substr_count($first[2], 'DotConnect'));
     }
 
+    public function test_sync_finds_psr4_when_the_autoload_block_lists_other_keys_first(): void
+    {
+        // Dot.Finance's composer.json: "files" before "psr-4" in autoload, and an autoload-dev block of its own.
+        file_put_contents($this->repo.'/composer.json', json_encode([
+            'name' => 'x/y',
+            'autoload' => ['files' => ['app/Support/helpers.php'], 'psr-4' => ['App\\' => 'app/']],
+            'autoload-dev' => ['psr-4' => ['Tests\\' => 'tests/']],
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+        $this->sync();
+
+        $composer = json_decode(file_get_contents($this->repo.'/composer.json'), true);
+        $this->assertSame('packages/dot-connect/src/', $composer['autoload']['psr-4']['Dot\\Connect\\']);
+        $this->assertSame('packages/dot-connect/tests/', $composer['autoload-dev']['psr-4']['Dot\\Connect\\Tests\\']);
+        $this->assertSame(['app/Support/helpers.php'], $composer['autoload']['files']);
+        $this->assertSame('app/', $composer['autoload']['psr-4']['App\\']);
+        $this->assertSame('tests/', $composer['autoload-dev']['psr-4']['Tests\\']);
+    }
+
     public function test_a_hand_edit_in_the_copy_no_longer_matches_the_manifest(): void
     {
         $this->sync();
