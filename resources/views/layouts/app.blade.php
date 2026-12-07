@@ -60,7 +60,7 @@
                 </div>
             </div>
             @if ($area === 'knowledge' && auth()->guest())
-                {{-- A signed-out reader of a public solution: the Knowledge places are behind sign-in, so the one place open to them is offered. --}}
+                {{-- A signed-out visitor at the preview of a question or solution: the Knowledge places are behind sign-in, so the one place open to them is offered. --}}
                 <nav class="ix-subnav" aria-label="Knowledge">
                     <div class="ix-subnav__inner">
                         <a href="{{ route('solution_search_results') }}">Browse public answers</a>

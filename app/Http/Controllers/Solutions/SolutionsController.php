@@ -13,6 +13,7 @@ use App\Services\Attachments\AttachmentService;
 use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
 use App\Support\Input;
+use App\Support\KnowledgePreview;
 use App\Support\Related;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -129,27 +130,17 @@ class SolutionsController extends Controller
         return redirect()->route('solutions')->with('status', 'Your solution was saved.');
     }
 
-    /**
-     * One solution. A signed-out visitor is given only what the visibility scopes let anyone read (shared with everyone, not hidden, not
-     * withdrawn); for anything else, and for a number that does not exist, they are sent to sign in, exactly as when the whole page
-     * was behind sign-in, so the answer never says whether a company's solution is there.
-     */
+    /** One solution, for a signed-in reader. A signed-out visitor is given the preview and the way in (KnowledgePreview). */
     public function view_solution($id, TopicService $topics)
     {
         $reader = auth()->user();
-
-        // The page used to sit behind "verified": a signed-in person who has not confirmed their email is still asked to.
-        if ($reader !== null && ! $reader->hasVerifiedEmail()) {
-            return redirect()->route('verification.notice');
-        }
-
         $solution = Solutions::where('id', $id)->with(['topics', 'attachments'])->first();
 
-        if ($solution === null) {
-            abort_if($reader !== null, 404);
-
-            return redirect()->guest(route('login'));
+        if ($door = KnowledgePreview::door($reader, $solution)) {
+            return $door;
         }
+
+        abort_if($solution === null, 404);
 
         // The people whose approved improvements shaped this solution (the original author keeps ownership).
         $improvers = User::whereIn('id', SolutionVersion::where('solution_id', $solution->id)

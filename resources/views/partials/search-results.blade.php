@@ -23,7 +23,7 @@
     @include('topics._search_filter')
 
     @guest
-        <p class="ix-hint ix-guestnote" role="note">You are seeing public questions and solutions only. A solution opens in full. <a href="{{ route('login') }}">Sign in</a> to open a question, and to see what your company has written.</p>
+        <p class="ix-hint ix-guestnote" role="note">You are seeing public questions and solutions only. <a href="{{ route('login') }}">Sign in to view</a> a result in full, and to see what your company has written.</p>
     @endguest
 
     @if (($qTotal + $sTotal) === 0)

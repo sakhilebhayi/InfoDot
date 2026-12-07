@@ -3,28 +3,7 @@
         $ref = \App\Support\Reference::for($solution);
         $tags = collect(explode(',', (string) $solution->tags))->map(fn ($t) => trim($t))->filter()->values();
         $count = $steps->count();
-        $reader = auth()->user();
-        // What anyone may read, signed in or not. A demonstration solution (R-49) is shown to people, never offered to a search engine or passed on.
-        $open = $solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn();
-        $demo = app(\App\Services\Demo\DemoRegistry::class)->has($solution);
-        $here = route('solutions.view', ['id' => $solution->id]);
     @endphp
-
-    @push('meta')
-        @if ($open && ! $demo)
-            <meta name="description" content="{{ \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', (string) $solution->solution_description)), 155) }}">
-            <link rel="canonical" href="{{ $here }}">
-            <meta property="og:site_name" content="InfoDot">
-            <meta property="og:type" content="article">
-            <meta property="og:title" content="{{ $solution->solution_title }}">
-            <meta property="og:description" content="{{ \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', (string) $solution->solution_description)), 155) }}">
-            <meta property="og:url" content="{{ $here }}">
-            <meta name="twitter:card" content="summary">
-        @else
-            {{-- A company's own solution, a hidden one and a demonstration are never offered to a search engine. --}}
-            <meta name="robots" content="noindex">
-        @endif
-    @endpush
 
     <div class="ix-readbar" aria-hidden="true"></div>
 
@@ -53,10 +32,8 @@
                 </form>
             @endauth
 
-            @auth
-                <livewire:hidden-notice kind="solution" :item-id="$solution->id" />
-                @include('content._author-actions', ['item' => $solution, 'kind' => 'solution'])
-            @endauth
+            <livewire:hidden-notice kind="solution" :item-id="$solution->id" />
+            @include('content._author-actions', ['item' => $solution, 'kind' => 'solution'])
             {{-- Written as plain text; nl2br keeps the author's paragraphs (official library entries rely on it). --}}
             <div class="ix-statement"><p class="ix-prose">{!! nl2br(e($solution->solution_description)) !!}</p></div>
 
@@ -104,23 +81,11 @@
                 </ol>
             </section>
 
-            @auth
-                <livewire:solution-confirmations :solution-id="$solution->id" />
+            <livewire:solution-confirmations :solution-id="$solution->id" />
 
-                <livewire:solution-improvements :solution-id="$solution->id" />
+            <livewire:solution-improvements :solution-id="$solution->id" />
 
-                <livewire:comments :model="$solution" :solution="$solution" />
-            @else
-                {{-- A signed-out reader gets the solution itself. Taking part (and reading what others said) starts with an account. --}}
-                <section class="ix-joinread" aria-labelledby="joinread-h">
-                    <h2 id="joinread-h">Tried it?</h2>
-                    <p>With an account you can say whether it worked for you, suggest an improvement, and ask your own business question. Creating an account is free.</p>
-                    <p class="ix-actions">
-                        <a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Create account</a>
-                        <a class="ix-btn" href="{{ route('login') }}">Sign in</a>
-                    </p>
-                </section>
-            @endauth
+            <livewire:comments :model="$solution" :solution="$solution" />
         </article>
 
         <aside class="ix-detail__rail" aria-label="About this solution">
@@ -137,28 +102,9 @@
                 </dl>
             </section>
 
-            @auth
-                @include('topics._rail', ['item' => $solution, 'choices' => $topicChoices, 'action' => route('solutions.topics', ['id' => $solution->id]), 'kind' => 'solution'])
+            @include('topics._rail', ['item' => $solution, 'choices' => $topicChoices, 'action' => route('solutions.topics', ['id' => $solution->id]), 'kind' => 'solution'])
 
-                <livewire:verify-solution :solution-id="$solution->id" />
-            @else
-                {{-- Topic pages are for signed-in people, so a visitor is shown the topics as words, not as links to a sign-in page. --}}
-                @if ($solution->topics->isNotEmpty())
-                    <section class="ix-facts ix-topicsec" aria-labelledby="topics-h">
-                        <h2 id="topics-h">Topics</h2>
-                        <ul class="ix-topics" aria-label="Topics">
-                            @foreach ($solution->topics->sortBy(['sort_order', 'id']) as $filedTopic)<li><span class="ix-topic">{{ $filedTopic->name }}</span></li>@endforeach
-                        </ul>
-                    </section>
-                @endif
-            @endauth
-
-            @if ($open && ! $demo)
-                <section class="ix-facts" aria-labelledby="share-h">
-                    <h2 id="share-h">Pass it on</h2>
-                    @include('partials.share', ['url' => $here, 'say' => $solution->solution_title.':'])
-                </section>
-            @endif
+            <livewire:verify-solution :solution-id="$solution->id" />
 
             @if ($related->isNotEmpty())
                 <section class="ix-related">
@@ -174,11 +120,18 @@
                 </section>
             @endif
 
-            @auth
-                <livewire:report-content kind="solution" :item-id="$solution->id" />
+            {{-- Someone it is passed to meets the preview: the title, a few words and the way in. --}}
+            @if ($solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn() && ! app(\App\Services\Demo\DemoRegistry::class)->has($solution))
+                <section class="ix-facts" aria-labelledby="share-h">
+                    <h2 id="share-h">Pass it on</h2>
+                    @include('partials.share', ['url' => route('solutions.view', ['id' => $solution->id]), 'say' => $solution->solution_title.':'])
+                    <p class="ix-hint">They will need an account to read it in full.</p>
+                </section>
+            @endif
 
-                <a href="{{ route('add') }}" class="ix-btn">Write another solution</a>
-            @endauth
+            <livewire:report-content kind="solution" :item-id="$solution->id" />
+
+            <a href="{{ route('add') }}" class="ix-btn">Write another solution</a>
         </aside>
     </div>
 </x-app-layout>

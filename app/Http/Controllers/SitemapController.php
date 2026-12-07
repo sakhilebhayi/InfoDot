@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Services\Demo\DemoRegistry;
@@ -49,14 +50,17 @@ class SitemapController extends Controller
                     $lines[] = '  <url><loc>'.e(route('business.show', $team)).'</loc>'.($modified ? '<lastmod>'.date('Y-m-d', $modified).'</lastmod>' : '').'<changefreq>weekly</changefreq></url>';
                 });
 
-            // Solutions shared with everyone can be read signed out. The rule is written out here (not left to the visibility
-            // scopes, which also let a signed-in person see their own): this list is cached and served to everybody.
-            Solutions::withoutGlobalScopes()->where('visibility', Solutions::VISIBILITY_PUBLIC)->whereNull('hidden_at')->whereNull('withdrawn_at')
-                ->whereNotIn('id', app(DemoRegistry::class)->ids(Solutions::class))->select(['id', 'updated_at'])
-                ->orderBy('id')->limit(5000)->get()
-                ->each(function (Solutions $solution) use (&$lines) {
-                    $lines[] = '  <url><loc>'.e(route('solutions.view', ['id' => $solution->id])).'</loc>'.($solution->updated_at ? '<lastmod>'.$solution->updated_at->format('Y-m-d').'</lastmod>' : '').'<changefreq>monthly</changefreq></url>';
-                });
+            // Questions and solutions shared with everyone have a preview a visitor or crawler can open (reading in full needs an account).
+            // The rule is written out here, not left to the visibility scopes, which also let a signed-in person see their own:
+            // this list is cached and served to everybody.
+            foreach ([[Solutions::class, fn ($id) => route('solutions.view', ['id' => $id])], [Questions::class, fn ($id) => route('questions.view', ['qid' => $id])]] as [$model, $address]) {
+                $model::withoutGlobalScopes()->where('visibility', $model::VISIBILITY_PUBLIC)->whereNull('hidden_at')->whereNull('withdrawn_at')
+                    ->whereNotIn('id', app(DemoRegistry::class)->ids($model))->select(['id', 'updated_at'])
+                    ->orderBy('id')->limit(5000)->get()
+                    ->each(function ($item) use (&$lines, $address) {
+                        $lines[] = '  <url><loc>'.e($address($item->id)).'</loc>'.($item->updated_at ? '<lastmod>'.$item->updated_at->format('Y-m-d').'</lastmod>' : '').'<changefreq>monthly</changefreq></url>';
+                    });
+            }
 
             $lines[] = '</urlset>';
 
