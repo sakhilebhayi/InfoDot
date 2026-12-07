@@ -141,12 +141,34 @@ class GigBoardTest extends TestCase
         $this->actingAs($this->owner)->get(route('gigs.create', $this->acme))->assertNotFound();
     }
 
+    public function test_the_board_counts_the_open_gigs_and_has_a_door_for_each_kind_of_work(): void
+    {
+        $this->app['auth']->forgetGuards();
+        $this->get(route('gigs.index'))->assertOk()->assertSee('Small paid tasks from verified businesses')->assertSee('No open gigs right now.')->assertSee('<b>0</b> gigs', false);
+
+        $gig = $this->postGig(750);
+        $this->app['auth']->forgetGuards();
+
+        $html = $this->get(route('gigs.index'))->assertOk()
+            ->assertSee('1 paid gig open right now')->assertSee('What kind of work?')
+            ->assertSee('href="'.route('gigs.index', ['category' => 'design']).'"', false)
+            ->assertSee('class="ix-platecard ix-platecard--gig"', false)->assertSee('Pays <b>R750</b>', false)
+            ->assertSee('See the gig')->assertSee('Sign in to apply')->assertSee(route('gigs.show', $gig), false)
+            ->getContent();
+        $this->assertSame(1 + count(config('gigs.categories')), substr_count($html, 'class="ix-have__door"'));
+        $this->assertSame(2, substr_count($html, '<b>1</b> gig<'), 'one in all kinds and one in design');
+
+        // A kind with nothing in it says so and offers the whole list; the headline still counts every open gig.
+        $this->get(route('gigs.index', ['category' => 'research']))->assertOk()->assertSee('1 paid gig open right now')
+            ->assertSee('No open gigs of this kind right now.')->assertSee('Show all 1')->assertDontSee('Design a price list');
+    }
+
     public function test_anyone_can_browse_open_gigs_signed_out_and_no_income_is_promised(): void
     {
         $gig = $this->postGig(750);
         $this->app['auth']->forgetGuards();
 
-        $this->get(route('gigs.index'))->assertOk()->assertSee('Design a price list')->assertSee('R750')->assertSee('not a promise of income');
+        $this->get(route('gigs.index'))->assertOk()->assertSee('Design a price list')->assertSee('R750')->assertSee('Nothing here promises income');
         $this->get(route('gigs.show', $gig))->assertOk()->assertSee('Sign in to apply');
     }
 

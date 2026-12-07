@@ -37,13 +37,16 @@ class GigsController extends Controller
         $category = is_string($category) && array_key_exists($category, config('gigs.categories')) ? $category : null;
         $user = $request->user();
 
-        $gigs = Gig::query()->openForApplications()->with('team:id,uuid,name')
+        // The open gigs this visitor may see; the list and the count behind each kind of work both come from it.
+        $open = fn () => Gig::query()->openForApplications()
             ->whereDoesntHave('team.profile', fn ($q) => $q->whereNotNull('restricted_at'))
-            ->when($category, fn ($q) => $q->where('category', $category))
-            ->when($user instanceof User, fn ($q) => $q->whereNotIn('team_id', GigBlock::where('user_id', $user->getKey())->select('team_id')))
-            ->orderBy('due_on')->orderByDesc('id')->paginate(30)->withQueryString();
+            ->when($user instanceof User, fn ($q) => $q->whereNotIn('team_id', GigBlock::where('user_id', $user->getKey())->select('team_id')));
 
-        return view('gigs.index', ['gigs' => $gigs, 'category' => $category, 'whyNotEarner' => $user instanceof User ? $this->board->whyNotEarner($user) : null]);
+        $gigs = $open()->with('team:id,uuid,name')->when($category, fn ($q) => $q->where('category', $category))
+            ->orderBy('due_on')->orderByDesc('id')->paginate(30)->withQueryString();
+        $kinds = $open()->selectRaw('category, count(*) as n')->groupBy('category')->pluck('n', 'category')->map(fn ($n) => (int) $n)->all();
+
+        return view('gigs.index', ['gigs' => $gigs, 'category' => $category, 'kinds' => $kinds, 'whyNotEarner' => $user instanceof User ? $this->board->whyNotEarner($user) : null]);
     }
 
     public function show(Request $request, Gig $gig): View

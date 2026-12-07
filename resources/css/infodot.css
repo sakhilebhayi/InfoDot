@@ -14488,3 +14488,8 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-claim__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .ix-claim__row .ix-input, .ix-join__form .ix-claim__row .ix-btn { height: 44px; }
 .ix-join__form .ix-claim__row .ix-btn { width: auto; padding: 0 16px; font-size: var(--dot-text-body-sm-size); }
+
+/* ---- The gig board: the same opening as the packs page, a door for each kind of work, and each gig as a plate ---- */
+.ix-yard--gigs .ix-yard__h { max-width: 18ch; }
+.ix-yardfind--kinds { grid-template-columns: minmax(0, 1fr); }
+.ix-yardempty + .ix-hint, .ix-plategrid + .ix-hint { margin-top: 20px; }
