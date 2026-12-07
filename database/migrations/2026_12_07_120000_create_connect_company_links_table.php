@@ -20,7 +20,9 @@ return new class extends Migration
             $table->string('receiver', 40);
             $table->timestamp('last_used_at')->nullable();
             $table->timestamp('stopped_at')->nullable();
-            $table->foreignId('stopped_by')->nullable()->constrained('users')->nullOnDelete();
+            // users.id is a 32-bit key here, so the column matches it rather than using foreignId.
+            $table->unsignedInteger('stopped_by')->nullable();
+            $table->foreign('stopped_by')->references('id')->on('users')->nullOnDelete();
             $table->timestamps();
 
             $table->unique(['team_id', 'caller', 'receiver']);
