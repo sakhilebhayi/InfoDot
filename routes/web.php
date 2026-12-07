@@ -28,6 +28,7 @@ use App\Http\Controllers\BusinessShowcaseController;
 use App\Http\Controllers\BusinessStandingController;
 use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
+use App\Http\Controllers\ConnectedPlatformsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CspReportController;
@@ -234,6 +235,10 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     // Opens a platform signed in: a page that posts a single-use token to it. The token is never in a URL.
     Route::get('/go/{platform}', PlatformLaunchController::class)->middleware('throttle:30,1,platform.launch')->name('platform.launch');
     // Why a platform did not open, and (for an owner or administrator) the button that switches a free one on (R-50).
+    // R-81 Phase 3: how a company's platforms work together, and the switch to stop a pair sharing. 404 until CONNECT_ENABLED=true.
+    Route::get('/connected-platforms', [ConnectedPlatformsController::class, 'index'])->name('connected-platforms.index');
+    Route::post('/connected-platforms/stop', [ConnectedPlatformsController::class, 'stop'])->middleware('throttle:20,1,connected-platforms')->name('connected-platforms.stop');
+    Route::post('/connected-platforms/resume', [ConnectedPlatformsController::class, 'resume'])->middleware('throttle:20,1,connected-platforms')->name('connected-platforms.resume');
     Route::get('/platforms/{platform}/access', [PlatformAccessController::class, 'show'])->name('platform.access');
     Route::post('/platforms/{platform}/activate', [PlatformAccessController::class, 'activate'])->middleware('throttle:20,1,platform.activate')->name('platform.activate');
 

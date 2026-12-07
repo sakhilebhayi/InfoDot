@@ -60,6 +60,8 @@ final class Registry
                 'owns' => array_values((array) ($owns[$key] ?? [])),
                 // The platforms this one may call, and for what (see Connections). A pair that is not here gets no token.
                 'calls' => (object) ($key === 'infodot' ? array_fill_keys((array) config('connect.event_platforms', []), ['events.deliver']) : $this->connections->from($key)),
+                // What this platform can open that another holds: label, file kinds and the address that takes a uuid.
+                'opens' => array_values((array) config('connect.opens.'.$key, [])),
                 'api' => ['connect' => (int) config('connect.version', 1)],
             ];
         }

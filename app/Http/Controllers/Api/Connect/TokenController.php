@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Connect;
 
 use App\Http\Controllers\Controller;
 use App\Models\ConnectCallStat;
+use App\Models\ConnectCompanyLink;
 use App\Models\DotPlatform;
 use App\Models\SsoPlatformSession;
 use App\Models\Team;
@@ -79,6 +80,14 @@ class TokenController extends Controller
         }
 
         if ($grant === self::SERVICE) {
+            // A platform acting as itself says which company the call is about, when it is about one. The token stays
+            // the same; naming the company lets InfoDot honour that company's choice to stop this pair, and records use.
+            [$company, $why] = $this->companyNamed($request, $caller, $receiver);
+
+            if ($why !== null) {
+                return $this->refuse($caller, $receiver, $kind, 'invalid_grant', $why);
+            }
+
             $token = $issuer->service($caller, $receiver, $scopes);
         } else {
             [$person, $company, $why] = $this->actingFor($request, $caller, $receiver, $access);
@@ -88,6 +97,10 @@ class TokenController extends Controller
             }
 
             $token = $issuer->onBehalf($caller, $receiver, $scopes, $person, $company);
+        }
+
+        if ($company instanceof Team) {
+            ConnectCompanyLink::used($company, $caller, $receiver);
         }
 
         ConnectCallStat::issued($caller, $receiver, $kind);
@@ -135,11 +148,37 @@ class TokenController extends Controller
             }
         }
 
+        if (ConnectCompanyLink::isStopped($company, $caller, $receiver)) {
+            return [null, null, 'company stopped this pair'];
+        }
+
         if ((bool) config('connect.on_behalf_requires_sign_in', true) && ! $this->signedInTo($person, $caller)) {
             return [null, null, 'person has not signed in to the caller'];
         }
 
         return [$person, $company, null];
+    }
+
+    /**
+     * The company a platform says its own call is about, if it named one; or the reason InfoDot will not issue for it.
+     *
+     * @return array{0: ?Team, 1: ?string}
+     */
+    private function companyNamed(Request $request, string $caller, string $receiver): array
+    {
+        $uuid = $request->input('company');
+
+        if ($uuid === null || $uuid === '') {
+            return [null, null];
+        }
+
+        $company = is_string($uuid) && Str::isUuid($uuid) ? Team::where('uuid', $uuid)->first() : null;
+
+        if ($company === null) {
+            return [null, 'company unknown'];
+        }
+
+        return ConnectCompanyLink::isStopped($company, $caller, $receiver) ? [null, 'company stopped this pair'] : [$company, null];
     }
 
     /** The person has a sign-in on record for the calling platform, newer than the allowed age. Sign-out everywhere removes it. */
