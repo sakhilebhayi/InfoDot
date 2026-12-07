@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
  */
 final class BusinessInsights
 {
-    public const METRICS = ['view', 'search', 'call', 'email', 'website', 'map'];
+    public const METRICS = ['view', 'search', 'call', 'email', 'website', 'map', 'share'];
 
     public const CONTACT = ['call' => 'Calls', 'email' => 'Emails', 'website' => 'Website visits', 'map' => 'Map and directions'];
 
