@@ -104,6 +104,36 @@ class CopyAndChallengeTest extends TestCase
         $this->get(route('earn.model', $model->id))->assertNotFound();
     }
 
+    public function test_the_copy_a_business_pages_count_the_stories_and_lead_to_starting_one(): void
+    {
+        // Nothing shared yet: the page says what a business shares, and a verified owner is asked to share.
+        $this->get(route('earn.models'))->assertOk()->assertSee('Copy a business that works')->assertSee('What a business shares')
+            ->assertSee('What they would do differently')->assertDontSee('Run a verified business?');
+        $this->verify();
+        $this->actingAs($this->owner)->get(route('earn.models'))->assertOk()->assertSee('Run a verified business?')->assertSee('Share how Kasi Bakes started')
+            ->assertSee('href="'.route('earn.share', $this->team).'"', false);
+
+        $this->actingAs($this->owner)->post(route('earn.share.submit', $this->team), $this->words())->assertRedirect();
+        $model = BusinessModel::firstOrFail();
+        $model->forceFill(['status' => 'published', 'published_at' => now(), 'reviewed_at' => now()])->save();
+        $this->app['auth']->forgetGuards();
+
+        // One story: the headline counts it and the card opens it.
+        $this->get(route('earn.models'))->assertOk()->assertSee('1 verified business shows how it started')->assertSee('class="ix-platecard ix-platecard--model"', false)
+            ->assertSee('Read how they started')->assertSee('Kasi Bakes')->assertDontSee('started one like it')->assertDontSee('No business has shared its model yet.');
+
+        // The story page, signed out: every part that was written, and a way in.
+        $this->get(route('earn.model', $model->id))->assertOk()->assertSee('All shared businesses')->assertSee('class="ix-packfacts"', false)
+            ->assertSee('What it cost to start')->assertSee('Ask for payment weekly, not monthly.')->assertSee('Start one like this')
+            ->assertSee('Sign in to say you are starting one like it.')->assertDontSee('name="town"', false);
+
+        // Signed in: the form, then the noted state and the count on both pages.
+        $this->actingAs($this->person)->get(route('earn.model', $model->id))->assertOk()->assertSee('name="town"', false)->assertSee('I want to start one like this');
+        $this->actingAs($this->person)->post(route('earn.model.copy', $model->id), ['town' => 'Polokwane'])->assertRedirect();
+        $this->actingAs($this->person)->get(route('earn.model', $model->id))->assertOk()->assertSee('You are starting one like it')->assertSee('<b>1</b> person', false)->assertDontSee('name="town"', false);
+        $this->actingAs($this->person)->get(route('earn.models'))->assertOk()->assertSee('<b>1</b> started one like it', false);
+    }
+
     public function test_the_challenge_opens_one_day_at_a_time_and_counts_a_streak(): void
     {
         $this->get(route('earn.challenge'))->assertOk()->assertSee('Sign in to join');

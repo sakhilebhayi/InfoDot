@@ -14358,3 +14358,25 @@ body[data-area="home"] .ix-btn--primary:hover,
     .ix-daymap ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .ix-daylist { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- Copy a business that works: the same opening as the packs page, what a business shares, and each story as a plate ---- */
+.ix-yard--models .ix-yard__h { max-width: 20ch; }
+.ix-storyparts { margin: 0 0 32px; padding: 0; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-rule); overflow: hidden; }
+.ix-storyparts__h { margin: 0; padding: 12px 16px; background: var(--ix-panel); color: var(--ix-text-3, var(--ix-text-2)); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ix-storyparts ol { display: flex; flex-wrap: wrap; gap: 1px; margin: 1px 0 0; padding: 0; list-style: none; }
+.ix-storyparts li { flex: 1 1 170px; display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px 16px 16px; background: var(--ix-panel); font-size: var(--dot-text-body-lg-size); font-weight: 600; line-height: 1.3; }
+.ix-storyparts li span { color: var(--ix-text-3, var(--ix-text-2)); font-family: var(--ix-stencil-font); font-size: var(--dot-text-h4-size); font-variant-numeric: tabular-nums; }
+.ix-yardempty--models { margin-bottom: 36px; }
+.ix-yardempty--models p { max-width: 70ch; }
+.ix-platecard--model .ix-platecard__facts > span { grid-template-columns: 6.5em minmax(0, 1fr); }
+.ix-packnext__go--stack { grid-auto-flow: row; }
+.ix-packnext__go--stack .ix-btn { gap: 8px; white-space: normal; height: auto; min-height: 44px; padding: 8px 16px; text-align: left; }
+.ix-packnext__go--stack .ix-btn .material-symbols-rounded { font-size: 20px; }
+.ix-story { max-width: 76ch; }
+.ix-story .ix-chap { margin-bottom: 36px; }
+.ix-story__text { margin: 12px 0 0; max-width: 66ch; font-size: var(--dot-text-body-lg-size); line-height: 1.6; white-space: pre-line; overflow-wrap: break-word; }
+.ix-story > .ix-hint { margin: 0 0 36px; }
+.ix-join__field { width: 100%; max-width: 24rem; margin: 0; }
+@media (max-width: 720px) {
+    .ix-storyparts li { flex-basis: calc(50% - 1px); }
+}
