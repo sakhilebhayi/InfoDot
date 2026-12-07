@@ -161,7 +161,10 @@ class KnowledgePreviewTest extends TestCase
             ->assertDontSee('REPLY-ONLY-MEMBERS-READ')
             ->assertDontSee('Sipho Dube')
             ->assertDontSeeLivewire('answers')
-            ->assertDontSeeLivewire('comments');
+            ->assertDontSeeLivewire('comments')
+            ->assertSee('Browse public answers')
+            ->assertDontSee('href="'.route('questions').'"', false)
+            ->assertDontSee('href="'.route('library').'"', false);
     }
 
     public function test_signing_in_from_a_preview_lands_on_the_page_the_person_came_to_read(): void
