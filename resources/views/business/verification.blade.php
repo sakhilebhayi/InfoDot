@@ -187,7 +187,8 @@
                             </div>
                             <div class="ix-field">
                                 <label class="ix-label" for="website">Website</label>
-                                <input id="website" type="url" name="website" class="ix-input" maxlength="255" value="{{ old('website', $profile?->website) }}" placeholder="https://">
+                                <input id="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" name="website" class="ix-input" maxlength="255" value="{{ old('website', $profile?->website) }}" aria-describedby="website-hint" data-capture="web" data-capture-url="{{ route('capture.preview') }}" @error('website') aria-invalid="true" @enderror>
+                                @include('partials.capture-hint', ['field' => 'website', 'id' => 'website', 'words' => \App\Support\Capture\WebAddress::HINT])
                             </div>
                         </div>
                         <div class="ix-form__row">

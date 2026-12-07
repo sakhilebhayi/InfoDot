@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Onboarding;
 
 use App\Http\Controllers\Controller;
+use App\Models\CaptureRecord;
 use App\Models\CompanyProfileImport;
 use App\Models\TeamProfile;
 use App\Models\User;
+use App\Rules\DeliverableEmailDomain;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Onboarding\CompanyCapture;
 use App\Services\Onboarding\DocumentExtractor;
@@ -16,6 +18,7 @@ use App\Services\Sso\BusinessOnboarding;
 use App\Services\Sso\PlatformContext;
 use App\Services\Web\FetchFailed;
 use App\Services\Web\UnsafeUrl;
+use App\Support\Capture\Capture;
 use App\Support\Industry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -189,6 +192,10 @@ class BusinessController extends Controller
 
         abort_if($another && ! Gate::forUser($user)->allows('create', Jetstream::newTeamModel()), 403);
 
+        // A website or a social profile is read into its standard form first, so a username or a bare domain is accepted.
+        $links = Capture::profileLinks();
+        $captured = Capture::read($request, ['website' => 'web'] + $links['fields']);
+
         $about = $request->validate([
             // R-62: a name and one sentence about what the business does are all that is asked up front; everything else comes later.
             'description' => ['required', 'string', 'max:600'],
@@ -197,13 +204,13 @@ class BusinessController extends Controller
             'objectives' => ['nullable', 'array', 'max:'.(int) config('onboarding.max_objectives')],
             'objectives.*' => ['string', Rule::in(array_keys(config('onboarding.objectives')))],
             // Details a website import may supply: optional, checked here the way the business page checks them.
-            'website' => ['nullable', 'url:http,https', 'max:255'],
-            'contact_email' => ['nullable', 'email', 'max:255'],
+            'website' => Capture::website(),
+            'contact_email' => ['bail', 'nullable', new DeliverableEmailDomain, 'email', 'max:255'],
             'contact_phone' => ['nullable', 'string', 'max:40'],
             'location' => ['nullable', 'string', 'max:160'],
             'registration_number' => ['nullable', 'string', 'max:60'],
             'links' => ['nullable', 'array'],
-            'links.*' => ['nullable', 'url:http,https', 'max:255'],
+            ...$links['rules'],
         ], ['description.required' => 'Say what the business does in a sentence or two.']);
 
         $values = $request->only(['name', 'industry', 'description', 'visibility', 'website', 'contact_email', 'contact_phone', 'location', 'registration_number']);
@@ -235,6 +242,8 @@ class BusinessController extends Controller
         } catch (ValidationException $e) {
             return back()->withInput()->withErrors($e->errors());
         }
+
+        CaptureRecord::keep('onboarding.business', $team, $user, $captured);
 
         if ($objectives !== []) {
             app(OnboardingEvents::class)->record($user, 'objectives_set', $team);

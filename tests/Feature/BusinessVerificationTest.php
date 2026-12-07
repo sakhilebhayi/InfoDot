@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Mail\VerificationEmailCode;
 use App\Models\Attachment;
 use App\Models\BusinessVerification;
+use App\Models\CaptureRecord;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
@@ -129,6 +130,18 @@ class BusinessVerificationTest extends TestCase
         // One open application at a time.
         $this->actingAs($this->owner)->post($this->url(), ['category' => 'sole_proprietor', 'registered_name' => 'Again', 'registration_country' => 'ZA', 'applicant_role' => 'Owner', 'declaration' => '1', 'evidence' => [['label' => 'other', 'file' => $this->pdf()]]])
             ->assertSessionHasErrors('team');
+    }
+
+    public function test_a_website_typed_without_its_scheme_is_accepted_and_what_was_typed_is_kept(): void
+    {
+        $this->actingAs($this->owner)->get($this->url())->assertOk()->assertSee('id="website-hint"', false);
+        $this->actingAs($this->owner)->post($this->url(), [
+            'category' => 'sole_proprietor', 'registered_name' => 'Acme Boreholes', 'registration_country' => 'South Africa', 'website' => 'WWW.acmeboreholes.co.za/',
+            'applicant_role' => 'Owner', 'declaration' => '1', 'evidence' => [['label' => 'other', 'file' => $this->pdf()]],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $record = CaptureRecord::sole();
+        $this->assertSame(['business.verification', 'website', 'WWW.acmeboreholes.co.za/', 'https://www.acmeboreholes.co.za'], [$record->form, $record->field, $record->typed, $record->stored]);
     }
 
     public function test_status_cannot_be_changed_from_outside_the_reviewer_rules(): void

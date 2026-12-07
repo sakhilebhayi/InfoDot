@@ -92,7 +92,8 @@
                     <legend class="ix-label">Details we found (all optional)</legend>
                     <div class="ix-field">
                         <x-jet-label for="website" value="Website" />
-                        <x-jet-input id="website" type="text" name="website" :value="old('website', $p['website'] ?? '')" maxlength="255" />
+                        <x-jet-input id="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" name="website" :value="old('website', $p['website'] ?? '')" maxlength="255" aria-describedby="website-hint" data-capture="web" data-capture-url="{{ route('capture.preview') }}" />
+                        @include('partials.capture-hint', ['field' => 'website', 'id' => 'website', 'words' => \App\Support\Capture\WebAddress::HINT])
                     </div>
                     <div class="ix-field">
                         <x-jet-label for="contact_email" value="Business email" />
@@ -116,8 +117,9 @@
                     </div>
                     @foreach (\App\Models\TeamProfile::LINK_KEYS as $slot)
                         <div class="ix-field">
-                            <x-jet-label for="link_{{ $slot }}" value="{{ ucfirst($slot) }} profile" />
-                            <x-jet-input id="link_{{ $slot }}" type="url" name="links[{{ $slot }}]" :value="old('links.'.$slot, $p['links'][$slot] ?? '')" maxlength="255" />
+                            <x-jet-label for="link_{{ $slot }}" value="{{ \App\Support\Capture\SocialProfile::label($slot) }}" />
+                            <x-jet-input id="link_{{ $slot }}" type="text" inputmode="url" autocapitalize="none" spellcheck="false" name="links[{{ $slot }}]" :value="old('links.'.$slot, $p['links'][$slot] ?? '')" maxlength="255" aria-describedby="link_{{ $slot }}-hint" data-capture="social:{{ $slot }}" data-capture-url="{{ route('capture.preview') }}" />
+                            @include('partials.capture-hint', ['field' => 'links.'.$slot, 'id' => 'link_'.$slot, 'words' => \App\Support\Capture\SocialProfile::hint($slot)])
                         </div>
                     @endforeach
                 </fieldset>

@@ -112,3 +112,5 @@ if (document.querySelector('[data-route]')) import('./pack');
 if (document.querySelector('[data-finder]')) import('./finder');
 // A link to pass on (the partner link) gets a copy button.
 if (document.querySelector('[data-copy-link]')) import('./copy-link');
+// A website or social profile field says what it will be saved as when the person leaves it.
+if (document.querySelector('[data-capture]')) import('./capture');

@@ -28,6 +28,7 @@ use App\Http\Controllers\BusinessShowcaseController;
 use App\Http\Controllers\BusinessStandingController;
 use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
+use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\ConnectedPlatformsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CookieConsentController;
@@ -327,6 +328,9 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/business/{team:uuid}/appointments/{booking}/assign', [BusinessAppointmentsController::class, 'assign'])->whereNumber('booking')->middleware('throttle:30,1,business.appointments.assign')->name('business.appointments.assign');
     Route::post('/business/{team:uuid}/appointments/{booking}/note', [BusinessAppointmentsController::class, 'note'])->whereNumber('booking')->middleware('throttle:30,1,business.appointments.note')->name('business.appointments.note');
     Route::post('/business/{team:uuid}/appointments/{booking}/decline-reschedule', [BusinessAppointmentsController::class, 'declineReschedule'])->whereNumber('booking')->middleware('throttle:30,1,business.appointments.decline_reschedule')->name('business.appointments.decline_reschedule');
+
+    // What a website or social profile field will be saved as (data capture): the page asks, the server answers, nothing is stored.
+    Route::post('/capture/preview', CapturePreviewController::class)->middleware('throttle:60,1,capture.preview')->name('capture.preview');
 
     Route::post('/business/{team:uuid}/profile', [BusinessProfileController::class, 'update'])->middleware('throttle:20,1,business.profile')->name('business.update');
     Route::post('/business/{team:uuid}/directory', [BusinessProfileController::class, 'updateDirectory'])->middleware('throttle:20,1,business.directory')->name('business.directory');

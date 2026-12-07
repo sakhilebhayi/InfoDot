@@ -7,6 +7,7 @@ use App\Models\AppointmentType;
 use App\Models\Attachment;
 use App\Models\BookingSetting;
 use App\Models\Team;
+use App\Rules\DeliverableEmailDomain;
 use App\Services\Booking\Availability;
 use App\Services\Booking\BookingFeature;
 use App\Services\Booking\BookingRefused;
@@ -150,7 +151,8 @@ class BookingPublicController extends Controller
             'type' => ['required', 'integer'],
             'start' => ['required', 'string', 'regex:'.self::START_FORMAT],
             'name' => ['required', 'string', 'min:2', 'max:120'],
-            'email' => ['required', 'email', 'max:190'],
+            // The person's own account address is never judged; a different address they type must be one that can receive mail.
+            'email' => array_filter(['bail', 'required', strcasecmp(trim((string) $request->input('email')), (string) $user->email) !== 0 ? new DeliverableEmailDomain : null, 'email', 'max:190']),
             'phone' => ['nullable', 'string', 'max:40'],
             'company' => ['nullable', 'string', 'max:160'],
             ActingCompany::FIELD => ['nullable', 'string', 'max:20'],

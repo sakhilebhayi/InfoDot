@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\BusinessRelationship;
 use App\Models\BusinessVerification;
+use App\Models\CaptureRecord;
 use App\Models\IdentityConflict;
 use App\Models\Team;
 use App\Rules\DeliverableEmailDomain;
 use App\Services\Identity\IdentityProtection;
 use App\Services\Verification\VerificationService;
+use App\Support\Capture\Capture;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -67,13 +69,16 @@ class BusinessVerificationController extends Controller
     {
         $this->authoriseBusiness($team);
 
+        // The website is read into its standard form first, so a bare domain is accepted. A well-formed address proves nothing about ownership.
+        $captured = Capture::read($request, ['website' => 'web']);
+
         $data = $request->validate([
             'category' => ['required', Rule::in(array_keys(BusinessVerification::CATEGORIES))],
             'registered_name' => ['required', 'string', 'max:160'],
             'trading_name' => ['nullable', 'string', 'max:160'],
             'registration_number' => ['nullable', 'required_if:category,registered_company', 'string', 'max:60'],
             'registration_country' => ['required', 'string', 'max:60'],
-            'website' => ['nullable', 'url:http,https', 'max:255'],
+            'website' => Capture::website(),
             'phone' => ['nullable', 'string', 'max:40'],
             'address' => ['nullable', 'string', 'max:500'],
             'applicant_role' => ['required', 'string', 'max:80'],
@@ -88,6 +93,7 @@ class BusinessVerificationController extends Controller
         ]);
 
         $this->verification->apply($request->user(), $team, collect($data)->except(['declaration', 'evidence'])->all(), $this->evidence($data['evidence']));
+        CaptureRecord::keep('business.verification', $team, $request->user(), $captured);
 
         return redirect()->route('business.verification', $team)->with('status', 'Your application is with InfoDot. A reviewer who is not part of your business will look at it; you will hear here and in your notices.');
     }

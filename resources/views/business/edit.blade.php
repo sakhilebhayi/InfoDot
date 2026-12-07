@@ -161,18 +161,29 @@
 
                     <h2 id="contact">Contact and links</h2>
                     <p class="ix-hint">Only the business’s own details belong here, never a person’s private number. Untick a detail to keep it on record but off the business page.</p>
-                    @foreach ([['website', 'website', 'Website', 'url', 'https://'], ['email', 'contact_email', 'Business email', 'email', ''], ['phone', 'contact_phone', 'Business phone', 'text', '']] as [$key, $field, $label, $type, $ph])
+                    @foreach ([['website', 'website', 'Website', 'text'], ['email', 'contact_email', 'Business email', 'email'], ['phone', 'contact_phone', 'Business phone', 'text']] as [$key, $field, $label, $type])
                         <div class="ix-form__row">
                             <label class="ix-label" for="{{ $field }}">{{ $label }}</label>
+                            <div>
                             <div class="ix-contactrow">
-                                <input class="ix-input" type="{{ $type }}" id="{{ $field }}" name="{{ $field }}" maxlength="{{ $key === 'phone' ? 40 : 255 }}" value="{{ old($field, $profile->{$field}) }}" @if($ph) placeholder="{{ $ph }}" @endif>
+                                <input class="ix-input" type="{{ $type }}" id="{{ $field }}" name="{{ $field }}" maxlength="{{ $key === 'phone' ? 40 : 255 }}" value="{{ old($field, $profile->{$field}) }}" @if($key === 'website') inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="website-hint" data-capture="web" data-capture-url="{{ route('capture.preview') }}" @error('website') aria-invalid="true" @enderror @endif>
                                 <input type="hidden" name="public_contact[{{ $key }}]" value="0">
                                 <label class="ix-choice__chk"><input type="checkbox" name="public_contact[{{ $key }}]" value="1" @checked(old('public_contact.'.$key, $profile->shows($key)))> Show on the page</label>
+                            </div>
+                            @if ($key === 'website')
+                                @include('partials.capture-hint', ['field' => 'website', 'id' => 'website', 'words' => \App\Support\Capture\WebAddress::HINT])
+                            @endif
                             </div>
                         </div>
                     @endforeach
                     @foreach (\App\Models\TeamProfile::LINK_KEYS as $key)
-                        <div class="ix-form__row"><label class="ix-label" for="links_{{ $key }}">{{ ['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X', 'youtube' => 'YouTube'][$key] }}</label><input class="ix-input" type="url" id="links_{{ $key }}" name="links[{{ $key }}]" maxlength="255" value="{{ old('links.'.$key, $profile->links[$key] ?? '') }}" placeholder="https://"></div>
+                        <div class="ix-form__row">
+                            <label class="ix-label" for="links_{{ $key }}">{{ \App\Support\Capture\SocialProfile::label($key) }}</label>
+                            <div>
+                            <input class="ix-input" type="text" inputmode="url" autocapitalize="none" spellcheck="false" id="links_{{ $key }}" name="links[{{ $key }}]" maxlength="255" value="{{ old('links.'.$key, $profile->links[$key] ?? '') }}" aria-describedby="links_{{ $key }}-hint" data-capture="social:{{ $key }}" data-capture-url="{{ route('capture.preview') }}" @error('links.'.$key) aria-invalid="true" @enderror>
+                            @include('partials.capture-hint', ['field' => 'links.'.$key, 'id' => 'links_'.$key, 'words' => \App\Support\Capture\SocialProfile::hint($key)])
+                            </div>
+                        </div>
                     @endforeach
                     <input type="hidden" name="public_contact[links]" value="0">
                     <label class="ix-choice__chk"><input type="checkbox" name="public_contact[links]" value="1" @checked(old('public_contact.links', $profile->shows('links')))> Show these links on the page</label>
