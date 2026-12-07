@@ -14290,3 +14290,71 @@ body[data-area="home"] .ix-btn--primary:hover,
     .ix-match__foot { padding: 12px 16px; }
     .ix-match__foot .ix-btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ---- The 30-day challenge: the same opening as the pack page, a map of the 30 days, and each day as a leg of the route ---- */
+.ix-yard--challenge .ix-yard__h { max-width: 20ch; }
+.ix-daymap { margin: 0 0 36px; }
+.ix-daymap ol { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ix-daymap li > * { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius-sm); background: var(--ix-panel); color: var(--ix-text); font-family: var(--ix-stencil-font); font-size: var(--dot-text-body-size); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; transition: transform var(--ix-dur-base) var(--ix-ease-out), border-color var(--ix-dur-fast) var(--ix-ease); }
+.ix-daymap a:hover { border-color: var(--ix-text); transform: translateY(-2px); }
+.ix-daymap a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-daymap a.is-done { border-color: var(--ix-ok); background: var(--ix-ok); color: #fff; }
+.ix-daymap a.is-today { border-color: var(--area); background: var(--area); color: var(--area-ink); }
+.ix-daymap a.is-today.is-done { box-shadow: inset 0 0 0 2px var(--area); border-color: var(--area); background: var(--ix-ok); color: #fff; }
+.ix-daymap .is-shut { border-style: dashed; border-color: var(--ix-rule); background: transparent; color: var(--ix-text-3, var(--ix-text-2)); }
+.ix-daymap__key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-caption-size); }
+.ix-daymap__key span { display: inline-flex; align-items: center; gap: 6px; }
+.ix-daymap__key span::before { content: ''; width: 12px; height: 12px; border: 1px solid var(--ix-rule-strong); border-radius: 3px; background: var(--ix-panel); }
+.ix-daymap__key .is-done::before { border-color: var(--ix-ok); background: var(--ix-ok); }
+.ix-daymap__key .is-today::before { border-color: var(--area); background: var(--area); }
+.ix-daymap__key .is-shut::before { border-style: dashed; border-color: var(--ix-rule); background: transparent; }
+
+.ix-legs--days .ix-leg { padding-bottom: 24px; }
+.ix-leg__when { margin: 0 0 -4px; padding-top: 2px; color: var(--ix-text-3, var(--ix-text-2)); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ix-leg__when + .ix-leg__t { margin-top: 6px; }
+.ix-leg__act { margin: 12px 0 0; }
+.ix-leg__act .ix-btn { gap: 8px; }
+.ix-leg__act .ix-btn:not(.ix-btn--sm) { height: 44px; padding: 0 16px; }
+.ix-leg__act .ix-btn .material-symbols-rounded { font-size: 20px; }
+.ix-leg.is-today .ix-leg__body { margin: -4px 0 0; padding: 14px 18px 18px; border: 1px solid var(--ix-rule-strong); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-leg.is-today .ix-leg__when { color: var(--ix-text); }
+.ix-leg.is-today.is-done { opacity: 1; }
+.ix-leg.is-shut { padding-bottom: 16px; }
+.ix-leg.is-shut .ix-leg__no { border: 1px dashed var(--ix-rule-strong); background: transparent; color: var(--ix-text-3, var(--ix-text-2)); }
+.ix-leg.is-shut .ix-leg__t { margin-bottom: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-lg-size); font-weight: 600; }
+.ix-leg.is-shut:not(:last-child)::before { background: var(--ix-rule); }
+.ix-packnext__p { margin: 6px 0 0; max-width: 60ch; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+
+.ix-join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px 40px; margin: 0 0 44px; padding: 22px 24px 24px; border: 1px solid var(--ix-rule-strong); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-join__h { margin: 0 0 8px; font-size: var(--dot-text-h2-size); font-weight: 700; line-height: 1.2; }
+.ix-join__say p, .ix-join__form > p { margin: 0; max-width: 52ch; color: var(--ix-text-2); line-height: 1.55; }
+.ix-join__form { display: grid; gap: 16px; justify-items: start; min-width: 0; }
+.ix-join__form .ix-btn { height: 48px; padding: 0 18px; gap: 8px; font-size: var(--dot-text-body-size); }
+.ix-join__form .ix-btn .material-symbols-rounded { font-size: 22px; }
+.ix-join__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ix-daylist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); background: var(--ix-rule); overflow: hidden; }
+.ix-daylist li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; background: var(--ix-panel); font-weight: 600; line-height: 1.3; }
+.ix-daylist__no { color: var(--ix-text-3, var(--ix-text-2)); font-family: var(--ix-stencil-font); font-size: var(--dot-text-h4-size); font-variant-numeric: tabular-nums; }
+.ix-daylist .is-last { background: var(--area); color: var(--area-ink); }
+.ix-daylist .is-last .ix-daylist__no { color: inherit; }
+.ix-chap + .ix-hint, .ix-packnext + .ix-hint { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .ix-daymap li > * { transition: none; }
+    .ix-daymap a:hover { transform: none; }
+}
+@media (max-width: 960px) {
+    .ix-daymap ol { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .ix-daylist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    .ix-join { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 20px; }
+    .ix-join__form .ix-btn { width: 100%; justify-content: center; }
+    .ix-join__btns { display: grid; width: 100%; }
+    .ix-leg.is-today .ix-leg__body { padding: 12px 14px 16px; }
+    .ix-leg__act .ix-btn:not(.ix-btn--sm) { width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) {
+    .ix-daymap ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .ix-daylist { grid-template-columns: minmax(0, 1fr); }
+}

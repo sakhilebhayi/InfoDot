@@ -37,6 +37,16 @@ class FirstIncomeChallenge
             array_keys(config('earn_challenge.days')), array_values(config('earn_challenge.days')));
     }
 
+    /**
+     * The 30 tasks by name, for someone who has not joined yet.
+     *
+     * @return list<array{day: int, title: string}>
+     */
+    public function outline(): array
+    {
+        return array_map(fn (int $day, array $task) => ['day' => $day, 'title' => $task[0]], array_keys(config('earn_challenge.days')), array_values(config('earn_challenge.days')));
+    }
+
     public function streak(ChallengeEnrolment $e): int
     {
         $done = array_map('intval', (array) $e->done);
