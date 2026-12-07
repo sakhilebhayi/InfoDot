@@ -106,7 +106,7 @@ A South African company registration number has a known shape (`YYYY/NNNNNN/NN`)
 
 ### F6. Email: the delivery check is applied in some places only
 
-`DeliverableEmailDomain` (the domain can receive mail) runs on registration, profile email change, team invitations, the contact form and the business contact email on the profile. It does not run on the public booking form (`BookingPublicController.php:153`), on onboarding's `contact_email`, or on adding a team member directly. The public booking form is where a mistyped address costs the business a customer.
+`DeliverableEmailDomain` (it refuses reserved domains such as example, test, invalid and localhost; it does not check that a domain can receive mail) runs on registration, profile email change, team invitations, the contact form and the business contact email on the profile. It does not run on the public booking form (`BookingPublicController.php:153`), on onboarding's `contact_email`, or on adding a team member directly. The public booking form is where a mistyped address costs the business a customer.
 
 Sign-in validates the email as `required|string` only (Fortify's own request). That is normal for a login box and not a defect.
 
@@ -187,3 +187,27 @@ Verification levels (brief section 7) stay separate from all of this. A normalis
 5. **What was typed.** The brief asks that the original entry be kept beside the normalised one. That needs somewhere to store it. The proposal is one new table of capture records (field, typed value, stored value, who, when), written only when the two differ, so no existing column changes.
 6. **Website reachability.** Checking that a site answers means the server calls an address a user supplied. That needs guarding against internal addresses and a time limit. The onboarding website reader already fetches addresses people supply; its guards were not read in this audit. The proposal is to leave reachability out of the first build.
 7. **Industry.** Whether the profile's free-text `industry` and `category` boxes become the same list onboarding uses. Existing free-text values would need mapping, which is Phase 5 and needs approval.
+
+## 9. Decisions taken
+
+Owner, 2026-12-07 ("Yes, go with those"):
+
+- **4. Address autocomplete:** structured manual entry now; no outside provider until one is chosen.
+- **5. What was typed:** one new table of capture records, written only when the typed and stored values differ. No existing column changes.
+- **6. Website reachability:** left out of the first build.
+
+Still open, and the work that waits on each: 1 (phone fields), 2 (country fields, and registration and VAT patterns that follow the country), 3 (extra social slots), 7 (industry and category on the profile).
+
+First build, which needs none of the open decisions: social profile links in the five existing slots, web addresses, the reserved-domain email check on the forms that lack it, and the capture records.
+
+## 10. First build (2026-12-07)
+
+Built on the branch `data-capture/phase-1-inventory`, not merged or deployed:
+
+- `app/Support/Capture/`: `SocialProfile` and `WebAddress` read what was typed into one standard form or return a message; `Capture` applies them to a request before validation. The rules `SocialProfileLink` and `WebAddressLink` refuse a value that could not be read, with that message.
+- Used by the business profile, company set-up and verification forms. The website reader in company set-up now uses the same reader, so a link found on a site and one a person types end in one form.
+- `capture_records` keeps what was typed beside what was stored, only when they differ.
+- `POST /capture/preview` (signed in, rate limited) tells the page what a field will be saved as when the person leaves it. The page holds no rules of its own.
+- The reserved-domain email check now runs on company set-up's business email and on an address typed into the public booking form (the person's own account address is not judged).
+
+Limits: a link is read, never opened, so nothing here says a profile exists or who controls it. Existing stored links are untouched; a link is put in standard form the next time its profile is saved.

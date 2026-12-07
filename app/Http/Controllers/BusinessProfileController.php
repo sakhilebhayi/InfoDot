@@ -7,6 +7,7 @@ use App\Models\BusinessCategory;
 use App\Models\BusinessCollection;
 use App\Models\BusinessFeature;
 use App\Models\BusinessProfileEvent;
+use App\Models\CaptureRecord;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
@@ -21,6 +22,7 @@ use App\Services\Directory\FeaturedPlacement;
 use App\Services\Enquiries\AppointmentRequests;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Insights\BusinessInsights;
+use App\Support\Capture\Capture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -183,6 +185,10 @@ class BusinessProfileController extends Controller
     {
         Gate::authorize('updateProfile', $team);
 
+        // A website or a social profile is read into its standard form first, so a username or a bare domain is accepted.
+        $links = Capture::profileLinks();
+        $captured = Capture::read($request, ['website' => 'web'] + $links['fields']);
+
         $data = $request->validate([
             'trading_name' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -191,7 +197,7 @@ class BusinessProfileController extends Controller
             'products_services' => ['nullable', 'string', 'max:2000'],
             'location' => ['nullable', 'string', 'max:160'],
             'regions' => ['nullable', 'string', 'max:160'],
-            'website' => ['nullable', 'url:http,https', 'max:255'],
+            'website' => Capture::website(),
             'contact_email' => array_filter(['bail', 'nullable', $request->input('contact_email') !== $team->profile?->contact_email ? new DeliverableEmailDomain : null, 'email', 'max:255']),
             'contact_phone' => ['nullable', 'string', 'max:40'],
             'registration_number' => ['nullable', 'string', 'max:60'],
@@ -202,7 +208,7 @@ class BusinessProfileController extends Controller
             // An older free-text size may be kept as it is; any change is to one of the bands.
             'size' => ['nullable', 'string', 'max:40', Rule::in(array_filter([...TeamProfile::SIZE_BANDS, $team->profile?->size]))],
             'links' => ['nullable', 'array'],
-            'links.*' => ['nullable', 'url:http,https', 'max:255'],
+            ...$links['rules'],
             'industries_served' => ['nullable', 'string', 'max:300'],
             'public_contact' => ['nullable', 'array'],
             'public_contact.*' => ['boolean'],
@@ -227,6 +233,7 @@ class BusinessProfileController extends Controller
             $profile->public_contact = $public;
         }
         $profile->save();
+        CaptureRecord::keep('business.profile', $team, $request->user(), $captured);
 
         BusinessProfileEvent::record($team, $request->user(), 'profile_saved');
         if ($contactChanged) {

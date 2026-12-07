@@ -7,6 +7,7 @@ use App\Services\Web\FetchFailed;
 use App\Services\Web\Robots;
 use App\Services\Web\SafeFetcher;
 use App\Services\Web\UnsafeUrl;
+use App\Support\Capture\SocialProfile;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -321,7 +322,10 @@ class WebsiteExtractor
         foreach (self::SOCIAL as $slot => $hosts) {
             // Every SOCIAL slot is one of TeamProfile::LINK_KEYS (PHPStan proves it), so only the host is checked.
             if (in_array($host, $hosts, true)) {
-                return [$slot, 'https://'.$parts['host'].rtrim($path, '/')];
+                // The same reader the forms use, so a link found on a site and one a person types end in one form. A link it cannot read as a profile is not proposed.
+                $profile = SocialProfile::resolve($slot, 'https://'.$parts['host'].rtrim($path, '/'));
+
+                return $profile->ok() && $profile->value !== null ? [$slot, $profile->value] : null;
             }
         }
 

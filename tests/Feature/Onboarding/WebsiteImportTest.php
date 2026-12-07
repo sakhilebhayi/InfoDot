@@ -171,7 +171,7 @@ HTML;
         $this->assertSame('manual', $sources['description']['source'], 'the person rewrote it');
         $this->assertSame('manual', $sources['industry']['source'], 'the person chose it; a website never supplies one');
         $this->assertSame('manual', $sources['location']['source'], 'shortened by the person');
-        $this->assertSame(['linkedin' => 'https://www.linkedin.com/company/dlamini-freight'], $profile->links);
+        $this->assertSame(['linkedin' => 'https://www.linkedin.com/company/dlamini-freight/'], $profile->links);
         $this->assertSame('We move freight, our own words.', $profile->description);
 
         $import->refresh();
