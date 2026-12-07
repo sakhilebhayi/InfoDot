@@ -144,6 +144,18 @@ class BusinessVerificationTest extends TestCase
         $this->assertSame(['business.verification', 'website', 'WWW.acmeboreholes.co.za/', 'https://www.acmeboreholes.co.za'], [$record->form, $record->field, $record->typed, $record->stored]);
     }
 
+    public function test_an_application_takes_its_country_from_the_list_even_when_the_profile_holds_an_older_text(): void
+    {
+        $this->acme->profile()->first()->forceFill(['registration_country' => 'Mzansi'])->save();
+        $form = ['category' => 'sole_proprietor', 'registered_name' => 'Acme Boreholes', 'applicant_role' => 'Owner', 'declaration' => '1', 'phone' => '031 555 0100', 'evidence' => [['label' => 'other', 'file' => $this->pdf()]]];
+
+        $this->actingAs($this->owner)->get($this->url())->assertOk()->assertSee('Choose the country')->assertDontSee('Mzansi (as given before)');
+        $this->actingAs($this->owner)->post($this->url(), $form + ['registration_country' => 'Mzansi'])->assertSessionHasErrors('registration_country');
+        $this->actingAs($this->owner)->post($this->url(), $form + ['registration_country' => 'ZA'])->assertSessionHasNoErrors();
+
+        $this->assertSame('South Africa', BusinessVerification::firstOrFail()->registration_country);
+    }
+
     public function test_status_cannot_be_changed_from_outside_the_reviewer_rules(): void
     {
         $v = $this->apply();

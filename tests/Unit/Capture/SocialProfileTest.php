@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Capture;
 
+use App\Models\TeamProfile;
 use App\Support\Capture\SocialProfile;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -96,7 +97,7 @@ class SocialProfileTest extends TestCase
 
     public function test_every_link_slot_a_profile_offers_is_known_here(): void
     {
-        $this->assertSame(['linkedin', 'facebook', 'instagram', 'x', 'youtube'], array_keys(SocialProfile::PLATFORMS));
+        $this->assertSame(TeamProfile::LINK_KEYS, array_keys(SocialProfile::PLATFORMS));
         foreach (array_keys(SocialProfile::PLATFORMS) as $platform) {
             $this->assertNotSame('', SocialProfile::hint($platform));
         }

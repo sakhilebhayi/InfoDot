@@ -32,6 +32,8 @@ class WebsiteExtractor
         'instagram' => ['instagram.com'],
         'x' => ['x.com', 'twitter.com'],
         'youtube' => ['youtube.com'],
+        'tiktok' => ['tiktok.com'],
+        'whatsapp' => ['wa.me'],
     ];
 
     public function __construct(private readonly SafeFetcher $fetcher, private readonly Robots $robots) {}

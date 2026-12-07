@@ -3,11 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\TeamProfile;
-use App\Support\Capture\SocialProfile;
-use App\Support\Capture\WebAddress;
+use App\Support\Capture\Capture;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 /**
  * What a website or social profile field will be saved as, asked by the page when the person leaves the field.
@@ -17,16 +15,14 @@ class CapturePreviewController extends Controller
 {
     public function __invoke(Request $request): JsonResponse
     {
-        $kinds = ['web', ...array_map(fn (string $platform) => "social:$platform", TeamProfile::LINK_KEYS)];
+        $kinds = ['web', 'phone', ...array_map(fn (string $platform) => "social:$platform", TeamProfile::LINK_KEYS)];
         $data = $request->validate([
-            'kind' => ['required', Rule::in($kinds)],
+            // `phone:ZA` names the country a number without a country code is read in.
+            'kind' => ['required', 'string', fn (string $attribute, mixed $value, \Closure $fail) => in_array($value, $kinds, true) || preg_match('/^phone:[A-Z]{2}$/', (string) $value) === 1 ? null : $fail('That kind of field is not known.')],
             'value' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $kind = $data['kind'];
-        $result = $kind === 'web'
-            ? WebAddress::resolve($data['value'] ?? '')
-            : SocialProfile::resolve(substr($kind, 7), $data['value'] ?? '');
+        $result = Capture::resolve($data['kind'], $data['value'] ?? '');
 
         return response()->json([
             'ok' => $result->ok(),

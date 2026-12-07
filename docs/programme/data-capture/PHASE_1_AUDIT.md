@@ -196,7 +196,12 @@ Owner, 2026-12-07 ("Yes, go with those"):
 - **5. What was typed:** one new table of capture records, written only when the typed and stored values differ. No existing column changes.
 - **6. Website reachability:** left out of the first build.
 
-Still open, and the work that waits on each: 1 (phone fields), 2 (country fields, and registration and VAT patterns that follow the country), 3 (extra social slots), 7 (industry and category on the profile).
+Owner, 2026-12-07 (second round):
+
+- **1. Phone numbers:** add `giggsey/libphonenumber-for-php`.
+- **2. Countries:** PHP's built-in list. In the build the list comes from `giggsey/locale`, which the phone library brings with it, because it is the same published country data and does not depend on the host having the `intl` extension, which could not be confirmed without touching the host.
+- **3. Social platforms:** add TikTok and WhatsApp.
+- **7. Industry:** the profile uses the list; values on record are kept until the person changes them.
 
 First build, which needs none of the open decisions: social profile links in the five existing slots, web addresses, the reserved-domain email check on the forms that lack it, and the capture records.
 
@@ -211,3 +216,17 @@ Built on the branch `data-capture/phase-1-inventory`, not merged or deployed:
 - The reserved-domain email check now runs on company set-up's business email and on an address typed into the public booking form (the person's own account address is not judged).
 
 Limits: a link is read, never opened, so nothing here says a profile exists or who controls it. Existing stored links are untouched; a link is put in standard form the next time its profile is saved.
+
+## 11. Second build (2026-12-07)
+
+Built on the branch `data-capture/phones-countries-slots`:
+
+- **Countries** (`Country`): one list, picked from a `select` on the business profile (billing and registration country), each location, and the verification application. The stored form stays the English name (`South Africa`), not a two-letter code as section 7 proposed. Reason: these columns already hold names, identity matching hashes the registration number with the country name (`IdentityNormalizer::registrationHash`), and Connect sends the name to other platforms. A code or a common short form (`ZA`, `RSA`, `UK`) is read into the name. `SA` is read as Saudi Arabia, which is its code.
+- **Phones** (`Phone`): stored in international form (`+27 82 000 0000`) on the business profile, company set-up, the verification application and the public booking form. A number without a country code is read in the country the business is registered or billed in, else South Africa, and the field says so.
+- **TikTok and WhatsApp** join the five link slots. WhatsApp takes a number or a wa.me link and is stored as `https://wa.me/<number>`. A group invite link is refused.
+- **Industry and category** on the profile are lists. Industry uses the labels of the company set-up list (`config/industries.php`). Category uses the active directory categories, because the set-up list has no categories and the directory already has a category list.
+- **Values on record** that a list or check does not know (a typed country, a phone such as "ask for Thabo", a free-text industry) stay selectable and can be saved unchanged, so no profile is blocked and no stored value is changed. They cannot be newly entered. A verification application is a new record and gets no such exemption.
+
+Found and left alone: identity matching compares the country as text, so a verification stored as `ZA` before this build and one stored as `South Africa` after it do not match on country. Normalising the stored identities is a production data change and needs approval (Phase 5).
+
+Limits: a valid phone number fits its country's numbering; nothing here says the number is in service or who answers it.

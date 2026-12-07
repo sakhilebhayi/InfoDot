@@ -89,8 +89,8 @@ class LinkCaptureTest extends TestCase
 
     public function test_a_slot_the_profile_does_not_offer_and_a_value_that_is_not_text_are_dropped_or_refused(): void
     {
-        $this->save(['links' => ['tiktok' => 'https://www.tiktok.com/@acme', 'instagram' => ['a', 'b']]])->assertSessionHasErrors('links.instagram');
-        $this->save(['links' => ['tiktok' => 'https://www.tiktok.com/@acme']])->assertSessionHasNoErrors();
+        $this->save(['links' => ['threads' => 'https://www.threads.net/@acme', 'instagram' => ['a', 'b']]])->assertSessionHasErrors('links.instagram');
+        $this->save(['links' => ['threads' => 'https://www.threads.net/@acme']])->assertSessionHasNoErrors();
 
         $this->assertSame([], $this->acme->profile()->first()->links ?? []);
     }
@@ -111,7 +111,7 @@ class LinkCaptureTest extends TestCase
             ->assertOk()->assertExactJson(['ok' => true, 'empty' => false, 'shown' => 'instagram.com/acme', 'message' => null]);
         $this->actingAs($this->owner)->postJson(route('capture.preview'), ['kind' => 'web', 'value' => 'acme boreholes'])
             ->assertOk()->assertJsonPath('ok', false)->assertJsonPath('shown', null);
-        $this->actingAs($this->owner)->postJson(route('capture.preview'), ['kind' => 'social:tiktok', 'value' => 'acme'])->assertStatus(422);
+        $this->actingAs($this->owner)->postJson(route('capture.preview'), ['kind' => 'social:threads', 'value' => 'acme'])->assertStatus(422);
 
         $this->assertSame(0, CaptureRecord::count());
         Auth::forgetGuards();

@@ -3,6 +3,8 @@
 namespace App\Support\Capture;
 
 use App\Models\TeamProfile;
+use App\Rules\CountryName;
+use App\Rules\PhoneNumber;
 use App\Rules\SocialProfileLink;
 use App\Rules\WebAddressLink;
 use Illuminate\Http\Request;
@@ -16,7 +18,7 @@ final class Capture
     /**
      * Read the named fields of the request into their standard forms. A field that was read is replaced in the
      * request by its standard form; one that could not be read is left as typed, for the rule to refuse with a
-     * message. Kinds are `web` and `social:<platform>`; a field name may use dots (`links.instagram`).
+     * message. Kinds are `web`, `social:<platform>`, `country`, and `phone` or `phone:<country code>`; a field name may use dots (`links.instagram`).
      *
      * @param  array<string, string>  $fields  field name => kind
      * @return array<string, Captured> field name => what became of it
@@ -31,7 +33,7 @@ final class Capture
             if (! is_string($typed)) {
                 continue;
             }
-            $result = str_starts_with($kind, 'social:') ? SocialProfile::resolve(substr($kind, 7), $typed) : WebAddress::resolve($typed);
+            $result = self::resolve($kind, $typed);
             $captured[$field] = $result;
             if ($result->ok()) {
                 data_set($input, $field, $result->value);
@@ -42,6 +44,19 @@ final class Capture
         $request->merge($changed);
 
         return $captured;
+    }
+
+    /** Read one typed value of the given kind. */
+    public static function resolve(string $kind, mixed $typed): Captured
+    {
+        [$type, $about] = explode(':', $kind, 2) + [1 => null];
+
+        return match ($type) {
+            'social' => SocialProfile::resolve((string) $about, $typed, Country::HOME),
+            'phone' => Phone::resolve($typed, $about),
+            'country' => Country::resolve($typed),
+            default => WebAddress::resolve($typed),
+        };
     }
 
     /**
@@ -58,6 +73,26 @@ final class Capture
         }
 
         return ['fields' => $fields, 'rules' => $rules];
+    }
+
+    /**
+     * The rule for a phone field; `$onRecord` is the number already stored, which may be kept even if it cannot be read.
+     *
+     * @return list<mixed>
+     */
+    public static function phone(?string $country = null, ?string $onRecord = null): array
+    {
+        return ['nullable', 'string', 'max:40', new PhoneNumber($country, $onRecord)];
+    }
+
+    /**
+     * The rule for a country field; `$onRecord` is the value already stored, which may be kept even if the list does not know it.
+     *
+     * @return list<mixed>
+     */
+    public static function country(?string $onRecord = null, bool $required = false): array
+    {
+        return [$required ? 'required' : 'nullable', 'string', 'max:60', new CountryName($onRecord)];
     }
 
     /** @return list<mixed> the rule for a website address field */
