@@ -254,9 +254,9 @@ class AttachmentService
                 && ($user->ownsTeam($team) || $user->hasTeamRole($team, 'admin') || $user->isModerator());
         }
 
-        // Everything else is for signed-in people only.
+        // Everything else is for signed-in people only, with one exception: the files on a solution anyone can read.
         if (! $user) {
-            return false;
+            return $this->onASolutionAnyoneCanRead($attachment);
         }
 
         if (! $attachment->isBound()) {
@@ -316,6 +316,22 @@ class AttachmentService
         }
 
         return $this->answers->canSeeContent($content, $user);
+    }
+
+    /**
+     * A signed-out visitor can read a solution its author shared with everyone, so they can see the files on it and on
+     * its steps. Not the files on its comments (a visitor is not shown comments), and nothing once it is hidden or withdrawn.
+     */
+    private function onASolutionAnyoneCanRead(Attachment $attachment): bool
+    {
+        if (! $attachment->isBound()) {
+            return false;
+        }
+
+        $parent = $attachment->attachable()->withoutGlobalScopes()->first();
+        $solution = $parent instanceof Steps ? $parent->solution()->withoutGlobalScopes()->first() : $parent;
+
+        return $solution instanceof Solutions && $solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn();
     }
 
     /**

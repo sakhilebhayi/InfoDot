@@ -447,7 +447,6 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/solutions', 'App\Http\Controllers\Solutions\SolutionsController@index')->name('solutions');
     Route::get('/solution/create', 'App\Http\Controllers\Solutions\SolutionsController@create')->name('add');
     Route::post('/solution/add', 'App\Http\Controllers\Solutions\SolutionsController@add_solution')->middleware('throttle:10,1,solutions-add')->name('solutions.add');
-    Route::get('/solution/view/{id}', 'App\Http\Controllers\Solutions\SolutionsController@view_solution')->name('solutions.view');
 
     // -------------------------------------------------------
     // Question Controller
@@ -684,6 +683,9 @@ Route::get('/cookies', 'App\Http\Controllers\PagesController@cookies')->name('co
 Route::post('/cookie-consent', CookieConsentController::class)->middleware('throttle:20,1,cookie.consent')->name('cookie-consent');
 Route::get('/security', 'App\Http\Controllers\PagesController@security')->name('security');
 Route::get('/solution-results', 'App\Http\Controllers\PagesController@solution_search_results')->middleware('throttle:30,1,solution-results')->name('solution_search_results');
+// A solution its author shared with everyone can be read without signing in, so a link passed on (or found in a search) opens.
+// Anything else still asks a signed-out visitor to sign in, and the page a signed-out reader gets takes no part: no comments, no forms.
+Route::get('/solution/view/{id}', 'App\Http\Controllers\Solutions\SolutionsController@view_solution')->whereNumber('id')->middleware('throttle:120,1,solutions.view')->name('solutions.view');
 
 // ===============================================================
 

@@ -129,9 +129,27 @@ class SolutionsController extends Controller
         return redirect()->route('solutions')->with('status', 'Your solution was saved.');
     }
 
+    /**
+     * One solution. A signed-out visitor is given only what the visibility scopes let anyone read (shared with everyone, not hidden, not
+     * withdrawn); for anything else, and for a number that does not exist, they are sent to sign in, exactly as when the whole page
+     * was behind sign-in, so the answer never says whether a company's solution is there.
+     */
     public function view_solution($id, TopicService $topics)
     {
-        $solution = Solutions::where('id', $id)->with(['topics', 'attachments'])->firstOrFail();
+        $reader = auth()->user();
+
+        // The page used to sit behind "verified": a signed-in person who has not confirmed their email is still asked to.
+        if ($reader !== null && ! $reader->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice');
+        }
+
+        $solution = Solutions::where('id', $id)->with(['topics', 'attachments'])->first();
+
+        if ($solution === null) {
+            abort_if($reader !== null, 404);
+
+            return redirect()->guest(route('login'));
+        }
 
         // The people whose approved improvements shaped this solution (the original author keeps ownership).
         $improvers = User::whereIn('id', SolutionVersion::where('solution_id', $solution->id)
@@ -143,7 +161,7 @@ class SolutionsController extends Controller
             'steps' => Steps::where('solution_id', $solution->id)->with('attachments')->get(),
             'related' => Related::solutions($solution),
             // Only a moderator who may correct this one is given the list to pick from.
-            'topicChoices' => $topics->canCorrect($solution, auth()->user()) ? $topics->choicesFor($solution) : null,
+            'topicChoices' => $reader !== null && $topics->canCorrect($solution, $reader) ? $topics->choicesFor($solution) : null,
         ]);
     }
 }

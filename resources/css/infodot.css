@@ -14505,3 +14505,10 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (max-width: 640px) {
     .ix-sharebar .ix-reach .ix-btn { flex: 1 1 auto; }
 }
+
+/* ---- A solution read signed out: where the taking part would be, the way in. Marked with a top rule in the area colour, like every panel. ---- */
+.ix-joinread { margin: 32px 0 0; padding: 20px 0 0; border-top: 2px solid var(--area); max-width: 68ch; }
+.ix-joinread h2 { margin: 0 0 8px; font-size: var(--dot-text-h3-size); }
+.ix-joinread p { margin: 0 0 14px; color: var(--ix-text-2); }
+.ix-joinread .ix-actions { margin: 0; }
+.ix-facts .ix-share { margin-top: 10px; }

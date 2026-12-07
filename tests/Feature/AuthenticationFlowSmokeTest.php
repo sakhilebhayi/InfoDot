@@ -98,7 +98,8 @@ class AuthenticationFlowSmokeTest extends TestCase
         $response = $this->get('/solution-results?search=Register');
 
         $response->assertOk();
-        $response->assertSee('Sign in to view');
+        $response->assertSee('A solution opens in full.');
+        $response->assertSee('to open a question');
         $response->assertSee(route('login'), false);
     }
 

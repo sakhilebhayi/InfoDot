@@ -8,6 +8,8 @@ Disallow: /questions
 Disallow: /question/
 Disallow: /solutions
 Disallow: /solution/
+# A solution shared with everyone can be read signed out (the longer rule wins); a private one answers with the sign-in page.
+Allow: /solution/view/
 Disallow: /library
 Disallow: /seminars
 Disallow: /moderation
