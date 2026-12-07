@@ -14493,3 +14493,28 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-yard--gigs .ix-yard__h { max-width: 18ch; }
 .ix-yardfind--kinds { grid-template-columns: minmax(0, 1fr); }
 .ix-yardempty + .ix-hint, .ix-plategrid + .ix-hint { margin-top: 20px; }
+
+/* ---- A gig: the same opening as a pack, its facts as a strip, each thing to do in a panel, and the money's track as ticked legs ---- */
+.ix-yard--gig .ix-lede .ix-chip { margin-left: 6px; vertical-align: middle; }
+.ix-gigpage .ix-chap { margin-bottom: 28px; }
+.ix-gigpage .ix-gig__brief { margin: 12px 0 0; font-size: var(--dot-text-body-lg-size); line-height: 1.6; }
+.ix-gigpage .ix-gig__pay { margin: 16px 0 0; color: var(--ix-text-2); }
+.ix-gigpage .ix-gig__pay b { color: var(--ix-text); font-variant-numeric: tabular-nums; }
+.ix-gigpage .ix-gig__act { margin-top: 0; margin-bottom: 20px; padding: 18px 20px 20px; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-gigpage .ix-gig__act > :last-child { margin-bottom: 0; }
+.ix-gigtrack { padding: 18px 18px 6px; border: 1px solid var(--ix-rule-strong); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-detail__rail { scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-gigtrack__h { margin: 0 0 6px; font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-gigtrack__say { margin: 0 0 8px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-gigtrack__count { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-gigtrack__count b { color: var(--ix-text); font-size: var(--dot-text-h3-size); font-variant-numeric: tabular-nums; }
+.ix-gigtrack__legs { margin-top: 16px; }
+.ix-gigtrack__legs .ix-leg { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding-bottom: 16px; }
+.ix-gigtrack__legs .ix-leg__no { width: 36px; height: 36px; font-size: var(--dot-text-body-size); }
+.ix-gigtrack__legs .ix-leg:not(:last-child)::before { left: 17.5px; top: 40px; }
+.ix-gigtrack__legs .ix-leg__t { margin: 6px 0 2px; font-size: var(--dot-text-body-size); }
+.ix-gigtrack__legs .ix-leg__line { margin: 0; font-size: var(--dot-text-body-sm-size); }
+.ix-gigtrack__legs .ix-leg.is-done { opacity: 1; }
+.ix-gigtrack__legs .ix-leg.is-done .ix-leg__t { text-decoration: none; }
+.ix-gigtrack__legs .ix-leg:not(.is-done) .ix-leg__no { border: 1px dashed var(--ix-rule-strong); background: transparent; color: var(--ix-text-3, var(--ix-text-2)); }
+.ix-gigtrack__legs .ix-leg:not(.is-done) .ix-leg__t { color: var(--ix-text-2); }
