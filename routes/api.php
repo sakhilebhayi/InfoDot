@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CompanyPlatformsController;
+use App\Http\Controllers\Api\Connect\ActiveCompanyController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
 use App\Http\Controllers\Api\Connect\RegistryController;
 use App\Http\Controllers\Api\Connect\TokenController;
@@ -47,6 +48,12 @@ Route::get('/connect/v1/people/{uuid}/context', PersonContextController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-context')
     ->name('api.connect.people.context');
+
+// R-81 Dot Connect: a platform records that a person chose a business in its own switcher, so the choice follows them everywhere.
+Route::put('/connect/v1/people/{uuid}/active-company', ActiveCompanyController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-context')
+    ->name('api.connect.people.active-company');
 
 // R-81 Dot Connect: a short-lived signed token one platform shows another, as itself or for a person. See TokenController.
 Route::post('/connect/v1/token', TokenController::class)

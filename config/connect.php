@@ -69,6 +69,30 @@ return [
     ],
 
     /*
+    | What a platform can open that another platform holds (the "Open in" menu, R-81 phase 3). Per platform: a plain
+    | label, the kinds of file it takes (by extension) and the address on that platform that takes the document's uuid
+    | and nothing else. The platform that shows the menu lists only what the company holds and the person may use; the
+    | platform that opens it signs the person in, checks their permission and fetches the document on their behalf.
+    */
+    'opens' => [
+        'sheet' => [
+            ['from' => 'files', 'label' => 'Open in Dot.Sheet', 'extensions' => ['csv', 'xlsx', 'xls'], 'path' => '/open/files/{uuid}'],
+        ],
+    ],
+
+    /*
+    | What each connection shares, in the words a business owner reads on the Connected platforms page. Keyed by
+    | scope; a scope with no line here is shown by its name.
+    */
+    'shares' => [
+        'documents.read' => 'opens files from the library for the person who asks',
+        'documents.write' => 'saves files into the library for the person who asks',
+        'records.read' => 'reads records for the person who asks',
+        'records.import' => 'brings records in for the person who asks',
+        'summary.read' => 'reads totals and counts, never the records themselves',
+    ],
+
+    /*
     | Events (people and company changes told to the platforms, see App\Services\Connect\EventOutbox). Only the
     | platforms named here are told, and for a company only those it holds. Empty by default: a platform is added
     | when it can receive (POST /api/connect/v1/events), so nothing is sent to a platform that would only answer 404.

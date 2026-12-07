@@ -16,6 +16,7 @@
     // R-52: the bar shows Home and three named groups (Knowledge, Network, Platforms), plus Admin for staff; every item is also in the drawer. The same array prints the drawer on a phone.
     $platformItems = array_values(array_filter([
         ['label' => 'All platforms', 'href' => route('ecosystem.widget'), 'current' => $routeIs('ecosystem.widget', 'platforms.*', 'platform.access')],
+        config('connect.enabled') ? ['label' => 'Connected platforms', 'href' => route('connected-platforms.index'), 'current' => $routeIs('connected-platforms.*')] : null,
         ['label' => 'Analytics', 'href' => route('analytics.dashboard'), 'current' => $routeIs('analytics.*')],
         $live('files') ? ['label' => 'Files', 'href' => route('platform.launch', ['platform' => 'files'])] : null,
         $live('docs') ? ['label' => 'Documents', 'href' => route('platform.launch', ['platform' => 'docs'])] : null,
