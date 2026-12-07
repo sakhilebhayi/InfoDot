@@ -110,3 +110,5 @@ document.addEventListener('click', (event) => {
 if (document.querySelector('[data-route]')) import('./pack');
 // The idea finder's running count is only needed on its own page.
 if (document.querySelector('[data-finder]')) import('./finder');
+// A link to pass on (the partner link) gets a copy button.
+if (document.querySelector('[data-copy-link]')) import('./copy-link');
