@@ -14534,6 +14534,9 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-procstate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 6px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
 .ix-procpre { white-space: pre-line; overflow-wrap: break-word; }
 .ix-procfacts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 4px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+/* Knowledge to execution Phase 3: where a step's work lives when a Dot platform holds it. */
+.ix-procwhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-procwhere .ix-btn .material-symbols-rounded { font-size: 1.1em; }
 .ix-proclegs { margin-top: 8px; }
 .ix-proclegs .ix-leg { padding-bottom: 24px; }
 .ix-proclegs .ix-leg__t { margin-top: 10px; }

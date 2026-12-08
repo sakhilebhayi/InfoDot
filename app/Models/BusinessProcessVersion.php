@@ -23,7 +23,7 @@ use LogicException;
  * @property string|null $trigger
  * @property string|null $expected_outcome
  * @property string|null $measures
- * @property list<array{title: string, instructions: ?string, needs: ?string, role: ?string, due_days: ?int, approval: bool}> $steps
+ * @property list<array{title: string, instructions: ?string, needs: ?string, role: ?string, due_days: ?int, approval: bool, tool?: string}> $steps
  * @property string|null $change_summary
  * @property int|null $drafted_by
  * @property Carbon|null $submitted_at

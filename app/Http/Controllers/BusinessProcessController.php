@@ -279,6 +279,7 @@ class BusinessProcessController extends Controller
             'steps.*.role' => ['nullable', Rule::in(array_keys(self::roles()))],
             'steps.*.due_days' => ['nullable', 'integer', 'min:0', 'max:365'],
             'steps.*.approval' => ['nullable', 'boolean'],
+            'steps.*.tool' => ['nullable', Rule::in(array_keys((array) config('connect.work_labels', [])))],
         ], [
             'steps.required' => 'Add at least one step.',
             'steps.*.title.required' => 'Every step needs a title.',

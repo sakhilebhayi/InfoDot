@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Connect\ActiveCompanyController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
 use App\Http\Controllers\Api\Connect\RegistryController;
 use App\Http\Controllers\Api\Connect\TokenController;
+use App\Http\Controllers\Api\Connect\WorkUpdateController;
 use App\Http\Controllers\Api\EcosystemRedeemController;
 use App\Http\Controllers\Api\FinancePlatformPlansController;
 use App\Http\Controllers\Api\GigEscrowEventsController;
@@ -60,6 +61,12 @@ Route::post('/connect/v1/token', TokenController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-token')
     ->name('api.connect.token');
+
+// Work contract 0.4 (knowledge to execution Phase 3): a platform says where the record it made for a process step stands.
+Route::post('/connect/v1/work-updates', WorkUpdateController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-token')
+    ->name('api.connect.work-updates');
 
 // A platform registers (and removes) pointers to the objects it owns. Authenticated by that
 // platform's secret. See ResourceRegistryController.

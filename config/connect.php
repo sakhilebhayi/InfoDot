@@ -66,6 +66,11 @@ return [
             'sheet' => ['summary.read'],
             'finance' => ['summary.read'],
         ],
+        // Knowledge to execution, Phase 3: InfoDot hands a process step to the platform that does that kind of work, for the person
+        // who started the run, and asks later where it stands.
+        'infodot' => [
+            'tasks' => ['work.create', 'work.read'],
+        ],
     ],
 
     /*
@@ -90,6 +95,8 @@ return [
         'records.read' => 'reads records for the person who asks',
         'records.import' => 'brings records in for the person who asks',
         'summary.read' => 'reads totals and counts, never the records themselves',
+        'work.create' => 'makes the record for a process step, for the person who started the run',
+        'work.read' => 'reads whether that work is finished',
     ],
 
     /*
@@ -99,6 +106,19 @@ return [
     | Comma-separated in CONNECT_EVENT_PLATFORMS.
     */
     'event_platforms' => array_values(array_filter(array_map('trim', explode(',', (string) env('CONNECT_EVENT_PLATFORMS', ''))))),
+
+    /*
+    | Work (contract 0.4, knowledge to execution Phase 3). A process step can be done on a Dot platform: InfoDot asks the
+    | platform to make the record (a task, for Dot.Tasks), the platform reports back when it is finished, and the step
+    | closes. Only the platforms named in CONNECT_WORK_PLATFORMS are offered, and only to a company that holds them;
+    | taking a platform off the list returns its steps to ticking in InfoDot, with what was recorded kept.
+    |
+    | `work_labels` names each platform the way the step editor and the run page say it.
+    */
+    'work_platforms' => array_values(array_filter(array_map('trim', explode(',', (string) env('CONNECT_WORK_PLATFORMS', ''))))),
+    'work_labels' => [
+        'tasks' => 'Dot.Tasks',
+    ],
 
     /*
     | What each platform is the authority for (the data ownership matrix, R-81 assessment section 9). Another platform

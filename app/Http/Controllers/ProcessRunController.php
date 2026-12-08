@@ -8,6 +8,7 @@ use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
+use App\Services\Processes\StepWork;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,7 +19,7 @@ use Illuminate\View\View;
  */
 class ProcessRunController extends Controller
 {
-    public function __construct(private ProcessAccess $access, private ProcessService $processes) {}
+    public function __construct(private ProcessAccess $access, private ProcessService $processes, private StepWork $work) {}
 
     public function start(Request $request, Team $team, BusinessProcess $process): RedirectResponse
     {
@@ -39,8 +40,13 @@ class ProcessRunController extends Controller
         }
 
         $run = $this->processes->startRun($process, $request->user(), $data['label'] ?? null, array_map(fn ($v) => $v === null ? null : (int) $v, $data['assignees'] ?? []));
+        $this->work->sendSoon($run);
 
-        return redirect()->route('business.processes.run', [$team, $run])->with('status', 'Run started. Everyone given a step has been told.');
+        $sending = $run->steps()->where('platform_status', StepWork::SENDING)->count();
+
+        return redirect()->route('business.processes.run', [$team, $run])->with('status', $sending > 0
+            ? 'Run started. Everyone given a step has been told, and the steps done on another Dot platform are being sent there.'
+            : 'Run started. Everyone given a step has been told.');
     }
 
     public function show(Request $request, Team $team, ProcessRun $run): View
@@ -57,6 +63,7 @@ class ProcessRunController extends Controller
             'members' => $this->processes->members($team)->sortBy('name'),
             'canManage' => $this->access->canManageRun($user, $run),
             'access' => $this->access,
+            'work' => $this->work,
             'roleNames' => BusinessProcessController::roles(),
         ]);
     }
@@ -84,6 +91,10 @@ class ProcessRunController extends Controller
     {
         $this->mustBelong($team, $run, $step);
         abort_unless($this->access->canManageRun($request->user(), $run), 403);
+        // Who has a step that lives on a Dot platform is changed there; changing it here would leave the two apart.
+        if ($this->work->heldElsewhere($step) || $this->work->isSending($step)) {
+            return back()->withErrors(['assignee_id' => 'This step is done in '.$this->work->label($step->platform).'. Change who has it there.']);
+        }
         $data = $request->validate(['assignee_id' => ['nullable', 'integer']]);
 
         $assignee = isset($data['assignee_id']) ? $this->processes->members($team)->get((int) $data['assignee_id']) : null;
