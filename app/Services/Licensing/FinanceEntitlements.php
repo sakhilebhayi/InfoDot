@@ -72,7 +72,8 @@ class FinanceEntitlements
         try {
             $response = Http::acceptJson()
                 ->timeout((int) config('licensing.finance.timeout_seconds', 3))
-                ->withHeaders(['X-InfoDot-Platform' => (string) config('licensing.finance.platform', 'infodot')] + Signature::headers((string) config('licensing.finance.secret')))
+                ->withHeaders(['X-InfoDot-Platform' => (string) config('licensing.finance.platform', 'infodot')]
+                    + Signature::readHeaders((string) config('licensing.finance.secret'), 'GET', '/api/entitlements/'.$uuid))
                 ->get($base.'/api/entitlements/'.$uuid);
         } catch (Throwable $e) {
             Log::warning('Finance entitlements unreachable.', ['reason' => class_basename($e)]);

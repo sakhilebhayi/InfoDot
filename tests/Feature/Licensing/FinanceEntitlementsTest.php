@@ -8,7 +8,6 @@ use App\Models\TeamLicence;
 use App\Models\User;
 use App\Services\Licensing\FinanceEntitlements;
 use App\Services\Licensing\SeatLedger;
-use App\Support\Knowledge\Signature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
@@ -56,7 +55,7 @@ class FinanceEntitlementsTest extends TestCase
         $this->assertDatabaseHas('team_licence_events', ['team_id' => $team->id, 'type' => 'capacity_changed']);
     }
 
-    public function test_the_request_is_signed_with_the_platform_secret_and_names_the_company(): void
+    public function test_the_request_is_signed_over_the_method_and_path_as_finance_checks_it(): void
     {
         $team = $this->company();
         Http::fake(['finance.test/*' => Http::response($this->answer())]);
@@ -69,7 +68,8 @@ class FinanceEntitlementsTest extends TestCase
 
             return $r->url() === 'https://finance.test/api/entitlements/'.$team->uuid
                 && ($r->header('X-InfoDot-Platform')[0] ?? null) === 'infodot'
-                && Signature::valid('shh-secret', $ts, $sig, '', 300);
+                && is_string($ts) && abs(time() - (int) $ts) <= 300
+                && hash_equals('sha256='.hash_hmac('sha256', $ts.'.GET./api/entitlements/'.$team->uuid.'.', 'shh-secret'), (string) $sig);
         });
     }
 
