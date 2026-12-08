@@ -32,6 +32,8 @@ use Illuminate\Support\Str;
  * @property int|null $source_template_version
  * @property int|null $created_by
  * @property Carbon|null $retired_at
+ * @property string|null $files_document_uuid
+ * @property string|null $files_document_url
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read Team $team

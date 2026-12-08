@@ -70,6 +70,8 @@ return [
         // who started the run, and asks later where it stands.
         'infodot' => [
             'tasks' => ['work.create', 'work.read'],
+            // An approved process version saved as the business's procedure document, in the approver's name.
+            'files' => ['documents.write'],
         ],
     ],
 
@@ -119,6 +121,14 @@ return [
     'work_labels' => [
         'tasks' => 'Dot.Tasks',
     ],
+
+    /*
+    | Procedure documents in Dot.Files (knowledge to execution Phase 3). When a process version is approved, InfoDot saves
+    | it as a plain text procedure in the business's Dot.Files library (folder "Procedures"), in the approver's name, and
+    | each later approval becomes the next version of the same document. Only for a business that holds Dot.Files.
+    | Switching it off stops new saves; documents already in Dot.Files stay there.
+    */
+    'process_documents' => (bool) env('CONNECT_PROCESS_DOCUMENTS', false),
 
     /*
     | Process reminders through Dot.Notify (knowledge to execution Phase 3). When a step is given to someone, is due

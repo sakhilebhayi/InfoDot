@@ -8,6 +8,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessService;
 use App\Support\TeamRoles;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +22,7 @@ use Illuminate\View\View;
  */
 class BusinessProcessController extends Controller
 {
-    public function __construct(private ProcessAccess $access, private ProcessService $processes) {}
+    public function __construct(private ProcessAccess $access, private ProcessService $processes, private ProcessDocuments $documents) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -103,6 +104,8 @@ class BusinessProcessController extends Controller
             'canStartVersion' => $this->access->canStartVersion($user, $process),
             'access' => $this->access,
             'roleNames' => self::roles(),
+            'documentsOn' => $this->documents->isOnFor($team),
+            'document' => $this->documents->state($process),
         ]);
     }
 
@@ -167,6 +170,25 @@ class BusinessProcessController extends Controller
         $this->processes->approve($draft, $request->user());
 
         return redirect()->route('business.processes.show', [$team, $process])->with('status', "Version {$draft->number} approved. It is now the one in use, and runs start from it.");
+    }
+
+    /** Save the version in use to Dot.Files again, in this person's name: after a refusal, or when it never went. */
+    public function saveDocument(Request $request, Team $team, BusinessProcess $process): RedirectResponse
+    {
+        $this->mustBelong($team, $process);
+        abort_unless($this->access->approves($request->user(), $team), 403);
+        $version = $process->currentVersion;
+        abort_if($version === null || ! $process->isApproved(), 404);
+
+        if (in_array($version->files_status, [ProcessDocuments::SENDING, ProcessDocuments::FILED], true)) {
+            return back()->with('status', $version->files_status === ProcessDocuments::FILED ? 'This version is already in Dot.Files.' : 'It is on its way to Dot.Files.');
+        }
+
+        if (! $this->documents->queue($version->setRelation('process', $process), $request->user())) {
+            return back()->with('status', 'Saving procedures to Dot.Files is not available for this business.');
+        }
+
+        return back()->with('status', 'Sending version '.$version->number.' to Dot.Files. It should be there within a minute.');
     }
 
     public function discard(Request $request, Team $team, BusinessProcess $process): RedirectResponse

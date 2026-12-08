@@ -27,7 +27,7 @@ use Illuminate\Validation\ValidationException;
  */
 class ProcessService
 {
-    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private StepWork $work, private StepNotices $reminders) {}
+    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private StepWork $work, private StepNotices $reminders, private ProcessDocuments $documents) {}
 
     /**
      * A new process, as a first draft.
@@ -230,6 +230,7 @@ class ProcessService
             ]);
 
             BusinessProcessEvent::record($process, $user, 'approved', ['version' => $draft->number]);
+            $this->documents->queue($draft->setRelation('process', $process), $user);
 
             if ($draft->drafted_by !== null) {
                 $this->notices->record(UserNotice::PROCESS_APPROVED, User::find($draft->drafted_by), 'process', $process->id, "pv:{$draft->id}", $user);

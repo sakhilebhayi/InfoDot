@@ -47,6 +47,7 @@ class BusinessProcessEvent extends Model
         'step_done_on_platform' => 'A step was finished on a Dot platform',
         'step_reopened_on_platform' => 'A step was opened again on a Dot platform',
         'step_assigned' => 'Gave a step to someone',
+        'saved_to_files' => 'Saved the procedure in Dot.Files',
         'run_done' => 'Finished a run',
         'run_cancelled' => 'Cancelled a run',
     ];

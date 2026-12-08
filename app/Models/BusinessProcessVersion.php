@@ -29,6 +29,12 @@ use LogicException;
  * @property Carbon|null $submitted_at
  * @property int|null $approved_by
  * @property Carbon|null $approved_at
+ * @property string|null $files_status
+ * @property int|null $files_person_id
+ * @property string|null $files_note
+ * @property int $files_tries
+ * @property int|null $files_version
+ * @property Carbon|null $files_next_try_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read BusinessProcess $process
@@ -60,7 +66,7 @@ class BusinessProcessVersion extends Model
 
     protected function casts(): array
     {
-        return ['steps' => 'array', 'submitted_at' => 'datetime', 'approved_at' => 'datetime'];
+        return ['steps' => 'array', 'submitted_at' => 'datetime', 'approved_at' => 'datetime', 'files_next_try_at' => 'datetime'];
     }
 
     /** @return BelongsTo<BusinessProcess, $this> */
