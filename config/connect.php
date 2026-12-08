@@ -121,6 +121,17 @@ return [
     ],
 
     /*
+    | Process reminders through Dot.Notify (knowledge to execution Phase 3). When a step is given to someone, is due
+    | tomorrow or is overdue, InfoDot asks Dot.Notify to email the person, signed with InfoDot's own ingest secret (the
+    | same value as NOTIFY_INGEST_SECRET_INFODOT on Dot.Notify). Only for a business that holds Dot.Notify; a business
+    | chooses which reminders it wants on Dot.Notify's Connected apps page. The in-app notices are sent either way.
+    */
+    'process_notices' => [
+        'enabled' => (bool) env('CONNECT_PROCESS_NOTICES', false),
+        'secret' => (string) env('NOTIFY_INGEST_SECRET', ''),
+    ],
+
+    /*
     | What each platform is the authority for (the data ownership matrix, R-81 assessment section 9). Another platform
     | may hold a reference to these records (uuid, display label, time read), never a copy of the record itself. A
     | platform that is not listed owns nothing that others reference yet.
