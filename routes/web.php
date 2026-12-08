@@ -66,6 +66,7 @@ use App\Http\Controllers\PlatformLaunchController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
 use App\Http\Controllers\ProcessRunController;
+use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\ReferralsController;
@@ -82,6 +83,7 @@ use App\Http\Controllers\SeminarsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SupportEnquiriesController;
 use App\Http\Controllers\TeamLicencesController;
+use App\Http\Controllers\TemplateReviewController;
 use App\Http\Controllers\TopicAssignmentController;
 use App\Http\Controllers\TopicsController;
 use App\Http\Controllers\TopicSuggestionsController;
@@ -352,6 +354,10 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::get('/new', [BusinessProcessController::class, 'create'])->name('.create');
         Route::post('/', [BusinessProcessController::class, 'store'])->middleware('throttle:20,1,business.processes.write')->name('.store');
         Route::get('/my-steps', [ProcessRunController::class, 'mine'])->name('.mine');
+        // Phase 2: the template library, before /{process} so its paths are never read as a process.
+        Route::get('/templates', [ProcessTemplateController::class, 'index'])->name('.templates');
+        Route::get('/templates/{template}', [ProcessTemplateController::class, 'show'])->name('.template');
+        Route::post('/templates/{template}/use', [ProcessTemplateController::class, 'use'])->middleware('throttle:10,1,business.processes.write')->name('.template.use');
         Route::get('/runs/{run}', [ProcessRunController::class, 'show'])->name('.run');
         Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
         Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
@@ -676,6 +682,12 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/moderation/packs/{pack:slug}', [PackReviewController::class, 'update'])->middleware('throttle:30,1,earn.review')->name('earn.review.update');
     Route::post('/moderation/packs/{pack:slug}/publish', [PackReviewController::class, 'publish'])->middleware('throttle:30,1,earn.review')->name('earn.review.publish');
     Route::post('/moderation/packs/{pack:slug}/withdraw', [PackReviewController::class, 'withdraw'])->middleware('throttle:30,1,earn.review')->name('earn.review.withdraw');
+    // Knowledge to execution, Phase 2: the process template review queue.
+    Route::get('/moderation/process-templates', [TemplateReviewController::class, 'index'])->name('process-templates.review');
+    Route::get('/moderation/process-templates/{template}', [TemplateReviewController::class, 'edit'])->name('process-templates.review.edit');
+    Route::post('/moderation/process-templates/{template}', [TemplateReviewController::class, 'update'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.update');
+    Route::post('/moderation/process-templates/{template}/publish', [TemplateReviewController::class, 'publish'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.publish');
+    Route::post('/moderation/process-templates/{template}/withdraw', [TemplateReviewController::class, 'withdraw'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.withdraw');
     Route::post('/moderation/pack-suggestions/{suggestion}', [PackReviewController::class, 'suggestion'])->whereNumber('suggestion')->middleware('throttle:30,1,earn.review')->name('earn.review.suggestion');
 });
 

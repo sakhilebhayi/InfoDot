@@ -31,6 +31,7 @@ class BusinessProcessEvent extends Model
     public const ACTIONS = [
         'created' => 'Started a draft',
         'created_from_solution' => 'Started a draft from a solution',
+        'created_from_template' => 'Started a draft from a template',
         'draft_saved' => 'Saved the draft',
         'draft_started' => 'Started a new version',
         'draft_discarded' => 'Discarded the draft',

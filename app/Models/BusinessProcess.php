@@ -28,6 +28,8 @@ use Illuminate\Support\Str;
  * @property Carbon|null $next_review_on
  * @property string $source
  * @property int|null $source_solution_id
+ * @property int|null $source_template_id
+ * @property int|null $source_template_version
  * @property int|null $created_by
  * @property Carbon|null $retired_at
  * @property Carbon $created_at
@@ -35,6 +37,7 @@ use Illuminate\Support\Str;
  * @property-read Team $team
  * @property-read User|null $owner
  * @property-read Solutions|null $sourceSolution
+ * @property-read ProcessTemplate|null $sourceTemplate
  * @property-read BusinessProcessVersion|null $currentVersion
  * @property-read BusinessProcessVersion|null $draft
  */
@@ -82,6 +85,12 @@ class BusinessProcess extends Model
     public function sourceSolution(): BelongsTo
     {
         return $this->belongsTo(Solutions::class, 'source_solution_id');
+    }
+
+    /** @return BelongsTo<ProcessTemplate, $this> */
+    public function sourceTemplate(): BelongsTo
+    {
+        return $this->belongsTo(ProcessTemplate::class, 'source_template_id');
     }
 
     /** @return BelongsTo<BusinessProcessVersion, $this> */
