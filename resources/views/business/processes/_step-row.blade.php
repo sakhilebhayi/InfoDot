@@ -2,6 +2,11 @@
 @php
     $n = $i === 999 ? 1 : $i + 1;
     $roleNames = \App\Http\Controllers\BusinessProcessController::roles();
+    // Where a step can be done: InfoDot, or a Dot platform that takes process steps. A platform the step already names stays listed.
+    $tools = app(\App\Services\Processes\StepWork::class)->choosable();
+    if (! empty($s['tool']) && ! isset($tools[$s['tool']])) {
+        $tools[$s['tool']] = app(\App\Services\Processes\StepWork::class)->label($s['tool']).' (switched off)';
+    }
 @endphp
 <li class="ix-pstepedit">
     <span class="ix-pstepedit__n" aria-hidden="true" data-n>{{ str_pad((string) $n, 2, '0', STR_PAD_LEFT) }}</span>
@@ -34,6 +39,18 @@
                 <label class="ix-label" for="step-{{ $i }}-needs">What to have ready</label>
                 <input class="ix-input" id="step-{{ $i }}-needs" name="steps[{{ $i }}][needs]" type="text" maxlength="500" value="{{ $s['needs'] ?? '' }}" placeholder="The signed quote">
             </div>
+            @if ($tools !== [])
+                <div class="ix-field">
+                    <label class="ix-label" for="step-{{ $i }}-tool">Where it is done</label>
+                    <select class="ix-select" id="step-{{ $i }}-tool" name="steps[{{ $i }}][tool]" aria-describedby="step-{{ $i }}-tool-hint">
+                        <option value="">Ticked here in InfoDot</option>
+                        @foreach ($tools as $key => $label)
+                            <option value="{{ $key }}" @selected(($s['tool'] ?? '') === $key)>As a task in {{ $label }}</option>
+                        @endforeach
+                    </select>
+                    <p class="ix-hint" id="step-{{ $i }}-tool-hint">Finishing the task there ticks the step here. An approval always stays in InfoDot.</p>
+                </div>
+            @endif
         </div>
         <div class="ix-pstepedit__foot">
             <label class="ix-check">

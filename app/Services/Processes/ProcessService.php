@@ -27,7 +27,7 @@ use Illuminate\Validation\ValidationException;
  */
 class ProcessService
 {
-    public function __construct(private ProcessAccess $access, private InAppNotices $notices) {}
+    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private StepWork $work) {}
 
     /**
      * A new process, as a first draft.
@@ -323,6 +323,7 @@ class ProcessService
             }
 
             $version = $process->currentVersion;
+            $offered = $this->work->offered($team);
             $run = ProcessRun::create([
                 'team_id' => $team->id, 'process_id' => $process->id, 'version_id' => $version->id,
                 'label' => $label !== null && trim($label) !== '' ? Str::limit(trim($label), 120, '') : null,
@@ -333,7 +334,14 @@ class ProcessService
                 $assignee = isset($assignees[$i]) ? $members->get((int) $assignees[$i]) : null;
                 $this->mustSuit($team, $assignee, $s['approval'], "assignees.$i");
 
+                // A step the version says is done on a Dot platform is sent there, if the business holds it and it is switched on.
+                // An approval stays in InfoDot: only the owner or an administrator may give it.
+                $platform = isset($s['tool']) && ! $s['approval'] && isset($offered[$s['tool']]) ? $s['tool'] : null;
+
                 $step = $run->steps()->create([
+                    'uuid' => (string) Str::uuid(),
+                    'platform' => $platform,
+                    'platform_status' => $platform !== null ? StepWork::SENDING : null,
                     'position' => $i + 1,
                     'title' => $s['title'],
                     'instructions' => $s['instructions'] ?? null,
@@ -383,9 +391,10 @@ class ProcessService
     }
 
     /** Marks a step done. When it was the last one open, the run is finished. */
-    public function tick(ProcessRunStep $step, User $user, ?string $note): void
+    /** Mark a step done. `$via` names the Dot platform that reported it finished; `$user` may then be nobody InfoDot knows. */
+    public function tick(ProcessRunStep $step, ?User $user, ?string $note, ?string $via = null): void
     {
-        DB::transaction(function () use ($step, $user, $note) {
+        DB::transaction(function () use ($step, $user, $note, $via) {
             $run = ProcessRun::whereKey($step->run_id)->lockForUpdate()->firstOrFail();
             $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->firstOrFail();
 
@@ -393,8 +402,16 @@ class ProcessService
                 return;
             }
 
-            $step->update(['done_by' => $user->id, 'done_at' => now(), 'note' => $note !== null && trim($note) !== '' ? Str::limit(trim($note), 500, '') : null]);
-            BusinessProcessEvent::record($run->process, $user, 'step_done', ['step' => $step->position], $run);
+            $changes = ['done_by' => $user?->id, 'done_at' => now(), 'note' => $note !== null && trim($note) !== '' ? Str::limit(trim($note), 500, '') : null];
+
+            // Ticked here before its platform took it: the record is no longer wanted.
+            if ($via === null && $step->platform_status === StepWork::SENDING) {
+                $changes['platform_status'] = StepWork::SKIPPED;
+                $changes['platform_note'] = null;
+            }
+
+            $step->update($changes);
+            BusinessProcessEvent::record($run->process, $user, $via === null ? 'step_done' : 'step_done_on_platform', array_filter(['step' => $step->position, 'via' => $via]), $run);
 
             if (! $run->steps()->whereNull('done_at')->exists()) {
                 $run->update(['status' => ProcessRun::DONE, 'completed_at' => now()]);
@@ -403,9 +420,9 @@ class ProcessService
         });
     }
 
-    public function reopen(ProcessRunStep $step, User $user): void
+    public function reopen(ProcessRunStep $step, ?User $user, ?string $via = null): void
     {
-        DB::transaction(function () use ($step, $user) {
+        DB::transaction(function () use ($step, $user, $via) {
             $run = ProcessRun::whereKey($step->run_id)->lockForUpdate()->firstOrFail();
             $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->firstOrFail();
 
@@ -414,7 +431,7 @@ class ProcessService
             }
 
             $step->update(['done_by' => null, 'done_at' => null, 'note' => null]);
-            BusinessProcessEvent::record($run->process, $user, 'step_reopened', ['step' => $step->position], $run);
+            BusinessProcessEvent::record($run->process, $user, $via === null ? 'step_reopened' : 'step_reopened_on_platform', array_filter(['step' => $step->position, 'via' => $via]), $run);
         });
     }
 
@@ -500,15 +517,31 @@ class ProcessService
             'expected_outcome' => $blank($data['expected_outcome'] ?? null),
             'measures' => $blank($data['measures'] ?? null),
             'change_summary' => $blank($data['change_summary'] ?? null),
-            'steps' => array_values(array_map(fn (array $s) => [
+            'steps' => array_values(array_map(fn (array $s) => self::withTool([
                 'title' => trim((string) $s['title']),
                 'instructions' => $blank($s['instructions'] ?? null),
                 'needs' => $blank($s['needs'] ?? null),
                 'role' => in_array($s['role'] ?? null, [TeamRoles::OWNER, ...TeamRoles::ASSIGNABLE], true) ? $s['role'] : null,
                 'due_days' => isset($s['due_days']) && $s['due_days'] !== '' ? (int) $s['due_days'] : null,
                 'approval' => filter_var($s['approval'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ], $data['steps'])),
+            ], $s['tool'] ?? null), $data['steps'])),
         ];
+    }
+
+    /**
+     * Where a step is done: kept only when it names a Dot platform that takes process steps, so a step ticked in InfoDot
+     * is stored as it was before Phase 3. An approval always stays in InfoDot.
+     *
+     * @param  array<string, mixed>  $step
+     * @return array<string, mixed>
+     */
+    private static function withTool(array $step, mixed $tool): array
+    {
+        if (! $step['approval'] && is_string($tool) && array_key_exists($tool, (array) config('connect.work_labels', []))) {
+            $step['tool'] = $tool;
+        }
+
+        return $step;
     }
 
     /** A solution step's heading or body: stored as text, though the old cast calls it an array. */

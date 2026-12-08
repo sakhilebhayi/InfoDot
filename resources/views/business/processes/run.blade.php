@@ -23,7 +23,12 @@
 
     <ol class="ix-legs ix-proclegs ix-runlegs">
         @foreach ($run->steps as $step)
-            @php($canTick = $access->canTick($me, $step))
+            @php
+                $canTick = $access->canTick($me, $step);
+                $held = $work->heldElsewhere($step);
+                $sending = $work->isSending($step);
+                $where = $step->platform ? $work->label($step->platform) : null;
+            @endphp
             <li @class(['ix-leg', 'is-done' => $step->isDone(), 'is-late' => $step->isOverdue()]) id="step-{{ $step->position }}">
                 <span class="ix-leg__no" aria-hidden="true"><span class="ix-leg__n">{{ str_pad((string) $step->position, 2, '0', STR_PAD_LEFT) }}</span><span class="material-symbols-rounded">check</span></span>
                 <div class="ix-leg__body">
@@ -38,8 +43,28 @@
                         @if ($step->needs_approval)<span class="ix-chip ix-chip--info">Approval by the owner or an administrator</span>@endif
                     </p>
 
+                    @if ($step->platform && ! $step->isDone())
+                        @if ($sending)
+                            <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Sending to {{ $where }}</span>@if ($step->platform_note)<span>{{ $step->platform_note }}</span>@endif</p>
+                        @elseif ($held)
+                            <p class="ix-procwhere">
+                                <span class="ix-chip ix-chip--info">{{ $step->platform_status === 'started' ? 'Started in '.$where : 'A task in '.$where }}</span>
+                                <span>Finishing it there ticks this step.</span>
+                                @if ($step->platform_url)<a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ $step->platform_url }}" rel="noopener">Open in {{ $where }}<span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a>@endif
+                            </p>
+                        @elseif ($step->platform_note)
+                            <p class="ix-procwhere"><span>{{ $step->platform_note }}</span></p>
+                        @elseif (in_array($step->platform_status, ['open', 'started'], true))
+                            <p class="ix-procwhere"><span>{{ $where }} is switched off for process steps, so this step is ticked here.</span></p>
+                        @endif
+                    @endif
+
                     @if ($step->isDone())
-                        <p class="ix-procdone">Done by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->note). Note: {{ $step->note }}@endif</p>
+                        @if ($step->platform_status === 'done')
+                            <p class="ix-procdone">Finished in {{ $where }}@if ($step->doer) by {{ $step->doer->name }}@endif, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->platform_url && $held). <a href="{{ $step->platform_url }}" rel="noopener">Open the task</a>@endif</p>
+                        @else
+                            <p class="ix-procdone">Done by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->note). Note: {{ $step->note }}@endif</p>
+                        @endif
                         @if ($canTick)
                             <form method="POST" action="{{ route('business.processes.step.reopen', [$team, $run, $step]) }}">
                                 @csrf
@@ -57,7 +82,7 @@
                         <p class="ix-hint">Waiting for the owner or an administrator to approve.</p>
                     @endif
 
-                    @if ($canManage && ! $step->isDone())
+                    @if ($canManage && ! $step->isDone() && ! $held && ! $sending)
                         <form method="POST" action="{{ route('business.processes.step.assign', [$team, $run, $step]) }}" class="ix-procgive">
                             @csrf
                             <label class="ix-label" for="give-{{ $step->id }}">Give this step to</label>

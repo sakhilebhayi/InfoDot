@@ -88,6 +88,8 @@ class Kernel extends ConsoleKernel
         // In the essential list (owner decision 2 of the R-81 assessment): without it a platform that was down when a person was removed
         // would never hear.
         $schedule->command('connect:flush-events')->everyMinute()->withoutOverlapping(5)->onOneServer()->runInBackground();
+        // Knowledge to execution Phase 3: process steps waiting to reach their Dot platform, and a check on the ones still open there.
+        $schedule->command('processes:sync-work')->everyMinute()->withoutOverlapping(5)->onOneServer()->runInBackground();
 
         // Entitlement changes waiting to be told to their platform (R-50; retried with growing delays, see EntitlementOutbox).
         $schedule->command('platforms:flush-outbox')->everyMinute()->withoutOverlapping(5)->onOneServer()->runInBackground();

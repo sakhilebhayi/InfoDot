@@ -1,0 +1,427 @@
+<?php
+
+namespace App\Services\Processes;
+
+use App\Models\ProcessRun;
+use App\Models\ProcessRunStep;
+use App\Models\Team;
+use App\Models\User;
+use App\Services\Connect\TokenIssuer;
+use App\Services\Platforms\PlatformAccess;
+use App\Support\EcosystemHandoff;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+
+/**
+ * Knowledge to execution, Phase 3: a run step done on a Dot platform (work contract 0.4).
+ *
+ * When a run starts, each step whose version says "done in Dot.Tasks" (or another platform on the work list) is marked
+ * `sending`. InfoDot then asks the platform to make the record, for the person who started the run, in the run's
+ * business. The work's source is `infodot:process-step:<step uuid>`, so a step sent twice still makes one record.
+ *
+ * The platform tells InfoDot when the record is finished (POST /api/connect/v1/work-updates), and the sync command asks
+ * every minute about anything still open, so a missed message is caught. A finished record ticks the step; a record
+ * opened again reopens it; a deleted record hands the step back to InfoDot.
+ *
+ * While the record is live on the platform the step is ticked there, not here. A refusal, a platform that cannot be
+ * reached, or a platform taken off the work list returns the step to ticking in InfoDot, with what was recorded kept.
+ */
+class StepWork
+{
+    public const SENDING = 'sending';
+
+    public const OPEN = 'open';
+
+    public const STARTED = 'started';
+
+    public const DONE = 'done';
+
+    public const CANCELLED = 'cancelled';
+
+    public const REFUSED = 'refused';
+
+    public const UNREACHABLE = 'unreachable';
+
+    public const SKIPPED = 'skipped';
+
+    /** The statuses a platform reports. */
+    public const REPORTED = [self::OPEN, self::STARTED, self::DONE, self::CANCELLED];
+
+    /** While the record is in one of these, the step is ticked on the platform. */
+    public const HELD = [self::OPEN, self::STARTED, self::DONE];
+
+    /** Sending is tried once a minute this many times before the step is handed back. */
+    public const MAX_TRIES = 30;
+
+    public const SOURCE_PREFIX = 'infodot:process-step:';
+
+    public function __construct(private TokenIssuer $tokens, private PlatformAccess $platforms) {}
+
+    /** Whether work can be sent to this platform at all: Connect is on and the platform is on the work list. */
+    public function isOn(?string $platform): bool
+    {
+        return $platform !== null && (bool) config('connect.enabled')
+            && in_array($platform, (array) config('connect.work_platforms', []), true)
+            && in_array('work.create', (array) config("connect.connections.infodot.$platform", []), true);
+    }
+
+    public function label(?string $platform): string
+    {
+        return (string) config("connect.work_labels.$platform", $platform !== null ? 'Dot.'.Str::title($platform) : 'the platform');
+    }
+
+    /**
+     * The platforms a step in this business can be done on: switched on, and held by the business.
+     *
+     * @return array<string, string> key => label
+     */
+    public function offered(Team $team): array
+    {
+        $offered = [];
+
+        foreach ((array) config('connect.work_platforms', []) as $key) {
+            if ($this->isOn($key) && $this->platforms->companyHolds($team, $key)) {
+                $offered[$key] = $this->label($key);
+            }
+        }
+
+        return $offered;
+    }
+
+    /**
+     * Every platform a step may name in the editor, held by this business or not (a draft can name it before the business
+     * takes the platform; the run decides). Only platforms that are switched on.
+     *
+     * @return array<string, string>
+     */
+    public function choosable(): array
+    {
+        $choosable = [];
+
+        foreach ((array) config('connect.work_platforms', []) as $key) {
+            if ($this->isOn($key)) {
+                $choosable[$key] = $this->label($key);
+            }
+        }
+
+        return $choosable;
+    }
+
+    /** The step's record is live on a platform that is still switched on, so it is ticked there. */
+    public function heldElsewhere(ProcessRunStep $step): bool
+    {
+        return $this->isOn($step->platform) && in_array($step->platform_status, self::HELD, true);
+    }
+
+    /** Waiting for its first answer from the platform. */
+    public function isSending(ProcessRunStep $step): bool
+    {
+        return $this->isOn($step->platform) && $step->platform_status === self::SENDING;
+    }
+
+    public function source(ProcessRunStep $step): string
+    {
+        return self::SOURCE_PREFIX.$step->uuid;
+    }
+
+    /** Send this run's waiting steps straight after the response, so the records usually exist within a second. */
+    public function sendSoon(ProcessRun $run): void
+    {
+        $ids = $run->steps()->where('platform_status', self::SENDING)->pluck('id')->all();
+
+        if ($ids !== []) {
+            dispatch(fn () => rescue(fn () => app(self::class)->sendIds($ids)))->afterResponse();
+        }
+    }
+
+    /** @param  list<int>  $ids */
+    public function sendIds(array $ids): int
+    {
+        $sent = 0;
+
+        foreach (ProcessRunStep::whereIn('id', $ids)->get() as $step) {
+            $sent += (int) $this->send($step);
+        }
+
+        return $sent;
+    }
+
+    /** Every step still waiting to be sent, oldest first. Returns how many the platform took. */
+    public function sendWaiting(int $limit = 50): int
+    {
+        $sent = 0;
+        $unreachable = 0;
+
+        $waiting = ProcessRunStep::where('platform_status', self::SENDING)->whereNull('done_at')
+            ->whereHas('run', fn ($q) => $q->where('status', ProcessRun::OPEN))
+            ->orderBy('id')->limit($limit)->get();
+
+        foreach ($waiting as $step) {
+            $before = $step->platform_status;
+            $sent += (int) $this->send($step);
+
+            // A platform that is down stops this round after three tries, so one slow platform cannot hold up the minute.
+            if ($before === self::SENDING && $step->fresh()?->platform_status === self::SENDING && ++$unreachable >= 3) {
+                break;
+            }
+        }
+
+        return $sent;
+    }
+
+    /**
+     * Ask the platform to make the record for one step. Returns true when the platform has it. Safe to call twice: the
+     * platform answers a repeated source with the record it already made.
+     */
+    public function send(ProcessRunStep $step): bool
+    {
+        $step->loadMissing('run.process.team', 'run.starter', 'assignee');
+        $run = $step->run;
+        $platform = (string) $step->platform;
+
+        if ($step->platform_status !== self::SENDING || $step->isDone() || ! $run->isOpen() || ! $this->isOn($platform)) {
+            return false;
+        }
+
+        // Claim it, so two overlapping sends do not both ask (the platform would still make one record).
+        $claimed = ProcessRunStep::whereKey($step->id)->where('platform_status', self::SENDING)
+            ->where(fn ($q) => $q->whereNull('platform_synced_at')->orWhere('platform_synced_at', '<', now()->subSeconds(45)))
+            ->update(['platform_synced_at' => now()]);
+
+        if ($claimed === 0) {
+            return false;
+        }
+
+        $team = $run->process->team;
+        $starter = $run->starter;
+
+        if ($starter === null || ! $starter->belongsToTeam($team)) {
+            return $this->refuse($step, 'The person who started this run has left the business, so nothing was sent to '.$this->label($platform).'. Mark this step here when it is done.');
+        }
+
+        if (! $this->platforms->companyHolds($team, $platform)) {
+            return $this->refuse($step, 'This business no longer has '.$this->label($platform).', so nothing was sent. Mark this step here when it is done.');
+        }
+
+        $url = EcosystemHandoff::apiUrlFor($platform, '/api/connect/v1/work');
+
+        if ($url === null) {
+            return $this->retry($step, 'no trusted address for this platform');
+        }
+
+        if ($step->uuid === null) {
+            $step->forceFill(['uuid' => (string) Str::uuid()])->save();
+        }
+
+        try {
+            $response = Http::withToken($this->tokens->onBehalf('infodot', $platform, ['work.create'], $starter, $team))
+                ->acceptJson()->asJson()->timeout(5)->post($url, $this->order($step, $team));
+        } catch (ConnectionException) {
+            return $this->retry($step, 'unreachable');
+        }
+
+        if ($response->successful() && is_array($response->json())) {
+            $this->apply($step, $platform, $response->json());
+
+            return true;
+        }
+
+        $error = (string) $response->json('error', '');
+
+        if ($response->status() === 422 && $error === 'refused') {
+            return $this->refuse($step, $this->refusal($platform, (string) $response->json('reason', '')));
+        }
+
+        if ($response->status() === 422) {
+            Log::warning('A platform did not accept a process step.', ['platform' => $platform, 'step' => $step->id, 'fields' => $response->json('fields')]);
+
+            return $this->refuse($step, $this->label($platform).' could not take this step as it is written. Mark this step here when it is done.');
+        }
+
+        if (in_array($response->status(), [404, 501], true)) {
+            return $this->refuse($step, $this->label($platform).' does not take process steps yet. Mark this step here when it is done.');
+        }
+
+        if (in_array($response->status(), [401, 403], true)) {
+            Log::error('A platform refused InfoDot\'s token for a process step.', ['platform' => $platform, 'status' => $response->status()]);
+        }
+
+        return $this->retry($step, 'HTTP '.$response->status());
+    }
+
+    /**
+     * Ask each platform about the records still open, one business at a time. A missed update is caught within a minute.
+     * Returns how many steps changed.
+     */
+    public function reconcile(int $limit = 200): int
+    {
+        $changed = 0;
+
+        foreach ((array) config('connect.work_platforms', []) as $platform) {
+            if (! $this->isOn($platform)) {
+                continue;
+            }
+
+            $url = EcosystemHandoff::apiUrlFor($platform, '/api/connect/v1/work/status');
+
+            if ($url === null) {
+                continue;
+            }
+
+            $steps = ProcessRunStep::where('platform', $platform)->whereIn('platform_status', [self::OPEN, self::STARTED])
+                ->whereNotNull('uuid')
+                ->whereHas('run', fn ($q) => $q->where('status', ProcessRun::OPEN))
+                ->where(fn ($q) => $q->whereNull('platform_synced_at')->orWhere('platform_synced_at', '<', now()->subSeconds(50)))
+                ->with('run.process.team')->orderBy('platform_synced_at')->limit($limit)->get();
+
+            foreach ($steps->groupBy(fn (ProcessRunStep $s) => (string) $s->run->process->team->uuid) as $companyUuid => $group) {
+                try {
+                    $response = Http::withToken($this->tokens->service('infodot', $platform, ['work.read']))
+                        ->acceptJson()->asJson()->timeout(5)
+                        ->post($url, ['company' => $companyUuid, 'sources' => $group->map(fn ($s) => $this->source($s))->values()->all()]);
+                } catch (ConnectionException) {
+                    break;
+                }
+
+                if (! $response->successful()) {
+                    Log::warning('A platform did not answer a work status check.', ['platform' => $platform, 'status' => $response->status()]);
+
+                    break;
+                }
+
+                $work = (array) $response->json('work', []);
+
+                foreach ($group as $step) {
+                    $receipt = $work[$this->source($step)] ?? null;
+
+                    if (is_array($receipt)) {
+                        $changed += (int) $this->apply($step, $platform, $receipt);
+                    } else {
+                        // The platform has no record for it any more: treat it as removed there.
+                        $changed += (int) $this->apply($step, $platform, ['status' => self::CANCELLED]);
+                    }
+                }
+            }
+        }
+
+        return $changed;
+    }
+
+    /**
+     * What the platform says about a step's record, from its answer to the send, its update or the status check. Returns
+     * true when the step's status changed.
+     *
+     * @param  array<string, mixed>  $receipt
+     */
+    public function apply(ProcessRunStep $step, string $platform, array $receipt): bool
+    {
+        $status = $receipt['status'] ?? null;
+
+        if (! is_string($status) || ! in_array($status, self::REPORTED, true) || $step->platform !== $platform) {
+            return false;
+        }
+
+        return DB::transaction(function () use ($step, $platform, $receipt, $status) {
+            $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->with('run.process.team')->firstOrFail();
+            $before = $step->platform_status;
+
+            if (in_array($before, [self::REFUSED, self::UNREACHABLE, self::SKIPPED], true)) {
+                return false;
+            }
+
+            $url = $receipt['url'] ?? null;
+            $step->forceFill([
+                'platform_status' => $status,
+                'platform_ref' => is_string($receipt['ref'] ?? null) && $receipt['ref'] !== '' ? mb_substr($receipt['ref'], 0, 64) : $step->platform_ref,
+                'platform_url' => is_string($url) && strlen($url) <= 500 && preg_match('#^https?://#i', $url) ? $url : $step->platform_url,
+                'platform_note' => $status === self::CANCELLED ? 'The record was removed in '.$this->label($platform).'. Mark this step here when it is done.' : null,
+                'platform_tries' => 0,
+                'platform_synced_at' => now(),
+            ])->save();
+
+            $service = app(ProcessService::class);
+            $team = $step->run->process->team;
+
+            if ($status === self::DONE && ! $step->isDone()) {
+                $service->tick($step, $this->member($team, $receipt['done_by'] ?? null), null, $platform);
+            } elseif (in_array($status, [self::OPEN, self::STARTED], true) && $before === self::DONE && $step->isDone()) {
+                $service->reopen($step, null, $platform);
+            }
+
+            return $before !== $status;
+        });
+    }
+
+    /** The step's work order, in the contract's words. @return array<string, mixed> */
+    private function order(ProcessRunStep $step, Team $team): array
+    {
+        $run = $step->run;
+        $instructions = trim(implode("\n\n", array_filter([$step->instructions])));
+
+        return array_filter([
+            'source' => $this->source($step),
+            'title' => Str::limit($step->title, 255, ''),
+            'instructions' => $instructions !== '' ? Str::limit($instructions, 5000, '') : null,
+            'assignee' => $step->assignee?->uuid ? (string) $step->assignee->uuid : null,
+            'due_on' => $step->due_on?->format('Y-m-d'),
+            'checklist' => $step->needs !== null ? ['Have ready: '.Str::limit($step->needs, 240, '')] : [],
+            'link' => route('business.processes.run', [$team, $run]).'#step-'.$step->position,
+            'context' => Str::limit($run->process->name.' (step '.$step->position.')', 255, ''),
+        ], fn ($value) => $value !== null && $value !== []);
+    }
+
+    private function refusal(string $platform, string $reason): string
+    {
+        $name = $this->label($platform);
+
+        return match ($reason) {
+            'not_allowed' => "{$name} did not make the record: the person who started this run is not allowed to add work there. Mark this step here when it is done.",
+            'company_not_here' => "This business is not set up in {$name} yet, so no record was made. Mark this step here when it is done.",
+            'assignee_not_in_company' => "The person this step is given to is not in this business in {$name}, so no record was made. Mark this step here when it is done.",
+            default => "{$name} did not make the record. Mark this step here when it is done.",
+        };
+    }
+
+    private function refuse(ProcessRunStep $step, string $note): bool
+    {
+        $step->forceFill(['platform_status' => self::REFUSED, 'platform_note' => Str::limit($note, 255, ''), 'platform_synced_at' => now()])->save();
+
+        return false;
+    }
+
+    private function retry(ProcessRunStep $step, string $error): bool
+    {
+        $tries = $step->platform_tries + 1;
+
+        if ($tries >= self::MAX_TRIES) {
+            Log::warning('A process step could not be sent to its platform and was handed back.', ['platform' => $step->platform, 'step' => $step->id, 'error' => $error]);
+            $step->forceFill([
+                'platform_status' => self::UNREACHABLE, 'platform_tries' => $tries, 'platform_synced_at' => now(),
+                'platform_note' => $this->label($step->platform).' could not be reached, so no record was made. Mark this step here when it is done.',
+            ])->save();
+
+            return false;
+        }
+
+        $step->forceFill([
+            'platform_tries' => $tries, 'platform_synced_at' => now(),
+            'platform_note' => $this->label($step->platform).' could not be reached yet. InfoDot tries again every minute.',
+        ])->save();
+
+        return false;
+    }
+
+    private function member(Team $team, mixed $uuid): ?User
+    {
+        if (! is_string($uuid) || ! Str::isUuid($uuid)) {
+            return null;
+        }
+
+        $user = User::where('uuid', $uuid)->first();
+
+        return $user !== null && $user->belongsToTeam($team) ? $user : null;
+    }
+}

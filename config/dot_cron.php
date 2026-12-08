@@ -32,5 +32,7 @@ return [
         'journey:mail',
         // R-81, owner decision 2: delivery of people and company changes to the platforms. Access that was withdrawn must reach them.
         'connect:flush-events',
+        // Knowledge to execution Phase 3, owner order 2026-12-08: process steps reach their Dot platform, and a finished task closes its step.
+        'processes:sync-work',
     ],
 ];

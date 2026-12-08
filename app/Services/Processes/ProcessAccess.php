@@ -118,6 +118,11 @@ class ProcessAccess
             return false;
         }
 
+        // Its record is live on a Dot platform: it is ticked (and opened again) there, and the platform reports back.
+        if (app(StepWork::class)->heldElsewhere($step)) {
+            return false;
+        }
+
         if ($step->needs_approval) {
             return $this->approves($user, $team);
         }
