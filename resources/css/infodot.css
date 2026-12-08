@@ -8777,7 +8777,7 @@ body {
 .ix-dir__count { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: var(--dot-text-body-size); font-weight: 600; color: var(--ix-text-2); }
 .ix-dir__count .ix-stencil-num { font-family: var(--ix-stencil-font); font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1; color: var(--ix-text); }
 .ix-filters .ix-pill { text-decoration: none; }
-.ix-filters .ix-pill[aria-current='true'] { background: var(--ix-panel); color: var(--ix-text); box-shadow: 0 0 0 1px var(--ix-rule); }
+.ix-filters .ix-pill[aria-current='true'], .ix-filters .ix-pill[aria-current='page'] { background: var(--ix-panel); color: var(--ix-text); box-shadow: 0 0 0 1px var(--ix-rule); }
 .ix-filters .ix-pill .material-symbols-rounded { font-size: 18px; }
 
 .ix-dir__browse + .ix-dir__browse { margin-top: 32px; }
@@ -14584,3 +14584,24 @@ body[data-area="home"] .ix-btn--primary:hover,
 }
 .ix-makeproc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
 .ix-makeproc .ix-hint { margin: 0; flex: 1 1 260px; }
+
+/* ==========================================================================================================================================
+   Knowledge to execution, Phase 2: the process template library and its review queue. Hallmark app screen inside DESIGN.md "The Yard" (locked
+   system): area people (BUSINESSES) · signature: the same step ledger as a business's own process, so a template reads as the thing it becomes
+   · states: no templates yet, filtered with no match, published, waiting for review, withdrawn. Critique: one primary action (use it); the
+   short list is ruled rows on a two-column grid, never cards; the filters are the existing pills; sources are plain links, read last.
+   ========================================================================================================================================== */
+.ix-proctpl__filters { display: grid; gap: 8px; margin: 0 0 24px; }
+.ix-proctpl__filters .ix-filters { margin: 0; }
+.ix-proctpl__start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.ix-proctpl__start li { min-width: 0; border-top: 1px solid var(--ix-rule); }
+.ix-proctpl__card { display: grid; gap: 4px; padding: 14px 0 16px; color: inherit; text-decoration: none; }
+.ix-proctpl__area { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-proctpl__name { color: var(--ix-text); font-weight: 700; overflow-wrap: break-word; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-proctpl__card:hover .ix-proctpl__name { color: var(--ix-signal-text); }
+.ix-proctpl__sum { color: var(--ix-text-2); line-height: 1.5; overflow-wrap: break-word; }
+.ix-proctpl__sources { display: grid; gap: 6px; max-width: 76ch; margin: 0; padding-left: 1.2em; overflow-wrap: anywhere; }
+.ix-procdecide { display: grid; gap: 20px; max-width: 880px; padding-top: 16px; border-top: 1px solid var(--ix-rule); }
+@media (prefers-reduced-motion: reduce) {
+    .ix-proctpl__name { transition: none; }
+}

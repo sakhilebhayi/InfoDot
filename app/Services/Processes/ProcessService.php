@@ -7,6 +7,7 @@ use App\Models\BusinessProcessEvent;
 use App\Models\BusinessProcessVersion;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
+use App\Models\ProcessTemplate;
 use App\Models\Solutions;
 use App\Models\Steps;
 use App\Models\Team;
@@ -33,17 +34,19 @@ class ProcessService
      *
      * @param  array{name: string, purpose?: ?string, trigger?: ?string, expected_outcome?: ?string, measures?: ?string, steps: list<array<string, mixed>>, category?: ?string}  $data
      */
-    public function create(Team $team, User $user, array $data, ?Solutions $from = null): BusinessProcess
+    public function create(Team $team, User $user, array $data, ?Solutions $from = null, ?ProcessTemplate $template = null): BusinessProcess
     {
-        return DB::transaction(function () use ($team, $user, $data, $from) {
+        return DB::transaction(function () use ($team, $user, $data, $from, $template) {
             $process = BusinessProcess::create([
                 'team_id' => $team->id,
                 'name' => $data['name'],
                 'category' => $data['category'] ?? null,
                 'owner_id' => $user->id,
                 'status' => BusinessProcess::DRAFT,
-                'source' => $from ? 'solution' : 'scratch',
+                'source' => $from ? 'solution' : ($template ? 'template' : 'scratch'),
                 'source_solution_id' => $from?->id,
+                'source_template_id' => $template?->id,
+                'source_template_version' => $template?->version,
                 'created_by' => $user->id,
             ]);
 
@@ -54,7 +57,36 @@ class ProcessService
                 ...$this->content($data),
             ]);
 
-            BusinessProcessEvent::record($process, $user, $from ? 'created_from_solution' : 'created', $from ? ['solution' => $from->id] : null);
+            BusinessProcessEvent::record($process, $user, match (true) {
+                $from !== null => 'created_from_solution',
+                $template !== null => 'created_from_template',
+                default => 'created',
+            }, $from ? ['solution' => $from->id] : ($template ? ['template' => $template->slug, 'version' => $template->version] : null));
+
+            return $process;
+        });
+    }
+
+    /**
+     * A first draft copied from a published template. The copy is the business's own: the process keeps which template and version it came
+     * from, and nothing else ties them together.
+     */
+    public function createFromTemplate(Team $team, User $user, ProcessTemplate $template): BusinessProcess
+    {
+        return DB::transaction(function () use ($team, $user, $template) {
+            $process = $this->create($team, $user, [
+                'name' => Str::limit($template->title, 120, ''),
+                'category' => Str::limit($template->functionName(), 60, ''),
+                'purpose' => Str::limit(trim((string) ($template->purpose ?: $template->summary)), 1000, ''),
+                'trigger' => $template->trigger,
+                'expected_outcome' => $template->expected_outcome,
+                'measures' => $template->measures,
+                'steps' => array_slice($template->steps, 0, 50),
+            ], template: $template);
+
+            $process->update([
+                'review_months' => in_array($template->review_months, BusinessProcess::REVIEW_MONTHS, true) ? $template->review_months : null,
+            ]);
 
             return $process;
         });

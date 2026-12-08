@@ -5,7 +5,10 @@
             <p class="ix-lede">Each process is written once, approved by the owner or an administrator, then followed step by step. Changing one makes a new version; the old ones are kept.</p>
         </div>
         @if ($canDraft)
-            <div class="ix-actions"><a class="ix-btn ix-btn--primary" href="{{ route('business.processes.create', $team) }}"><span class="material-symbols-rounded" aria-hidden="true">add</span>New process</a></div>
+            <div class="ix-actions">
+                <a class="ix-btn" href="{{ route('business.processes.templates', $team) }}">Start from a template</a>
+                <a class="ix-btn ix-btn--primary" href="{{ route('business.processes.create', $team) }}"><span class="material-symbols-rounded" aria-hidden="true">add</span>New process</a>
+            </div>
         @endif
     </div>
 
@@ -29,8 +32,8 @@
         <div class="ix-empty ix-vgap">
             <h2>No processes yet</h2>
             @if ($canDraft)
-                <p>Write down how one piece of work is done, such as taking on a new client or paying a supplier. Or open a solution in the knowledge library and choose “Make this a process” to start from its steps.</p>
-                <p><a class="ix-btn ix-btn--primary" href="{{ route('business.processes.create', $team) }}">Write the first process</a></p>
+                <p>Write down how one piece of work is done, such as taking on a new client or paying a supplier. Or start from a checked template, or from a solution in the knowledge library with “Make this a process”.</p>
+                <p class="ix-actions"><a class="ix-btn ix-btn--primary" href="{{ route('business.processes.create', $team) }}">Write the first process</a><a class="ix-btn" href="{{ route('business.processes.templates', $team) }}">Browse the templates</a></p>
             @else
                 <p>When a manager writes a process and it is approved, it appears here, and any step given to you appears under My steps.</p>
             @endif

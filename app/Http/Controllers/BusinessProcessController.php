@@ -84,7 +84,7 @@ class BusinessProcessController extends Controller
         $this->mustBelong($team, $process);
         abort_unless($this->access->canView($user, $process), 404);
 
-        $process->load(['owner:id,name', 'currentVersion.approver:id,name', 'sourceSolution:id,solution_title', 'draft.drafter:id,name']);
+        $process->load(['owner:id,name', 'currentVersion.approver:id,name', 'sourceSolution:id,solution_title', 'sourceTemplate:id,slug,title,status', 'draft.drafter:id,name']);
         $draft = $process->draft;
 
         return view('business.processes.show', [

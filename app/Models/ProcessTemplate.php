@@ -1,0 +1,128 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Knowledge to execution, Phase 2: a ready-made process a business can copy and make its own. Each one is drafted from the knowledge library,
+ * names its sources and is published by a reviewer before anyone sees it (owner decision 6, 2026-12-08). Using one copies it into a draft
+ * process; nothing links back, so a business editing its copy never changes the template, and a template corrected later never changes a
+ * business's process.
+ *
+ * @property string $slug
+ * @property string $title
+ * @property string $function
+ * @property string $maturity
+ * @property string $status
+ * @property int $version
+ * @property int $review_months
+ * @property list<array{title: string, instructions: ?string, needs: ?string, role: ?string, due_days: ?int, approval: bool}> $steps
+ */
+class ProcessTemplate extends Model
+{
+    public const IN_REVIEW = 'in_review';
+
+    public const PUBLISHED = 'published';
+
+    public const WITHDRAWN = 'withdrawn';
+
+    /** The areas of a business the library is arranged by, in the order a business usually meets them. */
+    public const FUNCTIONS = [
+        'starting' => 'Starting and registering',
+        'administration' => 'Administration',
+        'finance' => 'Finance and accounting',
+        'sales_marketing' => 'Sales and marketing',
+        'customer_service' => 'Customer service',
+        'hr' => 'People and HR',
+        'recruitment' => 'Hiring and onboarding',
+        'operations' => 'Operations',
+        'procurement' => 'Buying and suppliers',
+        'inventory' => 'Stock',
+        'projects' => 'Projects',
+        'documents' => 'Documents and records',
+        'quality' => 'Quality',
+        'risk' => 'Risk',
+        'compliance' => 'Compliance and governance',
+        'business_development' => 'Business development',
+        'continuity' => 'Keeping the business running',
+        'performance' => 'Performance',
+        'succession' => 'Succession and growth',
+    ];
+
+    public const MATURITY = [
+        'getting_started' => 'Getting started',
+        'growing' => 'Growing',
+        'established' => 'Established',
+    ];
+
+    /** The words a reviewer can correct, with the label a reader sees, in reading order. */
+    public const SECTIONS = [
+        'purpose' => 'Why a business needs it',
+        'trigger' => 'When it is used',
+        'involved' => 'Who is involved',
+        'resources' => 'What you need',
+        'documents' => 'Documents to keep',
+        'dot_tools' => 'Dot tools that can help',
+        'expected_outcome' => 'What done looks like',
+        'measures' => 'How to tell it is working',
+        'sources' => 'Sources',
+    ];
+
+    protected $guarded = [];
+
+    protected function casts(): array
+    {
+        return ['steps' => 'array', 'version' => 'integer', 'review_months' => 'integer', 'reviewed_at' => 'datetime', 'published_at' => 'datetime'];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    /** @param Builder<ProcessTemplate> $query */
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('status', self::PUBLISHED);
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->status === self::PUBLISHED;
+    }
+
+    public function functionName(): string
+    {
+        return self::FUNCTIONS[$this->function] ?? ucfirst(str_replace('_', ' ', $this->function));
+    }
+
+    public function maturityName(): string
+    {
+        return self::MATURITY[$this->maturity] ?? ucfirst(str_replace('_', ' ', $this->maturity));
+    }
+
+    /** @return list<string> the non-empty lines of one section */
+    public function lines(string $section): array
+    {
+        return array_values(array_filter(array_map('trim', explode("\n", (string) $this->getAttribute($section)))));
+    }
+
+    /**
+     * The sources as name and address pairs. A line written "Name: https://..." splits at the last ": http"; a bare address keeps itself
+     * as its name.
+     *
+     * @return list<array{name: string, url: ?string}>
+     */
+    public function sourceLinks(): array
+    {
+        return array_map(function (string $line): array {
+            if (preg_match('~^(.*?):\s*(https?://\S+)$~u', $line, $m) === 1) {
+                return ['name' => trim($m[1]) !== '' ? trim($m[1]) : $m[2], 'url' => $m[2]];
+            }
+
+            return preg_match('~^https?://\S+$~', $line) === 1 ? ['name' => $line, 'url' => $line] : ['name' => $line, 'url' => null];
+        }, $this->lines('sources'));
+    }
+}

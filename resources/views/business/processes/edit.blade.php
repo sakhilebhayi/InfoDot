@@ -42,6 +42,10 @@
         <p class="ix-hint">Made from the solution <a href="{{ route('solutions.view', ['id' => $process->source_solution_id]) }}">{{ $process->sourceSolution->solution_title }}</a>. Changing this process never changes the solution.</p>
     @endif
 
+    @if ($editing && $process->sourceTemplate)
+        <p class="ix-hint">Copied from the template @if ($process->sourceTemplate->isPublished())<a href="{{ route('business.processes.template', [$team, $process->sourceTemplate]) }}">{{ $process->sourceTemplate->title }}</a>@else{{ $process->sourceTemplate->title }}@endif, version {{ $process->source_template_version }}. This copy belongs to {{ $team->name }}: changing it never changes the template.</p>
+    @endif
+
     <form method="POST" action="{{ $action }}" class="ix-form ix-procform" id="process-form"
           x-data="{
               add() {
