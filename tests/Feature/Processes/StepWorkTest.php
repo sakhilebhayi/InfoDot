@@ -249,4 +249,9 @@ class StepWorkTest extends TestCase
         $this->assertSame(0, ProcessRunStep::whereNotNull('platform')->count());
         $this->actingAs($this->member)->post(route('business.processes.step.done', [$this->team, $run, $run->steps()->where('position', 1)->first()]))->assertRedirect();
     }
+
+    public function test_the_sync_runs_when_only_essential_cron_runs(): void
+    {
+        $this->assertContains('processes:sync-work', config('dot_cron.essential'));
+    }
 }
