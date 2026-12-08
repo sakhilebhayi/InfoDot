@@ -143,6 +143,31 @@
                     @endif
                 </section>
 
+                @php($docHere = $document !== null && $document->id === $version->id)
+                @if ($process->files_document_url || $documentsOn)
+                    <section aria-labelledby="document-h" class="ix-vgap">
+                        <h2 class="ix-procsec" id="document-h">Procedure document</h2>
+                        @if ($docHere && $document->files_status === \App\Services\Processes\ProcessDocuments::SENDING)
+                            <p class="ix-hint">Saving version {{ $version->number }} to the business's Dot.Files library. It should be there within a minute.</p>
+                        @elseif ($docHere && $document->files_status === \App\Services\Processes\ProcessDocuments::FILED)
+                            <p class="ix-hint">Version {{ $version->number }} is saved in the business's Dot.Files library, in the Procedures folder. Each approved version is added there as the next version of the same document.</p>
+                        @elseif ($docHere && in_array($document->files_status, [\App\Services\Processes\ProcessDocuments::REFUSED, \App\Services\Processes\ProcessDocuments::UNREACHABLE], true))
+                            <p class="ix-alert">{{ $document->files_note }}</p>
+                        @else
+                            <p class="ix-hint">Version {{ $version->number }} is not in Dot.Files.@if ($process->files_document_url) The document there holds an earlier version.@endif</p>
+                        @endif
+                        @if ($process->files_document_url)
+                            <p class="ix-procside__form"><a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ $process->files_document_url }}" rel="noopener">Open in Dot.Files<span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a></p>
+                        @endif
+                        @if ($approves && $documentsOn && $process->isApproved() && ! ($docHere && in_array($document->files_status, [\App\Services\Processes\ProcessDocuments::SENDING, \App\Services\Processes\ProcessDocuments::FILED], true)))
+                            <form method="POST" action="{{ route('business.processes.document', [$team, $process]) }}" class="ix-procside__form">
+                                @csrf
+                                <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">description</span>{{ $docHere ? 'Try again' : 'Save it to Dot.Files' }}</button>
+                            </form>
+                        @endif
+                    </section>
+                @endif
+
                 @if ($approves || ((int) $process->owner_id === (int) auth()->id() && $process->reviewIsDue()))
                     <section aria-labelledby="settings-h" class="ix-vgap">
                         <h2 class="ix-procsec" id="settings-h">Owner and review</h2>
