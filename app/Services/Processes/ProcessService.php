@@ -27,7 +27,7 @@ use Illuminate\Validation\ValidationException;
  */
 class ProcessService
 {
-    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private StepWork $work) {}
+    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private StepWork $work, private StepNotices $reminders) {}
 
     /**
      * A new process, as a first draft.
@@ -354,6 +354,7 @@ class ProcessService
 
                 if ($assignee !== null) {
                     $this->notices->record(UserNotice::PROCESS_STEP_ASSIGNED, $assignee, 'process', $process->id, "ps:{$step->id}:{$assignee->id}", $user);
+                    $this->reminders->assigned($step->setRelation('run', $run->setRelation('process', $process)), $assignee, $user);
                 }
             }
 
@@ -386,6 +387,7 @@ class ProcessService
 
             if ($assignee !== null) {
                 $this->notices->record(UserNotice::PROCESS_STEP_ASSIGNED, $assignee, 'process', $run->process_id, "ps:{$step->id}:{$assignee->id}", $user);
+                $this->reminders->assigned($step, $assignee, $user);
             }
         });
     }
