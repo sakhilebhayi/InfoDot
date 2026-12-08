@@ -1,0 +1,52 @@
+{{-- One step in the draft editor. Works without the script: an empty row at the end is ignored on save, and "Remove" drops a step. --}}
+@php
+    $n = $i === 999 ? 1 : $i + 1;
+    $roleNames = \App\Http\Controllers\BusinessProcessController::roles();
+@endphp
+<li class="ix-pstepedit">
+    <span class="ix-pstepedit__n" aria-hidden="true" data-n>{{ str_pad((string) $n, 2, '0', STR_PAD_LEFT) }}</span>
+    <div class="ix-pstepedit__body">
+        <div class="ix-field">
+            <label class="ix-label" for="step-{{ $i }}-title">Step</label>
+            <input class="ix-input" id="step-{{ $i }}-title" name="steps[{{ $i }}][title]" type="text" maxlength="160" value="{{ $s['title'] ?? '' }}" placeholder="Send the welcome letter">
+            @error("steps.$i.title")<p class="ix-error">{{ $message }}</p>@enderror
+        </div>
+        <div class="ix-field">
+            <label class="ix-label" for="step-{{ $i }}-instructions">How to do it</label>
+            <textarea class="ix-textarea ix-textarea--short" id="step-{{ $i }}-instructions" name="steps[{{ $i }}][instructions]" maxlength="2000">{{ $s['instructions'] ?? '' }}</textarea>
+        </div>
+        <div class="ix-pstepedit__facts">
+            <div class="ix-field">
+                <label class="ix-label" for="step-{{ $i }}-role">Who does it</label>
+                <select class="ix-select" id="step-{{ $i }}-role" name="steps[{{ $i }}][role]">
+                    <option value="">Anyone in the business</option>
+                    @foreach ($roleNames as $key => $label)
+                        <option value="{{ $key }}" @selected(($s['role'] ?? '') === $key)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="ix-field">
+                <label class="ix-label" for="step-{{ $i }}-due">Due, days after the start</label>
+                <input class="ix-input ix-input--narrow" id="step-{{ $i }}-due" name="steps[{{ $i }}][due_days]" type="number" min="0" max="365" inputmode="numeric" value="{{ $s['due_days'] ?? '' }}">
+                @error("steps.$i.due_days")<p class="ix-error">{{ $message }}</p>@enderror
+            </div>
+            <div class="ix-field">
+                <label class="ix-label" for="step-{{ $i }}-needs">What to have ready</label>
+                <input class="ix-input" id="step-{{ $i }}-needs" name="steps[{{ $i }}][needs]" type="text" maxlength="500" value="{{ $s['needs'] ?? '' }}" placeholder="The signed quote">
+            </div>
+        </div>
+        <div class="ix-pstepedit__foot">
+            <label class="ix-check">
+                <input type="hidden" name="steps[{{ $i }}][approval]" value="0">
+                <input type="checkbox" id="step-{{ $i }}-approval" name="steps[{{ $i }}][approval]" value="1" @checked(filter_var($s['approval'] ?? false, FILTER_VALIDATE_BOOLEAN))>
+                <span class="ix-check__text">An approval: only the owner or an administrator can mark it done</span>
+            </label>
+            <span class="ix-pstepedit__tools">
+                <button type="button" class="ix-btn ix-btn--ghost ix-btn--icon ix-btn--sm" data-move="up" x-cloak x-show="true" @click="move($el.closest('li'), -1)" aria-label="Move this step up"><span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span></button>
+                <button type="button" class="ix-btn ix-btn--ghost ix-btn--icon ix-btn--sm" data-move="down" x-cloak x-show="true" @click="move($el.closest('li'), 1)" aria-label="Move this step down"><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span></button>
+                <button type="button" class="ix-btn ix-btn--ghost ix-btn--icon ix-btn--sm" x-cloak x-show="true" @click="drop($el.closest('li'))" aria-label="Remove this step"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+                <noscript><label class="ix-check"><input type="checkbox" name="steps[{{ $i }}][remove]" value="1"><span class="ix-check__text">Remove</span></label></noscript>
+            </span>
+        </div>
+    </div>
+</li>

@@ -4,8 +4,10 @@ namespace App\Services\Knowledge;
 
 use App\Jobs\SendNoticeEmail;
 use App\Models\Booking;
+use App\Models\BusinessProcess;
 use App\Models\Enquiry;
 use App\Models\Gig;
+use App\Models\ProcessRunStep;
 use App\Models\Questions;
 use App\Models\Seminar;
 use App\Models\Solutions;
@@ -17,6 +19,7 @@ use App\Models\UserNotice;
 use App\Services\Booking\BookingActions;
 use App\Services\Notifications\NotificationPreferences;
 use App\Services\Platforms\PlatformNotices;
+use App\Services\Processes\ProcessAccess;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -337,6 +340,10 @@ class InAppNotices
             return $this->support($notice) ?? $gone;
         }
 
+        if ($notice->subject_type === 'process') {
+            return $this->process($notice) ?? $gone;
+        }
+
         return $gone;
     }
 
@@ -626,6 +633,7 @@ class InAppNotices
             UserNotice::MENTIONED => 'Mention',
             UserNotice::SOLUTION_RECOMMENDED => 'Recommended',
             UserNotice::IMPROVEMENT_PROPOSED, UserNotice::IMPROVEMENT_APPROVED, UserNotice::IMPROVEMENT_REJECTED, UserNotice::IMPROVEMENT_CLARIFY => 'Improvement',
+            UserNotice::PROCESS_STEP_ASSIGNED, UserNotice::PROCESS_APPROVAL_WANTED, UserNotice::PROCESS_APPROVED, UserNotice::PROCESS_REVIEW_DUE => 'A notice about a business process that is no longer available to you.',
             UserNotice::SEMINAR_REMINDER, UserNotice::SEMINAR_CHANGED, UserNotice::SEMINAR_CANCELLED, UserNotice::SEMINAR_SPOT_OPEN, UserNotice::SEMINAR_REFUNDED, UserNotice::SEMINAR_DISPUTE, UserNotice::SEMINAR_LINK_BROKEN, UserNotice::SEMINAR_DEBT_OPENED, UserNotice::SEMINAR_DEBT_CLEARED, UserNotice::SEMINAR_DEBT_REOPENED, UserNotice::SEMINAR_DEBT_WRITTEN_OFF, UserNotice::SEMINAR_REMOVED, UserNotice::SEMINAR_REINSTATED, UserNotice::SEMINAR_APPEAL_DECIDED, UserNotice::SEMINAR_REPORT_DECIDED => 'Seminar',
             UserNotice::BUSINESS_VERIFICATION, UserNotice::BUSINESS_VERIFICATION_RENEWAL, UserNotice::VERIFICATION_QUEUE => 'Verification',
             UserNotice::IDENTITY_CONFLICT, UserNotice::IDENTITY_ALERT => 'Identity',
@@ -720,6 +728,43 @@ class InAppNotices
         };
 
         return ['text' => $text, 'url' => route('support.show', $enquiry)];
+    }
+
+    /**
+     * Knowledge to execution, Phase 1. Shown only while the reader may still see the process (they are still in the business, and a
+     * draft is still theirs to see); the words name the process as it is called now.
+     *
+     * @return array{text: string, url: ?string}|null
+     */
+    private function process(UserNotice $notice): ?array
+    {
+        $process = BusinessProcess::with('team')->find($notice->subject_id);
+        $viewer = (int) auth()->id() === (int) $notice->user_id ? auth()->user() : $notice->user;
+
+        if ($process === null || $viewer === null || ! app(ProcessAccess::class)->canView($viewer, $process)) {
+            return null;
+        }
+
+        $name = '“'.Str::limit($process->name, 80, '…', true).'”';
+        $page = route('business.processes.show', [$process->team, $process]);
+
+        if ($notice->kind === UserNotice::PROCESS_STEP_ASSIGNED) {
+            [, $stepId] = array_pad(explode(':', $notice->ref), 2, null);
+            $step = ProcessRunStep::with('run')->find((int) $stepId);
+
+            if ($step === null || (int) $step->run->process_id !== (int) $process->id) {
+                return null;
+            }
+
+            return ['text' => 'You were given the step “'.Str::limit($step->title, 60, '…', true)."” in $name".($step->due_on ? ', due '.$step->due_on->format('j M') : '').'.', 'url' => route('business.processes.run', [$process->team, $step->run])];
+        }
+
+        return match ($notice->kind) {
+            UserNotice::PROCESS_APPROVAL_WANTED => ['text' => "A new version of the process $name is waiting for your approval.", 'url' => route('business.processes.draft', [$process->team, $process])],
+            UserNotice::PROCESS_APPROVED => ['text' => "Your version of the process $name was approved and is now the one in use.", 'url' => $page],
+            UserNotice::PROCESS_REVIEW_DUE => ['text' => "The process $name is due for review. Check it still describes how the work is done.", 'url' => $page],
+            default => null,
+        };
     }
 
     private function gone(string $kind): string

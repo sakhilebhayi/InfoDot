@@ -1,0 +1,206 @@
+@php
+    $stateChip = match ($process->status) {
+        'approved' => ['In use', 'ix-chip--done'],
+        'retired' => ['Retired', ''],
+        default => ['Draft', 'ix-chip--open'],
+    };
+@endphp
+<x-app-layout :title="$process->name">
+    <div class="ix-pagehead">
+        <div>
+            <h1 class="ix-h1">{{ $process->name }}</h1>
+            <p class="ix-procstate">
+                <span class="ix-chip {{ $stateChip[1] }}">{{ $stateChip[0] }}</span>
+                @if ($version)<span>Version {{ $version->number }}, approved {{ $version->approved_at?->format('j M Y') }}@if ($version->approver) by {{ $version->approver->name }}@endif</span>@endif
+                <span>Owner: {{ $process->owner?->name ?? 'nobody yet' }}</span>
+                @if ($process->reviewIsDue())<span class="ix-chip ix-chip--open">Review due</span>@elseif ($process->next_review_on)<span>Next review {{ $process->next_review_on->format('j M Y') }}</span>@endif
+            </p>
+        </div>
+        <div class="ix-actions">
+            @if ($canStartRun)
+                <a class="ix-btn ix-btn--primary" href="#start">Start a run</a>
+            @endif
+            @if ($draft)
+                <a class="ix-btn" href="{{ route('business.processes.draft', [$team, $process]) }}"><span class="material-symbols-rounded" aria-hidden="true">edit_note</span>Open the draft of version {{ $draft->number }}</a>
+            @elseif ($canStartVersion)
+                <form method="POST" action="{{ route('business.processes.draft.start', [$team, $process]) }}">
+                    @csrf
+                    <button type="submit" class="ix-btn"><span class="material-symbols-rounded" aria-hidden="true">edit</span>Change it</button>
+                </form>
+            @endif
+        </div>
+    </div>
+
+    @include('business.processes._flash')
+
+    @if ($process->isRetired())
+        <p class="ix-alert">Retired {{ $process->retired_at?->format('j M Y') }}. Nobody can start a new run of it. Its versions and history are kept.</p>
+    @endif
+    @if ($draft && $draft->submitted_at && $approves)
+        <p class="ix-alert">Version {{ $draft->number }} is waiting for your approval. <a href="{{ route('business.processes.draft', [$team, $process]) }}">Read it and approve it</a>.</p>
+    @endif
+
+    @if ($version === null)
+        <div class="ix-empty ix-vgap">
+            <h2>Not approved yet</h2>
+            <p>This process is still a draft. <a href="{{ route('business.processes.draft', [$team, $process]) }}">Open the draft</a>.</p>
+        </div>
+    @else
+        <div class="ix-procpage">
+            <div class="ix-procpage__main">
+                @if ($version->purpose || $version->trigger || $version->expected_outcome || $version->measures)
+                    <dl class="ix-procabout">
+                        @if ($version->purpose)<div><dt>What it is for</dt><dd class="ix-procpre">{{ $version->purpose }}</dd></div>@endif
+                        @if ($version->trigger)<div><dt>When it starts</dt><dd>{{ $version->trigger }}</dd></div>@endif
+                        @if ($version->expected_outcome)<div><dt>What done looks like</dt><dd class="ix-procpre">{{ $version->expected_outcome }}</dd></div>@endif
+                        @if ($version->measures)<div><dt>How you check it went well</dt><dd class="ix-procpre">{{ $version->measures }}</dd></div>@endif
+                    </dl>
+                @endif
+
+                <section aria-labelledby="steps-h">
+                    <h2 class="ix-procsec" id="steps-h">{{ count($version->steps) }} {{ \Illuminate\Support\Str::plural('step', count($version->steps)) }}</h2>
+                    @include('business.processes._ledger', ['version' => $version])
+                </section>
+
+                @if ($canStartRun)
+                    <section class="ix-panel ix-vgap" id="start" aria-labelledby="start-h">
+                        <div class="ix-panel__head"><h2 id="start-h">Start a run</h2></div>
+                        <form method="POST" action="{{ route('business.processes.runs.start', [$team, $process]) }}" class="ix-panel__body ix-form">
+                            @csrf
+                            <div class="ix-field">
+                                <label class="ix-label" for="run-label">What this run is for <span class="ix-hint">(optional)</span></label>
+                                <input class="ix-input" id="run-label" name="label" type="text" maxlength="120" value="{{ old('label') }}" placeholder="New client: Mokoena Builders">
+                            </div>
+                            <p class="ix-hint">Give each step to someone now, or leave it and give it later. Everyone given a step is told.</p>
+                            <div class="ix-procassign">
+                                @foreach ($version->steps as $i => $s)
+                                    <div class="ix-field">
+                                        <label class="ix-label" for="assign-{{ $i }}">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }} {{ $s['title'] }}</label>
+                                        <select class="ix-select" id="assign-{{ $i }}" name="assignees[{{ $i }}]">
+                                            <option value="">Nobody yet</option>
+                                            @foreach ($members as $m)
+                                                @if (empty($s['approval']) || $access->approves($m, $team))
+                                                    <option value="{{ $m->id }}" @selected((string) old("assignees.$i") === (string) $m->id)>{{ $m->name }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                        @error("assignees.$i")<p class="ix-error">{{ $message }}</p>@enderror
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="ix-actions"><button type="submit" class="ix-btn ix-btn--primary">Start the run</button></div>
+                        </form>
+                    </section>
+                @endif
+
+                <section class="ix-vgap" aria-labelledby="runs-h">
+                    <h2 class="ix-procsec" id="runs-h">Runs</h2>
+                    @if ($openRuns->isEmpty() && $pastRuns->isEmpty())
+                        <p class="ix-hint">Not run yet.</p>
+                    @else
+                        <div class="ix-tablewrap">
+                            <table class="ix-table">
+                                <thead><tr><th scope="col">Run</th><th scope="col">Started</th><th scope="col" class="num">Done</th><th scope="col">State</th></tr></thead>
+                                <tbody>
+                                    @foreach ($openRuns->concat($pastRuns) as $run)
+                                        @php($late = $run->isOpen() ? $run->steps->filter(fn ($st) => $st->isOverdue())->count() : 0)
+                                        <tr>
+                                            <td><a class="title" href="{{ route('business.processes.run', [$team, $run]) }}">{{ $run->label ?? 'Run of '.$run->created_at->format('j M Y') }}</a></td>
+                                            <td class="muted">{{ $run->created_at->format('j M Y') }}</td>
+                                            <td class="num">@if ($run->isOpen()){{ $run->steps->whereNotNull('done_at')->count() }} of {{ $run->steps->count() }}@endif</td>
+                                            <td>
+                                                @if ($run->isOpen())
+                                                    @if ($late > 0)<span class="ix-chip ix-chip--open">{{ $late }} overdue</span>@else<span class="ix-chip ix-chip--info">Open</span>@endif
+                                                @elseif ($run->status === 'done')<span class="ix-chip ix-chip--done">Finished {{ $run->completed_at?->format('j M') }}</span>
+                                                @else<span class="ix-chip">Cancelled</span>@endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @endif
+                </section>
+            </div>
+
+            <aside class="ix-procpage__side" aria-label="About this process">
+                <section aria-labelledby="versions-h">
+                    <h2 class="ix-procsec" id="versions-h">Versions</h2>
+                    <ol class="ix-procversions">
+                        @foreach ($versions as $v)
+                            <li>
+                                <a href="{{ route('business.processes.version', [$team, $process, $v->number]) }}">Version {{ $v->number }}</a>
+                                @if ($v->id === $process->current_version_id)<span class="ix-chip ix-chip--done">In use</span>@endif
+                                <span class="ix-hint">{{ $v->approved_at?->format('j M Y') }}@if ($v->change_summary): {{ \Illuminate\Support\Str::limit($v->change_summary, 80) }}@endif</span>
+                            </li>
+                        @endforeach
+                    </ol>
+                    @if ($process->sourceSolution)
+                        <p class="ix-hint">Made from the solution <a href="{{ route('solutions.view', ['id' => $process->source_solution_id]) }}">{{ $process->sourceSolution->solution_title }}</a>.</p>
+                    @endif
+                </section>
+
+                @if ($approves || ((int) $process->owner_id === (int) auth()->id() && $process->reviewIsDue()))
+                    <section aria-labelledby="settings-h" class="ix-vgap">
+                        <h2 class="ix-procsec" id="settings-h">Owner and review</h2>
+                        @if ($process->isApproved() && $process->review_months)
+                            <form method="POST" action="{{ route('business.processes.reviewed', [$team, $process]) }}" class="ix-procside__form">
+                                @csrf
+                                <p class="ix-hint">Reviewed and still right? The next review moves on {{ $process->review_months }} months.</p>
+                                <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">check</span>Mark as reviewed</button>
+                            </form>
+                        @endif
+                        @if ($approves)
+                            <form method="POST" action="{{ route('business.processes.settings', [$team, $process]) }}" class="ix-form ix-procside__form">
+                                @csrf
+                                <div class="ix-field">
+                                    <label class="ix-label" for="s-owner">Owner</label>
+                                    <select class="ix-select" id="s-owner" name="owner_id">
+                                        <option value="">Nobody</option>
+                                        @foreach ($owners as $o)<option value="{{ $o->id }}" @selected((int) $process->owner_id === (int) $o->id)>{{ $o->name }}</option>@endforeach
+                                    </select>
+                                    @error('owner_id')<p class="ix-error">{{ $message }}</p>@enderror
+                                </div>
+                                <div class="ix-field">
+                                    <label class="ix-label" for="s-review">Review it every</label>
+                                    <select class="ix-select" id="s-review" name="review_months">
+                                        <option value="">No review</option>
+                                        @foreach (\App\Models\BusinessProcess::REVIEW_MONTHS as $m)<option value="{{ $m }}" @selected((int) $process->review_months === $m)>{{ $m }} months</option>@endforeach
+                                    </select>
+                                </div>
+                                <div class="ix-field">
+                                    <label class="ix-label" for="s-cat">Area of the business</label>
+                                    <input class="ix-input" id="s-cat" name="category" type="text" maxlength="60" value="{{ $process->category }}">
+                                </div>
+                                <div class="ix-actions"><button type="submit" class="ix-btn ix-btn--sm">Save</button></div>
+                            </form>
+                            @if ($process->isApproved())
+                                <form method="POST" action="{{ route('business.processes.retire', [$team, $process]) }}" class="ix-procside__form" data-confirm="Retire this process? Open runs can still be finished, but no new run can start." data-confirm-label="Retire it">
+                                    @csrf
+                                    <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Retire the process</button>
+                                </form>
+                            @elseif ($process->isRetired())
+                                <form method="POST" action="{{ route('business.processes.restore', [$team, $process]) }}" class="ix-procside__form">
+                                    @csrf
+                                    <button type="submit" class="ix-btn ix-btn--sm">Bring it back into use</button>
+                                </form>
+                            @endif
+                        @endif
+                    </section>
+                @endif
+
+                <section aria-labelledby="history-h" class="ix-vgap">
+                    <h2 class="ix-procsec" id="history-h">History</h2>
+                    <ol class="ix-prochistory">
+                        @foreach ($events as $e)
+                            <li>
+                                <span>{{ $e->user?->name ?? 'Someone who has left' }}: {{ mb_strtolower(mb_substr($e->label(), 0, 1)).mb_substr($e->label(), 1) }}@if (isset($e->detail['version'])) (version {{ $e->detail['version'] }})@endif @if (isset($e->detail['step'])) (step {{ $e->detail['step'] }})@endif</span>
+                                <time class="ix-hint" datetime="{{ $e->created_at->toIso8601String() }}">{{ $e->created_at->format('j M Y, H:i') }}</time>
+                            </li>
+                        @endforeach
+                    </ol>
+                </section>
+            </aside>
+        </div>
+    @endif
+</x-app-layout>

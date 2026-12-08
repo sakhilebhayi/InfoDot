@@ -170,6 +170,21 @@ class UserNotice extends Model
 
     public const SUPPORT_ASSIGNED = 'support_assigned';
 
+    /**
+     * Knowledge to execution, Phase 1: a business's processes. The process is the subject; `ref` says what happened: a step given to
+     * you ("ps:{step}:{you}"), a draft waiting for approval ("pa:{version}"), your draft approved ("pv:{version}"), a review due
+     * ("pr:{process}:{date}").
+     */
+    public const PROCESS_STEP_ASSIGNED = 'process_step_assigned';
+
+    public const PROCESS_APPROVAL_WANTED = 'process_approval_wanted';
+
+    public const PROCESS_APPROVED = 'process_approved';
+
+    public const PROCESS_REVIEW_DUE = 'process_review_due';
+
+    public const PROCESS_KINDS = [self::PROCESS_STEP_ASSIGNED, self::PROCESS_APPROVAL_WANTED, self::PROCESS_APPROVED, self::PROCESS_REVIEW_DUE];
+
     public const SUPPORT_KINDS = [
         self::SUPPORT_RECEIVED, self::SUPPORT_REPLY, self::SUPPORT_STATUS, self::SUPPORT_NEW, self::SUPPORT_PERSON_REPLIED, self::SUPPORT_ASSIGNED,
     ];
@@ -200,6 +215,7 @@ class UserNotice extends Model
         ...self::BOOKING_KINDS,
         ...self::GIG_KINDS,
         ...self::SUPPORT_KINDS,
+        ...self::PROCESS_KINDS,
     ];
 
     public const KINDS = [
@@ -217,6 +233,7 @@ class UserNotice extends Model
         ...self::BOOKING_KINDS,
         ...self::GIG_KINDS,
         ...self::SUPPORT_KINDS,
+        ...self::PROCESS_KINDS,
     ];
 
     /**
@@ -247,6 +264,7 @@ class UserNotice extends Model
             in_array($kind, self::SUPPORT_KINDS, true) => 'support',
             in_array($kind, [self::PLATFORM_ENTITLEMENT], true) => 'platforms',
             str_starts_with($kind, 'seminar_') => 'seminars',
+            in_array($kind, self::PROCESS_KINDS, true) => 'business',
             in_array($kind, [self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED, self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP], true) => 'business',
             default => 'knowledge',
         };

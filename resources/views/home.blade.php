@@ -46,6 +46,7 @@
                             <a href="{{ route('onboarding.recommendations') }}">Choose your first platforms</a>.
                         @endif
                     </p>
+                    <p><a href="{{ route('business.processes', $team) }}">How the company does its work</a>: its processes, and <a href="{{ route('business.processes.mine', $team) }}">the steps given to you</a>.</p>
                     <div class="ix-prog-pair" data-company-progress>
                         <x-progress.bar label="Company page essentials" :value="$company['essentials_total'] - count($company['missing'])" :max="$company['essentials_total']"
                             :value-text="($company['essentials_total'] - count($company['missing'])).' of '.$company['essentials_total'].' in'" size="sm" :tone="$company['missing'] === [] ? 'ok' : null" />

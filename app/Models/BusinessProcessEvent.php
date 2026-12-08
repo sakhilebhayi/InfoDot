@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+
+/**
+ * One change to a process or one of its runs: who did what, and when. Append-only; shown on the process page to the people who
+ * may see the process.
+ *
+ * @property int $id
+ * @property int $team_id
+ * @property int $process_id
+ * @property int|null $run_id
+ * @property int|null $user_id
+ * @property string $action
+ * @property array<string, mixed>|null $detail
+ * @property Carbon $created_at
+ * @property-read User|null $user
+ * @property-read ProcessRun|null $run
+ */
+class BusinessProcessEvent extends Model
+{
+    public const UPDATED_AT = null;
+
+    protected $guarded = ['id'];
+
+    /** How each action reads in the history. */
+    public const ACTIONS = [
+        'created' => 'Started a draft',
+        'created_from_solution' => 'Started a draft from a solution',
+        'draft_saved' => 'Saved the draft',
+        'draft_started' => 'Started a new version',
+        'draft_discarded' => 'Discarded the draft',
+        'submitted' => 'Asked for approval',
+        'approved' => 'Approved a version',
+        'retired' => 'Retired the process',
+        'restored' => 'Brought the process back into use',
+        'settings_saved' => 'Changed the owner or review',
+        'reviewed' => 'Reviewed it and kept it as it is',
+        'run_started' => 'Started a run',
+        'step_done' => 'Marked a step done',
+        'step_reopened' => 'Reopened a step',
+        'step_assigned' => 'Gave a step to someone',
+        'run_done' => 'Finished a run',
+        'run_cancelled' => 'Cancelled a run',
+    ];
+
+    protected function casts(): array
+    {
+        return ['detail' => 'array', 'created_at' => 'datetime'];
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /** @return BelongsTo<ProcessRun, $this> */
+    public function run(): BelongsTo
+    {
+        return $this->belongsTo(ProcessRun::class, 'run_id');
+    }
+
+    public function label(): string
+    {
+        return self::ACTIONS[$this->action] ?? str_replace('_', ' ', $this->action);
+    }
+
+    /** @param array<string, mixed>|null $detail */
+    public static function record(BusinessProcess $process, ?User $user, string $action, ?array $detail = null, ?ProcessRun $run = null): self
+    {
+        return self::create([
+            'team_id' => $process->team_id,
+            'process_id' => $process->id,
+            'run_id' => $run?->id,
+            'user_id' => $user?->id,
+            'action' => $action,
+            'detail' => $detail,
+            'created_at' => now(),
+        ]);
+    }
+}

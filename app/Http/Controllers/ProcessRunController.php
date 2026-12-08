@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\BusinessProcess;
+use App\Models\ProcessRun;
+use App\Models\ProcessRunStep;
+use App\Models\Team;
+use App\Services\Processes\ProcessAccess;
+use App\Services\Processes\ProcessService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+/**
+ * Knowledge to execution, Phase 1: following a process. Starting a run, giving steps to people, marking steps done, and the
+ * "my steps" list a person sees across their business.
+ */
+class ProcessRunController extends Controller
+{
+    public function __construct(private ProcessAccess $access, private ProcessService $processes) {}
+
+    public function start(Request $request, Team $team, BusinessProcess $process): RedirectResponse
+    {
+        abort_unless((int) $process->team_id === (int) $team->id, 404);
+        abort_unless($this->access->canStartRun($request->user(), $process), 403);
+
+        $data = $request->validate([
+            'label' => ['nullable', 'string', 'max:120'],
+            'assignees' => ['nullable', 'array', 'max:50'],
+            'assignees.*' => ['nullable', 'integer'],
+        ]);
+
+        $members = $this->processes->members($team);
+        foreach ($data['assignees'] ?? [] as $i => $id) {
+            if ($id !== null && ! $members->has((int) $id)) {
+                return back()->withErrors(["assignees.$i" => 'Choose someone in this business.'])->withInput();
+            }
+        }
+
+        $run = $this->processes->startRun($process, $request->user(), $data['label'] ?? null, array_map(fn ($v) => $v === null ? null : (int) $v, $data['assignees'] ?? []));
+
+        return redirect()->route('business.processes.run', [$team, $run])->with('status', 'Run started. Everyone given a step has been told.');
+    }
+
+    public function show(Request $request, Team $team, ProcessRun $run): View
+    {
+        $user = $request->user();
+        abort_unless((int) $run->team_id === (int) $team->id && $this->access->canView($user, $run->process), 404);
+
+        $run->load(['process', 'version:id,number', 'starter:id,name', 'steps.assignee:id,name', 'steps.doer:id,name']);
+
+        return view('business.processes.run', [
+            'team' => $team,
+            'run' => $run,
+            'process' => $run->process,
+            'members' => $this->processes->members($team)->sortBy('name'),
+            'canManage' => $this->access->canManageRun($user, $run),
+            'access' => $this->access,
+            'roleNames' => BusinessProcessController::roles(),
+        ]);
+    }
+
+    public function tick(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canTick($request->user(), $step), 403);
+        $data = $request->validate(['note' => ['nullable', 'string', 'max:500']]);
+        $this->processes->tick($step, $request->user(), $data['note'] ?? null);
+
+        return back()->with('status', $run->fresh()->status === ProcessRun::DONE ? 'That was the last step. The run is finished.' : 'Step marked done.');
+    }
+
+    public function reopen(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canTick($request->user(), $step), 403);
+        $this->processes->reopen($step, $request->user());
+
+        return back()->with('status', 'Step reopened.');
+    }
+
+    public function assign(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canManageRun($request->user(), $run), 403);
+        $data = $request->validate(['assignee_id' => ['nullable', 'integer']]);
+
+        $assignee = isset($data['assignee_id']) ? $this->processes->members($team)->get((int) $data['assignee_id']) : null;
+        if (isset($data['assignee_id']) && $assignee === null) {
+            return back()->withErrors(['assignee_id' => 'Choose someone in this business.']);
+        }
+
+        $this->processes->assign($step, $request->user(), $assignee);
+
+        return back()->with('status', $assignee ? "Step {$step->position} given to {$assignee->name}. They have been told." : "Step {$step->position} is no longer given to anyone.");
+    }
+
+    public function cancel(Request $request, Team $team, ProcessRun $run): RedirectResponse
+    {
+        abort_unless((int) $run->team_id === (int) $team->id, 404);
+        abort_unless($this->access->canManageRun($request->user(), $run), 403);
+        $this->processes->cancelRun($run, $request->user());
+
+        return back()->with('status', 'Run cancelled. Its steps and history are kept.');
+    }
+
+    /** Every open step given to the person, across the business. */
+    public function mine(Request $request, Team $team): View
+    {
+        $user = $request->user();
+        abort_unless($this->access->isMember($user, $team), 404);
+
+        $steps = ProcessRunStep::where('assignee_id', $user->id)->whereNull('done_at')
+            ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))
+            ->with('run.process:id,uuid,name')
+            ->orderByRaw('due_on is null')->orderBy('due_on')->orderBy('id')
+            ->limit(200)->get();
+
+        return view('business.processes.mine', ['team' => $team, 'steps' => $steps]);
+    }
+
+    private function mustBelong(Team $team, ProcessRun $run, ProcessRunStep $step): void
+    {
+        abort_unless((int) $run->team_id === (int) $team->id && (int) $step->run_id === (int) $run->id, 404);
+    }
+}

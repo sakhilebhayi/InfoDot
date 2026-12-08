@@ -43,6 +43,26 @@
                 <ul class="ix-tags" aria-label="Tags">@foreach ($tags as $tag)<li>{{ $tag }}</li>@endforeach</ul>
             @endif
 
+            {{-- Knowledge to execution, Phase 1: a business the reader writes processes for can start one from these steps. --}}
+            @auth
+                @php($processTeams = $count > 0 ? auth()->user()->allTeams()->filter(fn ($t) => app(\App\Services\Processes\ProcessAccess::class)->drafts(auth()->user(), $t))->values() : collect())
+                @if ($processTeams->isNotEmpty())
+                    <form method="POST" action="{{ route('solutions.make-process', $solution->id) }}" class="ix-makeproc">
+                        @csrf
+                        @if ($processTeams->count() === 1)
+                            <input type="hidden" name="team" value="{{ $processTeams->first()->uuid }}">
+                            <p class="ix-hint">Use these steps in {{ $processTeams->first()->name }}: a draft process is made for you to adjust and get approved.</p>
+                        @else
+                            <label class="ix-label" for="make-proc-team">Use these steps as a process in</label>
+                            <select class="ix-select ix-select--auto" id="make-proc-team" name="team">
+                                @foreach ($processTeams as $t)<option value="{{ $t->uuid }}">{{ $t->name }}</option>@endforeach
+                            </select>
+                        @endif
+                        <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">checklist</span>Make this a process</button>
+                    </form>
+                @endif
+            @endauth
+
             <section class="ix-proc" aria-labelledby="proc-h"
                      x-data="{ n: {{ $count }}, done: [], key: 'ix-proc-{{ $solution->id }}',
                         init() { try { this.done = JSON.parse(localStorage.getItem(this.key) || '[]') } catch (e) { this.done = [] } },
