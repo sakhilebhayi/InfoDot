@@ -25,6 +25,8 @@ return [
         'ops:alert',
         'ops:check',
         'business:enquiry-follow-ups',
+        // Knowledge to execution, Phase 1: a notice to a process owner when a review is due.
+        'business:process-reviews',
         'business:verifications',
         'support:retry-mail',
         'journey:mail',

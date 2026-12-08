@@ -216,3 +216,7 @@ Each phase is one or more pull requests, merged on green and deployed only on th
 5. **Starter kits and the journey.** Recommended: leave both as they are in Phase 1, and decide in Phase 2 whether a starter kit becomes a process template.
 6. **Who writes the first templates.** Recommended: I draft them from the existing library and packs, and each goes through the same moderator review as a pack before it is published.
 7. **AI drafting (Phase 5 only).** Dot.Agents gains a Connect door so InfoDot can ask it for a draft (no new provider; uses the one Agents already has), or InfoDot gets its own model provider (a new dependency and a new outside service that receives what people type). Recommended: Dot.Agents, decided when Phase 5 starts.
+
+## 9. Decisions taken
+
+Owner, 2026-12-08 ("Yes, start Phase 1", answering whether to go with the recommendations on all seven): all seven recommendations in section 8 are taken. Processes live in InfoDot; Phase 1 on InfoDot alone, then Phase 2; Tasks, Notify, Files are the first platforms; owner and administrators approve and retire, managers draft and start runs, members work their steps; starter kits and the journey stay as they are; I draft the first templates and each goes through moderator review; AI drafting goes through Dot.Agents, confirmed when Phase 5 starts.

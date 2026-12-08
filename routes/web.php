@@ -21,6 +21,7 @@ use App\Http\Controllers\BusinessDirectoryController;
 use App\Http\Controllers\BusinessFeatureController;
 use App\Http\Controllers\BusinessInboxController;
 use App\Http\Controllers\BusinessInsightsController;
+use App\Http\Controllers\BusinessProcessController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessRelationshipController;
 use App\Http\Controllers\BusinessReportController;
@@ -64,6 +65,7 @@ use App\Http\Controllers\PlatformCatalogueController;
 use App\Http\Controllers\PlatformLaunchController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
+use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\ReferralsController;
@@ -343,6 +345,33 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/business/{team:uuid}/save', [BusinessCollectionController::class, 'save'])->middleware('throttle:60,1,collections.save')->name('business.save');
     Route::post('/business/{team:uuid}/feature', [BusinessFeatureController::class, 'request'])->middleware('throttle:5,60,business.feature')->name('business.feature');
     Route::get('/business/{team:uuid}/insights', [BusinessInsightsController::class, 'show'])->name('business.insights');
+
+    // Knowledge to execution, Phase 1: a business's processes, their versions and the runs that follow them.
+    Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->group(function () {
+        Route::get('/', [BusinessProcessController::class, 'index']);
+        Route::get('/new', [BusinessProcessController::class, 'create'])->name('.create');
+        Route::post('/', [BusinessProcessController::class, 'store'])->middleware('throttle:20,1,business.processes.write')->name('.store');
+        Route::get('/my-steps', [ProcessRunController::class, 'mine'])->name('.mine');
+        Route::get('/runs/{run}', [ProcessRunController::class, 'show'])->name('.run');
+        Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
+        Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
+        Route::post('/runs/{run}/steps/{step}/reopen', [ProcessRunController::class, 'reopen'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.reopen');
+        Route::post('/runs/{run}/steps/{step}/assign', [ProcessRunController::class, 'assign'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.assign');
+        Route::get('/{process}', [BusinessProcessController::class, 'show'])->name('.show');
+        Route::get('/{process}/versions/{number}', [BusinessProcessController::class, 'version'])->whereNumber('number')->name('.version');
+        Route::get('/{process}/draft', [BusinessProcessController::class, 'draft'])->name('.draft');
+        Route::post('/{process}/draft', [BusinessProcessController::class, 'saveDraft'])->middleware('throttle:30,1,business.processes.write')->name('.draft.save');
+        Route::delete('/{process}/draft', [BusinessProcessController::class, 'discard'])->middleware('throttle:20,1,business.processes.write')->name('.draft.discard');
+        Route::post('/{process}/draft/start', [BusinessProcessController::class, 'startVersion'])->middleware('throttle:20,1,business.processes.write')->name('.draft.start');
+        Route::post('/{process}/draft/submit', [BusinessProcessController::class, 'submit'])->middleware('throttle:20,1,business.processes.write')->name('.draft.submit');
+        Route::post('/{process}/draft/approve', [BusinessProcessController::class, 'approve'])->middleware('throttle:20,1,business.processes.write')->name('.draft.approve');
+        Route::post('/{process}/retire', [BusinessProcessController::class, 'retire'])->middleware('throttle:20,1,business.processes.write')->name('.retire');
+        Route::post('/{process}/restore', [BusinessProcessController::class, 'restore'])->middleware('throttle:20,1,business.processes.write')->name('.restore');
+        Route::post('/{process}/settings', [BusinessProcessController::class, 'settings'])->middleware('throttle:20,1,business.processes.write')->name('.settings');
+        Route::post('/{process}/reviewed', [BusinessProcessController::class, 'reviewed'])->middleware('throttle:20,1,business.processes.write')->name('.reviewed');
+        Route::post('/{process}/runs', [ProcessRunController::class, 'start'])->middleware('throttle:20,1,business.processes.run')->name('.runs.start');
+    });
+    Route::post('/solutions/{solution}/make-process', [BusinessProcessController::class, 'fromSolution'])->whereNumber('solution')->middleware('throttle:10,1,business.processes.write')->name('solutions.make-process');
     Route::post('/moderation/trust/features/{feature}/{decision}', [BusinessFeatureController::class, 'decide'])->whereNumber('feature')->whereIn('decision', ['grant', 'decline', 'end'])->middleware(['moderator', 'throttle:30,1,moderation.feature'])->name('moderation.trust.feature');
 
     // Reports about a business, and the business's own standing and appeals (R-33 Phase 4a).

@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use LogicException;
+
+/**
+ * One version of a process, kept whole. A draft can be edited; once approved it never changes again, and the next edit
+ * becomes a new version. A superseded version stays readable, and runs started from it keep following it.
+ *
+ * Each step: title, instructions, needs (what to have ready), role (who does it: owner, admin, manager or member, or none),
+ * due_days (days after the run starts), approval (true when only the owner or an administrator may mark it done).
+ *
+ * @property int $id
+ * @property int $process_id
+ * @property int $number
+ * @property string $status
+ * @property string $name
+ * @property string|null $purpose
+ * @property string|null $trigger
+ * @property string|null $expected_outcome
+ * @property string|null $measures
+ * @property list<array{title: string, instructions: ?string, needs: ?string, role: ?string, due_days: ?int, approval: bool}> $steps
+ * @property string|null $change_summary
+ * @property int|null $drafted_by
+ * @property Carbon|null $submitted_at
+ * @property int|null $approved_by
+ * @property Carbon|null $approved_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property-read BusinessProcess $process
+ * @property-read User|null $drafter
+ * @property-read User|null $approver
+ */
+class BusinessProcessVersion extends Model
+{
+    public const DRAFT = 'draft';
+
+    public const APPROVED = 'approved';
+
+    public const SUPERSEDED = 'superseded';
+
+    /** The words and steps; an approved version refuses any change to them. */
+    public const CONTENT = ['name', 'purpose', 'trigger', 'expected_outcome', 'measures', 'steps', 'change_summary'];
+
+    protected $guarded = ['id'];
+
+    protected static function booted(): void
+    {
+        // An approved version is a record of what the business agreed. Nothing may rewrite it, whatever code path tries.
+        static::updating(function (self $v) {
+            if ($v->getOriginal('status') !== self::DRAFT && $v->isDirty(self::CONTENT)) {
+                throw new LogicException('An approved process version cannot be changed. Edit the process to make a new version.');
+            }
+        });
+    }
+
+    protected function casts(): array
+    {
+        return ['steps' => 'array', 'submitted_at' => 'datetime', 'approved_at' => 'datetime'];
+    }
+
+    /** @return BelongsTo<BusinessProcess, $this> */
+    public function process(): BelongsTo
+    {
+        return $this->belongsTo(BusinessProcess::class, 'process_id');
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function drafter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'drafted_by');
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    /** The version being written for a process, if there is one. */
+    public static function draftOf(BusinessProcess $process): ?self
+    {
+        return self::where('process_id', $process->id)->where('status', self::DRAFT)->first();
+    }
+
+    public function isDraft(): bool
+    {
+        return $this->status === self::DRAFT;
+    }
+}

@@ -1,0 +1,86 @@
+@php
+    $done = $run->steps->whereNotNull('done_at')->count();
+    $total = $run->steps->count();
+    $me = auth()->user();
+@endphp
+<x-app-layout :title="($run->label ?? 'Run').', '.$process->name">
+    <a class="ix-back" href="{{ route('business.processes.show', [$team, $process]) }}"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>{{ $process->name }}</a>
+    <div class="ix-pagehead">
+        <div>
+            <h1 class="ix-h1">{{ $run->label ?? 'Run of '.$run->created_at->format('j M Y') }}</h1>
+            <p class="ix-procstate">
+                @if ($run->isOpen())<span class="ix-chip ix-chip--info">Open</span>
+                @elseif ($run->status === 'done')<span class="ix-chip ix-chip--done">Finished {{ $run->completed_at?->format('j M Y') }}</span>
+                @else<span class="ix-chip">Cancelled {{ $run->cancelled_at?->format('j M Y') }}</span>@endif
+                <span>Following version {{ $run->version->number }}</span>
+                <span>Started {{ $run->created_at->format('j M Y') }}@if ($run->starter) by {{ $run->starter->name }}@endif</span>
+            </p>
+        </div>
+        <p class="ix-proctally" aria-label="{{ $done }} of {{ $total }} steps done"><b>{{ $done }}</b> of {{ $total }} done</p>
+    </div>
+
+    @include('business.processes._flash')
+
+    <ol class="ix-legs ix-proclegs ix-runlegs">
+        @foreach ($run->steps as $step)
+            @php($canTick = $access->canTick($me, $step))
+            <li @class(['ix-leg', 'is-done' => $step->isDone(), 'is-late' => $step->isOverdue()]) id="step-{{ $step->position }}">
+                <span class="ix-leg__no" aria-hidden="true"><span class="ix-leg__n">{{ str_pad((string) $step->position, 2, '0', STR_PAD_LEFT) }}</span><span class="material-symbols-rounded">check</span></span>
+                <div class="ix-leg__body">
+                    <h2 class="ix-leg__t"><span class="ix-sr">Step {{ $step->position }}: </span>{{ $step->title }}</h2>
+                    @if ($step->instructions)<p class="ix-leg__line ix-procpre">{{ $step->instructions }}</p>@endif
+                    <p class="ix-procfacts">
+                        <span>{{ $step->assignee ? 'With '.$step->assignee->name : ($step->responsible_role ? 'Not given to anyone yet ('.mb_strtolower($roleNames[$step->responsible_role] ?? $step->responsible_role).')' : 'Not given to anyone yet') }}</span>
+                        @if ($step->due_on)
+                            @if ($step->isOverdue())<span class="ix-chip ix-chip--open">Overdue since {{ $step->due_on->format('j M') }}</span>@else<span>Due {{ $step->due_on->format('j M Y') }}</span>@endif
+                        @endif
+                        @if ($step->needs)<span>Have ready: {{ $step->needs }}</span>@endif
+                        @if ($step->needs_approval)<span class="ix-chip ix-chip--info">Approval by the owner or an administrator</span>@endif
+                    </p>
+
+                    @if ($step->isDone())
+                        <p class="ix-procdone">Done by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->note). Note: {{ $step->note }}@endif</p>
+                        @if ($canTick)
+                            <form method="POST" action="{{ route('business.processes.step.reopen', [$team, $run, $step]) }}">
+                                @csrf
+                                <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Reopen this step</button>
+                            </form>
+                        @endif
+                    @elseif ($canTick)
+                        <form method="POST" action="{{ route('business.processes.step.done', [$team, $run, $step]) }}" class="ix-procdo">
+                            @csrf
+                            <label class="ix-label" for="note-{{ $step->id }}">Note <span class="ix-hint">(optional)</span></label>
+                            <input class="ix-input" id="note-{{ $step->id }}" name="note" type="text" maxlength="500">
+                            <button type="submit" class="ix-btn ix-btn--primary ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">check</span>{{ $step->needs_approval ? 'Approve and mark done' : 'Mark done' }}</button>
+                        </form>
+                    @elseif ($run->isOpen() && $step->needs_approval)
+                        <p class="ix-hint">Waiting for the owner or an administrator to approve.</p>
+                    @endif
+
+                    @if ($canManage && ! $step->isDone())
+                        <form method="POST" action="{{ route('business.processes.step.assign', [$team, $run, $step]) }}" class="ix-procgive">
+                            @csrf
+                            <label class="ix-label" for="give-{{ $step->id }}">Give this step to</label>
+                            <select class="ix-select ix-select--auto" id="give-{{ $step->id }}" name="assignee_id">
+                                <option value="">Nobody</option>
+                                @foreach ($members as $m)
+                                    @if (! $step->needs_approval || $access->approves($m, $team))
+                                        <option value="{{ $m->id }}" @selected((int) $step->assignee_id === (int) $m->id)>{{ $m->name }}</option>
+                                    @endif
+                                @endforeach
+                            </select>
+                            <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Give</button>
+                        </form>
+                    @endif
+                </div>
+            </li>
+        @endforeach
+    </ol>
+
+    @if ($canManage)
+        <form method="POST" action="{{ route('business.processes.run.cancel', [$team, $run]) }}" class="ix-procdanger" data-confirm="Cancel this run? Its steps and history are kept." data-confirm-label="Cancel the run" data-cancel-label="Keep it open">
+            @csrf
+            <button type="submit" class="ix-btn ix-btn--ghost ix-btn--danger ix-btn--sm">Cancel this run</button>
+        </form>
+    @endif
+</x-app-layout>
