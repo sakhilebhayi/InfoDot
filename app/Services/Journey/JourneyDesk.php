@@ -1,0 +1,159 @@
+<?php
+
+namespace App\Services\Journey;
+
+use App\Models\BusinessProcess;
+use App\Models\BusinessProcessVersion;
+use App\Models\JourneyAnswer;
+use App\Models\ProcessRun;
+use App\Models\ProcessRunStep;
+use App\Models\ProcessTemplate;
+use App\Models\Team;
+use App\Models\User;
+use App\Services\Processes\ProcessAccess;
+use App\Services\Processes\ProcessService;
+use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Business journey, Phase C2: the journey on the business desk. For each library process of a level it says where the company stands,
+ * from its setup answers and from its own processes and runs (one process system: the journey keeps no checklist of its own).
+ *
+ * An item's state is one of:
+ * - not_for_us: the company said it does not apply; it is left out of progress.
+ * - in_place: the company said it already has it (or does it informally); it counts as done.
+ * - todo: nothing yet; it can be started from the desk.
+ * - draft: the company's own copy is being written or waits for approval.
+ * - ready: the company's process is approved but has not been run.
+ * - running: a run is open; progress is its steps done (or not needed) out of all.
+ * - done: a run of the company's process has finished.
+ */
+class JourneyDesk
+{
+    public const COUNTED_DONE = ['in_place', 'done'];
+
+    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes) {}
+
+    /**
+     * Everything the desk shows for one company and person.
+     *
+     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, counted: int, can_start: bool}
+     */
+    public function for(Team $team, User $user): array
+    {
+        $current = $this->setup->currentLevel($team);
+        $levels = [];
+        $done = 0;
+        $counted = 0;
+        $items = [];
+        $processes = $this->processes($team);
+        $answers = $this->setup->answers($team);
+
+        foreach ($this->setup->levels($team) as $n => $level) {
+            $levelItems = $this->setup->templates($n)->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)));
+            $levelCounted = $levelItems->where('state', '!=', 'not_for_us')->count();
+            $levelDone = $levelItems->whereIn('state', self::COUNTED_DONE)->count();
+            $levels[$n] = [...$level, 'done' => $levelDone, 'counted' => $levelCounted];
+            $done += $levelDone;
+            $counted += $levelCounted;
+
+            if ($n === $current) {
+                $items = $levelItems->all();
+            }
+        }
+
+        return [
+            'current' => $current,
+            'levels' => $levels,
+            'items' => $items,
+            'next' => $this->nextStep($items, $user),
+            'done' => $done,
+            'counted' => $counted,
+            'can_start' => $this->access->drafts($user, $team),
+        ];
+    }
+
+    /**
+     * Starts a library process from the desk. An owner or administrator's copy is approved at once as version 1 and a run starts; a
+     * manager's copy is sent to the owner for approval. A company that already has a process from this template is sent to it instead.
+     *
+     * @return array{process: BusinessProcess, run: ?ProcessRun, status: string}
+     */
+    public function start(Team $team, User $user, ProcessTemplate $template, ?string $level): array
+    {
+        $existing = $this->processes($team)->get($template->id);
+
+        if ($existing !== null) {
+            return ['process' => $existing, 'run' => null, 'status' => 'You already have this process.'];
+        }
+
+        $process = $this->processes->createFromTemplate($team, $user, $template, $level);
+        $draft = BusinessProcessVersion::draftOf($process) ?? throw new \LogicException('A new process always has a first draft.');
+
+        if (! $this->access->approves($user, $team)) {
+            $this->processes->submit($draft, $user);
+
+            return ['process' => $process, 'run' => null, 'status' => 'Your copy is saved and sent to the owner for approval. You can change it until it is approved.'];
+        }
+
+        $process = $this->processes->approve($draft, $user);
+
+        try {
+            $run = $this->processes->startRun($process, $user, null, []);
+        } catch (ValidationException) {
+            // A step that must be given to one person (onboarding, for example): the run is started from the process page.
+            return ['process' => $process, 'run' => null, 'status' => 'The process is approved. Start it from here and choose who does each step.'];
+        }
+
+        return ['process' => $process, 'run' => $run, 'status' => 'Started. Work through the steps here or on the desk.'];
+    }
+
+    /** @return Collection<int, BusinessProcess> the company's processes copied from library templates, by template id (not retired) */
+    private function processes(Team $team): Collection
+    {
+        return BusinessProcess::where('team_id', $team->id)->whereNotNull('source_template_id')->where('status', '!=', BusinessProcess::RETIRED)
+            ->with(['draft:id,process_id,submitted_at', 'runs' => fn ($q) => $q->where('status', '!=', ProcessRun::CANCELLED)->latest('id')->with('steps')])
+            ->oldest('id')->get()->unique('source_template_id')->keyBy('source_template_id');
+    }
+
+    /** @return array<string, mixed> */
+    private function item(ProcessTemplate $template, ?JourneyAnswer $answer, ?BusinessProcess $process): array
+    {
+        $item = ['template' => $template, 'answer' => $answer, 'process' => $process, 'run' => null, 'steps_done' => 0, 'steps_total' => 0];
+        $runs = $process === null ? collect() : $process->runs;
+        $open = $runs->firstWhere('status', ProcessRun::OPEN);
+
+        $item['state'] = match (true) {
+            $runs->contains('status', ProcessRun::DONE) => 'done',
+            $open !== null => 'running',
+            $process !== null && $process->isApproved() => 'ready',
+            $process !== null => 'draft',
+            $answer?->answer === JourneyAnswer::NOT_FOR_US => 'not_for_us',
+            in_array($answer?->answer, [JourneyAnswer::IN_PLACE, JourneyAnswer::INFORMAL], true) => 'in_place',
+            default => 'todo',
+        };
+
+        if ($open !== null) {
+            $item['run'] = $open;
+            $item['steps_total'] = $open->steps->count();
+            $item['steps_done'] = $open->steps->whereNotNull('done_at')->count();
+        }
+
+        return $item;
+    }
+
+    /**
+     * The one step the desk puts first: in the current level's open runs, the first step not done, preferring one given to this person and
+     * then one nobody holds.
+     *
+     * @param  list<array<string, mixed>>  $items
+     */
+    private function nextStep(array $items, User $user): ?ProcessRunStep
+    {
+        $open = collect($items)->where('state', 'running')->flatMap(function (array $item) {
+            return $item['run']->steps->whereNull('done_at')->sortBy('position')->map(fn (ProcessRunStep $s) => $s->setRelation('run', $item['run']->setRelation('process', $item['process'])));
+        });
+
+        return $open->firstWhere('assignee_id', $user->id) ?? $open->firstWhere('assignee_id', null) ?? $open->first();
+    }
+}

@@ -27,7 +27,14 @@
             <p class="ix-alert" role="status">{{ session('getting-started-status') }}</p>
         @endif
 
-        <x-journey.panel :journey="$journey" />
+        @if ($desk && session('status'))
+            <p class="ix-alert" role="status">{{ session('status') }}</p>
+        @endif
+        @if ($desk)
+            <x-journey.desk :desk="$desk" :team="$team" />
+        @else
+            <x-journey.panel :journey="$journey" />
+        @endif
 
         {{-- R-62 phase 6: the company first. What it has, what it is missing, and where to go next. --}}
         <section class="ix-panel" aria-labelledby="co-h" data-company-summary data-ix-reveal>

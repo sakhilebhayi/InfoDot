@@ -7,7 +7,10 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\Journey;
+use App\Services\Journey\JourneyDesk;
+use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Platforms\CompanyCatalogue;
+use App\Services\Processes\ProcessAccess;
 use App\Support\GettingStarted;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -34,9 +37,25 @@ class HomeController extends Controller
             'memberCount' => $team ? $team->allUsers()->count() : 1,
             'role' => $team ? ($user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name) : null,
             'journey' => Journey::for($user),
+            'desk' => $this->desk($user, $team instanceof Team ? $team : null),
             'gettingStarted' => GettingStarted::stepsToShow($user),
             'company' => $this->companySummary($user, $team instanceof Team ? $team : null),
         ]);
+    }
+
+    /**
+     * Business journey, Phase C2: the journey for the company in view, while the journey desk switch is on. Null otherwise (and for a
+     * personal workspace), when Home keeps the earlier journey panel.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function desk(User $user, ?Team $team): ?array
+    {
+        if ($team === null || $team->personal_team || ! app(JourneyDeskFeature::class)->available() || ! app(ProcessAccess::class)->isMember($user, $team)) {
+            return null;
+        }
+
+        return app(JourneyDesk::class)->for($team, $user);
     }
 
     /** Puts the "Getting started" block away for good. The steps themselves are never stored, only this choice. */

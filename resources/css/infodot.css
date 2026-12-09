@@ -14651,3 +14651,38 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (prefers-reduced-motion: reduce) {
     .ix-jset__name, .ix-jset__opt span { transition: none; }
 }
+
+/* Business journey, Phase C2: the journey on the desk. A header with the level plate, the step up next under a top rule, a ledger of the
+   level's processes with their state on the right, and the six levels as a quiet index at the foot. */
+.ix-jdesk__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px; margin-bottom: 12px; }
+.ix-jdesk__head .ix-hint { margin: 4px 0 0; }
+.ix-jdesk .ix-h2 { margin: 0; font-size: var(--dot-text-h2-size); font-weight: 700; line-height: 1.2; }
+.ix-jdesk .ix-h3 { font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-jdesk__next { margin: 20px 0 8px; padding-top: 14px; border-top: 2px solid var(--area, var(--ix-text)); }
+.ix-jdesk__next .ix-h3 { margin: 0; overflow-wrap: break-word; }
+.ix-jdesk__next .ix-hint { margin: 4px 0 12px; }
+.ix-jdesk__list { display: grid; margin: 20px 0 12px; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jdesk__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-jdesk__what { display: grid; gap: 2px; min-width: 0; }
+.ix-jdesk__name { color: var(--ix-text); font-weight: 700; text-decoration: none; overflow-wrap: break-word; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-jdesk__name:hover { color: var(--ix-signal-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-jdesk__area, .ix-jdesk__count { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.ix-jdesk__count { white-space: nowrap; }
+.ix-jdesk__state { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.ix-jdesk__state form { margin: 0; }
+.ix-jdesk__aside { margin: 0 0 16px; color: var(--ix-text-2); }
+.ix-jdesk__aside summary { cursor: pointer; font-weight: 600; }
+.ix-jdesk__aside ul { margin: 8px 0 0; padding-left: 1.2em; }
+.ix-jdesk__levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 32px; margin: 8px 0 12px; padding: 12px 0 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jdesk__levels li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; }
+.ix-jdesk__levels a { color: var(--ix-text-2); text-decoration: none; }
+.ix-jdesk__levels a:hover { color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-jdesk__levels li[aria-current='step'] a { color: var(--ix-text); font-weight: 700; }
+.ix-jdesk__lvl { display: inline-block; min-width: 1.4em; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+    .ix-jdesk__row { grid-template-columns: minmax(0, 1fr); }
+    .ix-jdesk__state { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ix-jdesk__name { transition: none; }
+}
