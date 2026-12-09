@@ -3,7 +3,7 @@
 namespace Tests\Feature\Processes;
 
 /**
- * Business journey, Phase B, batch B3: the last seven Start templates (rules, policies and money basics), held to the batch B1 checks.
+ * Business journey, Phase B, batch B3: seven Start templates (rules, policies and money basics), held to the batch B1 checks.
  */
 class ProcessTemplateBatchFourTest extends ProcessTemplateBatchTwoTest
 {

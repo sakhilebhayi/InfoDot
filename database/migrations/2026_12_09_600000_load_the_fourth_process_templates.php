@@ -4,7 +4,7 @@ use App\Support\Processes\TemplateDrafts;
 use Illuminate\Database\Migrations\Migration;
 
 /**
- * Business journey, Phase B, batch B3: the last seven Start templates (rules, policies and money basics), written in the full Phase A shape. They
+ * Business journey, Phase B, batch B3: seven Start templates (rules, policies and money basics), written in the full Phase A shape. They
  * arrive in the review queue and are not published here: a moderator reads and publishes each one. A template that already exists is
  * never touched.
  */
