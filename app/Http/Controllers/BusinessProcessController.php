@@ -12,6 +12,7 @@ use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessFormStarts;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
+use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Http\RedirectResponse;
@@ -335,6 +336,7 @@ class BusinessProcessController extends Controller
             'steps.*.due_days' => ['nullable', 'integer', 'min:0', 'max:365'],
             'steps.*.approval' => ['nullable', 'boolean'],
             'steps.*.tool' => ['nullable', Rule::in(StepWork::choiceKeys())],
+            'steps.*.action' => ['nullable', Rule::in(array_keys(PlatformActions::ACTIONS))],
         ], [
             'steps.required' => 'Add at least one step.',
             'steps.*.title.required' => 'Every step needs a title.',

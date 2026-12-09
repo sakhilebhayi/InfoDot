@@ -34,6 +34,9 @@
                             <button type="submit" class="ix-btn ix-btn--primary"><span class="material-symbols-rounded" aria-hidden="true">check</span>Mark done</button>
                         </form>
                     @endif
+                    @if ($action = \App\Support\Processes\PlatformActions::link($next->platform_action, auth()->user(), $team))
+                        <a class="ix-btn ix-btn--ghost" href="{{ $action['url'] }}"><span class="material-symbols-rounded" aria-hidden="true">{{ $action['held'] ? 'open_in_new' : 'info' }}</span>{{ $action['text'] }}</a>
+                    @endif
                     <a class="ix-btn ix-btn--ghost" href="{{ route('business.processes.run', [$team, $run]) }}#step-{{ $next->position }}">Open the step</a>
                 </div>
             </div>

@@ -14686,3 +14686,7 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (prefers-reduced-motion: reduce) {
     .ix-jdesk__name { transition: none; }
 }
+
+/* Business journey, Phase C3: a step's link to the Dot platform page where the work is done. */
+.ix-jaction { margin: 10px 0 0; }
+.ix-jaction .ix-btn { max-width: 100%; white-space: normal; text-align: left; }

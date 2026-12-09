@@ -51,6 +51,18 @@
                 <label class="ix-label" for="step-{{ $i }}-needs">What to have ready</label>
                 <input class="ix-input" id="step-{{ $i }}-needs" name="steps[{{ $i }}][needs]" type="text" maxlength="500" value="{{ $s['needs'] ?? '' }}" placeholder="The signed quote">
             </div>
+            @if (($actions = \App\Support\Processes\PlatformActions::choices()) !== [])
+                <div class="ix-field">
+                    <label class="ix-label" for="step-{{ $i }}-action">Opens on a Dot platform</label>
+                    <select class="ix-select" id="step-{{ $i }}-action" name="steps[{{ $i }}][action]" aria-describedby="step-{{ $i }}-action-hint">
+                        <option value="">Nothing to open</option>
+                        @foreach ($actions as $key => $label)
+                            <option value="{{ $key }}" @selected(($s['action'] ?? '') === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    <p class="ix-hint" id="step-{{ $i }}-action-hint">The step shows a link to this page. Opening it does not tick the step.</p>
+                </div>
+            @endif
             @if ($tools !== [])
                 <div class="ix-field">
                     <label class="ix-label" for="step-{{ $i }}-tool">Where it is done</label>

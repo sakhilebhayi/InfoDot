@@ -46,6 +46,11 @@
                         @if ($step->needs_approval)<span class="ix-chip ix-chip--info">Approval by the owner or an administrator</span>@endif
                     </p>
 
+                    {{-- Phase C3, behind the journey desk switch: the Dot platform page this step opens. Opening it never ticks the step. --}}
+                    @if ($journeyDesk && $run->isOpen() && ! $step->isDone() && ($action = \App\Support\Processes\PlatformActions::link($step->platform_action, $me, $team)))
+                        <p class="ix-jaction"><a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ $action['url'] }}"><span class="material-symbols-rounded" aria-hidden="true">{{ $action['held'] ? 'open_in_new' : 'info' }}</span>{{ $action['text'] }}</a></p>
+                    @endif
+
                     @if ($step->platform && ! $step->isDone())
                         @if ($sending)
                             <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Sending to {{ $where }}</span>@if ($step->platform_note)<span>{{ $step->platform_note }}</span>@endif</p>
