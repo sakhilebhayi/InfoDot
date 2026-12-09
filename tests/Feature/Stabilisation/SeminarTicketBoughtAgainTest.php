@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /**
@@ -24,13 +25,14 @@ use Tests\TestCase;
  */
 class SeminarTicketBoughtAgainTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, SellsInLiveMode;
 
     private string $secret;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Cache::flush();
         $this->secret = Str::random(32);
         config(['seminars.paid.agreement_approved' => true, 'seminars.paid.enabled' => true, 'seminars.paid.callback_secret' => $this->secret,

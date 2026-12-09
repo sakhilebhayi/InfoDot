@@ -28,18 +28,20 @@ use Sentry\SentrySdk;
 use Sentry\Transport\Result;
 use Sentry\Transport\TransportInterface;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\Feature\Knowledge\Concerns\MakesCommunity;
 use Tests\TestCase;
 
 /** Regression tests for the money-path and tenant-boundary findings of the 2026-10-30 enterprise audit. */
 class MoneyAndTenantFixesTest extends TestCase
 {
-    use MakesCommunity;
+    use MakesCommunity, SellsInLiveMode;
     use RefreshDatabase;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Cache::flush();
         config(['licensing.finance.url' => 'https://finance.test', 'licensing.finance.secret' => 'platform-secret', 'seminars.paid.enabled' => true, 'seminars.paid.agreement_approved' => true, 'seminars.paid.callback_secret' => 'cb']);
         Http::fake(['finance.test/api/seminar-tickets' => Http::response(['reference' => 'r1', 'authorization_url' => 'https://checkout.paystack.com/abc', 'status' => 'pending'], 201), 'finance.test/*' => Http::response(['status' => 'ok'])]);
