@@ -42,6 +42,8 @@ final class TemplateDrafts
                 'level' => ProcessShape::level($s['level'] ?? null),
             ], $t['steps']);
             $steps = self::withLevels($steps, $shape['levels'] ?? []);
+            // Phase C3: the Dot platform page a step opens, from the actions file.
+            $steps = PlatformActions::applyLibrary($slug, $steps);
 
             $added += DB::table('process_templates')->insertOrIgnore([
                 'slug' => $slug, 'title' => $t['title'], 'function' => $t['function'], 'maturity' => $t['maturity'], 'summary' => $t['summary'],
