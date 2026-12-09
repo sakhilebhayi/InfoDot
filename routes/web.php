@@ -362,6 +362,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
         Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
         Route::post('/runs/{run}/steps/{step}/reopen', [ProcessRunController::class, 'reopen'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.reopen');
+        Route::post('/runs/{run}/steps/{step}/not-applicable', [ProcessRunController::class, 'notApplicable'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.not-applicable');
+        Route::post('/runs/{run}/steps/{step}/sign-off', [ProcessRunController::class, 'askSignOff'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.sign-off');
         Route::post('/runs/{run}/steps/{step}/assign', [ProcessRunController::class, 'assign'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.assign');
         Route::get('/{process}', [BusinessProcessController::class, 'show'])->name('.show');
         Route::get('/{process}/versions/{number}', [BusinessProcessController::class, 'version'])->whereNumber('number')->name('.version');
