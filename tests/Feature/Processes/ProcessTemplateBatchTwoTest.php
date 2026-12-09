@@ -18,8 +18,11 @@ class ProcessTemplateBatchTwoTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** The batch file prefix under database/processes. */
+    protected const BATCH = 'templates_batch2_';
+
     /** The ten titles approved in docs/programme/business-journey/CATALOGUE.md, numbers 1 to 10. */
-    private const SLUGS = [
+    protected const SLUGS = [
         'testing-a-business-idea',
         'researching-customers-and-the-market',
         'researching-competitors',
@@ -43,7 +46,7 @@ class ProcessTemplateBatchTwoTest extends TestCase
     private function load(): int
     {
         $added = 0;
-        foreach ((array) glob(database_path('processes/templates_batch2_*.php')) as $path) {
+        foreach ((array) glob(database_path('processes/'.static::BATCH.'*.php')) as $path) {
             $added += TemplateDrafts::load((string) $path);
         }
 
@@ -52,9 +55,9 @@ class ProcessTemplateBatchTwoTest extends TestCase
 
     public function test_the_batch_loads_the_approved_titles_into_the_review_queue_once(): void
     {
-        $this->assertSame(10, $this->load());
-        $this->assertEqualsCanonicalizing(self::SLUGS, ProcessTemplate::pluck('slug')->all());
-        $this->assertSame(10, ProcessTemplate::where('status', ProcessTemplate::IN_REVIEW)->where('drafted_by_user_id', $this->library->id)->count());
+        $this->assertSame(count(static::SLUGS), $this->load());
+        $this->assertEqualsCanonicalizing(static::SLUGS, ProcessTemplate::pluck('slug')->all());
+        $this->assertSame(count(static::SLUGS), ProcessTemplate::where('status', ProcessTemplate::IN_REVIEW)->where('drafted_by_user_id', $this->library->id)->count());
         $this->assertSame(0, ProcessTemplate::where('status', 'published')->count());
 
         $this->assertSame(0, $this->load());
@@ -129,7 +132,7 @@ class ProcessTemplateBatchTwoTest extends TestCase
 
             foreach (ProcessShape::levelKeys() as $level) {
                 $this->actingAs($owner)->get(route('business.processes.template', [$team, $t->fresh(), 'level' => $level]))
-                    ->assertOk()->assertSee($t->title, false)->assertSee($t->steps[0]['title'], false);
+                    ->assertOk()->assertSee($t->title)->assertSee($t->steps[0]['title']);
             }
         }
     }
