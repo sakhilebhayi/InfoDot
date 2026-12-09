@@ -9,7 +9,17 @@
 
     @foreach ($groups as $heading => $rows)
         <section class="ix-panel ix-panel--clip ix-vgap" aria-labelledby="tr-{{ $loop->index }}">
-            <div class="ix-panel__body"><h2 class="ix-h2" id="tr-{{ $loop->index }}">{{ $heading }} ({{ $rows->count() }})</h2></div>
+            <div class="ix-panel__body">
+                <h2 class="ix-h2" id="tr-{{ $loop->index }}">{{ $heading }} ({{ $rows->count() }})</h2>
+                @if ($loop->first && $rows->isNotEmpty())
+                    <form method="post" action="{{ route('process-templates.review.publish-all') }}" class="ix-vgap"
+                        data-confirm="Publish all {{ $rows->count() }} waiting templates? Every business will see them. Templates you drafted, or without a source address, stay here." data-confirm-label="Publish all">
+                        @csrf
+                        @foreach ($rows as $t)<input type="hidden" name="ids[]" value="{{ $t->id }}">@endforeach
+                        <div class="ix-actions"><button class="ix-btn ix-btn--primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">done_all</span>Publish all {{ $rows->count() }} waiting</button></div>
+                    </form>
+                @endif
+            </div>
             @if ($rows->isNotEmpty())
                 <div class="ix-tablewrap">
                     <table class="ix-table">

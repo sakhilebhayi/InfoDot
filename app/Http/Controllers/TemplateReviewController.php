@@ -105,6 +105,23 @@ class TemplateReviewController extends Controller
         return redirect()->route('process-templates.review')->with('status', '“'.$template->title.'” is published.');
     }
 
+    public function publishAll(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'ids' => ['required', 'array', 'min:1', 'max:500'],
+            'ids.*' => ['integer'],
+            'note' => ['nullable', 'string', 'max:1000'],
+        ]);
+        $result = $this->review->publishAll($this->reviewer($request), array_map('intval', $data['ids']), $data['note'] ?? null);
+
+        $status = $result['published'] === 1 ? '1 template is published.' : $result['published'].' templates are published.';
+        if ($result['left'] !== []) {
+            $status .= ' Left in review, because you drafted them or they have no source address: '.implode(', ', $result['left']).'.';
+        }
+
+        return redirect()->route('process-templates.review')->with('status', $status);
+    }
+
     public function withdraw(Request $request, ProcessTemplate $template): RedirectResponse
     {
         $data = $request->validate(['note' => ['required', 'string', 'min:5', 'max:1000']]);
