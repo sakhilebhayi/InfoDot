@@ -14698,3 +14698,9 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-jstuck p { margin: 0 0 8px; max-width: 72ch; }
 .ix-jasked { margin: 8px 0 0; padding-left: 1.2em; font-size: var(--dot-text-body-sm-size); }
 .ix-jasked li + li { margin-top: 4px; }
+
+/* Business journey, Phase C5: "Your next steps", at most five, above the journey's progress. */
+.ix-jnext { margin: 4px 0 20px; }
+.ix-jnext .ix-h3 { margin: 0 0 8px; }
+.ix-jnext__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jnext__list li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--ix-rule); min-width: 0; }

@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Journey\Journey;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Journey\NextSteps;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Support\GettingStarted;
@@ -55,7 +56,11 @@ class HomeController extends Controller
             return null;
         }
 
-        return app(JourneyDesk::class)->for($team, $user);
+        $desk = app(JourneyDesk::class)->for($team, $user);
+        // Phase C5: at most five next steps, from approvals, steps given to the person and the journey.
+        $desk['next_steps'] = app(NextSteps::class)->for($team, $user, $desk);
+
+        return $desk;
     }
 
     /** Puts the "Getting started" block away for good. The steps themselves are never stored, only this choice. */

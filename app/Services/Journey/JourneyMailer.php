@@ -7,6 +7,7 @@ use App\Models\EmailSuppression;
 use App\Models\JourneyEmail;
 use App\Models\SavedSolution;
 use App\Models\User;
+use App\Support\GettingStarted;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
@@ -150,7 +151,7 @@ class JourneyMailer
     /** @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null */
     private function stalled(User $user, array $journey, CarbonInterface $now, int $idleDays): ?array
     {
-        $next = $journey['next'];
+        $next = $this->deskNext($user) ?? $journey['next'];
         $active = $user->last_active_at;
 
         if ($next === null || $active === null || $user->email_verified_at === null) {
@@ -173,6 +174,31 @@ class JourneyMailer
             'url' => $next['url'],
             'extra' => [],
         ];
+    }
+
+    /**
+     * Phase C5: while the journey desk is open, the stalled reminder names the business journey's next move (the step up next, or the
+     * first process of the current level not yet started) and opens the desk, instead of the earlier journey's stage.
+     *
+     * @return array{stage: string, title: string, why: string, action: string, url: string}|null
+     */
+    private function deskNext(User $user): ?array
+    {
+        $business = GettingStarted::managedBusiness($user);
+
+        if ($business === null || ! app(JourneyDeskFeature::class)->available()) {
+            return null;
+        }
+
+        $desk = app(JourneyDesk::class)->for($business, $user);
+        $step = $desk['next'];
+        $todo = collect($desk['items'])->firstWhere('state', 'todo');
+
+        return match (true) {
+            $step !== null => ['stage' => 'desk_step_'.$step->id, 'title' => $step->title.' ('.$step->run->process->name.')', 'why' => 'It is the next step in your business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
+            $todo !== null => ['stage' => 'desk_start_'.$todo['template']->slug, 'title' => 'start '.$todo['template']->title, 'why' => 'It is the next process at your level of the business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
+            default => null,
+        };
     }
 
     /**

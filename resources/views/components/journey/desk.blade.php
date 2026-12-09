@@ -20,6 +20,20 @@
             <p class="ix-proctally"><b>{{ $desk['current'] }}</b> {{ $level['name'] }}</p>
         </div>
 
+        @if (! empty($desk['next_steps']))
+            <section class="ix-jnext" aria-labelledby="jnext-h">
+                <h3 class="ix-h3" id="jnext-h">Your next steps</h3>
+                <ol class="ix-jnext__list">
+                    @foreach ($desk['next_steps'] as $item)
+                        <li data-next-kind="{{ $item['kind'] }}">
+                            <a class="ix-jdesk__name" href="{{ $item['url'] }}">{{ $item['title'] }}</a>
+                            <span class="ix-jdesk__area">{{ $item['why'] }}</span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+        @endif
+
         <x-progress.bar label="This level" :value="$level['done']" :max="max(1, $level['counted'])" :value-text="$level['done'].' of '.$level['counted'].' processes in place'" size="sm" />
 
         @if ($next)
