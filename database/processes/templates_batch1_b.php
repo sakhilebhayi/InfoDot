@@ -251,7 +251,7 @@ return [
             ],
             [
                 'title' => 'Give the outcome in writing and finish the paperwork',
-                'instructions' => 'Give the decision in writing with short reasons and, if you have an internal appeal, explain how to use it. If you dismiss, give written notice under BCEA section 37: at least one week if employed four weeks or less, two weeks if employed more than four weeks and up to a year, and four weeks if employed a year or more, unless the conduct is of a kind the law allows you to dismiss for without notice. Explain the notice if the employee cannot understand it. Pay all remuneration due within seven days of termination, including unused leave pay, and issue a certificate of service.',
+                'instructions' => 'Give the decision in writing with short reasons and, if you have an internal appeal, explain how to use it. If you dismiss, give written notice under BCEA section 37: at least one week if employed six months or less, two weeks if employed more than six months and up to a year, and four weeks if employed a year or more (or a farm or domestic worker employed more than six months), unless the conduct is of a kind the law allows you to dismiss for without notice. Explain the notice if the employee cannot understand it. Pay all remuneration due within seven days of termination, including unused leave pay, and issue a certificate of service.',
                 'needs' => 'The signed decision, the final pay calculation and leave balance.',
                 'role' => 'admin',
                 'due_days' => 9,
