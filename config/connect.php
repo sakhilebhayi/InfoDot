@@ -72,6 +72,8 @@ return [
             'tasks' => ['work.create', 'work.read'],
             // An approved process version saved as the business's procedure document, in the approver's name.
             'files' => ['documents.write'],
+            // A step done in Dot.HR starts an onboarding or offboarding checklist for the person the step is given to.
+            'hr' => ['work.create', 'work.read'],
         ],
     ],
 
@@ -120,6 +122,15 @@ return [
     'work_platforms' => array_values(array_filter(array_map('trim', explode(',', (string) env('CONNECT_WORK_PLATFORMS', ''))))),
     'work_labels' => [
         'tasks' => 'Dot.Tasks',
+        'hr' => 'Dot.HR',
+    ],
+
+    /*
+    | A platform that makes more than one sort of record for a step lists them here (work contract 0.4.1), and every step
+    | sent to it says which. A platform not listed makes one sort: a task.
+    */
+    'work_kinds' => [
+        'hr' => ['onboarding', 'offboarding'],
     ],
 
     /*

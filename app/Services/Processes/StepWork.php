@@ -74,6 +74,92 @@ class StepWork
     }
 
     /**
+     * The sorts of record a platform makes for a step, when it makes more than one (Dot.HR: onboarding, offboarding).
+     *
+     * @return list<string>
+     */
+    public static function kinds(?string $platform): array
+    {
+        return $platform === null ? [] : array_values(array_map('strval', (array) config("connect.work_kinds.$platform", [])));
+    }
+
+    /** What a step becomes on the platform, in words: "a task", "an onboarding checklist". */
+    public static function record(?string $kind): string
+    {
+        return $kind === null ? 'a task' : (preg_match('/^[aeiou]/', $kind) === 1 ? 'an ' : 'a ').$kind.' checklist';
+    }
+
+    /** The one word for it: "task" or "checklist". */
+    public static function noun(?string $kind): string
+    {
+        return $kind === null ? 'task' : 'checklist';
+    }
+
+    /**
+     * Each way a step can be done on these platforms, as the editor offers it: "tasks", or "hr:onboarding" for a
+     * platform with kinds.
+     *
+     * @param  array<string, string>  $platforms  key => label
+     * @return array<string, string> choice => words
+     */
+    public static function choices(array $platforms): array
+    {
+        $choices = [];
+
+        foreach ($platforms as $key => $label) {
+            $kinds = self::kinds($key);
+
+            foreach ($kinds === [] ? [null] : $kinds as $kind) {
+                $choices[$kind === null ? $key : "$key:$kind"] = 'As '.self::record($kind).' in '.$label;
+            }
+        }
+
+        return $choices;
+    }
+
+    /**
+     * Every choice a draft may store, switched on or not.
+     *
+     * @return list<string>
+     */
+    public static function choiceKeys(): array
+    {
+        return array_keys(self::choices((array) config('connect.work_labels', [])));
+    }
+
+    /**
+     * Read a choice back into platform and kind; null when it names no platform, or a platform with kinds without one.
+     *
+     * @return array{0: string, 1: string|null}|null
+     */
+    public static function parseChoice(mixed $choice): ?array
+    {
+        if (! is_string($choice) || ! in_array($choice, self::choiceKeys(), true)) {
+            return null;
+        }
+
+        [$platform, $kind] = array_pad(explode(':', $choice, 2), 2, null);
+
+        return [$platform, $kind];
+    }
+
+    /**
+     * The editor's value for a step as stored (tool and tool_kind) or as typed back after a failed save ("hr:onboarding").
+     *
+     * @param  array<string, mixed>  $step
+     */
+    public static function choiceOf(array $step): string
+    {
+        $tool = (string) ($step['tool'] ?? '');
+
+        if ($tool === '' || str_contains($tool, ':')) {
+            return $tool;
+        }
+
+        return isset($step['tool_kind']) && $step['tool_kind'] !== '' ? $tool.':'.$step['tool_kind'] : $tool;
+    }
+
+    /**
      * The platforms a step in this business can be done on: switched on, and held by the business.
      *
      * @return array<string, string> key => label
@@ -370,6 +456,7 @@ class StepWork
             'checklist' => $step->needs !== null ? ['Have ready: '.Str::limit($step->needs, 240, '')] : [],
             'link' => route('business.processes.run', [$team, $run]).'#step-'.$step->position,
             'context' => Str::limit($run->process->name.' (step '.$step->position.')', 255, ''),
+            'kind' => $step->platform_kind,
         ], fn ($value) => $value !== null && $value !== []);
     }
 
@@ -381,6 +468,9 @@ class StepWork
             'not_allowed' => "{$name} did not make the record: the person who started this run is not allowed to add work there. Mark this step here when it is done.",
             'company_not_here' => "This business is not set up in {$name} yet, so no record was made. Mark this step here when it is done.",
             'assignee_not_in_company' => "The person this step is given to is not in this business in {$name}, so no record was made. Mark this step here when it is done.",
+            'assignee_needed' => "{$name} needs this step given to the person joining or leaving, so no checklist was started. Mark this step here when it is done.",
+            'not_on_record' => "The person this step is given to has no current employee record in {$name}, so no checklist was started. Add them there first next time, and mark this step here when it is done.",
+            'kind_unknown' => "{$name} could not tell which checklist to start, so nothing was made. Mark this step here when it is done.",
             default => "{$name} did not make the record. Mark this step here when it is done.",
         };
     }

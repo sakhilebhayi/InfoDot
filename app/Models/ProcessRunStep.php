@@ -23,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $done_at
  * @property string|null $note
  * @property string|null $platform
+ * @property string|null $platform_kind
  * @property string|null $platform_ref
  * @property string|null $platform_status
  * @property-read ProcessRun $run
