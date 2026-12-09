@@ -16,12 +16,21 @@ use App\Support\Knowledge\Signature;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Tests\Concerns\SellsInLiveMode;
 
 /**
  * R-53 phase 4: the scheduled jobs. Every job here is run twice on purpose: the second run must change and send nothing.
  */
 class LicenceLifecycleJobsTest extends LicenceTestCase
 {
+    use SellsInLiveMode;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->goLive();
+    }
+
     private function remind(): array
     {
         return app(LicenceReminders::class)->run();
@@ -287,11 +296,13 @@ class LicenceLifecycleJobsTest extends LicenceTestCase
 
     // ---------------------------------------------------------------- reconcile read for Finance
 
-    private function signedGet(string $url, ?string $key = null, ?int $ts = null)
+    /** Signed the way Finance signs a read of one company: over the method and path, so it cannot be pointed at another company. */
+    private function signedGet(string $url, ?string $key = null, ?int $ts = null, ?string $signedPath = null)
     {
         $ts ??= time();
+        $headers = Signature::readHeaders($key ?? $this->secret, 'GET', $signedPath ?? $url, '', $ts);
 
-        return $this->call('GET', $url, [], [], [], ['HTTP_X_INFODOT_TIMESTAMP' => (string) $ts, 'HTTP_X_INFODOT_SIGNATURE' => Signature::sign($key ?? $this->secret, $ts, '')]);
+        return $this->call('GET', $url, [], [], [], ['HTTP_X_INFODOT_TIMESTAMP' => $headers[Signature::TIMESTAMP_HEADER], 'HTTP_X_INFODOT_SIGNATURE' => $headers[Signature::SIGNATURE_HEADER]]);
     }
 
     public function test_the_reconcile_read_answers_the_shape_finance_expects_for_one_company(): void
@@ -317,6 +328,11 @@ class LicenceLifecycleJobsTest extends LicenceTestCase
         $this->getJson('/api/licences/reconcile/'.$a->uuid)->assertStatus(401);
         $this->signedGet('/api/licences/reconcile/'.$a->uuid, 'wrong-secret')->assertStatus(401);
         $this->signedGet('/api/licences/reconcile/'.$a->uuid, null, time() - 3600)->assertStatus(401);
+        // A signature made for one company's address is refused at another's, and a body-only signature (the old scheme) is refused.
+        $b = $this->company();
+        $this->signedGet('/api/licences/reconcile/'.$b->uuid, null, null, '/api/licences/reconcile/'.$a->uuid)->assertStatus(401);
+        $ts = time();
+        $this->call('GET', '/api/licences/reconcile/'.$a->uuid, [], [], [], ['HTTP_X_INFODOT_TIMESTAMP' => (string) $ts, 'HTTP_X_INFODOT_SIGNATURE' => Signature::sign($this->secret, $ts, '')])->assertStatus(401);
         $this->signedGet('/api/licences/reconcile/'.(string) Str::uuid())->assertStatus(404);
         $this->signedGet('/api/licences/reconcile/not-a-uuid')->assertStatus(404);
         config(['platform_subscriptions.confirmation_secret' => null]);

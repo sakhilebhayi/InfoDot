@@ -14,6 +14,7 @@ use App\Models\SeminarTicketEvent;
 use App\Models\SeminarTicketSale;
 use App\Models\User;
 use App\Models\UserNotice;
+use App\Services\Commercial\CommercialMode;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Earn\SellWhatYouKnow;
 use App\Services\Knowledge\InAppNotices;
@@ -646,6 +647,11 @@ class SeminarService
     {
         // The narrow switch: stops NEW ticket sales while refunds, Finance's callbacks and tickets already paid carry on. (SEMINARS_PAID_ENABLED=false
         // stops all of those too, which strands payments already in flight.)
+        // Commercial readiness C2: no ticket is sold until an administrator puts InfoDot in live mode.
+        if (! app(CommercialMode::class)->isLive()) {
+            throw ValidationException::withMessages(['seminar' => 'Paid tickets are not on sale yet. Nothing has been charged.']);
+        }
+
         if (! config('seminars.paid.checkout_enabled', true)) {
             throw ValidationException::withMessages(['seminar' => 'Ticket sales are paused for a short while. Please try again later. Tickets already bought are not affected.']);
         }

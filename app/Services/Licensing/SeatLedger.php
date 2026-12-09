@@ -8,6 +8,7 @@ use App\Models\TeamInvitation;
 use App\Models\TeamLicence;
 use App\Models\TeamLicenceEvent;
 use App\Models\User;
+use App\Services\Commercial\CommercialMode;
 use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -89,7 +90,7 @@ class SeatLedger
             'grandfathered' => $licence->isGrandfathered(),
             'grandfathered_until' => $licence->grandfathered_until,
             'price' => $price,
-            'can_buy' => (bool) config('licensing.finance_connected', false),
+            'can_buy' => (bool) config('licensing.finance_connected', false) && app(CommercialMode::class)->isLive(),
         ];
     }
 

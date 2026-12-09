@@ -5,6 +5,7 @@ namespace App\Services\Licensing;
 use App\Models\LicenceBatch;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Commercial\CommercialMode;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
@@ -69,6 +70,10 @@ class LicenceBatches
 
         if (! $this->finance->configured()) {
             throw new LicenceRefused('Paid licences cannot be bought just now: payments are not connected yet. Nothing has been charged.');
+        }
+
+        if (! app(CommercialMode::class)->isLive()) {
+            throw new LicenceRefused('Paid licences are not on sale yet. Nothing has been charged, and the free places stay as they are.');
         }
 
         $quote = $this->pricing->quote($team, $quantity, $interval);   // refuses with no price, or above the online limit
