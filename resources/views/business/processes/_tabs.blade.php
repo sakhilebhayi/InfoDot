@@ -3,4 +3,7 @@
     <a class="ix-pill" href="{{ route('business.processes', $team) }}" @if ($here === 'all') aria-current="page" @endif>Processes</a>
     <a class="ix-pill" href="{{ route('business.processes.mine', $team) }}" @if ($here === 'mine') aria-current="page" @endif>My steps</a>
     <a class="ix-pill" href="{{ route('business.processes.templates', $team) }}" @if ($here === 'templates') aria-current="page" @endif>Templates</a>
+    @if (app(\App\Services\Journey\JourneyDeskFeature::class)->available())
+        <a class="ix-pill" href="{{ route('business.journey.setup', $team) }}">Where we stand</a>
+    @endif
 </nav>

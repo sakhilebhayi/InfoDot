@@ -47,6 +47,7 @@ use App\Http\Controllers\HelpController;
 use App\Http\Controllers\HomepageEventController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JoinLinkController;
+use App\Http\Controllers\JourneySetupController;
 use App\Http\Controllers\Knowledge\PickerController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\LibraryEntryController;
@@ -347,6 +348,14 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/business/{team:uuid}/save', [BusinessCollectionController::class, 'save'])->middleware('throttle:60,1,collections.save')->name('business.save');
     Route::post('/business/{team:uuid}/feature', [BusinessFeatureController::class, 'request'])->middleware('throttle:5,60,business.feature')->name('business.feature');
     Route::get('/business/{team:uuid}/insights', [BusinessInsightsController::class, 'show'])->name('business.insights');
+
+    // Business journey, Phase C1: the setup check, behind the journey desk switch.
+    Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(function () {
+        Route::get('/setup', [JourneySetupController::class, 'show'])->name('.setup');
+        Route::post('/setup/employs', [JourneySetupController::class, 'employs'])->middleware('throttle:30,1,business.journey.write')->name('.setup.employs');
+        Route::post('/setup/level', [JourneySetupController::class, 'chooseLevel'])->middleware('throttle:30,1,business.journey.write')->name('.setup.level');
+        Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
+    });
 
     // Knowledge to execution, Phase 1: a business's processes, their versions and the runs that follow them.
     Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->group(function () {
