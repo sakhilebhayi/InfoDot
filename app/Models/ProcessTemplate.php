@@ -87,7 +87,7 @@ class ProcessTemplate extends Model
 
     protected function casts(): array
     {
-        return ['steps' => 'array', 'platforms' => 'array', 'indicators' => 'array', 'version' => 'integer', 'review_months' => 'integer', 'reviewed_at' => 'datetime', 'published_at' => 'datetime'];
+        return ['steps' => 'array', 'platforms' => 'array', 'indicators' => 'array', 'version' => 'integer', 'journey_level' => 'integer', 'review_months' => 'integer', 'reviewed_at' => 'datetime', 'published_at' => 'datetime'];
     }
 
     public function getRouteKeyName(): string
@@ -119,6 +119,14 @@ class ProcessTemplate extends Model
     public function stageName(): string
     {
         return ProcessShape::STAGES[$this->stage ?? '']['name'] ?? ProcessShape::STAGES[ProcessShape::STAGE_OF_MATURITY[$this->maturity] ?? 'manage']['name'];
+    }
+
+    /** The journey level's name, or null when the template has none yet. */
+    public function journeyLevelName(): ?string
+    {
+        $level = ProcessShape::journeyLevel($this->journey_level);
+
+        return $level === null ? null : $level.'. '.ProcessShape::JOURNEY_LEVELS[$level]['name'];
     }
 
     /**

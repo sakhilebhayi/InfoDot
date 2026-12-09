@@ -23,7 +23,7 @@ class TemplateReviewController extends Controller
     public function index(Request $request): View
     {
         $this->reviewer($request);
-        $all = ProcessTemplate::orderBy('title')->get(['id', 'slug', 'title', 'function', 'status', 'version', 'reviewed_at']);
+        $all = ProcessTemplate::orderBy('title')->get(['id', 'slug', 'title', 'function', 'journey_level', 'status', 'version', 'reviewed_at']);
 
         return view('business.processes.review', [
             'groups' => [
@@ -56,6 +56,7 @@ class TemplateReviewController extends Controller
             'title' => ['required', 'string', 'max:120'],
             'function' => ['required', Rule::in(array_keys(ProcessTemplate::FUNCTIONS))],
             'stage' => ['required', Rule::in(array_keys(ProcessShape::STAGES))],
+            'journey_level' => ['nullable', 'integer', Rule::in(array_keys(ProcessShape::JOURNEY_LEVELS))],
             'summary' => ['required', 'string', 'max:400'],
             'dot_tools' => ['nullable', 'string', 'max:500'],
             'sources' => ['required', 'string', 'max:4000'],
@@ -91,10 +92,17 @@ class TemplateReviewController extends Controller
             'level' => ProcessShape::level($s['level'] ?? null),
         ], $data['steps']);
 
+        $moved = $this->review->setJourneyLevel($reviewer, $template, ProcessShape::journeyLevel($data['journey_level'] ?? null));
+        unset($data['journey_level']);
         $changed = $this->review->edit($reviewer, $template, $data);
 
-        return redirect()->route('process-templates.review.edit', $template)
-            ->with('status', $changed ? 'Saved as version '.$template->version.'. It is waiting for review.' : 'No changes.');
+        $status = match (true) {
+            $changed => 'Saved as version '.$template->version.'. It is waiting for review.',
+            $moved => 'Moved to level '.$template->journeyLevelName().'.',
+            default => 'No changes.',
+        };
+
+        return redirect()->route('process-templates.review.edit', $template)->with('status', $status);
     }
 
     public function publish(Request $request, ProcessTemplate $template): RedirectResponse

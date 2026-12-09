@@ -26,6 +26,7 @@ final class TemplateDrafts
         $author = User::query()->where('email', (string) config('knowledge.official.email'))->value('id');
         $shapes = self::shapes($file);
         $shaped = Schema::hasColumn('process_templates', 'stage');
+        $levels = Schema::hasColumn('process_templates', 'journey_level') ? ProcessShape::journeyLevelsBySlug() : null;
         $added = 0;
 
         foreach ($templates as $slug => $t) {
@@ -52,6 +53,8 @@ final class TemplateDrafts
                 'created_at' => now(), 'updated_at' => now(),
                 // An older migration loads the first batch before the shape's columns exist; the shape migration then fills them.
                 ...($shaped ? self::sections($t + $shape, (string) $t['maturity']) : []),
+                // Phase C1: the journey level from the template itself or the levels file; a template in neither has none until a moderator sets it.
+                ...($levels !== null ? ['journey_level' => ProcessShape::journeyLevel($t['journey_level'] ?? null) ?? ($levels[$slug] ?? null)] : []),
             ]);
         }
 

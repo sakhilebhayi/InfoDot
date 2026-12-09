@@ -39,6 +39,23 @@ class TemplateReview
         return $changed;
     }
 
+    /**
+     * Moves a template to another journey level. The level only says where the template sits on a business's journey, not what it says, so a
+     * published template stays published.
+     */
+    public function setJourneyLevel(User $reviewer, ProcessTemplate $template, ?int $level): bool
+    {
+        $this->mustReview($reviewer);
+
+        if ($level === null || $level === $template->journey_level) {
+            return false;
+        }
+
+        $template->forceFill(['journey_level' => $level])->save();
+
+        return true;
+    }
+
     public function publish(User $reviewer, ProcessTemplate $template, ?string $note): void
     {
         $this->mustReview($reviewer);
