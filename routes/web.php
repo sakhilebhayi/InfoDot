@@ -47,6 +47,7 @@ use App\Http\Controllers\HelpController;
 use App\Http\Controllers\HomepageEventController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JoinLinkController;
+use App\Http\Controllers\JourneyDeskController;
 use App\Http\Controllers\JourneySetupController;
 use App\Http\Controllers\Knowledge\PickerController;
 use App\Http\Controllers\LibraryController;
@@ -354,6 +355,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::get('/setup', [JourneySetupController::class, 'show'])->name('.setup');
         Route::post('/setup/employs', [JourneySetupController::class, 'employs'])->middleware('throttle:30,1,business.journey.write')->name('.setup.employs');
         Route::post('/setup/level', [JourneySetupController::class, 'chooseLevel'])->middleware('throttle:30,1,business.journey.write')->name('.setup.level');
+        Route::post('/templates/{template}/start', [JourneyDeskController::class, 'start'])->middleware('throttle:10,1,business.processes.write')->name('.start');
         Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
     });
 
