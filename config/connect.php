@@ -76,6 +76,8 @@ return [
             'hr' => ['work.create', 'work.read'],
             // A process started by a form: InfoDot lists the business's forms and switches the start on or off for one form.
             'forms' => ['records.read', 'starts.manage'],
+            // A step done in Dot.Finance asks the person it is given to for an expense claim, a sales invoice or a supplier bill.
+            'finance' => ['work.create', 'work.read'],
         ],
     ],
 
@@ -126,6 +128,7 @@ return [
     'work_labels' => [
         'tasks' => 'Dot.Tasks',
         'hr' => 'Dot.HR',
+        'finance' => 'Dot.Finance',
     ],
 
     /*
@@ -134,6 +137,19 @@ return [
     */
     'work_kinds' => [
         'hr' => ['onboarding', 'offboarding'],
+        'finance' => ['expense_claim', 'invoice', 'bill'],
+    ],
+
+    /*
+    | How each kind of record reads: what the step becomes, the one word for it, and who the step must be given to.
+    | A kind not listed reads as a checklist.
+    */
+    'work_kind_words' => [
+        'onboarding' => ['record' => 'an onboarding checklist', 'noun' => 'checklist', 'who' => 'the person joining'],
+        'offboarding' => ['record' => 'an offboarding checklist', 'noun' => 'checklist', 'who' => 'the person leaving'],
+        'expense_claim' => ['record' => 'an expense claim', 'noun' => 'claim', 'who' => 'the person claiming'],
+        'invoice' => ['record' => 'a sales invoice', 'noun' => 'invoice', 'who' => 'the person who prepares the invoice'],
+        'bill' => ['record' => 'a supplier bill', 'noun' => 'bill', 'who' => 'the person who captures the bill'],
     ],
 
     /*

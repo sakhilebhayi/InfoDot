@@ -83,16 +83,27 @@ class StepWork
         return $platform === null ? [] : array_values(array_map('strval', (array) config("connect.work_kinds.$platform", [])));
     }
 
-    /** What a step becomes on the platform, in words: "a task", "an onboarding checklist". */
+    /** What a step becomes on the platform, in words: "a task", "an onboarding checklist", "an expense claim". */
     public static function record(?string $kind): string
     {
-        return $kind === null ? 'a task' : (preg_match('/^[aeiou]/', $kind) === 1 ? 'an ' : 'a ').$kind.' checklist';
+        if ($kind === null) {
+            return 'a task';
+        }
+
+        return (string) (config("connect.work_kind_words.$kind.record")
+            ?? (preg_match('/^[aeiou]/', $kind) === 1 ? 'an ' : 'a ').str_replace('_', ' ', $kind).' checklist');
     }
 
-    /** The one word for it: "task" or "checklist". */
+    /** The one word for it: "task", "checklist", "claim", "invoice", "bill". */
     public static function noun(?string $kind): string
     {
-        return $kind === null ? 'task' : 'checklist';
+        return $kind === null ? 'task' : (string) config("connect.work_kind_words.$kind.noun", 'checklist');
+    }
+
+    /** Who a step of this kind must be given to: "the person joining", "the person claiming". */
+    public static function who(?string $kind): string
+    {
+        return (string) config("connect.work_kind_words.$kind.who", 'the person this step is about');
     }
 
     /**
@@ -318,7 +329,7 @@ class StepWork
         $error = (string) $response->json('error', '');
 
         if ($response->status() === 422 && $error === 'refused') {
-            return $this->refuse($step, $this->refusal($platform, (string) $response->json('reason', '')));
+            return $this->refuse($step, $this->refusal($platform, (string) $response->json('reason', ''), $step->platform_kind));
         }
 
         if ($response->status() === 422) {
@@ -460,17 +471,19 @@ class StepWork
         ], fn ($value) => $value !== null && $value !== []);
     }
 
-    private function refusal(string $platform, string $reason): string
+    private function refusal(string $platform, string $reason, ?string $kind = null): string
     {
         $name = $this->label($platform);
+        $record = self::record($kind);
 
         return match ($reason) {
             'not_allowed' => "{$name} did not make the record: the person who started this run is not allowed to add work there. Mark this step here when it is done.",
             'company_not_here' => "This business is not set up in {$name} yet, so no record was made. Mark this step here when it is done.",
             'assignee_not_in_company' => "The person this step is given to is not in this business in {$name}, so no record was made. Mark this step here when it is done.",
-            'assignee_needed' => "{$name} needs this step given to the person joining or leaving, so no checklist was started. Mark this step here when it is done.",
+            'assignee_needed' => "{$name} needs this step given to ".self::who($kind).", so {$record} was not started. Mark this step here when it is done.",
+            'assignee_not_allowed' => "The person this step is given to may not make {$record} in {$name}, so nothing was made. Give the step to someone who can next time, and mark this step here when it is done.",
             'not_on_record' => "The person this step is given to has no current employee record in {$name}, so no checklist was started. Add them there first next time, and mark this step here when it is done.",
-            'kind_unknown' => "{$name} could not tell which checklist to start, so nothing was made. Mark this step here when it is done.",
+            'kind_unknown' => "{$name} could not tell what to make for this step, so nothing was made. Mark this step here when it is done.",
             default => "{$name} did not make the record. Mark this step here when it is done.",
         };
     }

@@ -354,7 +354,7 @@ class ProcessService
 
                 // Onboarding and offboarding are about one person: the step must be given to them.
                 if ($platform !== null && isset($s['tool_kind']) && $assignee === null) {
-                    throw ValidationException::withMessages(["assignees.$i" => 'Choose the person joining or leaving: this step starts their '.$s['tool_kind'].' in '.$this->work->label($platform).'.']);
+                    throw ValidationException::withMessages(["assignees.$i" => 'Choose '.StepWork::who($s['tool_kind']).': this step starts '.StepWork::record($s['tool_kind']).' in '.$this->work->label($platform).'.']);
                 }
 
                 $step = $run->steps()->create([
