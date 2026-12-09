@@ -48,7 +48,7 @@
                             <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Sending to {{ $where }}</span>@if ($step->platform_note)<span>{{ $step->platform_note }}</span>@endif</p>
                         @elseif ($held)
                             <p class="ix-procwhere">
-                                <span class="ix-chip ix-chip--info">{{ $step->platform_status === 'started' ? 'Started in '.$where : 'A task in '.$where }}</span>
+                                <span class="ix-chip ix-chip--info">{{ $step->platform_status === 'started' ? 'Started in '.$where : ucfirst(\App\Services\Processes\StepWork::record($step->platform_kind)).' in '.$where }}</span>
                                 <span>Finishing it there ticks this step.</span>
                                 @if ($step->platform_url)<a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ $step->platform_url }}" rel="noopener">Open in {{ $where }}<span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a>@endif
                             </p>
@@ -61,7 +61,7 @@
 
                     @if ($step->isDone())
                         @if ($step->platform_status === 'done')
-                            <p class="ix-procdone">Finished in {{ $where }}@if ($step->doer) by {{ $step->doer->name }}@endif, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->platform_url && $held). <a href="{{ $step->platform_url }}" rel="noopener">Open the task</a>@endif</p>
+                            <p class="ix-procdone">Finished in {{ $where }}@if ($step->doer) by {{ $step->doer->name }}@endif, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->platform_url && $held). <a href="{{ $step->platform_url }}" rel="noopener">Open the {{ \App\Services\Processes\StepWork::noun($step->platform_kind) }}</a>@endif</p>
                         @else
                             <p class="ix-procdone">Done by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->note). Note: {{ $step->note }}@endif</p>
                         @endif

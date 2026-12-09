@@ -339,9 +339,15 @@ class ProcessService
                 // An approval stays in InfoDot: only the owner or an administrator may give it.
                 $platform = isset($s['tool']) && ! $s['approval'] && isset($offered[$s['tool']]) ? $s['tool'] : null;
 
+                // Onboarding and offboarding are about one person: the step must be given to them.
+                if ($platform !== null && isset($s['tool_kind']) && $assignee === null) {
+                    throw ValidationException::withMessages(["assignees.$i" => 'Choose the person joining or leaving: this step starts their '.$s['tool_kind'].' in '.$this->work->label($platform).'.']);
+                }
+
                 $step = $run->steps()->create([
                     'uuid' => (string) Str::uuid(),
                     'platform' => $platform,
+                    'platform_kind' => $platform !== null ? ($s['tool_kind'] ?? null) : null,
                     'platform_status' => $platform !== null ? StepWork::SENDING : null,
                     'position' => $i + 1,
                     'title' => $s['title'],
@@ -540,8 +546,14 @@ class ProcessService
      */
     private static function withTool(array $step, mixed $tool): array
     {
-        if (! $step['approval'] && is_string($tool) && array_key_exists($tool, (array) config('connect.work_labels', []))) {
-            $step['tool'] = $tool;
+        $choice = $step['approval'] ? null : StepWork::parseChoice($tool);
+
+        if ($choice !== null) {
+            $step['tool'] = $choice[0];
+
+            if ($choice[1] !== null) {
+                $step['tool_kind'] = $choice[1];
+            }
         }
 
         return $step;

@@ -10,7 +10,7 @@
                     <span>{{ ! empty($s['role']) ? ($roleNames[$s['role']] ?? $s['role']) : 'Anyone in the business' }}</span>
                     @if (isset($s['due_days']) && $s['due_days'] !== null)<span>{{ $s['due_days'] === 0 ? 'Due the day it starts' : 'Due '.$s['due_days'].' '.\Illuminate\Support\Str::plural('day', $s['due_days']).' after the start' }}</span>@endif
                     @if (! empty($s['needs']))<span>Have ready: {{ $s['needs'] }}</span>@endif
-                    @if (! empty($s['tool']))<span>Done as a task in {{ app(\App\Services\Processes\StepWork::class)->label($s['tool']) }}</span>@endif
+                    @if (! empty($s['tool']))<span>Done as {{ \App\Services\Processes\StepWork::record($s['tool_kind'] ?? null) }} in {{ app(\App\Services\Processes\StepWork::class)->label($s['tool']) }}</span>@endif
                     @if (! empty($s['approval']))<span class="ix-chip ix-chip--info">Approval by the owner or an administrator</span>@endif
                 </p>
             </div>

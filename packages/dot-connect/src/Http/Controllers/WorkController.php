@@ -42,6 +42,7 @@ class WorkController extends Controller
             'checklist.*' => ['nullable', 'string', 'max:255'],
             'link' => ['nullable', 'url:https,http', 'max:500'],
             'context' => ['nullable', 'string', 'max:255'],
+            'kind' => ['nullable', 'string', 'regex:'.WorkOrder::KIND_PATTERN],
         ]);
 
         if ($data->fails()) {
@@ -61,6 +62,7 @@ class WorkController extends Controller
             checklist: array_values(array_filter(array_map(fn ($item) => trim((string) $item), $valid['checklist'] ?? []), fn (string $item) => $item !== '')),
             link: $valid['link'] ?? null,
             context: $valid['context'] ?? null,
+            kind: $valid['kind'] ?? null,
         );
 
         try {

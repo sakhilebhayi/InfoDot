@@ -301,7 +301,7 @@ class ProcessDocuments
                 $who ? 'Done by: '.$who : null,
                 isset($step['due_days']) ? 'Due: '.((int) $step['due_days'] === 0 ? 'the day the run starts' : (int) $step['due_days'].' '.Str::plural('day', (int) $step['due_days']).' after the run starts') : null,
                 ! empty($step['approval']) ? 'Needs approval: only the owner or an administrator marks it done' : null,
-                isset($step['tool']) && $step['tool'] !== '' ? 'Done in: '.config("connect.work_labels.{$step['tool']}", 'Dot.'.Str::title((string) $step['tool'])) : null,
+                isset($step['tool']) && $step['tool'] !== '' ? 'Done in: '.config("connect.work_labels.{$step['tool']}", 'Dot.'.Str::title((string) $step['tool'])).(isset($step['tool_kind']) ? ', as '.StepWork::record($step['tool_kind']) : '') : null,
             ]);
 
             foreach ($facts as $fact) {
