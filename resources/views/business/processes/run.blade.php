@@ -46,6 +46,27 @@
                         @if ($step->needs_approval)<span class="ix-chip ix-chip--info">Approval by the owner or an administrator</span>@endif
                     </p>
 
+                    {{-- Phase C4, behind the journey desk switch: questions asked from this step, and "I'm stuck" while it is open. --}}
+                    @if ($journeyDesk)
+                        @php $asked = app(\App\Services\Journey\StuckQuestions::class)->asked($step); @endphp
+                        @if ($asked->isNotEmpty())
+                            <ul class="ix-jasked" aria-label="Questions asked about this step">
+                                @foreach ($asked as $q)
+                                    <li><a href="{{ route('questions.view', $q->id) }}">{{ $q->question }}</a></li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    @endif
+                    {{-- Phase C3, behind the journey desk switch: the Dot platform page this step opens. Opening it never ticks the step. --}}
+                    @if ($journeyDesk && $run->isOpen() && ! $step->isDone())
+                        <p class="ix-jaction">
+                            @if ($action = \App\Support\Processes\PlatformActions::link($step->platform_action, $me, $team))
+                                <a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ $action['url'] }}"><span class="material-symbols-rounded" aria-hidden="true">{{ $action['held'] ? 'open_in_new' : 'info' }}</span>{{ $action['text'] }}</a>
+                            @endif
+                            <a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ route('seek', ['step' => $step->id]) }}"><span class="material-symbols-rounded" aria-hidden="true">forum</span>I'm stuck, ask other businesses</a>
+                        </p>
+                    @endif
+
                     @if ($step->platform && ! $step->isDone())
                         @if ($sending)
                             <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Sending to {{ $where }}</span>@if ($step->platform_note)<span>{{ $step->platform_note }}</span>@endif</p>

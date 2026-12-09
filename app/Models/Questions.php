@@ -22,6 +22,7 @@ use Laravel\Scout\Searchable;
  * @property int $user_id
  * @property int|null $team_id
  * @property string $visibility public or private (a company's own)
+ * @property int|null $process_run_step_id the process step it was asked from (Phase C4)
  * @property string $question
  * @property string|null $description
  * @property int|null $status 1 once an answer is accepted

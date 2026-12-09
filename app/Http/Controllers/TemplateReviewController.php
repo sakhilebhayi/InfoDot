@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\ProcessTemplate;
 use App\Models\User;
+use App\Services\Processes\ProcessService;
 use App\Services\Processes\TemplateReview;
+use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Http\RedirectResponse;
@@ -68,6 +70,7 @@ class TemplateReviewController extends Controller
             'steps.*.role' => ['nullable', Rule::in(array_keys(BusinessProcessController::roles()))],
             'steps.*.due_days' => ['nullable', 'integer', 'min:0', 'max:365'],
             'steps.*.approval' => ['nullable', 'boolean'],
+            'steps.*.action' => ['nullable', Rule::in(array_keys(PlatformActions::ACTIONS))],
         ], [
             'steps.required' => 'A template needs at least one step.',
             'steps.*.title.required' => 'Every step needs a title.',
@@ -90,7 +93,7 @@ class TemplateReviewController extends Controller
             'due_days' => isset($s['due_days']) && $s['due_days'] !== '' ? (int) $s['due_days'] : null,
             'approval' => filter_var($s['approval'] ?? false, FILTER_VALIDATE_BOOLEAN),
             'level' => ProcessShape::level($s['level'] ?? null),
-        ], $data['steps']);
+        ] + ProcessService::withAction($s['action'] ?? null), $data['steps']);
 
         $moved = $this->review->setJourneyLevel($reviewer, $template, ProcessShape::journeyLevel($data['journey_level'] ?? null));
         unset($data['journey_level']);

@@ -14,6 +14,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
+use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Support\Collection;
@@ -361,6 +362,7 @@ class ProcessService
                     'uuid' => (string) Str::uuid(),
                     'platform' => $platform,
                     'platform_kind' => $platform !== null ? ($s['tool_kind'] ?? null) : null,
+                    'platform_action' => PlatformActions::key($s['action'] ?? null),
                     'platform_status' => $platform !== null ? StepWork::SENDING : null,
                     'position' => $i + 1,
                     'title' => $s['title'],
@@ -613,7 +615,7 @@ class ProcessService
                 'due_days' => isset($s['due_days']) && $s['due_days'] !== '' ? (int) $s['due_days'] : null,
                 'approval' => filter_var($s['approval'] ?? false, FILTER_VALIDATE_BOOLEAN),
                 'level' => ProcessShape::level($s['level'] ?? null),
-            ], $s['tool'] ?? null), $data['steps'])),
+            ] + self::withAction($s['action'] ?? null), $s['tool'] ?? null), $data['steps'])),
         ];
     }
 
@@ -637,6 +639,18 @@ class ProcessService
         }
 
         return $step;
+    }
+
+    /**
+     * Phase C3: the Dot platform page a step opens, kept only when it is in the register.
+     *
+     * @return array{action?: string}
+     */
+    public static function withAction(mixed $action): array
+    {
+        $key = PlatformActions::key($action);
+
+        return $key !== null ? ['action' => $key] : [];
     }
 
     /** A solution step's heading or body: stored as text, though the old cast calls it an array. */

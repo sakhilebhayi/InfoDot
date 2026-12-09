@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $sign_off_asked_at
  * @property string|null $platform
  * @property string|null $platform_kind
+ * @property string|null $platform_action
  * @property string|null $platform_ref
  * @property string|null $platform_status
  * @property-read ProcessRun $run
