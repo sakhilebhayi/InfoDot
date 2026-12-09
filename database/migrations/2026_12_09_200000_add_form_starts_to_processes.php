@@ -16,7 +16,9 @@ return new class extends Migration
         Schema::table('business_processes', function (Blueprint $table) {
             $table->string('start_form_id', 40)->nullable();
             $table->string('start_form_title', 200)->nullable();
-            $table->foreignId('start_form_linked_by')->nullable()->constrained('users')->nullOnDelete();
+            // users.id is a 32-bit key here, so the column matches it rather than using foreignId.
+            $table->unsignedInteger('start_form_linked_by')->nullable();
+            $table->foreign('start_form_linked_by')->references('id')->on('users')->nullOnDelete();
             $table->index(['team_id', 'start_form_id']);
         });
 
@@ -36,8 +38,8 @@ return new class extends Migration
 
         Schema::table('business_processes', function (Blueprint $table) {
             $table->dropIndex(['team_id', 'start_form_id']);
-            $table->dropConstrainedForeignId('start_form_linked_by');
-            $table->dropColumn(['start_form_id', 'start_form_title']);
+            $table->dropForeign(['start_form_linked_by']);
+            $table->dropColumn(['start_form_id', 'start_form_title', 'start_form_linked_by']);
         });
     }
 };
