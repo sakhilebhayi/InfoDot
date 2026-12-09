@@ -38,6 +38,7 @@
                         <a class="ix-btn ix-btn--ghost" href="{{ $action['url'] }}"><span class="material-symbols-rounded" aria-hidden="true">{{ $action['held'] ? 'open_in_new' : 'info' }}</span>{{ $action['text'] }}</a>
                     @endif
                     <a class="ix-btn ix-btn--ghost" href="{{ route('business.processes.run', [$team, $run]) }}#step-{{ $next->position }}">Open the step</a>
+                    <a class="ix-btn ix-btn--ghost" href="{{ route('seek', ['step' => $next->id]) }}"><span class="material-symbols-rounded" aria-hidden="true">forum</span>I'm stuck</a>
                 </div>
             </div>
         @endif

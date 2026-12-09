@@ -14690,3 +14690,11 @@ body[data-area="home"] .ix-btn--primary:hover,
 /* Business journey, Phase C3: a step's link to the Dot platform page where the work is done. */
 .ix-jaction { margin: 10px 0 0; }
 .ix-jaction .ix-btn { max-width: 100%; white-space: normal; text-align: left; }
+
+/* Business journey, Phase C4: "I'm stuck". The note on the ask form says where the question comes from and what is posted; a step lists
+   the questions asked from it. */
+.ix-jaction { display: flex; flex-wrap: wrap; gap: 8px; }
+.ix-jstuck { margin: 0 0 16px; padding: 12px 0 4px; border-top: 2px solid var(--area, var(--ix-text)); }
+.ix-jstuck p { margin: 0 0 8px; max-width: 72ch; }
+.ix-jasked { margin: 8px 0 0; padding-left: 1.2em; font-size: var(--dot-text-body-sm-size); }
+.ix-jasked li + li { margin-top: 4px; }

@@ -8,6 +8,7 @@ use App\Models\Answer;
 use App\Models\Questions;
 use App\Models\Topic;
 use App\Services\Attachments\AttachmentService;
+use App\Services\Journey\StuckQuestions;
 use App\Services\Knowledge\MentionService;
 use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
@@ -56,8 +57,12 @@ class QuestionsController extends Controller
     {
         $choices = $topics->choices();
         $preselected = $choices->firstWhere('slug', Input::text($request->query('topic')));
+        // Phase C4: asked from a process step, the form starts filled from the process and the step, and is public by default.
+        $step = app(StuckQuestions::class)->step($request->query('step'), $request->user());
 
         return view('questions.seek', [
+            'stuckStep' => $step,
+            'stuckDraft' => $step ? app(StuckQuestions::class)->draft($step) : null,
             'industry' => Industry::for(auth()->user()->currentTeam),
             'topicChoices' => $choices,
             'preselectedTopic' => $preselected?->id,
@@ -79,6 +84,8 @@ class QuestionsController extends Controller
 
         return view('questions.view', [
             'question' => $question,
+            // Phase C4: the process step it was asked from, shown only to people in that step's company.
+            'fromStep' => app(StuckQuestions::class)->step($question->process_run_step_id, $reader),
             'related' => Related::questions($question),
             // Only a moderator who may correct this one is given the list to pick from.
             'topicChoices' => $topics->canCorrect($question, $reader) ? $topics->choicesFor($question) : null,
@@ -93,6 +100,7 @@ class QuestionsController extends Controller
                 'description' => 'required|min:3|max:20000',
                 'publish' => 'nullable|boolean',
                 'mentions' => 'nullable|string|max:2000',
+                'step' => 'nullable|integer',
             ] + TopicService::rules() + AttachmentService::rules(),
             [ // 2nd array is the rules custom message
                 'required' => 'The :attribute field is mandatory.',
@@ -105,6 +113,8 @@ class QuestionsController extends Controller
         $question->visibility = $request->boolean('publish') ? Questions::VISIBILITY_PUBLIC : Questions::VISIBILITY_COMPANY;
         $question->question = $request->input('question');
         $question->description = $request->input('description');
+        // Phase C4: a question asked from a process step keeps the step, if the person may see it.
+        $question->process_run_step_id = app(StuckQuestions::class)->step($request->input('step'), $request->user())?->id;
 
         $mentionItems = MentionService::parsePayload($request->input('mentions'));
 

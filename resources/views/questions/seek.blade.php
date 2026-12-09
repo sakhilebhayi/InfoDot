@@ -1,4 +1,10 @@
 <x-app-layout>
+@php
+    // Phase C4: asked from a process step ("I'm stuck"), the form starts from the process and the step and is public by default.
+    $draftQuestion = old('question', request('question', $stuckDraft['question'] ?? ''));
+    $draftDetails = old('description', $stuckDraft['description'] ?? '');
+    $publishDefault = old('publish', $stuckStep ? '1' : null);
+@endphp
 
     <div class="ix-pagehead">
         <div>
@@ -8,11 +14,18 @@
     </div>
 
     <div class="ix-ask-grid">
-    <form class="ix-form" x-data="{ q: @js(old('question', request('question', ''))) }" method="POST" action="{{ route('questions.add') }}" @keydown.enter="if ($event.target.tagName !== 'TEXTAREA') $event.preventDefault()">
+    <form class="ix-form" x-data="{ q: @js($draftQuestion) }" method="POST" action="{{ route('questions.add') }}" @keydown.enter="if ($event.target.tagName !== 'TEXTAREA') $event.preventDefault()">
         @csrf
+        @if ($stuckStep)
+            <input type="hidden" name="step" value="{{ $stuckStep->id }}">
+            <div class="ix-jstuck" role="note">
+                <p><strong>Asking other businesses about step {{ $stuckStep->position }} of {{ $stuckStep->run->process->name }}.</strong></p>
+                <p>What you see below is exactly what will be posted, and you can change all of it. Your company's name is not added. Answers come from other businesses' experience, not professional advice.</p>
+            </div>
+        @endif
         <div class="ix-field">
             <label class="ix-label" for="question">Question</label>
-            <input class="ix-input" name="question" id="question" type="text" x-model="q" value="{{ old('question', request('question')) }}" placeholder="{{ $industry['ask_title'] }}" maxlength="255" required @error('question') aria-invalid="true" aria-describedby="question-error" @enderror>
+            <input class="ix-input" name="question" id="question" type="text" x-model="q" value="{{ $draftQuestion }}" placeholder="{{ $industry['ask_title'] }}" maxlength="255" required @error('question') aria-invalid="true" aria-describedby="question-error" @enderror>
             @error('question')<p class="ix-error" id="question-error">{{ $message }}</p>@enderror
         </div>
 
@@ -26,7 +39,7 @@
         <div class="ix-field">
             <label class="ix-label" for="description">Details</label>
             <x-mention-box name="mentions">
-                <textarea class="ix-textarea" name="description" id="description" rows="7" placeholder="{{ $industry['ask_details'] }}" required @error('description') aria-invalid="true" aria-describedby="description-error" @enderror>{{ old('description') }}</textarea>
+                <textarea class="ix-textarea" name="description" id="description" rows="7" placeholder="{{ $industry['ask_details'] }}" required @error('description') aria-invalid="true" aria-describedby="description-error" @enderror>{{ $draftDetails }}</textarea>
             </x-mention-box>
             <p class="ix-hint">What are you trying to achieve, what happened, since when, and what have you tried? Attach the evidence below — a report, photos of the problem, a short video.</p>
             @error('description')<p class="ix-error" id="description-error">{{ $message }}</p>@enderror
@@ -41,7 +54,11 @@
 
 
         <div class="ix-field">
-            <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) old('publish')" hint="Off by default: only your company can see this. Turn it on to let every signed-in person, and signed-out visitors through search, read it. Do not publish anything confidential." />
+            @if ($stuckStep)
+                <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) $publishDefault" hint="On for a question from a process step, so other businesses can see it and answer. Turn it off to keep it to your company. Do not publish anything confidential." />
+            @else
+                <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) old('publish')" hint="Off by default: only your company can see this. Turn it on to let every signed-in person, and signed-out visitors through search, read it. Do not publish anything confidential." />
+            @endif
         </div>
 
         <div class="ix-actions">
