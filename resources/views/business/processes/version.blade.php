@@ -11,14 +11,9 @@
             @if ($version->change_summary)<p class="ix-lede">What changed: {{ $version->change_summary }}</p>@endif
         </div>
     </div>
-    @if ($version->purpose || $version->trigger || $version->expected_outcome || $version->measures)
-        <dl class="ix-procabout">
-            @if ($version->purpose)<div><dt>What it is for</dt><dd class="ix-procpre">{{ $version->purpose }}</dd></div>@endif
-            @if ($version->trigger)<div><dt>When it starts</dt><dd>{{ $version->trigger }}</dd></div>@endif
-            @if ($version->expected_outcome)<div><dt>What done looks like</dt><dd class="ix-procpre">{{ $version->expected_outcome }}</dd></div>@endif
-            @if ($version->measures)<div><dt>How you check it went well</dt><dd class="ix-procpre">{{ $version->measures }}</dd></div>@endif
-        </dl>
-    @endif
-    <h2 class="ix-procsec">{{ count($version->steps) }} {{ \Illuminate\Support\Str::plural('step', count($version->steps)) }}</h2>
-    @include('business.processes._ledger', ['version' => $version])
+    @php($running = $version->stepsForLevel())
+    @include('business.processes._about', ['version' => $version, 'part' => 'before'])
+    <h2 class="ix-procsec">{{ count($running) }} {{ \Illuminate\Support\Str::plural('step', count($running)) }} <span class="ix-count">{{ \App\Support\Processes\ProcessShape::levelName($version->level) }}</span></h2>
+    @include('business.processes._ledger', ['version' => $version, 'steps' => $running])
+    <div class="ix-vgap">@include('business.processes._about', ['version' => $version, 'part' => 'after'])</div>
 </x-app-layout>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ProcessTemplate;
 use App\Models\User;
 use App\Services\Processes\TemplateReview;
+use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,18 +52,12 @@ class TemplateReviewController extends Controller
             ->values()->all()]);
 
         $data = $request->validate([
+            ...ProcessShape::rules(),
             'title' => ['required', 'string', 'max:120'],
             'function' => ['required', Rule::in(array_keys(ProcessTemplate::FUNCTIONS))],
-            'maturity' => ['required', Rule::in(array_keys(ProcessTemplate::MATURITY))],
+            'stage' => ['required', Rule::in(array_keys(ProcessShape::STAGES))],
             'summary' => ['required', 'string', 'max:400'],
-            'purpose' => ['nullable', 'string', 'max:1000'],
-            'trigger' => ['nullable', 'string', 'max:255'],
-            'involved' => ['nullable', 'string', 'max:1000'],
-            'resources' => ['nullable', 'string', 'max:1000'],
-            'documents' => ['nullable', 'string', 'max:1000'],
             'dot_tools' => ['nullable', 'string', 'max:500'],
-            'expected_outcome' => ['nullable', 'string', 'max:1000'],
-            'measures' => ['nullable', 'string', 'max:1000'],
             'sources' => ['required', 'string', 'max:4000'],
             'review_months' => ['required', 'integer', Rule::in([3, 6, 12, 24])],
             'steps' => ['required', 'array', 'min:1', 'max:50'],
@@ -78,9 +73,13 @@ class TemplateReviewController extends Controller
         ]);
 
         $blank = fn ($v) => is_string($v) && trim($v) !== '' ? trim($v) : null;
-        foreach (['purpose', 'trigger', 'involved', 'resources', 'documents', 'dot_tools', 'expected_outcome', 'measures'] as $field) {
+        foreach ([...array_keys(ProcessShape::SECTIONS), 'dot_tools'] as $field) {
             $data[$field] = $blank($data[$field] ?? null);
         }
+        // The stage is what a reader sees; the older maturity follows it, for links and reports that still use it.
+        $data['maturity'] = (string) array_search($data['stage'], ProcessShape::STAGE_OF_MATURITY, true);
+        $data['platforms'] = ProcessShape::platforms($data['platforms'] ?? []) ?: null;
+        $data['indicators'] = ProcessShape::indicators($data['indicators'] ?? []) ?: null;
         $data['review_months'] = (int) $data['review_months'];
         $data['steps'] = array_map(fn (array $s) => [
             'title' => trim((string) $s['title']),
@@ -89,6 +88,7 @@ class TemplateReviewController extends Controller
             'role' => in_array($s['role'] ?? null, [TeamRoles::OWNER, ...TeamRoles::ASSIGNABLE], true) ? $s['role'] : null,
             'due_days' => isset($s['due_days']) && $s['due_days'] !== '' ? (int) $s['due_days'] : null,
             'approval' => filter_var($s['approval'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            'level' => ProcessShape::level($s['level'] ?? null),
         ], $data['steps']);
 
         $changed = $this->review->edit($reviewer, $template, $data);

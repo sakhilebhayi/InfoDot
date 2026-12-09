@@ -6,6 +6,10 @@
     $steps = array_values(array_filter($steps, fn ($s) => is_array($s)));
     $action = $editing ? route('business.processes.draft.save', [$team, $process]) : route('business.processes.store', $team);
     $title = $editing ? ($process->current_version_id ? 'New version of '.$process->name : $process->name) : 'New process';
+    $shape = \App\Support\Processes\ProcessShape::class;
+    $level = old('level', $source?->level ?? $shape::ESSENTIAL);
+    $chosenPlatforms = (array) old('platforms', $source?->platforms ?? []);
+    $indicators = (array) old('indicators', $source?->indicators ?? []);
 @endphp
 <x-app-layout :title="$title">
     @if ($editing && $process->current_version_id)
@@ -99,16 +103,27 @@
                     </div>
                 @endunless
             </div>
-            <div class="ix-procform__pair">
-                <div class="ix-field">
-                    <label class="ix-label" for="p-outcome">What done looks like</label>
-                    <textarea class="ix-textarea ix-textarea--short" id="p-outcome" name="expected_outcome" maxlength="1000">{{ old('expected_outcome', $source?->expected_outcome) }}</textarea>
-                </div>
-                <div class="ix-field">
-                    <label class="ix-label" for="p-measures">How you check it went well</label>
-                    <textarea class="ix-textarea ix-textarea--short" id="p-measures" name="measures" maxlength="1000">{{ old('measures', $source?->measures) }}</textarea>
-                </div>
+            <div class="ix-field">
+                <label class="ix-label" for="p-level">Level</label>
+                <select class="ix-select" id="p-level" name="level" aria-describedby="p-level-hint">
+                    @foreach ($shape::LEVELS as $key => $l)
+                        <option value="{{ $key }}" @selected($level === $key)>{{ $l['name'] }}</option>
+                    @endforeach
+                </select>
+                <p class="ix-hint" id="p-level-hint">Runs the steps up to this level. @foreach ($shape::LEVELS as $l){{ $l['name'] }}: {{ mb_strtolower(mb_substr($l['about'], 0, 1)).mb_substr($l['about'], 1) }} @endforeach</p>
+                @error('level')<p class="ix-error">{{ $message }}</p>@enderror
             </div>
+        </fieldset>
+
+        <fieldset class="ix-procform__about" @disabled(! $canEdit)>
+            <legend class="ix-procsec">Before it starts</legend>
+            @foreach ([['prerequisites', 'required_information'], ['resources', 'involved'], ['approvers', 'duration'], ['documents']] as $pair)
+                <div class="ix-procform__pair">
+                    @foreach ($pair as $field)
+                        @include('business.processes._section-field', ['field' => $field, 'value' => old($field, $source?->getAttribute($field))])
+                    @endforeach
+                </div>
+            @endforeach
         </fieldset>
 
         <fieldset class="ix-procform__steps" @disabled(! $canEdit)>
@@ -124,6 +139,19 @@
             @if ($canEdit)
                 <p><button type="button" class="ix-btn ix-btn--ghost" x-cloak x-show="true" @click="add()"><span class="material-symbols-rounded" aria-hidden="true">add</span>Add a step</button></p>
             @endif
+        </fieldset>
+
+        <fieldset class="ix-procform__about" @disabled(! $canEdit)>
+            <legend class="ix-procsec">When it is done</legend>
+            @foreach ([['expected_outcome', 'completion_criteria'], ['measures', 'common_mistakes']] as $pair)
+                <div class="ix-procform__pair">
+                    @foreach ($pair as $field)
+                        @include('business.processes._section-field', ['field' => $field, 'value' => old($field, $source?->getAttribute($field))])
+                    @endforeach
+                </div>
+            @endforeach
+
+            @include('business.processes._measures-platforms', ['indicators' => $indicators, 'chosenPlatforms' => $chosenPlatforms])
         </fieldset>
 
         @if ($editing && $process->current_version_id)

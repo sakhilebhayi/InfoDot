@@ -14,6 +14,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
+use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -68,21 +69,26 @@ class ProcessService
     }
 
     /**
-     * A first draft copied from a published template. The copy is the business's own: the process keeps which template and version it came
-     * from, and nothing else ties them together.
+     * A first draft copied from a published template, at the level the business chose. The copy is the business's own and carries every
+     * section of the template: the process keeps which template and version it came from, and nothing else ties them together.
      */
-    public function createFromTemplate(Team $team, User $user, ProcessTemplate $template): BusinessProcess
+    public function createFromTemplate(Team $team, User $user, ProcessTemplate $template, ?string $level = null): BusinessProcess
     {
-        return DB::transaction(function () use ($team, $user, $template) {
-            $process = $this->create($team, $user, [
-                'name' => Str::limit($template->title, 120, ''),
-                'category' => Str::limit($template->functionName(), 60, ''),
-                'purpose' => Str::limit(trim((string) ($template->purpose ?: $template->summary)), 1000, ''),
-                'trigger' => $template->trigger,
-                'expected_outcome' => $template->expected_outcome,
-                'measures' => $template->measures,
-                'steps' => array_slice($template->steps, 0, 50),
-            ], template: $template);
+        return DB::transaction(function () use ($team, $user, $template, $level) {
+            $copy = ['name' => Str::limit($template->title, 120, ''), 'category' => Str::limit($template->functionName(), 60, ''),
+                'purpose' => trim((string) ($template->purpose ?: $template->summary)), 'level' => ProcessShape::level($level),
+                'platforms' => $template->platforms, 'indicators' => $template->indicators, 'steps' => array_slice($template->steps, 0, 50)];
+
+            foreach (array_keys(ProcessShape::SECTIONS) as $field) {
+                $copy[$field] ??= $template->getAttribute($field);
+            }
+
+            // A template's sections may be longer than a business's own process allows: each is cut to fit, never refused.
+            foreach (ProcessShape::SECTIONS as $field => $section) {
+                $copy[$field] = Str::limit(trim((string) $copy[$field]), $section['max'], '');
+            }
+
+            $process = $this->create($team, $user, $copy, template: $template);
 
             $process->update([
                 'review_months' => in_array($template->review_months, BusinessProcess::REVIEW_MONTHS, true) ? $template->review_months : null,
@@ -135,12 +141,18 @@ class ProcessService
     }
 
     /** The next version of a process in use, starting as a copy of the one in use. Returns the draft already open, if there is one. */
-    public function startVersion(BusinessProcess $process, User $user): BusinessProcessVersion
+    public function startVersion(BusinessProcess $process, User $user, ?string $level = null): BusinessProcessVersion
     {
-        return DB::transaction(function () use ($process, $user) {
+        return DB::transaction(function () use ($process, $user, $level) {
             $process = BusinessProcess::whereKey($process->id)->lockForUpdate()->firstOrFail();
 
+            // A draft already open is the one to change: asking for another level moves it there, and saving takes it back from approval.
             if ($existing = BusinessProcessVersion::draftOf($process)) {
+                if ($level !== null && $existing->level !== ProcessShape::level($level)) {
+                    $existing->update(['level' => ProcessShape::level($level), 'submitted_at' => null]);
+                    BusinessProcessEvent::record($process, $user, 'level_changed', ['version' => $existing->number, 'level' => $existing->level]);
+                }
+
                 return $existing;
             }
 
@@ -153,7 +165,8 @@ class ProcessService
                 'number' => (int) $process->versions()->max('number') + 1,
                 'status' => BusinessProcessVersion::DRAFT,
                 'drafted_by' => $user->id,
-                ...collect($current->only(['name', 'purpose', 'trigger', 'expected_outcome', 'measures', 'steps']))->all(),
+                ...$current->only(BusinessProcessVersion::CARRIED),
+                ...($level !== null ? ['level' => ProcessShape::level($level)] : []),
             ]);
 
             BusinessProcessEvent::record($process, $user, 'draft_started', ['version' => $draft->number]);
@@ -331,7 +344,7 @@ class ProcessService
                 'status' => ProcessRun::OPEN, 'started_by' => $user->id,
             ]);
 
-            foreach ($version->steps as $i => $s) {
+            foreach ($version->stepsForLevel() as $i => $s) {
                 $assignee = isset($assignees[$i]) ? $members->get((int) $assignees[$i]) : null;
                 $this->mustSuit($team, $assignee, $s['approval'], "assignees.$i");
 
@@ -519,13 +532,15 @@ class ProcessService
     {
         $blank = fn ($v) => is_string($v) && trim($v) !== '' ? trim($v) : null;
 
-        return [
-            'name' => trim((string) $data['name']),
-            'purpose' => $blank($data['purpose'] ?? null),
-            'trigger' => $blank($data['trigger'] ?? null),
-            'expected_outcome' => $blank($data['expected_outcome'] ?? null),
-            'measures' => $blank($data['measures'] ?? null),
+        $content = ['name' => trim((string) $data['name']), 'level' => ProcessShape::level($data['level'] ?? null)];
+        foreach (array_keys(ProcessShape::SECTIONS) as $field) {
+            $content[$field] = $blank($data[$field] ?? null);
+        }
+
+        return $content + [
             'change_summary' => $blank($data['change_summary'] ?? null),
+            'platforms' => ProcessShape::platforms($data['platforms'] ?? []) ?: null,
+            'indicators' => ProcessShape::indicators($data['indicators'] ?? []) ?: null,
             'steps' => array_values(array_map(fn (array $s) => self::withTool([
                 'title' => trim((string) $s['title']),
                 'instructions' => $blank($s['instructions'] ?? null),
@@ -533,6 +548,7 @@ class ProcessService
                 'role' => in_array($s['role'] ?? null, [TeamRoles::OWNER, ...TeamRoles::ASSIGNABLE], true) ? $s['role'] : null,
                 'due_days' => isset($s['due_days']) && $s['due_days'] !== '' ? (int) $s['due_days'] : null,
                 'approval' => filter_var($s['approval'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                'level' => ProcessShape::level($s['level'] ?? null),
             ], $s['tool'] ?? null), $data['steps'])),
         ];
     }

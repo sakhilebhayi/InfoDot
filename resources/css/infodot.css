@@ -14551,6 +14551,17 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-procabout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 24px; margin: 0 0 28px; padding: 16px 0; border-top: 1px solid var(--ix-rule-strong); border-bottom: 1px solid var(--ix-rule); }
 .ix-procabout dt { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
 .ix-procabout dd { margin: 4px 0 0; color: var(--ix-text); line-height: 1.55; }
+/* Business journey, Phase A: the platforms that help as a row of chips, and what to measure as a table under the sections. */
+.ix-procplatforms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ix-procind { margin: 0 0 28px; }
+.ix-procind .ix-table th:first-child, .ix-procind .ix-table td:first-child { min-width: 18ch; }
+/* In the editor: each measure is three inputs on one line where there is room, ruled like the steps. */
+.ix-procindedit { display: grid; gap: 0; border-top: 1px solid var(--ix-rule-strong); }
+.ix-procindedit__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr); gap: 12px 16px; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
+@media (max-width: 719px) {
+    .ix-procindedit__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+.ix-procplatpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 8px 16px; }
 .ix-procassign { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px 20px; }
 .ix-procversions, .ix-prochistory { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .ix-procversions li, .ix-prochistory li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--ix-rule); }

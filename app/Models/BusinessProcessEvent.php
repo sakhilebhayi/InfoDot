@@ -34,6 +34,7 @@ class BusinessProcessEvent extends Model
         'created_from_template' => 'Started a draft from a template',
         'draft_saved' => 'Saved the draft',
         'draft_started' => 'Started a new version',
+        'level_changed' => 'Moved the draft to another level',
         'draft_discarded' => 'Discarded the draft',
         'submitted' => 'Asked for approval',
         'approved' => 'Approved a version',

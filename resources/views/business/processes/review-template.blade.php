@@ -1,7 +1,7 @@
 @php
     $steps = array_values(array_filter(old('steps', $template->steps), fn ($s) => is_array($s)));
     $statusNames = ['in_review' => 'Waiting for review', 'published' => 'Published', 'withdrawn' => 'Withdrawn'];
-    $wide = ['purpose', 'involved', 'resources', 'documents', 'expected_outcome', 'measures', 'sources'];
+    $wide = ['purpose', 'prerequisites', 'required_information', 'involved', 'resources', 'documents', 'expected_outcome', 'completion_criteria', 'measures', 'common_mistakes', 'sources'];
 @endphp
 <x-app-layout :title="'Review: '.$template->title">
     <a class="ix-back" href="{{ route('process-templates.review') }}"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Process templates</a>
@@ -66,10 +66,10 @@
                     </select>
                 </div>
                 <div class="ix-field">
-                    <label class="ix-label" for="t-maturity">Stage</label>
-                    <select class="ix-select" id="t-maturity" name="maturity">
-                        @foreach (\App\Models\ProcessTemplate::MATURITY as $key => $label)
-                            <option value="{{ $key }}" @selected(old('maturity', $template->maturity) === $key)>{{ $label }}</option>
+                    <label class="ix-label" for="t-stage">Stage</label>
+                    <select class="ix-select" id="t-stage" name="stage">
+                        @foreach (\App\Support\Processes\ProcessShape::STAGES as $key => $st)
+                            <option value="{{ $key }}" @selected(old('stage', $template->stage ?? (\App\Support\Processes\ProcessShape::STAGE_OF_MATURITY[$template->maturity] ?? 'manage')) === $key)>{{ $st['name'] }}: {{ $st['about'] }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -86,11 +86,12 @@
                         <textarea class="ix-textarea" id="t-{{ $field }}" name="{{ $field }}" rows="4" maxlength="{{ $field === 'sources' ? 4000 : 1000 }}" @required($field === 'sources')>{{ old($field, $template->getAttribute($field)) }}</textarea>
                         @if ($field === 'sources')<p class="ix-hint">One source per line, written as the page's name, a colon, then its address.</p>@endif
                     @else
-                        <input class="ix-input" id="t-{{ $field }}" name="{{ $field }}" type="text" maxlength="{{ $field === 'dot_tools' ? 500 : 255 }}" value="{{ old($field, $template->getAttribute($field)) }}">
+                        <input class="ix-input" id="t-{{ $field }}" name="{{ $field }}" type="text" maxlength="{{ $field === 'dot_tools' ? 500 : (\App\Support\Processes\ProcessShape::SECTIONS[$field]['max'] ?? 255) }}" value="{{ old($field, $template->getAttribute($field)) }}">
                     @endif
                     @error($field)<p class="ix-error">{{ $message }}</p>@enderror
                 </div>
             @endforeach
+            @include('business.processes._measures-platforms', ['indicators' => (array) old('indicators', $template->indicators ?? []), 'chosenPlatforms' => (array) old('platforms', $template->platforms ?? [])])
             <div class="ix-field">
                 <label class="ix-label" for="t-review">Suggest a review every</label>
                 <select class="ix-select" id="t-review" name="review_months">

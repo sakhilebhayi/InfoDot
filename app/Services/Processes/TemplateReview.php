@@ -25,7 +25,7 @@ class TemplateReview
         $this->mustReview($reviewer);
         $changed = false;
 
-        foreach (['title', 'function', 'maturity', 'summary', 'review_months', 'steps', ...array_keys(ProcessTemplate::SECTIONS)] as $field) {
+        foreach (['title', 'function', 'maturity', 'stage', 'summary', 'review_months', 'steps', 'platforms', 'indicators', ...array_keys(ProcessTemplate::SECTIONS)] as $field) {
             if (array_key_exists($field, $words) && $words[$field] != $template->getAttribute($field)) {
                 $template->setAttribute($field, $words[$field]);
                 $changed = true;
