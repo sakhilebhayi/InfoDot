@@ -30,6 +30,41 @@ final class ProcessShape
         'grow' => ['name' => 'Grow', 'about' => 'Growing, protecting and handing on the business.'],
     ];
 
+    /**
+     * The six journey levels a business works through on its desk (Phase C, owner decision 9 December 2026). They sit inside the three
+     * stages; each library template belongs to one level. Number => name, what it is for, and the stage it sits in.
+     *
+     * @var array<int, array{name: string, about: string, stage: string}>
+     */
+    public const JOURNEY_LEVELS = [
+        1 => ['name' => 'Business foundations', 'about' => 'From an idea to a defined, registered business with a plan.', 'stage' => 'start'],
+        2 => ['name' => 'Setting up the business', 'about' => 'The systems you need to start trading and serve customers.', 'stage' => 'start'],
+        3 => ['name' => 'Running the business', 'about' => 'The everyday work, done the same way every time.', 'stage' => 'manage'],
+        4 => ['name' => 'Taking on and managing staff', 'about' => 'From doing everything yourself to an organised staff.', 'stage' => 'manage'],
+        5 => ['name' => 'Improving performance', 'about' => 'Measuring how well the business runs and making it better.', 'stage' => 'manage'],
+        6 => ['name' => 'Expansion and long-term growth', 'about' => 'New markets, funding, structure and the future of the business.', 'stage' => 'grow'],
+    ];
+
+    /** A known journey level, or null. */
+    public static function journeyLevel(mixed $level): ?int
+    {
+        $level = is_numeric($level) ? (int) $level : null;
+
+        return $level !== null && isset(self::JOURNEY_LEVELS[$level]) ? $level : null;
+    }
+
+    /**
+     * The journey level of every library template, by slug, from database/processes/journey_levels.php.
+     *
+     * @return array<string, int>
+     */
+    public static function journeyLevelsBySlug(): array
+    {
+        $file = database_path('processes/journey_levels.php');
+
+        return is_file($file) ? (array) require $file : [];
+    }
+
     /** The library's maturity values, kept for older links and reports, and the stage each became. */
     public const STAGE_OF_MATURITY = ['getting_started' => 'start', 'growing' => 'manage', 'established' => 'grow'];
 
