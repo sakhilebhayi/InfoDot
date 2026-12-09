@@ -133,4 +133,41 @@ class ProcessAccess
 
         return $step->assignee_id === null && $step->responsible_role !== null && $this->role($user, $team) === $step->responsible_role;
     }
+
+    /**
+     * Phase C1: a step that does not apply to this business is set aside by a manager or an approver; an approval step only by an approver.
+     * A step live on a Dot platform is closed there instead.
+     */
+    public function canMarkNotApplicable(User $user, ProcessRunStep $step): bool
+    {
+        $run = $step->run;
+        $team = $run->process->team;
+
+        if (! $run->isOpen() || $step->isDone() || app(StepWork::class)->heldElsewhere($step)) {
+            return false;
+        }
+
+        return $step->needs_approval ? $this->approves($user, $team) : $this->drafts($user, $team);
+    }
+
+    /**
+     * Phase C1: the person who did the work of a step that needs sign-off, and cannot sign it off themself, puts it to the owner and the
+     * administrators: the person it was given to, a manager, or, when nobody has it, a person with the step's role.
+     */
+    public function canAskSignOff(User $user, ProcessRunStep $step): bool
+    {
+        $run = $step->run;
+        $team = $run->process->team;
+
+        if (! $run->isOpen() || $step->isDone() || ! $step->needs_approval || $step->sign_off_asked_at !== null
+            || ! $this->isMember($user, $team) || $this->approves($user, $team)) {
+            return false;
+        }
+
+        if ($this->drafts($user, $team) || (int) $step->assignee_id === (int) $user->id) {
+            return true;
+        }
+
+        return $step->assignee_id === null && $step->responsible_role !== null && $this->role($user, $team) === $step->responsible_role;
+    }
 }

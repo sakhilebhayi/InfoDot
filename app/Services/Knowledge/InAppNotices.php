@@ -633,7 +633,7 @@ class InAppNotices
             UserNotice::MENTIONED => 'Mention',
             UserNotice::SOLUTION_RECOMMENDED => 'Recommended',
             UserNotice::IMPROVEMENT_PROPOSED, UserNotice::IMPROVEMENT_APPROVED, UserNotice::IMPROVEMENT_REJECTED, UserNotice::IMPROVEMENT_CLARIFY => 'Improvement',
-            UserNotice::PROCESS_STEP_ASSIGNED, UserNotice::PROCESS_APPROVAL_WANTED, UserNotice::PROCESS_APPROVED, UserNotice::PROCESS_REVIEW_DUE => 'A notice about a business process that is no longer available to you.',
+            UserNotice::PROCESS_STEP_ASSIGNED, UserNotice::PROCESS_APPROVAL_WANTED, UserNotice::PROCESS_APPROVED, UserNotice::PROCESS_REVIEW_DUE, UserNotice::PROCESS_SIGN_OFF_WANTED => 'A notice about a business process that is no longer available to you.',
             UserNotice::SEMINAR_REMINDER, UserNotice::SEMINAR_CHANGED, UserNotice::SEMINAR_CANCELLED, UserNotice::SEMINAR_SPOT_OPEN, UserNotice::SEMINAR_REFUNDED, UserNotice::SEMINAR_DISPUTE, UserNotice::SEMINAR_LINK_BROKEN, UserNotice::SEMINAR_DEBT_OPENED, UserNotice::SEMINAR_DEBT_CLEARED, UserNotice::SEMINAR_DEBT_REOPENED, UserNotice::SEMINAR_DEBT_WRITTEN_OFF, UserNotice::SEMINAR_REMOVED, UserNotice::SEMINAR_REINSTATED, UserNotice::SEMINAR_APPEAL_DECIDED, UserNotice::SEMINAR_REPORT_DECIDED => 'Seminar',
             UserNotice::BUSINESS_VERIFICATION, UserNotice::BUSINESS_VERIFICATION_RENEWAL, UserNotice::VERIFICATION_QUEUE => 'Verification',
             UserNotice::IDENTITY_CONFLICT, UserNotice::IDENTITY_ALERT => 'Identity',
@@ -747,6 +747,17 @@ class InAppNotices
 
         $name = '“'.Str::limit($process->name, 80, '…', true).'”';
         $page = route('business.processes.show', [$process->team, $process]);
+
+        if ($notice->kind === UserNotice::PROCESS_SIGN_OFF_WANTED) {
+            [, $stepId] = array_pad(explode(':', $notice->ref), 2, null);
+            $step = ProcessRunStep::with('run')->find((int) $stepId);
+
+            if ($step === null || (int) $step->run->process_id !== (int) $process->id) {
+                return null;
+            }
+
+            return ['text' => 'The step “'.Str::limit($step->title, 60, '…', true)."” in $name is ready for your sign-off.", 'url' => route('business.processes.run', [$process->team, $step->run]).'#step-'.$step->position];
+        }
 
         if ($notice->kind === UserNotice::PROCESS_STEP_ASSIGNED) {
             [, $stepId] = array_pad(explode(':', $notice->ref), 2, null);

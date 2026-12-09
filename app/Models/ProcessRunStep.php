@@ -22,6 +22,9 @@ use Illuminate\Support\Carbon;
  * @property int|null $done_by
  * @property Carbon|null $done_at
  * @property string|null $note
+ * @property string|null $outcome
+ * @property int|null $sign_off_asked_by
+ * @property Carbon|null $sign_off_asked_at
  * @property string|null $platform
  * @property string|null $platform_kind
  * @property string|null $platform_ref
@@ -32,11 +35,25 @@ use Illuminate\Support\Carbon;
  */
 class ProcessRunStep extends Model
 {
+    /** How a finished step was finished. A step finished before outcomes existed has none and reads as done, or verified. */
+    public const DONE = 'done';
+
+    public const VERIFIED = 'verified';
+
+    public const NOT_APPLICABLE = 'not_applicable';
+
+    /** Where a step stands (Phase C1), for the run page and the journey desk. */
+    public const OPEN = 'open';
+
+    public const IN_PROGRESS = 'in_progress';
+
+    public const AWAITING_SIGN_OFF = 'awaiting_sign_off';
+
     protected $guarded = ['id'];
 
     protected function casts(): array
     {
-        return ['needs_approval' => 'boolean', 'due_on' => 'date', 'done_at' => 'datetime'];
+        return ['needs_approval' => 'boolean', 'due_on' => 'date', 'done_at' => 'datetime', 'sign_off_asked_at' => 'datetime'];
     }
 
     /** @return BelongsTo<ProcessRun, $this> */
@@ -60,6 +77,38 @@ class ProcessRunStep extends Model
     public function isDone(): bool
     {
         return $this->done_at !== null;
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function signOffAsker(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'sign_off_asked_by');
+    }
+
+    /**
+     * Open, in progress (live on a Dot platform), awaiting sign-off, done, verified on a platform, or not applicable to this business.
+     */
+    public function state(): string
+    {
+        if ($this->done_at === null) {
+            return match (true) {
+                $this->sign_off_asked_at !== null => self::AWAITING_SIGN_OFF,
+                in_array($this->platform_status, ['open', 'started'], true) => self::IN_PROGRESS,
+                default => self::OPEN,
+            };
+        }
+
+        return match ($this->outcome) {
+            self::NOT_APPLICABLE => self::NOT_APPLICABLE,
+            self::VERIFIED => self::VERIFIED,
+            self::DONE => self::DONE,
+            default => $this->platform_status === 'done' ? self::VERIFIED : self::DONE,
+        };
+    }
+
+    public function isNotApplicable(): bool
+    {
+        return $this->done_at !== null && $this->outcome === self::NOT_APPLICABLE;
     }
 
     public function isOverdue(): bool

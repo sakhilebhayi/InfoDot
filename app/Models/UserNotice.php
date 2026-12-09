@@ -173,7 +173,7 @@ class UserNotice extends Model
     /**
      * Knowledge to execution, Phase 1: a business's processes. The process is the subject; `ref` says what happened: a step given to
      * you ("ps:{step}:{you}"), a draft waiting for approval ("pa:{version}"), your draft approved ("pv:{version}"), a review due
-     * ("pr:{process}:{date}").
+     * ("pr:{process}:{date}"), a step put to you for sign-off ("so:{step}:{you}").
      */
     public const PROCESS_STEP_ASSIGNED = 'process_step_assigned';
 
@@ -183,7 +183,9 @@ class UserNotice extends Model
 
     public const PROCESS_REVIEW_DUE = 'process_review_due';
 
-    public const PROCESS_KINDS = [self::PROCESS_STEP_ASSIGNED, self::PROCESS_APPROVAL_WANTED, self::PROCESS_APPROVED, self::PROCESS_REVIEW_DUE];
+    public const PROCESS_SIGN_OFF_WANTED = 'process_sign_off_wanted';
+
+    public const PROCESS_KINDS = [self::PROCESS_STEP_ASSIGNED, self::PROCESS_APPROVAL_WANTED, self::PROCESS_APPROVED, self::PROCESS_REVIEW_DUE, self::PROCESS_SIGN_OFF_WANTED];
 
     public const SUPPORT_KINDS = [
         self::SUPPORT_RECEIVED, self::SUPPORT_REPLY, self::SUPPORT_STATUS, self::SUPPORT_NEW, self::SUPPORT_PERSON_REPLIED, self::SUPPORT_ASSIGNED,

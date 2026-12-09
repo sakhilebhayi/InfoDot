@@ -424,7 +424,8 @@ class ProcessService
                 return;
             }
 
-            $changes = ['done_by' => $user?->id, 'done_at' => now(), 'note' => $note !== null && trim($note) !== '' ? Str::limit(trim($note), 500, '') : null];
+            $changes = ['done_by' => $user?->id, 'done_at' => now(), 'note' => $note !== null && trim($note) !== '' ? Str::limit(trim($note), 500, '') : null,
+                'outcome' => $via === null ? ProcessRunStep::DONE : ProcessRunStep::VERIFIED, 'sign_off_asked_by' => null, 'sign_off_asked_at' => null];
 
             // Ticked here before its platform took it: the record is no longer wanted.
             if ($via === null && $step->platform_status === StepWork::SENDING) {
@@ -435,11 +436,74 @@ class ProcessService
             $step->update($changes);
             BusinessProcessEvent::record($run->process, $user, $via === null ? 'step_done' : 'step_done_on_platform', array_filter(['step' => $step->position, 'via' => $via]), $run);
 
-            if (! $run->steps()->whereNull('done_at')->exists()) {
-                $run->update(['status' => ProcessRun::DONE, 'completed_at' => now()]);
-                BusinessProcessEvent::record($run->process, $user, 'run_done', null, $run);
+            $this->finishIfLast($run, $user);
+        });
+    }
+
+    /**
+     * Marks a step as not needed for this business, with the reason. It counts as finished, so a run whose other steps are done is finished;
+     * reopening the step brings it back. A step live on a Dot platform is finished there instead.
+     */
+    public function markNotApplicable(ProcessRunStep $step, User $user, string $reason): void
+    {
+        DB::transaction(function () use ($step, $user, $reason) {
+            $run = ProcessRun::whereKey($step->run_id)->lockForUpdate()->firstOrFail();
+            $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->firstOrFail();
+
+            if (! $run->isOpen() || $step->isDone()) {
+                return;
+            }
+
+            if ($this->work->heldElsewhere($step)) {
+                throw ValidationException::withMessages(['reason' => 'This step is done in '.$this->work->label((string) $step->platform).'. Close it there.']);
+            }
+
+            $changes = ['done_by' => $user->id, 'done_at' => now(), 'note' => Str::limit(trim($reason), 500, ''), 'outcome' => ProcessRunStep::NOT_APPLICABLE,
+                'sign_off_asked_by' => null, 'sign_off_asked_at' => null];
+
+            if ($step->platform_status === StepWork::SENDING) {
+                $changes['platform_status'] = StepWork::SKIPPED;
+                $changes['platform_note'] = null;
+            }
+
+            $step->update($changes);
+            BusinessProcessEvent::record($run->process, $user, 'step_not_applicable', ['step' => $step->position], $run);
+            $this->finishIfLast($run, $user);
+        });
+    }
+
+    /**
+     * The person who did the work of a step that needs sign-off says it is ready; the owner and administrators are told. The step stays
+     * open until one of them marks it done.
+     */
+    public function askSignOff(ProcessRunStep $step, User $user): void
+    {
+        DB::transaction(function () use ($step, $user) {
+            $run = ProcessRun::whereKey($step->run_id)->lockForUpdate()->firstOrFail();
+            $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->firstOrFail();
+
+            if (! $run->isOpen() || $step->isDone() || ! $step->needs_approval || $step->sign_off_asked_at !== null) {
+                return;
+            }
+
+            $step->update(['sign_off_asked_by' => $user->id, 'sign_off_asked_at' => now()]);
+            BusinessProcessEvent::record($run->process, $user, 'step_sign_off_asked', ['step' => $step->position], $run);
+
+            $team = $run->process->team;
+            foreach ($this->members($team) as $member) {
+                if ((int) $member->id !== (int) $user->id && $this->access->approves($member, $team)) {
+                    $this->notices->record(UserNotice::PROCESS_SIGN_OFF_WANTED, $member, 'process', $run->process_id, "so:{$step->id}:{$member->id}", $user);
+                }
             }
         });
+    }
+
+    private function finishIfLast(ProcessRun $run, ?User $user): void
+    {
+        if (! $run->steps()->whereNull('done_at')->exists()) {
+            $run->update(['status' => ProcessRun::DONE, 'completed_at' => now()]);
+            BusinessProcessEvent::record($run->process, $user, 'run_done', null, $run);
+        }
     }
 
     public function reopen(ProcessRunStep $step, ?User $user, ?string $via = null): void
@@ -452,7 +516,7 @@ class ProcessService
                 return;
             }
 
-            $step->update(['done_by' => null, 'done_at' => null, 'note' => null]);
+            $step->update(['done_by' => null, 'done_at' => null, 'note' => null, 'outcome' => null]);
             BusinessProcessEvent::record($run->process, $user, $via === null ? 'step_reopened' : 'step_reopened_on_platform', array_filter(['step' => $step->position, 'via' => $via]), $run);
         });
     }

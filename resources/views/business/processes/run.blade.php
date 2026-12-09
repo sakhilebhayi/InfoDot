@@ -63,7 +63,9 @@
                     @endif
 
                     @if ($step->isDone())
-                        @if ($step->platform_status === 'done')
+                        @if ($step->isNotApplicable())
+                            <p class="ix-procdone">Not needed for this business, set aside by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y') }}. Why: {{ $step->note }}</p>
+                        @elseif ($step->platform_status === 'done')
                             <p class="ix-procdone">Finished in {{ $where }}@if ($step->doer) by {{ $step->doer->name }}@endif, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->platform_url && $held). <a href="{{ $step->platform_url }}" rel="noopener">Open the {{ \App\Services\Processes\StepWork::noun($step->platform_kind) }}</a>@endif</p>
                         @else
                             <p class="ix-procdone">Done by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->note). Note: {{ $step->note }}@endif</p>
@@ -81,8 +83,30 @@
                             <input class="ix-input" id="note-{{ $step->id }}" name="note" type="text" maxlength="500">
                             <button type="submit" class="ix-btn ix-btn--primary ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">check</span>{{ $step->needs_approval ? 'Approve and mark done' : 'Mark done' }}</button>
                         </form>
-                    @elseif ($run->isOpen() && $step->needs_approval)
+                    @elseif ($run->isOpen() && $step->needs_approval && $step->sign_off_asked_at === null && $journeyDesk && $access->canAskSignOff($me, $step))
+                        <form method="POST" action="{{ route('business.processes.step.sign-off', [$team, $run, $step]) }}" class="ix-procdo">
+                            @csrf
+                            <p class="ix-hint">The owner or an administrator signs this step off.</p>
+                            <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">approval</span>The work is done: ask for sign-off</button>
+                        </form>
+                    @elseif ($run->isOpen() && $step->needs_approval && $step->sign_off_asked_at === null)
                         <p class="ix-hint">Waiting for the owner or an administrator to approve.</p>
+                    @endif
+
+                    @if (! $step->isDone() && $step->sign_off_asked_at !== null)
+                        <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Ready for sign-off</span><span>{{ $step->signOffAsker?->name ?? 'Someone who has left' }} said the work was done on {{ $step->sign_off_asked_at->format('j M Y') }}.</span></p>
+                    @endif
+
+                    @if ($journeyDesk && $access->canMarkNotApplicable($me, $step))
+                        <details class="ix-procgive">
+                            <summary class="ix-btn ix-btn--ghost ix-btn--sm">Not needed for this business?</summary>
+                            <form method="POST" action="{{ route('business.processes.step.not-applicable', [$team, $run, $step]) }}" class="ix-procdo">
+                                @csrf
+                                <label class="ix-label" for="na-{{ $step->id }}">Why it does not apply</label>
+                                <input class="ix-input" id="na-{{ $step->id }}" name="reason" type="text" minlength="3" maxlength="500" required>
+                                <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Set this step aside</button>
+                            </form>
+                        </details>
                     @endif
 
                     @if ($canManage && ! $step->isDone() && ! $held && ! $sending)
