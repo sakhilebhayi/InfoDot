@@ -75,6 +75,19 @@ class WorkTest extends DotConnectTestCase
         $this->assertSame('person-2', $order->assigneeUuid);
         $this->assertSame(['Print it', 'Post it'], $order->checklist);
         $this->assertSame('2026-12-10', $order->dueOn);
+        $this->assertNull($order->kind);
+    }
+
+    public function test_a_kind_reaches_the_platform_and_a_badly_formed_one_is_refused(): void
+    {
+        $this->receiver();
+
+        $this->withPass(self::FROM_INFODOT)->postJson('/api/connect/v1/work', self::ORDER + ['kind' => 'onboarding'])->assertCreated();
+        $this->assertSame('onboarding', $this->made[0]->kind);
+
+        $this->withPass(self::FROM_INFODOT)->postJson('/api/connect/v1/work', self::ORDER + ['kind' => 'On Boarding!'])
+            ->assertStatus(422)->assertJson(['error' => 'invalid_request', 'fields' => ['kind']]);
+        $this->assertCount(1, $this->made);
     }
 
     public function test_only_infodot_acting_for_a_person_with_the_scope_may_hand_out_work(): void
