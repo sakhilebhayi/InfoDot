@@ -125,6 +125,27 @@ class PlatformActionsTest extends PlatformTestCase
         $this->actingAs($moderator)->post(route('process-templates.review.update', $template), $form)->assertSessionHasErrors('steps.0.action');
     }
 
+    public function test_every_library_page_in_the_actions_file_lands_on_the_step_it_names(): void
+    {
+        $file = (array) require database_path('processes/journey_actions.php');
+        $total = 0;
+
+        foreach ($file as $slug => $entries) {
+            $template = ProcessTemplate::where('slug', $slug)->first();
+            $this->assertNotNull($template, "$slug is not a library template");
+
+            foreach ($entries as [$position, $title, $key]) {
+                $this->assertNotNull(PlatformActions::key($key), "$slug: $key is not in the register");
+                $this->assertSame($title, $template->steps[$position]['title'] ?? null, "$slug step $position has another title");
+                $this->assertSame($key, $template->steps[$position]['action'] ?? null);
+                $this->assertStringStartsNotWith('finance.', $key);
+                $total++;
+            }
+        }
+
+        $this->assertGreaterThanOrEqual(30, $total);
+    }
+
     /** @return array<string, mixed> the template as the editor posts it */
     private function editForm(ProcessTemplate $template): array
     {

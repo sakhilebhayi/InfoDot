@@ -28,6 +28,27 @@ final class PlatformActions
         'tasks.add_task' => ['platform' => 'tasks', 'label' => 'Add the tasks', 'path' => '/inbox'],
     ];
 
+    /**
+     * The library steps' pages from the actions file, applied to one template's steps: a step gets its page only while its title still
+     * matches the file and it names none yet.
+     *
+     * @param  list<array<string, mixed>>  $steps
+     * @return list<array<string, mixed>>
+     */
+    public static function applyLibrary(string $slug, array $steps): array
+    {
+        static $file = null;
+        $file ??= (array) require database_path('processes/journey_actions.php');
+
+        foreach ($file[$slug] ?? [] as [$position, $title, $key]) {
+            if (isset($steps[$position]) && ($steps[$position]['title'] ?? null) === $title && ! isset($steps[$position]['action']) && self::key($key) !== null) {
+                $steps[$position]['action'] = $key;
+            }
+        }
+
+        return $steps;
+    }
+
     /** @return array<string, string> key => "Label (Dot.Platform)", for an editor's choice */
     public static function choices(): array
     {
