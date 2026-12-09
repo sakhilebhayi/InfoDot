@@ -34,6 +34,9 @@ use Illuminate\Support\Str;
  * @property Carbon|null $retired_at
  * @property string|null $files_document_uuid
  * @property string|null $files_document_url
+ * @property string|null $start_form_id
+ * @property string|null $start_form_title
+ * @property int|null $start_form_linked_by
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read Team $team

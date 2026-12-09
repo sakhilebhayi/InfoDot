@@ -168,6 +168,45 @@
                     </section>
                 @endif
 
+                @if ($process->start_form_id !== null || ($formStartsOn && $approves && $process->isApproved()))
+                    <section aria-labelledby="form-start-h" class="ix-vgap">
+                        <h2 class="ix-procsec" id="form-start-h">Started by a form</h2>
+                        @if ($process->start_form_id !== null)
+                            <p class="ix-hint">Each new copy of {{ $process->start_form_title }} in Dot.Forms starts a run of this process. InfoDot gets a link to the copy, never the answers.@if (! $formStartsOn) Starting runs from forms is switched off for now, so copies start nothing.@endif</p>
+                        @else
+                            <p class="ix-hint">Choose one of the business's forms in Dot.Forms. Each new copy of it will start a run of this process in your name.</p>
+                        @endif
+                        @error('form_id')<p class="ix-alert">{{ $message }}</p>@enderror
+                        @if ($approves && $formStartsOn && $process->isApproved())
+                            @if ($choosingForm && $startForms === null)
+                                <p class="ix-alert">Dot.Forms could not be asked for the forms. Try again in a minute.</p>
+                            @elseif ($choosingForm && $startForms === [])
+                                <p class="ix-hint">You have no published forms in Dot.Forms that you can manage. Publish one there first.</p>
+                            @elseif ($choosingForm)
+                                <form method="POST" action="{{ route('business.processes.form', [$team, $process]) }}" class="ix-form ix-procside__form">
+                                    @csrf
+                                    <div class="ix-field">
+                                        <label class="ix-label" for="start-form">Form</label>
+                                        <select class="ix-select" id="start-form" name="form_id" required>
+                                            @foreach ($startForms as $f)<option value="{{ $f['id'] }}" @selected($f['id'] === $process->start_form_id)>{{ $f['title'] }}</option>@endforeach
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="ix-btn ix-btn--sm">Link this form</button>
+                                </form>
+                            @else
+                                <p class="ix-procside__form"><a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ route('business.processes.show', [$team, $process]) }}?form=choose#form-start-h">{{ $process->start_form_id !== null ? 'Choose another form' : 'Choose a form' }}</a></p>
+                            @endif
+                        @endif
+                        @if ($approves && $process->start_form_id !== null)
+                            <form method="POST" action="{{ route('business.processes.form.unlink', [$team, $process]) }}" class="ix-procside__form" data-confirm="Stop this form starting the process? Runs it already started are kept." data-confirm-label="Stop it">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Stop the form starting it</button>
+                            </form>
+                        @endif
+                    </section>
+                @endif
+
                 @if ($approves || ((int) $process->owner_id === (int) auth()->id() && $process->reviewIsDue()))
                     <section aria-labelledby="settings-h" class="ix-vgap">
                         <h2 class="ix-procsec" id="settings-h">Owner and review</h2>

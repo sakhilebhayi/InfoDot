@@ -48,6 +48,10 @@ class BusinessProcessEvent extends Model
         'step_reopened_on_platform' => 'A step was opened again on a Dot platform',
         'step_assigned' => 'Gave a step to someone',
         'saved_to_files' => 'Saved the procedure in Dot.Files',
+        'form_linked' => 'Linked a form that starts this process',
+        'form_unlinked' => 'Removed the form that started this process',
+        'run_started_by_form' => 'A form copy started a run',
+        'form_start_refused' => 'A form copy could not start a run',
         'run_done' => 'Finished a run',
         'run_cancelled' => 'Cancelled a run',
     ];

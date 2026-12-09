@@ -20,6 +20,9 @@ use Illuminate\Support\Str;
  * @property string|null $label
  * @property string $status
  * @property int|null $started_by
+ * @property string|null $source
+ * @property string|null $source_label
+ * @property string|null $source_url
  * @property Carbon|null $completed_at
  * @property Carbon|null $cancelled_at
  * @property Carbon $created_at

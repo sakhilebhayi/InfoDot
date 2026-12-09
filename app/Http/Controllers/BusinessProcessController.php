@@ -9,6 +9,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessDocuments;
+use App\Services\Processes\ProcessFormStarts;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
 use App\Support\TeamRoles;
@@ -23,7 +24,7 @@ use Illuminate\View\View;
  */
 class BusinessProcessController extends Controller
 {
-    public function __construct(private ProcessAccess $access, private ProcessService $processes, private ProcessDocuments $documents) {}
+    public function __construct(private ProcessAccess $access, private ProcessService $processes, private ProcessDocuments $documents, private ProcessFormStarts $formStarts) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -107,6 +108,10 @@ class BusinessProcessController extends Controller
             'roleNames' => self::roles(),
             'documentsOn' => $this->documents->isOnFor($team),
             'document' => $this->documents->state($process),
+            'formStartsOn' => $formStartsOn = $this->formStarts->isOnFor($team),
+            // The list is asked of Dot.Forms only when an owner or administrator opens the chooser.
+            'startForms' => $formStartsOn && $request->query('form') === 'choose' && $this->access->approves($user, $team) ? $this->formStarts->forms($user, $team) : null,
+            'choosingForm' => $request->query('form') === 'choose',
         ]);
     }
 
@@ -190,6 +195,32 @@ class BusinessProcessController extends Controller
         }
 
         return back()->with('status', 'Sending version '.$version->number.' to Dot.Files. It should be there within a minute.');
+    }
+
+    /** Each new copy of a form in Dot.Forms starts a run of this process, in this person's name. */
+    public function linkForm(Request $request, Team $team, BusinessProcess $process): RedirectResponse
+    {
+        $this->mustBelong($team, $process);
+        abort_unless($this->access->approves($request->user(), $team) && $this->formStarts->isOnFor($team), 403);
+        abort_unless($process->isApproved(), 404);
+        $data = $request->validate(['form_id' => ['required', 'string', 'regex:/^\d{1,20}$/']]);
+
+        $refusal = $this->formStarts->link($process, $request->user(), $data['form_id']);
+
+        if ($refusal !== null) {
+            return redirect()->route('business.processes.show', [$team, $process])->withErrors(['form_id' => $refusal]);
+        }
+
+        return redirect()->route('business.processes.show', [$team, $process])->with('status', 'Linked. Each new copy of '.$process->start_form_title.' now starts this process.');
+    }
+
+    public function unlinkForm(Request $request, Team $team, BusinessProcess $process): RedirectResponse
+    {
+        $this->mustBelong($team, $process);
+        abort_unless($this->access->approves($request->user(), $team), 403);
+        $this->formStarts->unlink($process, $request->user());
+
+        return back()->with('status', 'The form no longer starts this process. Runs it started are kept.');
     }
 
     public function discard(Request $request, Team $team, BusinessProcess $process): RedirectResponse

@@ -15,6 +15,9 @@
                 <span>Following version {{ $run->version->number }}</span>
                 <span>Started {{ $run->created_at->format('j M Y') }}@if ($run->starter) by {{ $run->starter->name }}@endif</span>
             </p>
+            @if ($run->source !== null)
+                <p class="ix-hint">Started by a new copy of the form {{ $run->source_label }} in Dot.Forms.@if ($run->source_url) <a href="{{ $run->source_url }}" rel="noopener">See the copies in Dot.Forms</a>.@endif</p>
+            @endif
         </div>
         <p class="ix-proctally" aria-label="{{ $done }} of {{ $total }} steps done"><b>{{ $done }}</b> of {{ $total }} done</p>
     </div>
