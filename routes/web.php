@@ -82,6 +82,7 @@ use App\Http\Controllers\SeminarRoomController;
 use App\Http\Controllers\SeminarsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SupportEnquiriesController;
+use App\Http\Controllers\TeamBillingController;
 use App\Http\Controllers\TeamLicencesController;
 use App\Http\Controllers\TemplateReviewController;
 use App\Http\Controllers\TopicAssignmentController;
@@ -264,6 +265,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     // R-53: Team Licences. The upgrade page, the owner's actions (each behind a page that names who loses access and when) and the
     // pages Dot.Finance sends the owner back to. Nothing here activates a licence; only Finance's signed confirmation does.
     // -------------------------------------------------------
+    // Commercial readiness C4: the company's billing page. Read only: it starts no payment.
+    Route::get('/teams/{team:uuid}/billing', [TeamBillingController::class, 'show'])->middleware('throttle:60,1,billing.view')->name('billing.show');
     Route::get('/teams/{team:uuid}/licences/buy', [TeamLicencesController::class, 'buy'])->name('licences.buy');
     Route::post('/teams/{team:uuid}/licences/buy', [TeamLicencesController::class, 'checkout'])->middleware('throttle:10,1,licences.checkout')->name('licences.checkout');
     Route::get('/licences/return/{result?}', [TeamLicencesController::class, 'returned'])->whereIn('result', ['success', 'failed'])->middleware('throttle:60,1,licences.return')->name('licences.return');
