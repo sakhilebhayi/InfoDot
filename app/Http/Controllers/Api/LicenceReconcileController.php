@@ -12,7 +12,8 @@ use Illuminate\Http\Request;
 /**
  * GET /api/licences/reconcile/{team_uuid}: what InfoDot holds for one company's licence batches, for Dot.Finance's read-only
  * `licences:reconcile` (which compares it with its own records and changes nothing). Signed with the same secret and scheme as Finance's
- * confirmations (a GET signs the empty body); refused entirely while that secret is unset. Read-only, one company per call, and it carries no
+ * confirmations, and the signature covers the method and path (Signature::readHeaders), so a captured one cannot be replayed against another
+ * company's address; refused entirely while that secret is unset. Read-only, one company per call, and it carries no
  * person, email or price: only batch uuid, status, quantity, interval and the end of the paid period.
  *
  * This is NOT the R-13 `/api/entitlements/{uuid}` contract: that path is Finance's own, which InfoDot reads. Finance's reconcile URL template is
@@ -24,7 +25,7 @@ class LicenceReconcileController extends Controller
     {
         $secret = (string) config('platform_subscriptions.confirmation_secret');
 
-        if (! Signature::valid($secret, $request->header(Signature::TIMESTAMP_HEADER), $request->header(Signature::SIGNATURE_HEADER), $request->getContent(), (int) config('platform_subscriptions.signature_window', 300))) {
+        if (! Signature::validRead($secret, $request->header(Signature::TIMESTAMP_HEADER), $request->header(Signature::SIGNATURE_HEADER), $request->method(), $request->getPathInfo(), $request->getContent(), (int) config('platform_subscriptions.signature_window', 300))) {
             return response()->json(['error' => 'invalid_request'], 401);
         }
 

@@ -16,12 +16,14 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /** R-13/R-53 licensing: one free licence (the owner's), paid licences for everyone else, held by invitations, race-safe, never removing anyone, never inventing a price. */
 class SeatLedgerTest extends TestCase
 {
     use RefreshDatabase;
+    use SellsInLiveMode;
 
     private function company(): array
     {
@@ -39,6 +41,7 @@ class SeatLedgerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Mail::fake();
         config(['licensing.included_seats' => 1, 'licensing.price.amount_minor_units' => null, 'licensing.price.annual_amount_minor_units' => null, 'licensing.price.currency' => null, 'licensing.finance_connected' => false]);
     }

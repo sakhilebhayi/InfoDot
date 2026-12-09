@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\CommercialModeController;
 use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\Connect\ActiveCompanyController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
@@ -117,6 +118,12 @@ Route::get('/finance/platform-plans', FinancePlatformPlansController::class)
 Route::get('/licences/reconcile/{teamUuid}', LicenceReconcileController::class)
     ->middleware('throttle:finance-callbacks')
     ->name('api.licences.reconcile');
+
+// Commercial readiness C2: Dot.Finance reads the commercial mode before it starts a payment with a live key. Signed over the method and
+// path with the licence secret; refused entirely while that secret is unset. See CommercialModeController.
+Route::get('/commercial/mode', CommercialModeController::class)
+    ->middleware('throttle:finance-callbacks')
+    ->name('api.commercial.mode');
 
 // LiveKit tells InfoDot who connected to a seminar room. Signed with the LiveKit API secret; see SeminarRoomWebhookController.
 Route::post('/seminars/livekit-webhook', SeminarRoomWebhookController::class)

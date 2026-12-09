@@ -40,6 +40,25 @@ final class Signature
         return [self::TIMESTAMP_HEADER => (string) $timestamp, self::SIGNATURE_HEADER => $signature];
     }
 
+    /**
+     * Checks a read that names its target (see readHeaders): the signature covers the method and the request path, so it cannot be
+     * replayed against another company's address. Same rules as valid() otherwise.
+     */
+    public static function validRead(string $secret, ?string $timestamp, ?string $signature, string $method, string $path, string $body, int $window): bool
+    {
+        if ($secret === '' || $timestamp === null || $signature === null || ! preg_match('/\A\d{1,12}\z/', $timestamp)) {
+            return false;
+        }
+
+        if (abs(time() - (int) $timestamp) > $window) {
+            return false;
+        }
+
+        $expected = self::readHeaders($secret, $method, '/'.ltrim($path, '/'), $body, (int) $timestamp)[self::SIGNATURE_HEADER];
+
+        return hash_equals($expected, $signature);
+    }
+
     /** True only for a non-empty secret, a whole-number timestamp inside the window, and a matching signature. */
     public static function valid(string $secret, ?string $timestamp, ?string $signature, string $body, int $window): bool
     {

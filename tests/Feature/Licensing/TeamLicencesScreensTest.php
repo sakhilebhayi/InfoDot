@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
+use Tests\Concerns\SellsInLiveMode;
 
 /**
  * R-53 phase 3: the upgrade journey, the purchase call to Dot.Finance (a fake one here), the owner's actions behind their warning pages, the
@@ -27,11 +28,14 @@ use Livewire\Livewire;
  */
 class TeamLicencesScreensTest extends LicenceTestCase
 {
+    use SellsInLiveMode;
+
     private const CHECKOUT = 'https://checkout.paystack.test/abc123';
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         config([
             'licensing.finance_connected' => true, 'licensing.finance.url' => 'https://finance.example.test', 'licensing.finance.secret' => 'finance-secret-for-tests',
             'licensing.finance.cancel_enabled' => false,

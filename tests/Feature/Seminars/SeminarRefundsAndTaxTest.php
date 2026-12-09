@@ -21,16 +21,19 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /** Attendee refunds, partial refunds, disputes, receipts and commission invoices for paid seminars. */
 class SeminarRefundsAndTaxTest extends TestCase
 {
     use RefreshDatabase;
+    use SellsInLiveMode;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Cache::flush();
         config(['seminars.paid.agreement_approved' => true, 'seminars.paid.enabled' => true, 'seminars.paid.callback_secret' => 'cb', 'licensing.finance.url' => 'https://finance.test', 'licensing.finance.secret' => 'platform-secret',
             'seminars.paid.issuer' => ['name' => 'InfoDot (Pty) Ltd', 'address' => '1 Test Street, Cape Town', 'vat_number' => '4123456789']]);

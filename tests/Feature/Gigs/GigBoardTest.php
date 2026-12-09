@@ -21,12 +21,14 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /** R-76 P1: the gig board, from posting to payout, with the money held by Dot.Finance throughout. */
 class GigBoardTest extends TestCase
 {
     use RefreshDatabase;
+    use SellsInLiveMode;
 
     private const SECRET = 'gig-escrow-test-secret';
 
@@ -41,6 +43,7 @@ class GigBoardTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Mail::fake();
         config(['gigs.payments.enabled' => true, 'gigs.payments.url' => 'https://finance.test', 'gigs.payments.secret' => self::SECRET]);
         $this->fakeFinance();

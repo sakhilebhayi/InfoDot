@@ -81,6 +81,8 @@ class AdminCentreAccessTest extends AdminCentreTestCase
             ['POST', '/admin/platforms/connections/events/'.$this->connectEventId.'/retry', []],
             ['GET', '/admin/platforms/outbox', []],
             ['POST', '/admin/platforms/outbox/'.$this->outboxId.'/retry', []],
+            ['GET', '/admin/platforms/commercial', []],
+            ['POST', '/admin/platforms/commercial', $why + ['mode' => 'ready', 'confirmation' => 'ready']],
             ['GET', '/admin/platforms/payments', []],
             ['GET', '/admin/platforms/audit', []],
         ];
@@ -108,7 +110,7 @@ class AdminCentreAccessTest extends AdminCentreTestCase
         // Each registered route appears in doors() (decision and action routes several times), and each carries the gate.
         // R-54's four sign-in branding routes need a registered platform to act on and are walked, gate included, in
         // tests/Feature/CentralLogin/BrandingAdminTest; the loop below still checks that they carry the gate.
-        $this->assertCount(24, $registered->reject(fn ($route) => str_contains((string) $route->getName(), '.branding')));
+        $this->assertCount(26, $registered->reject(fn ($route) => str_contains((string) $route->getName(), '.branding')));
         $this->assertCount(4, $registered->filter(fn ($route) => str_contains((string) $route->getName(), '.branding')));
 
         foreach ($registered as $route) {

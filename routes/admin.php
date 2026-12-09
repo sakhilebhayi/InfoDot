@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\GrowthCentreController;
 use App\Http\Controllers\Admin\Platforms\BrandingController;
 use App\Http\Controllers\Admin\Platforms\BundlesController;
 use App\Http\Controllers\Admin\Platforms\CatalogueController;
+use App\Http\Controllers\Admin\Platforms\CommercialController;
 use App\Http\Controllers\Admin\Platforms\CompaniesController;
 use App\Http\Controllers\Admin\Platforms\ConnectionsController;
 use App\Http\Controllers\Admin\Platforms\InfrastructureController;
@@ -60,6 +61,12 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
     Route::controller(ConnectionsController::class)->group(function () {
         Route::get('/connections', 'index')->middleware('throttle:60,1,admin.platforms.view')->name('.connections');
         Route::post('/connections/events/{row}/retry', 'retry')->whereNumber('row')->middleware('throttle:30,1,admin.platforms.act')->name('.connections.retry');
+    });
+
+    // Commercial readiness C2: whether InfoDot takes money. Changing it needs the mode's name typed and a reason.
+    Route::controller(CommercialController::class)->group(function () {
+        Route::get('/commercial', 'show')->middleware('throttle:60,1,admin.platforms.view')->name('.commercial');
+        Route::post('/commercial', 'update')->middleware('throttle:10,1,admin.commercial.act')->name('.commercial.update');
     });
 
     Route::controller(RecordsController::class)->group(function () {
