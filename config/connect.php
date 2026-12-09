@@ -74,6 +74,8 @@ return [
             'files' => ['documents.write'],
             // A step done in Dot.HR starts an onboarding or offboarding checklist for the person the step is given to.
             'hr' => ['work.create', 'work.read'],
+            // A process started by a form: InfoDot lists the business's forms and switches the start on or off for one form.
+            'forms' => ['records.read', 'starts.manage'],
         ],
     ],
 
@@ -101,6 +103,7 @@ return [
         'summary.read' => 'reads totals and counts, never the records themselves',
         'work.create' => 'makes the record for a process step, for the person who started the run',
         'work.read' => 'reads whether that work is finished',
+        'starts.manage' => 'starts a business process each time a chosen form is filled in, never reading the answers',
     ],
 
     /*
@@ -140,6 +143,14 @@ return [
     | Switching it off stops new saves; documents already in Dot.Files stay there.
     */
     'process_documents' => (bool) env('CONNECT_PROCESS_DOCUMENTS', false),
+
+    /*
+    | Processes started by a form (knowledge to execution Phase 3, Dot.Forms). An owner or administrator links a process
+    | to one of the business's forms; each new copy of that form then starts a run, in the linker's name, holding a link
+    | to the copy in Dot.Forms and never the answers. Switching it off stops new links and new starts; links and runs
+    | already made stay.
+    */
+    'form_starts' => (bool) env('CONNECT_FORM_STARTS', false),
 
     /*
     | Process reminders through Dot.Notify (knowledge to execution Phase 3). When a step is given to someone, is due

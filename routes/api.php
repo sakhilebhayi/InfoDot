@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\Connect\ActiveCompanyController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
+use App\Http\Controllers\Api\Connect\ProcessStartController;
 use App\Http\Controllers\Api\Connect\RegistryController;
 use App\Http\Controllers\Api\Connect\TokenController;
 use App\Http\Controllers\Api\Connect\WorkUpdateController;
@@ -67,6 +68,12 @@ Route::post('/connect/v1/work-updates', WorkUpdateController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-token')
     ->name('api.connect.work-updates');
+
+// Knowledge to execution Phase 3: Dot.Forms says a copy came in, and the processes linked to that form start a run.
+Route::post('/connect/v1/process-starts', ProcessStartController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-token')
+    ->name('api.connect.process-starts');
 
 // A platform registers (and removes) pointers to the objects it owns. Authenticated by that
 // platform's secret. See ResourceRegistryController.

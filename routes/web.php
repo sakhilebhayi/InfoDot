@@ -376,6 +376,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::post('/{process}/settings', [BusinessProcessController::class, 'settings'])->middleware('throttle:20,1,business.processes.write')->name('.settings');
         Route::post('/{process}/reviewed', [BusinessProcessController::class, 'reviewed'])->middleware('throttle:20,1,business.processes.write')->name('.reviewed');
         Route::post('/{process}/document', [BusinessProcessController::class, 'saveDocument'])->middleware('throttle:10,1,business.processes.write')->name('.document');
+        Route::post('/{process}/form', [BusinessProcessController::class, 'linkForm'])->middleware('throttle:10,1,business.processes.write')->name('.form');
+        Route::delete('/{process}/form', [BusinessProcessController::class, 'unlinkForm'])->middleware('throttle:10,1,business.processes.write')->name('.form.unlink');
         Route::post('/{process}/runs', [ProcessRunController::class, 'start'])->middleware('throttle:20,1,business.processes.run')->name('.runs.start');
     });
     Route::post('/solutions/{solution}/make-process', [BusinessProcessController::class, 'fromSolution'])->whereNumber('solution')->middleware('throttle:10,1,business.processes.write')->name('solutions.make-process');
