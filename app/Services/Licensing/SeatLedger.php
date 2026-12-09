@@ -9,6 +9,7 @@ use App\Models\TeamLicence;
 use App\Models\TeamLicenceEvent;
 use App\Models\User;
 use App\Services\Commercial\CommercialMode;
+use App\Services\Commercial\CommercialSettings;
 use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -38,7 +39,7 @@ class SeatLedger
      */
     public function freeAllowance(?TeamLicence $licence = null): int
     {
-        $base = max(0, (int) config('licensing.included_seats'));
+        $base = app(CommercialSettings::class)->freeSeats();
 
         if ($licence === null || $licence->included_seats === null) {
             return $base;
@@ -100,12 +101,13 @@ class SeatLedger
         return (int) LicenceBatch::where('team_id', $team->getKey())->whereIn('status', [LicenceBatch::ACTIVE, LicenceBatch::GRACE, LicenceBatch::REFUNDED])->get()->filter->covers()->sum('quantity');
     }
 
-    /** The approved price of one extra licence (ex VAT), or null when no price has been decided: it comes from configuration only and is never defaulted. */
+    /** The approved price of one extra licence (ex VAT), or null when no price has been decided: it comes from the commercial settings (admin, else the server's values) and is never defaulted. */
     public function price(): ?array
     {
-        $amount = config('licensing.price.amount_minor_units');
-        $annual = config('licensing.price.annual_amount_minor_units');
-        $currency = config('licensing.price.currency');
+        $settings = app(CommercialSettings::class);
+        $amount = $settings->unitPrice('month');
+        $annual = $settings->unitPrice('year');
+        $currency = $settings->currency();
 
         return filled($amount) && filled($currency)
             ? ['amount_minor_units' => (int) $amount, 'annual_amount_minor_units' => filled($annual) ? (int) $annual : null, 'currency' => (string) $currency]

@@ -34,6 +34,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Accounts\SignInDevices;
+use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Notifications\AccountMail;
@@ -87,6 +88,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // One fetcher (and one time budget) per request, shared by robots.txt checks and the page reader.
         $this->app->scoped(SafeFetcher::class);
+
+        // The commercial settings are read once per request (or queued job) from the audit trail (commercial readiness C3).
+        $this->app->scoped(CommercialSettings::class);
 
         // Cashier registers POST /stripe/webhook. InfoDot takes no payments through Stripe (payments are Dot.Finance's), so the route is
         // never registered, whatever is in the environment (R-72, F-03).

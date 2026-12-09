@@ -60,6 +60,60 @@
         </div>
     </section>
 
+    @php
+        $rand = fn (?int $cents) => $cents === null ? '' : number_format($cents / 100, 2, '.', '');
+    @endphp
+    <section class="ix-panel ix-vgap" aria-labelledby="cm-settings" data-commercial-settings>
+        <div class="ix-panel__head"><h2 id="cm-settings">Free places and prices</h2><span class="ix-hint">{{ $savedHere ? 'Set here' : 'The server\'s values, until saved here' }}</span></div>
+        <div class="ix-panel__body">
+            <dl class="ix-biz__facts">
+                <div><dt>Free places per company</dt><dd>{{ $settings['free_seats'] }}</dd></div>
+                <div><dt>Extra licence, per user per month</dt><dd>{{ \App\Services\Licensing\SeatLedger::formatMoney($settings['monthly_price_cents'], $settings['currency']) ?? 'No price set' }}</dd></div>
+                <div><dt>Extra licence, per user per year</dt><dd>{{ \App\Services\Licensing\SeatLedger::formatMoney($settings['yearly_price_cents'], $settings['currency']) ?? 'No price set' }}</dd></div>
+                <div><dt>Grace after a failed payment or a shortfall</dt><dd>{{ $settings['grace_days'] }} {{ $settings['grace_days'] === 1 ? 'day' : 'days' }}</dd></div>
+            </dl>
+            <p class="ix-hint">A price set here sells nothing until InfoDot is in live mode. A new price applies to purchases started after the change; a purchase already started keeps the price in its quote. A company with its own grandfathered allowance keeps it until its date.</p>
+
+            <form method="post" action="{{ route('admin.platforms.commercial.settings') }}" class="ix-form">
+                @csrf
+                <div class="ix-form__row">
+                    <div class="ix-field">
+                        <label class="ix-label" for="cs-free">Free places per company, the owner's included</label>
+                        <input id="cs-free" name="free_seats" type="number" inputmode="numeric" min="1" max="{{ (int) config('licensing.max_online_users', 100) }}" class="ix-input ix-adm__short" value="{{ old('free_seats', $settings['free_seats']) }}" required>
+                    </div>
+                    <div class="ix-field">
+                        <label class="ix-label" for="cs-grace">Grace days</label>
+                        <input id="cs-grace" name="grace_days" type="number" inputmode="numeric" min="1" max="60" class="ix-input ix-adm__short" value="{{ old('grace_days', $settings['grace_days']) }}" required>
+                    </div>
+                </div>
+                <div class="ix-form__row">
+                    <div class="ix-field">
+                        <label class="ix-label" for="cs-month">Monthly price per extra user, in rand (empty: no price)</label>
+                        <input id="cs-month" name="monthly_price" type="text" inputmode="decimal" maxlength="10" class="ix-input ix-adm__short" value="{{ old('monthly_price', $rand($settings['monthly_price_cents'])) }}">
+                    </div>
+                    <div class="ix-field">
+                        <label class="ix-label" for="cs-year">Yearly price per extra user, in rand (empty: monthly only)</label>
+                        <input id="cs-year" name="yearly_price" type="text" inputmode="decimal" maxlength="10" class="ix-input ix-adm__short" value="{{ old('yearly_price', $rand($settings['yearly_price_cents'])) }}">
+                    </div>
+                </div>
+                <div class="ix-field">
+                    <label class="ix-label" for="cs-currency">Currency</label>
+                    <select id="cs-currency" name="currency" class="ix-select ix-select--auto">
+                        <option value="">No currency (no price)</option>
+                        @foreach ($currencies as $code)<option value="{{ $code }}" @selected(old('currency', $settings['currency']) === $code)>{{ $code }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="ix-field">
+                    <label class="ix-label" for="cs-confirm">Only when lowering the free places: type "lower free places"</label>
+                    <input id="cs-confirm" name="confirmation" type="text" maxlength="40" class="ix-input ix-adm__code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    <p class="ix-hint">Companies with more people than the new number start their grace days. Nobody is removed.</p>
+                </div>
+                @include('admin.platforms._reason', ['id' => 'cs-reason'])
+                <div><button type="submit" class="ix-btn ix-btn--primary">Save the settings</button></div>
+            </form>
+        </div>
+    </section>
+
     <section class="ix-panel ix-vgap" aria-labelledby="cm-history">
         <div class="ix-panel__head"><h2 id="cm-history">Changes</h2><a class="ix-hint" href="{{ route('admin.platforms.audit', ['about' => 'commercial']) }}">Full audit trail</a></div>
         <div class="ix-panel__body">@include('admin.platforms._trail', ['events' => $history])</div>

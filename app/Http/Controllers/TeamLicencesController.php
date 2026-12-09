@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\LicenceBatch;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Commercial\CommercialSettings;
 use App\Services\Licensing\FinanceCheckout;
 use App\Services\Licensing\LicenceAssignments;
 use App\Services\Licensing\LicenceBatches;
@@ -148,7 +149,7 @@ class TeamLicencesController extends Controller
         $batch = fn () => LicenceBatch::where('team_id', $team->getKey())->where('uuid', (string) $request->input('batch', $request->query('batch')))->firstOrFail();
         $summary = $this->ledger->summary($team);
         $over = fn (int $fewer) => max(0, $this->assignments->licensedCount($team) - ($summary['capacity'] - $fewer));
-        $graceDays = max(1, (int) config('licensing.grace_days', 14));
+        $graceDays = app(CommercialSettings::class)->graceDays();
 
         switch ($action) {
             case 'release':

@@ -5,6 +5,7 @@ namespace App\Services\Licensing;
 use App\Models\LicenceBatch;
 use App\Models\Team;
 use App\Models\TeamLicence;
+use App\Services\Commercial\CommercialSettings;
 
 /**
  * What a purchase of extra licences costs, worked out on the server from configuration only (R-53 decisions D1 to D3, D12). Nothing is
@@ -30,8 +31,8 @@ class LicencePricing
             throw new LicenceRefused('Choose at least one licence.');
         }
 
-        $unit = config($interval === LicenceBatch::YEAR ? 'licensing.price.annual_amount_minor_units' : 'licensing.price.amount_minor_units');
-        $currency = config('licensing.price.currency');
+        $unit = app(CommercialSettings::class)->unitPrice($interval);
+        $currency = app(CommercialSettings::class)->currency();
 
         if (! filled($unit) || ! filled($currency) || (int) $unit < 1) {
             throw new LicenceRefused('Paid licences cannot be bought just now: no price has been set. Nothing has been charged.');
@@ -63,8 +64,8 @@ class LicencePricing
      */
     public function costOf(int $count, string $interval): ?array
     {
-        $unit = config($interval === LicenceBatch::YEAR ? 'licensing.price.annual_amount_minor_units' : 'licensing.price.amount_minor_units');
-        $currency = config('licensing.price.currency');
+        $unit = app(CommercialSettings::class)->unitPrice($interval);
+        $currency = app(CommercialSettings::class)->currency();
 
         if (! filled($unit) || ! filled($currency) || (int) $unit < 1 || $count < 1) {
             return null;

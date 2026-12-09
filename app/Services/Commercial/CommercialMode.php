@@ -74,7 +74,7 @@ class CommercialMode
     /** The latest change, for the page: who, when, why. */
     public function latest(): ?PlatformCatalogueEvent
     {
-        return PlatformCatalogueEvent::where('subject_type', self::SUBJECT)->orderByDesc('id')->first();
+        return PlatformCatalogueEvent::where('subject_type', self::SUBJECT)->where('subject_key', 'mode')->orderByDesc('id')->first();
     }
 
     /**
