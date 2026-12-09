@@ -37,6 +37,8 @@ final class TemplateDrafts
                 'role' => $s['role'] ?? null,
                 'due_days' => isset($s['due_days']) ? (int) $s['due_days'] : null,
                 'approval' => (bool) ($s['approval'] ?? false),
+                // A batch written in the Phase A shape names each step's level itself; a shape file may still set it.
+                'level' => ProcessShape::level($s['level'] ?? null),
             ], $t['steps']);
             $steps = self::withLevels($steps, $shape['levels'] ?? []);
 
