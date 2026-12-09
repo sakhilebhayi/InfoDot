@@ -5,6 +5,7 @@ namespace App\Services\Licensing;
 use App\Models\LicenceBatch;
 use App\Models\PlatformPaymentConfirmation;
 use App\Models\Team;
+use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Earn\PartnerProgramme;
 use App\Services\Platforms\PaymentEventRefused;
@@ -138,7 +139,7 @@ class LicenceBatchEvents
     private function change(string $type, array $body, LicenceBatch $batch, ?CarbonImmutable $periodStart, ?CarbonImmutable $periodEnd): ?array
     {
         $status = $batch->status;
-        $graceDays = max(1, (int) config('licensing.grace_days', 14));
+        $graceDays = app(CommercialSettings::class)->graceDays();
 
         switch ($type) {
             case PlatformPaymentConfirmation::PAID:

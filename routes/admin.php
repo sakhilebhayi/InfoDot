@@ -67,6 +67,7 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
     Route::controller(CommercialController::class)->group(function () {
         Route::get('/commercial', 'show')->middleware('throttle:60,1,admin.platforms.view')->name('.commercial');
         Route::post('/commercial', 'update')->middleware('throttle:10,1,admin.commercial.act')->name('.commercial.update');
+        Route::post('/commercial/settings', 'updateSettings')->middleware('throttle:10,1,admin.commercial.act')->name('.commercial.settings');
     });
 
     Route::controller(RecordsController::class)->group(function () {
