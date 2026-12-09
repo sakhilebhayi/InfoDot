@@ -87,7 +87,7 @@
                         <form method="POST" action="{{ route('business.processes.step.sign-off', [$team, $run, $step]) }}" class="ix-procdo">
                             @csrf
                             <p class="ix-hint">The owner or an administrator signs this step off.</p>
-                            <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">approval</span>The work is done: ask for sign-off</button>
+                            <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">send</span>The work is done: ask for sign-off</button>
                         </form>
                     @elseif ($run->isOpen() && $step->needs_approval && $step->sign_off_asked_at === null)
                         <p class="ix-hint">Waiting for the owner or an administrator to approve.</p>

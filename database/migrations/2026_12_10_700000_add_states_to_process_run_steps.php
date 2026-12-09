@@ -15,7 +15,9 @@ return new class extends Migration
     {
         Schema::table('process_run_steps', function (Blueprint $table) {
             $table->string('outcome', 20)->nullable()->after('done_at');
-            $table->foreignId('sign_off_asked_by')->nullable()->after('outcome')->constrained('users')->nullOnDelete();
+            // users.id is an unsigned int here, as done_by and assignee_id are.
+            $table->unsignedInteger('sign_off_asked_by')->nullable()->after('outcome');
+            $table->foreign('sign_off_asked_by')->references('id')->on('users')->nullOnDelete();
             $table->timestamp('sign_off_asked_at')->nullable()->after('sign_off_asked_by');
         });
     }
@@ -23,8 +25,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('process_run_steps', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('sign_off_asked_by');
-            $table->dropColumn(['outcome', 'sign_off_asked_at']);
+            $table->dropForeign(['sign_off_asked_by']);
+            $table->dropColumn(['outcome', 'sign_off_asked_by', 'sign_off_asked_at']);
         });
     }
 };
