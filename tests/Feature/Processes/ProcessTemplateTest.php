@@ -155,6 +155,33 @@ class ProcessTemplateTest extends TestCase
         $this->actingAs($this->owner)->get(route('business.processes.template', [$this->team, $template]))->assertNotFound();
     }
 
+    public function test_publish_all_publishes_only_the_waiting_templates_on_the_page_under_the_same_rules(): void
+    {
+        $this->loadBatchOne();
+        $waiting = ProcessTemplate::where('status', ProcessTemplate::IN_REVIEW)->orderBy('id')->get();
+        $noSource = $waiting[0];
+        $noSource->forceFill(['sources' => 'A book on the shelf'])->save();
+        $lateArrival = $waiting[1];
+        $ids = $waiting->except([$lateArrival->id])->pluck('id')->all();
+
+        $this->actingAs($this->owner)->post(route('process-templates.review.publish-all'), ['ids' => $ids])->assertNotFound();
+        $this->assertSame(12, ProcessTemplate::where('status', ProcessTemplate::IN_REVIEW)->count());
+
+        $this->actingAs($this->moderator)->get(route('process-templates.review'))->assertOk()->assertSee('Publish all 12 waiting');
+        $this->actingAs($this->moderator)->post(route('process-templates.review.publish-all'), ['ids' => $ids, 'note' => 'Published together.'])
+            ->assertRedirect(route('process-templates.review'))
+            ->assertSessionHas('status', fn (string $s) => str_starts_with($s, '10 templates are published.') && str_contains($s, $noSource->title));
+
+        $this->assertSame(10, ProcessTemplate::where('status', ProcessTemplate::PUBLISHED)->where('reviewed_by_user_id', $this->moderator->id)->count());
+        $this->assertSame(ProcessTemplate::IN_REVIEW, $noSource->fresh()->status);
+        $this->assertSame(ProcessTemplate::IN_REVIEW, $lateArrival->fresh()->status);
+        $this->actingAs($this->moderator)->get(route('process-templates.review'))->assertSee('Publish all 2 waiting');
+
+        $this->library->forceFill(['is_moderator' => true, 'two_factor_secret' => encrypt('secret'), 'two_factor_confirmed_at' => now()])->save();
+        $this->actingAs($this->library)->post(route('process-templates.review.publish-all'), ['ids' => [$lateArrival->id]])->assertRedirect();
+        $this->assertSame(ProcessTemplate::IN_REVIEW, $lateArrival->fresh()->status);
+    }
+
     public function test_a_template_without_a_source_address_is_never_published(): void
     {
         $template = $this->template();

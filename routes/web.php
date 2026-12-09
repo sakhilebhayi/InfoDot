@@ -688,6 +688,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     // Knowledge to execution, Phase 2: the process template review queue.
     Route::get('/moderation/process-templates', [TemplateReviewController::class, 'index'])->name('process-templates.review');
     Route::get('/moderation/process-templates/{template}', [TemplateReviewController::class, 'edit'])->name('process-templates.review.edit');
+    Route::post('/moderation/process-templates/publish-all', [TemplateReviewController::class, 'publishAll'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.publish-all');
     Route::post('/moderation/process-templates/{template}', [TemplateReviewController::class, 'update'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.update');
     Route::post('/moderation/process-templates/{template}/publish', [TemplateReviewController::class, 'publish'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.publish');
     Route::post('/moderation/process-templates/{template}/withdraw', [TemplateReviewController::class, 'withdraw'])->middleware('throttle:30,1,earn.review')->name('process-templates.review.withdraw');

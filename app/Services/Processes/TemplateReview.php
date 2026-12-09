@@ -55,6 +55,32 @@ class TemplateReview
             'review_note' => $note, 'published_at' => $template->published_at ?? now()])->save();
     }
 
+    /**
+     * Publishes, in one action, the waiting templates the reviewer had in front of them. The same rules hold as for one template: a template the
+     * reviewer drafted, or one without a source address, is left in review and named, and a template that arrived after the page was loaded
+     * is not touched because its id was not on the page.
+     *
+     * @param  list<int>  $ids
+     * @return array{published: int, left: list<string>}
+     */
+    public function publishAll(User $reviewer, array $ids, ?string $note): array
+    {
+        $this->mustReview($reviewer);
+        $published = 0;
+        $left = [];
+
+        foreach (ProcessTemplate::whereKey($ids)->where('status', ProcessTemplate::IN_REVIEW)->orderBy('title')->get() as $template) {
+            try {
+                $this->publish($reviewer, $template, $note);
+                $published++;
+            } catch (ValidationException) {
+                $left[] = $template->title;
+            }
+        }
+
+        return ['published' => $published, 'left' => $left];
+    }
+
     public function withdraw(User $reviewer, ProcessTemplate $template, string $note): void
     {
         $this->mustReview($reviewer);
