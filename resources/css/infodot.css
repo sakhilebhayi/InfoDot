@@ -14619,3 +14619,35 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (prefers-reduced-motion: reduce) {
     .ix-proctpl__name { transition: none; }
 }
+
+/* Business journey, Phase C1: the setup check. Two short answers side by side, then a ledger of processes, each with four answers set as
+   a compact segmented choice. The reason field shows only under "Not for us" where :has() is supported, and stays visible elsewhere. */
+.ix-jset__top { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 40px; align-items: start; }
+.ix-jset { display: grid; margin: 12px 0 20px; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jset__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-jset__what { display: grid; gap: 2px; min-width: 0; }
+.ix-jset__name { color: var(--ix-text); font-weight: 700; text-decoration: none; overflow-wrap: break-word; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-jset__name:hover { color: var(--ix-signal-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-jset__area { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-jset__answers { display: inline-flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 2px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius-sm); background: var(--ix-sunken, var(--ix-ground)); min-width: 0; }
+.ix-jset__opt { position: relative; display: inline-flex; }
+.ix-jset__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ix-jset__opt span { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: calc(var(--ix-radius-sm) - 2px); color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; white-space: nowrap; transition: background-color var(--ix-dur-fast) var(--ix-ease), color var(--ix-dur-fast) var(--ix-ease); }
+.ix-jset__opt:hover span { color: var(--ix-text); }
+.ix-jset__opt input:checked + span { background: var(--ix-panel); color: var(--ix-text); box-shadow: 0 0 0 1px var(--ix-text); }
+.ix-jset__opt input:focus-visible + span { outline: 2px solid var(--ix-focus, var(--ix-text)); outline-offset: 2px; }
+.ix-jset__why { grid-column: 1 / -1; display: grid; gap: 4px; max-width: 520px; }
+.ix-jset__row:not(:has(input[value='not_for_us']:checked)):not(:has(.ix-error)) .ix-jset__why { display: none; }
+.ix-jset__said { margin: 0; color: var(--ix-text-2); text-align: right; }
+@media (max-width: 768px) {
+    .ix-jset__row { grid-template-columns: minmax(0, 1fr); }
+    .ix-jset__said { text-align: left; }
+    .ix-jset__answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ix-jset__opt span { justify-content: center; width: 100%; }
+}
+@media (pointer: coarse), (max-width: 768px) {
+    .ix-jset__opt span { height: 44px; padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ix-jset__name, .ix-jset__opt span { transition: none; }
+}
