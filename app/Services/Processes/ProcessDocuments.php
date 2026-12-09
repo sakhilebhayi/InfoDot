@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Connect\TokenIssuer;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
+use App\Support\Processes\ProcessShape;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
@@ -283,13 +284,19 @@ class ProcessDocuments
             $lines[] = 'What changed in this version: '.$version->change_summary;
         }
 
-        foreach (['What it is for' => $version->purpose, 'When it starts' => $version->trigger] as $heading => $text) {
-            if (filled($text)) {
+        $lines[] = 'Level: '.ProcessShape::levelName($version->level).'.';
+        $section = function (string $field) use ($version, &$lines): void {
+            $heading = ProcessShape::SECTIONS[$field]['label'];
+            if (filled($text = $version->getAttribute($field))) {
                 array_push($lines, '', $heading, str_repeat('-', mb_strlen($heading)), trim((string) $text));
             }
+        };
+
+        foreach (['purpose', 'trigger', 'prerequisites', 'required_information', 'resources', 'involved', 'approvers', 'duration', 'documents'] as $field) {
+            $section($field);
         }
 
-        $steps = $version->steps;
+        $steps = $version->stepsForLevel();
         array_push($lines, '', 'Steps', '-----');
 
         foreach ($steps as $i => $step) {
@@ -319,10 +326,20 @@ class ProcessDocuments
             }
         }
 
-        foreach (['What done looks like' => $version->expected_outcome, 'How you check it went well' => $version->measures] as $heading => $text) {
-            if (filled($text)) {
-                array_push($lines, '', $heading, str_repeat('-', mb_strlen($heading)), trim((string) $text));
+        foreach (['expected_outcome', 'completion_criteria', 'measures', 'common_mistakes'] as $field) {
+            $section($field);
+        }
+
+        if (($indicators = $version->indicators ?? []) !== []) {
+            array_push($lines, '', 'What to measure', '---------------');
+            foreach ($indicators as $row) {
+                $lines[] = '- '.$row['name'].(filled($row['unit'] ?? null) ? ' ('.$row['unit'].')' : '').(filled($row['how'] ?? null) ? ': '.$row['how'] : '');
             }
+        }
+
+        $names = ProcessShape::platformChoices();
+        if (($platforms = array_values(array_filter(array_map(fn ($k) => $names[$k] ?? null, $version->platforms ?? [])))) !== []) {
+            array_push($lines, '', 'Dot platforms that help', '-----------------------', implode(', ', $platforms));
         }
 
         array_push($lines, '', 'This document is saved from InfoDot each time a version is approved. Change the process in InfoDot, not here:',

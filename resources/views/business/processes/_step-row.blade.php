@@ -40,6 +40,14 @@
                 @error("steps.$i.due_days")<p class="ix-error">{{ $message }}</p>@enderror
             </div>
             <div class="ix-field">
+                <label class="ix-label" for="step-{{ $i }}-level">Level</label>
+                <select class="ix-select" id="step-{{ $i }}-level" name="steps[{{ $i }}][level]">
+                    @foreach (\App\Support\Processes\ProcessShape::LEVELS as $key => $l)
+                        <option value="{{ $key }}" @selected(\App\Support\Processes\ProcessShape::level($s['level'] ?? null) === $key)>{{ $key === 'essential' ? 'Essential, always done' : $l['name'].' and above' }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="ix-field">
                 <label class="ix-label" for="step-{{ $i }}-needs">What to have ready</label>
                 <input class="ix-input" id="step-{{ $i }}-needs" name="steps[{{ $i }}][needs]" type="text" maxlength="500" value="{{ $s['needs'] ?? '' }}" placeholder="The signed quote">
             </div>

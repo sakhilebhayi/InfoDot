@@ -6,6 +6,7 @@ use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
+use App\Support\Processes\ProcessShape;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -25,17 +26,18 @@ class ProcessTemplateController extends Controller
 
         $filters = $request->validate([
             'area' => ['nullable', 'string', Rule::in(array_keys(ProcessTemplate::FUNCTIONS))],
-            'stage' => ['nullable', 'string', Rule::in(array_keys(ProcessTemplate::MATURITY))],
+            // Older links named the maturity; each still lands on the stage it became.
+            'stage' => ['nullable', 'string', Rule::in([...array_keys(ProcessShape::STAGES), ...array_keys(ProcessShape::STAGE_OF_MATURITY)])],
         ]);
         $area = $filters['area'] ?? null;
-        $stage = $filters['stage'] ?? null;
+        $stage = isset($filters['stage']) ? (ProcessShape::STAGE_OF_MATURITY[$filters['stage']] ?? $filters['stage']) : null;
 
         $published = ProcessTemplate::published()->orderBy('title')
-            ->get(['id', 'slug', 'title', 'function', 'maturity', 'summary', 'steps']);
+            ->get(['id', 'slug', 'title', 'function', 'maturity', 'stage', 'summary', 'steps']);
 
         $shown = $published
             ->when($area, fn ($c) => $c->where('function', $area))
-            ->when($stage, fn ($c) => $c->where('maturity', $stage))
+            ->when($stage, fn ($c) => $c->where('stage', $stage))
             ->values();
 
         return view('business.processes.templates', [
@@ -46,8 +48,8 @@ class ProcessTemplateController extends Controller
             'stage' => $stage,
             // Only the areas that have something in them are offered, so a filter never leads to an empty page.
             'areas' => collect(ProcessTemplate::FUNCTIONS)->only($published->pluck('function')->unique()->all()),
-            'stages' => collect(ProcessTemplate::MATURITY)->only($published->pluck('maturity')->unique()->all()),
-            'startHere' => $published->where('maturity', 'getting_started')->take(6)->values(),
+            'stages' => collect(ProcessShape::STAGES)->map(fn (array $s) => $s['name'])->only($published->pluck('stage')->unique()->all()),
+            'startHere' => $published->where('stage', 'start')->take(6)->values(),
             'total' => $published->count(),
             'canUse' => $this->access->drafts($request->user(), $team),
         ]);
@@ -56,10 +58,13 @@ class ProcessTemplateController extends Controller
     public function show(Request $request, Team $team, ProcessTemplate $template): View
     {
         abort_unless($this->access->isMember($request->user(), $team) && $template->isPublished(), 404);
+        $level = ProcessShape::level($request->query('level'));
 
         return view('business.processes.template', [
             'team' => $team,
             'template' => $template,
+            'level' => $level,
+            'steps' => $template->stepsForLevel($level),
             'roleNames' => BusinessProcessController::roles(),
             'canUse' => $this->access->drafts($request->user(), $team),
         ]);
@@ -69,8 +74,9 @@ class ProcessTemplateController extends Controller
     {
         abort_unless($template->isPublished() && $this->access->isMember($request->user(), $team), 404);
         abort_unless($this->access->drafts($request->user(), $team), 403);
+        $level = $request->validate(['level' => ['nullable', Rule::in(ProcessShape::levelKeys())]])['level'] ?? null;
 
-        $process = $this->processes->createFromTemplate($team, $request->user(), $template);
+        $process = $this->processes->createFromTemplate($team, $request->user(), $template, $level);
 
         return redirect()->route('business.processes.draft', [$team, $process])
             ->with('status', 'Your own copy of the template is saved as a draft. Change anything that is not how your business works, then send it for approval.');

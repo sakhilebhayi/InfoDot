@@ -12,6 +12,7 @@ use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessFormStarts;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
+use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -153,9 +154,11 @@ class BusinessProcessController extends Controller
     {
         $this->mustBelong($team, $process);
         abort_unless($this->access->canStartVersion($request->user(), $process), 403);
-        $this->processes->startVersion($process, $request->user());
+        $level = $request->validate(['level' => ['nullable', Rule::in(ProcessShape::levelKeys())]])['level'] ?? null;
+        $this->processes->startVersion($process, $request->user(), $level);
 
-        return redirect()->route('business.processes.draft', [$team, $process]);
+        return redirect()->route('business.processes.draft', [$team, $process])
+            ->with('status', $level !== null ? 'A new draft at the '.ProcessShape::levelName($level).' level. The version in use stays as it is until this one is approved.' : null);
     }
 
     public function submit(Request $request, Team $team, BusinessProcess $process): RedirectResponse
@@ -319,11 +322,9 @@ class BusinessProcessController extends Controller
             ->values()->all()]);
 
         return $request->validate([
+            ...ProcessShape::rules(),
             'name' => ['required', 'string', 'max:120'],
-            'purpose' => ['nullable', 'string', 'max:1000'],
-            'trigger' => ['nullable', 'string', 'max:255'],
-            'expected_outcome' => ['nullable', 'string', 'max:1000'],
-            'measures' => ['nullable', 'string', 'max:1000'],
+            'level' => ['nullable', Rule::in(ProcessShape::levelKeys())],
             'category' => ['nullable', 'string', 'max:60'],
             'change_summary' => [$withSummary ? 'nullable' : 'prohibited', 'string', 'max:500'],
             'steps' => ['required', 'array', 'min:1', 'max:50'],
@@ -338,6 +339,7 @@ class BusinessProcessController extends Controller
             'steps.required' => 'Add at least one step.',
             'steps.*.title.required' => 'Every step needs a title.',
             'steps.*.due_days.max' => 'A step can be due at most 365 days after the run starts.',
+            'platforms.*.in' => 'Choose a Dot platform from the list.',
         ]);
     }
 }

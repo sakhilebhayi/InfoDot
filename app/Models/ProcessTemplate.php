@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Processes\ProcessShape;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,10 +16,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $title
  * @property string $function
  * @property string $maturity
+ * @property string|null $stage start, manage or grow
+ * @property list<string>|null $platforms
+ * @property list<array{name: string, unit: ?string, how: ?string}>|null $indicators
  * @property string $status
  * @property int $version
  * @property int $review_months
- * @property list<array{title: string, instructions: ?string, needs: ?string, role: ?string, due_days: ?int, approval: bool}> $steps
+ * @property list<array{title: string, instructions: ?string, needs: ?string, role: ?string, due_days: ?int, approval: bool, level?: string}> $steps
  */
 class ProcessTemplate extends Model
 {
@@ -57,16 +61,25 @@ class ProcessTemplate extends Model
         'established' => 'Established',
     ];
 
+    /** Where a business is in its life: Start, Manage or Grow. */
+    public const STAGES = ProcessShape::STAGES;
+
     /** The words a reviewer can correct, with the label a reader sees, in reading order. */
     public const SECTIONS = [
         'purpose' => 'Why a business needs it',
         'trigger' => 'When it is used',
+        'prerequisites' => 'Before you start',
+        'required_information' => 'Information you need',
         'involved' => 'Who is involved',
+        'approvers' => 'Who signs it off',
         'resources' => 'What you need',
+        'duration' => 'How long it takes',
         'documents' => 'Documents to keep',
         'dot_tools' => 'Dot tools that can help',
         'expected_outcome' => 'What done looks like',
+        'completion_criteria' => 'When it is complete',
         'measures' => 'How to tell it is working',
+        'common_mistakes' => 'Common mistakes',
         'sources' => 'Sources',
     ];
 
@@ -74,7 +87,7 @@ class ProcessTemplate extends Model
 
     protected function casts(): array
     {
-        return ['steps' => 'array', 'version' => 'integer', 'review_months' => 'integer', 'reviewed_at' => 'datetime', 'published_at' => 'datetime'];
+        return ['steps' => 'array', 'platforms' => 'array', 'indicators' => 'array', 'version' => 'integer', 'review_months' => 'integer', 'reviewed_at' => 'datetime', 'published_at' => 'datetime'];
     }
 
     public function getRouteKeyName(): string
@@ -101,6 +114,21 @@ class ProcessTemplate extends Model
     public function maturityName(): string
     {
         return self::MATURITY[$this->maturity] ?? ucfirst(str_replace('_', ' ', $this->maturity));
+    }
+
+    public function stageName(): string
+    {
+        return ProcessShape::STAGES[$this->stage ?? '']['name'] ?? ProcessShape::STAGES[ProcessShape::STAGE_OF_MATURITY[$this->maturity] ?? 'manage']['name'];
+    }
+
+    /**
+     * The steps of the template at one level.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function stepsForLevel(string $level): array
+    {
+        return ProcessShape::stepsFor($this->steps, $level);
     }
 
     /** @return list<string> the non-empty lines of one section */

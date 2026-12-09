@@ -146,7 +146,7 @@ class ProcessTemplateTest extends TestCase
         $this->assertSame(ProcessTemplate::PUBLISHED, $template->status);
         $this->assertSame($this->moderator->id, (int) $template->reviewed_by_user_id);
 
-        $form = $template->only(['title', 'function', 'maturity', 'summary', 'review_months', 'steps', ...array_keys(ProcessTemplate::SECTIONS)]);
+        $form = $template->only(['title', 'function', 'stage', 'summary', 'review_months', 'steps', 'platforms', 'indicators', ...array_keys(ProcessTemplate::SECTIONS)]);
         $form['title'] = 'Invoicing and chasing payment';
         $this->actingAs($this->moderator)->post(route('process-templates.review.update', $template), $form)->assertRedirect(route('process-templates.review.edit', $template));
         $template->refresh();
