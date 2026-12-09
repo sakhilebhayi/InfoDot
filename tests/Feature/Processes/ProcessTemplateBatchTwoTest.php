@@ -21,6 +21,9 @@ class ProcessTemplateBatchTwoTest extends TestCase
     /** The batch file prefix under database/processes. */
     protected const BATCH = 'templates_batch2_';
 
+    /** The lifecycle stage every template in the batch belongs to. */
+    protected const STAGE = 'start';
+
     /** The ten titles approved in docs/programme/business-journey/CATALOGUE.md, numbers 1 to 10. */
     protected const SLUGS = [
         'testing-a-business-idea',
@@ -69,8 +72,8 @@ class ProcessTemplateBatchTwoTest extends TestCase
         $platforms = array_keys(ProcessShape::platformChoices());
 
         foreach (ProcessTemplate::all() as $t) {
-            $this->assertSame('start', $t->stage, $t->slug);
-            $this->assertSame('getting_started', $t->maturity, $t->slug);
+            $this->assertSame(static::STAGE, $t->stage, $t->slug);
+            $this->assertSame(array_search(static::STAGE, ProcessShape::STAGE_OF_MATURITY, true), $t->maturity, $t->slug);
             $this->assertArrayHasKey($t->function, ProcessTemplate::FUNCTIONS, $t->slug);
 
             foreach (ProcessShape::SECTIONS as $field => $rule) {
@@ -132,7 +135,7 @@ class ProcessTemplateBatchTwoTest extends TestCase
 
             foreach (ProcessShape::levelKeys() as $level) {
                 $this->actingAs($owner)->get(route('business.processes.template', [$team, $t->fresh(), 'level' => $level]))
-                    ->assertOk()->assertSee($t->title)->assertSee($t->steps[0]['title']);
+                    ->assertOk()->assertSee($t->title)->assertSee($t->fresh()->stepsForLevel($level)[0]['title']);
             }
         }
     }
