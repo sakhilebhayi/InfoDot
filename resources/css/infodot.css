@@ -14704,3 +14704,37 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-jnext .ix-h3 { margin: 0 0 8px; }
 .ix-jnext__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
 .ix-jnext__list li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--ix-rule); min-width: 0; }
+
+/* Business workspace, W1: the home as the company's workspace. The gate says where the company stands in one line; below it the journey desk,
+   then pairs of ledger blocks (today's work beside customers waiting, processes beside people) and the company's platforms by purpose. Each
+   block is a heading over a ruled list, like the journey desk, never a card inside a card. Something late carries a danger rule, in words too. */
+.ix-ws-stand { margin: 6px 0 0; color: inherit; opacity: 0.86; }
+.ix-ws .ix-jdesk { margin-bottom: 28px; }
+.ix-ws-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 40px; margin: 0 0 32px; }
+.ix-ws-block { min-width: 0; }
+.ix-ws-block__h { margin: 0 0 10px; padding-top: 12px; border-top: 2px solid var(--area, var(--ix-text)); font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-ws-block__sub, .ix-ws-block__none { margin: 0 0 10px; color: var(--ix-text-2); max-width: 64ch; }
+.ix-ws-block__more { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 0; font-size: var(--dot-text-body-sm-size); }
+.ix-ws-block__more a { color: var(--ix-text); text-underline-offset: 3px; }
+.ix-ws-list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-ws-list li { display: grid; gap: 2px; padding: 10px 0 10px 12px; border-bottom: 1px solid var(--ix-rule); box-shadow: inset 1px 0 0 var(--ix-rule); min-width: 0; }
+.ix-ws-list li.is-urgent { box-shadow: inset 1px 0 0 var(--ix-danger); }
+.ix-ws-list li.is-urgent .ix-ws-list__why { color: var(--ix-danger); }
+.ix-ws-list__name { color: var(--ix-text); font-weight: 700; text-decoration: none; overflow-wrap: break-word; min-width: 0; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-ws-list__name:hover { color: var(--ix-signal-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-ws-list__name:focus-visible, .ix-ws-block__more a:focus-visible, .ix-ws-eco a:focus-visible { outline: 2px solid var(--ix-focus, currentColor); outline-offset: 2px; border-radius: 2px; }
+.ix-ws-list__why { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.ix-ws-eco__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 40px; padding-top: 4px; }
+.ix-ws-eco__group { min-width: 0; }
+.ix-ws-eco__label { margin: 0 0 6px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-ws-eco__group ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-ws-eco__group li { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--ix-rule); min-width: 0; }
+.ix-ws-eco__group a { color: var(--ix-text); font-weight: 700; text-decoration: none; }
+.ix-ws-eco__group a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ix-ws-eco__group span { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); overflow-wrap: break-word; }
+@media (max-width: 900px) {
+    .ix-ws-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ix-ws-list__name { transition: none; }
+}
