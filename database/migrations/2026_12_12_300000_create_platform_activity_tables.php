@@ -19,7 +19,9 @@ return new class extends Migration
             $table->foreignId('team_id')->constrained('teams')->cascadeOnDelete();
             $table->string('external_id', 100);
             $table->string('audience', 12);
-            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
+            // users.id is an unsigned integer (increments), so the link must be one too, or MySQL refuses the foreign key.
+            $table->unsignedInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
             $table->string('title', 160);
             $table->string('what', 160);
             $table->string('url', 500);
