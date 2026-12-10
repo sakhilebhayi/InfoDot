@@ -123,6 +123,16 @@
             @endif
         </div>
 
+        <section class="ix-ws-block ix-ws-act" aria-labelledby="ws-act-h" data-workspace-activity>
+            <h2 class="ix-ws-block__h" id="ws-act-h">Business activity</h2>
+            @if ($activity === [])
+                <p class="ix-ws-block__none">Nothing has happened in the last {{ \App\Services\Workspace\CompanyActivity::DAYS }} days that you can see. Processes, appointments and notices about the company show here as they happen.</p>
+            @else
+                @include('business._activity-list', ['entries' => $activity])
+            @endif
+            <p class="ix-ws-block__more"><a href="{{ route('business.activity', $team) }}">All activity</a></p>
+        </section>
+
         <section class="ix-ws-block ix-ws-eco" aria-labelledby="ws-eco-h" data-workspace-ecosystem>
             <h2 class="ix-ws-block__h" id="ws-eco-h">My Dot ecosystem</h2>
             @if ($ecosystem === [])

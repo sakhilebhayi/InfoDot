@@ -12,6 +12,7 @@ use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\NextSteps;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Workspace\CompanyActivity;
 use App\Services\Workspace\Workspace;
 use App\Services\Workspace\WorkspaceFeature;
 use App\Support\CompanyEssentials;
@@ -110,6 +111,7 @@ class HomeController extends Controller
             'today' => $workspace->today($team, $user, array_column($nextSteps, 'url')),
             'customers' => $workspace->customers($team, $user),
             'processes' => $workspace->processes($team, $user),
+            'activity' => app(CompanyActivity::class)->for($team, $user, 6),
             'ecosystem' => $workspace->ecosystem($company['rows']),
         ]);
     }

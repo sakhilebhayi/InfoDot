@@ -30,6 +30,7 @@ use App\Http\Controllers\BusinessStandingController;
 use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CapturePreviewController;
+use App\Http\Controllers\CompanyActivityController;
 use App\Http\Controllers\ConnectedPlatformsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CookieConsentController;
@@ -350,6 +351,9 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/business/{team:uuid}/save', [BusinessCollectionController::class, 'save'])->middleware('throttle:60,1,collections.save')->name('business.save');
     Route::post('/business/{team:uuid}/feature', [BusinessFeatureController::class, 'request'])->middleware('throttle:5,60,business.feature')->name('business.feature');
     Route::get('/business/{team:uuid}/insights', [BusinessInsightsController::class, 'show'])->name('business.insights');
+
+    // Business workspace, W3: the company's activity.
+    Route::get('/business/{team:uuid}/activity', [CompanyActivityController::class, 'show'])->middleware('throttle:60,1,business.activity')->name('business.activity');
 
     // Business journey, Phase C1: the setup check, behind the journey desk switch.
     Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(function () {

@@ -281,13 +281,37 @@ class UserNotice extends Model
         self::IDENTITY_ALERT, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED,
     ];
 
+    /**
+     * Business workspace, W3: how much attention a notice needs. Critical: something is wrong with the account. High: someone waits on this
+     * person (an approval, a sign-off, a customer, a booking to accept, an invitation). Information: news the person need not act on.
+     * Normal: everything else.
+     *
+     * @var array<string, string>
+     */
+    public const PRIORITIES = ['critical' => 'Critical', 'high' => 'Needs you', 'normal' => 'Update', 'information' => 'For information'];
+
+    public static function priorityOf(string $kind): string
+    {
+        return match (true) {
+            in_array($kind, [self::IDENTITY_CONFLICT, self::IDENTITY_ALERT, self::GIG_PAYOUT_FAILED, self::SEMINAR_LINK_BROKEN], true) => 'critical',
+            in_array($kind, [
+                self::PROCESS_APPROVAL_WANTED, self::PROCESS_SIGN_OFF_WANTED, self::PROCESS_STEP_ASSIGNED, self::PROCESS_REVIEW_DUE,
+                self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP,
+                self::BOOKING_RECEIVED, self::BOOKING_RESCHEDULE_REQUESTED, self::TEAM_INVITATION, self::RELATIONSHIP_REQUEST,
+                self::GIG_APPLICATION, self::GIG_DELIVERED, self::GIG_DISPUTED, self::SUPPORT_ASSIGNED, self::SUPPORT_PERSON_REPLIED,
+            ], true) => 'high',
+            in_array(self::categoryOf($kind), ['knowledge', 'seminars', 'platforms'], true) => 'information',
+            default => 'normal',
+        };
+    }
+
     public $timestamps = false;
 
-    protected $fillable = ['user_id', 'kind', 'subject_type', 'subject_id', 'ref', 'read_at', 'archived_at', 'created_at'];
+    protected $fillable = ['user_id', 'team_id', 'priority', 'kind', 'subject_type', 'subject_id', 'ref', 'read_at', 'archived_at', 'created_at'];
 
     protected function casts(): array
     {
-        return ['read_at' => 'datetime', 'archived_at' => 'datetime', 'created_at' => 'datetime', 'subject_id' => 'integer'];
+        return ['read_at' => 'datetime', 'archived_at' => 'datetime', 'created_at' => 'datetime', 'subject_id' => 'integer', 'team_id' => 'integer'];
     }
 
     /** @return BelongsTo<User, $this> */
