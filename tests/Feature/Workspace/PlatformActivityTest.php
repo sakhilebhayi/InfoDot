@@ -73,6 +73,12 @@ class PlatformActivityTest extends TestCase
 
         $this->report(['items' => [$this->item('t1', ['what' => 'Task done', 'priority' => 'normal'])], 'removed' => ['t5']])->assertOk()->assertJson(['saved' => 1, 'removed' => 1]);
         $this->assertSame(['Task done'], PlatformActivity::pluck('what')->all());
+
+        $this->report(['items' => [$this->item('t9')], 'complete' => true])->assertOk()->assertJson(['saved' => 1, 'removed' => 1]);
+        $this->assertSame(['t9'], PlatformActivity::pluck('external_id')->all());
+
+        $this->report(['items' => [], 'complete' => true])->assertOk()->assertJson(['removed' => 1]);
+        $this->assertSame(0, PlatformActivity::count());
     }
 
     public function test_wrong_secret_company_without_the_platform_and_switch_off_are_refused(): void

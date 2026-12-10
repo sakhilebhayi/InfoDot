@@ -15,8 +15,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Business workspace, W4: takes in what a Dot platform reports about a company's work, and reads it back for one person.
  *
- * A report is the platform's current set for the company: items it sends are added or replaced, ids it lists as removed go, and the time of
- * the report is kept so a quiet platform shows as quiet. Every item is checked: the company must hold the platform, a person named must
+ * A report says what changed for the company: items it sends are added or replaced, ids it lists as removed go, and a complete report
+ * (the platform's whole current set) also drops anything it no longer lists. The time of the report is kept so a quiet platform shows as quiet. Every item is checked: the company must hold the platform, a person named must
  * belong to the company, and the link must point at the platform's own address over https.
  */
 class PlatformActivityFeed
@@ -33,7 +33,7 @@ class PlatformActivityFeed
      * @param  list<mixed>  $removed
      * @return array{saved: int, removed: int, refused: list<string>}|null null when the company does not hold the platform
      */
-    public function receive(string $platform, Team $team, array $items, array $removed): ?array
+    public function receive(string $platform, Team $team, array $items, array $removed, bool $complete = false): ?array
     {
         if (! $this->platforms->companyHolds($team, $platform)) {
             return null;
@@ -56,12 +56,18 @@ class PlatformActivityFeed
 
         $gone = array_values(array_filter(array_map(fn ($id) => is_string($id) ? Input::text($id) : '', $removed), fn ($id) => $id !== '' && strlen($id) <= 100));
 
-        $removedCount = DB::transaction(function () use ($platform, $team, $rows, $gone) {
+        $removedCount = DB::transaction(function () use ($platform, $team, $rows, $gone, $complete) {
             foreach ($rows as $row) {
                 PlatformActivity::updateOrCreate(['platform' => $platform, 'team_id' => $team->id, 'external_id' => $row['external_id']], $row);
             }
 
             $count = $gone === [] ? 0 : PlatformActivity::where('platform', $platform)->where('team_id', $team->id)->whereIn('external_id', $gone)->delete();
+
+            // A complete report is the whole current set: anything the platform no longer lists has been dealt with.
+            if ($complete) {
+                $count += PlatformActivity::where('platform', $platform)->where('team_id', $team->id)
+                    ->whereNotIn('external_id', array_column($rows, 'external_id'))->delete();
+            }
 
             DB::table('platform_activity_feeds')->upsert(
                 [['platform' => $platform, 'team_id' => $team->id, 'reported_at' => now()]],

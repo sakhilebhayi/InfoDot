@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 /**
  * POST /api/connect/v1/activity (business workspace, W4): a Dot platform reports the current state of a company's work there, so the
  * company's workspace can show it. The platform proves itself with its secret and may only report for a company that holds it. Body:
- * {company: uuid, items: [{id, title, what, url, at, priority?, audience?, person?}], removed: [id]}. An empty report still counts: it
+ * {company: uuid, items: [{id, title, what, url, at, priority?, audience?, person?}], removed: [id], complete?: bool}. An empty report still counts: it
  * tells InfoDot the platform is alive.
  */
 class ActivityController extends Controller
@@ -45,7 +45,7 @@ class ActivityController extends Controller
         }
 
         $team = Team::where('uuid', $company)->where('personal_team', false)->first();
-        $result = $team !== null ? $feed->receive($caller, $team, array_values($items), array_values($removed)) : null;
+        $result = $team !== null ? $feed->receive($caller, $team, array_values($items), array_values($removed), $request->boolean('complete')) : null;
 
         // A company that does not exist and one that does not hold this platform are answered alike.
         if ($result === null) {
