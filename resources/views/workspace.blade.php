@@ -1,41 +1,33 @@
+@use('Illuminate\Support\Str')
+@use('App\Services\Workspace\Office')
+@use('App\Support\Processes\ProcessShape')
 <x-app-layout>
     @php
-        $first = \Illuminate\Support\Str::before(auth()->user()->name, ' ');
+        $first = Str::before(auth()->user()->name, ' ');
         $hour = (int) now()->format('G');
         $greeting = $hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good evening');
+        $attention = collect($office['attention']);
+
+        // Each room counts the attention lines from its own platforms; a room with an overdue line has the red wall, one with any line the gold.
+        $rooms = collect($office['departments'])->map(function (array $d) use ($attention, $customers, $today) {
+            $platforms = $d['key'] === 'other'
+                ? collect($d['cards'])->pluck('platform')->concat(collect($d['idle'])->pluck('platform'))->all()
+                : (Office::DEPARTMENTS[$d['key']]['platforms'] ?? []);
+            $lines = $attention->whereIn('platform', $platforms);
+            $need = $lines->count() + ($d['key'] === 'customers' ? $customers['total'] + collect($today)->where('urgent', true)->count() : 0);
+            $over = $lines->where('overdue', true)->count() > 0 || $lines->where('priority', 'critical')->count() > 0;
+
+            return $d + ['need' => $need, 'tone' => $over ? 'over' : ($need > 0 ? 'wait' : 'calm')];
+        })->reject(fn (array $d) => $d['key'] === 'people' && $d['cards'] === [] && $d['idle'] === [])->values();
+
+        $cards = $rooms->pluck('cards')->flatten(1)->keyBy('platform');
+        $trayTone = $attention->where('overdue', true)->count() > 0 || $attention->where('priority', 'critical')->count() > 0 ? 'over' : ($attention->isNotEmpty() ? 'wait' : 'calm');
         $level = $desk ? $desk['levels'][$desk['current']] : null;
-        $inPlace = $desk ? collect($desk['levels'])->sum('done') : null;
+        $running = count($processes);
+        $plate = ['work' => 'plat', 'money' => 'doc', 'customers' => 'k', 'people' => 'ppl', 'tools' => 'an', 'other' => 'plat'];
     @endphp
 
-    {{-- Business workspace, W1: the gate names the company and says, in words, where it stands. No tiles and no invented figures: every
-         number here is counted from the company's own records. --}}
-    <section class="ix-gate" aria-label="Your company">
-        <div class="ix-gate__inner">
-            <div class="ix-gate__who">
-                <h1>{{ $team->name }}</h1>
-                <p>{{ $greeting }}, {{ $first }}. Here is what is happening at {{ $team->name }}.</p>
-                <p class="ix-ws-stand" data-workspace-stand>
-                    @if ($level)
-                        Level {{ $desk['current'] }}, {{ $level['name'] }}. <a class="ix-ws-stand__link" href="{{ route('business.journey.progress', $team) }}">{{ $inPlace }} {{ \Illuminate\Support\Str::plural('process', $inPlace) }} in place</a>.
-                    @endif
-                    {{ $memberCount }} {{ \Illuminate\Support\Str::plural('person', $memberCount) }}@if ($role), you are {{ \Illuminate\Support\Str::lower($role) === 'owner' ? 'the owner' : 'an '.\Illuminate\Support\Str::lower($role) }}@endif.
-                </p>
-                <p class="ix-ws-stand ix-office__brief" data-office-brief>
-                    @if ($office['attention_total'] === 0)
-                        Nothing needs you right now.
-                    @else
-                        {{ $office['attention_total'] }} {{ $office['attention_total'] === 1 ? 'thing needs' : 'things need' }} you, from {{ \Illuminate\Support\Arr::join($office['sources'], ', ', ' and ') }}.
-                        <a class="ix-ws-stand__link" href="#office-att-h">See what</a>
-                    @endif
-                </p>
-            </div>
-            @if (filled($team->code))
-                <p class="ix-gate__code"><span class="ix-sr">Owner code </span>{{ $team->code }}</p>
-            @endif
-        </div>
-    </section>
-
-    <div class="ix-home ix-ws ix-office" data-workspace>
+    <div class="ix-yd" data-workspace>
         @if (request()->boolean('verified'))
             <p class="ix-alert" role="status">Your email address is confirmed. You are in.</p>
         @endif
@@ -43,183 +35,247 @@
             <p class="ix-alert" role="status">{{ session('status') }}</p>
         @endif
 
-        {{-- Digital office, O2: what needs this person across every platform, most pressing first. Each line names the platform that holds the
-             work and opens the exact record there, signed in and in this company. --}}
-        <section class="ix-office__att" aria-labelledby="office-att-h" data-office-attention>
-            <h2 class="ix-ws-block__h" id="office-att-h">Needs your attention</h2>
-            @if ($office['attention'] === [])
-                <p class="ix-ws-block__none">Nothing urgent and nothing due. Overdue work, approvals and replies owed show here, from every Dot platform the business uses.</p>
-            @else
-                @foreach (array_chunk($office['attention'], \App\Services\Workspace\Office::ATTENTION) as $n => $chunk)
-                    @if ($n === 1)<details class="ix-office__rest"><summary>Show {{ count($office['attention']) - \App\Services\Workspace\Office::ATTENTION }} more</summary>@endif
-                    @if ($n <= 1)
-                        <ol class="ix-office__lines">
-                            @foreach ($n === 0 ? $chunk : array_slice($office['attention'], \App\Services\Workspace\Office::ATTENTION) as $item)
-                                <li @class(['is-critical' => $item['priority'] === 'critical']) data-office-line="{{ $item['platform'] }}">
-                                    @include('office._logo', ['logo' => $item['logo'], 'class' => 'ix-office__logo'])
-                                    <div class="ix-office__what">
-                                        <a href="{{ $item['url'] }}">{{ $item['title'] }}</a>
-                                        <span>{{ $item['what'] }}, in {{ $item['name'] }}</span>
-                                    </div>
-                                    <p class="ix-office__meta">
-                                        @if ($item['label'] !== '')<span @class(['ix-chip', 'ix-chip--open' => $item['priority'] !== 'critical', 'ix-office__crit' => $item['priority'] === 'critical'])>{{ $item['label'] }}</span>@endif
-                                        @include('office._when')
-                                    </p>
-                                </li>
-                            @endforeach
-                        </ol>
+        <div class="ix-yd__wrap">
+            <aside class="ix-yd__side" aria-label="Reception">
+                {{-- Reception: who the company is, and a directory of the rooms with what each needs. --}}
+                <section class="ix-yd-rec" aria-labelledby="yd-name">
+                    <p class="ix-yd-rec__label">Reception</p>
+                    <h1 id="yd-name">{{ $team->name }}</h1>
+                    @if (filled($team->code))
+                        <p class="ix-yd-rec__code"><span class="ix-sr">Owner code </span>{{ $team->code }}</p>
                     @endif
-                    @if ($n === 1)</details>@endif
-                @endforeach
-            @endif
-        </section>
-
-        {{-- The departments: each Dot platform the business uses sits in the function it serves. A platform that reports has a desk with its
-             own figures; one that does not report yet is one line, never an empty desk with zeros. --}}
-        @foreach ($office['departments'] as $department)
-            <section class="ix-dept" aria-labelledby="dept-{{ $department['key'] }}-h" data-office-department="{{ $department['key'] }}">
-                <header class="ix-dept__head">
-                    <h2 class="ix-ws-block__h" id="dept-{{ $department['key'] }}-h">{{ $department['label'] }}</h2>
-                    <p>{{ $department['about'] }}</p>
-                </header>
-
-                <div class="ix-dept__desks">
-                    @if ($department['key'] === 'customers')
-                        <article class="ix-desk ix-desk--front" aria-labelledby="desk-front" data-office-card="infodot" data-workspace-today>
-                            <header class="ix-desk__head">
-                                @include('office._logo', ['logo' => null, 'class' => 'ix-desk__logo'])
-                                <div class="ix-desk__id">
-                                    <h3 id="desk-front">Front desk</h3>
-                                    <p>Appointments, enquiries and steps due, in InfoDot</p>
-                                </div>
-                            </header>
-                            <dl class="ix-desk__figs">
-                                <div @class(['ix-desk__fig', 'is-attention' => collect($today)->contains('urgent', true)])><dt>Today's work</dt><dd><span class="ix-desk__num">{{ count($today) }}</span></dd></div>
-                                <div @class(['ix-desk__fig', 'is-warning' => $customers['total'] > 0])><dt><a href="{{ route('business.inbox', $team) }}">Customers waiting</a></dt><dd><span class="ix-desk__num">{{ $customers['total'] }}</span></dd></div>
-                            </dl>
-                            @if ($today === [])
-                                <p class="ix-desk__none">Nothing is due today or tomorrow. Appointments, customer follow-ups and steps given to you show here when they are due.</p>
-                            @else
-                                <ol class="ix-desk__items">
-                                    @foreach ($today as $item)
-                                        <li data-today-kind="{{ $item['kind'] }}" @class(['is-urgent' => $item['urgent']])>
-                                            <a href="{{ $item['url'] }}">{{ $item['title'] }}</a>
-                                            <span class="ix-desk__why">{{ $item['why'] }}</span>
-                                        </li>
-                                    @endforeach
-                                </ol>
-                            @endif
-                            <div data-workspace-customers>
-                                @if ($customers['items'] === [])
-                                    <p class="ix-desk__none">No customer is waiting for a reply.</p>
-                                @else
-                                    <ol class="ix-desk__items">
-                                        @foreach ($customers['items'] as $item)
-                                            <li>
-                                                <a href="{{ $item['url'] }}">{{ $item['title'] }}</a>
-                                                <span class="ix-desk__why">{{ $item['why'] }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ol>
-                                @endif
-                            </div>
-                            <footer class="ix-desk__foot"><a href="{{ route('business.inbox', $team) }}">Open the inbox</a></footer>
-                        </article>
-                    @endif
-
-                    @foreach ($department['cards'] as $card)
-                        @include('office._card', ['card' => $card])
-                    @endforeach
-
-                    @if ($department['key'] === 'people' && $manages)
-                        <article class="ix-desk" aria-labelledby="desk-roster" data-workspace-people>
-                            <header class="ix-desk__head">
-                                @include('office._logo', ['logo' => null, 'class' => 'ix-desk__logo'])
-                                <div class="ix-desk__id">
-                                    <h3 id="desk-roster">Who works here</h3>
-                                    <p>{{ $memberCount }} {{ \Illuminate\Support\Str::plural('person', $memberCount) }} in {{ $team->name }}</p>
-                                </div>
-                            </header>
-                            <div class="ix-roster">
-                                @foreach ($people as $person)
-                                    <a href="{{ route('profile.show', ['id' => $person->id]) }}">
-                                        <x-ix.avatar :user="$person" />
-                                        <span>{{ $person->name }}</span>
-                                    </a>
-                                @endforeach
-                            </div>
-                            <footer class="ix-desk__foot"><a href="{{ route('teams.show', $team) }}">Invite and manage people</a></footer>
-                        </article>
-                    @endif
-                </div>
-
-                @if ($department['idle'] !== [])
-                    <ul class="ix-dept__idle" aria-label="Also in {{ \Illuminate\Support\Str::lower($department['label']) }}">
-                        @foreach ($department['idle'] as $idle)
-                            <li data-office-idle="{{ $idle['platform'] }}">
-                                @include('office._logo', ['logo' => $idle['logo'], 'class' => 'ix-office__logo'])
-                                <a href="{{ $idle['open'] }}">{{ $idle['name'] }}</a>
-                                <span>{{ $idle['about'] }}. {{ $idle['unavailable'] ? 'It cannot be opened right now.' : 'Its work will show here once it reports to InfoDot.' }}</span>
-                            </li>
+                    <p class="ix-yd-rec__hi" data-office-brief>
+                        {{ $greeting }}, {{ $first }}. {{ now()->format('l j F') }}.@if ($role) You are {{ Str::lower($role) === 'owner' ? 'the owner' : 'an '.Str::lower($role) }}.@endif
+                        @if ($office['attention_total'] === 0)
+                            Nothing needs you right now.
+                        @else
+                            {{ $office['attention_total'] }} {{ $office['attention_total'] === 1 ? 'thing needs' : 'things need' }} you, from {{ \Illuminate\Support\Arr::join($office['sources'], ', ', ' and ') }}.
+                        @endif
+                    </p>
+                    <h2 class="ix-yd-rec__h">Building directory</h2>
+                    <ul class="ix-yd-dir">
+                        <li><a href="#yd-tray-h"><span>In tray</span><b @class(['is-on' => $office['attention_total'] > 0])>{{ $office['attention_total'] }}</b></a></li>
+                        @foreach ($rooms as $room)
+                            <li><a href="#dept-{{ $room['key'] }}-h"><span>{{ $room['label'] }}</span><b @class(['is-on' => $room['need'] > 0])>{{ $room['need'] }}</b></a></li>
                         @endforeach
+                        <li><a href="#dept-journey-h"><span>Growing the business</span><b>{{ $level ? 'Level '.$desk['current'] : '' }}</b></a></li>
                     </ul>
-                @endif
-            </section>
-        @endforeach
+                </section>
 
-        {{-- The business journey is its own department: where the business stands, the next step and the processes under way. --}}
-        <section class="ix-dept ix-dept--journey" aria-labelledby="dept-journey-h" data-office-department="journey">
-            <header class="ix-dept__head">
-                <h2 class="ix-ws-block__h" id="dept-journey-h">Growing the business</h2>
-                <p>What to put in place next, and the processes the business is running.</p>
-            </header>
-            @if ($desk)
-                <x-journey.desk :desk="$desk" :team="$team" />
-            @elseif ($nextSteps !== [])
-                <section class="ix-panel" aria-labelledby="ws-next-h" data-workspace-next>
-                    <div class="ix-panel__body">
-                        <h3 class="ix-h2" id="ws-next-h">Your next steps</h3>
-                        <ol class="ix-ws-list">
-                            @foreach ($nextSteps as $item)
-                                <li data-next-kind="{{ $item['kind'] }}">
-                                    <a class="ix-ws-list__name" href="{{ $item['url'] }}">{{ $item['title'] }}</a>
-                                    <span class="ix-ws-list__why">{{ $item['why'] }}</span>
+                @if ($manages)
+                    <section class="ix-yd-box" aria-labelledby="yd-people-h" data-workspace-people>
+                        @php($in = collect($staff)->where('online', true)->count())
+                        <div class="ix-yd-box__head"><h2 id="yd-people-h">People</h2><span>{{ $in }} in, {{ count($staff) - $in }} out</span></div>
+                        <ul class="ix-yd-who">
+                            @foreach ($staff as $person)
+                                <li>
+                                    <a href="{{ route('profile.show', ['id' => $person['user']->id]) }}">{{ $person['user']->name }}</a>
+                                    <span class="ix-yd-who__role">{{ $person['role'] }}</span>
+                                    <span @class(['ix-yd-who__st', 'is-on' => $person['online']])>
+                                        @if ($person['online'])
+                                            Online now
+                                        @elseif ($person['seen'])
+                                            Last seen <time datetime="{{ $person['seen']->toIso8601String() }}">{{ $person['seen']->isToday() ? 'today, '.$person['seen']->format('H:i') : $person['seen']->format('j M, H:i') }}</time>
+                                        @else
+                                            Not signed in yet
+                                        @endif
+                                    </span>
                                 </li>
                             @endforeach
-                        </ol>
-                    </div>
+                        </ul>
+                        @if ($memberCount > count($staff))
+                            <p class="ix-yd-box__note">And {{ $memberCount - count($staff) }} more.</p>
+                        @endif
+                        <p class="ix-yd-box__note">Online comes from InfoDot sign-ins.</p>
+                        <a class="ix-yd-box__more" href="{{ route('teams.show', $team) }}">Invite and manage people</a>
+                    </section>
+                @endif
+
+                {{-- Notice board: when each platform last reported, and what changed in the company lately. --}}
+                <section class="ix-yd-box" aria-labelledby="ws-act-h" data-workspace-activity>
+                    <div class="ix-yd-box__head"><h2 id="ws-act-h">Notice board</h2></div>
+                    @if ($freshness !== [])
+                        <ul class="ix-yd-log">
+                            @foreach ($freshness as $f)
+                                <li @class(['is-quiet' => $f['quiet']])>
+                                    <span>{{ $f['name'] }} {{ $f['quiet'] ? 'has been quiet' : 'reported' }}</span>
+                                    <time datetime="{{ $f['reported_at']->toIso8601String() }}">{{ $f['quiet'] ? 'since '.$f['reported_at']->format('j M') : ($f['reported_at']->isToday() ? $f['reported_at']->format('H:i') : $f['reported_at']->format('j M')) }}</time>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                    @if ($activity === [])
+                        <p class="ix-yd-box__note">Nothing has happened in the last {{ \App\Services\Workspace\CompanyActivity::DAYS }} days that you can see.</p>
+                    @else
+                        @include('business._activity-list', ['entries' => array_slice($activity, 0, 3)])
+                    @endif
+                    <a class="ix-yd-box__more" href="{{ route('business.activity', $team) }}">All business activity</a>
                 </section>
-            @endif
-            <div class="ix-ws-block" data-workspace-processes>
-                <h3 class="ix-dept__sub">Processes in progress</h3>
-                @if ($processes === [])
-                    <p class="ix-ws-block__none">No process is running. When one starts, you can pick it up here where it was left.</p>
-                @else
-                    <ol class="ix-ws-list">
-                        @foreach ($processes as $run)
-                            <li class="ix-ws-list__run">
-                                <a class="ix-ws-list__name" href="{{ $run['url'] }}">{{ $run['name'] }}</a>
-                                <span class="ix-ws-list__why">{{ $run['done'] }} of {{ $run['total'] }} {{ \Illuminate\Support\Str::plural('step', $run['total']) }} done</span>
+            </aside>
+
+            <div class="ix-yd__main">
+                {{-- This week: the figures that move, and what falls due on each day. --}}
+                <section class="ix-yd-week" aria-labelledby="yd-week-h">
+                    <h2 id="yd-week-h">This week, {{ $week['from']->format('j') }} to {{ $week['to']->format('j F') }}</h2>
+                    <p class="ix-yd-week__sub">Each figure comes from the platform that holds it. Select one to act on it there.</p>
+                    <div class="ix-yd-figs">
+                        <a class="ix-yd-fig" href="#yd-tray-h">
+                            <span class="ix-yd-fig__k">In tray</span>
+                            <span @class(['ix-yd-fig__n', 'is-bad' => $trayTone === 'over', 'is-warn' => $trayTone === 'wait'])>{{ $office['attention_total'] }}</span>
+                            <span class="ix-yd-fig__l">{{ $office['attention_total'] === 0 ? 'Nothing needs you' : 'Waiting for you, most pressing first' }}</span>
+                        </a>
+                        <a class="ix-yd-fig" href="{{ route('business.inbox', $team) }}">
+                            <span class="ix-yd-fig__k">Customers</span>
+                            <span @class(['ix-yd-fig__n', 'is-warn' => $customers['total'] > 0])>{{ $customers['total'] }}</span>
+                            <span class="ix-yd-fig__l">{{ $customers['total'] === 1 ? 'Customer waiting for a reply' : 'Customers waiting for a reply' }}</span>
+                        </a>
+                        @foreach (['tasks' => 'Work', 'finance' => 'Money'] as $key => $label)
+                            @if (($card = $cards->get($key)) && $card['figures'] !== [])
+                                @php($f = $card['figures'][0])
+                                <a class="ix-yd-fig" href="{{ $f['open'] ?? $card['open'] }}">
+                                    <span class="ix-yd-fig__k">{{ $label }}</span>
+                                    <span @class(['ix-yd-fig__n', 'is-bad' => $f['tone'] === 'attention', 'is-warn' => $f['tone'] === 'warning'])>{{ $f['amount'] ?? number_format($f['count']) }}</span>
+                                    <span class="ix-yd-fig__l">{{ $f['label'] }}, in {{ $card['name'] }}</span>
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
+                    <ol class="ix-yd-days" aria-label="Due this week">
+                        <li @class(['is-bad' => $week['before'] > 0])><span>Before</span><b>{{ $week['before'] > 0 ? $week['before'].' overdue' : 'Nothing' }}</b></li>
+                        @foreach ($week['days'] as $day)
+                            <li @class(['is-today' => $day['today'], 'is-bad' => $day['past'] && $day['due'] > 0, 'is-warn' => ! $day['past'] && $day['due'] > 0])>
+                                <span>{{ $day['today'] ? 'Today, ' : '' }}{{ $day['date']->format('D j') }}</span>
+                                <b>{{ $day['due'] === 0 ? 'Nothing' : $day['due'].($day['past'] ? ' overdue' : ' due') }}</b>
                             </li>
                         @endforeach
                     </ol>
-                @endif
-                <p class="ix-ws-block__more"><a href="{{ route('business.processes', $team) }}">All processes</a> <a href="{{ route('business.processes.mine', $team) }}">Steps given to you</a></p>
-            </div>
-        </section>
+                </section>
 
-        <section class="ix-ws-block ix-ws-act" aria-labelledby="ws-act-h" data-workspace-activity>
-            <h2 class="ix-ws-block__h" id="ws-act-h">Business activity</h2>
-            @if ($activity === [])
-                <p class="ix-ws-block__none">Nothing has happened in the last {{ \App\Services\Workspace\CompanyActivity::DAYS }} days that you can see. Processes, appointments and notices about the company show here as they happen.</p>
-            @else
-                @include('business._activity-list', ['entries' => $activity])
-            @endif
-            <p class="ix-ws-block__more">
-                <a href="{{ route('business.activity', $team) }}">All activity</a>
-                @if ($company['can_manage'])<a href="{{ route('onboarding.recommendations') }}">Platforms suited to your business</a>@endif
-                <a href="{{ route('questions') }}">Ask other businesses</a>
-            </p>
-        </section>
+                <div class="ix-yd-ohead">
+                    <h2>The office</h2>
+                    <ul class="ix-yd-key" aria-label="How to read the rooms">
+                        <li><i class="is-bad" aria-hidden="true"></i>Red line: overdue</li>
+                        <li><i class="is-warn" aria-hidden="true"></i>Gold line: waiting</li>
+                        <li><i aria-hidden="true"></i>Grey line: all clear</li>
+                        <li><i class="is-hatch" aria-hidden="true"></i>Hatched: not added yet</li>
+                        <li class="is-dim">Dimmed: not connected</li>
+                    </ul>
+                </div>
+
+                <div class="ix-yd-plan">
+                    @foreach ($rooms as $i => $room)
+                        @if ($i === 1)
+                            @include('office._tray')
+                        @endif
+                        <section @class(['ix-yd-room', 'is-'.$room['tone'], 'ix-yd-room--wide' => $i === 0]) aria-labelledby="dept-{{ $room['key'] }}-h" data-office-department="{{ $room['key'] }}">
+                            <header class="ix-yd-plate ix-yd-plate--{{ $plate[$room['key']] ?? 'plat' }}">
+                                <h2 id="dept-{{ $room['key'] }}-h">{{ $room['label'] }}</h2>
+                                <span>{{ $room['need'] === 0 ? 'All clear' : ($room['tone'] === 'over' ? $room['need'].' need you' : $room['need'].' waiting') }}</span>
+                            </header>
+                            <div class="ix-yd-room__body">
+                                @if ($room['key'] === 'customers')
+                                    @include('office._front')
+                                @endif
+                                @foreach ($room['cards'] as $card)
+                                    @include('office._card', ['card' => $card])
+                                @endforeach
+                                @if ($room['idle'] !== [])
+                                    <ul class="ix-yd-idle" aria-label="Also in {{ Str::lower($room['label']) }}">
+                                        @foreach ($room['idle'] as $idle)
+                                            <li data-office-idle="{{ $idle['platform'] }}">
+                                                @include('office._logo', ['logo' => $idle['logo'], 'class' => 'ix-yd-idle__logo'])
+                                                <a href="{{ $idle['open'] }}">{{ $idle['name'] }}</a>
+                                                <span>{{ $idle['unavailable'] ? 'It cannot be opened right now.' : 'Not connected. Its work will show here once it reports to InfoDot.' }} {{ $idle['about'] }}.</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
+                        </section>
+                    @endforeach
+                    @if ($rooms->count() < 2)
+                        @include('office._tray')
+                    @endif
+
+                    {{-- Growing the business: the journey level, the next step and the processes under way. --}}
+                    <section @class(['ix-yd-grow', 'ix-yd-grow--full' => $suggestions === []]) aria-labelledby="dept-journey-h" data-office-department="journey" @if ($desk) data-journey-desk @endif>
+                        <div class="ix-yd-grow__head">
+                            <h2 id="dept-journey-h">Growing the business</h2>
+                            @if ($level)<span>Level {{ $desk['current'] }} of {{ count(ProcessShape::JOURNEY_LEVELS) }}</span>@endif
+                        </div>
+                        @if ($desk)
+                            <ol class="ix-yd-levels" aria-label="Journey levels, you are on level {{ $desk['current'] }}, {{ $level['name'] }}">
+                                @foreach ($desk['levels'] as $n => $l)
+                                    <li @class(['is-now' => $n === $desk['current'], 'is-past' => $n < $desk['current']])><i aria-hidden="true"></i><span>{{ $l['name'] }}</span></li>
+                                @endforeach
+                            </ol>
+                            @if ($next = $desk['next'])
+                                <div class="ix-yd-grow__next" data-journey-next>
+                                    <p class="ix-yd-grow__step">Up next: {{ $next->title }}</p>
+                                    <p class="ix-yd-grow__k">Step {{ $next->position }} of {{ $next->run->process->name }}{{ $next->assignee_id === auth()->id() ? ', given to you' : '' }}.</p>
+                                </div>
+                            @endif
+                        @endif
+                        @if ($nextSteps !== [])
+                            <div class="ix-yd-grow__list">
+                                <h3>Your next steps</h3>
+                                <ol>
+                                    @foreach ($nextSteps as $item)
+                                        <li data-next-kind="{{ $item['kind'] }}"><a href="{{ $item['url'] }}">{{ $item['title'] }}</a> <span>{{ $item['why'] }}</span></li>
+                                    @endforeach
+                                </ol>
+                            </div>
+                        @endif
+                        <div class="ix-yd-grow__figs" data-workspace-processes>
+                            @if ($level)
+                                <div><b class="is-gold">{{ $level['done'] }} of {{ max(1, $level['counted']) }}</b><span>Processes in place at this level</span></div>
+                            @endif
+                            <div><b>{{ $running }}</b><span>{{ $running === 0 ? 'No process is running.' : Str::plural('Process', $running).' running' }}</span></div>
+                        </div>
+                        @if ($processes !== [])
+                            <ol class="ix-yd-grow__runs">
+                                @foreach ($processes as $run)
+                                    <li><a href="{{ $run['url'] }}">{{ $run['name'] }}</a> <span>{{ $run['done'] }} of {{ $run['total'] }} {{ Str::plural('step', $run['total']) }} done</span></li>
+                                @endforeach
+                            </ol>
+                        @endif
+                        <div class="ix-yd-grow__acts">
+                            @if ($desk && ($next = $desk['next']))
+                                @if (app(\App\Services\Processes\ProcessAccess::class)->canTick(auth()->user(), $next))
+                                    <form method="POST" action="{{ route('business.processes.step.done', [$team, $next->run, $next]) }}">
+                                        @csrf
+                                        <button type="submit" class="ix-yd-go">Mark done</button>
+                                    </form>
+                                @endif
+                                <a class="ix-yd-go ix-yd-go--line" href="{{ route('business.processes.run', [$team, $next->run]) }}#step-{{ $next->position }}">Open the step</a>
+                                <a class="ix-yd-go ix-yd-go--line" href="{{ route('seek', ['step' => $next->id]) }}">I'm stuck</a>
+                            @endif
+                            @if ($desk)
+                                <a class="ix-yd-go ix-yd-go--line" href="{{ route('business.journey.progress', $team) }}">The whole journey</a>
+                            @endif
+                            <a class="ix-yd-go ix-yd-go--line" href="{{ route('business.processes', $team) }}">All processes</a>
+                        </div>
+                    </section>
+
+                    @if ($suggestions !== [])
+                        <section class="ix-yd-room ix-yd-lot" aria-labelledby="yd-lot-h">
+                            <header class="ix-yd-plate ix-yd-plate--lot"><h2 id="yd-lot-h">Empty plot</h2><span>{{ count($suggestions) }} suggested</span></header>
+                            <div class="ix-yd-room__body">
+                                <p class="ix-yd-lot__p">Rooms you could add, and what each would show you.</p>
+                                <ul class="ix-yd-lot__list">
+                                    @foreach ($suggestions as $s)
+                                        <li>
+                                            @include('office._logo', ['logo' => $s['logo'], 'class' => 'ix-yd-lot__logo'])
+                                            <div><a href="{{ $s['url'] }}">{{ $s['name'] }}</a><span>{{ $s['about'] }}</span></div>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                                <a class="ix-yd-box__more" href="{{ route('onboarding.recommendations') }}">All platforms suited to your business</a>
+                            </div>
+                        </section>
+                    @endif
+                </div>
+            </div>
+        </div>
     </div>
 </x-app-layout>
