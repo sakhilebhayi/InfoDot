@@ -63,11 +63,11 @@ class Yard
 
             return [
                 'user' => $person,
-                'role' => $person->ownsTeam($team) ? 'Owner' : (string) ($person->teamRole($team)?->name ?? 'Member'),
+                'role' => $person->ownsTeam($team) ? 'Owner' : (string) ($person->teamRole($team)->name ?? 'Member'),
                 'online' => $at !== null && $at->gte(now()->subMinutes(self::ONLINE_MINUTES)),
                 'seen' => $at,
             ];
-        })->sortByDesc(fn (array $p) => [$p['online'], $p['seen']?->timestamp ?? 0])->values()->all();
+        })->sortByDesc(fn (array $p) => [$p['online'], $p['seen']->timestamp ?? 0])->values()->all();
     }
 
     /**
