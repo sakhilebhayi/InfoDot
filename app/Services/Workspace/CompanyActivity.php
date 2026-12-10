@@ -51,7 +51,7 @@ class CompanyActivity
     /** Process events that ask someone for something. */
     private const PROCESS_HIGH = ['submitted', 'form_start_refused'];
 
-    public function __construct(private ProcessAccess $access, private InAppNotices $notices) {}
+    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private PlatformActivityFeed $platforms) {}
 
     /**
      * @return list<array{key: string, title: string, what: string, who: ?string, at: CarbonInterface, url: ?string, priority: string, more: int}>
@@ -60,7 +60,7 @@ class CompanyActivity
     {
         $since = now()->subDays(self::DAYS);
 
-        $entries = collect([...$this->processEvents($team, $user, $since), ...$this->bookingEvents($team, $user, $since), ...$this->notices($team, $user, $since)])
+        $entries = collect([...$this->processEvents($team, $user, $since), ...$this->bookingEvents($team, $user, $since), ...$this->notices($team, $user, $since), ...$this->platforms->for($team, $user, $this->access->approves($user, $team), $since)])
             ->sortByDesc(fn (array $e) => $e['at']->getTimestamp());
 
         $order = array_keys(UserNotice::PRIORITIES);
