@@ -72,7 +72,7 @@ class OfficeHomeTest extends TestCase
             ->assertSee('In tray')->assertSee('Leave for Thandi, 22 Dec to 24 Dec')->assertSee('Waiting for a decision, in Dot.HR')
             ->assertSee('data-office-department="people"', false)->assertSee('data-office-card="hr"', false)
             ->assertSee('Leave, onboarding and certificates')->assertSee('Leave waiting')->assertSee('Due 12 Dec')
-            ->assertSee('Online comes from InfoDot sign-ins.')->assertSee('Building directory')->assertSee('Due this week', false);
+            ->assertSee('Online comes from InfoDot sign-ins, leave from Dot.HR.')->assertSee('Building directory')->assertSee('Due this week', false);
 
         // The line opens the exact record on Dot.HR, through InfoDot's launch, for this company.
         $link = route('platform.launch', ['platform' => 'hr', 'company' => $this->team->uuid, 'redirect' => '/leave-requests/7?tab=decide']);
@@ -91,7 +91,7 @@ class OfficeHomeTest extends TestCase
 
         $this->home($this->member)
             ->assertSee('Your certificate expires')->assertSee('People')
-            ->assertDontSee('Leave for Thandi')->assertDontSee('Leave waiting')->assertDontSee('Online comes from InfoDot sign-ins.')->assertDontSee('data-workspace-people', false);
+            ->assertDontSee('Leave for Thandi')->assertDontSee('Leave waiting')->assertDontSee('Online comes from InfoDot sign-ins')->assertDontSee('data-workspace-people', false);
         $this->home($this->owner)->assertSee('Leave for Thandi')->assertDontSee('Your certificate expires');
     }
 
@@ -160,5 +160,46 @@ class OfficeHomeTest extends TestCase
         DB::table('sessions')->insert(['id' => 'owner-session', 'user_id' => $this->owner->id, 'ip_address' => null, 'user_agent' => null, 'payload' => '', 'last_activity' => now()->timestamp]);
 
         $this->home($this->member)->assertDontSee('Online now')->assertDontSee('Last seen')->assertSee('Notice board');
+    }
+
+    public function test_each_figure_says_what_it_was_last_week(): void
+    {
+        $this->travelTo(now()->subWeek());
+        $this->hr([], [['label' => 'Leave waiting', 'count' => 3]]);
+        $this->travelBack();
+        $this->travelTo(now()->setDate(2026, 12, 10)->setTime(10, 0));
+        $this->hr([], [['label' => 'Leave waiting', 'count' => 1], ['label' => 'People', 'count' => 9]]);
+
+        $this->home($this->owner)->assertSee('Last week 3')->assertDontSee('Last week 9');
+        $this->assertSame(3, DB::table('platform_figure_weeks')->count());
+    }
+
+    public function test_dot_hr_says_who_is_on_leave_and_only_managers_see_it(): void
+    {
+        $outsider = User::factory()->create();
+        $result = app(PlatformActivityFeed::class)->receive('hr', $this->team, [], [], true, null, [
+            ['person' => $this->member->uuid, 'until' => '2026-12-14'],
+            ['person' => $outsider->uuid, 'until' => '2026-12-14'],
+            ['person' => $this->owner->uuid, 'until' => '2026-02-30'],
+        ]);
+
+        $this->assertSame(1, $result['away']);
+        $this->home($this->owner)->assertSee('On leave until 14 Dec')->assertSee('1 on leave');
+        $this->home($this->member)->assertDontSee('On leave until');
+
+        // A later report without the list keeps it; leave that has ended is not shown.
+        app(PlatformActivityFeed::class)->receive('hr', $this->team, [], [], true);
+        $this->home($this->owner)->assertSee('On leave until 14 Dec');
+        $this->travelTo(now()->setDate(2026, 12, 15));
+        $this->home($this->owner)->assertDontSee('On leave until');
+    }
+
+    public function test_only_dot_hr_may_say_who_is_away(): void
+    {
+        PlatformEntitlement::create(['team_id' => $this->team->id, 'platform_key' => 'tasks', 'status' => 'active', 'source' => 'free', 'access_mode' => 'everyone']);
+        $result = app(PlatformActivityFeed::class)->receive('tasks', $this->team, [], [], true, null, [['person' => $this->member->uuid, 'until' => '2026-12-14']]);
+
+        $this->assertArrayNotHasKey('away', $result);
+        $this->home($this->owner)->assertDontSee('On leave until');
     }
 }

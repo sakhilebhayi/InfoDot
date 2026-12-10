@@ -10,6 +10,7 @@
     <dl class="ix-desk__figs">
         <div @class(['ix-desk__fig', 'is-attention' => collect($today)->contains('urgent', true)])><dt>Today's work</dt><dd><span class="ix-desk__num">{{ count($today) }}</span></dd></div>
         <div @class(['ix-desk__fig', 'is-warning' => $customers['total'] > 0])><dt><a href="{{ route('business.inbox', $team) }}">Customers waiting</a></dt><dd><span class="ix-desk__num">{{ $customers['total'] }}</span></dd></div>
+        <div class="ix-desk__fig" data-workspace-booked><dt><a href="{{ route('business.appointments.upcoming', $team) }}">Booked this week</a></dt><dd><span class="ix-desk__num">{{ $booked['count'] }}</span></dd></div>
     </dl>
     @if ($today === [])
         <p class="ix-desk__none">Nothing is due today or tomorrow. Appointments, customer follow-ups and steps given to you show here when they are due.</p>
@@ -22,6 +23,9 @@
                 </li>
             @endforeach
         </ol>
+    @endif
+    @if ($booked['next'])
+        <p class="ix-desk__none">Next booking: <a href="{{ $booked['next']['url'] }}">{{ $booked['next']['title'] }}</a>, {{ $booked['next']['when'] }}.</p>
     @endif
     <div data-workspace-customers>
         @if ($customers['items'] === [])

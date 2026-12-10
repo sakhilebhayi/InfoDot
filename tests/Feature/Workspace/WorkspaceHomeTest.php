@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Enquiry;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Workspace\Workspace;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -95,5 +96,21 @@ class WorkspaceHomeTest extends AppointmentsTestCase
             ->assertSee('Nothing is due today or tomorrow.')
             ->assertSee('No process is running.')
             ->assertSee('No customer is waiting for a reply.');
+    }
+
+    public function test_the_front_desk_counts_this_weeks_bookings_each_person_may_see(): void
+    {
+        $this->open();
+        $this->mk(now()->addHours(3)->toDateTimeString(), Booking::PENDING, $this->a, ['customer_name' => 'Lerato for Thandi']);
+        $this->mk(now()->addHours(5)->toDateTimeString(), Booking::CONFIRMED, $this->b, ['customer_name' => 'Musa for Sipho']);
+        $this->mk(now()->subDays(2)->toDateTimeString(), Booking::CONFIRMED, $this->b, ['customer_name' => 'Earlier this week']);
+        $this->mk(now()->addDays(4)->toDateTimeString(), Booking::CONFIRMED, $this->a, ['customer_name' => 'Next week']);
+
+        $owner = app(Workspace::class)->bookedThisWeek($this->team, $this->owner);
+        $this->assertSame(3, $owner['count']);
+        $this->assertSame('Appointment with Lerato for Thandi', $owner['next']['title']);
+        $this->assertSame(1, app(Workspace::class)->bookedThisWeek($this->team, $this->thandi)['count']);
+
+        $this->home($this->owner)->assertSee('Booked this week')->assertSee('Next booking:', false);
     }
 }

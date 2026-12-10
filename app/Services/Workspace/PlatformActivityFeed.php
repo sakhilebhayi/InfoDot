@@ -12,6 +12,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Business workspace, W4: takes in what a Dot platform reports about a company's work, and reads it back for one person.
@@ -22,6 +23,9 @@ use Illuminate\Support\Facades\DB;
  *
  * Digital office, O1: an item may also say its kind and due date, and a report may carry up to six summary figures for the platform's card,
  * each for everyone or only for owners and admins. A report without figures leaves the last ones in place.
+ *
+ * B28 data: each figure's latest value is also kept for its week, so the card can say what it was last week; and Dot.HR may say who is on
+ * leave and until when, for the People panel. A report without that list leaves the last one in place.
  */
 class PlatformActivityFeed
 {
@@ -35,6 +39,12 @@ class PlatformActivityFeed
     /** A report may send more figures than are kept, so one bad figure does not cost a good one; past this the report is refused. */
     public const MAX_FIGURES_SENT = 20;
 
+    /** At most this many people in one report of who is away. */
+    public const MAX_AWAY = 500;
+
+    /** Only these platforms may say who is away, and why. */
+    public const AWAY_FROM = ['hr' => 'leave'];
+
     /** How a figure reads on its card: something wrong, something to watch, plain, or good news. */
     public const TONES = ['attention', 'warning', 'normal', 'good'];
 
@@ -47,9 +57,10 @@ class PlatformActivityFeed
      * @param  list<mixed>  $items
      * @param  list<mixed>  $removed
      * @param  list<mixed>|null  $summary  the platform's figures for its card; null keeps the last ones
-     * @return array{saved: int, removed: int, refused: list<string>, figures: int|null}|null null when the company does not hold the platform
+     * @param  list<mixed>|null  $away  who is away and until when (Dot.HR only); null keeps the last list
+     * @return array{saved: int, removed: int, refused: list<string>, figures: int|null, away?: int}|null null when the company does not hold the platform
      */
-    public function receive(string $platform, Team $team, array $items, array $removed, bool $complete = false, ?array $summary = null): ?array
+    public function receive(string $platform, Team $team, array $items, array $removed, bool $complete = false, ?array $summary = null, ?array $away = null): ?array
     {
         if (! $this->platforms->companyHolds($team, $platform)) {
             return null;
@@ -73,8 +84,9 @@ class PlatformActivityFeed
         $gone = array_values(array_filter(array_map(fn ($id) => is_string($id) ? Input::text($id) : '', $removed), fn ($id) => $id !== '' && strlen($id) <= 100));
 
         $figures = $summary === null ? null : $this->figures($platform, $summary);
+        $people = $away === null || ! isset(self::AWAY_FROM[$platform]) ? null : $this->away($team, $away);
 
-        $removedCount = DB::transaction(function () use ($platform, $team, $rows, $gone, $complete, $figures) {
+        $removedCount = DB::transaction(function () use ($platform, $team, $rows, $gone, $complete, $figures, $people) {
             foreach ($rows as $row) {
                 PlatformActivity::updateOrCreate(['platform' => $platform, 'team_id' => $team->id, 'external_id' => $row['external_id']], $row);
             }
@@ -89,16 +101,27 @@ class PlatformActivityFeed
 
             $feed = ['platform' => $platform, 'team_id' => $team->id, 'reported_at' => now()];
 
-            if ($figures === null) {
-                DB::table('platform_activity_feeds')->upsert([$feed], ['platform', 'team_id'], ['reported_at']);
-            } else {
-                DB::table('platform_activity_feeds')->upsert([$feed + ['summary' => json_encode($figures)]], ['platform', 'team_id'], ['reported_at', 'summary']);
+            $update = ['reported_at'];
+
+            if ($figures !== null) {
+                $feed['summary'] = json_encode($figures);
+                $update[] = 'summary';
+                $this->keepWeek($platform, $team, $figures);
             }
+
+            if ($people !== null) {
+                $feed['away'] = json_encode($people);
+                $update[] = 'away';
+            }
+
+            // Every row in one upsert must have the same columns: fill the ones this report leaves alone only when inserting.
+            DB::table('platform_activity_feeds')->upsert([$feed + ['summary' => $feed['summary'] ?? null, 'away' => $feed['away'] ?? null]], ['platform', 'team_id'], $update);
 
             return $count;
         });
 
-        return ['saved' => count($rows), 'removed' => (int) $removedCount, 'refused' => array_values(array_filter($refused)), 'figures' => $figures === null ? null : count($figures)];
+        return ['saved' => count($rows), 'removed' => (int) $removedCount, 'refused' => array_values(array_filter($refused)), 'figures' => $figures === null ? null : count($figures)]
+            + ($people === null ? [] : ['away' => count($people)]);
     }
 
     /**
@@ -144,20 +167,22 @@ class PlatformActivityFeed
      * Digital office: each platform the company holds that has reported, with its freshness, the figures this person may see and the
      * items open for them, most pressing first. Read from what the platforms last sent; no platform is called.
      *
-     * @return list<array{platform: string, name: string, reported_at: Carbon, quiet: bool, figures: list<array{label: string, count: int, amount: ?string, tone: string, url: ?string}>, items: list<array<string, mixed>>}>
+     * @return list<array{platform: string, name: string, reported_at: Carbon, quiet: bool, figures: list<array{label: string, count: int, amount: ?string, tone: string, url: ?string, last_week: ?int}>, items: list<array<string, mixed>>}>
      */
     public function office(Team $team, User $user, bool $approver): array
     {
         $items = collect($this->open($team, $user, $approver))->groupBy('platform');
         $summaries = DB::table('platform_activity_feeds')->where('team_id', $team->id)->pluck('summary', 'platform');
+        $before = DB::table('platform_figure_weeks')->where('team_id', $team->id)->where('week_of', now()->startOfWeek(Carbon::MONDAY)->subWeek()->toDateString())
+            ->get()->mapWithKeys(fn ($w) => [$w->platform.'|'.$w->label => (int) $w->count]);
 
-        return array_map(function (array $feed) use ($items, $summaries, $approver) {
+        return array_map(function (array $feed) use ($items, $summaries, $approver, $before) {
             $figures = json_decode((string) ($summaries[$feed['platform']] ?? 'null'), true);
             $figures = is_array($figures) ? $figures : [];
 
             return $feed + [
                 'figures' => array_values(array_map(
-                    fn (array $f) => ['label' => $f['label'], 'count' => $f['count'], 'amount' => $f['amount'], 'tone' => $f['tone'], 'url' => $f['url']],
+                    fn (array $f) => ['label' => $f['label'], 'count' => $f['count'], 'amount' => $f['amount'], 'tone' => $f['tone'], 'url' => $f['url'], 'last_week' => $before[$feed['platform'].'|'.$f['label']] ?? null],
                     array_filter($figures, fn ($f) => is_array($f) && ($f['audience'] === 'everyone' || $approver)),
                 )),
                 'items' => $items->get($feed['platform'], collect())->values()->all(),
@@ -264,6 +289,74 @@ class PlatformActivityFeed
         }
 
         return $figures;
+    }
+
+    /**
+     * Who a platform says is away, for this company's people only, from today on: user id to the last day away and why.
+     *
+     * @return array<int, array{until: string, why: string}>
+     */
+    public function awayIn(Team $team): array
+    {
+        $today = now()->toDateString();
+        $out = [];
+
+        foreach (DB::table('platform_activity_feeds')->where('team_id', $team->id)->whereIn('platform', array_keys(self::AWAY_FROM))->whereIn('platform', $this->held($team))->get(['platform', 'away']) as $feed) {
+            foreach ((array) json_decode((string) ($feed->away ?? 'null'), true) as $id => $until) {
+                if (is_string($until) && $until >= $today && (! isset($out[(int) $id]) || $out[(int) $id]['until'] < $until)) {
+                    $out[(int) $id] = ['until' => $until, 'why' => self::AWAY_FROM[$feed->platform]];
+                }
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * The people a platform says are away, each checked: a real date, someone in this company. Kept as user id to the last day away.
+     *
+     * @param  list<mixed>  $away
+     * @return array<int, string>
+     */
+    private function away(Team $team, array $away): array
+    {
+        $wanted = [];
+
+        foreach ($away as $a) {
+            $person = is_array($a) && is_string($a['person'] ?? null) && Str::isUuid($a['person']) ? $a['person'] : null;
+            $until = is_array($a) && is_string($a['until'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $a['until']) === 1 ? $a['until'] : null;
+            $date = $until === null ? null : rescue(fn () => Carbon::createFromFormat('!Y-m-d', $until), null, false);
+
+            if ($person !== null && $date instanceof Carbon && $date->format('Y-m-d') === $until) {
+                $wanted[$person] = max($wanted[$person] ?? '', $until);
+            }
+        }
+
+        $members = $team->allUsers()->pluck('id', 'uuid');
+        $out = [];
+
+        foreach ($wanted as $uuid => $until) {
+            if (isset($members[$uuid])) {
+                $out[(int) $members[$uuid]] = $until;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Keeps each figure's latest value for this week, so next week the card can say what it was.
+     *
+     * @param  list<array{label: string, count: int}>  $figures
+     */
+    private function keepWeek(string $platform, Team $team, array $figures): void
+    {
+        $week = now()->startOfWeek(Carbon::MONDAY)->toDateString();
+        $rows = array_map(fn (array $f) => ['team_id' => $team->id, 'platform' => $platform, 'label' => $f['label'], 'week_of' => $week, 'count' => $f['count'], 'created_at' => now(), 'updated_at' => now()], $figures);
+
+        if ($rows !== []) {
+            DB::table('platform_figure_weeks')->upsert($rows, ['team_id', 'platform', 'label', 'week_of'], ['count', 'updated_at']);
+        }
     }
 
     /** @return list<string> */

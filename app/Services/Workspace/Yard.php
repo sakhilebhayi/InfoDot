@@ -42,12 +42,14 @@ class Yard
         return ['from' => $monday, 'to' => $monday->copy()->addDays(6), 'before' => $dues->filter(fn (Carbon $d) => $d->lt($monday))->count(), 'days' => $days];
     }
 
+    public function __construct(private PlatformActivityFeed $feed) {}
+
     /**
-     * The company's people with their role and when each was last active, from their sign-in sessions. Only for someone who manages the
-     * company: a member does not see when colleagues were last in.
+     * The company's people with their role, when each was last active (from their sign-in sessions) and, when Dot.HR reports it, the last
+     * day of leave of anyone on leave today. Only for someone who manages the company: a member does not see when colleagues were last in.
      *
      * @param  Collection<int, User>  $people
-     * @return list<array{user: User, role: string, online: bool, seen: ?Carbon}>
+     * @return list<array{user: User, role: string, online: bool, seen: ?Carbon, away: ?Carbon}>
      */
     public function people(Team $team, Collection $people): array
     {
@@ -58,7 +60,9 @@ class Yard
                 ->groupBy('user_id')->selectRaw('user_id, max(last_activity) as at')->pluck('at', 'user_id');
         }
 
-        return $people->map(function (User $person) use ($team, $seen) {
+        $away = $this->feed->awayIn($team);
+
+        return $people->map(function (User $person) use ($team, $seen, $away) {
             $at = isset($seen[$person->id]) ? Carbon::createFromTimestamp((int) $seen[$person->id]) : null;
 
             return [
@@ -66,6 +70,7 @@ class Yard
                 'role' => $person->ownsTeam($team) ? 'Owner' : (string) ($person->teamRole($team)->name ?? 'Member'),
                 'online' => $at !== null && $at->gte(now()->subMinutes(self::ONLINE_MINUTES)),
                 'seen' => $at,
+                'away' => isset($away[$person->id]) ? Carbon::createFromFormat('!Y-m-d', $away[$person->id]['until']) : null,
             ];
         })->sortByDesc(fn (array $p) => [$p['online'], $p['seen']->timestamp ?? 0])->values()->all();
     }

@@ -64,15 +64,18 @@
 
                 @if ($manages)
                     <section class="ix-yd-box" aria-labelledby="yd-people-h" data-workspace-people>
-                        @php($in = collect($staff)->where('online', true)->count())
-                        <div class="ix-yd-box__head"><h2 id="yd-people-h">People</h2><span>{{ $in }} in, {{ count($staff) - $in }} out</span></div>
+                        @php($leave = collect($staff)->whereNotNull('away')->count())
+                        @php($in = collect($staff)->whereNull('away')->where('online', true)->count())
+                        <div class="ix-yd-box__head"><h2 id="yd-people-h">People</h2><span>{{ $in }} in, @if ($leave){{ $leave }} on leave, @endif{{ count($staff) - $in - $leave }} out</span></div>
                         <ul class="ix-yd-who">
                             @foreach ($staff as $person)
                                 <li>
                                     <a href="{{ route('profile.show', ['id' => $person['user']->id]) }}">{{ $person['user']->name }}</a>
                                     <span class="ix-yd-who__role">{{ $person['role'] }}</span>
-                                    <span @class(['ix-yd-who__st', 'is-on' => $person['online']])>
-                                        @if ($person['online'])
+                                    <span @class(['ix-yd-who__st', 'is-on' => $person['online'] && ! $person['away'], 'is-leave' => $person['away']])>
+                                        @if ($person['away'])
+                                            On leave until {{ $person['away']->format('j M') }}
+                                        @elseif ($person['online'])
                                             Online now
                                         @elseif ($person['seen'])
                                             Last seen <time datetime="{{ $person['seen']->toIso8601String() }}">{{ $person['seen']->isToday() ? 'today, '.$person['seen']->format('H:i') : $person['seen']->format('j M, H:i') }}</time>
@@ -86,7 +89,7 @@
                         @if ($memberCount > count($staff))
                             <p class="ix-yd-box__note">And {{ $memberCount - count($staff) }} more.</p>
                         @endif
-                        <p class="ix-yd-box__note">Online comes from InfoDot sign-ins.</p>
+                        <p class="ix-yd-box__note">Online comes from InfoDot sign-ins{{ $company && collect($company['platforms'])->contains('key', 'hr') ? ', leave from Dot.HR' : '' }}.</p>
                         <a class="ix-yd-box__more" href="{{ route('teams.show', $team) }}">Invite and manage people</a>
                     </section>
                 @endif
@@ -135,7 +138,7 @@
                                 <a class="ix-yd-fig" href="{{ $f['open'] ?? $card['open'] }}">
                                     <span class="ix-yd-fig__k">{{ $label }}</span>
                                     <span @class(['ix-yd-fig__n', 'is-bad' => $f['tone'] === 'attention', 'is-warn' => $f['tone'] === 'warning'])>{{ $f['amount'] ?? number_format($f['count']) }}</span>
-                                    <span class="ix-yd-fig__l">{{ $f['label'] }}, in {{ $card['name'] }}</span>
+                                    <span class="ix-yd-fig__l">{{ $f['label'] }}, in {{ $card['name'] }}@if (($f['last_week'] ?? null) !== null). Last week {{ number_format($f['last_week']) }}@endif</span>
                                 </a>
                             @endif
                         @endforeach
