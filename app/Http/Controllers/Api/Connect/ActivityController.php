@@ -15,8 +15,9 @@ use Illuminate\Support\Str;
 /**
  * POST /api/connect/v1/activity (business workspace, W4): a Dot platform reports the current state of a company's work there, so the
  * company's workspace can show it. The platform proves itself with its secret and may only report for a company that holds it. Body:
- * {company: uuid, items: [{id, title, what, url, at, priority?, audience?, person?}], removed: [id], complete?: bool}. An empty report still counts: it
- * tells InfoDot the platform is alive.
+ * {company: uuid, items: [{id, title, what, url, at, priority?, audience?, person?, kind?, due?}], removed: [id], complete?: bool,
+ * summary?: [{label, count, amount?, tone?, url?, audience?}]}. An empty report still counts: it tells InfoDot the platform is alive. A report
+ * without summary keeps the figures last sent (digital office, O1).
  */
 class ActivityController extends Controller
 {
@@ -39,13 +40,15 @@ class ActivityController extends Controller
         $company = $request->input('company');
         $items = $request->input('items', []);
         $removed = $request->input('removed', []);
+        $summary = $request->input('summary');
 
-        if (! is_string($company) || ! Str::isUuid($company) || ! is_array($items) || ! is_array($removed) || count($items) > PlatformActivityFeed::MAX_ITEMS || count($removed) > 500) {
+        if (! is_string($company) || ! Str::isUuid($company) || ! is_array($items) || ! is_array($removed) || count($items) > PlatformActivityFeed::MAX_ITEMS || count($removed) > 500
+            || ($summary !== null && (! is_array($summary) || count($summary) > PlatformActivityFeed::MAX_FIGURES_SENT))) {
             return response()->json(['error' => 'invalid_request'], 422);
         }
 
         $team = Team::where('uuid', $company)->where('personal_team', false)->first();
-        $result = $team !== null ? $feed->receive($caller, $team, array_values($items), array_values($removed), $request->boolean('complete')) : null;
+        $result = $team !== null ? $feed->receive($caller, $team, array_values($items), array_values($removed), $request->boolean('complete'), is_array($summary) ? array_values($summary) : null) : null;
 
         // A company that does not exist and one that does not hold this platform are answered alike.
         if ($result === null) {
