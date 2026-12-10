@@ -37,7 +37,7 @@ class JourneyDesk
     /**
      * Everything the desk shows for one company and person.
      *
-     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, counted: int, can_start: bool}
+     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool}
      */
     public function for(Team $team, User $user): array
     {
@@ -45,12 +45,14 @@ class JourneyDesk
         $levels = [];
         $done = 0;
         $counted = 0;
+        $published = 0;
         $items = [];
         $processes = $this->processes($team);
         $answers = $this->setup->answers($team);
 
         foreach ($this->setup->levels($team) as $n => $level) {
             $levelItems = $this->setup->templates($n)->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)));
+            $published += $levelItems->count();
             $levelCounted = $levelItems->where('state', '!=', 'not_for_us')->count();
             $levelDone = $levelItems->whereIn('state', self::COUNTED_DONE)->count();
             $levels[$n] = [...$level, 'done' => $levelDone, 'counted' => $levelCounted];
@@ -68,6 +70,7 @@ class JourneyDesk
             'items' => $items,
             'next' => $this->nextStep($items, $user),
             'done' => $done,
+            'published' => $published,
             'counted' => $counted,
             'can_start' => $this->access->drafts($user, $team),
         ];

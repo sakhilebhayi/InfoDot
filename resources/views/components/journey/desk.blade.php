@@ -57,7 +57,9 @@
             </div>
         @endif
 
-        @if ($shown->isEmpty())
+        @if ($items->isEmpty())
+            <p class="ix-jdesk__empty">No processes for this level are published in the library yet. <a href="{{ route('business.journey.setup', $team) }}">Choose another level</a>.</p>
+        @elseif ($shown->isEmpty())
             <p class="ix-jdesk__empty">Every process of this level is set aside as not for you. <a href="{{ route('business.journey.setup', $team) }}">Check where you stand</a> to move on.</p>
         @else
             <ol class="ix-jdesk__list">

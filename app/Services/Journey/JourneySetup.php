@@ -77,7 +77,10 @@ class JourneySetup
             }
         }
 
-        return (int) end($levels);
+        // With nothing published anywhere there is nothing to have done yet: start at the first level, not the last.
+        $anyPublished = collect($levels)->contains(fn (int $level) => $this->templates($level)->isNotEmpty());
+
+        return (int) ($anyPublished ? end($levels) : reset($levels));
     }
 
     /** The owner's chosen level when it is one the company sees, otherwise the level the answers point to. */

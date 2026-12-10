@@ -8,6 +8,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\JourneySetup;
 use App\Services\Processes\ProcessService;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,6 +67,27 @@ class JourneyDeskTest extends TestCase
         $template = $this->simpleTemplate();
         $this->actingAs($this->owner)->post(route('business.journey.start', [$this->team, $template]))->assertNotFound();
         $this->assertSame(0, BusinessProcess::count());
+    }
+
+    public function test_home_keeps_the_earlier_panel_while_nothing_is_published(): void
+    {
+        $this->openDesk();
+        ProcessTemplate::query()->update(['status' => ProcessTemplate::IN_REVIEW]);
+
+        $this->actingAs($this->owner)->get(route('dashboard'))->assertOk()->assertDontSee('data-journey-desk', false);
+        $this->assertSame(1, app(JourneySetup::class)->suggestedLevel($this->team));
+    }
+
+    public function test_a_level_with_nothing_published_says_so_and_never_claims_it_was_set_aside(): void
+    {
+        $this->openDesk();
+        ProcessTemplate::where('journey_level', 2)->update(['status' => ProcessTemplate::IN_REVIEW]);
+        app(JourneySetup::class)->chooseLevel($this->team, $this->owner, 2);
+
+        $this->actingAs($this->owner)->get(route('dashboard'))->assertOk()
+            ->assertSee('data-journey-desk', false)
+            ->assertSee('No processes for this level are published in the library yet.')
+            ->assertDontSee('set aside as not for you');
     }
 
     public function test_the_desk_shows_the_current_level_and_the_answers(): void
