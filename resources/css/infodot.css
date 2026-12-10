@@ -14738,3 +14738,36 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (prefers-reduced-motion: reduce) {
     .ix-ws-list__name { transition: none; }
 }
+
+/* Business workspace, W2: how far the business has come. What to prioritise first, then one ruled row per level that opens to three columns
+   (established, working on, outstanding), then the foundations as a definition list. Counts are words beside the level, never tiles. */
+.ix-jprog { display: grid; gap: 32px; max-width: 1080px; }
+.ix-jprog .ix-procsec { margin: 0 0 10px; }
+.ix-jprog__focus { display: grid; gap: 2px; margin: 0 0 12px; padding: 12px 0 12px 12px; box-shadow: inset 1px 0 0 var(--ix-text); }
+.ix-jprog__focus a { color: var(--ix-text); font-weight: 700; font-size: var(--dot-text-h3-size); text-underline-offset: 3px; overflow-wrap: break-word; }
+.ix-jprog__focus span { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-jprog__sub { margin: 12px 0 6px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-jprog__levels { margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jprog__levels > li { border-bottom: 1px solid var(--ix-rule); }
+.ix-jprog__levels summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding: 12px 0; cursor: pointer; list-style: none; }
+.ix-jprog__levels summary::-webkit-details-marker { display: none; }
+.ix-jprog__levels summary:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-jprog__levels summary:hover .ix-jprog__name { text-decoration: underline; text-underline-offset: 3px; }
+.ix-jprog__name { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-weight: 700; }
+.ix-jprog__tally { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.ix-jprog__levels details > .ix-hint { margin: 0 0 8px; }
+.ix-jprog__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 32px; padding-bottom: 16px; }
+.ix-jprog__cols ul { margin: 0; padding: 0; list-style: none; }
+.ix-jprog__cols li { display: grid; gap: 2px; padding: 6px 0; border-top: 1px solid var(--ix-rule); min-width: 0; }
+.ix-jprog__cols a { color: var(--ix-text); text-underline-offset: 3px; overflow-wrap: break-word; }
+.ix-jprog__cols li span { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-jprog__cols a:focus-visible, .ix-jprog__focus a:focus-visible, .ix-jprog__found a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-jprog__found { display: grid; margin: 0; border-top: 1px solid var(--ix-rule); }
+.ix-jprog__found > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-jprog__found dt { font-weight: 700; }
+.ix-jprog__found dd { margin: 0; color: var(--ix-text-2); overflow-wrap: break-word; }
+@media (max-width: 768px) {
+    .ix-jprog__cols, .ix-jprog__found > div { grid-template-columns: minmax(0, 1fr); }
+}
+.ix-ws-stand__link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ix-ws-stand__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

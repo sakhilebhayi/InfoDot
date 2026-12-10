@@ -16,7 +16,7 @@
                 <p>{{ $greeting }}, {{ $first }}. Here is what is happening at {{ $team->name }}.</p>
                 <p class="ix-ws-stand" data-workspace-stand>
                     @if ($level)
-                        Level {{ $desk['current'] }}, {{ $level['name'] }}. {{ $inPlace }} {{ \Illuminate\Support\Str::plural('process', $inPlace) }} in place.
+                        Level {{ $desk['current'] }}, {{ $level['name'] }}. <a class="ix-ws-stand__link" href="{{ route('business.journey.progress', $team) }}">{{ $inPlace }} {{ \Illuminate\Support\Str::plural('process', $inPlace) }} in place</a>.
                     @endif
                     {{ $memberCount }} {{ \Illuminate\Support\Str::plural('person', $memberCount) }}@if ($role), you are {{ \Illuminate\Support\Str::lower($role) === 'owner' ? 'the owner' : 'an '.\Illuminate\Support\Str::lower($role) }}@endif.
                 </p>

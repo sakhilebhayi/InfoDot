@@ -47,11 +47,7 @@ class JourneyDesk
         $counted = 0;
         $published = 0;
         $items = [];
-        $processes = $this->processes($team);
-        $answers = $this->setup->answers($team);
-
-        foreach ($this->setup->levels($team) as $n => $level) {
-            $levelItems = $this->setup->templates($n)->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)));
+        foreach ($this->levelItems($team) as $n => ['level' => $level, 'items' => $levelItems]) {
             $published += $levelItems->count();
             $levelCounted = $levelItems->where('state', '!=', 'not_for_us')->count();
             $levelDone = $levelItems->whereIn('state', self::COUNTED_DONE)->count();
@@ -74,6 +70,25 @@ class JourneyDesk
             'counted' => $counted,
             'can_start' => $this->access->drafts($user, $team),
         ];
+    }
+
+    /**
+     * Every level shown to this company with where it stands on each published process of the level (W2's progress page reads all of them;
+     * the desk shows the current one).
+     *
+     * @return array<int, array{level: array{name: string, about: string, stage: string}, items: Collection<int, array<string, mixed>>}>
+     */
+    public function levelItems(Team $team): array
+    {
+        $processes = $this->processes($team);
+        $answers = $this->setup->answers($team);
+        $out = [];
+
+        foreach ($this->setup->levels($team) as $n => $level) {
+            $out[$n] = ['level' => $level, 'items' => $this->setup->templates($n)->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)))];
+        }
+
+        return $out;
     }
 
     /**
