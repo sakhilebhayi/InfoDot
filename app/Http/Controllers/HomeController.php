@@ -122,6 +122,7 @@ class HomeController extends Controller
             'office' => $office,
             // Digital office, B28: the week, who is in, how fresh each platform is, and the rooms the business could add.
             'week' => $yard->week($office['attention']),
+            'booked' => $workspace->bookedThisWeek($team, $user),
             'staff' => $manages ? $yard->people($team, $people->take(12)->values()) : [],
             'freshness' => app(PlatformActivityFeed::class)->freshness($team),
             'suggestions' => $company['can_manage'] ? $yard->suggestions($company['rows']) : [],

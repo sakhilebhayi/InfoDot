@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\Processes\ProcessAccess;
 use App\Support\PlatformCategories;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 
@@ -104,14 +105,7 @@ class Workspace
     /** @return Collection<int, array{kind: string, title: string, why: string, url: string, urgent: bool}> */
     private function appointments(Team $team, User $user): Collection
     {
-        $query = Booking::query()->where('team_id', $team->id)->holding()
-            ->whereBetween('starts_at', [now()->startOfDay(), now()->addDay()->endOfDay()]);
-
-        if (! Gate::forUser($user)->allows('manageBookings', $team)) {
-            $query->whereIn('booking_provider_id', BookingProvider::query()->where('team_id', $team->id)->where('user_id', $user->id)->where('active', true)->select('id'));
-        }
-
-        return $query->orderBy('starts_at')->limit(self::LIMIT)->get()->map(function (Booking $b) use ($team) {
+        return $this->bookingsFor($team, $user)->whereBetween('starts_at', [now()->startOfDay(), now()->addDay()->endOfDay()])->orderBy('starts_at')->limit(self::LIMIT)->get()->map(function (Booking $b) use ($team) {
             $day = $b->starts_at->isToday() ? 'Today' : 'Tomorrow';
             $pending = $b->status === Booking::PENDING;
 
@@ -123,6 +117,40 @@ class Workspace
                 'urgent' => $pending,
             ];
         });
+    }
+
+    /**
+     * Digital office, B28: appointments booked from Monday to Sunday of this week that still stand, for this person (all of them for those
+     * who manage bookings, otherwise their own as a provider), and the next one still to come.
+     *
+     * @return array{count: int, next: ?array{title: string, when: string, url: string}}
+     */
+    public function bookedThisWeek(Team $team, User $user): array
+    {
+        $week = $this->bookingsFor($team, $user)->whereBetween('starts_at', [now()->startOfWeek(Carbon::MONDAY), now()->endOfWeek(Carbon::SUNDAY)]);
+        $next = (clone $week)->where('starts_at', '>=', now())->orderBy('starts_at')->first();
+
+        return ['count' => $week->count(), 'next' => $next === null ? null : [
+            'title' => 'Appointment with '.$next->customer_name,
+            'when' => ($next->starts_at->isToday() ? 'Today' : $next->starts_at->format('l j M')).' at '.$next->starts_at->format('H:i'),
+            'url' => route('business.appointments.show', [$team, $next]),
+        ]];
+    }
+
+    /**
+     * Bookings that still stand that this person may see.
+     *
+     * @return Builder<Booking>
+     */
+    private function bookingsFor(Team $team, User $user): Builder
+    {
+        $query = Booking::query()->where('team_id', $team->id)->holding();
+
+        if (! Gate::forUser($user)->allows('manageBookings', $team)) {
+            $query->whereIn('booking_provider_id', BookingProvider::query()->where('team_id', $team->id)->where('user_id', $user->id)->where('active', true)->select('id'));
+        }
+
+        return $query;
     }
 
     /** @return Collection<int, array{kind: string, title: string, why: string, url: string, urgent: bool}> */

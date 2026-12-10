@@ -15,7 +15,7 @@
             @foreach ($card['figures'] as $f)
                 <div @class(['ix-desk__fig', 'is-'.$f['tone']])>
                     <dt>@if ($f['open'])<a href="{{ $f['open'] }}">{{ $f['label'] }}</a>@else{{ $f['label'] }}@endif</dt>
-                    <dd><span class="ix-desk__num">{{ number_format($f['count']) }}</span>@if ($f['amount'])<span class="ix-desk__amt">{{ $f['amount'] }}</span>@endif</dd>
+                    <dd><span class="ix-desk__num">{{ number_format($f['count']) }}</span>@if ($f['amount'])<span class="ix-desk__amt">{{ $f['amount'] }}</span>@endif@if (($f['last_week'] ?? null) !== null)<span class="ix-desk__amt" data-last-week>{{ $f['last_week'] === $f['count'] ? 'Same as last week' : 'Last week '.number_format($f['last_week']) }}</span>@endif</dd>
                 </div>
             @endforeach
         </dl>

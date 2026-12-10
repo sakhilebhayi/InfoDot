@@ -95,7 +95,7 @@ class OfficeFeedTest extends TestCase
         $this->assertSame(['attention', 'R 182 400'], [$ownerCard['figures'][0]['tone'], $ownerCard['figures'][2]['amount']]);
 
         $memberCard = $this->feed()->office($this->team, $this->member, false)[0];
-        $this->assertSame([['label' => 'People', 'count' => 14, 'amount' => null, 'tone' => 'normal', 'url' => null]], $memberCard['figures']);
+        $this->assertSame([['label' => 'People', 'count' => 14, 'amount' => null, 'tone' => 'normal', 'url' => null, 'last_week' => null]], $memberCard['figures']);
 
         // A report without a summary keeps the last figures; an empty summary clears them.
         $this->report(['items' => [$this->item('x')]])->assertOk()->assertJson(['figures' => null]);

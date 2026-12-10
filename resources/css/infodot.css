@@ -15053,3 +15053,5 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-yd-box .ix-ws-list li { padding: 8px 0; background: none; border: 0; border-bottom: 1px solid var(--ix-rule); border-radius: 0; box-shadow: none; }
 .ix-yd-box .ix-ws-list__name { font-size: var(--dot-text-body-sm-size); }
 .ix-yd-box .ix-ws-list__why { font-size: var(--dot-text-caption-size); }
+.ix-yd-who__st.is-leave { color: var(--ix-warn); font-weight: 500; }
+.ix-yd-who__st.is-leave::before { background: currentColor; }
