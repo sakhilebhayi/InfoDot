@@ -13,7 +13,7 @@
                 <h2 class="ix-h2" id="tr-{{ $loop->index }}">{{ $heading }} ({{ $rows->count() }})</h2>
                 @if ($loop->first && $rows->isNotEmpty())
                     <form method="post" action="{{ route('process-templates.review.publish-all') }}" class="ix-vgap"
-                        data-confirm="Publish all {{ $rows->count() }} waiting templates? Every business will see them. Templates you drafted, or without a source address, stay here." data-confirm-label="Publish all">
+                        data-confirm="Publish all {{ $rows->count() }} waiting templates? Every business will see them. {{ auth()->user()->isOfficialAccount() ? 'Templates without a source address stay here.' : 'Templates you drafted, or without a source address, stay here.' }}" data-confirm-label="Publish all">
                         @csrf
                         @foreach ($rows as $t)<input type="hidden" name="ids[]" value="{{ $t->id }}">@endforeach
                         <div class="ix-actions"><button class="ix-btn ix-btn--primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">done_all</span>Publish all {{ $rows->count() }} waiting</button></div>

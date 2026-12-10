@@ -135,9 +135,11 @@ class ProcessTemplateTest extends TestCase
         $this->actingAs($this->owner)->get(route('process-templates.review'))->assertNotFound();
         $this->actingAs($this->owner)->post(route('process-templates.review.publish', $template))->assertNotFound();
 
-        $this->library->forceFill(['is_moderator' => true, 'two_factor_secret' => encrypt('secret'), 'two_factor_confirmed_at' => now()])->save();
-        $this->actingAs($this->library)->post(route('process-templates.review.publish', $template))->assertSessionHasErrors('template');
+        // A moderator never publishes a template they drafted themselves.
+        $template->forceFill(['drafted_by_user_id' => $this->moderator->id])->save();
+        $this->actingAs($this->moderator)->post(route('process-templates.review.publish', $template))->assertSessionHasErrors('template');
         $this->assertSame(ProcessTemplate::IN_REVIEW, $template->fresh()->status);
+        $template->forceFill(['drafted_by_user_id' => $this->library->id])->save();
 
         $this->actingAs($this->moderator)->get(route('process-templates.review'))->assertOk()->assertSee($template->title);
         $this->actingAs($this->moderator)->get(route('process-templates.review.edit', $template))->assertOk();
@@ -177,9 +179,24 @@ class ProcessTemplateTest extends TestCase
         $this->assertSame(ProcessTemplate::IN_REVIEW, $lateArrival->fresh()->status);
         $this->actingAs($this->moderator)->get(route('process-templates.review'))->assertSee('Publish all 2 waiting');
 
-        $this->library->forceFill(['is_moderator' => true, 'two_factor_secret' => encrypt('secret'), 'two_factor_confirmed_at' => now()])->save();
-        $this->actingAs($this->library)->post(route('process-templates.review.publish-all'), ['ids' => [$lateArrival->id]])->assertRedirect();
+        $lateArrival->forceFill(['drafted_by_user_id' => $this->moderator->id])->save();
+        $this->actingAs($this->moderator)->post(route('process-templates.review.publish-all'), ['ids' => [$lateArrival->id]])->assertRedirect();
         $this->assertSame(ProcessTemplate::IN_REVIEW, $lateArrival->fresh()->status);
+    }
+
+    public function test_the_official_account_publishes_the_library_it_drafted(): void
+    {
+        $template = $this->template();
+        $this->assertSame($this->library->id, (int) $template->drafted_by_user_id);
+
+        // Without the moderator role and two-factor it reviews nothing, like anyone else.
+        $this->actingAs($this->library)->post(route('process-templates.review.publish', $template))->assertNotFound();
+
+        $this->library->forceFill(['is_moderator' => true, 'two_factor_secret' => encrypt('secret'), 'two_factor_confirmed_at' => now()])->save();
+        $this->actingAs($this->library)->get(route('process-templates.review'))->assertOk()->assertSee('Templates without a source address stay here.');
+        $this->actingAs($this->library)->post(route('process-templates.review.publish-all'), ['ids' => [$template->id]])->assertRedirect();
+        $this->assertSame(ProcessTemplate::PUBLISHED, $template->fresh()->status);
+        $this->assertSame($this->library->id, (int) $template->fresh()->reviewed_by_user_id);
     }
 
     public function test_a_template_without_a_source_address_is_never_published(): void
