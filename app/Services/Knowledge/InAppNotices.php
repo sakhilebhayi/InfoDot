@@ -53,7 +53,8 @@ class InAppNotices
 
         try {
             $notice = UserNotice::create([
-                'user_id' => $recipient->id, 'kind' => $kind, 'subject_type' => $subjectType,
+                'user_id' => $recipient->id, 'team_id' => $this->companyOf($recipient, $subjectType, $subjectId), 'priority' => UserNotice::priorityOf($kind),
+                'kind' => $kind, 'subject_type' => $subjectType,
                 'subject_id' => $subjectId, 'ref' => mb_substr($ref, 0, 96), 'created_at' => now(),
             ]);
         } catch (UniqueConstraintViolationException) {
@@ -67,6 +68,29 @@ class InAppNotices
         }
 
         return true;
+    }
+
+    /**
+     * Business workspace, W3: the company a notice is about, kept only when the person belongs to that company. A customer told about their
+     * own enquiry or booking with a business is not part of that business, so their notice carries no company.
+     */
+    private function companyOf(User $recipient, string $subjectType, int $subjectId): ?int
+    {
+        $teamId = match ($subjectType) {
+            'business' => $subjectId,
+            'enquiry' => Enquiry::whereKey($subjectId)->value('team_id'),
+            'booking' => Booking::whereKey($subjectId)->value('team_id'),
+            'process' => BusinessProcess::whereKey($subjectId)->value('team_id'),
+            default => null,
+        };
+
+        if ($teamId === null) {
+            return null;
+        }
+
+        $team = Team::find((int) $teamId);
+
+        return $team !== null && $recipient->belongsToTeam($team) ? $team->id : null;
     }
 
     /** Unread notices that are still on the person's list (an archived one has been put away and no longer counts). */

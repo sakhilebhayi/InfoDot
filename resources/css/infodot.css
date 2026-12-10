@@ -14771,3 +14771,13 @@ body[data-area="home"] .ix-btn--primary:hover,
 }
 .ix-ws-stand__link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ix-ws-stand__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Business workspace, W3: company activity. The same ruled list as today's work; the page adds a quiet row of priority links. */
+.ix-act time { font-variant-numeric: tabular-nums; }
+.ix-act__page { max-width: 880px; }
+.ix-act__filter { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 16px; font-size: var(--dot-text-body-sm-size); }
+.ix-act__filter a { color: var(--ix-text-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.ix-act__filter a:hover { color: var(--ix-text); }
+.ix-act__filter a[aria-current='page'] { color: var(--ix-text); font-weight: 700; border-bottom-color: var(--area, var(--ix-text)); }
+.ix-act__filter a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-ws-act { margin: 0 0 32px; max-width: 880px; }
