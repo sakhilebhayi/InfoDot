@@ -9,8 +9,9 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Every process template is reviewed before it is published, on the same rules as a business pack: a moderator, or a platform administrator
- * signed in with two-factor, corrects the words and publishes or withdraws. The person who drafted a template never publishes it, a template
- * without sources is never published, and changing a published template takes it back to review as the next version.
+ * signed in with two-factor, corrects the words and publishes or withdraws. The person who drafted a template never publishes it, except the
+ * official InfoDot account, which publishes the library it drafted (owner decision, 10 December 2026). A template without sources is never
+ * published, and changing a published template takes it back to review as the next version.
  */
 class TemplateReview
 {
@@ -60,7 +61,7 @@ class TemplateReview
     {
         $this->mustReview($reviewer);
 
-        if ((int) $template->drafted_by_user_id === (int) $reviewer->getKey()) {
+        if ((int) $template->drafted_by_user_id === (int) $reviewer->getKey() && ! $reviewer->isOfficialAccount()) {
             throw ValidationException::withMessages(['template' => 'A template is published by someone other than the person who drafted it.']);
         }
 
