@@ -165,6 +165,8 @@ class CompanyCatalogue
             'why' => $this->why($state, $entry, $team, $entitlement, $user, $manages, $owns, $notForYou, $trialDays),
             'held' => $held,
             'open' => $open,
+            // The person may use it here, whether or not it can be reached right now (the digital office still shows its desk, marked unavailable).
+            'allowed' => $decision->allowed,
             'action' => $action,
             'action_label' => $actionLabel,
             'price' => $this->price($key),
