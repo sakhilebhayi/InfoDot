@@ -69,10 +69,10 @@ class OfficeHomeTest extends TestCase
 
         $page = $this->home($this->owner)
             ->assertSee('data-office-attention', false)->assertSee('1 thing needs you, from Dot.HR.')
-            ->assertSee('Needs your attention')->assertSee('Leave for Thandi, 22 Dec to 24 Dec')->assertSee('Waiting for a decision, in Dot.HR')
+            ->assertSee('In tray')->assertSee('Leave for Thandi, 22 Dec to 24 Dec')->assertSee('Waiting for a decision, in Dot.HR')
             ->assertSee('data-office-department="people"', false)->assertSee('data-office-card="hr"', false)
             ->assertSee('Leave, onboarding and certificates')->assertSee('Leave waiting')->assertSee('Due 12 Dec')
-            ->assertSee('Who works here');
+            ->assertSee('Online comes from InfoDot sign-ins.')->assertSee('Building directory')->assertSee('Due this week', false);
 
         // The line opens the exact record on Dot.HR, through InfoDot's launch, for this company.
         $link = route('platform.launch', ['platform' => 'hr', 'company' => $this->team->uuid, 'redirect' => '/leave-requests/7?tab=decide']);
@@ -91,7 +91,7 @@ class OfficeHomeTest extends TestCase
 
         $this->home($this->member)
             ->assertSee('Your certificate expires')->assertSee('People')
-            ->assertDontSee('Leave for Thandi')->assertDontSee('Leave waiting')->assertDontSee('Who works here');
+            ->assertDontSee('Leave for Thandi')->assertDontSee('Leave waiting')->assertDontSee('Online comes from InfoDot sign-ins.')->assertDontSee('data-workspace-people', false);
         $this->home($this->owner)->assertSee('Leave for Thandi')->assertDontSee('Your certificate expires');
     }
 
@@ -136,5 +136,29 @@ class OfficeHomeTest extends TestCase
             Office::open('hr', 'https://hr.example.test/people/4#notes', $this->team),
         );
         $this->assertSame(route('platform.launch', ['platform' => 'hr', 'company' => $this->team->uuid]), Office::open('hr', null, $this->team));
+    }
+
+    public function test_the_yard_shows_the_week_who_is_in_and_how_fresh_each_platform_is(): void
+    {
+        config(['session.driver' => 'database']);
+        $this->hr([$this->item('l1', ['due' => '2026-12-12']), $this->item('l2', ['due' => '2026-12-07', 'title' => 'Old leave'])]);
+        DB::table('sessions')->insert([
+            ['id' => 'owner-session', 'user_id' => $this->owner->id, 'ip_address' => null, 'user_agent' => null, 'payload' => '', 'last_activity' => now()->timestamp],
+            ['id' => 'member-session', 'user_id' => $this->member->id, 'ip_address' => null, 'user_agent' => null, 'payload' => '', 'last_activity' => now()->subDay()->setTime(16, 5)->timestamp],
+        ]);
+
+        $this->home($this->owner)
+            ->assertSee('This week, 7 to 13 December')
+            ->assertSee('Today, Thu 10')->assertSee('1 overdue')->assertSee('1 due')
+            ->assertSee('1 in, 1 out')->assertSee('Online now')->assertSee('Last seen')->assertSee('9 Dec, 16:05')
+            ->assertSee('Notice board')->assertSee('Dot.HR reported');
+    }
+
+    public function test_a_member_does_not_see_when_colleagues_were_last_in(): void
+    {
+        config(['session.driver' => 'database']);
+        DB::table('sessions')->insert(['id' => 'owner-session', 'user_id' => $this->owner->id, 'ip_address' => null, 'user_agent' => null, 'payload' => '', 'last_activity' => now()->timestamp]);
+
+        $this->home($this->member)->assertDontSee('Online now')->assertDontSee('Last seen')->assertSee('Notice board');
     }
 }
