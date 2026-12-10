@@ -13,6 +13,7 @@ use App\Services\Journey\NextSteps;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\CompanyActivity;
+use App\Services\Workspace\Office;
 use App\Services\Workspace\Workspace;
 use App\Services\Workspace\WorkspaceFeature;
 use App\Support\CompanyEssentials;
@@ -99,6 +100,8 @@ class HomeController extends Controller
             $desk['next_steps'] = $nextSteps;
         }
 
+        $today = $workspace->today($team, $user, array_column($nextSteps, 'url'));
+
         return view('workspace', [
             'team' => $team,
             'role' => $user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name,
@@ -108,11 +111,11 @@ class HomeController extends Controller
             'desk' => $desk,
             'nextSteps' => $nextSteps,
             'company' => $company,
-            'today' => $workspace->today($team, $user, array_column($nextSteps, 'url')),
+            'today' => $today,
             'customers' => $workspace->customers($team, $user),
             'processes' => $workspace->processes($team, $user),
             'activity' => app(CompanyActivity::class)->for($team, $user, 6),
-            'ecosystem' => $workspace->ecosystem($company['rows']),
+            'office' => app(Office::class)->for($team, $user, $manages, $company['rows'], $today),
         ]);
     }
 
