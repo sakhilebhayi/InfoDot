@@ -57,6 +57,10 @@ class HomeController extends Controller
         }
 
         $desk = app(JourneyDesk::class)->for($team, $user);
+        // While the library has no published process the desk has nothing to offer, so the earlier journey panel stays.
+        if ($desk['published'] === 0) {
+            return null;
+        }
         // Phase C5: at most five next steps, from approvals, steps given to the person and the journey.
         $desk['next_steps'] = app(NextSteps::class)->for($team, $user, $desk);
 
