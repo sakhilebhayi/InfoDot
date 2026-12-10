@@ -119,6 +119,6 @@
                 </li>
             @endforeach
         </ol>
-        <p class="ix-hint"><a href="{{ route('business.journey.setup', $team) }}">Where we stand</a>: change what is already in place, or choose another level.</p>
+        <p class="ix-hint"><a href="{{ route('business.journey.progress', $team) }}" data-progress-link>How far the business has come</a>, level by level. <a href="{{ route('business.journey.setup', $team) }}">Where we stand</a>: change what is already in place, or choose another level.</p>
     </div>
 </section>

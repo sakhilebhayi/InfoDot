@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Team;
+use App\Models\User;
+use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Processes\ProcessAccess;
+use App\Services\Workspace\Progress;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+/**
+ * Business workspace, W2: "Where the business stands", for every member of the company, behind the journey desk switch (it reads the same
+ * journey). Anyone else gets a 404, the way the rest of the journey answers.
+ */
+class JourneyProgressController extends Controller
+{
+    public function show(Request $request, Team $team, Progress $progress, ProcessAccess $access): View
+    {
+        abort_unless(app(JourneyDeskFeature::class)->available(), 404);
+        $user = $request->user();
+        abort_unless($user instanceof User && $access->isMember($user, $team), 404);
+
+        return view('business.journey.progress', [
+            'team' => $team,
+            'progress' => $progress->for($team, $user),
+            'canManage' => $access->approves($user, $team),
+        ]);
+    }
+}

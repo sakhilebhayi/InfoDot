@@ -14,6 +14,7 @@ use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\Workspace;
 use App\Services\Workspace\WorkspaceFeature;
+use App\Support\CompanyEssentials;
 use App\Support\GettingStarted;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -137,13 +138,7 @@ class HomeController extends Controller
             return null;
         }
 
-        $profile = $team->profile()->first();
-        $essentials = [
-            'a description' => blank($profile?->description),
-            'an industry' => blank($team->industry) || $team->industry === 'general',
-            'a way to contact it' => blank($profile?->website) && blank($profile?->contact_email) && blank($profile?->contact_phone),
-            'a logo' => ! $team->logo()->exists(),
-        ];
+        $essentials = CompanyEssentials::check($team);
         $missing = array_keys(array_filter($essentials));
 
         $rows = CompanyCatalogue::shared()->rows($user, $team);
