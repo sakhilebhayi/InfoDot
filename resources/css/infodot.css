@@ -14781,3 +14781,7 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-act__filter a[aria-current='page'] { color: var(--ix-text); font-weight: 700; border-bottom-color: var(--area, var(--ix-text)); }
 .ix-act__filter a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
 .ix-ws-act { margin: 0 0 32px; max-width: 880px; }
+/* W4: when each Dot platform last reported; a quiet one says so in words, its warning in the danger colour. */
+.ix-act__feeds { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 4px; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); max-width: 880px; }
+.ix-act__feeds li.is-quiet { color: var(--ix-text); }
+.ix-act__feeds li.is-quiet strong { color: var(--ix-danger); }

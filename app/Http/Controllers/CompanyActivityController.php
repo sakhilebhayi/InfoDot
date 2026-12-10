@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\CompanyActivity;
+use App\Services\Workspace\PlatformActivityFeed;
 use App\Services\Workspace\WorkspaceFeature;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,7 +18,7 @@ use Illuminate\View\View;
  */
 class CompanyActivityController extends Controller
 {
-    public function show(Request $request, Team $team, CompanyActivity $activity, ProcessAccess $access): View
+    public function show(Request $request, Team $team, CompanyActivity $activity, ProcessAccess $access, PlatformActivityFeed $feed): View
     {
         abort_unless(app(WorkspaceFeature::class)->available(), 404);
         $user = $request->user();
@@ -30,6 +31,7 @@ class CompanyActivityController extends Controller
             'team' => $team,
             'entries' => $activity->for($team, $user, 100, $priority),
             'priority' => $priority,
+            'feeds' => $feed->freshness($team),
         ]);
     }
 }
