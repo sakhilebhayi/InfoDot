@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Commercial\CommercialMode;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -24,6 +25,7 @@ use LogicException;
  * @property Carbon|null $period_ends_at
  * @property Carbon|null $occurred_at
  * @property string $outcome
+ * @property bool|null $test_mode
  */
 class PlatformPaymentConfirmation extends Model
 {
@@ -49,12 +51,23 @@ class PlatformPaymentConfirmation extends Model
 
     protected function casts(): array
     {
-        return ['amount_minor' => 'integer', 'period_ends_at' => 'datetime', 'occurred_at' => 'datetime', 'created_at' => 'datetime'];
+        return ['test_mode' => 'boolean', 'amount_minor' => 'integer', 'period_ends_at' => 'datetime', 'occurred_at' => 'datetime', 'created_at' => 'datetime'];
     }
 
     protected static function booted(): void
     {
         static::deleting(fn () => throw new LogicException('A confirmed payment event is kept for good: a row cannot be deleted.'));
+    }
+
+    /**
+     * Commercial readiness C6: a payment confirmed while InfoDot is not live is a test payment (no real checkout can start before live),
+     * as is one Finance itself marks `livemode: false`. Test payments are listed, marked and never counted as money received.
+     *
+     * @param  array<mixed>  $body
+     */
+    public static function isTest(array $body): bool
+    {
+        return ! app(CommercialMode::class)->isLive() || (array_key_exists('livemode', $body) && $body['livemode'] === false);
     }
 
     /** True for the two events that say money was received. */
