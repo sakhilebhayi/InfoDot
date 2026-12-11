@@ -38,7 +38,8 @@ class LicenceLifecycleJobsTest extends LicenceTestCase
 
     private function sentTo(string $email): int
     {
-        return Mail::sent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($email))->count();
+        // Reminders only: the messages a payment event raises (C5, BillingNoticesTest) are not counted here.
+        return Mail::sent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($email) && ! in_array($m->heading, ['Your licences are active', 'Your licences were renewed', 'Your licences will not renew'], true))->count();
     }
 
     // ---------------------------------------------------------------- renewal reminders
