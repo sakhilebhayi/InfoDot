@@ -104,6 +104,7 @@ class NavSection
             request()->routeIs('ecosystem.widget') => [['Platforms', null]],
             request()->routeIs('connected-platforms.*') => [['Platforms', route('ecosystem.widget')], ['Connected platforms', null]],
             request()->routeIs('platforms.show') => [['Platforms', route('ecosystem.widget')], [self::platformName(), null]],
+            request()->routeIs('platforms.return') => [['Platforms', route('ecosystem.widget')], ['Your payment', null]],
             request()->routeIs('platforms.*') => [['Platforms', route('ecosystem.widget')], [self::platformName(), route('platforms.show', ['platform' => (string) request()->route('platform')])], [request()->routeIs('platforms.switch-off*') ? 'Switch off' : (request()->routeIs('platforms.trial*') ? 'Start a trial' : 'Switch on'), null]],
             request()->routeIs('analytics.*') => [['Analytics', null]],
             request()->routeIs('people') => [['People', null]],

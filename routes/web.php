@@ -68,6 +68,7 @@ use App\Http\Controllers\PeopleController;
 use App\Http\Controllers\PlatformAccessController;
 use App\Http\Controllers\PlatformCatalogueController;
 use App\Http\Controllers\PlatformLaunchController;
+use App\Http\Controllers\PlatformPlansController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
 use App\Http\Controllers\ProcessInsightsController;
@@ -260,7 +261,13 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
 
     // R-50, the catalogue: one platform as the current company sees it, switching a free or unpriced one on and off
     // (each behind a page that says what will happen), who in the company may open it, and dismissing a suggestion.
+    // Commercial readiness C8: buying and stopping a paid plan, each behind a page that says what happens. Must precede /platforms/{platform}.
+    Route::get('/platforms/return/{result?}', [PlatformPlansController::class, 'returned'])->whereIn('result', ['success', 'failed'])->middleware('throttle:60,1,platforms.return')->name('platforms.return');
     Route::get('/platforms/{platform}', [PlatformCatalogueController::class, 'show'])->name('platforms.show');
+    Route::get('/platforms/{platform}/buy', [PlatformPlansController::class, 'buyConfirm'])->name('platforms.buy.confirm');
+    Route::post('/platforms/{platform}/buy', [PlatformPlansController::class, 'buy'])->middleware('throttle:10,1,platforms.buy')->name('platforms.buy');
+    Route::get('/platforms/{platform}/stop', [PlatformPlansController::class, 'stopConfirm'])->name('platforms.stop.confirm');
+    Route::post('/platforms/{platform}/stop', [PlatformPlansController::class, 'stop'])->middleware('throttle:10,1,platforms.buy')->name('platforms.stop');
     Route::get('/platforms/{platform}/switch-on', [PlatformCatalogueController::class, 'confirm'])->name('platforms.switch-on.confirm');
     Route::post('/platforms/{platform}/switch-on', [PlatformCatalogueController::class, 'switchOn'])->middleware('throttle:20,1,platforms.switch')->name('platforms.switch-on');
     Route::get('/platforms/{platform}/switch-off', [PlatformCatalogueController::class, 'confirm'])->name('platforms.switch-off.confirm');

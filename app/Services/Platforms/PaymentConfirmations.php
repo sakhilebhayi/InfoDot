@@ -106,6 +106,11 @@ class PaymentConfirmations
                     return self::IGNORED;
                 }
 
+                // C8: a plan bought online through Finance's checkout: its order is now the paid one.
+                if ($event === PlatformPaymentConfirmation::PAID) {
+                    PlanPurchases::confirmed($team, $key, $plan);
+                }
+
                 return self::APPLIED;
             });
         } catch (EntitlementRefused $e) {
