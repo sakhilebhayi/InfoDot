@@ -59,13 +59,13 @@
             <div class="ix-field">
                 @if ($hasPayout || $seminar?->isPaid())
                     <label class="ix-label" for="price">Ticket price in rand (leave empty for a free seminar)</label>
-                    <input class="ix-input" id="price" name="price" type="text" inputmode="decimal" placeholder="200.00" value="{{ old('price', $seminar?->price_cents ? number_format($seminar->price_cents / 100, 2, '.', '') : '') }}">
+                    <input class="ix-input" id="price" name="price" type="text" inputmode="decimal" placeholder="200.00" value="{{ old('price', $seminar?->price_cents ? number_format($seminar->price_cents / 100, 2, '.', '') : '') }}" aria-describedby="price-hint" data-capture="money" data-capture-url="{{ route('capture.preview') }}" @error('price') aria-invalid="true" @enderror>
+                    @include('partials.capture-hint', ['field' => 'price', 'id' => 'price', 'words' => \App\Support\Capture\Money::hint()])
                     <p class="ix-hint">You set the price. InfoDot keeps {{ $percent }}% of each ticket. Payment is handled by Dot.Finance, and the card processing fee comes out of your share, so on a R200.00 ticket you receive R{{ number_format(200 * (100 - $percent) / 100, 2) }} before that fee. Tickets are refunded in full if you cancel. Once someone buys a ticket the price cannot change.</p>
                 @else
                     <p class="ix-label">Ticket price</p>
                     <p class="ix-hint">To charge for a seminar, first <a href="{{ route('seminars.payouts') }}" style="text-decoration: underline;">set up where your earnings are paid</a>.</p>
                 @endif
-                @error('price')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
             </div>
         @endif
 

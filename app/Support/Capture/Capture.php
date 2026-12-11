@@ -5,6 +5,7 @@ namespace App\Support\Capture;
 use App\Models\TeamProfile;
 use App\Rules\CountryName;
 use App\Rules\PhoneNumber;
+use App\Rules\Readable;
 use App\Rules\SocialProfileLink;
 use App\Rules\WebAddressLink;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ final class Capture
     /**
      * Read the named fields of the request into their standard forms. A field that was read is replaced in the
      * request by its standard form; one that could not be read is left as typed, for the rule to refuse with a
-     * message. Kinds are `web`, `social:<platform>`, `country`, and `phone` or `phone:<country code>`; a field name may use dots (`links.instagram`).
+     * message. Kinds are `web`, `social:<platform>`, `country`, `money`, and `phone`, `registration`, `vat`, `province`
+     * or `postcode`, each optionally followed by `:<country code>`; a field name may use dots (`links.instagram`).
      *
      * @param  array<string, string>  $fields  field name => kind
      * @return array<string, Captured> field name => what became of it
@@ -55,6 +57,11 @@ final class Capture
             'social' => SocialProfile::resolve((string) $about, $typed, Country::HOME),
             'phone' => Phone::resolve($typed, $about),
             'country' => Country::resolve($typed),
+            'registration' => Identifier::registration($typed, $about),
+            'vat' => Identifier::vat($typed, $about),
+            'money' => Money::resolve($typed),
+            'province' => Place::province($typed, $about),
+            'postcode' => Place::postalCode($typed, $about),
             default => WebAddress::resolve($typed),
         };
     }
@@ -93,6 +100,17 @@ final class Capture
     public static function country(?string $onRecord = null, bool $required = false): array
     {
         return [$required ? 'required' : 'nullable', 'string', 'max:60', new CountryName($onRecord)];
+    }
+
+    /**
+     * The rule for any field read by {@see resolve()}: it passes what the reader could read and refuses the rest with
+     * the reader's own message. `$onRecord` is the value already stored, which may be kept as it is.
+     *
+     * @return list<mixed>
+     */
+    public static function rule(string $kind, int $max, ?string $onRecord = null, bool $required = false): array
+    {
+        return [$required ? 'required' : 'nullable', 'string', "max:$max", new Readable($kind, $onRecord)];
     }
 
     /** @return list<mixed> the rule for a website address field */

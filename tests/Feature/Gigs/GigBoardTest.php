@@ -457,6 +457,9 @@ class GigBoardTest extends TestCase
 
         $moderator = $this->moderator();
         $this->actingAs($moderator)->get(route('moderation.gigs'))->assertOk()->assertSee('Design a price list');
+        // More than the gig price is refused on the form, before the board is asked.
+        $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => $gig->price_cents / 100 + 1, 'note' => 'Half of the work was usable.'])->assertSessionHasErrors('earner_share');
+        $this->assertStringContainsString('at most the gig price', session('errors')->first('earner_share'));
         $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => 250, 'note' => 'Half of the work was usable.'])->assertSessionHasNoErrors();
 
         $gig->refresh();
