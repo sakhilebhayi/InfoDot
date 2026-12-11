@@ -185,10 +185,42 @@ The new code checks what each lookup found before using it, so four entries in t
 - PHPStan reports no errors.
 - Full suite: 4,116 passed, 4 skipped, 9 incomplete.
 
+## 2g: `AttachmentService` split
+
+`AttachmentService` held every rule about uploaded files (R-15): what may be uploaded, binding uploads to content, who may see a file, and housekeeping. Its worst method was `canView()`, 84 lines with a complexity of 41, deciding for seven kinds of owner in one ladder.
+
+**Tests first.** The coverage report showed 29 statements no test reached. `AttachmentRulesTest` (11 tests) now covers:
+- uploads that arrived broken or empty, and images with too many pixels, refused by their exact words and with nothing stored;
+- binding more files than allowed, binding someone else's upload, and a file listed twice in a form;
+- PDF text read only after the response is sent, and a broken PDF that reads as nothing;
+- attachment payloads that are not a list of uploads;
+- files on a comment, on an answer that is no longer published, and files whose owner record is gone or of a kind that cannot carry files;
+- orphan pruning that skips a kind it cannot check.
+
+Two paths stay untested because a test cannot reach them without faking the disk or the image library: a disk that refuses to store, and a thumbnail that GD fails to make. Both are best-effort and already return safely.
+
+**The change:**
+- Who may see a file moved to a new `AttachmentAccess` class. `canView()` is one `match` on what the file is attached to, each case a small named method: business media, inbox files, reports, appeals, verification evidence, and content.
+- `upload()` now calls `check()` for everything an upload must pass before it is stored.
+- Reading PDF text after the response is its own method, `readTextLater()`.
+
+`AttachmentService` keeps uploading, binding, reading text and housekeeping, and passes `canView()` on. No caller changed.
+
+| | Before | After |
+|---|---|---|
+| `AttachmentService` | 509 lines | 405 lines (+ `AttachmentAccess` 162) |
+| Most complex method | 41 (`canView`) | 13 |
+| Longest method | 84 lines | 46 lines (`upload`) |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- Full suite: 4,127 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
    - `ProcessService` (2d) and `GigBoard` (2e) done;
-   - then `InAppNotices` (2f done), `AttachmentService` and `TeamMediaService`;
+   - then `InAppNotices` (2f done), `AttachmentService` (2g done) and `TeamMediaService`;
    - `SeminarService` and `Entitlements` last.
 2. Views and CSS, in the design direction.
