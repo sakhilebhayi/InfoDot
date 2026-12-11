@@ -161,6 +161,20 @@ class PublicPagesTest extends TestCase
         $this->assertStringNotContainsString('follow verified solutions, and open every Dot platform', $layout);
     }
 
+    public function test_every_public_page_says_the_cost_the_same_way(): void
+    {
+        // Owner, 2026-12-11: InfoDot is free for now and paid plans are on the way; no public page calls the account free.
+        foreach (['/', '/about', '/features', '/faqs', '/business-tools', '/register'] as $url) {
+            $html = html_entity_decode((string) $this->get($url)->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+            foreach (['Join InfoDot for free', 'Join InfoDot for Free', 'one free account', 'One free account', 'Creating an account is free', 'Create your free InfoDot account'] as $old) {
+                $this->assertStringNotContainsString($old, $html, "{$url}: {$old}");
+            }
+        }
+        foreach (['/about', '/features', '/business-tools'] as $url) {
+            $this->get($url)->assertSee('free for now', false);
+        }
+    }
+
     public function test_the_landing_page_makes_no_claim_that_is_not_true(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
