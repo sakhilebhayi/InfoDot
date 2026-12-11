@@ -214,7 +214,7 @@ class PartnersAndSellTest extends TestCase
         // Owner, 2026-12-11: Sell what you know became Sell what you do as a service: no seminar and no level to charge.
         $html = $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()
             ->assertSee('Sell what you do as a service')->assertSee('Nothing here promises income')
-            ->assertSee('Everything is free for now, and paid plans are on the way.')
+            ->assertDontSee('free for now')
             ->getContent();
         $this->assertStringNotContainsStringIgnoringCase('seminar', strip_tags($html));
         $this->assertStringNotContainsString('Reach the level to charge', $html);
