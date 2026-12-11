@@ -102,9 +102,7 @@ class CatalogueAdmin
     /** @param  array<string, mixed>  $values */
     public function createPlan(string $platformKey, array $values, User $actor, string $reason): PlatformPlan
     {
-        $entry = $this->access->governs($platformKey) ? $this->access->entry($platformKey) : null;
-
-        if ($entry === null || $entry->is_core || EcosystemHandoff::managesOwnAccess($platformKey)) {
+        if (! $this->switchedOnHere($platformKey)) {
             throw new EntitlementRefused('Plans belong to platforms a company switches on here. This one is core, has its own sign-in, or is not in the catalogue.');
         }
 
@@ -350,9 +348,7 @@ class CatalogueAdmin
         }
 
         foreach ($keys as $key) {
-            $entry = $this->access->governs($key) ? $this->access->entry($key) : null;
-
-            if ($entry === null || $entry->is_core || EcosystemHandoff::managesOwnAccess($key)) {
+            if (! $this->switchedOnHere($key)) {
                 throw new EntitlementRefused('A bundle holds platforms a company switches on here: not the free core, and not a platform with its own sign-in.');
             }
         }
@@ -381,5 +377,13 @@ class CatalogueAdmin
         }
 
         return $slug;
+    }
+
+    /** A platform in the catalogue that a company switches on here: not the free core, and not one that keeps its own sign-in. */
+    private function switchedOnHere(string $key): bool
+    {
+        $entry = $this->access->governs($key) ? $this->access->entry($key) : null;
+
+        return $entry !== null && ! $entry->is_core && ! EcosystemHandoff::managesOwnAccess($key);
     }
 }
