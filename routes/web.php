@@ -19,6 +19,7 @@ use App\Http\Controllers\BusinessAppointmentsController;
 use App\Http\Controllers\BusinessCollectionController;
 use App\Http\Controllers\BusinessDirectoryController;
 use App\Http\Controllers\BusinessFeatureController;
+use App\Http\Controllers\BusinessGoalController;
 use App\Http\Controllers\BusinessInboxController;
 use App\Http\Controllers\BusinessInsightsController;
 use App\Http\Controllers\BusinessProcessController;
@@ -367,6 +368,19 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     });
 
     // Knowledge to execution, Phase 1: a business's processes, their versions and the runs that follow them.
+    // Business journey, Phase E: goals, behind the journey goals switch.
+    Route::prefix('/business/{team:uuid}/goals')->name('business.goals')->controller(BusinessGoalController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/new', 'create')->name('.create');
+        Route::post('/', 'store')->middleware('throttle:20,1,business.goals.write')->name('.store');
+        Route::get('/{goal}', 'show')->name('.show');
+        Route::post('/{goal}', 'update')->middleware('throttle:30,1,business.goals.write')->name('.update');
+        Route::post('/{goal}/processes', 'link')->middleware('throttle:30,1,business.goals.write')->name('.link');
+        Route::post('/{goal}/figures', 'record')->middleware('throttle:60,1,business.goals.write')->name('.record');
+        Route::post('/{goal}/close', 'close')->middleware('throttle:20,1,business.goals.write')->name('.close');
+        Route::post('/{goal}/reopen', 'reopen')->middleware('throttle:20,1,business.goals.write')->name('.reopen');
+    });
+
     Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->group(function () {
         Route::get('/', [BusinessProcessController::class, 'index']);
         Route::get('/new', [BusinessProcessController::class, 'create'])->name('.create');
