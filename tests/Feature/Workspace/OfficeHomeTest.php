@@ -140,7 +140,8 @@ class OfficeHomeTest extends TestCase
 
     public function test_the_yard_shows_the_week_who_is_in_and_how_fresh_each_platform_is(): void
     {
-        config(['session.driver' => 'database']);
+        // The lottery would sometimes clear the seeded sessions as expired, so it is off here.
+        config(['session.driver' => 'database', 'session.lottery' => [0, 100]]);
         $this->hr([$this->item('l1', ['due' => '2026-12-12']), $this->item('l2', ['due' => '2026-12-07', 'title' => 'Old leave'])]);
         DB::table('sessions')->insert([
             ['id' => 'owner-session', 'user_id' => $this->owner->id, 'ip_address' => null, 'user_agent' => null, 'payload' => '', 'last_activity' => now()->timestamp],
@@ -156,7 +157,8 @@ class OfficeHomeTest extends TestCase
 
     public function test_a_member_does_not_see_when_colleagues_were_last_in(): void
     {
-        config(['session.driver' => 'database']);
+        // The lottery would sometimes clear the seeded sessions as expired, so it is off here.
+        config(['session.driver' => 'database', 'session.lottery' => [0, 100]]);
         DB::table('sessions')->insert(['id' => 'owner-session', 'user_id' => $this->owner->id, 'ip_address' => null, 'user_agent' => null, 'payload' => '', 'last_activity' => now()->timestamp]);
 
         $this->home($this->member)->assertDontSee('Online now')->assertDontSee('Last seen')->assertSee('Notice board');

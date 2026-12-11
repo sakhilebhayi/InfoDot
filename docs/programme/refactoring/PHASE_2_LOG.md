@@ -12,6 +12,8 @@ The owner approved the Phase 2 order on 2026-12-11 (`PHASE_1_BASELINE.md` sectio
 | One step-list script | New `resources/views/business/processes/_step-editor-script.blade.php`; the process form and the template review form include it | The 26-line add, move, remove and renumber script was the same in both views. | Both forms rendered before and after and compared: byte-for-byte identical. 173 process tests; full suite |
 | Reviewed, not changed: moderator and administrator grants | `Moderators`, `PlatformAdministrators` | They share 4 blocks, but they are small role-granting classes. They differ in column, audit wording and the last-moderator guard. A shared base would save about 30 lines and add indirection to a security path. | n/a |
 
+| Fixed an unreliable test | `tests/Feature/Workspace/OfficeHomeTest.php` | Found when it failed on CI for #503. The test uses database sessions, and Laravel's session lottery deletes expired sessions on about 2 in 100 requests. When it fired, the colleague's day-old test session was deleted, so "Last seen" did not appear. Reproduced every time by setting the lottery to 100 in 100. The two tests that use database sessions now switch the lottery off. The page itself was not wrong. | Reproduced, then fixed; Workspace tests |
+
 **Checks after 2a:**
 - Pint passes.
 - PHPStan level 5 reports no errors, with the baseline unchanged.
