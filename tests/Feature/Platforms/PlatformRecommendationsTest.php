@@ -66,6 +66,8 @@ class PlatformRecommendationsTest extends PlatformTestCase
 
     public function test_each_shipped_rule_fires_on_its_fact_and_says_why(): void
     {
+        // These tests are about other states: open the platforms held as getting ready since 2026-12-11.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         // Five people: Dot.HR.
         $team = $this->company('Northwind Freight');
         $this->people($team, 3);

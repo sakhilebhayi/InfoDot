@@ -45,7 +45,7 @@
 
         <section class="ix-joinread" aria-labelledby="joinread-h">
             <h2 id="joinread-h">{{ $isSolution ? 'Sign in to read the full solution' : 'Sign in to read the question and its answers' }}</h2>
-            <p>@if ($holds){{ $holds }} @endif Reading it in full needs an InfoDot account. Creating an account is free.</p>
+            <p>@if ($holds){{ $holds }} @endif Reading it in full needs an InfoDot account. Everything is free for now, and paid plans are on the way.</p>
             <p class="ix-actions">
                 <a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Create account</a>
                 <a class="ix-btn" href="{{ route('login') }}">Sign in</a>
