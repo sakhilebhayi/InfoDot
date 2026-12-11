@@ -56,12 +56,12 @@ return [
     ],
 
     'dimensions' => [
-        'learning' => ['label' => 'Learning', 'weight' => 0.8, 'cap' => 40, 'what' => 'Asking public questions, covering different topics and attending seminars.'],
+        'learning' => ['label' => 'Learning', 'weight' => 0.8, 'cap' => 40, 'what' => env('SEMINARS_LISTED', false) ? 'Asking public questions, covering different topics and attending seminars.' : 'Asking public questions and covering different topics.'],
         'contribution' => ['label' => 'Contribution', 'weight' => 1.0, 'cap' => 80, 'what' => 'Answers you gave and solutions you wrote.'],
         'impact' => ['label' => 'Impact', 'weight' => 1.5, 'cap' => 150, 'what' => 'Answers other people accepted, solutions a moderator verified, work added to the library.'],
         'consistency' => ['label' => 'Consistency', 'weight' => 0.4, 'cap' => 24, 'what' => 'Weeks in the last 12 when you asked, answered or wrote something. A gap costs nothing.'],
         'expertise' => ['label' => 'Expertise', 'weight' => 1.2, 'cap' => 75, 'what' => 'Topics where your work was accepted or verified at least twice.'],
-        'trust' => ['label' => 'Trust', 'weight' => 1.5, 'cap' => 40, 'what' => 'Work other people vouched for, seminars rated well by attendees, and a clean record with moderators.'],
+        'trust' => ['label' => 'Trust', 'weight' => 1.5, 'cap' => 40, 'what' => env('SEMINARS_LISTED', false) ? 'Work other people vouched for, seminars rated well by attendees, and a clean record with moderators.' : 'Work other people vouched for and a clean record with moderators.'],
     ],
 
     'points' => [
