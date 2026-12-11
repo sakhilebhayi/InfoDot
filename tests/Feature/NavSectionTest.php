@@ -85,7 +85,7 @@ class NavSectionTest extends TestCase
     public function test_a_page_inside_a_business_names_the_business(): void
     {
         $this->assertSame([
-            ['Businesses', route('businesses.index')],
+            ['Business Network', route('businesses.index')],
             ['Snap Co', route('business.show', $this->team)],
             ['Processes', route('business.processes', $this->team)],
             ['Run', null],

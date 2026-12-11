@@ -9,6 +9,7 @@ use App\Models\PartnerProfile;
 use App\Models\PlatformFeature;
 use App\Models\PlatformPaymentConfirmation;
 use App\Models\Team;
+use App\Models\TeamProfile;
 use App\Models\User;
 use App\Services\Earn\PartnerProgramme;
 use App\Services\Earn\SellWhatYouKnow;
@@ -208,37 +209,45 @@ class PartnersAndSellTest extends TestCase
         $this->assertStringContainsString("import('./copy-link')", (string) file_get_contents(resource_path('js/app.js')));
     }
 
-    public function test_the_sell_page_shows_the_path_and_promises_no_income(): void
+    public function test_the_sell_page_is_about_selling_a_service_and_promises_no_income(): void
     {
-        $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Reach the level to charge')->assertSee('Nothing here promises income');
+        // Owner, 2026-12-11: Sell what you know became Sell what you do as a service: no seminar and no level to charge.
+        $html = $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()
+            ->assertSee('Sell what you do as a service')->assertSee('Nothing here promises income')
+            ->assertSee('Everything is free for now, and paid plans are on the way.')
+            ->getContent();
+        $this->assertStringNotContainsStringIgnoringCase('seminar', strip_tags($html));
+        $this->assertStringNotContainsString('Reach the level to charge', $html);
+        $this->get('/earn/sell-what-you-know')->assertRedirect('/earn/sell-a-service');
     }
 
     public function test_the_sell_page_counts_the_steps_and_points_at_the_next_one(): void
     {
-        config(['earn.sell.min_accepted_answers' => 3, 'earn.sell.min_verified_solutions' => 1, 'seminars.paid.enabled' => false]);
-
-        // Signed out: the path and the level, and a way to sign in.
+        // Signed out: the path, and a way in.
         $html = $this->get(route('earn.sell'))->assertOk()
-            ->assertSee('5 steps from your first answer to teaching what you know')
-            ->assertSee('Sign in to see your progress')
-            ->assertSee('3 accepted answers or 1 verified solution')
-            ->assertSee('Not open yet')
+            ->assertSee('Sign in to see your progress')->assertSee('Create your account')
             ->assertDontSee('Your next step')
             ->getContent();
         $this->assertSame(5, substr_count($html, 'class="ix-leg__no"'));
 
-        // Signed in with nothing done: the counts, and step 1 as the next step.
-        $html = $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()
-            ->assertSee('<b>0</b> of 3', false)->assertSee('<b>0</b> of 1', false)
-            ->assertSee('Start at step 1')->assertSee('Your next step')->assertSee('Either one is enough.')
-            ->assertSee('<progress id="level-accepted" max="3" value="0">', false)
+        // Signed in with no business: step 1 is next, and the steps that need a business say so.
+        $person = User::factory()->withPersonalTeam()->create(['email_verified_at' => now()]);
+        $html = $this->actingAs($person)->get(route('earn.sell'))->assertOk()
+            ->assertSee('Start at step 1')->assertSee('href="'.route('teams.create').'"', false)->assertSee('Add your business first.')
             ->getContent();
         $this->assertSame(1, substr_count($html, 'is-today'));
-        $this->assertSame(1, substr_count($html, 'is-shut'), 'paid seminars are marked as not open');
 
-        // With paid seminars open, step 4 has its way in.
-        config(['seminars.paid.enabled' => true]);
-        $this->actingAs($this->partner)->get(route('earn.sell'))->assertOk()->assertSee('Set a ticket price when you create a seminar')->assertDontSee('is-shut', false);
+        // With a business that lists a service and is public: steps 1, 2 and 4 are done, and booking is next.
+        $team = Team::factory()->create(['user_id' => $person->id, 'personal_team' => false, 'name' => 'Thandi Plumbing']);
+        $person->forceFill(['current_team_id' => $team->id])->save();
+        $team->services()->create(['name' => 'Geyser repairs', 'kind' => 'service', 'description' => 'Same-day call-outs.']);
+        $team->profileOrNew()->forceFill(['visibility' => TeamProfile::PUBLIC])->save();
+
+        $html = $this->actingAs($person->fresh())->get(route('earn.sell'))->assertOk()
+            ->assertSee('Carry on at step 3')->assertSee('href="'.route('business.booking.settings', $team).'"', false)
+            ->assertSee('Thandi Plumbing')->assertSee('href="'.route('business.show', $team).'"', false)
+            ->getContent();
+        $this->assertSame(3, substr_count($html, 'is-done'));
     }
 
     public function test_every_pack_is_drafted_in_review_in_tests_and_none_promises_income(): void
