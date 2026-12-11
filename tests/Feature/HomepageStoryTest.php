@@ -50,7 +50,8 @@ class HomepageStoryTest extends TestCase
         }
         $this->assertStringContainsString('Set up your business', $html);
         $this->assertStringContainsString('href="#how"', $html);
-        $this->assertStringContainsString('Free for now. Paid plans are on the way, so set your business up while it costs nothing.', $html);
+        // Owner, 2026-12-12: the homepage does not talk about price.
+        $this->assertStringNotContainsString('Free for now', $html);
     }
 
     public function test_the_earning_question_is_asked_only_while_the_idea_finder_is_open(): void
@@ -236,30 +237,26 @@ class HomepageStoryTest extends TestCase
         $this->assertSame(HomepageEventController::SECTIONS, $sections[1]);
     }
 
-    public function test_a_visitor_is_told_what_joining_costs_and_can_try_things_first(): void
+    public function test_a_visitor_can_try_things_first_and_is_never_told_a_price(): void
     {
         $html = $this->html();
 
         $this->assertStringContainsString('Try it before you join.', $html);
         $this->assertStringContainsString('Browse the Business Network', $html);
-        // Owner, 2026-12-11: free for now, with paid plans on the way. Nothing promises it stays free, and nothing says "no card".
-        $this->assertStringContainsString('Will it cost me anything?', $html);
-        $this->assertStringContainsString('Everything is free for now, and paid plans are on the way.', $html);
-        foreach (['No card', 'Creating an account is free', "It's free."] as $old) {
-            $this->assertStringNotContainsString($old, $html, $old);
+        // Owner, 2026-12-12: the homepage does not talk about price: no "free", no "free for now", no paid plans, no cost question.
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
+        foreach (['/\\bfree\\b/i', '/paid plans/i', '/costs nothing/i', '/Will it cost me anything\\?/', '/No card/i'] as $pattern) {
+            $this->assertDoesNotMatchRegularExpression($pattern, $text, $pattern);
         }
         foreach (['Do I need a registered company?', 'Who sees what I ask?', 'What if I only want answers?'] as $doubt) {
             $this->assertStringContainsString($doubt, $html);
         }
         $this->assertStringContainsString('data-hs-bar', $html);
-        $this->assertStringContainsString('Free for now</span>', $html);
         // Nothing here is written for the founder until he has written it himself.
         $this->assertStringNotContainsString('Why I built InfoDot', $html);
 
         $member = (string) $this->actingAs(User::factory()->create(['email_verified_at' => now()]))->get('/')->getContent();
         $this->assertStringNotContainsString('data-hs-bar', $member);
-        $this->assertStringNotContainsString('Free for now', $member);
-        $this->assertStringNotContainsString('Will it cost me anything?', $member);
     }
 
     public function test_the_story_carries_a_photograph_no_other_page_uses(): void

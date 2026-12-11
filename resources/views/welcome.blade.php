@@ -237,12 +237,9 @@
                 @endauth
             </div>
             @guest
-                <p class="hp-cta__support" data-reveal>Everything is free for now, and paid plans are on the way. <a href="{{ route('register', ['from' => 'close']) }}">Set your business up while it costs nothing</a>. Already have an account? <a href="{{ route('login') }}">Sign in</a>.</p>
+                <p class="hp-cta__support" data-reveal>Already have an account? <a href="{{ route('login') }}">Sign in</a>.</p>
             @endguest
                 <dl class="hs-doubts">
-                    @guest
-                        <div data-reveal><dt>Will it cost me anything?</dt><dd>Not right now. Paid plans are on the way, so this is the time to get your business set up.</dd></div>
-                    @endguest
                     <div data-reveal><dt>Do I need a registered company?</dt><dd>No. A company here can be just you.</dd></div>
                     <div data-reveal><dt>Who sees what I ask?</dt><dd>Only your company, unless you choose to make it public.</dd></div>
                     <div data-reveal><dt>What if I only want answers?</dt><dd>Then only use the answers. The tools are there when you need them.</dd></div>
@@ -254,7 +251,7 @@
         @guest
             <div class="hs-bar" data-hs-bar hidden>
                 <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">Set up your business</a>
-                <span>Free for now</span>
+                <span><a href="{{ route('login') }}">Sign in</a></span>
             </div>
         @endguest
 

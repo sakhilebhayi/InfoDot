@@ -1,4 +1,4 @@
-{{-- The hero (owner, 2026-12-11): what InfoDot is, said first, with the two buttons and what joining costs today. Beside it, six questions an
+{{-- The hero (owner, 2026-12-11; no price talk since 2026-12-12): what InfoDot is, said first, with the two buttons. Beside it, six questions an
      owner brings, one at a time, each over a photograph. Without the script the first question stands alone; with reduced motion nothing changes by itself. A
      signed-in person is greeted instead, beside a photograph. --}}
 @php
@@ -56,9 +56,6 @@
                     <a href="#how" class="ix-btn lp-btn" data-hp-event="hero_explore">See how it works</a>
                 @endauth
             </div>
-            @guest
-                <p class="hq__free">Free for now. Paid plans are on the way, so set your business up while it costs nothing.</p>
-            @endguest
         </div>
 
         {{-- The questions owners bring, one at a time. The first is shown on its own until the script runs. --}}
