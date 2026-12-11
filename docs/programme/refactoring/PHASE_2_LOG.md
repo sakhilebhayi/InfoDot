@@ -217,10 +217,42 @@ Two paths stay untested because a test cannot reach them without faking the disk
 - PHPStan reports no errors.
 - Full suite: 4,127 passed, 4 skipped, 9 incomplete.
 
+## 2g (second part): `TeamMediaService` broken into steps
+
+`TeamMediaService` stores a business's logo, cover, gallery, offering and project pictures and its brochures. It does one job, so it stays one class. Its problem was `put()`: 112 lines running every check, the decoding, the cropping, the storing and the replacing of old pictures in one block.
+
+**Tests first.** The coverage report showed 17 statements no test reached. `TeamMediaRulesTest` (6 tests) now covers:
+- an unknown role, and a picture with nothing to belong to (or one that names an item when it should not);
+- broken and oversized uploads, pictures whose header cannot be read, and pictures that cannot be decoded;
+- pixel bombs, and a picture this process does not have the memory to decode;
+- a cover wider than its shape, cut from the middle;
+- broken and oversized brochures.
+
+Every refusal is checked by its exact words, with nothing stored. Three paths stay untested because they need the image library or the disk to fail: GD missing, a picture that cannot be stored, and a brochure that cannot be stored.
+
+**The change:**
+- `put()` now reads as its steps: `checkRole`, `checkPicture`, `process`, storing the file, `retireCurrent` and `protectBranding`. The checks keep their original order.
+- The crop window in `render()` is its own method, `window()`.
+
+**How it was checked:** a temporary test stored nine pictures through the old and the new code, covering every role, with and without a crop. The stored files were identical byte for byte, and so were their details: type, size, width and height, fingerprint, caption and name. The test was then removed.
+
+**Found, not changed (owner decision):** two messages use a dash, against the no-dash rule for copy: "This image is too small for a logo — at least 128×128 pixels." and "The crop selection did not make sense — try repositioning again." Rewording them changes what people see.
+
+| | Before | After |
+|---|---|---|
+| Longest method | 112 lines (`put`) | 43 lines |
+| Most complex method | 34 | 16 |
+| File | 310 lines | 356 lines (named steps with their own doc comments) |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- Full suite: 4,133 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
    - `ProcessService` (2d) and `GigBoard` (2e) done;
-   - then `InAppNotices` (2f done), `AttachmentService` (2g done) and `TeamMediaService`;
+   - then `InAppNotices` (2f done), `AttachmentService` and `TeamMediaService` (2g done);
    - `SeminarService` and `Entitlements` last.
 2. Views and CSS, in the design direction.
