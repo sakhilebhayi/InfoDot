@@ -16,6 +16,9 @@ final class PlatformActions
 {
     /** @var array<string, array{platform: string, label: string, path: string}> key => platform key, what the person does, in-platform path */
     public const ACTIONS = [
+        'finance.new_customer' => ['platform' => 'finance', 'label' => 'Add the customer', 'path' => '/parties/create'],
+        'finance.new_invoice' => ['platform' => 'finance', 'label' => 'Create the invoice', 'path' => '/sales/invoices/create'],
+        'finance.new_quote' => ['platform' => 'finance', 'label' => 'Write the quote', 'path' => '/sales/quotes/create'],
         'docs.new_document' => ['platform' => 'docs', 'label' => 'Write a new document', 'path' => '/documents?new=1'],
         'files.upload' => ['platform' => 'files', 'label' => 'Upload and file the documents', 'path' => '/files'],
         'forms.new_form' => ['platform' => 'forms', 'label' => 'Create a form', 'path' => '/dashboard'],
