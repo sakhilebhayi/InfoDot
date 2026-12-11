@@ -14,6 +14,38 @@
     <div class="ix-jprog" data-journey-progress>
         <section class="ix-jprog__now" aria-labelledby="jprog-now-h">
             <h2 class="ix-procsec" id="jprog-now-h">What to prioritise</h2>
+            {{-- Phase D: library processes recommended from what the business said about itself, each with its reason. --}}
+            @if ($recommended !== null)
+                @if ($recommended['items'] !== [])
+                    @foreach (collect($recommended['items'])->groupBy('priority') as $priority => $items)
+                        <h3 class="ix-jprog__sub">{{ $items->first()['priority_label'] }}</h3>
+                        <ul class="ix-ws-list" data-recommended="{{ $priority }}">
+                            @foreach ($items as $item)
+                                <li><a class="ix-ws-list__name" href="{{ $item['url'] }}">{{ $item['template']->title }}</a><span class="ix-ws-list__why">{{ $item['reason'] }}</span></li>
+                            @endforeach
+                        </ul>
+                    @endforeach
+                @endif
+                @if ($recommended['questions'] !== [])
+                    <h3 class="ix-jprog__sub">To recommend more, tell us</h3>
+                    <ul class="ix-ws-list" data-recommend-questions>
+                        @foreach ($recommended['questions'] as $q)
+                            <li>
+                                @if ($canManage)
+                                    <a class="ix-ws-list__name" href="{{ $q['where'] === 'business' ? route('business.edit', $team) : route('journey.discovery').'#ask-'.$q['fact'] }}">{{ $q['ask'] }}</a>
+                                @else
+                                    <span class="ix-ws-list__name">{{ $q['ask'] }}</span>
+                                @endif
+                                <span class="ix-ws-list__why">The answer decides whether to suggest {{ $q['for_words'] }}.@unless ($canManage) The owner or an administrator can answer it.@endunless</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+                @if ($recommended['items'] === [] && $recommended['questions'] === [])
+                    <p class="ix-hint">Nothing to recommend from what the business has told us. Every process that fits is already in place, being worked on or set aside.</p>
+                @endif
+                <h3 class="ix-jprog__sub">Next at your level</h3>
+            @endif
             @if ($p['focus'])
                 <p class="ix-jprog__focus" data-progress-focus><a href="{{ $p['focus']['url'] }}">{{ $p['focus']['title'] }}</a> <span>the next process outstanding in {{ $p['focus']['level'] }}</span></p>
             @else
