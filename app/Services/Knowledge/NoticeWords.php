@@ -16,6 +16,7 @@ use App\Models\TeamInvitation;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Booking\BookingActions;
+use App\Services\Commercial\BillingNotices;
 use App\Services\Platforms\PlatformNotices;
 use App\Services\Processes\ProcessAccess;
 use Illuminate\Database\Eloquent\Model;
@@ -174,6 +175,8 @@ final class NoticeWords
         return match ($notice->kind) {
             // R-50. The reference carries the platform and what happened: "pe:{event}:{platform}:{type}".
             UserNotice::PLATFORM_ENTITLEMENT => PlatformNotices::describe($notice->ref, $team, $name),
+            // Commercial readiness C5: billing news about the company's licences.
+            UserNotice::LICENCE_BILLING => BillingNotices::describe($notice->ref, $team, $name),
             UserNotice::BUSINESS_OWNERSHIP => $this->ownership($notice, $team, $name),
             UserNotice::BUSINESS_TRUST_QUEUE => $this->trustQueue($notice, $name),
             UserNotice::BUSINESS_REPORT_DECIDED => $this->reportDecided($notice, $name),

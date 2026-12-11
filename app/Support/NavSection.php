@@ -154,6 +154,7 @@ class NavSection
             [['ecosystem.widget'], fn () => [['Platforms', null]]],
             [['connected-platforms.*'], fn () => [$platforms, ['Connected platforms', null]]],
             [['platforms.show'], fn () => [$platforms, [self::platformName(), null]]],
+            [['platforms.return'], fn () => [$platforms, ['Your payment', null]]],
             [['platforms.*'], fn () => [$platforms, [self::platformName(), route('platforms.show', ['platform' => (string) request()->route('platform')])], [self::platformAction(), null]]],
             [['analytics.*'], fn () => [['Analytics', null]]],
             [['people'], fn () => [['People', null]]],
