@@ -151,13 +151,7 @@ class CompanyCatalogue
         $notForYou = $decision->reason === AccessDecision::NOT_PERMITTED_FOR_YOU;
         $trialDays = $state === 'trial_available' ? $this->access->trialPlans($key)->min(fn (PlatformPlan $plan) => (int) $plan->getAttribute('trial_days')) : null;
 
-        [$action, $actionLabel] = match (true) {
-            $open => ['open', 'Open'],
-            $manages && in_array($state, self::SWITCHABLE, true) => ['switch_on', 'Switch on'],
-            $manages && $state === 'trial_available' => ['start_trial', 'Start trial'],
-            $owns && in_array($state, ['payment_required', 'subscription_expired'], true) && $key !== 'finance' => ['finance', 'Open Dot.Finance'],
-            default => ['details', 'See details'],
-        };
+        [$action, $actionLabel] = self::action($open, $manages, $owns, $state, $key);
 
         return [
             'key' => $key,
@@ -167,7 +161,7 @@ class CompanyCatalogue
             'categories' => array_values(array_intersect((array) $entry->getAttribute('categories'), array_keys(PlatformCategories::ALL))),
             'category' => PlatformCategories::primary($entry->getAttribute('categories')),
             'state' => $state,
-            'label' => $notForYou && $state !== 'temporarily_unavailable' ? 'Active for selected people' : (self::LABELS[$state] ?? Str::headline($state)),
+            'label' => self::label($notForYou, $state),
             'why' => $this->why($state, $entry, $team, $entitlement, $user, $manages, $owns, $notForYou, $trialDays),
             'held' => $held,
             'open' => $open,
@@ -301,5 +295,28 @@ class CompanyCatalogue
     public function access(): PreloadedAccess
     {
         return $this->access;
+    }
+
+    /**
+     * The one thing the reader can do from the row, and its words: open it, switch it on, start a trial, settle a payment
+     * in Dot.Finance (an owner, for any platform but Dot.Finance itself), or read the details.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private static function action(bool $open, bool $manages, bool $owns, string $state, string $key): array
+    {
+        return match (true) {
+            $open => ['open', 'Open'],
+            $manages && in_array($state, self::SWITCHABLE, true) => ['switch_on', 'Switch on'],
+            $manages && $state === 'trial_available' => ['start_trial', 'Start trial'],
+            $owns && in_array($state, ['payment_required', 'subscription_expired'], true) && $key !== 'finance' => ['finance', 'Open Dot.Finance'],
+            default => ['details', 'See details'],
+        };
+    }
+
+    /** The state in a few words; a person left out of a platform used by selected people is told that, unless it is unavailable to everyone. */
+    private static function label(bool $notForYou, string $state): string
+    {
+        return $notForYou && $state !== 'temporarily_unavailable' ? 'Active for selected people' : (self::LABELS[$state] ?? Str::headline($state));
     }
 }

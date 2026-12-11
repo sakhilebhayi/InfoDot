@@ -96,3 +96,43 @@ Eight Medium-risk controllers. Two reviewers read them first. Every change below
 - Pint: clean.
 
 **Medium "Improvement identified" after 4c:** 68 files, down from 76.
+
+## 4d: platform services
+
+Four Medium-risk files in `app/Services/Platforms`. A reviewer read them first; each proposal was checked against the code, and the tests went in first, in their own commit, passing on the unchanged code.
+
+**New tests:** `Platforms/PlatformServicesPinTest` (6):
+- the exact refusals for a plan or bundle on a core platform, one with its own sign-in, an unknown one, and a bundle of fewer than two;
+- a member left out of a platform used by selected people sees it as unavailable, not "Active for selected people", while it is under maintenance;
+- every notice wording `PlatformNotices` had no test for, the fallback sentence, and a notice with no platform having no link;
+- nobody is told about a personal workspace or a company that no longer exists;
+- a notice that cannot be saved is logged, and the platform change still stands.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Method score |
+|---|---|---|
+| `CatalogueAdmin` | the "a company switches this on here" check, written out twice, is now `switchedOnHere()`; each caller keeps its own refusal | unchanged |
+| `CompanyCatalogue` | `row()`'s action and label are now `action()` and `label()`; every lookup stays in `row()` in its order | `row()` 25 → 13 |
+
+The file-level highest scores did not move: they belong to other methods, left as they are on purpose.
+- `CompanyCatalogue::why()` (28) is the wording table: one sentence per state.
+- `CatalogueAdmin::priceRules()` (22) is an ordered list of one-line refusals.
+Splitting either would spread one table across several places.
+
+**No change:**
+- `PlatformAccess`: `decideFor()` asks its questions in the order its description gives as the rule; coverage is 100%.
+- `PlatformNotices`: `describe()` is a flat wording table. It needed tests, not changes.
+
+**Found, reported, not fixed:**
+1. **A platform being got ready can read "Active for selected people".** For a person left out of a selected-people platform, the access check answers "not for you" before it checks "getting ready". The row then shows the getting-ready state, but its label and sentence still say "selected people". The owner's 2026-12-11 rule says a platform being got ready is shown as such. Read in the code, not tested.
+2. **Validation before the permission check.** `CatalogueAdmin` checks prices, bundle platforms and names before asking whether the person may change the catalogue. The admin pages check permission first, so this only matters to another caller of the service.
+3. **Slugs.** A free slug can run past 50 characters once a number is added, and two saves at the same moment could pick the same slug.
+4. **"From" price.** The cheapest plan is the first one in a list sorted by amount, across currencies.
+
+**Checks:**
+- full suite: 4,557 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4d:** 64 files, down from 68.
