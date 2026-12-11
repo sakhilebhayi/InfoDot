@@ -49,6 +49,17 @@ class NotificationPreferences
         return self::CATEGORIES;
     }
 
+    /**
+     * The categories the settings page shows. Owner, 2026-12-11: while seminars are unlisted their row is left off the page, and saving the
+     * page leaves that choice as it was.
+     *
+     * @return array<string, array{name: string, about: string, popup_locked: bool, modes: list<string>, default: string}>
+     */
+    public static function shown(): array
+    {
+        return config('seminars.listed') ? self::CATEGORIES : array_diff_key(self::CATEGORIES, ['seminars' => true]);
+    }
+
     /** Words for the email choices. */
     public const MODE_WORDS = [
         self::INSTANT => 'Email me as it happens',
@@ -88,7 +99,7 @@ class NotificationPreferences
      */
     public function save(User $user, array $input): void
     {
-        foreach (self::categories() as $key => $meta) {
+        foreach (self::shown() as $key => $meta) {
             if ($meta['modes'] === [] && $meta['popup_locked']) {
                 continue;
             }

@@ -165,7 +165,7 @@ class PlatformDoorsTest extends PlatformTestCase
         $page($member)->assertSee('You have not been added to Dot.Forms')->assertSee('Ask '.$owner->name);
 
         PlatformCatalogue::where('key', 'forms')->update(['operational_status' => 'not_launched']);
-        $page($owner)->assertSee('Dot.Forms has not launched yet')->assertDontSee('Switch on');
+        $page($owner)->assertSee('We are getting Dot.Forms ready')->assertDontSee('Switch on');
     }
 
     public function test_the_explanation_never_says_team_and_lists_no_other_platforms(): void
