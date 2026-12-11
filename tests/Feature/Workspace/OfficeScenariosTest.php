@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Workspace;
 
+use App\Models\PlatformCatalogue;
 use App\Models\PlatformEntitlement;
 use App\Models\PlatformUserAccess;
 use App\Models\Team;
@@ -192,6 +193,8 @@ class OfficeScenariosTest extends TestCase
     /** 8. Many platforms: every one the business holds has its desk in the department it serves, with its official logo. */
     public function test_8_a_business_using_many_connected_dot_platforms(): void
     {
+        // About how each platform opens once it is open: lift the getting-ready hold of 2026-12-11 first.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         foreach (self::REPORTING as $platform) {
             $this->holds($platform);
             $this->reports($platform, [$this->item($platform, 'x', 'Work from '.$platform)], [['label' => 'Figure from '.$platform, 'count' => 1]]);
