@@ -78,9 +78,6 @@ return [
             'forms' => ['records.read', 'starts.manage'],
             // A step done in Dot.Finance asks the person it is given to for an expense claim, a sales invoice or a supplier bill.
             'finance' => ['work.create', 'work.read'],
-            // Actionable workflows W2: a step done in Dot.docs becomes a document, blank or from a built-in template; marking
-            // it final there ticks the step.
-            'docs' => ['work.create', 'work.read'],
         ],
     ],
 
@@ -132,7 +129,6 @@ return [
         'tasks' => 'Dot.Tasks',
         'hr' => 'Dot.HR',
         'finance' => 'Dot.Finance',
-        'docs' => 'Dot.docs',
     ],
 
     /*
@@ -142,9 +138,6 @@ return [
     'work_kinds' => [
         'hr' => ['onboarding', 'offboarding'],
         'finance' => ['expense_claim', 'invoice', 'bill'],
-        // Dot.docs: a blank document, or one of its built-in templates named as Dot.docs names them (the template links use
-        // the same names).
-        'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal'],
     ],
 
     /*
@@ -157,12 +150,6 @@ return [
         'expense_claim' => ['record' => 'an expense claim', 'noun' => 'claim', 'who' => 'the person claiming'],
         'invoice' => ['record' => 'a sales invoice', 'noun' => 'invoice', 'who' => 'the person who prepares the invoice'],
         'bill' => ['record' => 'a supplier bill', 'noun' => 'bill', 'who' => 'the person who captures the bill'],
-        // A document can be written by whoever starts the run: these kinds do not need the step given to anyone.
-        'document' => ['record' => 'a document', 'noun' => 'document', 'who' => 'the person who writes it', 'needs_person' => false],
-        'meeting-notes' => ['record' => 'meeting notes', 'noun' => 'document', 'who' => 'the person who writes them', 'needs_person' => false],
-        'board-memorandum' => ['record' => 'a board memorandum', 'noun' => 'document', 'who' => 'the person who writes it', 'needs_person' => false],
-        'safety-incident-report' => ['record' => 'a safety incident report', 'noun' => 'report', 'who' => 'the person who writes it', 'needs_person' => false],
-        'project-proposal' => ['record' => 'a project proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
     ],
 
     /*
