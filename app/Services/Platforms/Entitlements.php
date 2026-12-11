@@ -13,6 +13,7 @@ use App\Models\User;
 use Carbon\CarbonInterface;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -218,16 +219,7 @@ class Entitlements
         }
 
         $this->mustBeActivatable($team, $key);
-
-        if ($plan !== null && ($plan->platform_key !== $key || ! $plan->isSellable())) {
-            throw new EntitlementRefused('That plan cannot be used for a trial of this platform.');
-        }
-
-        $days ??= $plan?->trial_days === null ? null : (int) $plan->trial_days;
-
-        if ($days === null || $days < 1 || $days > (int) config('platform_subscriptions.max_trial_days')) {
-            throw new EntitlementRefused($administrator ? 'A trial needs a length between 1 and '.config('platform_subscriptions.max_trial_days').' days.' : 'This platform has no trial to start.');
-        }
+        $days = $this->trialDays($key, $plan, $days, $administrator);
 
         return $this->change($team, $key, function (?PlatformEntitlement $current) use ($team, $key, $actor, $administrator, $plan, $days, $note) {
             if ($current !== null && $current->status === PlatformEntitlement::SUSPENDED) {
@@ -253,6 +245,22 @@ class Entitlements
                 'trial_started', $actor, array_filter(['until' => $until->toIso8601String(), 'days' => $days, 'plan' => $plan?->slug, 'note' => $note]),
             ];
         });
+    }
+
+    /** How long a trial runs: the administrator's length, or the plan's trial days, within the configured ceiling. */
+    private function trialDays(string $key, ?PlatformPlan $plan, ?int $days, bool $administrator): int
+    {
+        if ($plan !== null && ($plan->platform_key !== $key || ! $plan->isSellable())) {
+            throw new EntitlementRefused('That plan cannot be used for a trial of this platform.');
+        }
+
+        $days ??= $plan?->trial_days === null ? null : (int) $plan->trial_days;
+
+        if ($days === null || $days < 1 || $days > (int) config('platform_subscriptions.max_trial_days')) {
+            throw new EntitlementRefused($administrator ? 'A trial needs a length between 1 and '.config('platform_subscriptions.max_trial_days').' days.' : 'This platform has no trial to start.');
+        }
+
+        return $days;
     }
 
     /**
@@ -363,54 +371,16 @@ class Entitlements
             $keep = fn (string $status) => $suspended ? PlatformEntitlement::SUSPENDED : $status;
             $details = ['confirmation' => $confirmation->event_id];
 
-            if ($confirmation->confirmsPayment()) {
-                if ($plan === null && $bundle === null) {
-                    throw new EntitlementRefused('A payment names the plan or the bundle that was paid for.');
-                }
+            $change = $confirmation->confirmsPayment()
+                ? $this->paidChange($confirmation, $current, $keep, $plan, $bundle)
+                : $this->lossChange($confirmation, $current, $keep, $graceUntil);
 
-                $values = [
-                    'status' => $keep(PlatformEntitlement::ACTIVE), 'source' => 'paid', 'plan_id' => $plan?->id, 'bundle_id' => $bundle?->id,
-                    'reference' => $confirmation->reference, 'started_at' => $current->started_at ?? now(), 'current_period_ends_at' => $confirmation->period_ends_at,
-                    'trial_ends_at' => null, 'grace_until' => null, 'cancelled_at' => null, 'ended_at' => null,
-                ];
-                $type = $confirmation->event === PlatformPaymentConfirmation::RENEWED ? 'renewal_confirmed' : 'payment_confirmed';
-                $details += array_filter(['plan' => $plan?->slug, 'bundle' => $bundle?->slug, 'period_ends_at' => $confirmation->period_ends_at?->toIso8601String()]);
-
-                if ($current !== null && $current->plan_id !== null && $plan !== null && (int) $current->plan_id !== (int) $plan->id) {
-                    $details['plan_changed_from'] = PlatformPlan::whereKey($current->plan_id)->value('slug');
-                }
-            } else {
-                // The three events that take something away mean nothing unless the company holds a paid entitlement.
-                if ($current === null || $current->source !== 'paid') {
-                    throw new EntitlementRefused('There is no paid entitlement for this event to act on.');
-                }
-
-                if ($confirmation->event === PlatformPaymentConfirmation::PAYMENT_FAILED) {
-                    if (! in_array($current->status, [PlatformEntitlement::ACTIVE, PlatformEntitlement::SUSPENDED], true) || $current->grace_until !== null) {
-                        return; // already waiting on a payment, or already over: a second failure does not move the grace date
-                    }
-
-                    $values = ['status' => $keep(PlatformEntitlement::PAYMENT_REQUIRED), 'grace_until' => $graceUntil ?? now()->addDays((int) config('platform_subscriptions.grace_days'))];
-                    $type = 'payment_failed';
-                    $details['grace_until'] = $values['grace_until']->toIso8601String();
-                } elseif ($confirmation->event === PlatformPaymentConfirmation::REFUNDED) {
-                    if ($current->ended_at !== null && in_array($current->status, [PlatformEntitlement::CANCELLED, PlatformEntitlement::EXPIRED], true)) {
-                        return;
-                    }
-
-                    $values = ['status' => $keep(PlatformEntitlement::CANCELLED), 'cancelled_at' => now(), 'current_period_ends_at' => now(), 'ended_at' => now(), 'grace_until' => null];
-                    $type = 'refunded';
-                } else {
-                    if ($current->status === PlatformEntitlement::CANCELLED || $current->status === PlatformEntitlement::EXPIRED) {
-                        return;
-                    }
-
-                    $until = $confirmation->period_ends_at ?? $current->current_period_ends_at;
-                    $values = ['status' => $keep(PlatformEntitlement::CANCELLED), 'cancelled_at' => now(), 'current_period_ends_at' => $until, 'ended_at' => $until !== null && $until->isFuture() ? null : now(), 'grace_until' => null];
-                    $type = 'cancelled';
-                    $details += array_filter(['access_until' => $until !== null && $until->isFuture() ? $until->toIso8601String() : null]);
-                }
+            if ($change === null) {
+                return; // the company is already where this event would put it
             }
+
+            [$values, $type, $extra] = $change;
+            $details += $extra;
 
             $from = $current?->status;
             $entitlement = $this->write($current, $team, $key, $values);
@@ -428,6 +398,78 @@ class Entitlements
     }
 
     /**
+     * What a confirmed payment (paid or renewed) writes: the plan or bundle, the period, and nothing left of a trial,
+     * grace or cancellation.
+     *
+     * @param  Closure(string): string  $keep
+     * @return array{0: array<string, mixed>, 1: string, 2: array<string, mixed>}
+     */
+    private function paidChange(PlatformPaymentConfirmation $confirmation, ?PlatformEntitlement $current, Closure $keep, ?PlatformPlan $plan, ?PlatformBundle $bundle): array
+    {
+        if ($plan === null && $bundle === null) {
+            throw new EntitlementRefused('A payment names the plan or the bundle that was paid for.');
+        }
+
+        $values = [
+            'status' => $keep(PlatformEntitlement::ACTIVE), 'source' => 'paid', 'plan_id' => $plan?->id, 'bundle_id' => $bundle?->id,
+            'reference' => $confirmation->reference, 'started_at' => $current->started_at ?? now(), 'current_period_ends_at' => $confirmation->period_ends_at,
+            'trial_ends_at' => null, 'grace_until' => null, 'cancelled_at' => null, 'ended_at' => null,
+        ];
+        $type = $confirmation->event === PlatformPaymentConfirmation::RENEWED ? 'renewal_confirmed' : 'payment_confirmed';
+        $details = array_filter(['plan' => $plan?->slug, 'bundle' => $bundle?->slug, 'period_ends_at' => $confirmation->period_ends_at?->toIso8601String()]);
+
+        if ($current !== null && $current->plan_id !== null && $plan !== null && (int) $current->plan_id !== (int) $plan->id) {
+            $details['plan_changed_from'] = PlatformPlan::whereKey($current->plan_id)->value('slug');
+        }
+
+        return [$values, $type, $details];
+    }
+
+    /**
+     * What a failed payment, a refund or a cancellation writes, or null when the paid entitlement is already where
+     * the event would put it. The three mean nothing unless the company holds a paid entitlement.
+     *
+     * @param  Closure(string): string  $keep
+     * @return array{0: array<string, mixed>, 1: string, 2: array<string, mixed>}|null
+     */
+    private function lossChange(PlatformPaymentConfirmation $confirmation, ?PlatformEntitlement $current, Closure $keep, ?CarbonInterface $graceUntil): ?array
+    {
+        if ($current === null || $current->source !== 'paid') {
+            throw new EntitlementRefused('There is no paid entitlement for this event to act on.');
+        }
+
+        if ($confirmation->event === PlatformPaymentConfirmation::PAYMENT_FAILED) {
+            if (! in_array($current->status, [PlatformEntitlement::ACTIVE, PlatformEntitlement::SUSPENDED], true) || $current->grace_until !== null) {
+                return null; // already waiting on a payment, or already over: a second failure does not move the grace date
+            }
+
+            $grace = $graceUntil ?? now()->addDays((int) config('platform_subscriptions.grace_days'));
+
+            return [['status' => $keep(PlatformEntitlement::PAYMENT_REQUIRED), 'grace_until' => $grace], 'payment_failed', ['grace_until' => $grace->toIso8601String()]];
+        }
+
+        if ($confirmation->event === PlatformPaymentConfirmation::REFUNDED) {
+            if ($current->ended_at !== null && in_array($current->status, [PlatformEntitlement::CANCELLED, PlatformEntitlement::EXPIRED], true)) {
+                return null;
+            }
+
+            return [['status' => $keep(PlatformEntitlement::CANCELLED), 'cancelled_at' => now(), 'current_period_ends_at' => now(), 'ended_at' => now(), 'grace_until' => null], 'refunded', []];
+        }
+
+        if ($current->status === PlatformEntitlement::CANCELLED || $current->status === PlatformEntitlement::EXPIRED) {
+            return null;
+        }
+
+        $until = $confirmation->period_ends_at ?? $current->current_period_ends_at;
+        $future = $until !== null && $until->isFuture();
+
+        return [
+            ['status' => $keep(PlatformEntitlement::CANCELLED), 'cancelled_at' => now(), 'current_period_ends_at' => $until, 'ended_at' => $future ? null : now(), 'grace_until' => null],
+            'cancelled', array_filter(['access_until' => $future ? $until->toIso8601String() : null]),
+        ];
+    }
+
+    /**
      * What time alone ends (R-50 section 6): a trial that ran out, a dated grant that reached its date, a grace
      * period that passed, and a cancelled subscription whose paid period finished. Each is re-read under the
      * company's lock before it is changed, so running this every minute, or twice at once, changes each one once.
@@ -439,14 +481,7 @@ class Entitlements
         $done = ['trials' => 0, 'grants' => 0, 'grace' => 0, 'periods' => 0];
         $now = now();
 
-        $due = PlatformEntitlement::query()->with('team')->where(function ($w) use ($now) {
-            $w->where(fn ($q) => $q->where('status', PlatformEntitlement::TRIAL)->where('trial_ends_at', '<=', $now))
-                ->orWhere(fn ($q) => $q->where('status', PlatformEntitlement::ACTIVE)->whereNotNull('ended_at')->where('ended_at', '<=', $now))
-                ->orWhere(fn ($q) => $q->where('status', PlatformEntitlement::PAYMENT_REQUIRED)->whereNotNull('grace_until')->where('grace_until', '<=', $now))
-                ->orWhere(fn ($q) => $q->where('status', PlatformEntitlement::CANCELLED)->whereNull('ended_at')->whereNotNull('current_period_ends_at')->where('current_period_ends_at', '<=', $now));
-        })->orderBy('id')->limit($limit)->get();
-
-        foreach ($due as $row) {
+        foreach ($this->due($now, $limit) as $row) {
             if (! $row->team instanceof Team) {
                 continue;
             }
@@ -454,43 +489,61 @@ class Entitlements
             $this->change($row->team, (string) $row->platform_key, function (?PlatformEntitlement $current) use ($row, &$done) {
                 $current = $this->mustExist($current);
 
-                $team = $row->team;
-                $key = (string) $row->platform_key;
+                $result = $this->endedByTime($current, $row->team, (string) $row->platform_key);
 
-                if ($current->status === PlatformEntitlement::TRIAL && $current->trial_ends_at !== null && ! $current->trial_ends_at->isFuture()) {
-                    $plan = $current->plan_id === null ? null : PlatformPlan::find($current->plan_id);
-                    $priced = $plan !== null && ! $plan->isFree() && (int) $plan->amount_minor > 0;
-                    $done['trials']++;
-
-                    return [
-                        $this->write($current, $team, $key, $priced ? ['status' => PlatformEntitlement::PAYMENT_REQUIRED, 'grace_until' => null] : ['status' => PlatformEntitlement::EXPIRED, 'ended_at' => now()]),
-                        'trial_ended', null, array_filter(['plan' => $plan?->slug]),
-                    ];
+                if ($result !== null) {
+                    $done[$result[0]]++;
                 }
 
-                if ($current->status === PlatformEntitlement::ACTIVE && $current->ended_at !== null && ! $current->ended_at->isFuture()) {
-                    $done['grants']++;
-
-                    return [$this->write($current, $team, $key, ['status' => PlatformEntitlement::EXPIRED]), $current->source === 'complimentary' ? 'complimentary_ended' : 'ended', null, []];
-                }
-
-                if ($current->status === PlatformEntitlement::PAYMENT_REQUIRED && $current->grace_until !== null && ! $current->grace_until->isFuture()) {
-                    $done['grace']++;
-
-                    return [$this->write($current, $team, $key, ['status' => PlatformEntitlement::EXPIRED, 'ended_at' => now()]), 'grace_ended', null, []];
-                }
-
-                if ($current->status === PlatformEntitlement::CANCELLED && $current->ended_at === null && $current->current_period_ends_at !== null && ! $current->current_period_ends_at->isFuture()) {
-                    $done['periods']++;
-
-                    return [$this->write($current, $team, $key, ['ended_at' => now()]), 'period_ended', null, []];
-                }
-
-                return null;
+                return $result[1] ?? null;
             });
         }
 
         return $done;
+    }
+
+    /** @return Collection<int, PlatformEntitlement> what time has ended by now, oldest first */
+    private function due(CarbonInterface $now, int $limit): Collection
+    {
+        return PlatformEntitlement::query()->with('team')->where(function ($w) use ($now) {
+            $w->where(fn ($q) => $q->where('status', PlatformEntitlement::TRIAL)->where('trial_ends_at', '<=', $now))
+                ->orWhere(fn ($q) => $q->where('status', PlatformEntitlement::ACTIVE)->whereNotNull('ended_at')->where('ended_at', '<=', $now))
+                ->orWhere(fn ($q) => $q->where('status', PlatformEntitlement::PAYMENT_REQUIRED)->whereNotNull('grace_until')->where('grace_until', '<=', $now))
+                ->orWhere(fn ($q) => $q->where('status', PlatformEntitlement::CANCELLED)->whereNull('ended_at')->whereNotNull('current_period_ends_at')->where('current_period_ends_at', '<=', $now));
+        })->orderBy('id')->limit($limit)->get();
+    }
+
+    /**
+     * What time has ended for one locked entitlement, as [the counter, the change], or null when, re-read under the
+     * lock, nothing is due any more.
+     *
+     * @return array{0: string, 1: array{0: PlatformEntitlement, 1: string, 2: null, 3: array<string, mixed>}}|null
+     */
+    private function endedByTime(PlatformEntitlement $current, Team $team, string $key): ?array
+    {
+        if ($current->status === PlatformEntitlement::TRIAL && $current->trial_ends_at !== null && ! $current->trial_ends_at->isFuture()) {
+            $plan = $current->plan_id === null ? null : PlatformPlan::find($current->plan_id);
+            $priced = $plan !== null && ! $plan->isFree() && (int) $plan->amount_minor > 0;
+
+            return ['trials', [
+                $this->write($current, $team, $key, $priced ? ['status' => PlatformEntitlement::PAYMENT_REQUIRED, 'grace_until' => null] : ['status' => PlatformEntitlement::EXPIRED, 'ended_at' => now()]),
+                'trial_ended', null, array_filter(['plan' => $plan?->slug]),
+            ]];
+        }
+
+        if ($current->status === PlatformEntitlement::ACTIVE && $current->ended_at !== null && ! $current->ended_at->isFuture()) {
+            return ['grants', [$this->write($current, $team, $key, ['status' => PlatformEntitlement::EXPIRED]), $current->source === 'complimentary' ? 'complimentary_ended' : 'ended', null, []]];
+        }
+
+        if ($current->status === PlatformEntitlement::PAYMENT_REQUIRED && $current->grace_until !== null && ! $current->grace_until->isFuture()) {
+            return ['grace', [$this->write($current, $team, $key, ['status' => PlatformEntitlement::EXPIRED, 'ended_at' => now()]), 'grace_ended', null, []]];
+        }
+
+        if ($current->status === PlatformEntitlement::CANCELLED && $current->ended_at === null && $current->current_period_ends_at !== null && ! $current->current_period_ends_at->isFuture()) {
+            return ['periods', [$this->write($current, $team, $key, ['ended_at' => now()]), 'period_ended', null, []]];
+        }
+
+        return null;
     }
 
     /**
