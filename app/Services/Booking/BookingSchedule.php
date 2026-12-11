@@ -39,47 +39,10 @@ class BookingSchedule
         $errors = [];
 
         foreach (WorkingHour::DAYS as $weekday => $dayName) {
-            $stretches = [];
-            $day = is_array($input[$weekday] ?? null) ? $input[$weekday] : [];
+            [$stretches, $dayErrors] = $this->parseDay($dayName, is_array($input[$weekday] ?? null) ? $input[$weekday] : []);
+            array_push($errors, ...$dayErrors);
 
-            foreach ($day as $row) {
-                $from = is_array($row) ? trim((string) ($row['from'] ?? '')) : '';
-                $to = is_array($row) ? trim((string) ($row['to'] ?? '')) : '';
-
-                if ($from === '' && $to === '') {
-                    continue;
-                }
-
-                if (! $this->isTime($from) || ! $this->isTime($to)) {
-                    $errors[] = "{$dayName}: give both a start and an end time, like 08:30.";
-
-                    continue;
-                }
-
-                if ($to <= $from) {
-                    $errors[] = "{$dayName}: {$from} to {$to} ends before it starts. A stretch must end the same day, after it starts.";
-
-                    continue;
-                }
-
-                $stretches[] = ['from' => $from, 'to' => $to];
-            }
-
-            if (count($stretches) > self::MAX_STRETCHES_PER_DAY) {
-                $errors[] = "{$dayName}: at most ".self::MAX_STRETCHES_PER_DAY.' stretches a day.';
-
-                continue;
-            }
-
-            usort($stretches, fn (array $a, array $b) => strcmp($a['from'], $b['from']));
-
-            foreach ($stretches as $i => $s) {
-                if ($i > 0 && $s['from'] < $stretches[$i - 1]['to']) {
-                    $errors[] = "{$dayName}: {$stretches[$i - 1]['from']} to {$stretches[$i - 1]['to']} overlaps {$s['from']} to {$s['to']}.";
-
-                    continue 2;
-                }
-
+            foreach ($stretches as $s) {
                 $rows[] = ['weekday' => $weekday, 'starts_at' => $s['from'], 'ends_at' => $s['to']];
             }
         }
@@ -89,6 +52,56 @@ class BookingSchedule
         }
 
         return $rows;
+    }
+
+    /**
+     * One day's stretches, sorted, with every mistake in them named. A day with too many stretches or an overlap gives
+     * none back; any mistake at all means the whole week is refused.
+     *
+     * @param  array<mixed>  $day
+     * @return array{0: list<array{from: string, to: string}>, 1: list<string>}
+     */
+    private function parseDay(string $dayName, array $day): array
+    {
+        $stretches = [];
+        $errors = [];
+
+        foreach ($day as $row) {
+            $from = is_array($row) ? trim((string) ($row['from'] ?? '')) : '';
+            $to = is_array($row) ? trim((string) ($row['to'] ?? '')) : '';
+
+            if ($from === '' && $to === '') {
+                continue;
+            }
+
+            if (! $this->isTime($from) || ! $this->isTime($to)) {
+                $errors[] = "{$dayName}: give both a start and an end time, like 08:30.";
+
+                continue;
+            }
+
+            if ($to <= $from) {
+                $errors[] = "{$dayName}: {$from} to {$to} ends before it starts. A stretch must end the same day, after it starts.";
+
+                continue;
+            }
+
+            $stretches[] = ['from' => $from, 'to' => $to];
+        }
+
+        if (count($stretches) > self::MAX_STRETCHES_PER_DAY) {
+            return [[], [...$errors, "{$dayName}: at most ".self::MAX_STRETCHES_PER_DAY.' stretches a day.']];
+        }
+
+        usort($stretches, fn (array $a, array $b) => strcmp($a['from'], $b['from']));
+
+        foreach ($stretches as $i => $s) {
+            if ($i > 0 && $s['from'] < $stretches[$i - 1]['to']) {
+                return [[], [...$errors, "{$dayName}: {$stretches[$i - 1]['from']} to {$stretches[$i - 1]['to']} overlaps {$s['from']} to {$s['to']}."]];
+            }
+        }
+
+        return [$stretches, $errors];
     }
 
     /**
