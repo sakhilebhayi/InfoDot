@@ -27,10 +27,12 @@ return new class extends Migration
             $table->unsignedBigInteger('amount_minor');
             $table->string('currency', 3);
             $table->string('status', 20); // pending | paid | ended
-            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            // users.id is an unsigned int (increments), so the column must match it for MySQL to accept the key.
+            $table->unsignedInteger('created_by')->nullable();
             $table->timestamps();
 
             $table->index(['team_id', 'platform_key', 'status']);
+            $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
         });
     }
 
