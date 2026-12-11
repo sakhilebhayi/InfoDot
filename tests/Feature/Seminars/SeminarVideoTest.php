@@ -202,6 +202,10 @@ class SeminarVideoTest extends TestCase
 
         $this->webhook(['event' => 'participant_joined', 'room' => $room, 'participant' => ['identity' => 'u'.$s->host_id]])->assertJson(['status' => 'ignored']);
         $this->webhook(['event' => 'participant_joined', 'room' => $room, 'participant' => ['identity' => 'u'.$stranger->id]])->assertJson(['status' => 'ignored']);
+        // Signed, but shaped wrongly: ignored, never an error.
+        foreach ([['room' => 'seminar-1', 'participant' => 'u1'], ['room' => ['name' => ['seminar-1']], 'participant' => ['identity' => ['u1']]]] as $odd) {
+            $this->webhook(['event' => 'participant_joined'] + $odd)->assertOk()->assertJson(['status' => 'ignored']);
+        }
         $this->webhook(['event' => 'participant_left', 'room' => $room, 'participant' => ['identity' => 'u1']])->assertJson(['status' => 'ignored']);
         $this->webhook(['event' => 'participant_joined', 'room' => ['name' => 'other'], 'participant' => ['identity' => 'x']])->assertJson(['status' => 'ignored']);
         $this->assertSame(0, SeminarRegistration::whereNotNull('attended_at')->count());

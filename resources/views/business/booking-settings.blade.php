@@ -46,15 +46,15 @@
                 </x-form.field>
 
                 <x-form.field name="min_notice_hours" label="Least notice" hint="Hours before the appointment a customer can still book.">
-                    <x-form.input name="min_notice_hours" type="number" inputmode="numeric" min="0" max="336" step="1" :value="intdiv($setting->min_notice_minutes, 60)" />
+                    <x-form.input name="min_notice_hours" type="number" required inputmode="numeric" min="0" max="336" step="1" :value="intdiv($setting->min_notice_minutes, 60)" />
                 </x-form.field>
 
                 <x-form.field name="horizon_days" label="Furthest ahead" hint="Days from today a customer can book.">
-                    <x-form.input name="horizon_days" type="number" inputmode="numeric" min="1" max="365" step="1" :value="$setting->horizon_days" />
+                    <x-form.input name="horizon_days" type="number" required inputmode="numeric" min="1" max="365" step="1" :value="$setting->horizon_days" />
                 </x-form.field>
 
                 <x-form.field name="cancel_cutoff_hours" label="Cancellation cut-off" hint="Hours before the appointment after which a customer cannot cancel themselves.">
-                    <x-form.input name="cancel_cutoff_hours" type="number" inputmode="numeric" min="0" max="336" step="1" :value="$setting->cancel_cutoff_hours" />
+                    <x-form.input name="cancel_cutoff_hours" type="number" required inputmode="numeric" min="0" max="336" step="1" :value="$setting->cancel_cutoff_hours" />
                 </x-form.field>
 
                 <x-form.field name="instructions" label="Booking instructions" hint="Shown to the customer before they book." :optional="true">

@@ -12,6 +12,7 @@ use App\Services\Knowledge\ImprovementService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -20,6 +21,7 @@ use Livewire\Component;
  */
 class SolutionImprovements extends Component
 {
+    #[Locked]
     public int $solutionId;
 
     public bool $proposing = false;

@@ -111,9 +111,9 @@
                 @elseif ($proposal->proposer_id === $me && $isOpen)
                     @if ($revising === $proposal->id)
                         <form class="ix-improve__form" wire:submit="saveRevision">
-                            <textarea class="ix-textarea" rows="4" maxlength="5000" wire:model="revision.body" aria-label="Revised proposed text"></textarea>
+                            <textarea class="ix-textarea" rows="4" maxlength="5000" wire:model="revision.body" required aria-label="Revised proposed text"></textarea>
                             @error('revision.body')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
-                            <textarea class="ix-textarea" rows="2" maxlength="2000" wire:model="revision.rationale" aria-label="Revised reason"></textarea>
+                            <textarea class="ix-textarea" rows="2" maxlength="2000" wire:model="revision.rationale" required aria-label="Revised reason"></textarea>
                             @error('revision.rationale')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
                             <div class="ix-actions" style="margin:0">
                                 <button type="submit" class="ix-btn ix-btn--sm ix-btn--primary">Send revision</button>
