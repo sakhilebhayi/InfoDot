@@ -29,7 +29,7 @@
             ['label' => 'Solutions', 'href' => route('solutions'), 'current' => $routeIs('solutions*', 'add')],
             ['label' => 'Topics', 'href' => route('topics'), 'current' => $routeIs('topics*')],
             ['label' => 'Library', 'href' => route('library'), 'current' => $routeIs('library')],
-            ['label' => 'Seminars', 'href' => route('seminars'), 'current' => $routeIs('seminars*')],
+            ...(config('seminars.listed') ? [['label' => 'Seminars', 'href' => route('seminars'), 'current' => $routeIs('seminars*')]] : []),
         ]],
         ['label' => 'Network', 'items' => [
             ['label' => 'Business Network', 'href' => route('businesses.index'), 'current' => $routeIs('businesses.*', 'business.show')],

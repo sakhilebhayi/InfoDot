@@ -78,9 +78,11 @@ class EnterpriseShellTest extends TestCase
         }
         // Questions sits in the Knowledge group, both in the bar and in the drawer, and is the page in view.
         $this->assertMatchesRegularExpression('#href="'.preg_quote(url('/questions'), '#').'"[^>]*aria-current="page"#', $html);
-        foreach (['Questions', 'Solutions', 'Topics', 'Library', 'Seminars', 'Business Network', 'People', 'All platforms', 'Analytics'] as $place) {
+        foreach (['Questions', 'Solutions', 'Topics', 'Library', 'Business Network', 'People', 'All platforms', 'Analytics'] as $place) {
             $this->assertGreaterThanOrEqual(2, preg_match_all('#<a class="dh-(?:menu__item|dnav__link)"[^>]*>(?:<span class="dh-menu__label">)?\s*'.$place.'\b#', $html), $place.' is in the bar menu and in the drawer');
         }
+        // Owner, 2026-12-11: seminars keep working but are not linked until SEMINARS_LISTED is on.
+        $this->assertStringNotContainsString('href="'.route('seminars').'"', $html);
     }
 
     public function test_each_area_sets_its_colour_and_the_band_shows_code_and_area(): void
