@@ -2,8 +2,7 @@
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>Who we are</span>
         <h1 class="ix-h1 pg-title" data-pg-in>About InfoDot</h1>
-        <p class="ix-lede" data-pg-in>InfoDot helps business owners start, run and grow their businesses.</p>
-        <p class="pg-promise"><strong>Business is hard enough. Getting the support you need shouldn't be.</strong></p>
+        <p class="ix-lede" data-pg-in>InfoDot helps business owners start, run and grow their businesses. Business is hard enough. Getting the support you need shouldn't be.</p>
 
         <figure class="pg-strip" data-pg-photo>
             <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/landing/market.jpg') }}" alt="Colourful shirts and dresses hanging at a market stall in Cape Town" width="1400" height="1050" loading="eager" decoding="async">
@@ -17,7 +16,7 @@
         <p>When you know what to do, InfoDot helps you do it. Choose from 112 ready-to-use <a href="{{ route('process-library') }}">business process templates</a>, grouped by where your business is: starting, managing or growing. Adopt one and it becomes your own process, with clear steps and a place to name who is responsible for each.</p>
 
         <h2>The work happens where it belongs</h2>
-        <p>Those steps connect to the <a href="{{ route('business-tools') }}">Dot platforms</a>. A step can become a task for your team in Dot.Tasks, an onboarding checklist in Dot.HR, or an invoice, expense claim or supplier bill in Dot.Finance. A completed form in Dot.Forms can start a process for you. You move from InfoDot to each platform without starting over, and every finished step is recorded against your process.</p>
+        <p>Those steps connect to the <a href="{{ route('business-tools') }}">Dot platforms</a>. A step can become a task for your team in Dot.Tasks, an onboarding checklist in Dot.HR, or an invoice, expense claim or supplier bill in Dot.Finance. A completed form in Dot.Forms can start a process for you. You move between the platforms without signing in again, and every finished step is recorded against your process.</p>
         <p>Which platforms your business can open depends on your business and how access is arranged. To ask what yours can open, <a href="{{ route('contact') }}">use the contact form</a>.</p>
 
         <h2>Customers can find you</h2>
