@@ -20,7 +20,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/scout": "^10.25",
         "laravel/tinker": "^3.2",
-        "livewire/livewire": "^3.0",
+        "livewire/livewire": "^4.4",
         "sentry/sentry-laravel": "^4.26",
         "smalot/pdfparser": "^2.13",
         "staudenmeir/laravel-adjacency-list": "^1.13.11",
