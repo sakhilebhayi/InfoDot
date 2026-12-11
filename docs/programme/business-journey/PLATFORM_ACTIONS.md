@@ -30,6 +30,19 @@ Each entry in `app/Support/Processes/PlatformActions.php` was checked on 9 Decem
 - If the company does not hold the platform, the step links to the platform's page in InfoDot's catalogue instead.
 - Opening a link never ticks the step.
 
+## Template links (actionable workflows W1, December 2026)
+
+Eighteen register entries open a platform's own template page with one template named and offered first. Nothing is made until the person presses that platform's button, and opening the page never ticks the step. Each needs its platform change live first:
+
+| Platform | Page that takes the name | Change |
+|---|---|---|
+| Dot.docs | `/documents?gallery=1&template=<built-in name as a slug>` (built-in templates only) | Dot.docs PR (template gallery) |
+| Dot.Sheet | `/spreadsheets/create?template=<blueprint key>` | Dot.Sheet PR (create page) |
+| Dot.Forms | `/templates?template=<built-in slug>`, which opens the working company's templates page | Dot.Forms PR (new `/templates` entry) |
+| Dot.Projects | `/projects/create?template=starter:<key>` | none, live already |
+
+Dot.Tasks is left out: its templates belong to each company, so a link cannot name one, and steps done in Dot.Tasks already become tasks with their checklists. Nineteen library steps carry a template link (`journey_actions.php`, migration `2026_12_15_100000`).
+
 ## Dot.Finance (added 2026-12-11)
 
 Finance was left out at first because a sign-in from InfoDot opened the person's personal ledger. InfoDot now names the company a launch was made for (`chosen_team_uuid` in the redeem answer, only for such a launch), and Finance opens that company's books when the company is one of the person's companies there and InfoDot says it holds Finance (Dot.Finance PR, `EcosystemAuthController::openChosenCompany`). A plain sign-in still opens the ledger it did before. Until that Finance change is live, these three links open Finance in the personal ledger, so Finance deploys before this InfoDot change.

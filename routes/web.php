@@ -19,6 +19,7 @@ use App\Http\Controllers\BusinessAppointmentsController;
 use App\Http\Controllers\BusinessCollectionController;
 use App\Http\Controllers\BusinessDirectoryController;
 use App\Http\Controllers\BusinessFeatureController;
+use App\Http\Controllers\BusinessGoalController;
 use App\Http\Controllers\BusinessInboxController;
 use App\Http\Controllers\BusinessInsightsController;
 use App\Http\Controllers\BusinessProcessController;
@@ -67,8 +68,11 @@ use App\Http\Controllers\PeopleController;
 use App\Http\Controllers\PlatformAccessController;
 use App\Http\Controllers\PlatformCatalogueController;
 use App\Http\Controllers\PlatformLaunchController;
+use App\Http\Controllers\PlatformPlansController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
+use App\Http\Controllers\ProcessInsightsController;
+use App\Http\Controllers\ProcessLibraryController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\ProfilePhotoController;
@@ -86,6 +90,7 @@ use App\Http\Controllers\SeminarRoomController;
 use App\Http\Controllers\SeminarsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SupportEnquiriesController;
+use App\Http\Controllers\TeamBillingController;
 use App\Http\Controllers\TeamLicencesController;
 use App\Http\Controllers\TemplateReviewController;
 use App\Http\Controllers\TopicAssignmentController;
@@ -133,6 +138,8 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // The public pages a crawler may index (R-17 §13). Everything else is behind sign-in.
 // The business directory and business pages (R-33): open to visitors for businesses that chose
 // "anyone"; each page decides who may see it from the business's own setting.
+// The public list of process templates, titles only (owner, 2026-12-11).
+Route::get('/business-processes', ProcessLibraryController::class)->middleware('throttle:120,1,process-library')->name('process-library');
 Route::get('/businesses', [BusinessDirectoryController::class, 'index'])->middleware('throttle:120,1,businesses')->name('businesses.index');
 Route::get('/businesses/featured', [BusinessFeatureController::class, 'rules'])->middleware('throttle:60,1,businesses.featured')->name('businesses.featured');
 // Contact actions on a business page, and passing the page on, are counted for the business's insights (R-33 §9): a count, nothing about the visitor.
@@ -149,7 +156,8 @@ Route::post('/earn/idea-finder', [EarnController::class, 'find'])->middleware('t
 Route::get('/earn/packs', [EarnController::class, 'packs'])->middleware('throttle:120,1,earn.packs')->name('earn.packs');
 Route::get('/earn/packs/{pack:slug}', [EarnController::class, 'pack'])->middleware('throttle:120,1,earn.packs')->name('earn.pack');
 // R-76 P4: Sell what you know, the partner page and a partner's link (works signed out).
-Route::get('/earn/sell-what-you-know', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::get('/earn/sell-a-service', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::permanentRedirect('/earn/sell-what-you-know', '/earn/sell-a-service');
 Route::get('/earn/partners', [PartnerController::class, 'index'])->middleware('throttle:60,1,earn.partners')->name('earn.partners');
 Route::get('/p/{code}', [PartnerController::class, 'link'])->where('code', '[A-Za-z0-9]{4,16}')->middleware('throttle:60,1,earn.partner-link')->name('earn.partner.link');
 // R-76 P5: published business models and the 30-day challenge page (both readable signed out).
@@ -253,7 +261,13 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
 
     // R-50, the catalogue: one platform as the current company sees it, switching a free or unpriced one on and off
     // (each behind a page that says what will happen), who in the company may open it, and dismissing a suggestion.
+    // Commercial readiness C8: buying and stopping a paid plan, each behind a page that says what happens. Must precede /platforms/{platform}.
+    Route::get('/platforms/return/{result?}', [PlatformPlansController::class, 'returned'])->whereIn('result', ['success', 'failed'])->middleware('throttle:60,1,platforms.return')->name('platforms.return');
     Route::get('/platforms/{platform}', [PlatformCatalogueController::class, 'show'])->name('platforms.show');
+    Route::get('/platforms/{platform}/buy', [PlatformPlansController::class, 'buyConfirm'])->name('platforms.buy.confirm');
+    Route::post('/platforms/{platform}/buy', [PlatformPlansController::class, 'buy'])->middleware('throttle:10,1,platforms.buy')->name('platforms.buy');
+    Route::get('/platforms/{platform}/stop', [PlatformPlansController::class, 'stopConfirm'])->name('platforms.stop.confirm');
+    Route::post('/platforms/{platform}/stop', [PlatformPlansController::class, 'stop'])->middleware('throttle:10,1,platforms.buy')->name('platforms.stop');
     Route::get('/platforms/{platform}/switch-on', [PlatformCatalogueController::class, 'confirm'])->name('platforms.switch-on.confirm');
     Route::post('/platforms/{platform}/switch-on', [PlatformCatalogueController::class, 'switchOn'])->middleware('throttle:20,1,platforms.switch')->name('platforms.switch-on');
     Route::get('/platforms/{platform}/switch-off', [PlatformCatalogueController::class, 'confirm'])->name('platforms.switch-off.confirm');
@@ -268,6 +282,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     // R-53: Team Licences. The upgrade page, the owner's actions (each behind a page that names who loses access and when) and the
     // pages Dot.Finance sends the owner back to. Nothing here activates a licence; only Finance's signed confirmation does.
     // -------------------------------------------------------
+    // Commercial readiness C4: the read-only billing page, behind the billing page switch.
+    Route::get('/teams/{team:uuid}/billing', [TeamBillingController::class, 'show'])->middleware('throttle:30,1,teams.billing')->name('teams.billing');
     Route::get('/teams/{team:uuid}/licences/buy', [TeamLicencesController::class, 'buy'])->name('licences.buy');
     Route::post('/teams/{team:uuid}/licences/buy', [TeamLicencesController::class, 'checkout'])->middleware('throttle:10,1,licences.checkout')->name('licences.checkout');
     Route::get('/licences/return/{result?}', [TeamLicencesController::class, 'returned'])->whereIn('result', ['success', 'failed'])->middleware('throttle:60,1,licences.return')->name('licences.return');
@@ -367,6 +383,19 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     });
 
     // Knowledge to execution, Phase 1: a business's processes, their versions and the runs that follow them.
+    // Business journey, Phase E: goals, behind the journey goals switch.
+    Route::prefix('/business/{team:uuid}/goals')->name('business.goals')->controller(BusinessGoalController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/new', 'create')->name('.create');
+        Route::post('/', 'store')->middleware('throttle:20,1,business.goals.write')->name('.store');
+        Route::get('/{goal}', 'show')->name('.show');
+        Route::post('/{goal}', 'update')->middleware('throttle:30,1,business.goals.write')->name('.update');
+        Route::post('/{goal}/processes', 'link')->middleware('throttle:30,1,business.goals.write')->name('.link');
+        Route::post('/{goal}/figures', 'record')->middleware('throttle:60,1,business.goals.write')->name('.record');
+        Route::post('/{goal}/close', 'close')->middleware('throttle:20,1,business.goals.write')->name('.close');
+        Route::post('/{goal}/reopen', 'reopen')->middleware('throttle:20,1,business.goals.write')->name('.reopen');
+    });
+
     Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->group(function () {
         Route::get('/', [BusinessProcessController::class, 'index']);
         Route::get('/new', [BusinessProcessController::class, 'create'])->name('.create');
@@ -376,12 +405,16 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::get('/templates', [ProcessTemplateController::class, 'index'])->name('.templates');
         Route::get('/templates/{template}', [ProcessTemplateController::class, 'show'])->name('.template');
         Route::post('/templates/{template}/use', [ProcessTemplateController::class, 'use'])->middleware('throttle:10,1,business.processes.write')->name('.template.use');
+        // Business journey, Phase F: how the processes run, behind the process insights switch.
+        Route::get('/insights', [ProcessInsightsController::class, 'show'])->middleware('throttle:30,1,business.processes.insights')->name('.insights');
         Route::get('/runs/{run}', [ProcessRunController::class, 'show'])->name('.run');
         Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
         Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
         Route::post('/runs/{run}/steps/{step}/reopen', [ProcessRunController::class, 'reopen'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.reopen');
         Route::post('/runs/{run}/steps/{step}/not-applicable', [ProcessRunController::class, 'notApplicable'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.not-applicable');
         Route::post('/runs/{run}/steps/{step}/sign-off', [ProcessRunController::class, 'askSignOff'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.sign-off');
+        Route::post('/runs/{run}/steps/{step}/hold', [ProcessRunController::class, 'hold'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.hold');
+        Route::post('/runs/{run}/steps/{step}/release', [ProcessRunController::class, 'release'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.release');
         Route::post('/runs/{run}/steps/{step}/assign', [ProcessRunController::class, 'assign'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.assign');
         Route::get('/{process}', [BusinessProcessController::class, 'show'])->name('.show');
         Route::get('/{process}/versions/{number}', [BusinessProcessController::class, 'version'])->whereNumber('number')->name('.version');

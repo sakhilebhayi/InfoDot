@@ -55,6 +55,7 @@
             @endif
 
             <p style="margin-top: 16px;" class="ix-actions">
+                @if (app(\App\Services\Commercial\BillingPageFeature::class)->available())<a class="ix-btn" href="{{ route('teams.billing', $team->uuid) }}" data-billing-link>{{ __('Billing') }}</a>@endif
                 <a class="ix-btn ix-btn--primary" href="{{ route('licences.buy', $team->uuid) }}" data-buy-link>{{ $isOwner ? __('Buy licences') : __('How licences work') }}</a>
             </p>
             @unless ($isOwner)<p class="ix-hint">{{ __('Only the owner can buy or change licences. Administrators can invite people while a licence is free.') }}</p>@endunless

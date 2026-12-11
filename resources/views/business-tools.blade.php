@@ -34,6 +34,9 @@
     // The screens that open the page: six real product screens at different depths, around InfoDot's own gate.
     $bays = collect(['finance', 'analytics', 'projects', 'hr', 'tasks', 'docs'])->filter(fn ($key) => isset($tools[$key]))->values();
     $cta = function (array $tool) use ($signedIn): array {
+        if (! ($tool['ready'] ?? true)) {
+            return [null, 'Getting ready'];
+        }
         if ($signedIn) {
             return [route('platforms.show', $tool['key']), ($tool['core'] ? 'Open ' : 'Explore ').$tool['name']];
         }
@@ -68,7 +71,7 @@
                 @if ($signedIn)
                     <a href="{{ $open }}" class="ix-btn lp-btn">Open your platforms</a>
                 @else
-                    <a href="{{ $join }}" class="ix-btn lp-btn">Join InfoDot for Free</a>
+                    <a href="{{ $join }}" class="ix-btn lp-btn">Join InfoDot</a>
                 @endif
             </div>
         </div>
@@ -219,7 +222,12 @@
                                             </div>
                                         </div>
 
-                                        <p class="bt-tool__cta"><a href="{{ $ctaHref }}" class="ix-btn lp-btn">{{ $ctaLabel }}</a></p>
+                                        @if ($ctaHref)
+                                            <p class="bt-tool__cta"><a href="{{ $ctaHref }}" class="ix-btn lp-btn">{{ $ctaLabel }}</a></p>
+                                        @else
+                                            {{-- Owner, 2026-12-11: shown so people know it is coming, with nothing to open yet. --}}
+                                            <p class="bt-tool__cta bt-tool__ready"><span class="ix-chip">Getting ready</span><span>We are getting {{ $tool['name'] }} ready. It opens here as soon as it is ready.</span></p>
+                                        @endif
                                     </div>
                                 </article>
                             @endforeach
@@ -237,7 +245,7 @@
             <p class="lp-lede" data-reveal>InfoDot is the starting point for discovering and opening the Dot platforms. You register once, here, and you never need a separate sign-up for each tool.</p>
         </div>
         <ol class="bt-access__steps" role="list" data-journey>
-            <li data-stage><h3>Register through InfoDot.</h3><p>One free account is the way in to every platform. Nothing else is created behind your back.</p></li>
+            <li data-stage><h3>Register through InfoDot.</h3><p>One account is the way in to every platform. It is free for now, and paid plans are on the way. Nothing else is created behind your back.</p></li>
             <li data-stage><h3>Discover the tools that fit.</h3><p>Look at what your business needs and see the platforms that cover it. Looking does not switch anything on.</p></li>
             <li data-stage><h3>Access depends on your arrangements.</h3><p>What you can open depends on your business, who you are and how access to each platform is arranged. Not every tool comes with every account.</p></li>
             <li data-stage><h3>Add more as you grow.</h3><p>Start with what you need today. As your business changes, you can discover and add other tools from the same account.</p></li>
@@ -256,7 +264,7 @@
                 @if ($signedIn)
                     <a href="{{ $open }}" class="ix-btn ix-btn--primary">Open your platforms</a>
                 @else
-                    <a href="{{ $join }}" class="ix-btn ix-btn--primary">Join InfoDot for Free</a>
+                    <a href="{{ $join }}" class="ix-btn ix-btn--primary">Join InfoDot</a>
                 @endif
                 <a href="#platforms" class="ix-btn">Explore All Platforms</a>
             </div>
