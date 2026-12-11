@@ -165,6 +165,25 @@ class SeminarRefundsAndTaxTest extends TestCase
         $this->assertSame(0, $reg->fresh()->refunded_cents);
     }
 
+    public function test_a_refused_refund_comes_back_as_typed_beside_that_attendee_only(): void
+    {
+        $host = $this->host();
+        $s = $this->seminar($host);
+        $reg = $this->paidTicket($s);
+        $other = $this->paidTicket($s, $this->person('Second buyer'));
+        $page = '/seminars/'.$s->id;
+        $html = fn () => preg_replace('/\s+/', ' ', (string) $this->actingAs($host)->get($page)->assertOk()->getContent());
+
+        $this->actingAs($host)->from($page)->post($page.'/refund/'.$reg->user_id, ['refund_form' => (string) $reg->id, 'amount' => '250.00'])->assertSessionHasErrors('refund');
+        $body = $html();
+        $this->assertStringContainsString('aria-describedby="rf-'.$reg->id.'-hint" value="250.00" aria-invalid="true"', $body, 'The amount typed stays, marked as refused.');
+        $this->assertStringContainsString('<p class="ix-error" id="rf-'.$reg->id.'-hint" aria-live="polite">', $body);
+        $this->assertStringContainsString('<p class="ix-hint" id="rf-'.$other->id.'-hint" aria-live="polite"></p>', $body, 'Other attendees\' forms stay as they were.');
+
+        $this->actingAs($host)->from($page)->post($page.'/refund/'.$reg->user_id, ['refund_form' => (string) $reg->id, 'amount' => 'abc'])->assertSessionHasErrors('amount');
+        $this->assertStringContainsString('value="abc" aria-invalid="true"', $html());
+    }
+
     public function test_a_refund_amount_is_read_as_people_type_it_and_an_unclear_one_is_asked_about(): void
     {
         $host = $this->host();
