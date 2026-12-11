@@ -81,6 +81,9 @@ return [
             // Actionable workflows W2: a step done in Dot.docs becomes a document, blank or from a built-in template; marking
             // it final there ticks the step.
             'docs' => ['work.create', 'work.read'],
+            // A step done in Dot.Sheet becomes a workbook, from the step itself or a blueprint; marking it final or approving
+            // it there ticks the step.
+            'sheet' => ['work.create', 'work.read'],
         ],
     ],
 
@@ -133,6 +136,7 @@ return [
         'hr' => 'Dot.HR',
         'finance' => 'Dot.Finance',
         'docs' => 'Dot.docs',
+        'sheet' => 'Dot.Sheet',
     ],
 
     /*
@@ -145,6 +149,11 @@ return [
         // Dot.docs: a blank document, or one of its built-in templates named as Dot.docs names them (the template links use
         // the same names).
         'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal'],
+        // Dot.Sheet: a workbook made from the step, or one of its business blueprints named by key (the template links use
+        // the same names). The household budget is left out (it is for a person) and so is the task tracker (Dot.Tasks does that).
+        'sheet' => ['workbook', 'cash-flow', 'expense-tracker', 'sales-tracker', 'invoice-register', 'financial-summary', 'project-budget',
+            'leave-tracker', 'attendance-register', 'incident-register', 'maintenance-schedule', 'stock-register',
+            'production-log', 'equipment-hours'],
     ],
 
     /*
@@ -163,6 +172,21 @@ return [
         'board-memorandum' => ['record' => 'a board memorandum', 'noun' => 'document', 'who' => 'the person who writes it', 'needs_person' => false],
         'safety-incident-report' => ['record' => 'a safety incident report', 'noun' => 'report', 'who' => 'the person who writes it', 'needs_person' => false],
         'project-proposal' => ['record' => 'a project proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
+        // Dot.Sheet workbooks, like documents, need not be given to anyone.
+        'workbook' => ['record' => 'a workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'cash-flow' => ['record' => 'a cash flow workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'expense-tracker' => ['record' => 'an expense tracker', 'noun' => 'tracker', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'sales-tracker' => ['record' => 'a sales tracker', 'noun' => 'tracker', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'invoice-register' => ['record' => 'an invoice register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'financial-summary' => ['record' => 'a financial summary', 'noun' => 'summary', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'project-budget' => ['record' => 'a project budget', 'noun' => 'budget', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'leave-tracker' => ['record' => 'a leave tracker', 'noun' => 'tracker', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'attendance-register' => ['record' => 'an attendance register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'incident-register' => ['record' => 'an incident register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'maintenance-schedule' => ['record' => 'a maintenance schedule', 'noun' => 'schedule', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'stock-register' => ['record' => 'a stock register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'production-log' => ['record' => 'a production log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'equipment-hours' => ['record' => 'an equipment hours log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
     ],
 
     /*
