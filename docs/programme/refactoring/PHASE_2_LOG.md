@@ -21,10 +21,40 @@ The owner approved the Phase 2 order on 2026-12-11 (`PHASE_1_BASELINE.md` sectio
 
 **Measured effect** (against the Phase 1 branch): 15 files changed, 275 lines removed and 124 added, including the 3 new shared files. `tools/duplicates.py` finds 29 repeated 8-line blocks across files, down from 61.
 
+## 2b: `NavSection` as tables
+
+`app/Support/NavSection.php` decides each page's title, area colour and code, and breadcrumb trail. Its `crumbs()` method was one `match` with 99 decision points.
+
+**What changed:**
+- The title and the area are now two ordered tables (`SECTIONS`, `AREAS`), read by one small `firstMatch()`.
+- The page names under platform admin, a business's processes and Earn are three more tables.
+- The trails are an ordered list of route patterns, each with a short closure.
+- Helpers cover what repeated: the business trail (Businesses, then the business, then the page), the question and solution preview (a different trail when signed out), the platform action, the gig page and the seats link.
+- The order of every rule is the same as before, because the first match still wins.
+
+**How it was checked:** a temporary harness computed the title, area and trail for every named GET route (234), signed in and signed out, before and after the change. **All 468 results are identical.** The new `tests/Feature/NavSectionTest.php` keeps the cases that are easiest to break:
+- the signed-out preview;
+- page names worked out from the route;
+- wildcards that must not swallow a narrower page;
+- the seats link;
+- the fallback.
+
+| | Before | After |
+|---|---|---|
+| Most complex method | 99 | 4 |
+| Lines | 208 | 314 (one rule per line, with comments) |
+| Longest method | 93 | 78 (the trail table, which is data) |
+
+**Found, left as it is:** the template review pages (`process-templates.review.*`) show the title "InfoDot" while their trail and colour say Moderation. Changing that would change what users see, so it is recorded here for a decision rather than changed in a refactor.
+
+**Checks:**
+- Pint passes.
+- PHPStan (`app/`) reports no errors.
+- Full suite: 4,064 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
-1. `NavSection`: turn the 99-branch method into a route-to-area table, with a test that every named route keeps its area and breadcrumbs.
-2. `AppServiceProvider::boot()`: split it into named methods, keeping the same order.
+1. `AppServiceProvider::boot()`: split it into named methods, keeping the same order.
 3. The large services, one at a time, tests first:
    - `ProcessService` and `GigBoard`;
    - then `InAppNotices`, `AttachmentService` and `TeamMediaService`;

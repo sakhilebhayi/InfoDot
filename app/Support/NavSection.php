@@ -17,33 +17,88 @@ use App\Models\User;
  */
 class NavSection
 {
+    /** Page title by route, in order: the first rule that matches wins. */
+    private const SECTIONS = [
+        [['dashboard'], 'Home'],
+        [['questions*', 'seek', 'solutions*', 'add', 'topics*', 'library', 'solution_search_results'], 'Knowledge'],
+        [['seminars*'], 'Seminars'],
+        [['ecosystem.widget', 'platforms.*', 'connected-platforms.*'], 'Platforms'],
+        [['analytics.*'], 'Analytics'],
+        [['people'], 'People'],
+        [['business.*', 'businesses.*'], 'Businesses'],
+        [['admin.platforms*', 'admin.growth*'], 'Platform admin'],
+        [['referrals.*', 'onboarding.recommendations*'], 'Businesses'],
+        [['moderation*'], 'Moderation'],
+        [['points*'], 'Points'],
+        [['notices*'], 'Notifications'],
+        [['inbox*'], 'Inbox'],
+        [['my-bookings*'], 'My bookings'],
+        [['gigs.*'], 'Gigs'],
+        [['earn*'], 'Earn'],
+        [['collections*'], 'Collections'],
+        [['reputation*', 'moderation.reputation*'], 'Progress'],
+        [['profile.*'], 'Account'],
+        [['teams.*', 'api-tokens.*', 'licences.*'], 'Administration'],
+    ];
+
+    /** Container colour and stencil code by route, in order: the first rule that matches wins. */
+    private const AREAS = [
+        [['dashboard'], ['home', 'GATE']],
+        [['questions*', 'seek', 'solutions*', 'add', 'topics*', 'library', 'solution_search_results'], ['knowledge', 'KNOW']],
+        [['seminars*'], ['knowledge', 'SEMI']],
+        [['ecosystem.widget', 'platforms.*', 'connected-platforms.*'], ['platforms', 'PLAT']],
+        [['analytics.*'], ['analytics', 'DATA']],
+        [['people'], ['people', 'CREW']],
+        [['business.*', 'businesses.*'], ['people', 'BUSINESSES']],
+        [['admin.platforms*', 'admin.growth*'], ['platforms', 'CTRL']],
+        [['referrals.*'], ['people', 'REFR']],
+        [['onboarding.recommendations*'], ['people', 'START']],
+        [['moderation*'], ['people', 'MODR']],
+        [['points*'], ['people', 'PNTS']],
+        [['reputation*', 'moderation.reputation*'], ['people', 'PROG']],
+        [['notices*'], ['people', 'NOTE']],
+        [['inbox*'], ['people', 'INBX']],
+        [['my-bookings*'], ['people', 'BOOK']],
+        [['gigs.*'], ['platforms', 'GIGS']],
+        [['earn.review*', 'earn.models.review', 'process-templates.review*'], ['people', 'MODR']],
+        [['earn*'], ['platforms', 'EARN']],
+        [['collections*'], ['people', 'SAVE']],
+        [['profile.*'], ['people', 'ACCT']],
+        [['teams.*', 'api-tokens.*', 'licences.*'], ['people', 'ADMN']],
+    ];
+
+    /** Page names under the platform admin and a business's processes, in order: the first rule that matches wins. */
+    private const ADMIN_PAGES = [
+        [['admin.platforms.platform*', 'admin.platforms.plan*'], 'Catalogue'],
+        [['admin.platforms.bundle*'], 'Bundles'],
+        [['admin.platforms.compan*'], 'Companies'],
+        [['admin.platforms.infrastructure'], 'Infrastructure'],
+        [['admin.platforms.outbox*'], 'Deliveries'],
+        [['admin.platforms.payments'], 'Confirmed payments'],
+    ];
+
+    private const PROCESS_PAGES = [
+        [['business.processes.mine'], 'My steps'],
+        [['business.processes.templates'], 'Templates'],
+        [['business.processes.template'], 'Template'],
+        [['business.processes.run'], 'Run'],
+        [['business.processes.create'], 'New process'],
+        [['business.processes.draft'], 'Draft'],
+        [['business.processes.version'], 'Version'],
+    ];
+
+    private const EARN_PAGES = [
+        [['earn.challenge*'], '30-day challenge'],
+        [['earn.model*', 'earn.share*'], 'Copy a business'],
+        [['earn.partners*'], 'Dot partners'],
+        [['earn.sell'], 'Sell what you know'],
+        [['earn.kit*'], 'Starter kit'],
+        [['earn.pack', 'earn.packs'], 'Business packs'],
+    ];
+
     public static function current(): string
     {
-        return match (true) {
-            request()->routeIs('dashboard') => 'Home',
-            request()->routeIs('questions*', 'seek', 'solutions*', 'add', 'topics*', 'library', 'solution_search_results') => 'Knowledge',
-            request()->routeIs('seminars*') => 'Seminars',
-            request()->routeIs('ecosystem.widget', 'platforms.*', 'connected-platforms.*') => 'Platforms',
-            request()->routeIs('analytics.*') => 'Analytics',
-            request()->routeIs('people') => 'People',
-            request()->routeIs('business.*', 'businesses.*') => 'Businesses',
-            request()->routeIs('admin.platforms*') => 'Platform admin',
-            request()->routeIs('admin.growth*') => 'Platform admin',
-            request()->routeIs('referrals.*') => 'Businesses',
-            request()->routeIs('onboarding.recommendations*') => 'Businesses',
-            request()->routeIs('moderation*') => 'Moderation',
-            request()->routeIs('points*') => 'Points',
-            request()->routeIs('notices*') => 'Notifications',
-            request()->routeIs('inbox*') => 'Inbox',
-            request()->routeIs('my-bookings*') => 'My bookings',
-            request()->routeIs('gigs.*') => 'Gigs',
-            request()->routeIs('earn*') => 'Earn',
-            request()->routeIs('collections*') => 'Collections',
-            request()->routeIs('reputation*', 'moderation.reputation*') => 'Progress',
-            request()->routeIs('profile.*') => 'Account',
-            request()->routeIs('teams.*', 'api-tokens.*', 'licences.*') => 'Administration',
-            default => 'InfoDot',
-        };
+        return self::firstMatch(self::SECTIONS, 'InfoDot');
     }
 
     /**
@@ -54,31 +109,7 @@ class NavSection
      */
     public static function area(): array
     {
-        return match (true) {
-            request()->routeIs('dashboard') => ['home', 'GATE'],
-            request()->routeIs('questions*', 'seek', 'solutions*', 'add', 'topics*', 'library', 'solution_search_results') => ['knowledge', 'KNOW'],
-            request()->routeIs('seminars*') => ['knowledge', 'SEMI'],
-            request()->routeIs('ecosystem.widget', 'platforms.*', 'connected-platforms.*') => ['platforms', 'PLAT'],
-            request()->routeIs('analytics.*') => ['analytics', 'DATA'],
-            request()->routeIs('people') => ['people', 'CREW'],
-            request()->routeIs('business.*', 'businesses.*') => ['people', 'BUSINESSES'],
-            request()->routeIs('admin.platforms*', 'admin.growth*') => ['platforms', 'CTRL'],
-            request()->routeIs('referrals.*') => ['people', 'REFR'],
-            request()->routeIs('onboarding.recommendations*') => ['people', 'START'],
-            request()->routeIs('moderation*') => ['people', 'MODR'],
-            request()->routeIs('points*') => ['people', 'PNTS'],
-            request()->routeIs('reputation*', 'moderation.reputation*') => ['people', 'PROG'],
-            request()->routeIs('notices*') => ['people', 'NOTE'],
-            request()->routeIs('inbox*') => ['people', 'INBX'],
-            request()->routeIs('my-bookings*') => ['people', 'BOOK'],
-            request()->routeIs('gigs.*') => ['platforms', 'GIGS'],
-            request()->routeIs('earn.review*', 'earn.models.review', 'process-templates.review*') => ['people', 'MODR'],
-            request()->routeIs('earn*') => ['platforms', 'EARN'],
-            request()->routeIs('collections*') => ['people', 'SAVE'],
-            request()->routeIs('profile.*') => ['people', 'ACCT'],
-            request()->routeIs('teams.*', 'api-tokens.*', 'licences.*') => ['people', 'ADMN'],
-            default => ['home', 'GATE'],
-        };
+        return self::firstMatch(self::AREAS, ['home', 'GATE']);
     }
 
     /**
@@ -88,96 +119,171 @@ class NavSection
      */
     public static function crumbs(): array
     {
-        $knowledge = ['Knowledge', route('questions')];
+        foreach (self::trails() as [$patterns, $trail]) {
+            if (request()->routeIs(...$patterns)) {
+                return $trail();
+            }
+        }
 
-        return match (true) {
-            request()->routeIs('dashboard') => [['Home', null]],
-            request()->routeIs('questions') => [$knowledge, ['Questions', null]],
-            request()->routeIs('seek') => [$knowledge, ['Questions', route('questions')], ['Ask a question', null]],
+        return [['InfoDot', null]];
+    }
+
+    /**
+     * Every trail, in order: the first rule that matches wins, so a narrow route comes before the wildcard that would catch it.
+     *
+     * @return list<array{0: list<string>, 1: \Closure(): list<array{0: string, 1: ?string}>}>
+     */
+    private static function trails(): array
+    {
+        $knowledge = fn (array ...$rest) => [['Knowledge', route('questions')], ...$rest];
+        $moderation = fn (array ...$rest) => [['Moderation', route('moderation')], ...$rest];
+        $account = fn (string $page) => [['Account', null], [$page, null]];
+        $platforms = ['Platforms', route('ecosystem.widget')];
+        $admin = ['Platform admin', route('admin.platforms')];
+        $businesses = ['Businesses', route('businesses.index')];
+
+        return [
+            [['dashboard'], fn () => [['Home', null]]],
+            [['questions'], fn () => $knowledge(['Questions', null])],
+            [['seek'], fn () => $knowledge(['Questions', route('questions')], ['Ask a question', null])],
             // A signed-out visitor at a preview is pointed at the one Knowledge place open to them, not at lists behind sign-in.
-            request()->routeIs('questions.view') && auth()->guest() => [['Public answers', route('solution_search_results')], [self::title(Questions::class, 'question', request()->route('qid')), null]],
-            request()->routeIs('questions.view') => [$knowledge, ['Questions', route('questions')], [self::title(Questions::class, 'question', request()->route('qid')), null]],
-            request()->routeIs('solutions') => [$knowledge, ['Solutions', null]],
-            request()->routeIs('add') => [$knowledge, ['Solutions', route('solutions')], ['Add a solution', null]],
-            request()->routeIs('solutions.view') && auth()->guest() => [['Public answers', route('solution_search_results')], [self::title(Solutions::class, 'solution_title', request()->route('id')), null]],
-            request()->routeIs('solutions.view') => [$knowledge, ['Solutions', route('solutions')], [self::title(Solutions::class, 'solution_title', request()->route('id')), null]],
-            request()->routeIs('ecosystem.widget') => [['Platforms', null]],
-            request()->routeIs('connected-platforms.*') => [['Platforms', route('ecosystem.widget')], ['Connected platforms', null]],
-            request()->routeIs('platforms.show') => [['Platforms', route('ecosystem.widget')], [self::platformName(), null]],
-            request()->routeIs('platforms.*') => [['Platforms', route('ecosystem.widget')], [self::platformName(), route('platforms.show', ['platform' => (string) request()->route('platform')])], [request()->routeIs('platforms.switch-off*') ? 'Switch off' : (request()->routeIs('platforms.trial*') ? 'Start a trial' : 'Switch on'), null]],
-            request()->routeIs('analytics.*') => [['Analytics', null]],
-            request()->routeIs('people') => [['People', null]],
-            request()->routeIs('admin.platforms') => [['Platform admin', null]],
-            request()->routeIs('admin.growth*') => [['Platform admin', route('admin.platforms')], ['Growth Centre', null]],
-            request()->routeIs('referrals.*') => [['Businesses', route('businesses.index')], ['Refer a business', null]],
-            request()->routeIs('onboarding.recommendations*') => [['Businesses', route('businesses.index')], ['Where to start', null]],
-            request()->routeIs('admin.platforms.*') => [['Platform admin', route('admin.platforms')], [match (true) {
-                request()->routeIs('admin.platforms.platform*', 'admin.platforms.plan*') => 'Catalogue',
-                request()->routeIs('admin.platforms.bundle*') => 'Bundles',
-                request()->routeIs('admin.platforms.compan*') => 'Companies',
-                request()->routeIs('admin.platforms.infrastructure') => 'Infrastructure',
-                request()->routeIs('admin.platforms.outbox*') => 'Deliveries',
-                request()->routeIs('admin.platforms.payments') => 'Confirmed payments',
-                default => 'Audit trail',
-            }, null]],
-            request()->routeIs('moderation') => [['Moderation', null]],
-            request()->routeIs('moderation.topics') => [['Moderation', route('moderation')], ['Topics', null]],
-            request()->routeIs('moderation.friction') => [['Moderation', route('moderation')], ['Where people struggle', null]],
-            request()->routeIs('process-templates.review') => [['Moderation', route('moderation')], ['Process templates', null]],
-            request()->routeIs('process-templates.review.*') => [['Moderation', route('moderation')], ['Process templates', route('process-templates.review')], ['Template', null]],
-            request()->routeIs('moderation.library*') => [['Moderation', route('moderation')], ['Verified library', null]],
-            request()->routeIs('library') => [$knowledge, ['Library', null]],
-            request()->routeIs('seminars.show') => [$knowledge, ['Seminars', route('seminars')], [self::title(Seminar::class, 'title', request()->route('seminar')?->getKey()), null]],
-            request()->routeIs('seminars*') => [$knowledge, ['Seminars', null]],
-            request()->routeIs('solution_search_results') => [$knowledge, ['Search', null]],
-            request()->routeIs('topics') => [$knowledge, ['Topics', null]],
-            request()->routeIs('topics.show') => [$knowledge, ['Topics', route('topics')], [self::title(Topic::class, 'name', request()->route('topic')?->getKey()), null]],
-            request()->routeIs('points*') => [['Account', null], ['Dot Points', null]],
-            request()->routeIs('notices*') => [['Account', null], ['Notifications', null]],
-            request()->routeIs('moderation.trust') => [['Moderation', route('moderation')], ['Business trust', null]],
-            request()->routeIs('moderation.trust.*') => [['Moderation', route('moderation')], ['Business trust', route('moderation.trust')], ['Case', null]],
-            request()->routeIs('moderation.reputation*') => [['Moderation', route('moderation')], ['Score appeals', null]],
-            request()->routeIs('reputation*') => [['Account', null], ['Your progress', null]],
-            request()->routeIs('profile.show') => [['Account', null], [self::title(User::class, 'name', request()->route('id')), null]],
-            request()->routeIs('profile.edit') => [['Account', null], ['Settings', null]],
-            request()->routeIs('businesses.index') => [['Businesses', null]],
-            request()->routeIs('inbox') => [['Inbox', null]],
-            request()->routeIs('collections') => [['Account', null], ['Collections', null]],
-            request()->routeIs('collections.*') => [['Collections', route('collections')], [self::title(BusinessCollection::class, 'name', request()->route('collection')?->getKey()), null]],
-            request()->routeIs('businesses.featured') => [['Businesses', route('businesses.index')], ['How featuring works', null]],
-            request()->routeIs('business.processes') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Processes', null]],
-            request()->routeIs('business.processes.*') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Processes', route('business.processes', request()->route('team'))], [match (true) {
-                request()->routeIs('business.processes.mine') => 'My steps',
-                request()->routeIs('business.processes.templates') => 'Templates',
-                request()->routeIs('business.processes.template') => 'Template',
-                request()->routeIs('business.processes.run') => 'Run',
-                request()->routeIs('business.processes.create') => 'New process',
-                request()->routeIs('business.processes.draft') => 'Draft',
-                request()->routeIs('business.processes.version') => 'Version',
-                default => 'Process',
-            }, null]],
-            request()->routeIs('business.insights') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Insights', null]],
-            request()->routeIs('inbox.*') => [['Inbox', route('inbox')], ['Enquiry', null]],
-            request()->routeIs('business.report*') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Report', null]],
-            request()->routeIs('business.standing', 'business.appeal') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Standing and appeals', null]],
-            request()->routeIs('business.message*') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Message', null]],
-            request()->routeIs('business.inbox') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Inbox', null]],
-            request()->routeIs('business.inbox.*') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Inbox', route('business.inbox', request()->route('team'))], ['Enquiry', null]],
-            request()->routeIs('business.book*') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), route('business.show', request()->route('team'))], ['Book an appointment', null]],
-            request()->routeIs('my-bookings*') => [['My bookings', null]],
-            request()->routeIs('gigs.index') => [['Gigs', null]],
-            request()->routeIs('earn') => [['Earn', null]],
-            request()->routeIs('earn.review*') => [['Moderation', null], ['Business packs', null]],
-            request()->routeIs('earn*') => [['Earn', route('earn')], [request()->routeIs('earn.challenge*') ? '30-day challenge' : (request()->routeIs('earn.model*', 'earn.share*') ? 'Copy a business' : null) ?? (request()->routeIs('earn.partners*') ? 'Dot partners' : (request()->routeIs('earn.sell') ? 'Sell what you know' : null)) ?? (request()->routeIs('earn.kit*') ? 'Starter kit' : (request()->routeIs('earn.pack', 'earn.packs') ? 'Business packs' : 'Idea finder')), null]],
-            request()->routeIs('gigs.*') => [['Gigs', route('gigs.index')], [request()->routeIs('gigs.mine') ? 'My gigs' : (request()->routeIs('gigs.show') ? 'Gig' : 'Earning'), null]],
-            request()->routeIs('business.show') => [['Businesses', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), null]],
-            request()->routeIs('business.edit', 'business.update', 'business.media', 'business.media.remove') => [['Businesses', route('businesses.index')], ['Edit profile', null]],
-            request()->routeIs('teams.show') => [['Administration', null], ['Company settings', null]],
-            request()->routeIs('teams.create') => [['Administration', null], ['New company', null]],
-            request()->routeIs('licences.*') => [['Administration', null], ['Company settings', auth()->user()?->currentTeam ? route('teams.show', auth()->user()->currentTeam).'#seats' : null], ['Licences', null]],
-            request()->routeIs('api-tokens.*') => [['Administration', null], ['API tokens', null]],
-            default => [['InfoDot', null]],
-        };
+            [['questions.view'], fn () => self::preview(['Questions', route('questions')], self::title(Questions::class, 'question', request()->route('qid')))],
+            [['solutions'], fn () => $knowledge(['Solutions', null])],
+            [['add'], fn () => $knowledge(['Solutions', route('solutions')], ['Add a solution', null])],
+            [['solutions.view'], fn () => self::preview(['Solutions', route('solutions')], self::title(Solutions::class, 'solution_title', request()->route('id')))],
+            [['ecosystem.widget'], fn () => [['Platforms', null]]],
+            [['connected-platforms.*'], fn () => [$platforms, ['Connected platforms', null]]],
+            [['platforms.show'], fn () => [$platforms, [self::platformName(), null]]],
+            [['platforms.*'], fn () => [$platforms, [self::platformName(), route('platforms.show', ['platform' => (string) request()->route('platform')])], [self::platformAction(), null]]],
+            [['analytics.*'], fn () => [['Analytics', null]]],
+            [['people'], fn () => [['People', null]]],
+            [['admin.platforms'], fn () => [['Platform admin', null]]],
+            [['admin.growth*'], fn () => [$admin, ['Growth Centre', null]]],
+            [['referrals.*'], fn () => [$businesses, ['Refer a business', null]]],
+            [['onboarding.recommendations*'], fn () => [$businesses, ['Where to start', null]]],
+            [['admin.platforms.*'], fn () => [$admin, [self::firstMatch(self::ADMIN_PAGES, 'Audit trail'), null]]],
+            [['moderation'], fn () => [['Moderation', null]]],
+            [['moderation.topics'], fn () => $moderation(['Topics', null])],
+            [['moderation.friction'], fn () => $moderation(['Where people struggle', null])],
+            [['process-templates.review'], fn () => $moderation(['Process templates', null])],
+            [['process-templates.review.*'], fn () => $moderation(['Process templates', route('process-templates.review')], ['Template', null])],
+            [['moderation.library*'], fn () => $moderation(['Verified library', null])],
+            [['library'], fn () => $knowledge(['Library', null])],
+            [['seminars.show'], fn () => $knowledge(['Seminars', route('seminars')], [self::title(Seminar::class, 'title', request()->route('seminar')?->getKey()), null])],
+            [['seminars*'], fn () => $knowledge(['Seminars', null])],
+            [['solution_search_results'], fn () => $knowledge(['Search', null])],
+            [['topics'], fn () => $knowledge(['Topics', null])],
+            [['topics.show'], fn () => $knowledge(['Topics', route('topics')], [self::title(Topic::class, 'name', request()->route('topic')?->getKey()), null])],
+            [['points*'], fn () => $account('Dot Points')],
+            [['notices*'], fn () => $account('Notifications')],
+            [['moderation.trust'], fn () => $moderation(['Business trust', null])],
+            [['moderation.trust.*'], fn () => $moderation(['Business trust', route('moderation.trust')], ['Case', null])],
+            [['moderation.reputation*'], fn () => $moderation(['Score appeals', null])],
+            [['reputation*'], fn () => $account('Your progress')],
+            [['profile.show'], fn () => $account(self::title(User::class, 'name', request()->route('id')))],
+            [['profile.edit'], fn () => $account('Settings')],
+            [['businesses.index'], fn () => [['Businesses', null]]],
+            [['inbox'], fn () => [['Inbox', null]]],
+            [['collections'], fn () => $account('Collections')],
+            [['collections.*'], fn () => [['Collections', route('collections')], [self::title(BusinessCollection::class, 'name', request()->route('collection')?->getKey()), null]]],
+            [['businesses.featured'], fn () => [$businesses, ['How featuring works', null]]],
+            [['business.processes'], fn () => self::business(['Processes', null])],
+            [['business.processes.*'], fn () => self::business(['Processes', route('business.processes', request()->route('team'))], [self::firstMatch(self::PROCESS_PAGES, 'Process'), null])],
+            [['business.insights'], fn () => self::business(['Insights', null])],
+            [['inbox.*'], fn () => [['Inbox', route('inbox')], ['Enquiry', null]]],
+            [['business.report*'], fn () => self::business(['Report', null])],
+            [['business.standing', 'business.appeal'], fn () => self::business(['Standing and appeals', null])],
+            [['business.message*'], fn () => self::business(['Message', null])],
+            [['business.inbox'], fn () => self::business(['Inbox', null])],
+            [['business.inbox.*'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Enquiry', null])],
+            [['business.book*'], fn () => self::business(['Book an appointment', null])],
+            [['my-bookings*'], fn () => [['My bookings', null]]],
+            [['gigs.index'], fn () => [['Gigs', null]]],
+            [['earn'], fn () => [['Earn', null]]],
+            [['earn.review*'], fn () => [['Moderation', null], ['Business packs', null]]],
+            [['earn*'], fn () => [['Earn', route('earn')], [self::firstMatch(self::EARN_PAGES, 'Idea finder'), null]]],
+            [['gigs.*'], fn () => [['Gigs', route('gigs.index')], [self::gigsPage(), null]]],
+            [['business.show'], fn () => [$businesses, [self::teamName(), null]]],
+            [['business.edit', 'business.update', 'business.media', 'business.media.remove'], fn () => [$businesses, ['Edit profile', null]]],
+            [['teams.show'], fn () => [['Administration', null], ['Company settings', null]]],
+            [['teams.create'], fn () => [['Administration', null], ['New company', null]]],
+            [['licences.*'], fn () => [['Administration', null], ['Company settings', self::seatsUrl()], ['Licences', null]]],
+            [['api-tokens.*'], fn () => [['Administration', null], ['API tokens', null]]],
+        ];
+    }
+
+    /**
+     * The value of the first rule whose routes match the current request.
+     *
+     * @template T
+     *
+     * @param  list<array{0: list<string>, 1: T}>  $rules
+     * @param  T  $default
+     * @return T
+     */
+    private static function firstMatch(array $rules, mixed $default): mixed
+    {
+        foreach ($rules as [$patterns, $value]) {
+            if (request()->routeIs(...$patterns)) {
+                return $value;
+            }
+        }
+
+        return $default;
+    }
+
+    /**
+     * A question or solution page: under Knowledge when signed in; a signed-out visitor is pointed at the public answers instead.
+     *
+     * @param  array{0: string, 1: ?string}  $list
+     * @return list<array{0: string, 1: ?string}>
+     */
+    private static function preview(array $list, string $title): array
+    {
+        return auth()->guest()
+            ? [['Public answers', route('solution_search_results')], [$title, null]]
+            : [['Knowledge', route('questions')], $list, [$title, null]];
+    }
+
+    /**
+     * A page inside one business: Businesses, then the business, then the rest.
+     *
+     * @param  array{0: string, 1: ?string}  ...$rest
+     * @return list<array{0: string, 1: ?string}>
+     */
+    private static function business(array ...$rest): array
+    {
+        return [['Businesses', route('businesses.index')], [self::teamName(), route('business.show', request()->route('team'))], ...$rest];
+    }
+
+    private static function teamName(): string
+    {
+        return self::title(Team::class, 'name', request()->route('team')?->id);
+    }
+
+    private static function platformAction(): string
+    {
+        if (request()->routeIs('platforms.switch-off*')) {
+            return 'Switch off';
+        }
+
+        return request()->routeIs('platforms.trial*') ? 'Start a trial' : 'Switch on';
+    }
+
+    private static function gigsPage(): string
+    {
+        if (request()->routeIs('gigs.mine')) {
+            return 'My gigs';
+        }
+
+        return request()->routeIs('gigs.show') ? 'Gig' : 'Earning';
+    }
+
+    private static function seatsUrl(): ?string
+    {
+        $team = auth()->user()?->currentTeam;
+
+        return $team ? route('teams.show', $team).'#seats' : null;
     }
 
     private static function title(string $model, string $column, mixed $id): string
