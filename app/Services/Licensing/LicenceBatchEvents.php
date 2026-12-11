@@ -88,7 +88,7 @@ class LicenceBatchEvents
                 'event_id' => $eventId, 'event' => $type, 'team_id' => $team->id, 'platform_key' => self::LEDGER_KEY,
                 'plan_id' => null, 'bundle_id' => null, 'amount_minor' => $body['amount_minor'] ?? null, 'currency' => $body['currency'] ?? null,
                 'reference' => (string) $body['paystack_reference'], 'period_ends_at' => $periodEnd, 'occurred_at' => $occurred,
-                'outcome' => $change === null ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(),
+                'outcome' => $change === null ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(), 'test_mode' => PlatformPaymentConfirmation::isTest($body),
             ]);
 
             if ($inserted === 0) {
