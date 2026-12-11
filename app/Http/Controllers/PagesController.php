@@ -21,6 +21,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Laravel\Jetstream\Jetstream;
 
+/**
+ * The plain pages (about, FAQs, features, business tools, the legal pages), the search results page and a person's public profile.
+ */
 class PagesController extends Controller
 {
     public function about(Request $request)
@@ -144,8 +147,11 @@ class PagesController extends Controller
             'solutions' => $solutions->with('user:id,name')->orderBy('id', 'DESC')->paginate(10, ['*'], 'spage')->withQueryString(),
         ];
 
+        // Only the first page of a search with words in it is counted, and only there are close matches offered.
+        $firstPageOfWords = $textSearch && trim($search_term) !== '' && request()->query('qpage') === null && request()->query('spage') === null;
+
         // R-12: a search that finds nothing is a friction signal. Only the fact is counted: never the words searched for.
-        if ($textSearch && trim($search_term) !== '' && request()->query('qpage') === null && request()->query('spage') === null) {
+        if ($firstPageOfWords) {
             $found = $results['questions']->total() + $results['solutions']->total();
             app(UxSignals::class)->record($found === 0 ? 'search.empty' : 'search.run', '/solution-results', $found === 0 ? 'failure' : 'success');
         }
@@ -154,7 +160,7 @@ class PagesController extends Controller
         // described differently from the original wording is still found (R-16 phase 6).
         $related = [];
         $viewer = Auth::user();
-        if ($viewer instanceof User && $textSearch && trim($search_term) !== '' && request()->query('qpage') === null && request()->query('spage') === null
+        if ($viewer instanceof User && $firstPageOfWords
             && ($results['questions']->total() + $results['solutions']->total()) < (int) config('search.related_fallback_below')) {
             $related = app(SimilarContent::class)->find($viewer, 'question', $search_term);
         }

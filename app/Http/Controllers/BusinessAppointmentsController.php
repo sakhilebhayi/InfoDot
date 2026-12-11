@@ -19,6 +19,7 @@ use DateTimeZone;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -104,11 +105,7 @@ class BusinessAppointmentsController extends Controller
         $date = $this->date($request->query('date'), $zone) ?? $today;
         $date = $date->lt($min) ? $min : ($date->gt($max) ? $max : $date);
 
-        [$from, $to] = match ($view) {
-            'day' => [$date, $date->addDay()],
-            'week' => [$date->startOfWeek(), $date->startOfWeek()->addDays(7)],
-            default => [$date->startOfMonth(), $date->startOfMonth()->addMonthNoOverflow()],
-        };
+        [$from, $to] = $this->calendarRange($view, $date);
 
         $showClosed = $request->boolean('closed');
         $query = $board->query()->where('starts_at', '>=', $from->utc())->where('starts_at', '<', $to->utc());
@@ -118,6 +115,45 @@ class BusinessAppointmentsController extends Controller
         $bookings = $query->with(['appointmentType:id,name,team_id', 'provider:id,public_name'])->orderBy('starts_at')->orderBy('id')->limit(self::CALENDAR_ROWS)->get();
         $closures = $board->closures($from->utc(), $to->utc());
 
+        $days = $this->calendarDays($from, $to, $bookings, $closures, $zone);
+
+        $keep = array_filter(['provider' => $board->filter(), 'closed' => $showClosed ? '1' : null]);
+        $url = fn (string $v, CarbonImmutable $on) => route('business.appointments.calendar', ['team' => $team, 'view' => $v, 'date' => $on->format('Y-m-d')] + $keep);
+
+        [$prev, $next] = $this->calendarNeighbours($view, $date);
+
+        return view('business.appointments.calendar', $this->frame($team, $board) + [
+            'tab' => 'calendar', 'view' => $view, 'date' => $date, 'days' => $days, 'zone' => $zone, 'showClosed' => $showClosed, 'today' => $today,
+            'prevUrl' => $prev->gte($view === 'month' ? $min->startOfMonth() : $min) ? $url($view, $prev) : null, 'nextUrl' => $next->lte($view === 'month' ? $max->endOfMonth() : $max) ? $url($view, $next) : null,
+            'todayUrl' => $url($view, $today), 'url' => $url, 'keep' => $keep,
+            'closedUrl' => route('business.appointments.calendar', ['team' => $team, 'view' => $view, 'date' => $date->format('Y-m-d')] + array_filter(['provider' => $board->filter()]) + ($showClosed ? [] : ['closed' => '1'])),
+            'leading' => $view === 'month' ? $from->dayOfWeekIso - 1 : 0,
+        ]);
+    }
+
+    /**
+     * The first day shown and the day after the last: one day, the Monday-to-Sunday week, or the calendar month.
+     *
+     * @return array{0: CarbonImmutable, 1: CarbonImmutable}
+     */
+    private function calendarRange(string $view, CarbonImmutable $date): array
+    {
+        return match ($view) {
+            'day' => [$date, $date->addDay()],
+            'week' => [$date->startOfWeek(), $date->startOfWeek()->addDays(7)],
+            default => [$date->startOfMonth(), $date->startOfMonth()->addMonthNoOverflow()],
+        };
+    }
+
+    /**
+     * Each day in the range with its appointments and its closures, a block clipped to the part that falls on that day.
+     *
+     * @param  Collection<int, Booking>  $bookings
+     * @param  Collection<int, mixed>  $closures
+     * @return array<string, array{date: CarbonImmutable, bookings: Collection<int, Booking>, closures: list<array{label: string, who: mixed, reason: mixed}>}>
+     */
+    private function calendarDays(CarbonImmutable $from, CarbonImmutable $to, Collection $bookings, Collection $closures, DateTimeZone $zone): array
+    {
         $days = [];
         for ($d = $from; $d->lt($to); $d = $d->addDay()) {
             $end = $d->addDay();
@@ -132,22 +168,21 @@ class BusinessAppointmentsController extends Controller
             ];
         }
 
-        $keep = array_filter(['provider' => $board->filter(), 'closed' => $showClosed ? '1' : null]);
-        $url = fn (string $v, CarbonImmutable $on) => route('business.appointments.calendar', ['team' => $team, 'view' => $v, 'date' => $on->format('Y-m-d')] + $keep);
+        return $days;
+    }
 
-        [$prev, $next] = match ($view) {
+    /**
+     * The dates the back and next links go to.
+     *
+     * @return array{0: CarbonImmutable, 1: CarbonImmutable}
+     */
+    private function calendarNeighbours(string $view, CarbonImmutable $date): array
+    {
+        return match ($view) {
             'day' => [$date->subDay(), $date->addDay()],
             'week' => [$date->subWeek(), $date->addWeek()],
             default => [$date->startOfMonth()->subMonthNoOverflow(), $date->startOfMonth()->addMonthNoOverflow()],
         };
-
-        return view('business.appointments.calendar', $this->frame($team, $board) + [
-            'tab' => 'calendar', 'view' => $view, 'date' => $date, 'days' => $days, 'zone' => $zone, 'showClosed' => $showClosed, 'today' => $today,
-            'prevUrl' => $prev->gte($view === 'month' ? $min->startOfMonth() : $min) ? $url($view, $prev) : null, 'nextUrl' => $next->lte($view === 'month' ? $max->endOfMonth() : $max) ? $url($view, $next) : null,
-            'todayUrl' => $url($view, $today), 'url' => $url, 'keep' => $keep,
-            'closedUrl' => route('business.appointments.calendar', ['team' => $team, 'view' => $view, 'date' => $date->format('Y-m-d')] + array_filter(['provider' => $board->filter()]) + ($showClosed ? [] : ['closed' => '1'])),
-            'leading' => $view === 'month' ? $from->dayOfWeekIso - 1 : 0,
-        ]);
     }
 
     // ------------------------------------------------------------------------------------------------------------------------------ one appointment
