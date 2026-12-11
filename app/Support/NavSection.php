@@ -25,9 +25,9 @@ class NavSection
         [['ecosystem.widget', 'platforms.*', 'connected-platforms.*'], 'Platforms'],
         [['analytics.*'], 'Analytics'],
         [['people'], 'People'],
-        [['business.*', 'businesses.*'], 'Businesses'],
+        [['business.*', 'businesses.*'], 'Business Network'],
         [['admin.platforms*', 'admin.growth*'], 'Platform admin'],
-        [['referrals.*', 'onboarding.recommendations*'], 'Businesses'],
+        [['referrals.*', 'onboarding.recommendations*'], 'Business Network'],
         [['moderation*'], 'Moderation'],
         [['points*'], 'Points'],
         [['notices*'], 'Notifications'],
@@ -91,7 +91,7 @@ class NavSection
         [['earn.challenge*'], '30-day challenge'],
         [['earn.model*', 'earn.share*'], 'Copy a business'],
         [['earn.partners*'], 'Dot partners'],
-        [['earn.sell'], 'Sell what you know'],
+        [['earn.sell'], 'Sell what you do as a service'],
         [['earn.kit*'], 'Starter kit'],
         [['earn.pack', 'earn.packs'], 'Business packs'],
     ];
@@ -140,7 +140,7 @@ class NavSection
         $account = fn (string $page) => [['Account', null], [$page, null]];
         $platforms = ['Platforms', route('ecosystem.widget')];
         $admin = ['Platform admin', route('admin.platforms')];
-        $businesses = ['Businesses', route('businesses.index')];
+        $businesses = ['Business Network', route('businesses.index')];
 
         return [
             [['dashboard'], fn () => [['Home', null]]],
@@ -183,7 +183,7 @@ class NavSection
             [['reputation*'], fn () => $account('Your progress')],
             [['profile.show'], fn () => $account(self::title(User::class, 'name', request()->route('id')))],
             [['profile.edit'], fn () => $account('Settings')],
-            [['businesses.index'], fn () => [['Businesses', null]]],
+            [['businesses.index'], fn () => [['Business Network', null]]],
             [['inbox'], fn () => [['Inbox', null]]],
             [['collections'], fn () => $account('Collections')],
             [['collections.*'], fn () => [['Collections', route('collections')], [self::title(BusinessCollection::class, 'name', request()->route('collection')?->getKey()), null]]],
@@ -254,7 +254,7 @@ class NavSection
      */
     private static function business(array ...$rest): array
     {
-        return [['Businesses', route('businesses.index')], [self::teamName(), route('business.show', request()->route('team'))], ...$rest];
+        return [['Business Network', route('businesses.index')], [self::teamName(), route('business.show', request()->route('team'))], ...$rest];
     }
 
     private static function teamName(): string

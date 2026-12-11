@@ -22,7 +22,7 @@ class NotificationPreferencesController extends Controller
         $user = $request->user();
 
         return view('notices.preferences', [
-            'categories' => NotificationPreferences::CATEGORIES, 'chosen' => $this->preferences->for($user), 'modeWords' => NotificationPreferences::MODE_WORDS,
+            'categories' => NotificationPreferences::shown(), 'chosen' => $this->preferences->for($user), 'modeWords' => NotificationPreferences::MODE_WORDS,
             'knowledgeInApp' => $user->wantsInAppNotices(),
             'journeyEmails' => $user->journey_emails_off_at === null,
         ]);

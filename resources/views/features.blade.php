@@ -1,4 +1,4 @@
-<x-public-layout title="What InfoDot does" reveal band="WHAT IT DOES" crumb="What InfoDot does" description="What InfoDot does today: business knowledge, connected tools, a way to reach other businesses, and somewhere to keep what you learn, with one free account.">
+<x-public-layout title="What InfoDot does" reveal band="WHAT IT DOES" crumb="What InfoDot does" description="What InfoDot does today: business knowledge, connected tools, a way to reach other businesses, and somewhere to keep what you learn. Everything is free for now, and paid plans are on the way.">
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>What it does</span>
         <h1 class="ix-h1 pg-title" data-pg-in>What InfoDot does</h1>
@@ -85,7 +85,7 @@
         <h3>Moderation you can see</h3>
         <p>Moderators can hide, verify and adopt content. Every action is recorded with a reason, authors can appeal, and moderators cannot act on their own work.</p>
 
-        <p><a href="{{ route('register') }}" class="ix-btn ix-btn--primary">Join InfoDot for free</a> <a href="{{ route('solution_search_results') }}" class="ix-btn">Browse public answers</a></p>
+        <p><a href="{{ route('register') }}" class="ix-btn ix-btn--primary">Join InfoDot</a> <a href="{{ route('solution_search_results') }}" class="ix-btn">Browse public answers</a></p>
 
     </article>
 </x-public-layout>
