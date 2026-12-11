@@ -150,4 +150,16 @@ class SupportNotificationsTest extends TestCase
     {
         $this->actingAs($this->me)->get('/notifications/settings')->assertOk()->assertSee('Support')->assertSee('Your enquiries to InfoDot');
     }
+
+    /** Refactoring Phase 2f: the staff notices that no test read, and a notice whose enquiry is gone. */
+    public function test_each_staff_support_notice_names_only_the_reference(): void
+    {
+        $enquiry = $this->send();
+        $notices = app(InAppNotices::class);
+        $say = fn (string $kind, int $id) => $notices->describe(UserNotice::create(['user_id' => $this->staff->id, 'kind' => $kind, 'subject_type' => 'support', 'subject_id' => $id, 'ref' => 'sp:'.$kind.':'.$id, 'created_at' => now()]));
+
+        $this->assertSame(['text' => "The person replied on enquiry {$enquiry->reference}.", 'url' => route('admin.support.show', $enquiry)], $say(UserNotice::SUPPORT_PERSON_REPLIED, $enquiry->id));
+        $this->assertSame(['text' => "Enquiry {$enquiry->reference} was assigned to you.", 'url' => route('admin.support.show', $enquiry)], $say(UserNotice::SUPPORT_ASSIGNED, $enquiry->id));
+        $this->assertSame(['text' => 'A support enquiry that is no longer available.', 'url' => null, 'gone' => true], $say(UserNotice::SUPPORT_ASSIGNED, $enquiry->id + 999));
+    }
 }

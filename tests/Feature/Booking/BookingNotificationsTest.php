@@ -660,4 +660,39 @@ class BookingNotificationsTest extends TestCase
 
         $this->assertSame([3, 2], [$this->notices($this->owner, UserNotice::BOOKING_RECEIVED), $this->mails($this->owner, UserNotice::BOOKING_RECEIVED)]);
     }
+
+    /** Refactoring Phase 2f: every booking notice, worded once for the customer and once for the business. */
+    public function test_each_booking_notice_is_worded_for_the_customer_and_for_the_business(): void
+    {
+        $customer = $this->customer();
+        $booking = $this->book($customer);
+        $notices = app(InAppNotices::class);
+        $say = fn (User $to, string $kind, string $ref = 'bk:x') => $notices->describe(UserNotice::create(['user_id' => $to->id, 'kind' => $kind, 'subject_type' => 'booking', 'subject_id' => $booking->id, 'ref' => $ref.':'.$kind.':'.$to->id, 'created_at' => now()]))['text'];
+        $when = 'Mon 30 Nov, 10:00 (Africa/Johannesburg)';
+        $type = '“Initial consultation”';
+        $business = $this->team->name;
+
+        foreach ([
+            UserNotice::BOOKING_CONFIRMED => "$business confirmed your $type on $when.",
+            UserNotice::BOOKING_REJECTED => "$business could not take your request for $type on $when.",
+            UserNotice::BOOKING_CANCELLED => "$business cancelled your $type on $when.",
+            UserNotice::BOOKING_RESCHEDULED => "$business moved your $type to $when.",
+            UserNotice::BOOKING_RESCHEDULE_DECLINED => "$business kept your $type at $when; it could not be moved.",
+            UserNotice::BOOKING_EXPIRED => "$business did not answer your request for $type on $when in time.",
+            UserNotice::BOOKING_REMINDER => "Reminder: $type with $business, $when.",
+            UserNotice::BOOKING_RECEIVED => "There is news on your $type with $business.",
+        ] as $kind => $words) {
+            $this->assertSame($words, $say($customer, $kind), $kind);
+        }
+
+        foreach ([
+            UserNotice::BOOKING_CANCELLED => "The customer cancelled $type on $when.",
+            UserNotice::BOOKING_RESCHEDULE_REQUESTED => "The customer asked to move $type on $when.",
+            UserNotice::BOOKING_REMINDER => "Reminder: $type, $when.",
+            UserNotice::BOOKING_CONFIRMED => "There is news on the appointment $type, $when.",
+        ] as $kind => $words) {
+            $this->assertSame($words, $say($this->owner, $kind), $kind);
+        }
+        $this->assertSame("The appointment $type on $when is now yours.", $say($this->owner, UserNotice::BOOKING_RECEIVED, 'bk:assigned'));
+    }
 }

@@ -169,24 +169,6 @@ parameters:
 			path: app/Providers/EventServiceProvider.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$starts_at\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/Knowledge/InAppNotices.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/Knowledge/InAppNotices.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/Knowledge/InAppNotices.php
-
-		-
 			message: '#^Generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\UserNotice\> in PHPDoc tag @return does not specify all template types of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\: TKey, TValue$#'
 			identifier: generics.lessTypes
 			count: 1
@@ -195,12 +177,6 @@ parameters:
 		-
 			message: '#^Method App\\Services\\Knowledge\\InAppNotices\:\:page\(\) should return Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\UserNotice\> but returns Illuminate\\Pagination\\LengthAwarePaginator\<int, App\\Models\\UserNotice\>\.$#'
 			identifier: return.type
-			count: 1
-			path: app/Services/Knowledge/InAppNotices.php
-
-		-
-			message: '#^Parameter \#3 \$seminar of method App\\Services\\Knowledge\\InAppNotices\:\:words\(\) expects App\\Models\\Seminar\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
-			identifier: argument.type
 			count: 1
 			path: app/Services/Knowledge/InAppNotices.php
 

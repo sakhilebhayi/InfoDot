@@ -151,10 +151,44 @@ One change inside a method: Finance's event handler was one 73-line `switch`. It
 - 92 gig and earn tests pass.
 - Full suite: 4,107 passed, 4 skipped, 9 incomplete.
 
+## 2f: `InAppNotices` split
+
+`InAppNotices` was 819 lines doing two jobs: keeping notices (record, count, list, archive, prune) and writing their words when the bell or the notices page shows them. The words part held the two worst methods: `describe()`, a ladder of eleven `if`s with a complexity of 45, and `business()`, 110 lines for ten kinds of business notice.
+
+**Tests first.** The coverage report showed 39 statements no test reached, all of them words:
+- `NoticeWordingTest` (6 tests) covers solutions, seminars (who removed or cancelled one, and what happens to tickets), a business's standing, gigs, process steps that point at another process, and kinds of subject InfoDot does not know;
+- new tests in `EnquiryInboxTest`, `BookingNotificationsTest` and `SupportNotificationsTest` pin every enquiry, booking and staff support notice, word for word, for each side.
+
+**The change:**
+- The words moved to a new `NoticeWords` class, unchanged.
+- `describe()` is now one `match` on the kind of subject, each calling a small method.
+- `business()` is one `match` on the kind of notice, calling `ownership`, `trustQueue`, `reportDecided`, `standing` and `verification`.
+- The two process-step lookups share `stepOf()`.
+- Two doc comments that sat above the wrong method are back in place.
+
+`InAppNotices` keeps recording, counting, listing and putting notices away, and passes the word calls through. No caller changed.
+
+**How it was checked:** while the change was being made, a temporary copy of the old class wrote every notice's words alongside the new code. Across the full suite that was 805 notices, with no difference in any of them. The labels for all 77 kinds of notice were compared the same way, also with no difference. The copy was then removed.
+
+The new code checks what each lookup found before using it, so four entries in the PHPStan baseline for this file are no longer needed and were removed.
+
+**Found, not changed (owner decision):** the label shown beside a process notice is the sentence "A notice about a business process that is no longer available to you." instead of a short word. It reads like the "no longer available" text, and process notices that have gone fall back to the general words. Fixing it changes what people see, so it waits for the owner.
+
+| | Before | After |
+|---|---|---|
+| Largest file | 819 lines | 621 lines (`NoticeWords`), 269 (`InAppNotices`) |
+| Most complex method | 45 (`describe`) | 34 (a lookup table of words) |
+| Longest method | 111 lines (`business`) | 44 lines |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- Full suite: 4,116 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
    - `ProcessService` (2d) and `GigBoard` (2e) done;
-   - then `InAppNotices`, `AttachmentService` and `TeamMediaService`;
+   - then `InAppNotices` (2f done), `AttachmentService` and `TeamMediaService`;
    - `SeminarService` and `Entitlements` last.
 2. Views and CSS, in the design direction.
