@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\PlatformCatalogue;
 use App\Models\PlatformFeature;
 use Illuminate\Support\Facades\Vite;
 
@@ -109,7 +110,9 @@ final class BusinessTools
                 }
             }
             // R-76: an item that needs an InfoDot feature (R-61) shows only while that feature is available.
-            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => ! isset($item['feature']) || self::featureAvailable((string) $item['feature']));
+            // Owner, 2026-12-11: an item about seminars shows only while seminars are listed.
+            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => (! isset($item['feature']) || self::featureAvailable((string) $item['feature']))
+                && (empty($item['seminars']) || config('seminars.listed')));
             $infodot = array_values(array_map(fn (array $item): array => [
                 'title' => (string) $item['title'],
                 'body' => (string) $item['body'],
@@ -152,6 +155,16 @@ final class BusinessTools
         return $stages;
     }
 
+    /**
+     * The platforms the catalogue holds as not open yet (being got ready, or not launched), read once per request.
+     *
+     * @return list<string>
+     */
+    public static function gettingReady(): array
+    {
+        return once(fn (): array => PlatformCatalogue::query()->whereIn('operational_status', [PlatformCatalogue::DEVELOPMENT, PlatformCatalogue::NOT_LAUNCHED])->pluck('key')->map(fn ($key): string => (string) $key)->values()->all());
+    }
+
     /** Whether an InfoDot feature row (R-61) is available. A missing row is not: features open only when an administrator opens them. */
     public static function featureAvailable(string $key): bool
     {
@@ -176,6 +189,8 @@ final class BusinessTools
                 'name' => (string) (self::catalogue()[$other]['name'] ?? 'Dot.'.ucfirst($other)),
             ], (array) ($entry['connects_with'] ?? [])))),
             'core' => (bool) ($entry['is_core'] ?? false),
+            // Owner, 2026-12-11: a platform still being got ready (catalogue status development or not launched) is shown, never offered.
+            'ready' => ! in_array($key, self::gettingReady(), true),
             'logo' => Vite::asset('resources/img/landing/platforms/'.$key.'.png'),
             'screen' => [
                 'src' => route('branding.asset', ['slug' => $key, 'file' => 'hero-960.webp']),

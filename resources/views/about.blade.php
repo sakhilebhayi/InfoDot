@@ -1,4 +1,4 @@
-<x-public-layout title="About" reveal band="ABOUT" crumb="About" description="Most businesses are figuring it out as they go. InfoDot brings business knowledge, connected tools and other businesses together in one free account.">
+<x-public-layout title="About" reveal band="ABOUT" crumb="About" description="Most businesses are figuring it out as they go. InfoDot brings business knowledge, connected tools and other businesses together. Everything is free for now, and paid plans are on the way.">
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>Who we are</span>
         <h1 class="ix-h1 pg-title" data-pg-in>About InfoDot</h1>
@@ -70,7 +70,7 @@
         @guest
             <h2>Start here</h2>
             <p>Joining is free, and you can look around before you decide.</p>
-            <p><a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Join InfoDot for free</a> <a class="ix-btn" href="{{ route('business-tools') }}">See the business tools</a></p>
+            <p><a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Join InfoDot</a> <a class="ix-btn" href="{{ route('business-tools') }}">See the business tools</a></p>
         @endguest
     </article>
 </x-public-layout>

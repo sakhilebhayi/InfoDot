@@ -3,9 +3,13 @@
 namespace App\Http\Controllers\Admin\Platforms;
 
 use App\Http\Controllers\Controller;
+use App\Models\LicenceBatch;
+use App\Models\PaymentEventRefusal;
 use App\Models\PlatformCatalogueEvent;
 use App\Models\PlatformPaymentConfirmation;
 use App\Models\Team;
+use App\Models\TeamLicence;
+use App\Services\Commercial\CommercialMode;
 use App\Services\Platforms\EntitlementOutbox;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -65,14 +69,35 @@ class RecordsController extends Controller
         return $back->with('status', 'The event is queued again and will be sent within a minute.');
     }
 
-    public function payments(): View
+    /**
+     * The money view (commercial readiness C6): every confirmed payment event, test payments marked and never counted as money received,
+     * what needs attention (companies in grace, failures, refunds, cancellations), and the health of the signed channel from Dot.Finance.
+     * Read-only: nothing here refunds, retries or cancels.
+     */
+    public function payments(CommercialMode $mode): View
     {
-        $counted = PlatformPaymentConfirmation::query()->where('outcome', PlatformPaymentConfirmation::APPLIED)->whereNotNull('currency');
+        $real = fn ($q) => $q->where(fn ($w) => $w->whereNull('test_mode')->orWhere('test_mode', false));
+        $counted = $real(PlatformPaymentConfirmation::query()->where('outcome', PlatformPaymentConfirmation::APPLIED)->whereNotNull('currency'));
+        $since = now()->subDays(30);
+        $recent = PlatformPaymentConfirmation::query()->where('created_at', '>=', $since);
 
         return view('admin.platforms.payments', [
             'confirmations' => PlatformPaymentConfirmation::with(['team', 'plan'])->orderByDesc('id')->paginate(self::PER_PAGE),
-            'received' => (clone $counted)->whereIn('event', [PlatformPaymentConfirmation::PAID, PlatformPaymentConfirmation::RENEWED])->selectRaw('currency, sum(amount_minor) as total, count(*) as n')->groupBy('currency')->orderBy('currency')->get(),
+            'received' => (clone $counted)->whereIn('event', [PlatformPaymentConfirmation::PAID, PlatformPaymentConfirmation::RENEWED])->selectRaw('currency, sum(amount_minor) as total, count(*) as n')->groupBy('currency')->get(),
             'refunded' => (clone $counted)->where('event', PlatformPaymentConfirmation::REFUNDED)->selectRaw('currency, sum(amount_minor) as total')->groupBy('currency')->pluck('total', 'currency'),
+            'tests' => PlatformPaymentConfirmation::where('test_mode', true)->count(),
+            'live' => $mode->isLive(),
+            'inGrace' => LicenceBatch::with('team')->whereIn('status', [LicenceBatch::GRACE, LicenceBatch::REFUNDED])->whereNotNull('grace_until')->where('grace_until', '>', now())->orderBy('grace_until')->limit(50)->get(),
+            'shortfalls' => TeamLicence::whereNotNull('grace_until')->where('grace_until', '>', now())->count(),
+            'lastThirty' => (clone $recent)->where('outcome', PlatformPaymentConfirmation::APPLIED)->whereIn('event', [PlatformPaymentConfirmation::PAYMENT_FAILED, PlatformPaymentConfirmation::REFUNDED, PlatformPaymentConfirmation::CANCELLED])
+                ->selectRaw('event, count(*) as n')->groupBy('event')->pluck('n', 'event')->map(fn ($n) => (int) $n)->all(),
+            'health' => [
+                'last' => PlatformPaymentConfirmation::max('created_at'),
+                'applied' => (clone $recent)->where('outcome', PlatformPaymentConfirmation::APPLIED)->count(),
+                'ignored' => (clone $recent)->where('outcome', PlatformPaymentConfirmation::IGNORED)->count(),
+                'refused' => PaymentEventRefusal::where('created_at', '>=', $since)->count(),
+            ],
+            'refusals' => PaymentEventRefusal::orderByDesc('id')->limit(10)->get(),
         ]);
     }
 

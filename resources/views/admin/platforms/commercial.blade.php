@@ -114,6 +114,23 @@
         </div>
     </section>
 
+    <section class="ix-panel ix-vgap" aria-labelledby="cm-recipients" data-commercial-recipients>
+        <div class="ix-panel__head"><h2 id="cm-recipients">Who gets billing messages before live</h2><span class="ix-hint">{{ $current === 'live' ? 'Not used in live mode' : (count($testRecipients) === 0 ? 'Nobody' : count($testRecipients).' '.(count($testRecipients) === 1 ? 'address' : 'addresses')) }}</span></div>
+        <div class="ix-panel__body">
+            <p class="ix-hint">Until InfoDot is live, licence and billing emails and notices go only to the addresses below. Anyone else is skipped, and the skip is logged. In live mode every owner and administrator is told and this list no longer applies.</p>
+            <form method="post" action="{{ route('admin.platforms.commercial.recipients') }}" class="ix-form">
+                @csrf
+                <div class="ix-field">
+                    <label class="ix-label" for="cr-emails">Test addresses, one per line (at most {{ \App\Services\Commercial\BillingTestRecipients::MAX }}; empty: nobody)</label>
+                    <textarea id="cr-emails" name="emails" rows="4" class="ix-textarea" maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false">{{ old('emails', implode("\n", $testRecipients)) }}</textarea>
+                    <p class="ix-hint">Use addresses of people in your own test businesses, never a customer's.</p>
+                </div>
+                @include('admin.platforms._reason', ['id' => 'cr-reason'])
+                <div><button type="submit" class="ix-btn ix-btn--primary">Save the test addresses</button></div>
+            </form>
+        </div>
+    </section>
+
     <section class="ix-panel ix-vgap" aria-labelledby="cm-history">
         <div class="ix-panel__head"><h2 id="cm-history">Changes</h2><a class="ix-hint" href="{{ route('admin.platforms.audit', ['about' => 'commercial']) }}">Full audit trail</a></div>
         <div class="ix-panel__body">@include('admin.platforms._trail', ['events' => $history])</div>
