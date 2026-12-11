@@ -17,7 +17,7 @@
             @else
                 <li>{{ $name }} opens straight away for everyone in {{ $team->name }} ({{ $headcount }} {{ $headcount === 1 ? 'person' : 'people' }} today). Afterwards you can limit it to selected people.</li>
                 @if ($unpriced)
-                    <li><strong>It is free for now.</strong> No price has been set for {{ $name }}, so nothing is charged.</li>
+                    <li><strong>Nothing is charged.</strong> No price has been set for {{ $name }}.</li>
                     <li><strong>No charge will ever be made without new, explicit consent.</strong> If a price is set later, the owner of {{ $team->name }} is asked to agree to it in a separate step before anything is charged.</li>
                 @else
                     <li><strong>It is free.</strong> Nothing is charged, and no charge will ever be made without new, explicit consent from the owner of {{ $team->name }}.</li>

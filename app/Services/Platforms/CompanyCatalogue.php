@@ -199,8 +199,8 @@ class CompanyCatalogue
             'activation_pending' => "{$company} asked for {$name}, and it opens as soon as the payment is confirmed.",
             'free_to_activate' => $manages ? "{$name} is free. You can switch it on for {$company} now." : "{$name} is free. {$ask} to switch it on.",
             'free_while_pricing_finalised' => $manages
-                ? "No price has been set for {$name}, so it is free for now. You can switch it on for {$company}."
-                : "No price has been set for {$name}, so it is free for now. {$ask} to switch it on.",
+                ? "No price has been set for {$name}, so nothing is charged. You can switch it on for {$company}."
+                : "No price has been set for {$name}, so nothing is charged. {$ask} to switch it on.",
             'available_for_purchase' => "{$name} has an approved price, but paid activation is not open yet: payment runs through Dot.Finance, which is not taking payments yet. Nothing can be charged.",
             'trial_available' => $manages
                 ? "{$name} has a price and offers a trial of {$trialDays} days. You can start it for {$company}. Nothing is charged, during the trial or when it ends."
