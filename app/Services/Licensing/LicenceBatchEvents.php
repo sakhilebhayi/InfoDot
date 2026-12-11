@@ -5,6 +5,7 @@ namespace App\Services\Licensing;
 use App\Models\LicenceBatch;
 use App\Models\PlatformPaymentConfirmation;
 use App\Models\Team;
+use App\Services\Commercial\BillingNotices;
 use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Earn\PartnerProgramme;
@@ -12,6 +13,7 @@ use App\Services\Platforms\PaymentEventRefused;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Applies a licence confirmation that Dot.Finance signed (`kind: licence_batch` on POST /api/finance/platform-subscription-events), after
@@ -103,6 +105,15 @@ class LicenceBatchEvents
 
             // R-76 P4: a Dot partner earns their share of a paid licence payment of a business they set up (and loses it on a refund).
             app(PartnerProgramme::class)->onLicenceEvent($type, $team, $batch, (int) ($body['amount_minor'] ?? 0), $eventId);
+
+            // C5: the owner and administrators are told, once the change is committed (held back to test addresses until InfoDot is live).
+            DB::afterCommit(function () use ($type, $team, $batch, $body, $eventId) {
+                try {
+                    app(BillingNotices::class)->onBatchEvent($type, $team, $batch->fresh() ?? $batch, isset($body['amount_minor']) ? (int) $body['amount_minor'] : null, $eventId);
+                } catch (Throwable $e) {
+                    Log::error('billing.message_failed', ['category' => 'mail', 'team' => $team->id, 'event' => $type, 'reason' => class_basename($e)]);
+                }
+            });
 
             return self::APPLIED;
         });
