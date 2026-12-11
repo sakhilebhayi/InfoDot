@@ -25,9 +25,8 @@
         'finance' => ['Dot.Finance', 'An invoice, expense claim or supplier bill'],
         'forms' => ['Dot.Forms', 'A form that starts a process'],
     ])->filter(fn (array $platform, string $key): bool => $shown($key));
-    // InfoDot's own listing stands in for "a profile": no other business has agreed to be shown on the homepage.
-    $official = \App\Models\User::query()->where('email', (string) config('knowledge.official.email'))->value('id');
-    $profile = $official === null ? null : \App\Models\Team::query()->listedFor(null)->where('user_id', $official)->with('profile')->orderBy('id')->first();
+    // Owner, 2026-12-12: real businesses from the Business Network, the named ones first, then the most complete profiles the viewer may see.
+    $network = \App\Support\NetworkShowcase::for(auth()->user());
 @endphp
 <x-public-layout landing title="InfoDot" description="InfoDot helps businesses start, run and grow: answers from other business owners, ready-made processes, and connected Dot platforms to do the work.">
     {{-- Who publishes this site, for search engines (R-17 §13.3). Facts only: name, address, contact page. --}}
@@ -140,13 +139,23 @@
                 <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">04</span><h3>Your business can have a profile in the InfoDot Business Network.</h3></div>
                 <div class="hs-how__body">
                     <p>List it when you are ready, and customers can find you and book you online.</p>
-                    @if ($profile)
+                    @if ($network->isNotEmpty())
                         <div class="hs-how__ex">
-                            <p class="hs-how__label">A profile on the Business Network</p>
-                            <a class="hs-how__biz" href="{{ route('business.show', $profile) }}">
-                                <span class="hs-how__mono" aria-hidden="true">{{ $profile->code ?: mb_substr(trim($profile->name), 0, 1) }}</span>
-                                <span><strong>{{ $profile->name }}</strong>@if ($profile->profile?->location)<span>{{ $profile->profile->location }}</span>@endif</span>
-                            </a>
+                            <p class="hs-how__label">On the Business Network</p>
+                            <ul class="hs-how__bizlist">
+                                @foreach ($network as $biz)
+                                    <li>
+                                        <a class="hs-how__biz" href="{{ route('business.show', $biz) }}">
+                                            @if ($biz->logo?->onDisk())
+                                                <img class="hs-how__logo" src="{{ route('attachments.show', $biz->logo) }}" alt="" width="48" height="48" loading="lazy" decoding="async">
+                                            @else
+                                                <span class="hs-how__mono" aria-hidden="true">{{ $biz->code ?: mb_substr(trim($biz->name), 0, 1) }}</span>
+                                            @endif
+                                            <span><strong>{{ $biz->name }}</strong>@if ($biz->profile?->location)<span>{{ $biz->profile->location }}</span>@endif</span>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
                     <a class="hp-textlink" href="{{ route('businesses.index') }}">Visit the Business Network</a>

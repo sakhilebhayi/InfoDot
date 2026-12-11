@@ -129,9 +129,8 @@ class HomepageStoryTest extends TestCase
         foreach (['Dot.Tasks', 'Dot.HR', 'Dot.Finance', 'Dot.Forms'] as $platform) {
             $this->assertStringContainsString($platform, $text);
         }
-        // InfoDot's own listing stands for "a profile"; no other business is put on the homepage.
-        $this->assertStringContainsString('href="'.route('business.show', $team).'"', $html);
-        $this->assertStringContainsString('Pretoria', $text);
+        // Owner, 2026-12-12: point 4 shows real businesses, never InfoDot's own listing (NetworkShowcaseTest).
+        $this->assertStringNotContainsString('href="'.route('business.show', $team).'"', $html);
     }
 
     public function test_a_point_without_anything_real_to_show_shows_no_example(): void
@@ -139,7 +138,7 @@ class HomepageStoryTest extends TestCase
         $text = $this->text();
 
         $this->assertStringNotContainsString('From the template library', $text);
-        $this->assertStringNotContainsString('A profile on the Business Network', $text);
+        $this->assertStringNotContainsString('On the Business Network', $text);
         $this->assertStringContainsString('Choose from ready-to-use business process templates', $text);
     }
 
