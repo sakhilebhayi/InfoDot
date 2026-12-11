@@ -32,7 +32,7 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion', $html);
         // HomepageStoryTest holds the order.
         foreach ([
-            "How's business going?", 'How InfoDot works', 'Most days look more like this.', 'Try it before you join.', 'Is this for a business like mine?',
+            "How's business going?", 'How InfoDot works', 'Most days look more like this.', 'Is this for a business like mine?', 'Try it before you join.',
             'What happens when I join?', 'Can I trust it?', "There's a place for your business here.",
             'Set up your business', 'Join InfoDot', 'See how it works', 'Everything is free for now, and paid plans are on the way.',
             "One million businesses is where we're headed. We start with yours."] as $words) {

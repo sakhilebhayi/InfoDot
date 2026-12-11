@@ -40,6 +40,13 @@
     <section class="hq hq--asks" data-hq data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
         <div class="hq__copy" data-hero-inner>
             <h1 id="hero-title" class="hq__title">InfoDot helps businesses start, run and grow.</h1>
+            {{-- Owner, 2026-12-12: the four things InfoDot gives a business, on the first screen. Each opens its point in "How InfoDot works". --}}
+            <ul class="hq__four" role="list" aria-label="What InfoDot gives your business">
+                <li class="hq__four-item hq__four-item--ask"><a href="#how-ask"><strong>Ask</strong><span>Answers from owners who have dealt with it</span></a></li>
+                <li class="hq__four-item hq__four-item--do"><a href="#how-do"><strong>Follow a process</strong><span>{{ ($templateCount ?? 0) > 0 ? $templateCount.' ready-to-use' : 'Ready-to-use' }} business process templates</span></a></li>
+                <li class="hq__four-item hq__four-item--work"><a href="#how-work"><strong>Do the work</strong><span>Each step done in the right Dot platform</span></a></li>
+                <li class="hq__four-item hq__four-item--found"><a href="#how-found"><strong>Get found</strong><span>A profile customers can find and book</span></a></li>
+            </ul>
             <div class="hq__actions">
                 @auth
                     <a href="{{ route('seek') }}" class="ix-btn ix-btn--primary lp-btn">Ask a question</a>
