@@ -64,7 +64,7 @@
                     <p class="ix-hint">You set the price. InfoDot keeps {{ $percent }}% of each ticket. Payment is handled by Dot.Finance, and the card processing fee comes out of your share, so on a R200.00 ticket you receive R{{ number_format(200 * (100 - $percent) / 100, 2) }} before that fee. Tickets are refunded in full if you cancel. Once someone buys a ticket the price cannot change.</p>
                 @else
                     <p class="ix-label">Ticket price</p>
-                    <p class="ix-hint">To charge for a seminar, first <a href="{{ route('seminars.payouts') }}" style="text-decoration: underline;">set up where your earnings are paid</a>.</p>
+                    <p class="ix-hint">To charge for a seminar, first <a class="ix-u-underline" href="{{ route('seminars.payouts') }}">set up where your earnings are paid</a>.</p>
                 @endif
             </div>
         @endif
@@ -75,7 +75,7 @@
         <div class="ix-field" x-data='seminarDelivery(@json(old("delivery", $seminar?->delivery ?? "link")), @json((int) old("p2p_uplink_kbps", $seminar?->p2p_uplink_kbps ?? 0)), @json(old("p2p_quality", $seminar?->p2p_quality ?? "low")), @json(route("seminars.p2p.speedtest")), @json(route("seminars.p2p.plan")), @json(route("seminars.link-check")))'>
             @if ($videoOn || $p2pOn)
                 <span class="ix-label" id="delivery-h">How will you run it?</span>
-                <div role="radiogroup" aria-labelledby="delivery-h" style="display: grid; gap: 6px; margin-bottom: 8px;">
+                <div class="ix-u-grid ix-u-gap-6 ix-u-mb-8" role="radiogroup" aria-labelledby="delivery-h">
                     @if ($videoOn)<label><input type="radio" name="delivery" value="room" x-model="delivery"> InfoDot room (video in the browser, for large audiences)</label>@endif
                     @if ($p2pOn)<label><input type="radio" name="delivery" value="p2p" x-model="delivery"> Small room (video in the browser, no server: the number of people depends on your internet connection)</label>@endif
                     <label><input type="radio" name="delivery" value="link" x-model="delivery"> My own meeting link</label>
@@ -88,7 +88,7 @@
                 <input class="ix-input" id="join_url" name="join_url" type="url" maxlength="500" value="{{ old('join_url', $seminar?->join_url) }}" placeholder="https://">
                 <p class="ix-hint">Only people who registered are given this link, and only shortly before the start. We check it before you publish; a made-up or mistyped link is refused.</p>
                 <button type="button" class="ix-btn ix-btn--sm" @click="checkLink()" :disabled="linkChecking">Test this link</button>
-                <p class="ix-hint" x-show="linkMsg" role="status" :style="linkStatus === 'bad' ? 'color: var(--ix-danger, #b3261e)' : ''" x-text="linkMsg"></p>
+                <p class="ix-hint" x-show="linkMsg" role="status" :class="{ 'ix-u-ink-danger': linkStatus === 'bad' }" x-text="linkMsg"></p>
                 @error('join_url')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
             </div>
 
@@ -97,17 +97,17 @@
             @endif
 
             @if ($p2pOn)
-                <div x-show="delivery === 'p2p'" x-cloak style="border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); padding: 14px;">
-                    <p class="ix-hint" style="margin-top: 0;">A small room sends your video straight from your computer to the people watching, so how many can join depends on <b>your</b> upload speed and computer. Test your connection and we will tell you the number before you publish. Nothing is recorded.</p>
+                <div class="ix-u-border ix-u-radius ix-u-p-14" x-show="delivery === 'p2p'" x-cloak>
+                    <p class="ix-hint ix-u-mt-0">A small room sends your video straight from your computer to the people watching, so how many can join depends on <b>your</b> upload speed and computer. Test your connection and we will tell you the number before you publish. Nothing is recorded.</p>
                     <input type="hidden" name="p2p_uplink_kbps" :value="kbps" :disabled="delivery !== 'p2p' || !kbps">
                     <button type="button" class="ix-btn" @click="test()" :disabled="testing"><span x-text="testing ? 'Testing…' : (kbps ? 'Test again' : 'Test my connection')"></span></button>
                     <p class="ix-hint" x-show="message" x-text="message" role="status"></p>
                     <template x-if="kbps">
                         <div>
-                            <p style="margin: 12px 0 4px;"><b>Your upload speed: <span x-text="(kbps / 1000).toFixed(1)"></span> Mbps.</b> Choose how you want to send:</p>
-                            <div role="radiogroup" style="display: grid; gap: 6px;">
+                            <p class="ix-u-m-12-0-4"><b>Your upload speed: <span x-text="(kbps / 1000).toFixed(1)"></span> Mbps.</b> Choose how you want to send:</p>
+                            <div class="ix-u-grid ix-u-gap-6" role="radiogroup">
                                 @foreach ($qualities as $key => $q)
-                                    <label :style="plans['{{ $key }}'] && !plans['{{ $key }}'].usable ? 'opacity: .5' : ''">
+                                    <label :class="{ 'ix-u-faded': plans['{{ $key }}'] && !plans['{{ $key }}'].usable }">
                                         <input type="radio" name="p2p_quality" value="{{ $key }}" x-model="quality" :disabled="plans['{{ $key }}'] && !plans['{{ $key }}'].usable">
                                         {{ $q['label'] }}:
                                         <span x-text="plans['{{ $key }}'] ? (plans['{{ $key }}'].usable ? 'up to ' + plans['{{ $key }}'].capacity + ' people' : 'too slow for this connection') : '…'"></span>

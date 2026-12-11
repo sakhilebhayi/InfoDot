@@ -24,7 +24,7 @@
     @error('rating')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
     @error('amount')<p class="ix-error" role="alert">Refund: {{ $message }}</p>@enderror
 
-    @if ($seminar->description)<p style="white-space: pre-line; max-width: 70ch;">{{ $seminar->description }}</p>@endif
+    @if ($seminar->description)<p class="ix-u-pre-line ix-u-measure">{{ $seminar->description }}</p>@endif
 
     <p class="ix-hint">Hosted by <x-ix.person :user="$host" />.
         @if ($stats['hosted'] > 0)
@@ -40,7 +40,7 @@
         @error('appeal')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
         @if (! $appeal)
             @if ($seminar->removed_at->gte(now()->subDays((int) config('seminars.removal_appeal_days', 30))))
-                <form method="POST" action="{{ route('seminars.appeal', $seminar) }}" class="ix-form" style="max-width: 520px; margin-bottom: 16px;">@csrf
+                <form method="POST" action="{{ route('seminars.appeal', $seminar) }}" class="ix-form ix-u-maxw-520 ix-u-mb-16">@csrf
                     <label class="ix-label" for="appeal-msg">Think this was a mistake? Appeal once. A different moderator reads it.</label>
                     <textarea class="ix-textarea" id="appeal-msg" name="message" rows="4" minlength="10" maxlength="1000" required></textarea>
                     <p class="ix-hint">You have {{ (int) config('seminars.removal_appeal_days', 30) }} days from the removal. If the seminar has not started and the moderator agrees, it is put back on. Refunds already made stay made.</p>
@@ -66,7 +66,7 @@
                     <form method="POST" action="{{ route('seminars.join', $seminar) }}">@csrf<button class="ix-btn ix-btn--primary" type="submit">{{ $seminar->isRoom() || $seminar->isP2p() ? 'Enter the room' : 'Join the seminar' }}</button></form>
                     <p class="ix-hint">{{ $seminar->isRoom() ? 'This opens the InfoDot room in your browser. You are noted as attending when you connect.' : ($seminar->isP2p() ? 'This opens a small room in your browser. Keep the page open: your computer may pass the video on to a few other people.' : 'This opens the host’s own meeting room. Opening it also notes that you attended.') }}</p>
                     @if (! $seminar->isRoom() && ! $seminar->isP2p())
-                        <form method="POST" action="{{ route('seminars.report-link', $seminar) }}" style="margin-top: 8px;">@csrf
+                        <form class="ix-u-mt-8" method="POST" action="{{ route('seminars.report-link', $seminar) }}">@csrf
                             <button class="ix-btn ix-btn--sm ix-btn--ghost" type="submit">The link did not open</button>
                         </form>
                     @endif
@@ -102,7 +102,7 @@
             @endif
 
             @if ($reg && $reg->attended_at && $seminar->hasEnded())
-                <form method="POST" action="{{ route('seminars.feedback', $seminar) }}" class="ix-form" style="margin-top: 16px;">
+                <form method="POST" action="{{ route('seminars.feedback', $seminar) }}" class="ix-form ix-u-mt-16">
                     @csrf
                     <div class="ix-field">
                         <label class="ix-label" for="rating">How was it?</label>
@@ -127,7 +127,7 @@
     @if ($canReportPerson)
         <details class="ix-disclose" id="report-person">
             <summary>Report someone in this seminar</summary>
-            <form method="POST" action="{{ route('seminars.report', $seminar) }}" class="ix-form" style="margin-top: 8px; max-width: 480px;">@csrf
+            <form method="POST" action="{{ route('seminars.report', $seminar) }}" class="ix-form ix-u-mt-8 ix-u-maxw-480">@csrf
                 <label class="ix-label" for="rp-name">Their name as it shows in the room or chat</label>
                 <input class="ix-input" id="rp-name" name="about_name" type="text" maxlength="60" required>
                 <label class="ix-label" for="rp-reason">What happened</label>
@@ -145,7 +145,7 @@
     @if (! $isHost && $seminar->status === 'published')
         <details class="ix-disclose">
             <summary>Report this seminar</summary>
-            <form method="POST" action="{{ route('seminars.report', $seminar) }}" class="ix-form" style="margin-top: 8px; max-width: 480px;">@csrf
+            <form method="POST" action="{{ route('seminars.report', $seminar) }}" class="ix-form ix-u-mt-8 ix-u-maxw-480">@csrf
                 <label class="ix-label" for="report-reason">What is wrong with it</label>
                 <select class="ix-select" id="report-reason" name="reason" required>
                     @foreach (\App\Models\SeminarReport::REASONS as $value => $label)<option value="{{ $value }}">{{ $label }}</option>@endforeach
@@ -159,9 +159,9 @@
     @endif
 
     @if ($isHost)
-        <section aria-labelledby="people-h" style="margin-top: 24px;">
+        <section class="ix-u-mt-24" aria-labelledby="people-h">
             @if ($linkReports > 0)
-                <p class="ix-error" role="alert">{{ $linkReports }} {{ $linkReports === 1 ? 'person says' : 'people say' }} your meeting link did not open. <a href="{{ route('seminars.edit', $seminar) }}" style="text-decoration: underline;">Check it and fix it</a> before the start.</p>
+                <p class="ix-error" role="alert">{{ $linkReports }} {{ $linkReports === 1 ? 'person says' : 'people say' }} your meeting link did not open. <a class="ix-u-underline" href="{{ route('seminars.edit', $seminar) }}">Check it and fix it</a> before the start.</p>
             @endif
             @if ($seminar->status === 'published')
                 <div class="ix-field">
@@ -191,10 +191,10 @@
                                 <td>{{ $p->status === 'waitlist' ? 'Waiting list' : 'Registered' }}</td>
                                 <td>
                                     @if ($p->status === 'registered' && $seminar->isP2p() && config('seminars.p2p.enabled'))
-                                        <form method="POST" action="{{ route('seminars.p2p.remove', [$seminar, $p->user_id]) }}" style="display: inline;" data-confirm="Remove this person from the room?">@csrf<button class="ix-btn ix-btn--sm" type="submit">Remove from room</button></form>
+                                        <form class="ix-u-inline" method="POST" action="{{ route('seminars.p2p.remove', [$seminar, $p->user_id]) }}" data-confirm="Remove this person from the room?">@csrf<button class="ix-btn ix-btn--sm" type="submit">Remove from room</button></form>
                                     @endif
                                     @if ($p->status === 'registered' && $seminar->isRoom() && config('seminars.video.enabled'))
-                                        <form method="POST" action="{{ route('seminars.room.remove', [$seminar, $p->user_id]) }}" style="display: inline;" data-confirm="Remove this person from the room?">@csrf<button class="ix-btn ix-btn--sm" type="submit">Remove from room</button></form>
+                                        <form class="ix-u-inline" method="POST" action="{{ route('seminars.room.remove', [$seminar, $p->user_id]) }}" data-confirm="Remove this person from the room?">@csrf<button class="ix-btn ix-btn--sm" type="submit">Remove from room</button></form>
                                     @endif
                                     @if ($p->status === 'registered')
                                         <form method="POST" action="{{ route('seminars.attendance', [$seminar, $p->user_id]) }}">@csrf
@@ -208,7 +208,7 @@
                                         {{ match ($p->payment_status) { 'paid' => 'Paid', 'partially_refunded' => 'Part refunded', 'refunded' => 'Refunded', 'chargeback' => 'Charged back', default => 'Not paid' } }}
                                         @if ($p->dispute_status === 'open')<span class="ix-chip">Disputed</span>@endif
                                         @if (in_array($p->payment_status, ['paid', 'partially_refunded'], true) && $p->dispute_status !== 'open' && $p->refundableCents() > 0)
-                                            <form method="POST" action="{{ route('seminars.refund', [$seminar, $p->user_id]) }}" style="display: flex; gap: 6px; margin-top: 6px;" data-confirm="Refund this amount to the attendee? This cannot be undone.">@csrf
+                                            <form class="ix-u-flex ix-u-gap-6 ix-u-mt-6" method="POST" action="{{ route('seminars.refund', [$seminar, $p->user_id]) }}" data-confirm="Refund this amount to the attendee? This cannot be undone.">@csrf
                                                 @php($refundRefused = old('refund_form') === (string) $p->id ? ($errors->first('amount') ?: $errors->first('refund')) : '')
                                                 <input type="hidden" name="refund_form" value="{{ $p->id }}">
                                                 <label class="ix-sr" for="rf-{{ $p->id }}">Refund amount in rand</label>
@@ -226,16 +226,16 @@
             @endif
 
             @if ($feedback->isNotEmpty())
-                <h2 class="ix-label" style="margin-top: 20px;">Feedback (only you see the notes)</h2>
+                <h2 class="ix-label ix-u-mt-20">Feedback (only you see the notes)</h2>
                 <ul class="ix-list">
                     @foreach ($feedback as $f)
-                        <li style="padding: 10px 14px;"><strong>{{ $f->rating }}/5</strong>@if($f->comment) — {{ $f->comment }}@endif</li>
+                        <li class="ix-u-p-10-14"><strong>{{ $f->rating }}/5</strong>@if($f->comment) — {{ $f->comment }}@endif</li>
                     @endforeach
                 </ul>
             @endif
 
             @if ($seminar->status !== 'cancelled' && ! $seminar->hasEnded())
-                <form method="POST" action="{{ route('seminars.cancel', $seminar) }}" style="margin-top: 20px;" data-confirm="Cancel this seminar? Everyone who registered will be told.">@csrf
+                <form class="ix-u-mt-20" method="POST" action="{{ route('seminars.cancel', $seminar) }}" data-confirm="Cancel this seminar? Everyone who registered will be told.">@csrf
                     <button class="ix-btn ix-btn--danger" type="submit">Cancel this seminar</button>
                 </form>
             @endif
@@ -243,7 +243,7 @@
     @endif
 
     @if (auth()->user()->is_moderator && ! $isHost && $seminar->status !== 'cancelled')
-        <div style="margin-top: 24px;"><span class="ix-label">Moderator: remove this seminar</span>
+        <div class="ix-u-mt-24"><span class="ix-label">Moderator: remove this seminar</span>
             @include('seminars._remove-form', ['seminar' => $seminar, 'idPrefix' => 'show'])
         </div>
     @endif

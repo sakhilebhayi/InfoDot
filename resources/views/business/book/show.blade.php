@@ -13,7 +13,7 @@
         <div>
             <h1 class="ix-h1">Book an appointment</h1>
             <p class="ix-lede">
-                @if ($logo)<img src="{{ route('attachments.show', $logo) }}" alt="" width="32" height="32" style="vertical-align: middle; border-radius: 4px;"> @endif
+                @if ($logo)<img class="ix-u-align-middle ix-u-radius-4" src="{{ route('attachments.show', $logo) }}" alt="" width="32" height="32"> @endif
                 <a href="{{ route('business.show', $team) }}">{{ $team->name }}</a>
             </p>
         </div>
@@ -61,7 +61,7 @@
                     <h2 class="ix-h2">{{ $type->name }}</h2>
                     @if ($type->description)<p class="ix-biz__prose">{!! nl2br(e($type->description)) !!}</p>@endif
                     @include('business.book._facts', ['type' => $type])
-                    @if ($types->count() > 1)<p style="margin-top: 12px;"><a href="{{ route('business.book', $team) }}">Choose a different appointment</a></p>@endif
+                    @if ($types->count() > 1)<p class="ix-u-mt-12"><a href="{{ route('business.book', $team) }}">Choose a different appointment</a></p>@endif
                 </div>
             </section>
 
@@ -72,21 +72,21 @@
                         @if ($prevMonth)<a class="ix-btn ix-btn--sm ix-btn--ghost" href="{{ route('business.book', [$team] + $base + ['month' => $prevMonth->format('Y-m')]) }}">Earlier month</a>@endif
                         @if ($nextMonth)<a class="ix-btn ix-btn--sm ix-btn--ghost" href="{{ route('business.book', [$team] + $base + ['month' => $nextMonth->format('Y-m')]) }}">Later month</a>@endif
                     </p>
-                    <table aria-labelledby="cal-h" style="width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center;">
-                        <thead><tr>@foreach ($dayNames as $n)<th scope="col" style="padding: 6px 2px;">{{ $n }}</th>@endforeach</tr></thead>
+                    <table aria-labelledby="cal-h" class="ix-cal-grid">
+                        <thead><tr>@foreach ($dayNames as $n)<th class="ix-u-p-6-2" scope="col">{{ $n }}</th>@endforeach</tr></thead>
                         <tbody>
                             @foreach ($weeks as $week)
                                 <tr>
                                     @foreach ($week as $cell)
                                         @if ($cell === null)
-                                            <td style="padding: 6px 2px;"></td>
+                                            <td class="ix-u-p-6-2"></td>
                                         @else
                                             @php($chosen = $date && $date->format('Y-m-d') === $cell['date'])
-                                            <td style="padding: 6px 2px; border: 1px solid var(--ix-rule); @if($cell['status'] === 'outside_window') opacity: .5; @endif" @if($chosen) aria-current="date" @endif>
+                                            <td @class(['ix-cal-cell', 'ix-u-faded' => $cell['status'] === 'outside_window']) @if($chosen) aria-current="date" @endif>
                                                 @if ($cell['status'] === 'available')
-                                                    <a href="{{ route('business.book', [$team] + $base + ['date' => $cell['date']]) }}" @if($chosen) style="font-weight: 700;" @endif><b>{{ $cell['day'] }}</b><br><small style="font-size: var(--dot-text-caption-size); text-decoration: underline;">Open</small></a>
+                                                    <a href="{{ route('business.book', [$team] + $base + ['date' => $cell['date']]) }}" @class(['ix-u-w-700' => $chosen])><b>{{ $cell['day'] }}</b><br><small class="ix-u-size-caption ix-u-underline">Open</small></a>
                                                 @else
-                                                    <b>{{ $cell['day'] }}</b><br><small style="font-size: var(--dot-text-caption-size);">{{ $statusText[$cell['status']] }}@if($cell['status'] === 'outside_window')<span class="ix-sr"> not open for booking</span>@endif</small>
+                                                    <b>{{ $cell['day'] }}</b><br><small class="ix-u-size-caption">{{ $statusText[$cell['status']] }}@if($cell['status'] === 'outside_window')<span class="ix-sr"> not open for booking</span>@endif</small>
                                                 @endif
                                             </td>
                                         @endif
@@ -119,7 +119,7 @@
                         @else
                             <p class="ix-hint">Choose a time. You will be asked to sign in, then to check the details before the booking is made.</p>
                             <x-booking-zone :zone="$zone">
-                                <ul class="ix-actions" style="list-style: none; padding: 0;">
+                                <ul class="ix-actions ix-u-list-none ix-u-p-0">
                                     @foreach ($slots as $slot)
                                         <li>
                                             <a class="ix-btn ix-btn--primary" href="{{ $slot['url'] }}" aria-label="Book {{ $slot['local']->format('H:i') }} on {{ $date->format('l j F') }}">
