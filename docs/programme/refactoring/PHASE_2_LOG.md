@@ -344,6 +344,40 @@ The lock, the history record and the message to the platform are unchanged, as a
 - Impeccable detector: no findings.
 - Full suite: 4,240 passed, 4 skipped, 9 incomplete.
 
+## 2j: long views into partials
+
+Six views of 333 to 472 lines are now short pages that include their sections. The homepage waits for PR #528.
+
+| View | Before | After | Partials |
+|---|---|---|---|
+| `business/edit` | 472 | 97 | 12, one per settings section |
+| `business/show` | 461 | 160 | 15: the actions, each public block, each rail card |
+| `business/verification` | 333 | 74 | 8, one per section |
+| `points/index` | 345 | 40 | 9 |
+| `admin/growth` | 336 | 44 | 8, one per tab |
+| `teams/team-member-manager` | 357 | 43 | 9: each block and each dialog |
+
+**The change.**
+- Each section was cut verbatim by a tool into `resources/views/<view>/_<section>.blade.php`, and the page `@include`s it.
+- Blade passes every variable in scope to an included view, so nothing had to be passed by hand.
+- The tool checked that no variable set inside a cut section is used later on the page.
+- `business/show` numbers its sections through a function that changes the page's counter by reference, so the numbering is unchanged.
+- One source-reading test (`FeedbackStatesTest`, which checks that the verification page asks before acting) now reads the view together with its partials.
+
+**How it was proved.**
+- **Page captures:** the capture test was extended to 89 pages and states:
+  - every business editor section, filled and empty;
+  - the public business page as guest, visitor, member and owner, including the demonstration, restricted, members-only and booking states;
+  - every verification stage;
+  - the points page with each service up and down;
+  - every growth tab, empty and with data;
+  - the team pages and dialogs.
+- **Rendered HTML:** 67 pages are byte-identical. The other 22 differ only in the length of runs of whitespace, from the indent before each `@include`. Those 22 were also compared in the browser, element by element, on computed style and box, at 1280 and 375 px in light and dark: 0 differences.
+
+**Checks:**
+- Impeccable detector: two findings, both already in the original file. They are the logo and cover croppers' empty `<img>`, which a script fills in, so they are false alarms.
+- Full suite: 4,239 passed, plus `FeedbackStatesTest` after its fix (8 passed).
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:

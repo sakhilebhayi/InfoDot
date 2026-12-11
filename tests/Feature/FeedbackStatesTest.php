@@ -74,7 +74,9 @@ class FeedbackStatesTest extends TestCase
         $this->assertSame([], $left, 'use data-confirm on the form instead of the native confirm()');
 
         foreach (['business/booking/providers', 'business/booking/types', 'business/verification', 'seminars/_remove-form', 'seminars/show', 'business/appointments/show', 'business/appointments/list', 'my-bookings/index', 'my-bookings/show'] as $view) {
-            $this->assertStringContainsString('data-confirm="', (string) file_get_contents(resource_path("views/$view.blade.php")), $view);
+            // A view split into partials (refactoring 2j) keeps them in a folder of its own name.
+            $source = (string) file_get_contents(resource_path("views/$view.blade.php")).implode('', array_map('file_get_contents', glob(resource_path("views/$view/_*.blade.php")) ?: []));
+            $this->assertStringContainsString('data-confirm="', $source, $view);
         }
     }
 
