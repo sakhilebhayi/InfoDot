@@ -72,6 +72,7 @@ use App\Http\Controllers\PlatformPlansController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
 use App\Http\Controllers\ProcessInsightsController;
+use App\Http\Controllers\ProcessLibraryController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\ProfilePhotoController;
@@ -137,6 +138,8 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // The public pages a crawler may index (R-17 §13). Everything else is behind sign-in.
 // The business directory and business pages (R-33): open to visitors for businesses that chose
 // "anyone"; each page decides who may see it from the business's own setting.
+// The public list of process templates, titles only (owner, 2026-12-11).
+Route::get('/business-processes', ProcessLibraryController::class)->middleware('throttle:120,1,process-library')->name('process-library');
 Route::get('/businesses', [BusinessDirectoryController::class, 'index'])->middleware('throttle:120,1,businesses')->name('businesses.index');
 Route::get('/businesses/featured', [BusinessFeatureController::class, 'rules'])->middleware('throttle:60,1,businesses.featured')->name('businesses.featured');
 // Contact actions on a business page, and passing the page on, are counted for the business's insights (R-33 §9): a count, nothing about the visitor.
@@ -153,7 +156,8 @@ Route::post('/earn/idea-finder', [EarnController::class, 'find'])->middleware('t
 Route::get('/earn/packs', [EarnController::class, 'packs'])->middleware('throttle:120,1,earn.packs')->name('earn.packs');
 Route::get('/earn/packs/{pack:slug}', [EarnController::class, 'pack'])->middleware('throttle:120,1,earn.packs')->name('earn.pack');
 // R-76 P4: Sell what you know, the partner page and a partner's link (works signed out).
-Route::get('/earn/sell-what-you-know', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::get('/earn/sell-a-service', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::permanentRedirect('/earn/sell-what-you-know', '/earn/sell-a-service');
 Route::get('/earn/partners', [PartnerController::class, 'index'])->middleware('throttle:60,1,earn.partners')->name('earn.partners');
 Route::get('/p/{code}', [PartnerController::class, 'link'])->where('code', '[A-Za-z0-9]{4,16}')->middleware('throttle:60,1,earn.partner-link')->name('earn.partner.link');
 // R-76 P5: published business models and the 30-day challenge page (both readable signed out).

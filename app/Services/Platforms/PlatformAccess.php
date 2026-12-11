@@ -108,6 +108,15 @@ class PlatformAccess
         return $key !== 'infodot' && config('ecosystem.platforms.'.$key) !== null && ! Platforms::isInternal($key);
     }
 
+    /**
+     * Owner, 2026-12-11: a platform the catalogue holds as being got ready (development or not launched) is shown as "Getting ready" and is
+     * not opened from InfoDot. The platform's own sign-in through InfoDot is left alone, so nobody already using it is locked out.
+     */
+    public function gettingReady(string $key): bool
+    {
+        return $this->entry($key)?->isNotLaunched() === true;
+    }
+
     public function entry(string $key): ?PlatformCatalogue
     {
         return PlatformCatalogue::where('key', $key)->first();

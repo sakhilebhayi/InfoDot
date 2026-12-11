@@ -88,7 +88,7 @@ class PlatformRefusal
                 "{$platform} is temporarily unavailable",
                 "Nothing is wrong with your account or your company's access. {$platform} is being worked on; try again later.",
             ],
-            AccessDecision::NOT_LAUNCHED => ["{$platform} has not launched yet", "{$platform} is not open to businesses yet. There is nothing to switch on for now."],
+            AccessDecision::NOT_LAUNCHED => ["We are getting {$platform} ready", "{$platform} opens here as soon as it is ready, and there is nothing to switch on until then."],
             AccessDecision::NOT_A_MEMBER => ['You are not in that company', "You can open {$platform} only for a company you belong to. Switch to one of your companies and try again."],
             default => ["Sign in to open {$platform}", 'Sign in with a verified email address, then try again.'],
         };
