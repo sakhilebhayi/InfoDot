@@ -12,8 +12,9 @@ use Illuminate\Support\Collection;
 
 /**
  * Business journey, Phase C5: "Your next steps" on the desk. At most five things, from three real sources only, never a generic tip:
- * approvals waiting for this person (drafts sent for approval, steps asking for sign-off), steps given to this person (overdue first), and
- * the journey's next move (the step up next, or the first process of the current level not yet started).
+ * approvals waiting for this person (drafts sent for approval, steps asking for sign-off, and W5: steps someone else says are blocked),
+ * steps given to this person (overdue first, steps on hold last, with the reason), and the journey's next move (the step up next, or the
+ * first process of the current level not yet started).
  */
 class NextSteps
 {
@@ -55,7 +56,12 @@ class NextSteps
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')->oldest('sign_off_asked_at')->limit(self::LIMIT)->get()
             ->map(fn (ProcessRunStep $s) => ['kind' => 'approval', 'title' => 'Sign off '.$s->title, 'why' => 'Ready for your sign-off in '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position]);
 
-        return $drafts->concat($signOffs);
+        // W5: a blocked step needs someone who can clear the way; the person who said it is blocked already knows.
+        $blocked = ProcessRunStep::whereNull('done_at')->where('hold', ProcessRunStep::BLOCKED)->where(fn ($q) => $q->whereNull('held_by')->orWhere('held_by', '!=', $user->id))
+            ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')->oldest('held_at')->limit(self::LIMIT)->get()
+            ->map(fn (ProcessRunStep $s) => ['kind' => 'blocked', 'title' => 'Unblock '.$s->title, 'why' => 'Blocked: '.$s->hold_reason.' In '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position]);
+
+        return $drafts->concat($signOffs)->concat($blocked);
     }
 
     /** @return Collection<int, array{kind: string, title: string, why: string, url: string}> */
@@ -63,11 +69,13 @@ class NextSteps
     {
         return ProcessRunStep::whereNull('done_at')->where('assignee_id', $user->id)
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')
-            ->orderByRaw('due_on is null')->orderBy('due_on')->orderBy('id')->limit(self::LIMIT)->get()
+            ->orderByRaw('hold is not null')->orderByRaw('due_on is null')->orderBy('due_on')->orderBy('id')->limit(self::LIMIT)->get()
             ->map(fn (ProcessRunStep $s) => [
                 'kind' => 'mine',
                 'title' => $s->title,
-                'why' => ($s->isOverdue() ? 'Overdue since '.$s->due_on->format('j M') : ($s->due_on ? 'Due '.$s->due_on->format('j M') : 'Given to you')).', in '.$s->run->process->name,
+                'why' => ($s->isHeld()
+                    ? ProcessRunStep::HOLDS[$s->hold].': '.rtrim((string) $s->hold_reason, '.')
+                    : ($s->isOverdue() ? 'Overdue since '.$s->due_on->format('j M') : ($s->due_on ? 'Due '.$s->due_on->format('j M') : 'Given to you'))).', in '.$s->run->process->name,
                 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position,
             ]);
     }

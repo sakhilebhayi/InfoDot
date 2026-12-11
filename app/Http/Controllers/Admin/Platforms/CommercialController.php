@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Platforms;
 use App\Http\Controllers\Admin\Platforms\Concerns\ActsAsAdministrator;
 use App\Http\Controllers\Controller;
 use App\Models\PlatformCatalogueEvent;
+use App\Services\Commercial\BillingTestRecipients;
 use App\Services\Commercial\CommercialMode;
 use App\Services\Commercial\CommercialRefused;
 use App\Services\Commercial\CommercialSettings;
@@ -21,10 +22,11 @@ class CommercialController extends Controller
 {
     use ActsAsAdministrator;
 
-    public function show(CommercialMode $mode, CommercialSettings $settings): View
+    public function show(CommercialMode $mode, CommercialSettings $settings, BillingTestRecipients $recipients): View
     {
         return view('admin.platforms.commercial', [
             'settings' => $settings->all(),
+            'testRecipients' => $recipients->all(),
             'savedHere' => $settings->savedHere(),
             'currencies' => CommercialSettings::CURRENCIES,
             'chosen' => $mode->chosen(),
@@ -88,6 +90,27 @@ class CommercialController extends Controller
         }
 
         return $back->with('status', 'Saved. '.count($changed).' '.(count($changed) === 1 ? 'setting' : 'settings').' changed, and the change is in the audit trail.');
+    }
+
+    /** C5: the test addresses that may receive billing messages before InfoDot is live. One per line; an empty box clears the list. */
+    public function updateTestRecipients(Request $request, BillingTestRecipients $recipients): RedirectResponse
+    {
+        $data = $request->validate([
+            'emails' => ['nullable', 'string', 'max:2000'],
+            'reason' => self::REASON,
+        ], self::REASON_MESSAGES);
+
+        $back = redirect()->route('admin.platforms.commercial');
+
+        try {
+            $now = $recipients->change($request->user(), preg_split('/[\s,;]+/', (string) ($data['emails'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) ?: [], $data['reason']);
+        } catch (CommercialRefused $e) {
+            return $back->withInput()->withErrors(['refused' => $e->getMessage()]);
+        }
+
+        return $back->with('status', $now === []
+            ? 'Saved. No address may receive billing messages until InfoDot is live. The change is in the audit trail.'
+            : 'Saved. '.count($now).' test '.(count($now) === 1 ? 'address' : 'addresses').' may receive billing messages until InfoDot is live. The change is in the audit trail.');
     }
 
     /** "98", "98.5" or "98,50" in rand to cents; empty means no price. */
