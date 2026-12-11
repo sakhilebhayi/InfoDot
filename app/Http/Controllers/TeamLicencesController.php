@@ -156,61 +156,85 @@ class TeamLicencesController extends Controller
         $over = fn (int $fewer) => max(0, $this->assignments->licensedCount($team) - ($summary['capacity'] - $fewer));
         $graceDays = app(CommercialSettings::class)->graceDays();
 
-        switch ($action) {
-            case 'release':
-                $p = $person('user');
+        return match ($action) {
+            'release' => $this->releasePlan($team, $person('user')),
+            'assign' => $this->assignPlan($team, $person('user'), $summary),
+            'reassign' => $this->reassignPlan($team, $person('user'), $person('to')),
+            'reduce', 'cancel' => $this->renewalPlan($request, $team, $action, $batch(), $over, $graceDays),
+            default => $this->closePlan($batch()),   // close
+        };
+    }
 
-                return ['person' => $p, 'title' => "Take the licence from {$p->name}?", 'done' => "{$p->name} no longer holds a licence.", 'button' => 'Take the licence back', 'danger' => true, 'terms' => [
-                    "{$p->name} loses access to {$team->name} on InfoDot and on every platform it has switched on, straight away.",
-                    "Their account, their content and their place in {$team->name} stay as they are. Nothing is deleted.",
-                    'The licence becomes free. You can give it to someone else, or back to them, at any time.',
-                ]];
-            case 'assign':
-                $p = $person('user');
+    /** @return array<string, mixed> */
+    private function releasePlan(Team $team, User $p): array
+    {
+        return ['person' => $p, 'title' => "Take the licence from {$p->name}?", 'done' => "{$p->name} no longer holds a licence.", 'button' => 'Take the licence back', 'danger' => true, 'terms' => [
+            "{$p->name} loses access to {$team->name} on InfoDot and on every platform it has switched on, straight away.",
+            "Their account, their content and their place in {$team->name} stay as they are. Nothing is deleted.",
+            'The licence becomes free. You can give it to someone else, or back to them, at any time.',
+        ]];
+    }
 
-                return ['person' => $p, 'title' => "Give {$p->name} a licence?", 'done' => "{$p->name} holds a licence again.", 'button' => 'Give the licence', 'danger' => false, 'terms' => [
-                    "{$p->name} can use {$team->name} on InfoDot and on every platform it has switched on, straight away.",
-                    $summary['available'] > 0 || $this->assignments->licensedCount($team) < $summary['capacity']
-                        ? 'This uses one of the licences you have free. Nothing is charged.'
-                        : 'There is no free licence right now, so this will be refused. Buy another, or take one back from someone first.',
-                ]];
-            case 'reassign':
-                $from = $person('user');
-                $to = $person('to');
-                abort_if($from->is($to), 404);
+    /**
+     * @param  array<string, mixed>  $summary
+     * @return array<string, mixed>
+     */
+    private function assignPlan(Team $team, User $p, array $summary): array
+    {
+        return ['person' => $p, 'title' => "Give {$p->name} a licence?", 'done' => "{$p->name} holds a licence again.", 'button' => 'Give the licence', 'danger' => false, 'terms' => [
+            "{$p->name} can use {$team->name} on InfoDot and on every platform it has switched on, straight away.",
+            $summary['available'] > 0 || $this->assignments->licensedCount($team) < $summary['capacity']
+                ? 'This uses one of the licences you have free. Nothing is charged.'
+                : 'There is no free licence right now, so this will be refused. Buy another, or take one back from someone first.',
+        ]];
+    }
 
-                return ['person' => $from, 'to' => $to, 'title' => "Move a licence from {$from->name} to {$to->name}?", 'done' => "The licence moved from {$from->name} to {$to->name}.", 'button' => 'Move the licence', 'danger' => true, 'terms' => [
-                    "{$from->name} loses access to {$team->name} on InfoDot and every platform it has switched on, straight away.",
-                    "{$to->name} gains that access, straight away.",
-                    'Both happen together or neither does. Nothing is charged and nothing is deleted.',
-                ]];
-            case 'reduce':
-            case 'cancel':
-                $b = $batch();
-                $quantity = $action === 'reduce' ? (int) $request->input('quantity', $request->query('quantity', 0)) : 0;
-                abort_if($action === 'reduce' && ($quantity < 1 || $quantity >= $b->quantity), 404);
-                $fewer = $b->quantity - $quantity;
-                $at = $b->period_end?->timezone(config('app.timezone'))->format('j F Y') ?? 'the end of the paid period';
-                $names = $this->overview->whoWouldLose($team, $over($fewer))->pluck('name')->all();
-                $lapseOn = $b->period_end?->copy()->addDays($graceDays)->timezone(config('app.timezone'))->format('j F Y');
-                $enabled = $this->finance->cancelEnabled();
+    /** @return array<string, mixed> */
+    private function reassignPlan(Team $team, User $from, User $to): array
+    {
+        abort_if($from->is($to), 404);
 
-                return ['batch' => $b, 'quantity' => $quantity, 'title' => $action === 'reduce' ? "Renew {$b->quantity} licences as {$quantity}?" : "Stop these {$b->quantity} licences renewing?", 'done' => $action === 'reduce' ? "From {$at} this purchase renews with {$quantity}." : "These licences stop renewing. They keep working until {$at}.", 'button' => $action === 'reduce' ? 'Reduce at renewal' : 'Stop renewing', 'danger' => true, 'unavailable' => ! $enabled, 'terms' => array_filter([
-                    "Nothing changes today. The {$b->quantity} licences stay in force until {$at}, which is the end of what you have paid for.",
-                    count($names) === 0 ? 'Everyone who holds a licence now is still covered afterwards, so nobody loses access.'
-                        : 'On '.$at.' this leaves '.count($names).' '.(count($names) === 1 ? 'person' : 'people').' without a licence. They keep it for another '.$graceDays." days (until {$lapseOn}) so you can buy more or choose who to take one from. After that, {$this->joinNames($names)} lose".(count($names) === 1 ? 's' : '').' access. You can choose differently before then by taking a licence back from someone yourself.',
-                    'The owner and administrators never lose a licence. Nothing is deleted, and anyone who loses access can have it back by buying a licence.',
-                    $enabled ? null : 'This cannot be done online yet, so nothing will be changed. To stop or reduce a purchase before its renewal, ask us'.(filled(config('licensing.reminders.support_email')) ? ' at '.config('licensing.reminders.support_email') : '').'.',
-                ])];
-            default:   // close
-                $b = $batch();
-                abort_unless($b->status === LicenceBatch::PENDING, 404);
+        return ['person' => $from, 'to' => $to, 'title' => "Move a licence from {$from->name} to {$to->name}?", 'done' => "The licence moved from {$from->name} to {$to->name}.", 'button' => 'Move the licence', 'danger' => true, 'terms' => [
+            "{$from->name} loses access to {$team->name} on InfoDot and every platform it has switched on, straight away.",
+            "{$to->name} gains that access, straight away.",
+            'Both happen together or neither does. Nothing is charged and nothing is deleted.',
+        ]];
+    }
 
-                return ['batch' => $b, 'title' => 'Close this unpaid purchase?', 'done' => 'The unpaid purchase was closed. Nothing was charged.', 'button' => 'Close the purchase', 'danger' => false, 'terms' => [
-                    "This purchase of {$b->quantity} licences was started and has not been paid. It holds no licence and nobody's access changes.",
-                    'If you already paid and the confirmation is only late, do not close it: it activates by itself once the payment service confirms.',
-                ]];
-        }
+    /**
+     * Reduce at renewal, or stop renewing: nothing changes until the paid period ends, and who would then be left without a licence.
+     *
+     * @param  callable(int): int  $over
+     * @return array<string, mixed>
+     */
+    private function renewalPlan(Request $request, Team $team, string $action, LicenceBatch $b, callable $over, int $graceDays): array
+    {
+        $quantity = $action === 'reduce' ? (int) $request->input('quantity', $request->query('quantity', 0)) : 0;
+        abort_if($action === 'reduce' && ($quantity < 1 || $quantity >= $b->quantity), 404);
+        $fewer = $b->quantity - $quantity;
+        $at = $b->period_end?->timezone(config('app.timezone'))->format('j F Y') ?? 'the end of the paid period';
+        $names = $this->overview->whoWouldLose($team, $over($fewer))->pluck('name')->all();
+        $lapseOn = $b->period_end?->copy()->addDays($graceDays)->timezone(config('app.timezone'))->format('j F Y');
+        $enabled = $this->finance->cancelEnabled();
+
+        return ['batch' => $b, 'quantity' => $quantity, 'title' => $action === 'reduce' ? "Renew {$b->quantity} licences as {$quantity}?" : "Stop these {$b->quantity} licences renewing?", 'done' => $action === 'reduce' ? "From {$at} this purchase renews with {$quantity}." : "These licences stop renewing. They keep working until {$at}.", 'button' => $action === 'reduce' ? 'Reduce at renewal' : 'Stop renewing', 'danger' => true, 'unavailable' => ! $enabled, 'terms' => array_filter([
+            "Nothing changes today. The {$b->quantity} licences stay in force until {$at}, which is the end of what you have paid for.",
+            count($names) === 0 ? 'Everyone who holds a licence now is still covered afterwards, so nobody loses access.'
+                : 'On '.$at.' this leaves '.count($names).' '.(count($names) === 1 ? 'person' : 'people').' without a licence. They keep it for another '.$graceDays." days (until {$lapseOn}) so you can buy more or choose who to take one from. After that, {$this->joinNames($names)} lose".(count($names) === 1 ? 's' : '').' access. You can choose differently before then by taking a licence back from someone yourself.',
+            'The owner and administrators never lose a licence. Nothing is deleted, and anyone who loses access can have it back by buying a licence.',
+            $enabled ? null : 'This cannot be done online yet, so nothing will be changed. To stop or reduce a purchase before its renewal, ask us'.(filled(config('licensing.reminders.support_email')) ? ' at '.config('licensing.reminders.support_email') : '').'.',
+        ])];
+    }
+
+    /** @return array<string, mixed> */
+    private function closePlan(LicenceBatch $b): array
+    {
+        abort_unless($b->status === LicenceBatch::PENDING, 404);
+
+        return ['batch' => $b, 'title' => 'Close this unpaid purchase?', 'done' => 'The unpaid purchase was closed. Nothing was charged.', 'button' => 'Close the purchase', 'danger' => false, 'terms' => [
+            "This purchase of {$b->quantity} licences was started and has not been paid. It holds no licence and nobody's access changes.",
+            'If you already paid and the confirmation is only late, do not close it: it activates by itself once the payment service confirms.',
+        ]];
     }
 
     private function joinNames(array $names): string

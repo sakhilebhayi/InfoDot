@@ -10,6 +10,7 @@ use App\Services\Connect\TokenIssuer;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -326,6 +327,15 @@ class StepWork
             return $this->retry($step, 'unreachable');
         }
 
+        return $this->settle($step, $platform, $response);
+    }
+
+    /**
+     * What the platform's answer means for the step: a record made, a refusal (with its reason, a step it cannot read, or no
+     * work route at all), or a try to repeat. A refused token is logged before it is retried.
+     */
+    private function settle(ProcessRunStep $step, string $platform, Response $response): bool
+    {
         if ($response->successful() && is_array($response->json())) {
             $this->apply($step, $platform, $response->json());
 

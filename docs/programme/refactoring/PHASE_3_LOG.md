@@ -118,3 +118,46 @@ Each method gives one part of its work to a named step. Nothing new is added, an
 - Pint: clean.
 
 **Where Phase 3 ends.** No method in `app/` now scores 30 or more; the highest is 29 (`WebsiteExtractor::fromOrganization`). At the start of Phase 2 the highest was 99.
+
+## 3e: the 21 open High-risk files
+
+Every High-risk file not yet signed off was read in full with its tests. Sixteen are fine as they are. Five had one part that was hard to read and is now its own named step, with tests written first.
+
+| File | What changed | Measure before → after |
+|---|---|---|
+| `Models/PlatformEntitlement` | `refusal()`: pending has its own arm; payment required is a three-line match (grace, trial, otherwise) instead of re-testing the status inside a shared arm | the file's highest score stays 19 (the match counts its arms); the gain is reading |
+| `TeamLicencesController` | `plan()` keeps the guard and the shared reads, then hands each page to `releasePlan`, `assignPlan`, `reassignPlan`, `renewalPlan` or `closePlan` | longest method 65 → 26 lines, highest complexity 21 → 13 |
+| `Identity/IdentityProtection` | `signals()` hands the name match to `strongestName()`; each image distance is worked out once | 28 → 17, longest 54 → 40 lines |
+| `Processes/StepWork` | `send()` keeps the checks, claim and call; reading the answer moved to `settle()` unchanged | `send()` 75 → 53 lines |
+| `Seminars/MeetingLinkCheck` | the redirect rule in `reach()` moved to `nextHop()` | 27 → 18 |
+
+No sentence, stored value, order of checks or side effect changed. In `plan()` the reads that happen before the split (summary, grace days) have no side effects, and each page still reads its inputs and refuses in the same order.
+
+**Tests first.** Committed on their own (`2be8a497`) and passing on the unchanged code:
+- `Refactoring/Phase3eRulesTest` (25): every status, source and date an entitlement refuses on; the ordered identity signals with weights and words, ties, trading names, contact domain, image distance, and country only alongside another signal.
+- `Seminars/MeetingLinkRedirectGapsTest` (5): a same-site path is followed over https; a bare path and HTTPS in capitals are not; every refused target gives the same words; two hops.
+- `Processes/StepSendAnswersTest` (7): a step the platform cannot read, no work route (404 and 501), a refused token (logged, retried), no connection and other answers (retried), a starter who left, a business that lost the platform, no trusted address.
+- `Licensing/LicencePlanWordingTest` (7): every sentence on the licence warning pages, singular and plural, nobody losing access, with and without a support address, online, and each 404.
+
+**No change needed (16):** `EnforceOidcRules`, `SeminarRoomWebhookController`, `SeminarsController`, `UpdateUserProfileInformation`, `ForwardKnowledgeEventToPoints`, `DemoInstaller`, `GigPayments`, `VerificationService`, `BrandingImages`, `ResumeAuthorize`, `PlatformContext`, `LiveKit`, `HostDebtLedger`, `FinanceEntitlements`, `LicenceBatchEvents`, `SsoPlatform`. The reason for each is in the register. `LicenceBatchEvents` is long, but its transaction is an ordered list of money-path steps; reading it top to bottom is the check, so it stays whole.
+
+**Reported, not changed** (behaviour, so outside a refactoring; for the owner to decide):
+- `StepWork::sendWaiting`: steps of a platform switched off for process steps stay `sending`; `send()` skips them, so each counts as unreachable, and three at the lowest ids end every round before any other platform's steps are sent. Checked in the code.
+- `VerificationService`: `reconfirm()` protects the identity even when the result is expired, and `suspend()` and reinstating to expired never unprotect, so an expired or suspended business keeps an active protected identity. Checked in the code.
+- `StepWork`: a 2xx whose status is not one the platform reports stays `sending` without a try counted; a 200 with no work cancels the whole group.
+- `TeamLicencesController`: a purchase with no period end reads "(until )".
+- `LicenceBatchEvents`: the partner share runs inside the transaction, so a fault there rolls back a paid activation until Finance retries; `cancelled_at` is set to now, not the event time.
+- `HostDebtLedger`: a malformed stamp is a 500; two first deliveries at once give one a 500 (no duplicate row); a callback without `ticket_ref` clears the stored one, which stops its notice.
+- `GigPayments`: a timeout on release, refund or payout says nothing was moved, when the outcome is unknown (the idempotency keys make a retry safe).
+- `SsoPlatform`: the OAuth client is made before the platform row with no transaction.
+- `UpdateUserProfileInformation`: the photo is stored before the user row is saved.
+- `BrandingImages`: a palette PNG may raise a GD warning when encoded as WebP.
+
+**Coverage gaps listed, not filled:** `SsoPlatform` (67%), `GigPayments` (76%), `BrandingImages` (84%). The untested paths are named in the register.
+
+**Checks:**
+- full suite: 4,484 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Register after 3e:** High risk has no file left at "Not reviewed" or "Improvement identified". Overall, 1,065 not reviewed, 91 improvement identified, 70 tests passed, 18 reviewed with no change, 1 complete.
