@@ -49,9 +49,34 @@ final class BusinessDirectory
         [$words, $location] = $this->parse((string) ($f['q'] ?? ''));
         $location = trim((string) ($f['location'] ?? '')) ?: $location;
 
-        $query = Team::query()->listedFor($viewer)
-            ->with(['profile', 'categories', 'services', 'standing', 'logo']);
+        $query = $this->filtered(Team::query()->listedFor($viewer)->with(['profile', 'categories', 'services', 'standing', 'logo']), $f, $location);
+        if ($words !== []) {
+            $this->matchingAnyWord($query, $words);
+        }
 
+        $sort = $f['sort'] ?? ($words ? 'relevance' : 'newest');
+        $page = max(1, (int) ($f['page'] ?? 1));
+        $options = $this->pageOptions($f);
+
+        // R-72 (P-20): with no words there is nothing to score, so the database sorts and pages, however many businesses are listed.
+        if ($words === []) {
+            return ['results' => $this->unrankedPage($query, $sort, $page, $options), 'reasons' => [], 'words' => $words, 'location' => $location ?: null, 'service_hits' => []];
+        }
+
+        [$results, $reasons, $serviceHits] = $this->rankedPage($query, $words, $sort, $page, $options);
+
+        return ['results' => $results, 'reasons' => $reasons, 'words' => $words, 'location' => $location ?: null, 'service_hits' => $serviceHits];
+    }
+
+    /**
+     * The filters chosen: category, location (where it is, where it works, or a place it lists), region, size, type and verified.
+     *
+     * @param  Builder<Team>  $query
+     * @param  array<string, mixed>  $f
+     * @return Builder<Team>
+     */
+    private function filtered(Builder $query, array $f, ?string $location): Builder
+    {
         if ($f['category'] ?? null) {
             $query->whereHas('categories', fn (Builder $c) => $c->where('slug', $f['category']));
         }
@@ -75,41 +100,72 @@ final class BusinessDirectory
             $query->whereHas('verifications', fn (Builder $v) => $v->where('status', BusinessVerification::VERIFIED)->where('expires_at', '>', now())->whereNotNull('verified_at'));
         }
 
-        if ($words !== []) {
-            $query->where(function (Builder $q) use ($words) {
-                foreach ($words as $w) {
-                    $like = '%'.self::escapeLike($w).'%';
-                    $q->orWhere('name', 'like', $like)
-                        ->orWhereHas('profile', fn (Builder $p) => $p->where(fn ($p) => $p->where('trading_name', 'like', $like)->orWhere('description', 'like', $like)
-                            ->orWhere('industry', 'like', $like)->orWhere('category', 'like', $like)->orWhere('products_services', 'like', $like)))
-                        ->orWhereHas('services', fn (Builder $s) => $s->where('name', 'like', $like)->orWhere('description', 'like', $like))
-                        ->orWhereHas('categories', fn (Builder $c) => $c->where('name', 'like', $like));
-                }
-            });
-        }
+        return $query;
+    }
 
-        $sort = $f['sort'] ?? ($words ? 'relevance' : 'newest');
-        $page = max(1, (int) ($f['page'] ?? 1));
-        $options = [
+    /**
+     * Keep the businesses where any of the words appears in what they published.
+     *
+     * @param  Builder<Team>  $query
+     * @param  list<string>  $words
+     */
+    private function matchingAnyWord(Builder $query, array $words): void
+    {
+        $query->where(function (Builder $q) use ($words) {
+            foreach ($words as $w) {
+                $like = '%'.self::escapeLike($w).'%';
+                $q->orWhere('name', 'like', $like)
+                    ->orWhereHas('profile', fn (Builder $p) => $p->where(fn ($p) => $p->where('trading_name', 'like', $like)->orWhere('description', 'like', $like)
+                        ->orWhere('industry', 'like', $like)->orWhere('category', 'like', $like)->orWhere('products_services', 'like', $like)))
+                    ->orWhereHas('services', fn (Builder $s) => $s->where('name', 'like', $like)->orWhere('description', 'like', $like))
+                    ->orWhereHas('categories', fn (Builder $c) => $c->where('name', 'like', $like));
+            }
+        });
+    }
+
+    /**
+     * The page links carry the filters given, and none that are empty.
+     *
+     * @param  array<string, mixed>  $f
+     * @return array{path: string, query: array<string, mixed>}
+     */
+    private function pageOptions(array $f): array
+    {
+        return [
             'path' => route('businesses.index'),
             'query' => array_filter(['q' => $f['q'] ?? null, 'category' => $f['category'] ?? null, 'location' => $f['location'] ?? null, 'region' => $f['region'] ?? null,
                 'size' => $f['size'] ?? null, 'type' => $f['type'] ?? null, 'verified' => ($f['verified'] ?? false) ? 1 : null, 'sort' => $f['sort'] ?? null, 'view' => $f['view'] ?? null, 'all' => ($f['all'] ?? false) ? 1 : null]),
         ];
+    }
 
-        // R-72 (P-20): with no words there is nothing to score, so the database sorts and pages, however many businesses are listed.
-        if ($words === []) {
-            $sorted = match ($sort) {
-                'name' => $query->orderByRaw('lower(teams.name)')->orderBy('teams.id'),
-                default => $query->orderByDesc('teams.created_at')->orderByDesc('teams.id'),
-            };
-            $total = (clone $sorted)->toBase()->getCountForPagination();
-            $items = $sorted->forPage($page, self::PER_PAGE)->get();
+    /**
+     * @param  Builder<Team>  $query
+     * @param  array{path: string, query: array<string, mixed>}  $options
+     * @return LengthAwarePaginator<int, Team>
+     */
+    private function unrankedPage(Builder $query, string $sort, int $page, array $options): LengthAwarePaginator
+    {
+        $sorted = match ($sort) {
+            'name' => $query->orderByRaw('lower(teams.name)')->orderBy('teams.id'),
+            default => $query->orderByDesc('teams.created_at')->orderByDesc('teams.id'),
+        };
+        $total = (clone $sorted)->toBase()->getCountForPagination();
+        $items = $sorted->forPage($page, self::PER_PAGE)->get();
 
-            return ['results' => new LengthAwarePaginator($items, $total, self::PER_PAGE, $page, $options), 'reasons' => [], 'words' => $words, 'location' => $location ?: null, 'service_hits' => []];
-        }
+        return new LengthAwarePaginator($items, $total, self::PER_PAGE, $page, $options);
+    }
 
-        // With words, the database scores every match and sorts and pages them (R73-P1), so a search costs the same however many businesses match: only
-        // the page shown is loaded, and only for those 24 does PHP work out the reasons. The score is the one `score()` explains in words.
+    /**
+     * With words, the database scores every match and sorts and pages them (R73-P1), so a search costs the same however many businesses match: only
+     * the page shown is loaded, and only for those 24 does PHP work out the reasons. The score is the one `score()` explains in words.
+     *
+     * @param  Builder<Team>  $query
+     * @param  list<string>  $words
+     * @param  array{path: string, query: array<string, mixed>}  $options
+     * @return array{0: LengthAwarePaginator<int, Team>, 1: array<int, list<string>>, 2: array<int, list<int>>}
+     */
+    private function rankedPage(Builder $query, array $words, string $sort, int $page, array $options): array
+    {
         [$scoreSql, $scoreBindings] = $this->scoreSql($words);
         $verifiedSql = 'exists (select 1 from business_verifications bv where bv.team_id = teams.id and bv.status = ? and bv.expires_at > ? and bv.id = '
             .'(select max(bv2.id) from business_verifications bv2 where bv2.team_id = teams.id and bv2.verified_at is not null))';
@@ -140,7 +196,7 @@ final class BusinessDirectory
                 ->pluck('id')->all();
         }
 
-        return ['results' => new LengthAwarePaginator($items, $total, self::PER_PAGE, $page, $options), 'reasons' => $reasons, 'words' => $words, 'location' => $location ?: null, 'service_hits' => $serviceHits];
+        return [new LengthAwarePaginator($items, $total, self::PER_PAGE, $page, $options), $reasons, $serviceHits];
     }
 
     /** What to show before anyone searches: categories with listed businesses, the newest, and services on offer. @return array{categories: Collection<int, BusinessCategory>, newest: Collection<int, Team>, services: Collection<int, object>} */

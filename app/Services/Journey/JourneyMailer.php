@@ -72,80 +72,130 @@ class JourneyMailer
         }
 
         $journey = Journey::for($user);
-        $states = collect($journey['stages'])->pluck('state', 'key')->all();
-        $maxAge = $now->copy()->subDays((int) config('journey_mail.max_age_days'));
-        $verified = $user->email_verified_at;
 
         foreach (config('journey_mail.sequences') as $key => $sequence) {
-            $transactional = (bool) $sequence['transactional'];
-
-            if (! JourneyMailSettings::sequenceEnabled($key)) {
-                continue;
-            }
-
-            if (! $transactional && ($user->journey_emails_off_at !== null || $verified === null)) {
+            if (! $this->mayReceive($user, $key, $sequence)) {
                 continue;
             }
             if (EmailSuppression::covers($user->email)) {
                 return null;
             }
 
-            $anchor = match ($key) {
-                'verify' => $verified === null && $user->created_at >= $maxAge ? $user->created_at : null,
-                'profile' => $verified !== null && $verified >= $maxAge && ! in_array($states['profile'], [Journey::DONE, Journey::SET_ASIDE], true) ? $verified : null,
-                'platforms' => $verified !== null && $verified >= $maxAge && $states['profile'] === Journey::DONE && ! in_array($states['tools'], [Journey::DONE, Journey::SET_ASIDE], true) ? $verified : null,
-                'team' => $verified !== null && $verified >= $maxAge && $states['tools'] === Journey::DONE && ! in_array($states['operations'], [Journey::DONE, Journey::SET_ASIDE], true) ? $verified : null,
-                default => null,
-            };
+            $due = $this->dueIn($key, $sequence, $user, $journey, $now);
 
-            if ($key === 'stalled') {
-                $due = $this->stalled($user, $journey, $now, (int) $sequence['after_idle_days']);
-                if ($due !== null && ! $this->already($user, 'stalled', $due['step'])) {
-                    return $due;
-                }
-
-                continue;
-            }
-
-            if ($key === 'education') {
-                $due = $this->education($user, $now, (int) $sequence['after_days']);
-                if ($due !== null && ! $this->already($user, 'education', $due['step'])) {
-                    return $due;
-                }
-
-                continue;
-            }
-
-            if ($key === 'inactive') {
-                $active = $user->last_active_at;
-                if ($active === null || $verified === null) {
-                    continue;
-                }
-                foreach ($sequence['steps'] as $step => $builtIn) {
-                    $copy = JourneyMailSettings::step('inactive', $step, $builtIn);
-
-                    if ($copy !== null && $active->lte($now->copy()->subDays((int) $copy['after_days'])) && ! $this->already($user, 'inactive', $step)) {
-                        return ['sequence' => 'inactive', 'step' => $step, 'copy' => $copy, 'url' => route('dashboard'), 'extra' => []];
-                    }
-                }
-
-                continue;
-            }
-
-            if ($anchor === null) {
-                continue;
-            }
-
-            foreach ($sequence['steps'] as $step => $builtIn) {
-                $copy = JourneyMailSettings::step($key, $step, $builtIn);
-
-                if ($copy !== null && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
-                    return ['sequence' => $key, 'step' => $step, 'copy' => $copy, 'url' => $this->urlFor($key, $journey), 'extra' => []];
-                }
+            if ($due !== null) {
+                return $due;
             }
         }
 
         return null;
+    }
+
+    /**
+     * Whether this person may get emails of this sequence at all: staff have not switched it off, and guidance goes
+     * only to a confirmed person who has not turned it off (the confirmation reminder is transactional and always may).
+     *
+     * @param  array<string, mixed>  $sequence
+     */
+    private function mayReceive(User $user, string $key, array $sequence): bool
+    {
+        if (! JourneyMailSettings::sequenceEnabled($key)) {
+            return false;
+        }
+
+        return (bool) $sequence['transactional'] || ($user->journey_emails_off_at === null && $user->email_verified_at !== null);
+    }
+
+    /**
+     * The email of this sequence that is due now and not yet sent, if any.
+     *
+     * @param  array<string, mixed>  $sequence
+     * @param  array<string, mixed>  $journey
+     * @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null
+     */
+    private function dueIn(string $key, array $sequence, User $user, array $journey, CarbonInterface $now): ?array
+    {
+        return match ($key) {
+            'stalled' => $this->unsent($user, $this->stalled($user, $journey, $now, (int) $sequence['after_idle_days'])),
+            'education' => $this->unsent($user, $this->education($user, $now, (int) $sequence['after_days'])),
+            'inactive' => $this->inactive($user, $sequence, $now),
+            default => $this->anchored($key, $sequence, $user, $journey, $now),
+        };
+    }
+
+    /**
+     * @param  array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null  $due
+     * @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null
+     */
+    private function unsent(User $user, ?array $due): ?array
+    {
+        return $due !== null && ! $this->already($user, $due['sequence'], $due['step']) ? $due : null;
+    }
+
+    /**
+     * "Gone quiet": the first step whose days of silence have passed and that was not sent yet.
+     *
+     * @param  array<string, mixed>  $sequence
+     * @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null
+     */
+    private function inactive(User $user, array $sequence, CarbonInterface $now): ?array
+    {
+        $active = $user->last_active_at;
+        if ($active === null || $user->email_verified_at === null) {
+            return null;
+        }
+        foreach ($sequence['steps'] as $step => $builtIn) {
+            $copy = JourneyMailSettings::step('inactive', $step, $builtIn);
+
+            if ($copy !== null && $active->lte($now->copy()->subDays((int) $copy['after_days'])) && ! $this->already($user, 'inactive', $step)) {
+                return ['sequence' => 'inactive', 'step' => $step, 'copy' => $copy, 'url' => route('dashboard'), 'extra' => []];
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The fixed-step sequences (verify, profile, platforms, team): each counts its hours from one moment, and only while
+     * the journey is at the stage the sequence is about and that moment is recent enough.
+     *
+     * @param  array<string, mixed>  $sequence
+     * @param  array<string, mixed>  $journey
+     * @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null
+     */
+    private function anchored(string $key, array $sequence, User $user, array $journey, CarbonInterface $now): ?array
+    {
+        $anchor = $this->anchorFor($key, $user, collect($journey['stages'])->pluck('state', 'key')->all(), $now->copy()->subDays((int) config('journey_mail.max_age_days')));
+
+        if ($anchor === null) {
+            return null;
+        }
+
+        foreach ($sequence['steps'] as $step => $builtIn) {
+            $copy = JourneyMailSettings::step($key, $step, $builtIn);
+
+            if ($copy !== null && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
+                return ['sequence' => $key, 'step' => $step, 'copy' => $copy, 'url' => $this->urlFor($key, $journey), 'extra' => []];
+            }
+        }
+
+        return null;
+    }
+
+    /** @param array<string, string> $states the journey's stage states by key */
+    private function anchorFor(string $key, User $user, array $states, CarbonInterface $maxAge): ?CarbonInterface
+    {
+        $verified = $user->email_verified_at;
+        $open = fn (string $stage) => ! in_array($states[$stage], [Journey::DONE, Journey::SET_ASIDE], true);
+        $recent = $verified !== null && $verified >= $maxAge;
+
+        return match ($key) {
+            'verify' => $verified === null && $user->created_at >= $maxAge ? $user->created_at : null,
+            'profile' => $recent && $open('profile') ? $verified : null,
+            'platforms' => $recent && $states['profile'] === Journey::DONE && $open('tools') ? $verified : null,
+            'team' => $recent && $states['tools'] === Journey::DONE && $open('operations') ? $verified : null,
+            default => null,
+        };
     }
 
     /** @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null */
