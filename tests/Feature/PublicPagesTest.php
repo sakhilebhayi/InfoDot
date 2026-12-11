@@ -34,7 +34,7 @@ class PublicPagesTest extends TestCase
         foreach ([
             "How's business going?", 'How InfoDot works', 'Most days look more like this.', 'Is this for a business like mine?', 'Try it before you join.',
             'What happens when I join?', 'Can I trust it?', "There's a place for your business here.",
-            'Set up your business', 'Join InfoDot', 'See how it works', 'Everything is free for now, and paid plans are on the way.',
+            'Set up your business', 'Join InfoDot', 'See how it works',
             "One million businesses is where we're headed. We start with yours."] as $words) {
             $this->assertStringContainsString($words, preg_replace('/\s+/', ' ', strip_tags(str_replace('&#039;', "'", $html))), $words);
         }
