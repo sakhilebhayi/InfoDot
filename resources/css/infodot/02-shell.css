@@ -1,0 +1,218 @@
+/* ---------------------------------------------------------------- shell */
+
+.ix-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Graphite top bar: owner code, area tabs, search, apps, account. No sidebar. */
+
+/* The area band: the area's container colour, its code, and where you are. */
+.ix-band {
+    background: var(--area);
+    color: var(--area-ink);
+    view-transition-name: area-band;
+}
+
+.ix-band__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ix-band__code {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h2-size);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.ix-band__code i {
+    font-style: normal;
+    opacity: 0.6;
+    margin: 0 6px;
+}
+
+.ix-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--dot-text-body-sm-size);
+    opacity: 0.92;
+    overflow: hidden;
+}
+
+.ix-crumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-crumbs .sep {
+    font-size: 16px;
+    opacity: 0.85;
+}
+
+.ix-crumbs .here {
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+/* Home: the gate. The company's code at monumental scale. */
+.ix-gate {
+    background: var(--ix-top);
+    color: var(--ix-top-ink);
+    view-transition-name: area-band;
+}
+
+.ix-gate__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 40px;
+}
+
+.ix-gate__who {
+    min-width: 0;
+    padding: 24px 0 8px;
+}
+
+/* The owner code, stencilled in gold at the far end of the gate: Home's one mark. No stripe beside the name. */
+.ix-gate__code {
+    margin: 0 0 4px;
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: calc(var(--dot-text-display-size) * 2.062);
+    line-height: 0.82;
+    letter-spacing: 0.04em;
+    color: var(--ix-stencil);
+    white-space: nowrap;
+    user-select: all;
+}
+
+.ix-gate__who h1 {
+    margin: 0;
+    font-size: var(--dot-text-h1-size);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.ix-gate__who p {
+    margin: 6px 0 0;
+    color: var(--ix-top-ink-2);
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-scrim {
+    display: none;
+}
+
+.ix-page {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+}
+
+.ix-foot {
+    border-top: 1px solid var(--ix-rule);
+    padding: 16px 24px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    justify-content: space-between;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-foot nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+.ix-foot a:hover {
+    color: var(--ix-text);
+}
+
+@media (max-width: 1199px) {
+    
+
+    
+
+    
+
+    
+
+    
+
+    .ix-band__inner,
+    .ix-gate__inner,
+    .ix-page,
+    .ix-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    
+}
+
+@media (max-width: 767px) {
+    .ix-page {
+        padding-top: 24px;
+        padding-bottom: 48px;
+    }
+
+    .ix-band__inner {
+        flex-wrap: wrap;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(area-band) {
+        animation-duration: var(--ix-dur-slow);
+        animation-timing-function: var(--ix-ease);
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: var(--ix-dur-fast);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ix *,
+    .ix *::before,
+    .ix *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+

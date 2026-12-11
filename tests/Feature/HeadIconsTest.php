@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Symfony\Component\Finder\Finder;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -57,7 +58,7 @@ class HeadIconsTest extends TestCase
     {
         // The manifest is served by a route (see the content-type test below); its content is in resources/.
         $manifest = json_decode((string) $this->get('/site.webmanifest')->assertOk()->getContent(), true, flags: JSON_THROW_ON_ERROR);
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         preg_match('/--ix-top:\s*(#[0-9a-f]{6})/', $css, $top);
         preg_match('/--ix-bg:\s*(#[0-9a-f]{6})/', $css, $ground);
 

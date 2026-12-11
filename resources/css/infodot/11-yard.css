@@ -1,0 +1,1606 @@
+/* ---------------------------------------------------------------- the yard */
+
+/* A reference: OWNER-KIND-SERIAL. Tabular, spaced, never wraps. */
+.ix-ref {
+    display: inline-block;
+    font-family: var(--ix-font);
+    font-weight: 700;
+    font-size: var(--dot-text-caption-size);
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--ix-text-2);
+}
+
+.ix-ref--lg {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h2-size);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--ix-text);
+}
+
+.ix-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: transparent;
+    color: var(--ix-text-2);
+    font: 600 var(--dot-text-caption-size)/1 var(--ix-font);
+    cursor: pointer;
+}
+
+.ix-copy:hover {
+    background: var(--ix-hover);
+    color: var(--ix-text);
+}
+
+.ix-copy .material-symbols-rounded {
+    font-size: 16px;
+}
+
+/* Big stencilled numerals: counts that matter. */
+.ix-stencil-num {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Home: asymmetric area fields, not a grid of identical cards. */
+.ix-home {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+}
+
+.ix-fields {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ix-fieldblock {
+    grid-column: span 7;
+    background: var(--ix-knowledge);
+    color: #fff;
+    border-radius: var(--ix-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ix-fieldblock__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ix-fieldblock__num {
+    font-size: calc(var(--dot-text-display-size) * 1.5);
+}
+
+.ix-fieldblock__lbl {
+    font-size: var(--dot-text-body-size);
+    font-weight: 600;
+    max-width: 22ch;
+    text-align: right;
+    text-wrap: balance;
+}
+
+.ix-fieldblock ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ix-fieldblock li a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ix-fieldblock li a:hover .t {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-fieldblock .ix-ref {
+    color: #fff;
+}
+
+.ix-fieldblock .t {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ix-fieldblock .w {
+    font-size: var(--dot-text-body-sm-size);
+    white-space: nowrap;
+}
+
+.ix-fieldblock__none {
+    margin: 0;
+    font-weight: 600;
+}
+
+.ix-fieldblock__more {
+    align-self: flex-start;
+    font-weight: 700;
+    border-bottom: 2px solid currentColor;
+}
+
+.ix-doors {
+    grid-column: span 5;
+    display: grid;
+    gap: 12px;
+    grid-template-rows: 1fr 1fr;
+}
+
+/* A door opens another platform signed in; its colour is its area's. */
+.ix-door {
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border: 0;
+    border-radius: var(--ix-radius);
+    background: var(--ix-files);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--ix-font);
+    transition: transform var(--ix-dur-fast) var(--ix-ease), filter var(--ix-dur-fast) var(--ix-ease);
+}
+
+.ix-door[data-area='documents'] {
+    background: var(--ix-documents);
+}
+
+.ix-door:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.ix-door:active {
+    transform: none;
+}
+
+.ix-door__label {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: calc(var(--dot-text-display-size) * 0.844);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.ix-door__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-door__go .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.ix-roster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 18px 20px;
+}
+
+.ix-roster a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.ix-roster a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-roster small {
+    display: block;
+    font-weight: 500;
+    font-size: var(--dot-text-caption-size);
+    color: var(--ix-text-3);
+    line-height: 1.2;
+}
+
+@media (max-width: 899px) {
+    .ix-fieldblock,
+    .ix-doors {
+        grid-column: 1 / -1;
+    }
+
+    .ix-doors {
+        grid-template-rows: none;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ix-door__label {
+        font-size: var(--dot-text-h1-size);
+    }
+
+    .ix-fieldblock__num {
+        font-size: calc(var(--dot-text-display-size) * 1.125);
+    }
+}
+
+@media (max-width: 539px) {
+    .ix-doors {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* The stamp: a solved question is stamped, once, with the weight of a real mark. */
+.ix-stamp {
+    display: inline-block;
+    padding: 6px 16px 4px;
+    border: 4px solid var(--ix-ok);
+    border-radius: 4px;
+    color: var(--ix-ok);
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h1-size);
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: rotate(-5deg);
+    opacity: 0.92;
+    user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ix-stamp {
+        animation: ix-stamp var(--ix-dur-slow) var(--ix-ease) both;
+    }
+}
+
+@keyframes ix-stamp {
+    from {
+        opacity: 0;
+        transform: rotate(-5deg) scale(1.9);
+    }
+
+    to {
+        opacity: 0.92;
+        transform: rotate(-5deg) scale(1);
+    }
+}
+
+.ix-itemhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+}
+
+/* The quick-actions list under the search box. */
+
+/* No width cap here: ≥1200px caps it at 640px below, and under 1200px the bar takes the room
+   the row gives it — on a phone it wraps to its own row and fills the whole width. */
+
+/* Sub-navigation inside an area (Knowledge: Questions, Solutions). */
+.ix-subnav {
+    background: var(--ix-panel);
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-subnav__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+}
+
+.ix-subnav a {
+    position: relative;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text-2);
+}
+
+.ix-subnav a:hover {
+    color: var(--ix-text);
+}
+
+.ix-subnav a[aria-current='page'] {
+    color: var(--ix-text);
+}
+
+.ix-subnav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 3px;
+    background: var(--area);
+}
+
+@media (max-width: 1023px) {
+    .ix-subnav__inner {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 639px) {
+    .ix-fieldblock li a {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+    }
+
+    .ix-fieldblock .t {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+}
+
+/* Search: the landing page's pill with the gold round button, prominent in the top bar. */
+
+/* Desktop: search gets the whole centre of the first row; tabs drop to a second row. */
+
+/* Platform logos (light variants) sit directly on the area colour. */
+.ix-logotile {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+}
+
+.ix-logotile img {
+    display: block;
+    height: 36px;
+    width: auto;
+}
+
+.ix-logotile--sq {
+    padding: 0;
+}
+
+.ix-logotile--sq img {
+    height: 72px;
+    width: 72px;
+}
+
+.ix-door__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ix-fieldblock__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+@media (max-width: 639px) {
+    .ix-logotile--sq img {
+        height: 56px;
+        width: 56px;
+    }
+}
+
+/* Dot Apps: the yard map. A full-width bay directory dropped from the top bar. */
+.ix-yardwrap {
+    position: static;
+}
+
+.ix-yardmap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 60;
+    background: #f6f4ee;
+    color: #1b2124;
+    border-bottom: 6px solid var(--ix-stencil);
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+}
+
+.ix-yardmap__in {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 24px 28px;
+}
+
+.ix-yardmap__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #1b2124;
+}
+
+.ix-yardmap__title {
+    margin: 0;
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h2-size);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ix-yardmap__sub {
+    margin: 6px 0 0;
+    font-size: var(--dot-text-body-sm-size);
+    color: #4a555a;
+}
+
+.ix-yardmap__all {
+    display: inline-block;
+    margin-left: 4px;
+    color: #1b2124;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-yardmap__filter {
+    position: relative;
+    display: block;
+    width: min(320px, 100%);
+}
+
+.ix-yardmap__filter .material-symbols-rounded {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #4a555a;
+    pointer-events: none;
+}
+
+.ix-yardmap__filter input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 40px;
+    border: 2px solid #1b2124;
+    border-radius: 2px;
+    background: #fff;
+    color: #1b2124;
+    font: 500 var(--dot-text-body-size) var(--ix-font);
+}
+
+.ix-yardmap__filter input:focus-visible {
+    outline: 3px solid var(--ix-stencil);
+    outline-offset: 0;
+}
+
+.ix-yardmap__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 26px 28px;
+    padding-top: 20px;
+}
+
+.ix-bays {
+    min-width: 0;
+}
+
+.ix-bays__head {
+    display: flex;
+    align-items: stretch;
+    margin: 0 0 10px;
+    font: inherit;
+}
+
+.ix-bays__code {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px 2px;
+    background: var(--tone);
+    color: #fff;
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h3-size);
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+}
+
+.ix-bays__name {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 700;
+    color: #1b2124;
+}
+
+.ix-bays__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 8px;
+}
+
+.ix-bay {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 6px 10px;
+    border: 1px solid rgba(27, 33, 36, 0.22);
+    border-radius: 2px;
+    background: #fff;
+    color: #1b2124;
+    font: 600 var(--dot-text-body-sm-size)/1.25 var(--ix-font);
+    text-align: center;
+    cursor: pointer;
+    transition: outline-color var(--ix-dur-fast) var(--ix-ease), transform var(--ix-dur-fast) var(--ix-ease);
+    outline: 3px solid transparent;
+    outline-offset: -1px;
+}
+
+.ix-bay:hover,
+.ix-bay:focus-visible {
+    outline-color: var(--tone);
+    transform: translateY(-2px);
+}
+
+.ix-bay__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 68px;
+}
+
+.ix-bay__logo img {
+    display: block;
+    max-width: 112px;
+    max-height: 68px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.ix-bay__logo .material-symbols-rounded {
+    font-size: 32px;
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0bc2e;
+    color: #1b2124;
+}
+
+.ix-bay__name {
+    overflow-wrap: anywhere;
+}
+
+.ix-bay.is-soon {
+    background: #eceae3;
+    cursor: default;
+}
+
+.ix-bay.is-soon:hover {
+    outline-color: transparent;
+    transform: none;
+}
+
+.ix-bay.is-soon .ix-bay__logo,
+.ix-bay.is-soon .ix-bay__name {
+    opacity: 0.45;
+    filter: grayscale(1);
+}
+
+.ix-bay__soon {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 1px 5px;
+    background: #1b2124;
+    color: #f6f4ee;
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-caption-size);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+    .ix-yardmap__in {
+        padding: 16px 16px 24px;
+    }
+
+    .ix-yardmap__title {
+        font-size: var(--dot-text-h2-size);
+    }
+
+    .ix-yardmap__groups {
+        grid-template-columns: 1fr;
+    }
+
+    .ix-bays__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ix-bay {
+        transition: none;
+    }
+
+    .ix-bay:hover,
+    .ix-bay:focus-visible {
+        transform: none;
+    }
+}
+
+/* Platforms: the register. An index of areas beside a ledger of rows, one platform per row. */
+.ix-register {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.ix-register__index {
+    position: sticky;
+    top: calc(var(--dot-header-offset, 56px) + 16px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ix-register__index a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ix-rule);
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 600;
+}
+
+.ix-register__index a:hover .ix-register__idxname {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-register__idxn {
+    color: var(--ix-text-3);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--dot-text-caption-size);
+}
+
+.ix-register__body {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+}
+
+.ix-reg {
+    scroll-margin-top: calc(var(--dot-header-offset, 56px) + 16px);
+}
+
+.ix-reg__head {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin: 0;
+    font-size: var(--dot-text-body-size);
+    font-weight: 700;
+    border-bottom: 3px solid var(--tone);
+}
+
+.ix-reg__head > span:last-child {
+    display: inline-flex;
+    align-items: center;
+}
+
+.ix-reg__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* The logo plate: the platform's own artwork on its light ground, in both themes. The artwork is never altered. */
+.ix-regrow__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    padding: 6px;
+    background: #f6f4ee;
+    border: 1px solid var(--ix-rule);
+}
+
+.ix-regrow__logo img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ix-regrow__logo .material-symbols-rounded {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0bc2e;
+    color: #1b2124;
+    font-size: 24px;
+}
+
+/* Platforms, the catalogue (R-50): one platform per ledger row. What it is, the company's state in words, one action. */
+.ix-catrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px 136px;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-catrow__what {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    color: var(--ix-text);
+}
+
+.ix-catrow__name {
+    min-width: 0;
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-catrow__what:hover .ix-catrow__name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.ix-catrow__name small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ix-text-2);
+    font-weight: 400;
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+
+.ix-catrow__what:hover .ix-catrow__name small {
+    text-decoration: none;
+    display: block;
+}
+
+.ix-catrow__state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* A state can be a whole phrase ("Free while pricing is being finalised"): the chip wraps instead of being cut. */
+.ix-catrow__state .ix-chip,
+.ix-plat__state .ix-chip {
+    height: auto;
+    min-height: 22px;
+    padding: 3px 9px;
+    border-radius: 11px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.ix-catrow__state .ix-chip::before,
+.ix-plat__state .ix-chip::before {
+    flex-shrink: 0;
+}
+
+.ix-catrow__state small {
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+    font-variant-numeric: tabular-nums;
+}
+
+.ix-catrow__act {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ix-catrow__act .ix-btn {
+    min-width: 104px;
+    white-space: nowrap;
+}
+
+/* Search and the two filters, in one line above the ledger. */
+.ix-cat__tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 248px 248px;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.ix-cat__tools label {
+    display: block;
+    min-width: 0;
+}
+
+.ix-cat__search {
+    position: relative;
+}
+
+.ix-cat__search .material-symbols-rounded {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--ix-text-3);
+    pointer-events: none;
+}
+
+.ix-cat__search .ix-input, .ix-cat__search .ix-select {
+    padding-left: 38px;
+}
+
+.ix-cat__tools .ix-select {
+    height: 36px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.ix-cat__count {
+    margin: 0 0 16px;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-cat__clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ix-text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+/* A personal workspace: one line that says why the rest is closed, and the way out. */
+.ix-cat__personal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+    padding: 14px 0;
+    border-top: 3px solid var(--ix-platforms);
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-cat__personal p {
+    flex: 1 1 420px;
+    max-width: 72ch;
+    margin: 0;
+    text-wrap: pretty;
+}
+
+/* Suggestions: a short ledger under a mustard rule. Each row is the platform, the reason in a sentence, and two ways to answer. */
+.ix-cat__suggest {
+    margin-bottom: 28px;
+    border-top: 3px solid var(--ix-platforms);
+}
+
+.ix-cat__suggest h2 {
+    margin: 0;
+    padding: 10px 0 8px;
+    font-size: var(--dot-text-body-size);
+    font-weight: 700;
+}
+
+.ix-cat__suggest ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ix-rule);
+}
+
+.ix-cat__suggest li {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-cat__suggest .ix-regrow__logo {
+    height: 48px;
+}
+
+.ix-cat__suggest p {
+    margin: 0;
+    min-width: 0;
+}
+
+.ix-cat__suggest p a {
+    display: block;
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-cat__suggest p a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-cat__suggest p span {
+    display: block;
+    max-width: 78ch;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    text-wrap: pretty;
+}
+
+@media (max-width: 899px) {
+    .ix-register {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .ix-register__index {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 14px;
+        padding-bottom: 4px;
+    }
+
+    .ix-register__index a {
+        position: relative;
+        flex-shrink: 0;
+        border-bottom: 0;
+        grid-template-columns: auto;
+    }
+
+    /* The plate alone is shown; the section's name stays in the link for a screen reader. */
+    .ix-register__idxname {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .ix-register__idxn {
+        display: none;
+    }
+
+    .ix-cat__tools {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .ix-cat__search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 719px) {
+    .ix-catrow {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 12px;
+        padding: 14px 0;
+    }
+
+    .ix-catrow__what {
+        grid-column: 1 / -1;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+    }
+
+    .ix-cat__suggest li {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .ix-cat__suggest li .ix-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 479px) {
+    .ix-cat__tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* One platform (R-50): the logo and name beside the company's state, then a ledger of what it is and who may open it. */
+.ix-plat__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    gap: 28px 48px;
+    align-items: start;
+    margin-bottom: 36px;
+}
+
+.ix-plat__id {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.ix-plat__logo {
+    height: 120px;
+    padding: 12px;
+}
+
+.ix-plat__id .ix-h1 {
+    font-size: var(--dot-text-h1-size);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.ix-plat__id .ix-lede {
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.5;
+}
+
+.ix-plat__state {
+    padding-top: 14px;
+    border-top: 3px solid var(--ix-platforms);
+}
+
+.ix-plat__state p {
+    margin: 0 0 10px;
+}
+
+.ix-plat__for {
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-plat__why {
+    max-width: 52ch;
+    color: var(--ix-text-2);
+    text-wrap: pretty;
+}
+
+.ix-plat__state .ix-actions {
+    margin-top: 16px;
+}
+
+.ix-plat__body > div > :last-child,
+.ix-plat__body .ix-form {
+    margin-bottom: 0;
+}
+
+.ix-plat__links a,
+.ix-plat__body .ix-hint a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.ix-plat__body > ul:not(.ix-plat__plans) {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.ix-plat__body > ul:not(.ix-plat__plans) li {
+    margin-bottom: 4px;
+}
+
+.ix-plat__body .ix-actions .ix-btn {
+    width: auto;
+}
+
+.ix-plat--confirm .ix-lede {
+    max-width: none;
+}
+
+.ix-plat__plans {
+    padding: 0;
+    list-style: none;
+}
+
+.ix-plat__plans li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ix-rule);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The checked option is marked by its border alone here, never by a stripe down one side. */
+.ix-plat .ix-choice__opt:has(input:checked) {
+    box-shadow: none;
+    border-color: var(--ix-text);
+}
+
+.ix-plat .ix-choice,
+.ix-plat__roster {
+    margin-bottom: 0;
+}
+
+.ix-plat .ix-choice__opt strong {
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-plat__roster {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.ix-plat__roster legend {
+    padding: 0;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-plat__roster ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 0 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-plat__roster li {
+    margin: 0;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-plat__roster small {
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-plat__body .ix-table td,
+.ix-plat__body .ix-table th {
+    font-size: var(--dot-text-body-sm-size);
+}
+
+/* The confirmation page: the question, then what will happen as a ruled list, then the two buttons. */
+.ix-plat--confirm {
+    max-width: 760px;
+}
+
+.ix-plat__terms {
+    margin: 24px 0 28px;
+    padding: 0;
+    list-style: none;
+    border-top: 3px solid var(--ix-platforms);
+}
+
+.ix-plat__terms li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ix-rule);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+/* Connected platforms: one ruled row per pair, the same rule and rhythm as the confirmation list. */
+.ix-plat--connected {
+    max-width: 920px;
+}
+
+.ix-conn {
+    margin: 24px 0 20px;
+    padding: 0;
+    list-style: none;
+    border-top: 3px solid var(--ix-platforms);
+}
+
+.ix-conn__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) 9.5rem;
+    gap: 8px 24px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-conn__pair {
+    margin: 0 0 4px;
+    font-size: var(--dot-text-body-lg-size);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ix-conn__with {
+    font-weight: 400;
+    color: var(--ix-text-2);
+}
+
+.ix-conn__shares,
+.ix-conn__when {
+    margin: 0;
+    font-size: var(--dot-text-body-size);
+    line-height: 1.5;
+    color: var(--ix-text-2);
+    text-wrap: pretty;
+}
+
+.ix-conn__when .ix-state {
+    margin-right: 6px;
+}
+
+.ix-conn__row[data-state="stopped"] .ix-conn__pair {
+    color: var(--ix-text-2);
+}
+
+.ix-conn__act {
+    justify-self: end;
+}
+
+.ix-conn__act .ix-btn {
+    width: auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+    .ix-plat__head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ix-conn__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ix-conn__act {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 559px) {
+    .ix-plat__id {
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+    }
+
+    .ix-plat__logo {
+        height: 76px;
+        padding: 8px;
+    }
+}
+
+/* People: a headcount slab beside the roster. */
+.ix-crew {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.ix-crew__count {
+    padding: 22px 22px 18px;
+    background: var(--ix-people);
+    color: #fff;
+}
+
+.ix-crew__count .ix-stencil-num {
+    display: block;
+    font-size: calc(var(--dot-text-display-size) * 1.5);
+    line-height: 0.9;
+}
+
+.ix-crew__count p {
+    margin: 8px 0 14px;
+    font-weight: 600;
+}
+
+.ix-crew__count ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ix-crew__count li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-crew__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 3px solid var(--ix-people);
+}
+
+.ix-crewrow {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-crewrow__av {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ix-sunken);
+    border: 1px solid var(--ix-rule-strong);
+    font-weight: 700;
+    font-size: var(--dot-text-body-lg-size);
+}
+
+.ix-crewrow__who {
+    min-width: 0;
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-crewrow__who a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-crewrow__who small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ix-text-3);
+    font-weight: 500;
+    font-size: var(--dot-text-body-sm-size);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ix-crewrow__you {
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--ix-rule-strong);
+    font-size: var(--dot-text-caption-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.ix-crewrow__role {
+    padding: 3px 10px 2px;
+    border: 1px solid var(--ix-rule-strong);
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ix-crewrow__role.is-owner {
+    background: var(--ix-stencil);
+    border-color: var(--ix-stencil);
+    color: #1b2124;
+}
+
+.ix-crewrow.is-pending {
+    opacity: 0.8;
+}
+
+.ix-crew__sub {
+    margin: 28px 0 8px;
+    font-size: var(--dot-text-body-size);
+    font-weight: 700;
+}
+
+@media (max-width: 899px) {
+    .ix-crew {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ix-crew__count .ix-stencil-num {
+        font-size: calc(var(--dot-text-display-size) * 1.125);
+    }
+}
+
+/* Settings: a numbered index beside the sections. */
+.ix-settings {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.ix-settings__index {
+    position: sticky;
+    top: calc(var(--dot-header-offset, 56px) + 16px);
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--ix-people);
+}
+
+.ix-settings__index a {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ix-rule);
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 600;
+}
+
+.ix-settings__index a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-settings__no {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+    color: var(--ix-text-3);
+}
+
+.ix-settings__body {
+    max-width: 860px;
+    min-width: 0;
+}
+
+.ix-settings__sec {
+    scroll-margin-top: calc(var(--dot-header-offset, 56px) + 16px);
+}
+
+@media (max-width: 899px) {
+    .ix-settings {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .ix-settings__index {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        border-top: 0;
+    }
+
+    .ix-settings__index a {
+        border-bottom: 0;
+        padding: 6px 0;
+    }
+}
+
+/* Analytics: a graphite scoreboard and stencil tallies. */
+.ixa .ix-state-bar {
+    background: var(--ix-analytics);
+    color: #fff;
+    border: 0;
+    padding: 22px 24px;
+    gap: 16px 40px;
+}
+
+.ixa .ix-state-bar .ix-readout__label {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 600;
+}
+
+.ixa .ix-state-bar .ix-readout .ix-fig {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: calc(var(--dot-text-display-size) * 1.0);
+    line-height: 0.95;
+    color: var(--ix-stencil);
+}
+
+.ixa .ixa-verdict b {
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.2;
+}
+
+.ixa .ixa-verdict span {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ixa .ix-state-bar .ix-lamp {
+    width: 14px;
+    height: 14px;
+    background: var(--ix-stencil);
+}
+
+.ixa .ix-state-bar .ix-lamp--ok {
+    background: #5fb386;
+}
+
+.ixa .ix-stat .ix-fig {
+    font-family: var(--ix-stencil-font);
+    font-weight: 700;
+    font-size: calc(var(--dot-text-display-size) * 0.75);
+    line-height: 0.95;
+}
+
+.ixa .ix-panel__head {
+    border-top: 3px solid var(--ix-analytics);
+}
+
+/* Inside the settings layout every section reads title-over-form, not in its own second column. */
+.ix-settings .ix-settings__sec .md\:grid {
+    display: block;
+}
+
+.ix-settings .ix-settings__sec .md\:col-span-2 {
+    margin-top: 14px;
+}
+
+.ix-settings .ix-settings__sec:first-child > div > div:first-child {
+    padding-top: 16px;
+    border-top: 3px solid var(--ix-people);
+}
+
+/* White on mustard fails contrast (2.8:1 light, 2.3:1 dark); mustard plates carry ink instead. */
+[data-tone='platforms'] .ix-bays__code {
+    color: #1b2124;
+}
+
+/* Search suggestions */
+

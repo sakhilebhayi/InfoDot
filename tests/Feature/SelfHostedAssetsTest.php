@@ -8,6 +8,7 @@ use App\Support\OptionalVite;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Symfony\Component\Finder\Finder;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -150,7 +151,7 @@ class SelfHostedAssetsTest extends TestCase
         }
 
         // The product's own tokens are the shared stack, not a face of their own.
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         $this->assertStringContainsString('--ix-font: var(--dot-font-sans);', $css);
         $this->assertStringContainsString('--ix-stencil-font: var(--dot-font-sans);', $css);
         foreach (['Archivo', 'Big Shoulders', 'Inter', 'Manrope', 'font-weight: 650'] as $gone) {

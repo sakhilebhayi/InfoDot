@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Seminars\SeminarService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -33,7 +34,7 @@ class SeminarPageLayoutTest extends TestCase
         $this->assertLessThan($report, $place, 'the registration panel comes first');
         $this->assertSame(2, substr_count($html, '<details class="ix-disclose"'), 'report the seminar, and report someone in it');
 
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         $this->assertMatchesRegularExpression('/@media \(pointer: coarse\), \(max-width: 768px\)\s*\{\s*\.ix-disclose > summary\s*\{\s*padding: 12px 0;/', $css);
     }
 }

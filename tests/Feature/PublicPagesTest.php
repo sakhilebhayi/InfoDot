@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** The pages a visitor can open: what InfoDot is today, said plainly, and a contact form that never accepts a message it cannot deliver. */
@@ -87,7 +88,7 @@ class PublicPagesTest extends TestCase
         // R-80: landing.js hides the hero's parts to bring them in. If that motion is late or stalls, the stylesheet's failsafe must show
         // every one of them, or the first screen stays empty (it did, in a throttled tab, until this rule).
         $timeline = (string) file_get_contents(resource_path('js/landing.js'));
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['.hq__slide.is-on > *', '.hq__what', '.hq__actions', '.hq__photo.is-on'] as $part) {
             $this->assertStringContainsString($part, $timeline, "the opening no longer animates {$part}");

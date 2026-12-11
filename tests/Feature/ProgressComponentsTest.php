@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ViewErrorBag;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 5: progress is only ever drawn from a real figure, and every indicator tells assistive technology what it shows. */
@@ -138,7 +139,7 @@ class ProgressComponentsTest extends TestCase
 
     public function test_the_stylesheet_styles_each_variant_and_the_unstyled_native_progress_is_gone_from_reports(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['.ix-prog__track', '.ix-prog__fill', '.ix-ring__fill', '.ix-steps li.is-done', '.ix-steps--line', '@starting-style'] as $needle) {
             $this->assertStringContainsString($needle, $css, $needle);

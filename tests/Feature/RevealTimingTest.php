@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -54,7 +55,7 @@ class RevealTimingTest extends TestCase
 
     public function test_the_stylesheet_does_not_hide_scroll_content(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['[data-reveal]', '[data-pg-reveal]', '.pg-prose > h2'] as $selector) {
             preg_match_all('/([^{}]*)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);

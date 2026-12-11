@@ -378,6 +378,31 @@ Six views of 333 to 472 lines are now short pages that include their sections. T
 - Impeccable detector: two findings, both already in the original file. They are the logo and cover croppers' empty `<img>`, which a script fills in, so they are false alarms.
 - Full suite: 4,239 passed, plus `FeedbackStatesTest` after its fix (8 passed).
 
+## 2k: the design system stylesheet by section
+
+`resources/css/infodot.css` (15,067 lines) is now 43 files in `resources/css/infodot/`, and `infodot.css` only imports them in order.
+
+**How it was cut.**
+- The file was cut only where it already starts a section: its own heading comments, such as the `----- base` markers and the R-numbered delivery headings. The cuts are always outside every block, so no rule or `@media` block is split.
+- The rule order is exactly as before, so the cascade cannot change. That is why the files follow the order of the sections (tokens, base, shell, controls, then each delivery round) rather than being regrouped by area. Regrouping by area would move rules past each other and would need a browser comparison of its own, so it is not part of this step.
+- The cut is made by `docs/programme/refactoring/tools/split_infodot_css.py`. It finds each heading by its text, not its line number, so it can be run again on a newer `infodot.css`.
+
+| Files | Lines |
+|---|---|
+| Largest: `13-detail-pages.css` | 2,327 |
+| Then `11-yard.css` | 1,606 |
+| Smallest: `38-r78-journey-home.css` | 18 |
+
+**How it was proved.**
+- The 43 parts joined in order equal the original file byte for byte; the script checks this every time it runs.
+- The built stylesheet is byte-identical: the same asset name and hash, `app-LOjX0eqE.css`, before and after.
+
+**Tests.** About 20 tests read the stylesheet as text to check that a rule is there. They now read it through `tests/Support/InfodotCss.php`, which joins the imported parts in order: the same text as before.
+
+**Checks:** full suite 4,240 passed; PHPStan clean.
+
+**Conflicts.** One open PR, #436 (the gig page redesign, not queued), changes `infodot.css`. After 2k merges it will need its change moved into the matching file.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:

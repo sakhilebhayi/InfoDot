@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -65,7 +66,7 @@ class PublicDesignR57Test extends TestCase
 
     public function test_motion_for_these_pages_only_hides_things_while_the_motion_flag_is_set(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         preg_match_all('/([^{}]*\[data-pg-(?:in|reveal)\][^{}]*)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
         $this->assertNotEmpty($rules);
         foreach ($rules as [, $selector, $body]) {
