@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 class HomepageEventController extends Controller
 {
     /** The parts of the story, in page order. Reaching each one is an event of its own. */
-    public const SECTIONS = ['dream', 'day', 'turn', 'solve', 'ecosystem', 'who', 'steps', 'trust', 'close'];
+    public const SECTIONS = ['how', 'day', 'try', 'who', 'steps', 'trust', 'close'];
 
     private const BOTS = '/bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|python|headless|lighthouse/i';
 
@@ -23,7 +23,7 @@ class HomepageEventController extends Controller
     public static function events(): array
     {
         return [
-            ...array_map(fn (int $question): string => 'hero_cta_q'.$question, range(1, 17)),
+            ...array_map(fn (int $question): string => 'hero_cta_q'.$question, range(1, 6)),
             'hero_explore',
             ...array_map(fn (string $section): string => 'reach_'.$section, self::SECTIONS),
             'close_cta',

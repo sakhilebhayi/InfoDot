@@ -29,6 +29,9 @@ use Illuminate\Validation\ValidationException;
  */
 class ProcessService
 {
+    /** A step with no hold (W5): what finishing a step, or taking it off hold, writes. */
+    private const NO_HOLD = ['hold' => null, 'hold_reason' => null, 'held_by' => null, 'held_at' => null];
+
     public function __construct(private ProcessAccess $access, private InAppNotices $notices, private StepWork $work, private StepNotices $reminders, private ProcessDocuments $documents) {}
 
     /**
@@ -353,8 +356,8 @@ class ProcessService
                 // An approval stays in InfoDot: only the owner or an administrator may give it.
                 $platform = isset($s['tool']) && ! $s['approval'] && isset($offered[$s['tool']]) ? $s['tool'] : null;
 
-                // Onboarding and offboarding are about one person: the step must be given to them.
-                if ($platform !== null && isset($s['tool_kind']) && $assignee === null) {
+                // Onboarding and offboarding are about one person: the step must be given to them. A document need not be.
+                if ($platform !== null && isset($s['tool_kind']) && StepWork::needsPerson($s['tool_kind']) && $assignee === null) {
                     throw ValidationException::withMessages(["assignees.$i" => 'Choose '.StepWork::who($s['tool_kind']).': this step starts '.StepWork::record($s['tool_kind']).' in '.$this->work->label($platform).'.']);
                 }
 
@@ -427,7 +430,8 @@ class ProcessService
             }
 
             $changes = ['done_by' => $user?->id, 'done_at' => now(), 'note' => $note !== null && trim($note) !== '' ? Str::limit(trim($note), 500, '') : null,
-                'outcome' => $via === null ? ProcessRunStep::DONE : ProcessRunStep::VERIFIED, 'sign_off_asked_by' => null, 'sign_off_asked_at' => null];
+                'outcome' => $via === null ? ProcessRunStep::DONE : ProcessRunStep::VERIFIED, 'sign_off_asked_by' => null, 'sign_off_asked_at' => null,
+                ...self::NO_HOLD];
 
             // Ticked here before its platform took it: the record is no longer wanted.
             if ($via === null && $step->platform_status === StepWork::SENDING) {
@@ -461,7 +465,7 @@ class ProcessService
             }
 
             $changes = ['done_by' => $user->id, 'done_at' => now(), 'note' => Str::limit(trim($reason), 500, ''), 'outcome' => ProcessRunStep::NOT_APPLICABLE,
-                'sign_off_asked_by' => null, 'sign_off_asked_at' => null];
+                'sign_off_asked_by' => null, 'sign_off_asked_at' => null, ...self::NO_HOLD];
 
             if ($step->platform_status === StepWork::SENDING) {
                 $changes['platform_status'] = StepWork::SKIPPED;
@@ -497,6 +501,45 @@ class ProcessService
                     $this->notices->record(UserNotice::PROCESS_SIGN_OFF_WANTED, $member, 'process', $run->process_id, "so:{$step->id}:{$member->id}", $user);
                 }
             }
+        });
+    }
+
+    /**
+     * W5: an unfinished step is waiting for information or blocked, with the reason. It stays unfinished; saying it again replaces the
+     * reason. A step live on a Dot platform can be held too: the hold is about the work, wherever it is done.
+     */
+    public function hold(ProcessRunStep $step, User $user, string $hold, string $reason): void
+    {
+        if (! isset(ProcessRunStep::HOLDS[$hold])) {
+            throw ValidationException::withMessages(['hold' => 'Choose waiting for information or blocked.']);
+        }
+
+        DB::transaction(function () use ($step, $user, $hold, $reason) {
+            $run = ProcessRun::whereKey($step->run_id)->lockForUpdate()->firstOrFail();
+            $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->firstOrFail();
+
+            if (! $run->isOpen() || $step->isDone()) {
+                return;
+            }
+
+            $step->update(['hold' => $hold, 'hold_reason' => Str::limit(trim($reason), 500, ''), 'held_by' => $user->id, 'held_at' => now()]);
+            BusinessProcessEvent::record($run->process, $user, $hold === ProcessRunStep::BLOCKED ? 'step_blocked' : 'step_waiting', ['step' => $step->position, 'reason' => Str::limit(trim($reason), 500, '')], $run);
+        });
+    }
+
+    /** W5: the information arrived or the block is gone; the step is back to where it was. */
+    public function release(ProcessRunStep $step, User $user): void
+    {
+        DB::transaction(function () use ($step, $user) {
+            $run = ProcessRun::whereKey($step->run_id)->lockForUpdate()->firstOrFail();
+            $step = ProcessRunStep::whereKey($step->id)->lockForUpdate()->firstOrFail();
+
+            if (! $run->isOpen() || ! $step->isHeld()) {
+                return;
+            }
+
+            $step->update(self::NO_HOLD);
+            BusinessProcessEvent::record($run->process, $user, 'step_released', ['step' => $step->position], $run);
         });
     }
 

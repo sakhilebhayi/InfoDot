@@ -43,7 +43,7 @@ class CompanyCatalogue
         'subscription_expired' => 'Subscription expired',
         'suspended' => 'Suspended',
         'temporarily_unavailable' => 'Temporarily unavailable',
-        'not_launched' => 'Not launched yet',
+        'not_launched' => 'Getting ready',
         'managed_in_platform' => 'Managed in the platform',
         'company_required' => 'Company required',
     ];
@@ -135,6 +135,12 @@ class CompanyCatalogue
         $reachable = EcosystemHandoff::endpointFor(config('ecosystem.platforms.'.$key)) !== null;
         $open = $decision->allowed && $reachable;
 
+        // Owner, 2026-12-11: a platform being got ready is shown as such and offers nothing to open, whatever the company holds.
+        if ($this->access->gettingReady($key)) {
+            $state = 'not_launched';
+            $open = false;
+        }
+
         // The registry's own switch: a platform that cannot be reached is shown as unavailable, whatever the company holds.
         if (! $reachable && $state !== 'not_launched') {
             $state = 'temporarily_unavailable';
@@ -204,7 +210,7 @@ class CompanyCatalogue
             'subscription_expired' => $owns ? "{$company}'s access to {$name} has ended. Nothing was deleted. Renewing is done in Dot.Finance." : "{$company}'s access to {$name} has ended. Nothing was deleted. {$ask} to renew it.",
             'suspended' => "An InfoDot administrator has paused {$company}'s use of {$name}. Nothing was deleted. Contact support to find out why.",
             'temporarily_unavailable' => "{$name} is being worked on. Nothing is wrong with your account or your company's access.",
-            'not_launched' => "{$name} is not open to businesses yet. There is nothing to switch on for now.",
+            'not_launched' => "We are getting {$name} ready. It opens here as soon as it is ready, and there is nothing to switch on until then.",
             'managed_in_platform' => "{$name} has its own sign-in. Accounts and access are managed in {$name} itself, not in InfoDot.",
             'company_required' => "{$name} is for companies. A personal workspace has the free core only.",
             default => '',
