@@ -30,15 +30,15 @@
         <div class="ix-settings__body">
             <section id="directory" class="ix-settings__sec">
                 <h2>Directory listing</h2>
-                <p class="ix-hint">Who can find {{ $team->name }} in <a href="{{ route('businesses.index') }}">Businesses</a> and open its page. People in your company always can.</p>
+                <p class="ix-hint">Who can find {{ $team->name }} in the <a href="{{ route('businesses.index') }}">Business Network</a> and open its page. People in your company always can.</p>
                 @php
                     $listing = $team->listing();
                 @endphp
                 @if ($listing['listed'])
-                    <p class="ix-alert" role="note"><b>Listed.</b> {{ $listing['audience'] === \App\Models\TeamProfile::PUBLIC ? 'Anyone can find '.$team->name.' in Businesses, signed in or not.' : 'People signed in to InfoDot can find '.$team->name.' in Businesses.' }}</p>
+                    <p class="ix-alert" role="note"><b>Listed.</b> {{ $listing['audience'] === \App\Models\TeamProfile::PUBLIC ? 'Anyone can find '.$team->name.' in the Business Network, signed in or not.' : 'People signed in to InfoDot can find '.$team->name.' in the Business Network.' }}</p>
                 @else
                     <div class="ix-alert" role="note">
-                        <p><b>Not listed yet.</b> To put {{ $team->name }} in Businesses:</p>
+                        <p><b>Not listed yet.</b> To put {{ $team->name }} in the Business Network:</p>
                         <ul class="list-disc pl-5">
                             @if (in_array('visibility', $listing['missing'], true))<li>Choose Anyone or InfoDot users below. At the moment only people in your company can see it.</li>@endif
                             @if (in_array('description', $listing['missing'], true))<li>Say what the business does, in the box below.</li>@endif
@@ -307,9 +307,9 @@
                     <ul class="ix-svclist">
                         @foreach ($locations as $loc)
                             <li>
-                                <div><b>{{ $loc->label }}</b><p class="ix-hint">{{ collect([$loc->address, $loc->city, $loc->province, $loc->postal_code])->filter()->implode(', ') }} — {{ $loc->show_address ? 'address shown' : 'town and province only' }}</p></div>
+                                <div><b>{{ $loc->label }}</b><p class="ix-hint">{{ collect([$loc->address, $loc->city, $loc->province, $loc->postal_code])->filter()->implode(', ') }}. {{ $loc->show_address ? 'Address shown.' : 'Town and province only.' }}</p></div>
                                 <div class="ix-svclist__tools">
-                                    <details class="ix-itemedit">
+                                    <details class="ix-itemedit" @if(old('location_form') === (string) $loc->id) open @endif>
                                         <summary class="ix-btn ix-btn--ghost ix-btn--sm">Edit</summary>
                                         <form method="post" action="{{ route('business.locations.update', [$team, $loc]) }}" class="ix-form">
                                             @csrf

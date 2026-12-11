@@ -187,7 +187,7 @@ class BusinessToolsPageTest extends TestCase
 
     public function test_the_homepage_button_opens_this_page_and_the_sitemap_lists_it(): void
     {
-        $this->get('/')->assertOk()->assertSee('href="'.route('business-tools').'"', false)->assertSee('Explore Business Tools');
+        $this->get('/')->assertOk()->assertSee('href="'.route('business-tools').'"', false)->assertSee('Explore the Dot ecosystem');
         $this->get('/sitemap.xml')->assertOk()->assertSee(route('business-tools'), false);
     }
 
