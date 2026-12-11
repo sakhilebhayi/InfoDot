@@ -20,6 +20,11 @@
                 <a href="{{ route('business.show', $team) }}" class="ix-btn ix-btn--ghost">
                     <span class="material-symbols-rounded" aria-hidden="true">storefront</span>Business profile
                 </a>
+                @can('viewLicence', $team)
+                    <a href="{{ route('billing.show', $team->uuid) }}" class="ix-btn ix-btn--ghost" data-billing-link>
+                        <span class="material-symbols-rounded" aria-hidden="true">payments</span>Billing
+                    </a>
+                @endcan
                 @can('updateProfile', $team)
                     <a href="{{ route('business.verification', $team) }}" class="ix-btn ix-btn--ghost">
                         <span class="material-symbols-rounded" aria-hidden="true">verified</span>{{ $team->isVerified() ? 'Verified' : 'Verification' }}
