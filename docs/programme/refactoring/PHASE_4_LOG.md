@@ -136,3 +136,32 @@ Splitting either would spread one table across several places.
 - Pint: clean.
 
 **Medium "Improvement identified" after 4d:** 64 files, down from 68.
+
+## 4e: booking
+
+Three Medium-risk files. They were read in this session, without a separate reviewer, because there were only three. The tests went in first, in their own commit, and passed on the unchanged code.
+
+**New tests:** `Booking/BookingServicesPinTest` (4):
+- **Every opening-hours mistake:** its exact words, in day order. A bad row does not stop the rest of that day being checked.
+- **Good hours:** returned in day order and sorted within each day. Blank rows, non-rows and unknown days are skipped.
+- **New accounts:** accounts younger than a day may hold only their share of the places for requests waiting for an answer. An older account still gets one of the remaining places. Existing tests covered only the overall cap, not this share or its wording.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `BookingSchedule` | one day of `parseWeek()` is now `parseDay()`, returning that day's stretches and mistakes | 20 → 15 | 58 → 42 (`parseWeek` itself 21) |
+| `Bookings` | the cap on requests waiting for an answer is now `refuseIfTooManyWaiting()`, still called inside the lock, at the same point | 20 → 17 | 85 → 75 |
+
+**A detail checked before the split.** When a day overlapped, the old loop had already added that day's earlier stretches to the result before naming the overlap. `parseDay()` gives back none. The result is the same either way: any mistake refuses the whole week, so the partial rows were never used.
+
+**No change:** `BookingClosure` is a plain model. Its 67% coverage is the `team()` relation, which nothing reads.
+
+**Nothing found to report** in these three files.
+
+**Checks:**
+- full suite: 4,561 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4e:** 61 files, down from 64.
