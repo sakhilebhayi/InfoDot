@@ -124,6 +124,18 @@ class ProcessService
         $this->runs->markNotApplicable($step, $user, $reason);
     }
 
+    /** W5: an unfinished step is waiting for information or blocked, with the reason (see ProcessRuns::hold). */
+    public function hold(ProcessRunStep $step, User $user, string $hold, string $reason): void
+    {
+        $this->runs->hold($step, $user, $hold, $reason);
+    }
+
+    /** W5: the information arrived or the block is gone; the step is back to where it was. */
+    public function release(ProcessRunStep $step, User $user): void
+    {
+        $this->runs->release($step, $user);
+    }
+
     /**
      * The person who did the work of a step that needs sign-off says it is ready; the owner and administrators are told. The step stays
      * open until one of them marks it done.

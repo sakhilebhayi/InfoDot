@@ -86,6 +86,8 @@ return [
             // (InfoDot lists the business's forms and switches the start on or off for one form), and a step done in
             // Dot.Forms, which becomes a draft form, empty or from a template; publishing it there ticks the step.
             'forms' => ['records.read', 'starts.manage', 'work.create', 'work.read'],
+            // A step done in Dot.Projects becomes a project, from the step or a starter template; closing it there ticks the step.
+            'projects' => ['work.create', 'work.read'],
         ],
     ],
 
@@ -140,6 +142,7 @@ return [
         'docs' => 'Dot.docs',
         'sheet' => 'Dot.Sheet',
         'forms' => 'Dot.Forms',
+        'projects' => 'Dot.Projects',
     ],
 
     /*
@@ -161,6 +164,9 @@ return [
         'forms' => ['form', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
             'job-application', 'employee-onboarding', 'leave-application', 'exit-interview', 'training-evaluation', 'expense-claim',
             'purchase-request', 'incident-report', 'site-inspection', 'maintenance-request', 'equipment-inspection'],
+        // Dot.Projects: a project made from the step (its checklist as tasks), or one of its starter templates by key.
+        'projects' => ['project', 'marketing-campaign', 'product-launch', 'client-engagement', 'lean-improvement', 'works-package',
+            'scrum-release', 'equipment-installation', 'equipment-deployment', 'shutdown'],
     ],
 
     /*
@@ -212,6 +218,17 @@ return [
         'site-inspection' => ['record' => 'a site inspection checklist', 'noun' => 'checklist', 'who' => 'the person who builds it', 'needs_person' => false],
         'maintenance-request' => ['record' => 'a maintenance request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'equipment-inspection' => ['record' => 'an equipment inspection form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        // Dot.Projects projects: like the others made from a step, they need not be given to anyone; the one who started the run owns it.
+        'project' => ['record' => 'a project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'marketing-campaign' => ['record' => 'a marketing campaign project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'product-launch' => ['record' => 'a product launch project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'client-engagement' => ['record' => 'a client engagement project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'lean-improvement' => ['record' => 'an internal improvement project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'works-package' => ['record' => 'a building works package', 'noun' => 'package', 'who' => 'the person who runs it', 'needs_person' => false],
+        'scrum-release' => ['record' => 'a software release project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'equipment-installation' => ['record' => 'an equipment installation project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'equipment-deployment' => ['record' => 'an equipment deployment project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
+        'shutdown' => ['record' => 'a planned maintenance shutdown', 'noun' => 'shutdown', 'who' => 'the person who runs it', 'needs_person' => false],
     ],
 
     /*

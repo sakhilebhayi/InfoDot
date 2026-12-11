@@ -29,6 +29,8 @@ final class Capture
     {
         $input = $request->all();
         $captured = $changed = [];
+        $earlier = self::typedEarlier($request);
+        $tidied = [];
         foreach ($fields as $field => $kind) {
             $typed = data_get($input, $field);
             // Only text is read; anything else is left for the field's rule to refuse.
@@ -36,6 +38,14 @@ final class Capture
                 continue;
             }
             $result = self::resolve($kind, $typed);
+            if ($result->changed()) {
+                $tidied[$field] = ['typed' => $result->typed, 'value' => (string) $result->value];
+            }
+            // The form came back after a refusal elsewhere and still holds the form we tidied this field into: what was
+            // first typed is what the person entered, so the trace keeps that rather than recording nothing.
+            if ($result->ok() && isset($earlier[$field]) && $earlier[$field]['value'] === $typed && $result->value === $typed) {
+                $result = new Captured($earlier[$field]['typed'], $result->value, null, $result->shown);
+            }
             $captured[$field] = $result;
             if ($result->ok()) {
                 data_set($input, $field, $result->value);
@@ -44,8 +54,32 @@ final class Capture
             }
         }
         $request->merge($changed);
+        if ($request->hasSession()) {
+            $request->session()->put(self::typedKey($request), $tidied);
+        }
 
         return $captured;
+    }
+
+    /**
+     * What this page's last save typed into each field the reader tidied, so a save that was refused for another field does
+     * not lose it. Read once: each save replaces it.
+     *
+     * @return array<string, array{typed: string, value: string}>
+     */
+    private static function typedEarlier(Request $request): array
+    {
+        if (! $request->hasSession()) {
+            return [];
+        }
+        $earlier = $request->session()->pull(self::typedKey($request), []);
+
+        return is_array($earlier) ? $earlier : [];
+    }
+
+    private static function typedKey(Request $request): string
+    {
+        return 'capture.typed.'.sha1($request->method().' '.$request->path());
     }
 
     /** Read one typed value of the given kind. */
