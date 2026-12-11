@@ -89,9 +89,32 @@ The two snapshot tests can write their snapshots again with an environment switc
 - PHPStan: clean;
 - Pint: clean.
 
-**What is left.** Three methods in `app/` still score 30 or more:
-- `NoticeWords::words()` (34);
-- `PlatformCatalogueController::history()` (32);
-- `MemoryRecommendationsClient::item()` (31).
+**What is left.** Three methods in `app/` still score 30 or more: `NoticeWords::words()` (34), `PlatformCatalogueController::history()` (32) and `MemoryRecommendationsClient::item()` (31). 3d takes them.
 
-They are the next candidates.
+## 3d: the last three methods scoring 30 or more
+
+Each method gives one part of its work to a named step. Nothing new is added, and no sentence, history line or stored value changes.
+
+| File | Method | Highest complexity in the method | Step now |
+|---|---|---|---|
+| `Knowledge/NoticeWords` | `words()` | 34 → 14 (the seminar sentences: 22) | `seminarWords()` |
+| `PlatformCatalogueController` | `history()` | 32 → under 10 (the text: 26) | `historyText()` |
+| `Library/MemoryRecommendationsClient` | `item()` | 31 → 22 | `rationale()` |
+
+`historyText()` and `seminarWords()` still score in the 20s. They are lookup tables, one entry for each kind of event or notice, so the score counts entries, not branching logic. Splitting them further would only scatter one table across several places, so I left them as they are.
+
+**Tests first.** `Refactoring/Phase3dPinsTest` (3 tests) was committed on its own (`b248791c`) before any refactoring and passed on the unchanged code. The methods are private and reached in many ways, so the test calls them directly.
+
+- **Every notice sentence:** each kind of notice, each way a seminar can be removed, and a long title, 480 sentences in all. They are compared with `tests/Fixtures/notice-words.json`, a snapshot taken from the unchanged code.
+- **Every platform history line:** each kind of event, who it shows as having acted (staff show as InfoDot), and a person who has since left.
+- **One Dot.Memory recommendation:** the documented shape, every refused shape, and how each optional field is read.
+
+**Reported, not changed.** Two notice sentences contain an em dash, which the copy rules do not allow: "You were mentioned on ..." and "Someone proposed an improvement to your solution ...". Changing wording is outside this step. They are listed for the owner, and the snapshot would be written again when they are changed.
+
+**Checks:**
+- related suites: 797 passed;
+- full suite: 4,440 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Where Phase 3 ends.** No method in `app/` now scores 30 or more; the highest is 29 (`WebsiteExtractor::fromOrganization`). At the start of Phase 2 the highest was 99.

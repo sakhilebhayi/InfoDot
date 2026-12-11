@@ -582,6 +582,14 @@ final class NoticeWords
             UserNotice::IMPROVEMENT_APPROVED => "Your proposed improvement to $title was approved and is now part of the solution, credited to you.",
             UserNotice::IMPROVEMENT_REJECTED => "Your proposed improvement to $title was not taken up. The author's note, if any, is on the solution page.",
             UserNotice::IMPROVEMENT_CLARIFY => "The author of $title asked you to clarify your proposed improvement. Their question is on the solution page.",
+            default => $this->seminarWords($kind, $title, $seminar),
+        };
+    }
+
+    /** The sentence for a seminar notice, which may depend on how the seminar was removed; any other kind gets the general sentence. */
+    private function seminarWords(string $kind, string $title, ?Seminar $seminar): string
+    {
+        return match ($kind) {
             UserNotice::SEMINAR_REMINDER => "Reminder: you registered for the seminar $title.",
             UserNotice::SEMINAR_CANCELLED => $seminar?->removed_at
                 ? "The seminar $title was removed by a moderator. If you paid for a ticket and you are due a refund, we will tell you when it is made."
