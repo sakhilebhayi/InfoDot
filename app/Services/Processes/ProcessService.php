@@ -356,8 +356,8 @@ class ProcessService
                 // An approval stays in InfoDot: only the owner or an administrator may give it.
                 $platform = isset($s['tool']) && ! $s['approval'] && isset($offered[$s['tool']]) ? $s['tool'] : null;
 
-                // Onboarding and offboarding are about one person: the step must be given to them.
-                if ($platform !== null && isset($s['tool_kind']) && $assignee === null) {
+                // Onboarding and offboarding are about one person: the step must be given to them. A document need not be.
+                if ($platform !== null && isset($s['tool_kind']) && StepWork::needsPerson($s['tool_kind']) && $assignee === null) {
                     throw ValidationException::withMessages(["assignees.$i" => 'Choose '.StepWork::who($s['tool_kind']).': this step starts '.StepWork::record($s['tool_kind']).' in '.$this->work->label($platform).'.']);
                 }
 
