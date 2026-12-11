@@ -15174,3 +15174,23 @@ body[data-area="home"] .ix-btn--primary:hover,
     color: var(--ix-stencil);
     font-weight: 600;
 }
+
+/* Owner, 2026-12-11: the hero's questions sit over a photograph that changes with them. A dark wash keeps the words readable over any of them. */
+.hq__backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hq__backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(90deg, rgb(27 33 36 / 0.92) 0%, rgb(27 33 36 / 0.72) 55%, rgb(27 33 36 / 0.35) 100%);
+    pointer-events: none;
+}
+.hq__stage--asks > :not(.hq__backdrop) { position: relative; z-index: 1; }
+.hq__photo-img--kalkbay-sign { object-position: 50% 30%; }
+.hq__photo-img--jhb-skyline,
+.hq__photo-img--bokaap-street,
+.hq__photo-img--market-jars,
+.hq__photo-img--vineyard { object-position: 50% 50%; }
+@media (max-width: 900px) {
+    .hq__backdrop::after { background: linear-gradient(180deg, rgb(27 33 36 / 0.88) 0%, rgb(27 33 36 / 0.8) 100%); }
+}
