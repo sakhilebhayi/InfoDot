@@ -113,8 +113,8 @@
                     </div>
                     <div class="ix-field">
                         <x-jet-label for="registration_number" value="Registration number" />
-                        <x-jet-input id="registration_number" type="text" name="registration_number" :value="old('registration_number', $p['registration_number'] ?? '')" maxlength="60" />
-                        @isset($p['registration_number'])<p class="ix-hint">Read from {{ $isDoc ? 'your document' : $site }}. Nothing here is treated as verified.</p>@endisset
+                        <x-jet-input id="registration_number" type="text" name="registration_number" :value="old('registration_number', $p['registration_number'] ?? '')" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="registration_number-hint" data-capture="registration" data-capture-url="{{ route('capture.preview') }}" />
+                        @include('partials.capture-hint', ['field' => 'registration_number', 'id' => 'registration_number', 'words' => isset($p['registration_number']) ? 'Read from '.($isDoc ? 'your document' : $site).'. Nothing here is treated as verified.' : \App\Support\Capture\Identifier::registrationHint()])
                     </div>
                     @foreach (\App\Models\TeamProfile::LINK_KEYS as $slot)
                         <div class="ix-field">

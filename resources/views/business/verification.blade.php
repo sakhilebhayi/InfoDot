@@ -182,8 +182,8 @@
                         <div class="ix-form__row">
                             <div class="ix-field">
                                 <label class="ix-label" for="registration_number">Registration number</label>
-                                <input id="registration_number" name="registration_number" class="ix-input" maxlength="60" value="{{ old('registration_number', $profile?->registration_number) }}" placeholder="e.g. 2019/123456/07">
-                                <p class="ix-hint">Needed for a registered company. Sole proprietors and informal businesses can leave it empty.</p>
+                                <input id="registration_number" name="registration_number" class="ix-input" maxlength="60" value="{{ old('registration_number', $profile?->registration_number) }}" placeholder="e.g. 2019/123456/07" autocomplete="off" spellcheck="false" aria-describedby="registration_number-hint" data-capture="registration" data-capture-url="{{ route('capture.preview') }}" @error('registration_number') aria-invalid="true" @enderror>
+                                @include('partials.capture-hint', ['field' => 'registration_number', 'id' => 'registration_number', 'words' => 'Needed for a registered company: in South Africa it looks like 2019/123456/07, from your CIPC certificate. Sole proprietors and informal businesses can leave it empty.'])
                             </div>
                             <div class="ix-field">
                                 <label class="ix-label" for="website">Website</label>

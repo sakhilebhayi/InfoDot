@@ -14,6 +14,7 @@ use App\Models\SeminarTicketEvent;
 use App\Models\SeminarTicketSale;
 use App\Models\User;
 use App\Models\UserNotice;
+use App\Rules\Readable;
 use App\Services\Commercial\CommercialMode;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Earn\SellWhatYouKnow;
@@ -53,8 +54,15 @@ class SeminarService
             'p2p_quality' => ['exclude_unless:delivery,p2p', 'nullable', 'in:audio,low,medium'],
             'p2p_uplink_kbps' => ['exclude_unless:delivery,p2p', 'nullable', 'integer', 'min:50', 'max:1000000'],
             'join_url' => ['nullable', 'url:https', 'max:500'],
-            'price' => ['nullable', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
+            // Read by Capture first (`R1 250`, `1250,50`); the pattern then holds the range.
+            'price' => ['nullable', new Readable('money'), 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
         ];
+    }
+
+    /** @return array<string, string> messages for rules() */
+    public static function messages(): array
+    {
+        return ['price.regex' => 'A ticket price goes up to R9 999 999.99.'];
     }
 
     /** @param  array<string, mixed>  $data  validated by rules() */

@@ -194,7 +194,7 @@ class BusinessController extends Controller
 
         // A website or a social profile is read into its standard form first, so a username or a bare domain is accepted.
         $links = Capture::profileLinks();
-        $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => 'phone'] + $links['fields']);
+        $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => 'phone', 'registration_number' => 'registration'] + $links['fields']);
 
         $about = $request->validate([
             // R-62: a name and one sentence about what the business does are all that is asked up front; everything else comes later.
@@ -208,7 +208,7 @@ class BusinessController extends Controller
             'contact_email' => ['bail', 'nullable', new DeliverableEmailDomain, 'email', 'max:255'],
             'contact_phone' => Capture::phone(),
             'location' => ['nullable', 'string', 'max:160'],
-            'registration_number' => ['nullable', 'string', 'max:60'],
+            'registration_number' => Capture::rule('registration', 60),
             'links' => ['nullable', 'array'],
             ...$links['rules'],
         ], ['description.required' => 'Say what the business does in a sentence or two.']);

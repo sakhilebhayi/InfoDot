@@ -34,7 +34,11 @@ class GigModerationController extends Controller
     public function decide(Request $request, Gig $gig): RedirectResponse
     {
         $moderator = $this->moderator($request);
-        $data = $request->validate(['earner_share' => ['required', 'numeric', 'min:0'], 'note' => ['required', 'string', 'min:10', 'max:2000']]);
+        // The share is checked against the gig's price here, so the moderator hears it on the form rather than later from the board.
+        $data = $request->validate([
+            'earner_share' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:'.number_format($gig->price_cents / 100, 2, '.', '')],
+            'note' => ['required', 'string', 'min:10', 'max:2000'],
+        ], ['earner_share.max' => 'The earner can be paid at most the gig price, R'.number_format($gig->price_cents / 100, 2, '.', ' ').'.']);
 
         try {
             $this->board->decideDispute($moderator, $gig, (int) round(((float) $data['earner_share']) * 100), $data['note']);

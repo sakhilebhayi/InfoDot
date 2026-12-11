@@ -12,9 +12,11 @@ use App\Models\SeminarSellerProfile;
 use App\Models\SeminarTicketSale;
 use App\Models\Topic;
 use App\Models\User;
+use App\Rules\Readable;
 use App\Services\Privacy\SeminarDataExporter;
 use App\Services\Seminars\MeetingLinkCheck;
 use App\Services\Seminars\SeminarService;
+use App\Support\Capture\Capture;
 use App\Support\Input;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -48,7 +50,8 @@ class SeminarsController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate(SeminarService::rules());
+        Capture::read($request, ['price' => 'money']);
+        $data = $request->validate(SeminarService::rules(), SeminarService::messages());
         $seminar = $this->seminars->save($request->user(), null, $data, $request->boolean('publish'));
 
         return redirect()->route('seminars.show', $seminar)->with('seminar_notice', $seminar->isPublished() ? 'Your seminar is published.' : 'Saved as a draft. Only you can see it.');
@@ -87,7 +90,8 @@ class SeminarsController extends Controller
     public function update(Request $request, Seminar $seminar): RedirectResponse
     {
         $this->hostOnly($request, $seminar);
-        $data = $request->validate(SeminarService::rules());
+        Capture::read($request, ['price' => 'money']);
+        $data = $request->validate(SeminarService::rules(), SeminarService::messages());
         $this->seminars->save($request->user(), $seminar, $data, $request->boolean('publish'));
 
         return redirect()->route('seminars.show', $seminar)->with('seminar_notice', 'Saved.');
@@ -160,7 +164,11 @@ class SeminarsController extends Controller
     public function refund(Request $request, Seminar $seminar, int $person): RedirectResponse
     {
         $this->hostOnly($request, $seminar);
-        $data = $request->validate(['amount' => ['required', 'regex:/^\d{1,7}(\.\d{1,2})?$/']]);
+        Capture::read($request, ['amount' => 'money']);
+        $data = $request->validate(['amount' => ['required', new Readable('money'), 'regex:/^\d{1,7}(\.\d{1,2})?$/']], [
+            'amount.required' => 'Type the amount to refund, in rand.',
+            'amount.regex' => 'A refund goes up to R9 999 999.99.',
+        ]);
         $reg = SeminarRegistration::where('seminar_id', $seminar->id)->where('user_id', $person)->firstOrFail();
         $this->seminars->hostRefund($seminar, $reg, (int) round(((float) $data['amount']) * 100));
 

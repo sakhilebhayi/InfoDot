@@ -230,3 +230,21 @@ Built on the branch `data-capture/phones-countries-slots`:
 Found and left alone: identity matching compares the country as text, so a verification stored as `ZA` before this build and one stored as `South Africa` after it do not match on country. Normalising the stored identities is a production data change and needs approval (Phase 5).
 
 Limits: a valid phone number fits its country's numbering; nothing here says the number is in service or who answers it.
+
+## 12. Third build (2026-12-11)
+
+Built on the branch `data-capture/identifiers-money-places`. Every new kind goes through `Capture::resolve`, so the save, the rule (`Readable`) and the page's preview say the same thing.
+
+- **Registration numbers** (`Identifier::registration`): a South African company number is written `2019/123456/07` (a close corporation's keeps `CK` in front) however it was typed: spaces, hyphens or no separators. It is **required** to have that shape only on a verification application in the "Registered company" category with South Africa as the country. On the business profile and in company set-up it is only tidied, because those forms do not say whether the business is a company, a trust, a partnership or an NPO, and those have other kinds of number. Another country's number keeps its own form; only the spacing changes.
+- **VAT numbers** (`Identifier::vat`): ten digits starting with 4 in South Africa, wherever the registration country is South Africa (the shape is the same for every kind of entity), and on seminar seller details. Elsewhere, only the spacing changes.
+- **Amounts** (`Money`): seminar ticket price and refund amount accept `R1 250`, `1250,50`, `1,250.50` and the like, and are stored as `1250.50`. An amount whose separator could mean thousands or cents (`1,250` or `1.250` on its own) is **asked about**, never guessed. The booking fee and the service price note stay free text, as before. The gig dispute share is now limited to the gig price on the form.
+- **Places** (`Place`): on a business location in South Africa, a province's short form (`kzn`, `WC`, `north-west`) is saved as its full name, and the field suggests the nine provinces while still taking any text; a name the list does not know is kept as typed. A South African postal code must be four digits. Other countries' provinces and codes are kept as typed.
+- **Dates:** the admin growth target date must be a calendar date within ten years. The appointment day read from the address bar was already safe: `LocalDate::parse` drops anything that is not a date.
+- **Found while doing this:** a refund amount the server refused was never shown on the seminar page. It now shows at the top of the page.
+- Matching is unaffected: every comparison of registration numbers (identity protection, duplicate companies, the verification snapshot) strips everything but letters and digits first.
+
+Values on record keep the rule of the earlier builds: one that the new checks do not accept can be saved unchanged, but not newly entered. Nothing stored is rewritten until its form is saved again; normalising stored values is a production data change and needs approval (Phase 5).
+
+Limits: a well-formed registration or VAT number says nothing about whether it is registered or belongs to the business that typed it. That stays the verification workflow's job.
+
+Still to do in the brief: the profile's single "Location" and "Service areas" boxes (structured places would need new columns: a decision for the owner), files, the remaining forms, the API endpoint list, and the browser pass on the 78 "no label found" rows.

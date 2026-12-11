@@ -58,8 +58,8 @@
             </div>
             <div class="ix-field">
                 <label class="ix-label" for="vat_number">VAT number (optional)</label>
-                <input class="ix-input" id="vat_number" name="vat_number" type="text" inputmode="numeric" maxlength="10" value="{{ old('vat_number', $seller?->vat_number) }}">
-                @error('vat_number')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
+                <input class="ix-input" id="vat_number" name="vat_number" type="text" inputmode="numeric" maxlength="16" autocomplete="off" value="{{ old('vat_number', $seller?->vat_number) }}" aria-describedby="vat_number-hint" data-capture="vat:ZA" data-capture-url="{{ route('capture.preview') }}" @error('vat_number') aria-invalid="true" @enderror>
+                @include('partials.capture-hint', ['field' => 'vat_number', 'id' => 'vat_number', 'words' => \App\Support\Capture\Identifier::vatHint('ZA').' Leave it empty if you are not registered for VAT.'])
             </div>
             <div class="ix-field">
                 <label class="ix-choice__chk">

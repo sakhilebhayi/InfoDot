@@ -22,6 +22,7 @@
     @if ($flash)<p class="ix-pts__muted" role="status">{{ $flash }}</p>@endif
     @error('seminar')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
     @error('rating')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
+    @error('amount')<p class="ix-error" role="alert">Refund: {{ $message }}</p>@enderror
 
     @if ($seminar->description)<p style="white-space: pre-line; max-width: 70ch;">{{ $seminar->description }}</p>@endif
 
@@ -209,9 +210,10 @@
                                         @if (in_array($p->payment_status, ['paid', 'partially_refunded'], true) && $p->dispute_status !== 'open' && $p->refundableCents() > 0)
                                             <form method="POST" action="{{ route('seminars.refund', [$seminar, $p->user_id]) }}" style="display: flex; gap: 6px; margin-top: 6px;" data-confirm="Refund this amount to the attendee? This cannot be undone.">@csrf
                                                 <label class="ix-sr" for="rf-{{ $p->id }}">Refund amount in rand</label>
-                                                <input class="ix-input ix-input--amount" id="rf-{{ $p->id }}" name="amount" type="text" inputmode="decimal" placeholder="{{ number_format($p->refundableCents() / 100, 2, '.', '') }}">
+                                                <input class="ix-input ix-input--amount" id="rf-{{ $p->id }}" name="amount" type="text" inputmode="decimal" required placeholder="{{ number_format($p->refundableCents() / 100, 2, '.', '') }}" data-capture="money" data-capture-url="{{ route('capture.preview') }}" aria-describedby="rf-{{ $p->id }}-hint">
                                                 <button class="ix-btn ix-btn--sm" type="submit">Refund</button>
                                             </form>
+                                            <p class="ix-hint" id="rf-{{ $p->id }}-hint" aria-live="polite"></p>
                                         @endif
                                     </td>
                                 @endif

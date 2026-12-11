@@ -119,7 +119,11 @@ class GrowthCentreController extends Controller
         $data = $request->validate([
             'targets' => ['required', 'array'],
             'targets.*.value' => ['nullable', 'integer', 'min:1', 'max:1000000000'],
-            'targets.*.date' => ['nullable', 'date'],
+            // A day picked in the date box; a typed phrase such as "next friday" is not a target date.
+            'targets.*.date' => ['nullable', 'date_format:Y-m-d', 'before:'.now()->addYears(10)->toDateString()],
+        ], [
+            'targets.*.date.date_format' => 'Choose the target date from the calendar.',
+            'targets.*.date.before' => 'Choose a target date within the next ten years.',
         ]);
 
         foreach (GrowthTarget::METRICS as $metric => $label) {

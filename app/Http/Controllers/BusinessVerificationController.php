@@ -72,13 +72,16 @@ class BusinessVerificationController extends Controller
 
         // The website is read into its standard form first, so a bare domain is accepted. A well-formed address proves nothing about ownership.
         $phoneCountry = Country::code($request->input('registration_country')) ?? $team->profile?->phoneCountry() ?? Country::HOME;
-        $captured = Capture::read($request, ['website' => 'web', 'registration_country' => 'country', 'phone' => "phone:$phoneCountry"]);
+        // A registered company's number must have its country's company shape; other entities' numbers are only tidied.
+        $companyCountry = $request->input('category') === 'registered_company' ? Country::code($request->input('registration_country')) : null;
+        $registration = $companyCountry === null ? 'registration' : "registration:$companyCountry";
+        $captured = Capture::read($request, ['website' => 'web', 'registration_country' => 'country', 'phone' => "phone:$phoneCountry", 'registration_number' => $registration]);
 
         $data = $request->validate([
             'category' => ['required', Rule::in(array_keys(BusinessVerification::CATEGORIES))],
             'registered_name' => ['required', 'string', 'max:160'],
             'trading_name' => ['nullable', 'string', 'max:160'],
-            'registration_number' => ['nullable', 'required_if:category,registered_company', 'string', 'max:60'],
+            'registration_number' => [...Capture::rule($registration, 60), 'required_if:category,registered_company'],
             // A verification application is a new record, so the country must be one from the list.
             'registration_country' => Capture::country(required: true),
             'website' => Capture::website(),

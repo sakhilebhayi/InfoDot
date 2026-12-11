@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Seminars\CommissionInvoices;
 use App\Services\Seminars\SeminarService;
+use App\Support\Capture\Capture;
 use App\Support\Knowledge\Signature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
@@ -164,6 +165,31 @@ class SeminarRefundsAndTaxTest extends TestCase
         $this->assertSame(0, $reg->fresh()->refunded_cents);
     }
 
+    public function test_a_refund_amount_is_read_as_people_type_it_and_an_unclear_one_is_asked_about(): void
+    {
+        $host = $this->host();
+        $s = $this->seminar($host);
+        $reg = $this->paidTicket($s);
+
+        $this->actingAs($host)->post('/seminars/'.$s->id.'/refund/'.$reg->user_id, ['amount' => 'R 50,00'])->assertSessionHasNoErrors();
+        Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/refund') && json_decode($r->body(), true)['amount_cents'] === 5000);
+
+        $this->actingAs($host)->post('/seminars/'.$s->id.'/refund/'.$reg->user_id, ['amount' => '1,250'])->assertSessionHasErrors('amount');
+        $this->assertStringStartsWith('Did you mean', session('errors')->first('amount'));
+        $this->actingAs($host)->get('/seminars/'.$s->id)->assertOk();
+    }
+
+    public function test_a_ticket_price_is_read_as_people_type_it(): void
+    {
+        $host = $this->host();
+        $s = $this->seminar($host);
+        $this->assertSame(20000, $s->price_cents);
+
+        $this->assertSame('1250.50', Capture::resolve('money', 'R1 250,50')->value);
+        $this->assertFalse(validator(['price' => 'two hundred'], SeminarService::rules())->passes());
+        $this->assertFalse(validator(['price' => '12345678'], SeminarService::rules())->passes());
+    }
+
     public function test_a_refund_callback_that_does_not_add_up_is_not_applied(): void
     {
         $s = $this->seminar($this->host());
@@ -255,6 +281,10 @@ class SeminarRefundsAndTaxTest extends TestCase
         }
         $this->actingAs($host)->post('/seminars/payouts/seller', ['trading_name' => 'Host', 'vat_number' => '4123456789', 'authorises_receipts' => '1'])->assertRedirect('/seminars/payouts');
         $this->assertSame(['4123456789', true], [SeminarSellerProfile::first()->vat_number, SeminarSellerProfile::first()->authorises_receipts]);
+
+        // Typed with spaces, as it is printed on a SARS letter: stored as the ten digits.
+        $this->actingAs($host)->post('/seminars/payouts/seller', ['trading_name' => 'Host', 'vat_number' => '412 345 6780'])->assertSessionHasNoErrors();
+        $this->assertSame('4123456780', SeminarSellerProfile::first()->vat_number);
     }
 
     public function test_the_monthly_commission_invoice_takes_the_vat_out_of_the_ten_percent(): void
