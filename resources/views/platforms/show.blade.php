@@ -108,7 +108,15 @@
                     @if ($row['state'] === 'trial_available')
                         <p data-trial-offer><strong>A trial costs nothing.</strong> {{ $manages ? 'You can start one for '.$team->name.'.' : 'The owner or an administrator of '.$company.' can start one.' }} When it ends, access simply ends: nothing is charged, and nothing is deleted. A company can have one trial of {{ $name }}.</p>
                     @endif
-                    @if (! $row['held'] && ! $plans->contains->isFree())
+                    @php($paying = $entitlement !== null && $entitlement->source === 'paid' && in_array($entitlement->status, ['active', 'payment_required'], true))
+                    @if ($paying)
+                        <p data-plan-paid>{{ $team->name }} pays for {{ $name }}@if ($entitlement->current_period_ends_at), paid until <time datetime="{{ $entitlement->current_period_ends_at->toDateString() }}">{{ $entitlement->current_period_ends_at->format('j F Y') }}</time>@endif.
+                            @if ($owns)<a href="{{ route('platforms.stop.confirm', ['platform' => $row['key']]) }}">Stop paying for it</a>@endif</p>
+                    @elseif ($plansOpen && $owns && $plans->contains(fn ($p) => ! $p->isFree()))
+                        <p data-plan-buy><a class="ix-btn ix-btn--primary" href="{{ route('platforms.buy.confirm', ['platform' => $row['key']]) }}">Buy a plan</a> You pay on Paystack's page through Dot.Finance, and {{ $name }} opens once the payment is confirmed.</p>
+                    @elseif ($plansOpen && ! $owns)
+                        <p data-plan-owner-only>Only the owner of {{ $team->name }} can buy a plan.</p>
+                    @elseif (! $row['held'] && ! $plans->contains->isFree())
                         <p data-paid-not-open><strong>Paid activation is not open yet.</strong> Payment for a platform runs through Dot.Finance, which is not taking payments yet, so this plan cannot be started and nothing can be charged. The price above is the approved one; it is shown so you know it, not so you can buy it today.</p>
                     @endif
                 @endif

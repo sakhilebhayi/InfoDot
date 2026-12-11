@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Platforms\EntitlementRefused;
 use App\Services\Platforms\Entitlements;
+use App\Services\Platforms\PlanPurchases;
 use App\Services\Platforms\PlatformRecommendations;
 use App\Support\EcosystemHandoff;
 use App\Support\Input;
@@ -48,6 +49,7 @@ class PlatformCatalogueController extends Controller
             'owns' => $company && $user->can('cancelPlatforms', $team),
             'canSwitchOff' => $company && $user->can('cancelPlatforms', $team) && $this->switchable($entitlement),
             'plans' => CompanyCatalogue::shared()->plans($platform),
+            'plansOpen' => $company && app(PlanPurchases::class)->open(),
             'trialPlans' => $row['state'] === 'trial_available' ? CompanyCatalogue::shared()->trialPlans($team, $platform) : collect(),
             'connections' => collect((array) $row['entry']->connects_with)->map(fn ($key) => $key === 'infodot' ? null : CompanyCatalogue::shared()->find($user, $team, (string) $key))->filter()->values(),
             'people' => $manages && $entitlement !== null ? $this->peopleOf($team) : collect(),
