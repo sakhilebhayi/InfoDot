@@ -7,6 +7,8 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Journey\ProcessRecommendations;
+use App\Services\Journey\RecommendationsFeature;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\Progress;
 use Illuminate\Http\Request;
@@ -14,11 +16,12 @@ use Illuminate\View\View;
 
 /**
  * Business workspace, W2: "Where the business stands", for every member of the company, behind the journey desk switch (it reads the same
- * journey). Anyone else gets a 404, the way the rest of the journey answers.
+ * journey), with the processes recommended to the business (Phase D) when that switch is on too. Anyone else gets a 404, the way the rest
+ * of the journey answers.
  */
 class JourneyProgressController extends Controller
 {
-    public function show(Request $request, Team $team, Progress $progress, ProcessAccess $access): View
+    public function show(Request $request, Team $team, Progress $progress, ProcessAccess $access, ProcessRecommendations $recommendations): View
     {
         abort_unless(app(JourneyDeskFeature::class)->available(), 404);
         $user = $request->user();
@@ -32,6 +35,8 @@ class JourneyProgressController extends Controller
             'goals' => app(GoalsFeature::class)->available()
                 ? BusinessGoal::where('team_id', $team->id)->where('status', BusinessGoal::OPEN)->with('entries')->orderBy('due_on')->get()
                 : null,
+            // Phase D, behind its own switch: library processes recommended from what the business said about itself.
+            'recommended' => app(RecommendationsFeature::class)->available() ? $recommendations->for($team) : null,
         ]);
     }
 }
