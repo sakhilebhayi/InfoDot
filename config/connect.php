@@ -74,8 +74,6 @@ return [
             'files' => ['documents.write'],
             // A step done in Dot.HR starts an onboarding or offboarding checklist for the person the step is given to.
             'hr' => ['work.create', 'work.read'],
-            // A process started by a form: InfoDot lists the business's forms and switches the start on or off for one form.
-            'forms' => ['records.read', 'starts.manage'],
             // A step done in Dot.Finance asks the person it is given to for an expense claim, a sales invoice or a supplier bill.
             'finance' => ['work.create', 'work.read'],
             // Actionable workflows W2: a step done in Dot.docs becomes a document, blank or from a built-in template; marking
@@ -84,6 +82,10 @@ return [
             // A step done in Dot.Sheet becomes a workbook, from the step itself or a blueprint; marking it final or approving
             // it there ticks the step.
             'sheet' => ['work.create', 'work.read'],
+            // Dot.Forms, two jobs under one key (a repeated key would silently replace the first): a process started by a form
+            // (InfoDot lists the business's forms and switches the start on or off for one form), and a step done in
+            // Dot.Forms, which becomes a draft form, empty or from a template; publishing it there ticks the step.
+            'forms' => ['records.read', 'starts.manage', 'work.create', 'work.read'],
         ],
     ],
 
@@ -137,6 +139,7 @@ return [
         'finance' => 'Dot.Finance',
         'docs' => 'Dot.docs',
         'sheet' => 'Dot.Sheet',
+        'forms' => 'Dot.Forms',
     ],
 
     /*
@@ -154,6 +157,10 @@ return [
         'sheet' => ['workbook', 'cash-flow', 'expense-tracker', 'sales-tracker', 'invoice-register', 'financial-summary', 'project-budget',
             'leave-tracker', 'attendance-register', 'incident-register', 'maintenance-schedule', 'stock-register',
             'production-log', 'equipment-hours'],
+        // Dot.Forms: an empty form, or one of its built-in templates named by slug (the template links use the same names).
+        'forms' => ['form', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
+            'job-application', 'employee-onboarding', 'leave-application', 'exit-interview', 'training-evaluation', 'expense-claim',
+            'purchase-request', 'incident-report', 'site-inspection', 'maintenance-request', 'equipment-inspection'],
     ],
 
     /*
@@ -187,6 +194,24 @@ return [
         'stock-register' => ['record' => 'a stock register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
         'production-log' => ['record' => 'a production log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
         'equipment-hours' => ['record' => 'an equipment hours log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
+        // Dot.Forms forms, like documents and workbooks, need not be given to anyone.
+        'form' => ['record' => 'a form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'customer-enquiry' => ['record' => 'a customer enquiry form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'quotation-request' => ['record' => 'a quotation request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'client-satisfaction' => ['record' => 'a client satisfaction survey', 'noun' => 'survey', 'who' => 'the person who builds it', 'needs_person' => false],
+        'event-registration' => ['record' => 'an event registration form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'supplier-onboarding' => ['record' => 'a supplier onboarding form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'job-application' => ['record' => 'a job application form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'employee-onboarding' => ['record' => 'an employee onboarding form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'leave-application' => ['record' => 'a leave application form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'exit-interview' => ['record' => 'an exit interview form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'training-evaluation' => ['record' => 'a training evaluation form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'expense-claim' => ['record' => 'an expense claim form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'purchase-request' => ['record' => 'a purchase request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'incident-report' => ['record' => 'an incident report form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'site-inspection' => ['record' => 'a site inspection checklist', 'noun' => 'checklist', 'who' => 'the person who builds it', 'needs_person' => false],
+        'maintenance-request' => ['record' => 'a maintenance request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'equipment-inspection' => ['record' => 'an equipment inspection form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
     ],
 
     /*
