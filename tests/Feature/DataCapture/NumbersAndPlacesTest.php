@@ -62,6 +62,28 @@ class NumbersAndPlacesTest extends TestCase
         $this->assertSame('GB 123 4567 89', $this->acme->profile()->first()->vat_number);
     }
 
+    public function test_what_was_first_typed_is_kept_when_a_save_is_refused_for_another_field(): void
+    {
+        $this->save(['website' => 'acmeboreholes.co.za', 'registration_number' => '2019 / 123456 / 07', 'links' => ['facebook' => 'not a link at all !!']])
+            ->assertSessionHasErrors('links.facebook');
+        $this->assertSame(0, CaptureRecord::count(), 'Nothing is recorded from a refused save.');
+
+        // The form comes back holding the tidied forms; the person fixes the one field and saves.
+        $this->save(['website' => 'https://acmeboreholes.co.za', 'registration_number' => '2019/123456/07', 'links' => ['facebook' => 'acmeboreholes']])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame([
+            'links.facebook' => 'acmeboreholes',
+            'registration_number' => '2019 / 123456 / 07',
+            'website' => 'acmeboreholes.co.za',
+        ], CaptureRecord::orderBy('field')->pluck('typed', 'field')->all());
+
+        // A later save of the stored values records nothing new: the note lasts one save.
+        $this->save(['website' => 'https://acmeboreholes.co.za', 'registration_number' => '2019/123456/07', 'links' => ['facebook' => 'https://www.facebook.com/acmeboreholes']])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(3, CaptureRecord::count());
+    }
+
     public function test_a_vat_number_on_record_from_before_the_check_can_be_kept_but_not_newly_entered(): void
     {
         $this->acme->profile()->first()->forceFill(['registration_country' => 'South Africa', 'vat_number' => '4123'])->save();
