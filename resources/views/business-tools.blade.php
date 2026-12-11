@@ -34,6 +34,9 @@
     // The screens that open the page: six real product screens at different depths, around InfoDot's own gate.
     $bays = collect(['finance', 'analytics', 'projects', 'hr', 'tasks', 'docs'])->filter(fn ($key) => isset($tools[$key]))->values();
     $cta = function (array $tool) use ($signedIn): array {
+        if (! ($tool['ready'] ?? true)) {
+            return [null, 'Getting ready'];
+        }
         if ($signedIn) {
             return [route('platforms.show', $tool['key']), ($tool['core'] ? 'Open ' : 'Explore ').$tool['name']];
         }
@@ -219,7 +222,12 @@
                                             </div>
                                         </div>
 
-                                        <p class="bt-tool__cta"><a href="{{ $ctaHref }}" class="ix-btn lp-btn">{{ $ctaLabel }}</a></p>
+                                        @if ($ctaHref)
+                                            <p class="bt-tool__cta"><a href="{{ $ctaHref }}" class="ix-btn lp-btn">{{ $ctaLabel }}</a></p>
+                                        @else
+                                            {{-- Owner, 2026-12-11: shown so people know it is coming, with nothing to open yet. --}}
+                                            <p class="bt-tool__cta bt-tool__ready"><span class="ix-chip">Getting ready</span><span>We are getting {{ $tool['name'] }} ready. It opens here as soon as it is ready.</span></p>
+                                        @endif
                                     </div>
                                 </article>
                             @endforeach

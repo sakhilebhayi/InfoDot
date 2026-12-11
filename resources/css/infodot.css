@@ -15154,3 +15154,23 @@ body[data-area="home"] .ix-btn--primary:hover,
 .hs-how__body > .lp-search { margin: 0 0 18px; max-width: 560px; }
 .hs-how__note { margin: 10px 0 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
 .hs-how__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Owner, 2026-12-11: a platform being got ready says so where its button would be, at the same weight, with nothing to press. */
+.bt-tool__ready {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px 14px;
+    border: 1px dashed var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.5;
+}
+.bt-tool__ready .ix-chip {
+    flex: none;
+    border-color: var(--ix-stencil);
+    color: var(--ix-stencil);
+    font-weight: 600;
+}
