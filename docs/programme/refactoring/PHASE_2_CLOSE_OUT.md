@@ -178,7 +178,8 @@ Both runs used PHPUnit on the local SQLite test database. The extra tests come p
 
 **Coverage** (CI, pcov):
 - Before: lines 93.44%, methods 80.61%, classes 51.77%.
-- After: COVERAGE_AFTER
+- After: lines 94.56% (24,746 of 26,167), methods 83.10%, classes 52.87%. Measured on `c9e9abd0` itself, CI run 48882357924.
+- The new code, feature work included, is better covered than what was there before.
 
 **Checks on every Phase 2 PR:**
 - the full suite;
@@ -289,6 +290,6 @@ Each verdict says what the evidence shows and where it stops. No scores are give
 | **Security** | Not weakened | Audits clean before and after; PHPStan accepted errors 62 → 58; no access rule changed; tests pin the access rules before each money and access split | Host-header checking undecided; no penetration test (out of scope) |
 | **Performance** | No measured regression | Build byte-identical for the CSS steps; no JS file changed | Query counts and response times not measured |
 | **Reliability** | Unchanged and holding | 0 failures before and after; one flaky test fixed, one reported | Real-time and outside services tested only with fakes |
-| **Testability** | Better in the split areas | New focused tests for each split (rules, money, wording, access); 4,071 → 4,254 tests | Test count is not quality |
+| **Testability** | Better in the split areas | New focused tests for each split (rules, money, wording, access); line coverage 93.44% → 94.56%, methods 80.61% → 83.10% | Test count is not quality |
 | **Architecture** | Clearer responsibilities, same shape | One job per class in the split services; no new framework or layer | Controllers with heavy logic remain (section F) |
 | **Scalability readiness** | Not assessed in Phase 2 | | Needs load figures and query profiling, not refactoring |
