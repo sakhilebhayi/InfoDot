@@ -134,10 +134,11 @@ class PublicPagesTest extends TestCase
         foreach (['Knowledge: stop figuring it out alone', 'Tools: stop juggling disconnected apps', "Connections: stop missing what you can't see", 'Progress: turn what you learn into what you do', 'Company first, public by choice', 'not every tool comes with every account'] as $words) {
             $this->assertStringContainsString($words, $features, $words);
         }
-        foreach (['What can I do with InfoDot?', 'Which business tools can I use?', 'What does it cost to join?', 'Everything is free for now, and paid plans are on the way', 'writes down how it works'] as $words) {
+        foreach (['What can I do with InfoDot?', 'Which business tools can I use?', 'writes down how it works'] as $words) {
             $this->assertStringContainsString($words, $faqs, $words);
         }
-        // Owner, 2026-12-11: the FAQ says what the homepage says about cost.
+        // Owner, 2026-12-12: the FAQ does not talk about price, so the cost question is gone.
+        $this->assertStringNotContainsString('What does it cost to join?', $faqs);
         $this->assertStringNotContainsString('Creating an account is free.', $faqs);
         $this->assertStringNotContainsString('Join InfoDot for free', $faqs);
         foreach ([$about, $features] as $page) {
@@ -161,17 +162,20 @@ class PublicPagesTest extends TestCase
         $this->assertStringNotContainsString('follow verified solutions, and open every Dot platform', $layout);
     }
 
-    public function test_every_public_page_says_the_cost_the_same_way(): void
+    public function test_no_public_page_talks_about_price(): void
     {
-        // Owner, 2026-12-11: InfoDot is free for now and paid plans are on the way; no public page calls the account free.
+        // Owner, 2026-12-12: no public page says InfoDot is free, free for now, or that paid plans are on the way.
         foreach (['/', '/about', '/features', '/faqs', '/business-tools', '/register'] as $url) {
             $html = html_entity_decode((string) $this->get($url)->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
             foreach (['Join InfoDot for free', 'Join InfoDot for Free', 'one free account', 'One free account', 'Creating an account is free', 'Create your free InfoDot account'] as $old) {
                 $this->assertStringNotContainsString($old, $html, "{$url}: {$old}");
             }
         }
-        foreach (['/features', '/business-tools'] as $url) {
-            $this->get($url)->assertSee('free for now', false);
+        foreach (['/', '/about', '/features', '/faqs', '/business-tools', '/register', '/login'] as $url) {
+            $html = html_entity_decode((string) $this->get($url)->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+            foreach (['/free for now/i', '/paid plans are on the way/i', '/costs nothing/i'] as $pattern) {
+                $this->assertDoesNotMatchRegularExpression($pattern, $html, "{$url}: {$pattern}");
+            }
         }
     }
 
