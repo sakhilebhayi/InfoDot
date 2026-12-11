@@ -20,7 +20,7 @@ app/Mail/NoticeDigest.php,Mail,"The daily summary (R-64 phase 8): what a person 
 app/Mail/SecurityNotice.php,Mail,"Something changed on the person's account that protects it: the password, two-factor sign-in. Sent to the address on the account whether or ",106,5,12,23,9,90,yes,Medium,,Not reviewed,,,
 app/Mail/PointsDigestMail.php,Mail,"The one email InfoDot sends about what a person earned in a closed week or month, to people who chose it. Plain on",87,6,7,25,4,97,yes,Medium,,Not reviewed,,,
 app/Mail/AccountClosed.php,Mail,"R-72 (E-04): the confirmation that an account was deleted, sent to the address it had. It carries plain strings only: by the time it",50,5,1,8,7,78,,Medium,coverage 78%,Not reviewed,,,
-app/Providers/AppServiceProvider.php,Service provider,,361,2,49,248,74,96,,High,most complex method scores 49; longest method 248 lines; no description,Improvement identified,,,
+app/Providers/AppServiceProvider.php,Service provider,,431,15,15,41,74,96,,Medium,,Refactored,Phase 2c: boot() split into 12 named methods called in the same order; the four platform rate limits share platformOrAddress(),tests/Feature/PlatformRateLimitsTest.php (new); every registration recorded before and after,"Events, listeners in order, limits, Blade and Livewire names, morph map, password rule, mail wording: identical"
 app/Providers/FortifyServiceProvider.php,Service provider,,135,2,6,83,21,100,yes,Medium,longest method 83 lines; no description,Improvement identified,,,
 app/Providers/AuthServiceProvider.php,Service provider,,90,2,6,35,19,100,yes,Medium,no description,Not reviewed,,,
 app/Providers/RouteServiceProvider.php,Service provider,,59,2,2,24,5,100,,Low,no description,Not reviewed,,,

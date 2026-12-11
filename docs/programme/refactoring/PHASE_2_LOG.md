@@ -52,11 +52,48 @@ The owner approved the Phase 2 order on 2026-12-11 (`PHASE_1_BASELINE.md` sectio
 - PHPStan (`app/`) reports no errors.
 - Full suite: 4,064 passed, 4 skipped, 9 incomplete.
 
+## 2c: `AppServiceProvider::boot()` split
+
+`boot()` was one 248-line method. It now calls 12 named methods, in the same order as before. The order matters: listeners for the same event run in the order they are added, for example the funnel step before the welcome email on `Verified`.
+- `passwordsAndLazyLoading`
+- `frameworkMail`
+- `canonicalUrl`
+- `wayInPages`
+- `livewireComponents`
+- `demonstrationAndMail`
+- `funnelEvents`
+- `accountMail`
+- `knowledgeEvents`
+- `jetstreamComponents`
+- `rateLimiters`
+- `morphMap`
+
+The four platform rate limits (`platform-companies`, `connect-registry`, `connect-context`, `connect-token`) each repeated the same rule: a limit per platform once it proves its secret, otherwise a small limit per address. They now share `platformOrAddress()`, with every limit and key unchanged.
+
+**How it was checked:** a temporary recorder captured everything the app registers at start-up, before and after the change. **Every part is identical:**
+- 47 events and their 77 listeners, in order, with each closure compared by its source;
+- all 8 rate limits, each asked about a plain caller, a proved platform, a wrong secret and a platform named only in the query;
+- the 27 Blade component names, the 9 morph names and the 4 Livewire components;
+- the two framework email callbacks;
+- the password rule.
+
+The new `PlatformRateLimitsTest` keeps the rate-limit answers.
+
+| | Before | After |
+|---|---|---|
+| Longest method | 248 lines | 41 lines |
+| Most complex method | 49 | 15 (the account email listeners) |
+| Lines | 361 | 431 (method headers) |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- Full suite: 4,066 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
-1. `AppServiceProvider::boot()`: split it into named methods, keeping the same order.
-3. The large services, one at a time, tests first:
+1. The large services, one at a time, tests first:
    - `ProcessService` and `GigBoard`;
    - then `InAppNotices`, `AttachmentService` and `TeamMediaService`;
    - `SeminarService` and `Entitlements` last.
-4. Views and CSS, in the design direction.
+2. Views and CSS, in the design direction.
