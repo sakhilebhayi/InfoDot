@@ -15242,3 +15242,12 @@ body[data-area="home"] .ix-btn--primary:hover,
 @media (max-width: 900px) {
     .hq__backdrop::after { background: linear-gradient(180deg, rgb(27 33 36 / 0.88) 0%, rgb(27 33 36 / 0.8) 100%); }
 }
+
+/* Owner, 2026-12-12: point 4 shows several real businesses from the Business Network, each as its own small card. */
+.hs-how__bizlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hs-how__bizlist .hs-how__biz { display: flex; width: 100%; height: 100%; min-width: 0; }
+.hs-how__bizlist .hs-how__biz > span:last-child { min-width: 0; overflow-wrap: break-word; }
+.hs-how__logo { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--ix-panel); }
+@media (max-width: 900px) {
+    .hs-how__bizlist { grid-template-columns: minmax(0, 1fr); }
+}
