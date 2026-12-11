@@ -109,7 +109,9 @@ final class BusinessTools
                 }
             }
             // R-76: an item that needs an InfoDot feature (R-61) shows only while that feature is available.
-            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => ! isset($item['feature']) || self::featureAvailable((string) $item['feature']));
+            // Owner, 2026-12-11: an item about seminars shows only while seminars are listed.
+            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => (! isset($item['feature']) || self::featureAvailable((string) $item['feature']))
+                && (empty($item['seminars']) || config('seminars.listed')));
             $infodot = array_values(array_map(fn (array $item): array => [
                 'title' => (string) $item['title'],
                 'body' => (string) $item['body'],

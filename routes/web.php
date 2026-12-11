@@ -71,6 +71,7 @@ use App\Http\Controllers\PlatformLaunchController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
 use App\Http\Controllers\ProcessInsightsController;
+use App\Http\Controllers\ProcessLibraryController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\ProfilePhotoController;
@@ -136,6 +137,8 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // The public pages a crawler may index (R-17 §13). Everything else is behind sign-in.
 // The business directory and business pages (R-33): open to visitors for businesses that chose
 // "anyone"; each page decides who may see it from the business's own setting.
+// The public list of process templates, titles only (owner, 2026-12-11).
+Route::get('/business-processes', ProcessLibraryController::class)->middleware('throttle:120,1,process-library')->name('process-library');
 Route::get('/businesses', [BusinessDirectoryController::class, 'index'])->middleware('throttle:120,1,businesses')->name('businesses.index');
 Route::get('/businesses/featured', [BusinessFeatureController::class, 'rules'])->middleware('throttle:60,1,businesses.featured')->name('businesses.featured');
 // Contact actions on a business page, and passing the page on, are counted for the business's insights (R-33 §9): a count, nothing about the visitor.
