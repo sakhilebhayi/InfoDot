@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Input;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -22,7 +23,7 @@ class HelpController extends Controller
     public function index(Request $request): View
     {
         $data = $this->data();
-        $q = trim((string) $request->query('q', ''));
+        $q = trim(Str::limit(Input::text($request->query('q', '')), 200, ''));
         $articles = collect($data['articles']);
 
         if ($q !== '') {

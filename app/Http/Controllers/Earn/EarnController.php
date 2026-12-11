@@ -15,8 +15,10 @@ use App\Models\StarterKit;
 use App\Models\User;
 use App\Services\Earn\EarnFeatures;
 use App\Services\Earn\IdeaFinder;
+use App\Support\Input;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -107,7 +109,7 @@ class EarnController extends Controller
     public function packs(Request $request): View
     {
         $this->features->abortUnless(EarnFeatures::PACKS);
-        $q = trim((string) $request->query('q', ''));
+        $q = trim(Str::limit(Input::text($request->query('q', '')), 200, ''));
         $with = array_key_exists((string) $request->query('with'), BusinessPack::STARTS_WITH) ? (string) $request->query('with') : '';
         $nothing = $request->boolean('nothing');
 

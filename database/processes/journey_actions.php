@@ -1,7 +1,7 @@
 <?php
 
 // Business journey, Phase C3: the Dot platform page a library step opens, chosen by hand for steps where the page clearly fits the work
-// (never Dot.Finance, which is not in the register yet). slug => list of [step position from 0, the step's title, register key]. A step is
+// (Dot.Finance since it opens the launched company's books, December 2026). slug => list of [step position from 0, the step's title, register key]. A step is
 // given its page only while its title still matches, so a moderator's later edit is never overwritten. A moderator can change any of them.
 return [
     'testing-a-business-idea' => [[4, 'Work out the startup costs and the break-even point', 'sheet.new_spreadsheet']],
@@ -10,6 +10,11 @@ return [
     'forecasting-cash-flow-each-month' => [[0, 'Set up the forecast sheet', 'sheet.new_spreadsheet']],
     'running-a-project-from-start-to-finish' => [[0, 'Agree the goal, the scope and what done looks like in writing', 'projects.new_project'], [1, 'Set the budget, the people and who decides', 'sheet.project_budget']],
     'researching-customers-and-the-market' => [[4, 'Check what you heard with a short survey', 'forms.new_form']],
+    'invoicing-and-following-up' => [[2, 'Invoice on the day you deliver', 'finance.new_invoice']],
+    'writing-and-sending-a-quote' => [[2, 'Write the quote with everything it should show', 'finance.new_quote'], [6, 'Turn an accepted quote into an order or invoice', 'finance.new_invoice']],
+    'taking-and-fulfilling-a-customer-order' => [[6, 'Invoice and give the customer a written record', 'finance.new_invoice']],
+    'delivering-a-service-job-from-booking-to-sign-off' => [[5, 'Invoice on the day of sign-off', 'finance.new_invoice']],
+    'keeping-customer-records-up-to-date' => [[0, 'Keep customer records in one place', 'finance.new_customer']],
     'running-performance-reviews' => [[5, 'Use one review form for everyone', 'forms.new_form']],
     'writing-the-first-company-policies' => [
         [1, 'Write the working hours and leave policy at or above the BCEA', 'docs.new_document'],

@@ -4,6 +4,9 @@ Each entry in `app/Support/Processes/PlatformActions.php` was checked on 9 Decem
 
 | Key | Platform path | Route on the platform | Who can use it there |
 |---|---|---|---|
+| finance.new_customer | `/parties/create` | `parties.create`, routes/shared.php:26 | A Finance role that may record entries, in the company's books |
+| finance.new_invoice | `/sales/invoices/create` | `sales.invoices.create`, routes/sales.php:36 | A Finance role that may create and issue invoices |
+| finance.new_quote | `/sales/quotes/create` | `sales.quotes.create`, routes/sales.php:37 | A Finance role that may create and issue invoices |
 | docs.new_document | `/documents?new=1` | `documents.index`, web.php:183; `Index::mount` opens the new-document sheet on `?new=1` | Anyone who may create in the folder |
 | files.upload | `/files` | `files`, web.php:73 (Livewire file browser uploads) | Anyone with a current company. Dot.Files only follows `/o/{uuid}` links and sends everything else to `/files`, which is this page |
 | forms.new_form | `/dashboard` | `dashboard`, web.php:85; creating is a POST from its button | Owner, or the `forms:create` permission. Forms has no GET create page without a team id |
@@ -17,7 +20,7 @@ Each entry in `app/Support/Processes/PlatformActions.php` was checked on 9 Decem
 
 ## Left out, and why
 
-- **Dot.Finance** (new invoice `/sales/invoices/create`, new quote, new bill, new contact `/parties/create`). The pages exist, but a fresh sign-in opens the person's personal ledger: `EcosystemAuthController::redeem` never sets `ledger.context`, so `LedgerContextManager::resolve()` falls back to personal. A link would open the invoice form in the wrong books. Finance needs its sign-in to set the ledger to InfoDot's company before Finance actions are listed (a Finance change, deployed last).
+- **Dot.Finance bills** (`/purchases/bills/create`): not listed yet; the supplier-invoice steps in the library are about checking documents, not capturing a bill.
 - **A new form or a new task as its own page**: neither platform has one (Forms creates by POST to `/teams/{team}/forms`; Tasks adds through a quick-add window), so the entries open the page where that is done.
 
 ## Rules
@@ -39,3 +42,7 @@ Eighteen register entries open a platform's own template page with one template 
 | Dot.Projects | `/projects/create?template=starter:<key>` | none, live already |
 
 Dot.Tasks is left out: its templates belong to each company, so a link cannot name one, and steps done in Dot.Tasks already become tasks with their checklists. Nineteen library steps carry a template link (`journey_actions.php`, migration `2026_12_15_100000`).
+
+## Dot.Finance (added 2026-12-11)
+
+Finance was left out at first because a sign-in from InfoDot opened the person's personal ledger. InfoDot now names the company a launch was made for (`chosen_team_uuid` in the redeem answer, only for such a launch), and Finance opens that company's books when the company is one of the person's companies there and InfoDot says it holds Finance (Dot.Finance PR, `EcosystemAuthController::openChosenCompany`). A plain sign-in still opens the ledger it did before. Until that Finance change is live, these three links open Finance in the personal ledger, so Finance deploys before this InfoDot change.
