@@ -523,7 +523,7 @@ class ProcessService
             }
 
             $step->update(['hold' => $hold, 'hold_reason' => Str::limit(trim($reason), 500, ''), 'held_by' => $user->id, 'held_at' => now()]);
-            BusinessProcessEvent::record($run->process, $user, $hold === ProcessRunStep::BLOCKED ? 'step_blocked' : 'step_waiting', ['step' => $step->position], $run);
+            BusinessProcessEvent::record($run->process, $user, $hold === ProcessRunStep::BLOCKED ? 'step_blocked' : 'step_waiting', ['step' => $step->position, 'reason' => Str::limit(trim($reason), 500, '')], $run);
         });
     }
 

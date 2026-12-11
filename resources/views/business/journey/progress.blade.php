@@ -61,6 +61,26 @@
             @endif
         </section>
 
+        {{-- Phase E: the business's open goals, each with the latest figure entered. --}}
+        @if ($goals !== null)
+            <section aria-labelledby="jprog-goals-h">
+                <h2 class="ix-procsec" id="jprog-goals-h">Goals <a class="ix-hint" href="{{ route('business.goals', $team) }}">All goals</a></h2>
+                @if ($goals->isEmpty())
+                    <p class="ix-hint">No open goals.@if ($canManage) <a href="{{ route('business.goals.create', $team) }}">Set one</a>, such as increasing monthly sales, and link the processes that support it.@endif</p>
+                @else
+                    <ul class="ix-meter" data-progress-goals>
+                        @foreach ($goals as $g)
+                            <li>
+                                <span><a href="{{ route('business.goals.show', [$team, $g]) }}">{{ $g->title }}</a></span>
+                                <span class="ix-meter__bar" aria-hidden="true"><span style="width: {{ $g->share() ?? 0 }}%"></span></span>
+                                <b>{{ $g->latest() ? $g->share().'%' : 'No figure yet' }}</b>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
+        @endif
+
         <section aria-labelledby="jprog-levels-h">
             <h2 class="ix-procsec" id="jprog-levels-h">Level by level</h2>
             <ol class="ix-jprog__levels">
