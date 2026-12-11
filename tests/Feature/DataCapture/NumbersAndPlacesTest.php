@@ -62,6 +62,28 @@ class NumbersAndPlacesTest extends TestCase
         $this->assertSame('GB 123 4567 89', $this->acme->profile()->first()->vat_number);
     }
 
+    public function test_what_was_first_typed_is_kept_when_a_save_is_refused_for_another_field(): void
+    {
+        $this->save(['website' => 'acmeboreholes.co.za', 'registration_number' => '2019 / 123456 / 07', 'links' => ['facebook' => 'not a link at all !!']])
+            ->assertSessionHasErrors('links.facebook');
+        $this->assertSame(0, CaptureRecord::count(), 'Nothing is recorded from a refused save.');
+
+        // The form comes back holding the tidied forms; the person fixes the one field and saves.
+        $this->save(['website' => 'https://acmeboreholes.co.za', 'registration_number' => '2019/123456/07', 'links' => ['facebook' => 'acmeboreholes']])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame([
+            'links.facebook' => 'acmeboreholes',
+            'registration_number' => '2019 / 123456 / 07',
+            'website' => 'acmeboreholes.co.za',
+        ], CaptureRecord::orderBy('field')->pluck('typed', 'field')->all());
+
+        // A later save of the stored values records nothing new: the note lasts one save.
+        $this->save(['website' => 'https://acmeboreholes.co.za', 'registration_number' => '2019/123456/07', 'links' => ['facebook' => 'https://www.facebook.com/acmeboreholes']])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(3, CaptureRecord::count());
+    }
+
     public function test_a_vat_number_on_record_from_before_the_check_can_be_kept_but_not_newly_entered(): void
     {
         $this->acme->profile()->first()->forceFill(['registration_country' => 'South Africa', 'vat_number' => '4123'])->save();
@@ -84,6 +106,32 @@ class NumbersAndPlacesTest extends TestCase
 
         $this->actingAs($this->owner)->post($url, ['label' => 'London desk', 'city' => 'London', 'country' => 'United Kingdom', 'province' => 'Greater London', 'postal_code' => 'SW1A 1AA'])->assertSessionHasNoErrors();
         $this->assertSame('SW1A 1AA', $this->acme->locations()->where('city', 'London')->value('postal_code'));
+    }
+
+    public function test_a_refused_location_comes_back_as_typed_in_its_own_form_with_the_reason_beside_the_field(): void
+    {
+        $edit = '/business/'.$this->acme->uuid.'/edit';
+        $depot = $this->acme->locations()->create(['label' => 'Depot', 'city' => 'Pinetown', 'country' => 'South Africa', 'postal_code' => '3610']);
+        $page = fn () => preg_replace('/\s+/', ' ', (string) $this->actingAs($this->owner)->get($edit)->assertOk()->getContent());
+
+        $this->actingAs($this->owner)->from($edit)->post('/business/'.$this->acme->uuid.'/locations', ['location_form' => 'new', 'label' => 'Head office', 'city' => 'Durban', 'province' => 'kzn', 'postal_code' => '40O1', 'country' => 'South Africa'])
+            ->assertSessionHasErrors('postal_code');
+
+        $html = $page();
+        $this->assertStringContainsString('id="l_code_new" name="postal_code" inputmode="numeric" autocomplete="postal-code" maxlength="12" value="40O1" aria-describedby="l_code_new-hint" aria-invalid="true"', $html);
+        $this->assertStringContainsString('<p class="ix-error" id="l_code_new-hint">', $html);
+        $this->assertStringContainsString('id="l_prov_new" name="province" autocomplete="address-level1" maxlength="80" list="sa-provinces" value="KwaZulu-Natal"', $html);
+        $this->assertStringContainsString('id="l_code_'.$depot->id.'" name="postal_code" inputmode="numeric" autocomplete="postal-code" maxlength="12" value="3610" aria-describedby="l_code_'.$depot->id.'-hint" >', $html, 'The other forms keep what is on record.');
+        $this->assertStringNotContainsString('<details class="ix-itemedit" open', $html);
+
+        $this->actingAs($this->owner)->from($edit)->post('/business/'.$this->acme->uuid.'/locations/'.$depot->id, ['location_form' => (string) $depot->id, 'label' => 'Depot', 'city' => 'Pinetown', 'postal_code' => '36 1O', 'country' => 'South Africa'])
+            ->assertSessionHasErrors('postal_code');
+
+        $html = $page();
+        $this->assertStringContainsString('value="36 1O" aria-describedby="l_code_'.$depot->id.'-hint" aria-invalid="true"', $html, 'A refused edit keeps what was typed.');
+        $this->assertStringContainsString('<details class="ix-itemedit" open >', $html, 'The refused edit is open, so the message is in view.');
+        $this->assertStringNotContainsString('value="40O1"', $html);
+        $this->assertSame('3610', $depot->fresh()->postal_code, 'Nothing is saved from a refused edit.');
     }
 
     public function test_the_profile_page_says_what_shape_each_number_takes_and_offers_the_provinces(): void

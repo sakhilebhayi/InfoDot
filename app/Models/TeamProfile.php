@@ -30,6 +30,9 @@ use Illuminate\Support\Carbon;
  * @property string|null $registration_country
  * @property Carbon|null $established_on
  * @property string|null $size
+ * @property string|null $size_band
+ * @property int|null $employee_count
+ * @property string|null $business_model
  * @property array|null $links
  * @property string $visibility
  * @property string|null $business_type
@@ -82,7 +85,7 @@ class TeamProfile extends Model
         'trading_name', 'description', 'industry', 'category', 'business_type', 'visibility', 'products_services', 'industries_served',
         'location', 'regions', 'website', 'contact_email', 'contact_phone',
         'registration_number', 'registration_country', 'established_on', 'size', 'links',
-        'objectives', 'stage', 'size_band', 'offering', 'challenges', 'billing_country', 'vat_number', 'field_sources',
+        'objectives', 'stage', 'size_band', 'employee_count', 'business_model', 'offering', 'challenges', 'billing_country', 'vat_number', 'field_sources',
     ];
 
     /** Fields a verification vouched for: changing one sends a verified business back for review (R-29 §13). */
@@ -106,6 +109,7 @@ class TeamProfile extends Model
     {
         return [
             'established_on' => 'date',
+            'employee_count' => 'integer',
             'links' => 'array',
             'objectives' => 'array',
             'challenges' => 'array',
