@@ -5,13 +5,16 @@ namespace App\Services\Growth;
 use App\Models\AcquisitionTouch;
 use App\Models\User;
 use App\Services\Sso\PlatformContext;
+use App\Support\CookieConsent;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Cookie;
 
 /**
  * R-59 Phase 1A: reads where a visitor came from, keeps it in one encrypted first-party cookie, and turns it into a single row when they
  * register. Only an arriving visit with a referral code, a campaign tag or a search or social referrer is kept; a plain visit sets nothing.
- * Everything read from the address or the cookie is validated and trimmed again before it is stored.
+ * R-71: the cookie is set only after the visitor accepts it. Before they choose, the arrival waits in the visit's own session; if they
+ * register in that same visit, it is used for their one sign-up row and then removed (no cookie is set). Decline discards it.
+ * Everything read from the address, the cookie or the session is validated and trimmed again before it is stored.
  */
 class Acquisition
 {
@@ -30,7 +33,7 @@ class Acquisition
     }
 
     /**
-     * The first-party cookie that keeps an arriving visit (R-71: only ever set after the visitor accepted it).
+     * The first-party cookie that keeps an arriving visit (R-71: set only after the visitor accepted it).
      *
      * @param  array{r: ?string, u: array<string, string>, h: ?string, p: ?string, at: int}  $arrival
      */
@@ -58,8 +61,34 @@ class Acquisition
             return null;
         }
 
-        $data = json_decode($raw, true);
+        return $this->checked(json_decode($raw, true));
+    }
 
+    /**
+     * R-71: the arrival waiting in this visit's session while the visitor has not answered the cookie banner. Never after Decline, and
+     * checked exactly like the cookie value. Used only for the sign-up row of an account made in the same visit.
+     *
+     * @return array{r: ?string, u: array<string, string>, h: ?string, p: ?string, at: int}|null
+     */
+    public function fromPending(Request $request): ?array
+    {
+        if (! $request->hasSession() || CookieConsent::choice($request) === CookieConsent::DECLINED) {
+            return null;
+        }
+
+        $data = $request->session()->get((string) config('acquisition.pending_key'));
+        $encoded = is_array($data) ? json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : false;
+
+        if (! is_string($encoded) || strlen($encoded) > 1200) {
+            return null;
+        }
+
+        return $this->checked($data);
+    }
+
+    /** @return array{r: ?string, u: array<string, string>, h: ?string, p: ?string, at: int}|null a kept arrival, every field checked again */
+    private function checked(mixed $data): ?array
+    {
         if (! is_array($data) || ! is_int($data['at'] ?? null) || $data['at'] > time() + 60 || $data['at'] < time() - config('acquisition.days') * 86400) {
             return null;
         }
@@ -101,14 +130,31 @@ class Acquisition
             return 'campaign';
         }
 
-        return $touch['h'] !== null && $this->isOrganicHost($touch['h']) ? 'organic' : 'direct';
+        if ($touch['h'] === null) {
+            return 'direct';
+        }
+
+        // Search first: a search host such as yandex.com would otherwise match the social x.com.
+        if ($this->hostIn($touch['h'], (array) config('acquisition.search_hosts'))) {
+            return 'organic';
+        }
+
+        return $this->hostIn($touch['h'], (array) config('acquisition.social_hosts')) ? 'social' : 'direct';
     }
 
-    /** One row for the new account, never more (the user id is unique). It must never stop a registration, so a failure is reported and swallowed. */
+    /**
+     * One row for the new account, never more (the user id is unique). It must never stop a registration, so a failure is reported and
+     * swallowed. The cookie comes first; without one, the arrival waiting in this visit's session (R-71, not after Decline) is used, then
+     * removed.
+     */
     public function record(User $user, Request $request): ?AcquisitionTouch
     {
         try {
-            $touch = $this->fromCookie($request);
+            $touch = $this->fromCookie($request) ?? $this->fromPending($request);
+
+            if ($request->hasSession()) {
+                $request->session()->forget((string) config('acquisition.pending_key'));
+            }
             $platform = $request->hasSession() ? app(PlatformContext::class)->platform()?->slug : null;
 
             return AcquisitionTouch::firstOrCreate(['user_id' => $user->id], [
@@ -172,9 +218,16 @@ class Acquisition
         return $host;
     }
 
+    /** Whether the host is a search or social site worth keeping on arrival. */
     private function isOrganicHost(string $host): bool
     {
-        foreach (config('acquisition.organic_hosts') as $needle) {
+        return $this->hostIn($host, (array) config('acquisition.organic_hosts'));
+    }
+
+    /** @param  array<int, string>  $needles */
+    private function hostIn(string $host, array $needles): bool
+    {
+        foreach ($needles as $needle) {
             if (str_contains($host, $needle)) {
                 return true;
             }
