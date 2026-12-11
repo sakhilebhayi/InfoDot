@@ -151,6 +151,26 @@ class ProcessAccess
     }
 
     /**
+     * W5: whoever works on a step, or runs the business's processes, says it is waiting for information or blocked, and takes it off hold:
+     * a manager, an approver, the person it was given to, or, when nobody has it, a person with the step's role.
+     */
+    public function canHold(User $user, ProcessRunStep $step): bool
+    {
+        $run = $step->run;
+        $team = $run->process->team;
+
+        if (! $run->isOpen() || $step->isDone() || ! $this->isMember($user, $team)) {
+            return false;
+        }
+
+        if ($this->drafts($user, $team) || $this->approves($user, $team) || (int) $step->assignee_id === (int) $user->id) {
+            return true;
+        }
+
+        return $step->assignee_id === null && $step->responsible_role !== null && $this->role($user, $team) === $step->responsible_role;
+    }
+
+    /**
      * Phase C1: the person who did the work of a step that needs sign-off, and cannot sign it off themself, puts it to the owner and the
      * administrators: the person it was given to, a manager, or, when nobody has it, a person with the step's role.
      */

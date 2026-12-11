@@ -17,6 +17,7 @@ use App\Models\TeamInvitation;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Booking\BookingActions;
+use App\Services\Commercial\BillingNotices;
 use App\Services\Notifications\NotificationPreferences;
 use App\Services\Platforms\PlatformNotices;
 use App\Services\Processes\ProcessAccess;
@@ -415,6 +416,10 @@ class InAppNotices
         // R-50. The reference carries the platform and what happened: "pe:{event}:{platform}:{type}".
         if ($notice->kind === UserNotice::PLATFORM_ENTITLEMENT) {
             return PlatformNotices::describe($notice->ref, $team, $name);
+        }
+
+        if ($notice->kind === UserNotice::LICENCE_BILLING) {
+            return BillingNotices::describe($notice->ref, $team, $name);
         }
 
         // R-49. The reference says which side the reader is on: "own:{team}:owner:…" or "own:{team}:{role they now hold}:…".
