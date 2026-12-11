@@ -88,10 +88,9 @@ class PublicDesignR57Test extends TestCase
 
         $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once, not once per scene');
         $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
-        // R-80: the three picture scenes became five questions, each with its own photograph.
-        // Five carry a photograph; the four frustrations carry a panel naming what helps.
-        $this->assertSame(14, substr_count($html, 'data-hq-photo'));
-        $this->assertSame(9, substr_count($html, 'hq__answer-name'));
+        // Owner, 2026-12-11: the questions stand beside what InfoDot is, without photographs; a signed-in person gets one photograph.
+        $this->assertSame(0, substr_count($html, 'data-hq-photo'));
+        $this->assertSame(5, substr_count($html, 'data-hq-slide '));
         $this->assertStringContainsString('data-hq-pause', $html, 'the changing questions can always be paused');
         $this->assertStringContainsString('aria-label="Pause the changing questions"', $html);
         $this->assertStringNotContainsString('Photograph by', $html, 'credits live on the About page');
@@ -122,6 +121,7 @@ class PublicDesignR57Test extends TestCase
         foreach ($uses as $name => $where) {
             $this->assertCount(1, array_unique($where), "the photograph {$name} appears in more than one place: ".implode(', ', array_unique($where)));
         }
-        $this->assertGreaterThanOrEqual(12, count($uses), 'the pages use a spread of different photographs');
+        // Owner, 2026-12-11: the homepage carries fewer photographs (the hero questions and the dream section had five of their own).
+        $this->assertGreaterThanOrEqual(8, count($uses), 'the pages use a spread of different photographs');
     }
 }
