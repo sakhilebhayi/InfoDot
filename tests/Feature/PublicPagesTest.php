@@ -134,9 +134,12 @@ class PublicPagesTest extends TestCase
         foreach (['Knowledge: stop figuring it out alone', 'Tools: stop juggling disconnected apps', "Connections: stop missing what you can't see", 'Progress: turn what you learn into what you do', 'Company first, public by choice', 'not every tool comes with every account'] as $words) {
             $this->assertStringContainsString($words, $features, $words);
         }
-        foreach (['What can I do with InfoDot?', 'Which business tools can I use?', 'What does it cost to join?', 'Creating an account is free.', 'writes down how it works'] as $words) {
+        foreach (['What can I do with InfoDot?', 'Which business tools can I use?', 'What does it cost to join?', 'Everything is free for now, and paid plans are on the way', 'writes down how it works'] as $words) {
             $this->assertStringContainsString($words, $faqs, $words);
         }
+        // Owner, 2026-12-11: the FAQ says what the homepage says about cost.
+        $this->assertStringNotContainsString('Creating an account is free.', $faqs);
+        $this->assertStringNotContainsString('Join InfoDot for free', $faqs);
         foreach ([$about, $features] as $page) {
             foreach (['Discover: learn what works', 'Grow: build your future', 'Discover. Find practical answers'] as $old) {
                 $this->assertStringNotContainsString($old, $page, $old);
