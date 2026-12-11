@@ -155,7 +155,8 @@ Route::post('/earn/idea-finder', [EarnController::class, 'find'])->middleware('t
 Route::get('/earn/packs', [EarnController::class, 'packs'])->middleware('throttle:120,1,earn.packs')->name('earn.packs');
 Route::get('/earn/packs/{pack:slug}', [EarnController::class, 'pack'])->middleware('throttle:120,1,earn.packs')->name('earn.pack');
 // R-76 P4: Sell what you know, the partner page and a partner's link (works signed out).
-Route::get('/earn/sell-what-you-know', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::get('/earn/sell-a-service', [PartnerController::class, 'sell'])->middleware('throttle:60,1,earn.sell')->name('earn.sell');
+Route::permanentRedirect('/earn/sell-what-you-know', '/earn/sell-a-service');
 Route::get('/earn/partners', [PartnerController::class, 'index'])->middleware('throttle:60,1,earn.partners')->name('earn.partners');
 Route::get('/p/{code}', [PartnerController::class, 'link'])->where('code', '[A-Za-z0-9]{4,16}')->middleware('throttle:60,1,earn.partner-link')->name('earn.partner.link');
 // R-76 P5: published business models and the 30-day challenge page (both readable signed out).

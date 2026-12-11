@@ -168,7 +168,7 @@ class NavSection
             request()->routeIs('gigs.index') => [['Gigs', null]],
             request()->routeIs('earn') => [['Earn', null]],
             request()->routeIs('earn.review*') => [['Moderation', null], ['Business packs', null]],
-            request()->routeIs('earn*') => [['Earn', route('earn')], [request()->routeIs('earn.challenge*') ? '30-day challenge' : (request()->routeIs('earn.model*', 'earn.share*') ? 'Copy a business' : null) ?? (request()->routeIs('earn.partners*') ? 'Dot partners' : (request()->routeIs('earn.sell') ? 'Sell what you know' : null)) ?? (request()->routeIs('earn.kit*') ? 'Starter kit' : (request()->routeIs('earn.pack', 'earn.packs') ? 'Business packs' : 'Idea finder')), null]],
+            request()->routeIs('earn*') => [['Earn', route('earn')], [request()->routeIs('earn.challenge*') ? '30-day challenge' : (request()->routeIs('earn.model*', 'earn.share*') ? 'Copy a business' : null) ?? (request()->routeIs('earn.partners*') ? 'Dot partners' : (request()->routeIs('earn.sell') ? 'Sell what you do as a service' : null)) ?? (request()->routeIs('earn.kit*') ? 'Starter kit' : (request()->routeIs('earn.pack', 'earn.packs') ? 'Business packs' : 'Idea finder')), null]],
             request()->routeIs('gigs.*') => [['Gigs', route('gigs.index')], [request()->routeIs('gigs.mine') ? 'My gigs' : (request()->routeIs('gigs.show') ? 'Gig' : 'Earning'), null]],
             request()->routeIs('business.show') => [['Business Network', route('businesses.index')], [self::title(Team::class, 'name', request()->route('team')?->id), null]],
             request()->routeIs('business.edit', 'business.update', 'business.media', 'business.media.remove') => [['Business Network', route('businesses.index')], ['Edit profile', null]],

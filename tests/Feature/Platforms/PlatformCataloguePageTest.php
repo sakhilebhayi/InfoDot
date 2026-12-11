@@ -50,6 +50,8 @@ class PlatformCataloguePageTest extends PlatformTestCase
 
     public function test_every_state_a_business_can_be_shown_appears_in_words_with_the_action_that_fits_the_owner(): void
     {
+        // These tests are about other states: open the platforms held as getting ready since 2026-12-11.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $team = $this->company();
         $owner = $team->owner;
 
@@ -81,7 +83,7 @@ class PlatformCataloguePageTest extends PlatformTestCase
             'press' => ['subscription_expired', 'Subscription expired', 'finance'],
             'pulse' => ['suspended', 'Suspended', 'details'],
             'auction' => ['temporarily_unavailable', 'Temporarily unavailable', 'details'],
-            'emall' => ['not_launched', 'Not launched yet', 'details'],
+            'emall' => ['not_launched', 'Getting ready', 'details'],
             'mines' => ['managed_in_platform', 'Managed in the platform', 'open'],
         ];
 

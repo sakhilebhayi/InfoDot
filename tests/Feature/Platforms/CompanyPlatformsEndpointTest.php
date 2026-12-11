@@ -34,6 +34,8 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
 
     public function test_it_lists_every_discoverable_platform_with_its_state_for_the_company(): void
     {
+        // These tests are about other states: open the platforms held as getting ready since 2026-12-11.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $team = $this->company();
         $this->activatePlatforms($team, 'forms');
 
