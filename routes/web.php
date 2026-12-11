@@ -70,6 +70,7 @@ use App\Http\Controllers\PlatformCatalogueController;
 use App\Http\Controllers\PlatformLaunchController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\PointsController;
+use App\Http\Controllers\ProcessInsightsController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\ProfilePhotoController;
@@ -390,6 +391,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::get('/templates', [ProcessTemplateController::class, 'index'])->name('.templates');
         Route::get('/templates/{template}', [ProcessTemplateController::class, 'show'])->name('.template');
         Route::post('/templates/{template}/use', [ProcessTemplateController::class, 'use'])->middleware('throttle:10,1,business.processes.write')->name('.template.use');
+        // Business journey, Phase F: how the processes run, behind the process insights switch.
+        Route::get('/insights', [ProcessInsightsController::class, 'show'])->middleware('throttle:30,1,business.processes.insights')->name('.insights');
         Route::get('/runs/{run}', [ProcessRunController::class, 'show'])->name('.run');
         Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
         Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
