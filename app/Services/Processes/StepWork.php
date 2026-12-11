@@ -100,6 +100,12 @@ class StepWork
         return $kind === null ? 'task' : (string) config("connect.work_kind_words.$kind.noun", 'checklist');
     }
 
+    /** Whether a step of this kind must be given to someone (onboarding is about one person; a document is not). */
+    public static function needsPerson(?string $kind): bool
+    {
+        return $kind !== null && (bool) config("connect.work_kind_words.$kind.needs_person", true);
+    }
+
     /** Who a step of this kind must be given to: "the person joining", "the person claiming". */
     public static function who(?string $kind): string
     {

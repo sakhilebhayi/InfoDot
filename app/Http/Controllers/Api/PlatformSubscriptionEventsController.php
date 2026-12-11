@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\PaymentEventRefusal;
 use App\Models\PlatformPaymentConfirmation;
 use App\Services\Licensing\LicenceBatchEvents;
 use App\Services\Platforms\PaymentConfirmations;
@@ -43,6 +44,8 @@ class PlatformSubscriptionEventsController extends Controller
         }
 
         if (! is_array($body) || ! $this->wellFormed($body)) {
+            PaymentEventRefusal::note(is_array($body) ? self::text($body['event_id'] ?? null) : null, 'platform', is_array($body) ? self::text($body['event'] ?? null) : null, 'The event was not in the agreed shape.');
+
             return response()->json(['error' => 'bad_request'], 400);
         }
 
@@ -51,6 +54,7 @@ class PlatformSubscriptionEventsController extends Controller
         } catch (PaymentEventRefused $e) {
             // Why it was refused is for the operator, never for the caller.
             Log::warning('A signed platform subscription event was refused.', ['event_id' => $body['event_id'], 'event' => $body['event'], 'why' => $e->getMessage()]);
+            PaymentEventRefusal::note((string) $body['event_id'], 'platform', (string) $body['event'], $e->getMessage());
 
             return response()->json(['error' => 'unprocessable'], 422);
         }
@@ -60,6 +64,8 @@ class PlatformSubscriptionEventsController extends Controller
     private function licenceEvent(array $body, LicenceBatchEvents $licences): JsonResponse
     {
         if ($body['kind'] !== 'licence_batch' || ! $this->wellFormedLicence($body)) {
+            PaymentEventRefusal::note(self::text($body['event_id'] ?? null), 'licence', self::text($body['type'] ?? null), 'The event was not in the agreed shape.');
+
             return response()->json(['error' => 'bad_request'], 400);
         }
 
@@ -67,6 +73,7 @@ class PlatformSubscriptionEventsController extends Controller
             return response()->json(['status' => $licences->apply($body)]);
         } catch (PaymentEventRefused $e) {
             Log::warning('A signed licence event was refused.', ['event_id' => $body['event_id'], 'type' => $body['type'], 'why' => $e->getMessage()]);
+            PaymentEventRefusal::note((string) $body['event_id'], 'licence', (string) $body['type'], $e->getMessage());
 
             return response()->json(['error' => 'unprocessable'], 422);
         }
@@ -148,5 +155,11 @@ class PlatformSubscriptionEventsController extends Controller
             && (array_key_exists('currency', $body) ? is_string($body['currency']) && preg_match('/\A[A-Z]{3}\z/', $body['currency']) === 1 : $amount === null)
             && $date('occurred_at', true) && $date('period_end', $confirms) && $date('grace_until', false)
             && (! $confirms || CarbonImmutable::parse($body['period_end'])->isFuture());
+    }
+
+    /** A short plain value from an untrusted body, or null. */
+    private static function text(mixed $value): ?string
+    {
+        return is_string($value) || is_int($value) ? mb_substr((string) $value, 0, 100) : null;
     }
 }

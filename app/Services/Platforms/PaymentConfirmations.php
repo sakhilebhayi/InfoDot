@@ -87,7 +87,7 @@ class PaymentConfirmations
                     'event_id' => (string) $body['event_id'], 'event' => $event, 'team_id' => $team->id, 'platform_key' => $key,
                     'plan_id' => $plan?->id, 'bundle_id' => $bundle?->id, 'amount_minor' => $body['amount_minor'] ?? null,
                     'currency' => $body['currency'] ?? null, 'reference' => (string) $body['reference'], 'period_ends_at' => $periodEnd,
-                    'occurred_at' => $occurred, 'outcome' => $newer ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(),
+                    'occurred_at' => $occurred, 'outcome' => $newer ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(), 'test_mode' => PlatformPaymentConfirmation::isTest($body),
                 ]);
 
                 if ($inserted === 0) {

@@ -8,6 +8,7 @@ use App\Services\Ops\OpsCheck;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Tests\Concerns\SellsInLiveMode;
 
 /**
  * The admin centre's records (R-50 section 9): the outbox with retry, the payments Dot.Finance confirmed, and the
@@ -15,6 +16,8 @@ use Illuminate\Support\Str;
  */
 class AdminRecordsTest extends AdminCentreTestCase
 {
+    use SellsInLiveMode;
+
     public function test_the_outbox_shows_each_state_and_a_parked_event_can_be_retried(): void
     {
         $admin = $this->administrator();
@@ -61,6 +64,8 @@ class AdminRecordsTest extends AdminCentreTestCase
         $this->entitlements()->grantComplimentary($team, 'forms', $admin, null, self::WHY);
         $this->actingAs($admin)->get('/admin/platforms/payments')->assertOk()->assertSee('Dot.Finance has not confirmed any payment yet')->assertDontSee('ZAR');
 
+        // C6: counted only in live mode; a payment confirmed before live is a test (tests/Feature/Commercial/MoneyViewTest.php).
+        $this->goLive();
         $this->deliver($this->paymentEvent($team), $key)->assertOk();
         $this->deliver($this->paymentEvent($team, 'renewed'), $key)->assertOk();
         $this->deliver($this->paymentEvent($team, 'refunded', ['amount_minor' => 10000]), $key)->assertOk();
