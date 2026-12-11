@@ -93,51 +93,20 @@ class PlatformSubscriptionEventsController extends Controller
             return false;
         }
 
-        $string = fn (string $field, int $max) => is_string($body[$field] ?? null) && $body[$field] !== '' && strlen($body[$field]) <= $max;
-        $uuid = fn (string $field) => is_string($body[$field] ?? null) && preg_match('/\A[0-9a-fA-F-]{36}\z/', $body[$field]) === 1;
-        $date = function (string $field, bool $required) use ($body): bool {
-            if (! array_key_exists($field, $body)) {
-                return ! $required;
-            }
-
-            try {
-                return is_string($body[$field]) && preg_match('/\A\d{4}-\d{2}-\d{2}T/', $body[$field]) === 1 && CarbonImmutable::parse($body[$field])->year < 2200;
-            } catch (Throwable) {
-                return false;
-            }
-        };
-
         $received = in_array($type, [PlatformPaymentConfirmation::PAID, PlatformPaymentConfirmation::RENEWED], true);
-        $amount = $body['amount_minor'] ?? null;
 
-        return $string('event_id', 100) && preg_match('/\A[A-Za-z0-9._:-]+\z/', $body['event_id']) === 1
-            && $uuid('batch_uuid') && $uuid('team_uuid') && $string('paystack_reference', 120)
+        return self::eventId($body)
+            && self::uuid($body, 'batch_uuid') && self::uuid($body, 'team_uuid') && self::string($body, 'paystack_reference', 120)
             && is_int($body['quantity'] ?? null) && $body['quantity'] >= 1 && $body['quantity'] <= 1000
             && in_array($body['interval'] ?? null, ['month', 'year'], true)
-            && ($amount === null ? ! $received : is_int($amount) && $amount >= ($received ? 1 : 0))
-            && (array_key_exists('currency', $body) ? is_string($body['currency']) && preg_match('/\A[A-Z]{3}\z/', $body['currency']) === 1 : $amount === null)
-            && $date('period_start', $received) && $date('period_end', $received) && $date('occurred_at', false)
-            && (! $received || (CarbonImmutable::parse($body['period_end'])->isFuture() && CarbonImmutable::parse($body['period_end'])->gt(CarbonImmutable::parse($body['period_start']))));
+            && self::money($body, $received, $received ? 1 : 0)
+            && self::date($body, 'period_start', $received) && self::date($body, 'period_end', $received) && self::date($body, 'occurred_at', false)
+            && (! $received || self::periodAhead($body));
     }
 
     /** @param  array<mixed>  $body */
     private function wellFormed(array $body): bool
     {
-        $string = fn (string $field, int $max, bool $required = true) => array_key_exists($field, $body)
-            ? is_string($body[$field]) && $body[$field] !== '' && strlen($body[$field]) <= $max
-            : ! $required;
-        $date = function (string $field, bool $required) use ($body): bool {
-            if (! array_key_exists($field, $body)) {
-                return ! $required;
-            }
-
-            try {
-                return is_string($body[$field]) && preg_match('/\A\d{4}-\d{2}-\d{2}T/', $body[$field]) === 1 && CarbonImmutable::parse($body[$field])->year < 2200;
-            } catch (Throwable) {
-                return false;
-            }
-        };
-
         $event = $body['event'] ?? null;
 
         if (! is_string($event) || ! in_array($event, PlatformPaymentConfirmation::EVENTS, true)) {
@@ -146,15 +115,89 @@ class PlatformSubscriptionEventsController extends Controller
 
         $money = in_array($event, [PlatformPaymentConfirmation::PAID, PlatformPaymentConfirmation::RENEWED, PlatformPaymentConfirmation::REFUNDED], true);
         $confirms = $money && $event !== PlatformPaymentConfirmation::REFUNDED;
+
+        return self::eventId($body)
+            && self::string($body, 'company_uuid', 36) && self::string($body, 'platform', 40) && self::string($body, 'reference', 120)
+            && self::optionalString($body, 'plan', 60) && self::optionalString($body, 'bundle', 60)
+            && self::money($body, $money, $confirms ? 1 : 0)
+            && self::date($body, 'occurred_at', true) && self::date($body, 'period_end', $confirms) && self::date($body, 'grace_until', false)
+            && (! $confirms || CarbonImmutable::parse($body['period_end'])->isFuture());
+    }
+
+    /**
+     * The event's own id: up to 100 characters of letters, digits and . _ : -
+     *
+     * @param  array<mixed>  $body
+     */
+    private static function eventId(array $body): bool
+    {
+        return self::string($body, 'event_id', 100) && preg_match('/\A[A-Za-z0-9._:-]+\z/', $body['event_id']) === 1;
+    }
+
+    /** @param  array<mixed>  $body */
+    private static function string(array $body, string $field, int $max): bool
+    {
+        return is_string($body[$field] ?? null) && $body[$field] !== '' && strlen($body[$field]) <= $max;
+    }
+
+    /**
+     * Left out, or a string as string() requires.
+     *
+     * @param  array<mixed>  $body
+     */
+    private static function optionalString(array $body, string $field, int $max): bool
+    {
+        return ! array_key_exists($field, $body) || (is_string($body[$field]) && $body[$field] !== '' && strlen($body[$field]) <= $max);
+    }
+
+    /** @param  array<mixed>  $body */
+    private static function uuid(array $body, string $field): bool
+    {
+        return is_string($body[$field] ?? null) && preg_match('/\A[0-9a-fA-F-]{36}\z/', $body[$field]) === 1;
+    }
+
+    /**
+     * The amount in minor units and its currency: an amount must be there when the event moves money, is a whole number
+     * of at least $min, and comes with a three-letter currency; a currency without an amount is allowed.
+     *
+     * @param  array<mixed>  $body
+     */
+    private static function money(array $body, bool $required, int $min): bool
+    {
         $amount = $body['amount_minor'] ?? null;
 
-        return $string('event_id', 100) && preg_match('/\A[A-Za-z0-9._:-]+\z/', $body['event_id']) === 1
-            && $string('company_uuid', 36) && $string('platform', 40) && $string('reference', 120)
-            && $string('plan', 60, false) && $string('bundle', 60, false)
-            && ($amount === null ? ! $money : is_int($amount) && $amount >= ($confirms ? 1 : 0))
-            && (array_key_exists('currency', $body) ? is_string($body['currency']) && preg_match('/\A[A-Z]{3}\z/', $body['currency']) === 1 : $amount === null)
-            && $date('occurred_at', true) && $date('period_end', $confirms) && $date('grace_until', false)
-            && (! $confirms || CarbonImmutable::parse($body['period_end'])->isFuture());
+        return ($amount === null ? ! $required : is_int($amount) && $amount >= $min)
+            && (array_key_exists('currency', $body) ? is_string($body['currency']) && preg_match('/\A[A-Z]{3}\z/', $body['currency']) === 1 : $amount === null);
+    }
+
+    /**
+     * An ISO 8601 date and time before the year 2200, or left out when it is not required.
+     *
+     * @param  array<mixed>  $body
+     */
+    private static function date(array $body, string $field, bool $required): bool
+    {
+        if (! array_key_exists($field, $body)) {
+            return ! $required;
+        }
+
+        try {
+            return is_string($body[$field]) && preg_match('/\A\d{4}-\d{2}-\d{2}T/', $body[$field]) === 1 && CarbonImmutable::parse($body[$field])->year < 2200;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /**
+     * A paid licence period still running, and ending after it starts.
+     *
+     * @param  array<mixed>  $body
+     */
+    private static function periodAhead(array $body): bool
+    {
+        $end = CarbonImmutable::parse($body['period_end']);
+
+        return $end->isFuture() && $end->gt(CarbonImmutable::parse($body['period_start']));
     }
 
     /** A short plain value from an untrusted body, or null. */

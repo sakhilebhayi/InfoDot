@@ -404,32 +404,24 @@ class PlatformActivityFeed
         $at = is_string($item['at'] ?? null) ? rescue(fn () => Carbon::parse($item['at']), null, false) : null;
         $kind = $item['kind'] ?? null;
         $due = $item['due'] ?? null;
-        $dueOn = is_string($due) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $due) === 1 ? rescue(fn () => Carbon::createFromFormat('!Y-m-d', $due), null, false) : null;
-        // createFromFormat rolls 30 February over into March; a date that does not read back the same is not a real date.
-        $dueOn = $dueOn instanceof Carbon && $dueOn->format('Y-m-d') === $due ? $dueOn : null;
+        $dueOn = $this->dueOn($due);
 
-        if (($kind !== null && ! in_array($kind, PlatformActivity::KINDS, true)) || ($due !== null && ! $dueOn instanceof Carbon)) {
+        if (($kind !== null && ! in_array($kind, PlatformActivity::KINDS, true)) || ($due !== null && $dueOn === null)) {
             return $id;
         }
 
-        if ($title === '' || $what === '' || ! in_array($audience, PlatformActivity::AUDIENCES, true) || ! is_string($priority) || ! isset(UserNotice::PRIORITIES[$priority]) || $at === null) {
-            return $id;
-        }
-
-        if (! $this->onPlatform($platform, $item['url'] ?? null)) {
+        if (! $this->complete($title, $what, $audience, $priority, $at) || ! $this->onPlatform($platform, $item['url'] ?? null)) {
             return $id;
         }
 
         $userId = null;
 
         if ($audience === 'person') {
-            $person = is_string($item['person'] ?? null) ? User::where('uuid', $item['person'])->first() : null;
+            $userId = $this->memberId($team, $item['person'] ?? null);
 
-            if ($person === null || ! $person->belongsToTeam($team)) {
+            if ($userId === null) {
                 return $id;
             }
-
-            $userId = $person->id;
         }
 
         return [
@@ -437,6 +429,33 @@ class PlatformActivityFeed
             'title' => mb_substr($title, 0, 160), 'what' => mb_substr($what, 0, 160), 'url' => (string) $item['url'],
             'priority' => $priority, 'kind' => $kind, 'due_on' => $dueOn?->toDateString(), 'happened_at' => $at->gt(now()) ? now() : $at,
         ];
+    }
+
+    /** A due date as Y-m-d, or null. createFromFormat rolls 30 February over into March; a date that does not read back the same is not a real date. */
+    private function dueOn(mixed $due): ?Carbon
+    {
+        $dueOn = is_string($due) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $due) === 1 ? rescue(fn () => Carbon::createFromFormat('!Y-m-d', $due), null, false) : null;
+
+        return $dueOn instanceof Carbon && $dueOn->format('Y-m-d') === $due ? $dueOn : null;
+    }
+
+    /**
+     * The item says what it is and when, to a known audience, at a known priority.
+     *
+     * @phpstan-assert-if-true Carbon $at
+     */
+    private function complete(string $title, string $what, mixed $audience, mixed $priority, ?Carbon $at): bool
+    {
+        return $title !== '' && $what !== '' && in_array($audience, PlatformActivity::AUDIENCES, true)
+            && is_string($priority) && isset(UserNotice::PRIORITIES[$priority]) && $at !== null;
+    }
+
+    /** The id of the person an item is for, when they belong to the company. */
+    private function memberId(Team $team, mixed $uuid): ?int
+    {
+        $person = is_string($uuid) ? User::where('uuid', $uuid)->first() : null;
+
+        return $person !== null && $person->belongsToTeam($team) ? $person->id : null;
     }
 
     /** The link opens on the platform itself: https, the platform's own host, no more than 500 characters. */
