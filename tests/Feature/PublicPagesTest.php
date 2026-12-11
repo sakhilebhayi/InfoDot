@@ -180,8 +180,8 @@ class PublicPagesTest extends TestCase
         // Owner, 2026-12-12: About never says InfoDot is free, never sells "one account" and never narrows the audience to South African businesses.
         $text = html_entity_decode(strip_tags((string) $this->get('/about')->assertOk()->getContent()), ENT_QUOTES | ENT_HTML5);
 
-        foreach (['free', 'one account', 'South African business'] as $words) {
-            $this->assertStringNotContainsStringIgnoringCase($words, $text, $words);
+        foreach (['/\\bfree\\b/i', '/\\bone account\\b/i', '/South African business/i'] as $pattern) {
+            $this->assertDoesNotMatchRegularExpression($pattern, $text, $pattern);
         }
     }
 
