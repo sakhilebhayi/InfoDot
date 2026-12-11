@@ -62,58 +62,6 @@
                     </ul>
                 </section>
 
-                @if ($manages)
-                    <section class="ix-yd-box" aria-labelledby="yd-people-h" data-workspace-people>
-                        @php($leave = collect($staff)->whereNotNull('away')->count())
-                        @php($in = collect($staff)->whereNull('away')->where('online', true)->count())
-                        <div class="ix-yd-box__head"><h2 id="yd-people-h">People</h2><span>{{ $in }} in, @if ($leave){{ $leave }} on leave, @endif{{ count($staff) - $in - $leave }} out</span></div>
-                        <ul class="ix-yd-who">
-                            @foreach ($staff as $person)
-                                <li>
-                                    <a href="{{ route('profile.show', ['id' => $person['user']->id]) }}">{{ $person['user']->name }}</a>
-                                    <span class="ix-yd-who__role">{{ $person['role'] }}</span>
-                                    <span @class(['ix-yd-who__st', 'is-on' => $person['online'] && ! $person['away'], 'is-leave' => $person['away']])>
-                                        @if ($person['away'])
-                                            On leave until {{ $person['away']->format('j M') }}
-                                        @elseif ($person['online'])
-                                            Online now
-                                        @elseif ($person['seen'])
-                                            Last seen <time datetime="{{ $person['seen']->toIso8601String() }}">{{ $person['seen']->isToday() ? 'today, '.$person['seen']->format('H:i') : $person['seen']->format('j M, H:i') }}</time>
-                                        @else
-                                            Not signed in yet
-                                        @endif
-                                    </span>
-                                </li>
-                            @endforeach
-                        </ul>
-                        @if ($memberCount > count($staff))
-                            <p class="ix-yd-box__note">And {{ $memberCount - count($staff) }} more.</p>
-                        @endif
-                        <p class="ix-yd-box__note">Online comes from InfoDot sign-ins{{ $company && collect($company['platforms'])->contains('key', 'hr') ? ', leave from Dot.HR' : '' }}.</p>
-                        <a class="ix-yd-box__more" href="{{ route('teams.show', $team) }}">Invite and manage people</a>
-                    </section>
-                @endif
-
-                {{-- Notice board: when each platform last reported, and what changed in the company lately. --}}
-                <section class="ix-yd-box" aria-labelledby="ws-act-h" data-workspace-activity>
-                    <div class="ix-yd-box__head"><h2 id="ws-act-h">Notice board</h2></div>
-                    @if ($freshness !== [])
-                        <ul class="ix-yd-log">
-                            @foreach ($freshness as $f)
-                                <li @class(['is-quiet' => $f['quiet']])>
-                                    <span>{{ $f['name'] }} {{ $f['quiet'] ? 'has been quiet' : 'reported' }}</span>
-                                    <time datetime="{{ $f['reported_at']->toIso8601String() }}">{{ $f['quiet'] ? 'since '.$f['reported_at']->format('j M') : ($f['reported_at']->isToday() ? $f['reported_at']->format('H:i') : $f['reported_at']->format('j M')) }}</time>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                    @if ($activity === [])
-                        <p class="ix-yd-box__note">Nothing has happened in the last {{ \App\Services\Workspace\CompanyActivity::DAYS }} days that you can see.</p>
-                    @else
-                        @include('business._activity-list', ['entries' => array_slice($activity, 0, 3)])
-                    @endif
-                    <a class="ix-yd-box__more" href="{{ route('business.activity', $team) }}">All business activity</a>
-                </section>
             </aside>
 
             <div class="ix-yd__main">
@@ -166,10 +114,8 @@
                 </div>
 
                 <div class="ix-yd-plan">
+                    @include('office._tray')
                     @foreach ($rooms as $i => $room)
-                        @if ($i === 1)
-                            @include('office._tray')
-                        @endif
                         <section @class(['ix-yd-room', 'is-'.$room['tone'], 'ix-yd-room--wide' => $i === 0]) aria-labelledby="dept-{{ $room['key'] }}-h" data-office-department="{{ $room['key'] }}">
                             <header class="ix-yd-plate ix-yd-plate--{{ $plate[$room['key']] ?? 'plat' }}">
                                 <h2 id="dept-{{ $room['key'] }}-h">{{ $room['label'] }}</h2>
@@ -196,9 +142,6 @@
                             </div>
                         </section>
                     @endforeach
-                    @if ($rooms->count() < 2)
-                        @include('office._tray')
-                    @endif
 
                     {{-- Growing the business: the journey level, the next step and the processes under way. --}}
                     <section @class(['ix-yd-grow', 'ix-yd-grow--full' => $suggestions === []]) aria-labelledby="dept-journey-h" data-office-department="journey" @if ($desk) data-journey-desk @endif>
@@ -279,6 +222,77 @@
                     @endif
                 </div>
             </div>
+
+            {{-- Beside the reception on a wide screen; after the office on a phone or tablet, so what needs the person comes first there. --}}
+            <aside class="ix-yd__side ix-yd__side--board" aria-label="People and notice board">
+                @if ($manages)
+                    <section class="ix-yd-box" aria-labelledby="yd-people-h" data-workspace-people>
+                        @php($leave = collect($staff)->whereNotNull('away')->count())
+                        @php($in = collect($staff)->whereNull('away')->where('online', true)->count())
+                        <div class="ix-yd-box__head"><h2 id="yd-people-h">People</h2><span>{{ $in }} in, @if ($leave){{ $leave }} on leave, @endif{{ count($staff) - $in - $leave }} out</span></div>
+                        <ul class="ix-yd-who">
+                            @foreach ($staff as $person)
+                                <li>
+                                    <a href="{{ route('profile.show', ['id' => $person['user']->id]) }}">{{ $person['user']->name }}</a>
+                                    <span class="ix-yd-who__role">{{ $person['role'] }}</span>
+                                    <span @class(['ix-yd-who__st', 'is-on' => $person['online'] && ! $person['away'], 'is-leave' => $person['away']])>
+                                        @if ($person['away'])
+                                            On leave until {{ $person['away']->format('j M') }}
+                                        @elseif ($person['online'])
+                                            Online now
+                                        @elseif ($person['seen'])
+                                            Last seen <time datetime="{{ $person['seen']->toIso8601String() }}">{{ $person['seen']->isToday() ? 'today, '.$person['seen']->format('H:i') : $person['seen']->format('j M, H:i') }}</time>
+                                        @else
+                                            Not signed in yet
+                                        @endif
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
+                        @if ($memberCount > count($staff))
+                            <p class="ix-yd-box__note">And {{ $memberCount - count($staff) }} more.</p>
+                        @endif
+                        <p class="ix-yd-box__note">Online comes from InfoDot sign-ins{{ $company && collect($company['platforms'])->contains('key', 'hr') ? ', leave from Dot.HR' : '' }}.</p>
+                        <a class="ix-yd-box__more" href="{{ route('teams.show', $team) }}">Invite and manage people</a>
+                    </section>
+                @endif
+
+                {{-- Notice board: when each platform last reported, and what changed in the company lately. --}}
+                <section class="ix-yd-box" aria-labelledby="ws-act-h" data-workspace-activity>
+                    <div class="ix-yd-box__head"><h2 id="ws-act-h">Notice board</h2></div>
+                    @if ($freshness !== [])
+                        @php([$quietFeeds, $liveFeeds] = collect($freshness)->partition(fn ($f) => $f['quiet']))
+                        @php($latest = $liveFeeds->max('reported_at'))
+                        <ul class="ix-yd-log">
+                            @foreach ($quietFeeds as $f)
+                                @include('office._feed-line', ['f' => $f])
+                            @endforeach
+                            @if ($liveFeeds->count() > 4)
+                                <li class="ix-yd-log__fold">
+                                    <details class="ix-yd-more">
+                                        <summary>{{ $liveFeeds->count() }} platforms reported, the last at {{ $latest->isToday() ? $latest->format('H:i') : $latest->format('j M H:i') }}</summary>
+                                        <ul class="ix-yd-log">
+                                            @foreach ($liveFeeds as $f)
+                                                @include('office._feed-line', ['f' => $f])
+                                            @endforeach
+                                        </ul>
+                                    </details>
+                                </li>
+                            @else
+                                @foreach ($liveFeeds as $f)
+                                    @include('office._feed-line', ['f' => $f])
+                                @endforeach
+                            @endif
+                        </ul>
+                    @endif
+                    @if ($activity === [])
+                        <p class="ix-yd-box__note">Nothing has happened in the last {{ \App\Services\Workspace\CompanyActivity::DAYS }} days that you can see.</p>
+                    @else
+                        @include('business._activity-list', ['entries' => array_slice($activity, 0, 3)])
+                    @endif
+                    <a class="ix-yd-box__more" href="{{ route('business.activity', $team) }}">All business activity</a>
+                </section>
+            </aside>
         </div>
     </div>
 </x-app-layout>
