@@ -118,10 +118,43 @@ Found while testing, left as it is: `ProcessAccess` remembers each person's role
 - 306 process, journey and workspace tests pass.
 - Full suite: 4,092 passed, 4 skipped, 9 incomplete.
 
+## 2e: `GigBoard` split
+
+`GigBoard` holds the gig money rules (R-76): the business's payment is held by Dot.Finance, the earner is paid on acceptance, after the auto-payout window, or as a moderator decides. It was 747 lines and 43 methods.
+
+Tests came first. The coverage report showed 71 statements no test reached. The new `GigBoardRulesTest` (15 tests) covers:
+- the money paths first: Finance's refund events, payout events with an old key, `charge.failed`, unknown event types, a review that gives the earner nothing (price and fee refunded, nothing paid out), a payout or refund Finance could not take (left to try again on the next look), and an earner with no payout account;
+- then the refusals: posting limits, applications past the due date, blocked or over the daily limit, withdrawing, choosing, resuming a payment, stepping away inside the payment window, and the wrong side acting;
+- ratings, reports and blocking a business.
+
+They passed before the split, then again after it. One statement stays untested: the second "is it still due?" check inside the payout lock, which only matters when two page views race.
+
+The work now sits in three classes, with the method bodies moved unchanged:
+- `GigRules`: who may do what. It reads only.
+- `GigMoney`: completing a gig and asking Finance to pay, refunds, ending a gig without work, payouts that fell due, and Finance's signed events.
+- `GigDisputes`: opening, answering and deciding a review.
+
+`GigBoard` keeps earners, posting, applying, choosing and paying, the work itself, ratings, reports and blocks. It stays the one door every screen, Finance's events controller and the release command use, so none of them changed.
+
+One change inside a method: Finance's event handler was one 73-line `switch`. It is now a `match` that calls one small method per event type, with the same checks and the same answers.
+
+| | Before | After |
+|---|---|---|
+| Largest file | 747 lines (`GigBoard`) | 426 lines (`GigBoard`) |
+| Most complex method | 14 | 13 |
+| Longest method | 73 lines (Finance's events) | 35 lines (`decideDispute`) |
+| Untested statements | 71 | 1 (the race check above) |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- 92 gig and earn tests pass.
+- Full suite: 4,107 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
-   - `GigBoard` (`ProcessService` done in 2d);
+   - `ProcessService` (2d) and `GigBoard` (2e) done;
    - then `InAppNotices`, `AttachmentService` and `TeamMediaService`;
    - `SeminarService` and `Entitlements` last.
 2. Views and CSS, in the design direction.
