@@ -49,7 +49,7 @@ app/Models/Enquiry.php,Model,A conversation between a person and a business in t
 app/Models/EmailSuppression.php,Model,"An address that must not be emailed by the journey engine: it bounced, complained, or was added by hand. */",17,1,1,4,1,100,,Low,,Not reviewed,,,
 app/Models/ReputationAppeal.php,Model,,22,2,1,4,2,100,,Low,no description,Not reviewed,,,
 app/Models/BusinessCollection.php,Model,"A person's private list of businesses (R-33 §8): suppliers, contractors, businesses to contact",36,2,1,4,3,50,,Medium,coverage 50%,Improvement identified,,,
-app/Models/Steps.php,Model,,41,1,1,4,3,100,,Low,no description,Not reviewed,,,
+app/Models/Steps.php,Model,,41,1,1,4,3,100,,Low,no description,Refactored,Dropped the unused Search trait and its column list,Full suite,Same output; tests pass
 app/Models/Associates.php,Model,,22,1,1,4,2,0,yes,Medium,coverage 0%; no description; small and little exercised: check whether it is still used,Improvement identified,,,
 app/Models/TeamInvitation.php,Model,An invitation to join a company. It lives for a set number of days (config licensing.invitation_days) from when it was,77,6,2,6,5,100,,Low,,Not reviewed,,,
 app/Models/JourneyAnswer.php,Model,"Business journey, Phase C1: a company's answer about one library process, from the setup check.",53,2,1,4,3,50,,Medium,coverage 50%,Improvement identified,,,
@@ -103,7 +103,7 @@ app/Models/Seminar.php,Model,A free seminar a person hosts. The join link is the
 app/Models/ReferralReward.php,Model,"R-59 Phase 1C: a milestone reward, held for the holding period, then due; reversed if the referrals behind it are. */",17,1,1,4,1,100,,Low,,Not reviewed,,,
 app/Models/BookingSetting.php,Model,How one business takes appointments (R-63). One row per business; a business with no row takes no bookings and `forTeam()` hands back the,85,5,2,14,3,95,,Low,,Not reviewed,,,
 app/Models/GigRating.php,Model,"One side's rating of the other after a completed gig: the business rates the earner and the earner rates the business, once each (R-76 P1). ",23,1,1,4,2,0,,Medium,coverage 0%,Improvement identified,,,
-app/Models/Search.php,Model,,58,2,4,29,0,0,,Medium,coverage 0%; no description,Improvement identified,,,
+app/Models/Search.php,Model,,58,2,4,29,0,0,,Medium,coverage 0%; no description,Removed,"Deleted: MySQL full-text scope, called nowhere (only Scout search is used)",Full suite,Same output; tests pass
 app/Models/GigReport.php,Model,"Someone told the moderators that a gig, its business or its earner is not right (R-76 P1). */",26,2,1,4,2,50,,Medium,coverage 50%,Improvement identified,,,
 app/Models/Like.php,Model,,39,4,1,4,4,25,,Medium,coverage 25%; no description,Improvement identified,,,
 app/Models/Passport/Client.php,Model,"Every client of this identity provider is a first-party Dot platform, registered and active in",22,1,2,4,3,100,,Low,,Not reviewed,,,
@@ -495,12 +495,12 @@ app/Services/Platforms/PlatformRecommendations.php,Service,Suggests platforms to
 app/Services/Platforms/PlatformNotices.php,Service,"Tells a company's owner and administrators, in InfoDot, when the company's entitlement to a platform changes",119,5,21,28,10,69,,Medium,most complex method scores 21; coverage 69%,Improvement identified,,,
 app/Services/Platforms/CatalogueAdmin.php,Service,"The only writer of the catalogue, the plans and the bundles once they exist (R-50 section 9). Platform",386,20,22,39,11,90,,Medium,most complex method scores 22,Improvement identified,,,
 app/Services/Platforms/AccessDecision.php,Service,"The answer PlatformAccess gives: allowed or not, the one reason, and the company that was judged. Two answers let a",84,6,1,5,1,100,,Low,,Not reviewed,,,
-app/Services/Platforms/Moderators.php,Service,"Who is a moderator. Like the platform administrator role, this is given and taken away from a shell on the host and from nowhere",79,5,4,19,4,100,,Low,,Not reviewed,,,
+app/Services/Platforms/Moderators.php,Service,"Who is a moderator. Like the platform administrator role, this is given and taken away from a shell on the host and from nowhere",79,5,4,19,4,100,,Low,,Reviewed,"No change: 4 shared blocks in small role-granting classes that differ in column, audit wording and the last-moderator guard; sharing adds indirection to a security path",Existing tests,Not changed
 app/Services/Platforms/CatalogueSync.php,Service,Gives every platform a person can see its catalogue row (R-50). Run by the migration that creates the table and by,72,2,17,43,3,97,,Medium,,Not reviewed,,,
 app/Services/Platforms/PlatformAccess.php,Service,The one place that decides whether a person may open a platform for a company (R-50 section 5). Every door asks,239,12,27,66,12,100,,Medium,most complex method scores 27,Improvement identified,,,
 app/Services/Platforms/EntitlementRefused.php,Service,"An entitlement change that the rules do not allow (activating a platform that has a price, changing one that is",12,0,0,0,1,,yes,Medium,not in the coverage report,Not reviewed,,,
 app/Services/Platforms/CompanyCatalogue.php,Service,"The catalogue as one company and one person see it (R-50 section 7): every platform a business may be shown, with",300,16,28,49,10,95,,Medium,most complex method scores 28,Improvement identified,,,
-app/Services/Platforms/PlatformAdministrators.php,Service,Who is a platform administrator (R-50). The role is given and taken away from a shell on the host and from nowhere,74,5,4,19,4,100,,Low,,Not reviewed,,,
+app/Services/Platforms/PlatformAdministrators.php,Service,Who is a platform administrator (R-50). The role is given and taken away from a shell on the host and from nowhere,74,5,4,19,4,100,,Low,,Reviewed,"No change: 4 shared blocks in small role-granting classes that differ in column, audit wording and the last-moderator guard; sharing adds indirection to a security path",Existing tests,Not changed
 app/Services/Platforms/EntitlementOutbox.php,Service,"Durable delivery of entitlement changes to the platform they are about (R-50), in the shape of the points outbox",184,5,14,71,9,97,yes,Medium,,Not reviewed,,,
 app/Services/Platforms/PlatformRefusal.php,Service,"Turns a refused access decision into the page a person reads (R-50 section 5): what happened, in plain words, and",133,5,37,80,6,94,,High,most complex method scores 37; longest method 80 lines,Improvement identified,,,
 app/Services/Platforms/PreloadedAccess.php,Service,"PlatformAccess for a page that asks about every platform at once (the Platforms page, Dot Apps, the Analytics",94,7,3,10,6,88,,Low,,Not reviewed,,,
@@ -523,7 +523,7 @@ app/Services/Booking/Availability.php,Service,"What is bookable, worked out on t
 app/Services/Booking/Slot.php,Service,"One bookable start time for one appointment type (R-63): UTC instants, and the provider who would take it (null = the business itself). */",16,1,1,5,1,100,,Low,,Not reviewed,,,
 app/Services/Booking/BookingCsv.php,Service,"Writes the booking export as CSV. A cell that starts like a spreadsheet formula is prefixed so it opens as text, never as something that run",46,2,5,14,0,100,,Low,,Not reviewed,,,
 app/Services/Booking/BookingReport.php,Service,"The booking reports (R-63 phase 6): counts, popular types, a trend, utilisation and the no-show rate, worked out from what was really record",191,8,9,28,8,99,,Low,,Not reviewed,,,
-app/Services/Booking/BookingFeature.php,Service,Whether appointment booking is open at all: the `bookings` feature of InfoDot in the central feature-control system (R-61). An administrator,43,3,3,9,1,100,,Low,,Not reviewed,,,
+app/Services/Booking/BookingFeature.php,Service,Whether appointment booking is open at all: the `bookings` feature of InfoDot in the central feature-control system (R-61). An administrator,43,3,3,9,1,100,,Low,,Refactored,Reads its row through the shared InfoDotFeature base; only the key stays here,tests/Feature/Booking,Same output; tests pass
 app/Services/Booking/Bookings.php,Service,"Making and withdrawing a booking (R-63 phase 3): the one place a customer's booking is created, so every rule is applied once.",278,9,20,85,9,99,,Medium,most complex method scores 20; longest method 85 lines,Improvement identified,,,
 app/Services/Booking/BookingSettings.php,Service,"Saves a business's booking settings and writes the audit trail (R-63). The only place settings change, so every change is recorded: which",64,1,12,38,5,95,,Low,,Not reviewed,,,
 app/Services/Booking/BookingActions.php,Service,"What a business does with a booking (R-63 phase 4): accept or reject a request, cancel, move to another time, hand to another provider, mark",254,16,9,34,10,100,,Medium,,Not reviewed,,,
@@ -543,7 +543,7 @@ app/Services/Processes/StepNotices.php,Service,"Knowledge to execution Phase 3 (
 app/Services/Processes/ProcessAccess.php,Service,"Who may do what with a business's processes (owner decision 4, 2026-12-08):",174,13,11,24,8,100,,Low,,Not reviewed,,,
 app/Services/Reputation/RingDetector.php,Service,Finds groups of accounts that accept each other's answers (see config/reputation.php `rings`). It only ever writes advisory,226,5,17,50,6,100,,Medium,,Not reviewed,,,
 app/Services/Reputation/ReputationEngine.php,Service,"Works out a person's six-dimension knowledge score and tier from facts already in InfoDot, by the rules in config/reputation.php.",268,12,9,59,14,99,,Medium,,Not reviewed,,,
-app/Services/Workspace/WorkspaceFeature.php,Service,"Whether the business workspace (W1) is the signed-in home: the `workspace` feature of InfoDot in the central feature-control system,",36,2,2,9,1,100,,Low,,Not reviewed,,,
+app/Services/Workspace/WorkspaceFeature.php,Service,"Whether the business workspace (W1) is the signed-in home: the `workspace` feature of InfoDot in the central feature-control system,",36,2,2,9,1,100,,Low,,Refactored,Reads its row through the shared InfoDotFeature base; only the key stays here,tests/Feature/Workspace,Same output; tests pass
 app/Services/Workspace/Progress.php,Service,"Business workspace, W2: where the business stands. Built only from what the company has actually done or said: processes in place or",138,4,12,51,11,87,,Low,,Not reviewed,,,
 app/Services/Workspace/Yard.php,Service,"Digital office, B28 layout: the pieces the office page adds around the departments O2 already builds. The week (what falls due on each",95,4,8,23,6,100,,Low,,Not reviewed,,,
 app/Services/Workspace/CompanyActivity.php,Service,"Business workspace, W3: what has been happening at a company, from three records InfoDot already keeps: the history of its processes",165,5,7,30,13,85,,Low,,Not reviewed,,,
@@ -567,10 +567,10 @@ app/Services/Library/LibraryService.php,Service,The rules of the Verified librar
 app/Services/Gigs/GigRefused.php,Service,Something about a gig cannot be done now. The message is safe to show the person as it is. */,9,0,0,0,1,,,Low,not in the coverage report,Not reviewed,,,
 app/Services/Gigs/GigNotifier.php,Service,"Tells the two sides of a gig what happened (R-76 P1): a bell notice, and an email when the person chose email for gigs (SendNoticeEmail).",141,17,4,10,6,92,,Low,,Not reviewed,,,
 app/Services/Gigs/GigPayments.php,Service,"InfoDot's side of held gig payments (R-76 P1). Dot.Finance owns Paystack: it takes the business's payment into the platform balance, holds i",133,9,9,31,6,76,yes,High,coverage 76%,Not reviewed,,,
-app/Services/Gigs/GigFeature.php,Service,Whether the gig board is open: the `gigs` feature of InfoDot in the central feature-control system (R-61). A missing row is NOT available: t,36,2,2,9,1,100,,Low,,Not reviewed,,,
+app/Services/Gigs/GigFeature.php,Service,Whether the gig board is open: the `gigs` feature of InfoDot in the central feature-control system (R-61). A missing row is NOT available: t,36,2,2,9,1,100,,Low,,Refactored,Reads its row through the shared InfoDotFeature base; only the key stays here,tests/Feature/Gigs,Same output; tests pass
 app/Services/Gigs/GigBoard.php,Service,"Everything that happens to a gig (R-76 P1), in one place so every screen and Finance's events go through the same checks.",747,43,14,73,15,77,,High,747 lines; coverage 77%,Improvement identified,,,
 app/Services/Journey/Journey.php,Service,"Where a person's business stands on the journey from sign-up to growth, and the one thing to do next.",151,5,22,62,6,99,,Medium,most complex method scores 22,Improvement identified,,,
-app/Services/Journey/JourneyDeskFeature.php,Service,"Whether the business journey on the desk (Phase C) is open: the `journey_desk` feature of InfoDot in the central feature-control system,",36,2,2,9,1,100,,Low,,Not reviewed,,,
+app/Services/Journey/JourneyDeskFeature.php,Service,"Whether the business journey on the desk (Phase C) is open: the `journey_desk` feature of InfoDot in the central feature-control system,",36,2,2,9,1,100,,Low,,Refactored,Reads its row through the shared InfoDotFeature base; only the key stays here,tests/Feature/Journey,Same output; tests pass
 app/Services/Journey/AcquisitionGuide.php,Service,"The customer acquisition and revenue guide: five parts, each a few practical actions. An action is ""done"" only when a fact says so (a page",52,1,4,33,2,100,,Low,,Not reviewed,,,
 app/Services/Journey/JourneyMailReport.php,Service,"What the journey email engine has recorded, counted from its own table. No opens or clicks: nothing is tracked in the message. */",32,1,1,17,4,100,,Low,,Not reviewed,,,
 app/Services/Journey/JourneyDesk.php,Service,"Business journey, Phase C2: the journey on the business desk. For each library process of a level it says where the company stands,",178,7,11,32,12,97,,Low,,Not reviewed,,,
@@ -708,7 +708,7 @@ app/Console/Commands/FlushRewardOutbox.php,Console command,,21,1,1,6,2,0,,Medium
 app/Console/Commands/SyncCompaniesToFinance.php,Console command,Tells Dot.Finance about every existing company once (new ones are sent as they are created). Safe to repeat: Finance treats a repeat as no c,43,1,7,25,4,100,yes,Medium,,Not reviewed,,,
 app/Console/Commands/SweepSeminarPayments.php,Console command,"Releases places held for payment that ran out of time, and asks again for refunds that were requested but not confirmed. */",22,1,1,6,2,0,yes,Medium,coverage 0%; small and little exercised: check whether it is still used,Improvement identified,,,
 app/Console/Commands/FlushParticipationOutbox.php,Console command,,22,1,1,7,2,100,,Low,no description,Not reviewed,,,
-app/Console/Commands/DeliverPointsExpiryWarnings.php,Console command,"Emails people before some of their Dot Points lapse. The points service holds no addresses, so InfoDot pulls the",202,5,12,58,11,94,yes,Medium,,Not reviewed,,,
+app/Console/Commands/DeliverPointsExpiryWarnings.php,Console command,"Emails people before some of their Dot Points lapse. The points service holds no addresses, so InfoDot pulls the",202,5,12,58,11,94,yes,Medium,,Refactored,Mail deliverability check moved to App\Support\DeliverableMail; the batch loop stays (outcomes differ),tests/Feature/Points,Same output; tests pass
 app/Console/Commands/CronEssentialStatus.php,Console command,,27,1,6,11,3,100,,Low,no description,Not reviewed,,,
 app/Console/Commands/PruneNotices.php,Console command,Removes read notices after 90 days and any notice after a year. Counts only in the output. */,23,1,1,7,2,0,,Medium,coverage 0%,Improvement identified,,,
 app/Console/Commands/SendNoticeDigests.php,Console command,,21,1,1,6,2,0,,Medium,coverage 0%; no description,Improvement identified,,,
@@ -721,7 +721,7 @@ app/Console/Commands/DemoRemove.php,Console command,"R-49: takes the demonstrati
 app/Console/Commands/AwardSeminarHosts.php,Console command,"Queues Dot Points events for hosts whose seminars finished well attended and rated, once each. Counts only. Does nothing while SEMINARS_POIN",29,1,2,13,2,100,yes,Medium,,Not reviewed,,,
 app/Console/Commands/SendBookingReminders.php,Console command,"Reminds both sides of a confirmed appointment (R-63). A reminder is due `hours` before the start and is sent in the hour after it falls due,",49,1,8,25,3,100,,Low,,Not reviewed,,,
 app/Console/Commands/OpsCheckCommand.php,Console command,Looks for silent failures and reports them. Counts only in the output; exits 1 when something is wrong so the cron log shows it. */,31,1,6,15,2,100,,Low,,Not reviewed,,,
-app/Console/Commands/DeliverPointsDigests.php,Console command,"Emails people a short summary of the Dot Points they earned in the last closed week or month, but only the people who",221,5,13,65,11,95,yes,Medium,,Not reviewed,,,
+app/Console/Commands/DeliverPointsDigests.php,Console command,"Emails people a short summary of the Dot Points they earned in the last closed week or month, but only the people who",221,5,13,65,11,95,yes,Medium,,Refactored,Mail deliverability check moved to App\Support\DeliverableMail; the batch loop stays (outcomes differ),tests/Feature/Points,Same output; tests pass
 app/Console/Commands/SendProcessReviewReminders.php,Console command,"Knowledge to execution, Phase 1: on the morning a process comes up for review, its owner gets one notice.",28,1,1,7,3,100,,Low,,Not reviewed,,,
 app/Console/Commands/IssueSeminarCommissionInvoices.php,Console command,Issues last month's commission invoices (or credit notes) to hosts. Nothing is issued until InfoDot's own details are configured. */,31,1,3,14,3,100,yes,Medium,,Not reviewed,,,
 app/Console/Commands/ApplyBookingRetention.php,Console command,,21,1,1,6,2,100,,Low,no description,Not reviewed,,,
@@ -836,10 +836,10 @@ resources/views/business/processes/_measures-platforms.blade.php,Blade view,,43,
 resources/views/business/processes/_section-field.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/_step-row.blade.php,Blade view,,93,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/_tabs.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/edit.blade.php,Blade view,,185,,,,,,,Low,,Not reviewed,,,
+resources/views/business/processes/edit.blade.php,Blade view,,185,,,,,,,Low,,Refactored,Step list script moved to _step-editor-script partial,tests/Feature/Processes,Rendered form compared before and after: identical
 resources/views/business/processes/index.blade.php,Blade view,,105,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/mine.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/review-template.blade.php,Blade view,,150,,,,,,,Low,,Not reviewed,,,
+resources/views/business/processes/review-template.blade.php,Blade view,,150,,,,,,,Low,,Refactored,Step list script moved to _step-editor-script partial,tests/Feature/Processes,Rendered form compared before and after: identical
 resources/views/business/processes/review.blade.php,Blade view,,43,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/run.blade.php,Blade view,,159,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/show.blade.php,Blade view,,290,,,,,,,Low,,Not reviewed,,,
@@ -1204,3 +1204,6 @@ routes/console.php,Routes,,19,,,,,,,Low,,Not reviewed,,,
 routes/jetstream.php,Routes,,46,,,,,,yes,Low,,Not reviewed,,,
 routes/oauth.php,Routes,,50,,,,,,yes,Low,,Not reviewed,,,
 routes/web.php,Routes,,768,,,,,,,Medium,768 lines,Improvement identified,,,
+app/Services/Platforms/InfoDotFeature.php,Service,Shared reader for an InfoDot feature row in the feature-control system,,,,,,,,Low,,Refactored,New in Phase 2a,"Booking, Gigs, Journey, Workspace tests",Same output; tests pass
+app/Support/DeliverableMail.php,Support class,Whether mail sent now would really be delivered,,,,,,,,Low,,Refactored,New in Phase 2a,tests/Feature/Points,Same output; tests pass
+resources/views/business/processes/_step-editor-script.blade.php,Blade view,"Step list add, move, remove and renumber script",,,,,,,,Low,,Refactored,New in Phase 2a,tests/Feature/Processes,Same output; tests pass
