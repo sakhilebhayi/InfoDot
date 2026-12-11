@@ -73,14 +73,16 @@ class HomepageStoryTest extends TestCase
 
         $order = [
             'InfoDot helps businesses start, run and grow.',
-            'How InfoDot works',
-            'When you know what to do, InfoDot helps you do it.',
-            "Every business owner has questions the books don't answer.",
-            'The work happens where it belongs.',
-            'Your business gets a profile in the InfoDot Business Network.',
+            // Owner, 2026-12-12: the four things InfoDot gives a business are named on the first screen, in the order of the points below.
+            'Ask', 'Follow a process', 'Do the work', 'Get found',
             'Most days look more like this.',
-            'Try it before you join.',
+            'How InfoDot works',
+            "Every business owner has questions the books don't answer.",
+            'When you know what to do, InfoDot helps you do it.',
+            'The work happens where it belongs.',
+            'Your business can have a profile in the InfoDot Business Network.',
             'Is this for a business like mine?',
+            'Try it before you join.',
             'What happens when I join?',
             "One million businesses is where we're headed.",
             'Can I trust it?',
