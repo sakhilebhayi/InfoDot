@@ -72,8 +72,7 @@ class PlatformActionsTest extends PlatformTestCase
             $this->assertSame($action['path'], EcosystemHandoff::safeRedirect($action['path']), "$key path is refused by the handoff");
             $this->assertStringStartsWith($action['platform'].'.', $key);
         }
-        $this->assertArrayNotHasKey('finance.new_invoice', PlatformActions::ACTIONS);
-        $this->assertNull(PlatformActions::key('finance.new_invoice'));
+        $this->assertNull(PlatformActions::key('finance.pay_salaries'), 'a page nobody checked is not in the register');
     }
 
     public function test_the_run_step_carries_the_action_and_links_through_the_launch_page_for_the_company(): void
@@ -121,7 +120,7 @@ class PlatformActionsTest extends PlatformTestCase
         $this->actingAs($moderator)->post(route('process-templates.review.update', $template), $form)->assertRedirect();
         $this->assertSame('forms.new_form', $template->fresh()->steps[0]['action'] ?? null);
 
-        $form['steps'][0]['action'] = 'finance.new_invoice';
+        $form['steps'][0]['action'] = 'finance.pay_salaries';
         $this->actingAs($moderator)->post(route('process-templates.review.update', $template), $form)->assertSessionHasErrors('steps.0.action');
     }
 
@@ -129,6 +128,7 @@ class PlatformActionsTest extends PlatformTestCase
     {
         $file = (array) require database_path('processes/journey_actions.php');
         $total = 0;
+        $finance = [];
 
         foreach ($file as $slug => $entries) {
             $template = ProcessTemplate::where('slug', $slug)->first();
@@ -138,12 +138,14 @@ class PlatformActionsTest extends PlatformTestCase
                 $this->assertNotNull(PlatformActions::key($key), "$slug: $key is not in the register");
                 $this->assertSame($title, $template->steps[$position]['title'] ?? null, "$slug step $position has another title");
                 $this->assertSame($key, $template->steps[$position]['action'] ?? null);
-                $this->assertStringStartsNotWith('finance.', $key);
+                $finance[] = str_starts_with($key, 'finance.') ? $key : null;
                 $total++;
             }
         }
 
         $this->assertGreaterThanOrEqual(30, $total);
+        // Dot.Finance pages are listed now that a launch for a company opens that company's books there.
+        $this->assertSame(['finance.new_customer', 'finance.new_invoice', 'finance.new_quote'], collect($finance)->filter()->unique()->sort()->values()->all());
     }
 
     /** @return array<string, mixed> the template as the editor posts it */
