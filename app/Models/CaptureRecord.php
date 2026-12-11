@@ -39,6 +39,10 @@ class CaptureRecord extends Model
      */
     public static function keep(string $form, ?Team $team, ?User $user, array $captured): void
     {
+        // The save went through, so what an earlier, refused save typed has been used or is no longer wanted.
+        if (request()->hasSession()) {
+            request()->session()->forget('capture.typed');
+        }
         foreach ($captured as $field => $result) {
             if ($result->changed()) {
                 static::create([

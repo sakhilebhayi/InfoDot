@@ -86,8 +86,13 @@ class TeamLicencesController extends Controller
     }
 
     /** Where Dot.Finance sends the owner back. Reads the ledger; the address can say success or failure but neither changes anything. */
-    public function returned(Request $request, ?string $result = null): View
+    public function returned(Request $request, ?string $result = null): View|RedirectResponse
     {
+        // C8: Finance has one return address; a platform plan's payment comes back here too and is sent on to its own page.
+        if (PlatformPlansController::orderFromReturn($request) !== null) {
+            return redirect()->route('platforms.return', array_filter(['result' => $result, 'reference' => $request->query('reference') ?: $request->query('trxref')]));
+        }
+
         $batch = $this->batchFromReturn($request);
         abort_if($batch === null || $batch->team === null, 404);
         $team = $batch->team;
