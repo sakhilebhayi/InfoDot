@@ -78,7 +78,7 @@ class EnterpriseShellTest extends TestCase
         }
         // Questions sits in the Knowledge group, both in the bar and in the drawer, and is the page in view.
         $this->assertMatchesRegularExpression('#href="'.preg_quote(url('/questions'), '#').'"[^>]*aria-current="page"#', $html);
-        foreach (['Questions', 'Solutions', 'Topics', 'Library', 'Seminars', 'Businesses', 'People', 'All platforms', 'Analytics'] as $place) {
+        foreach (['Questions', 'Solutions', 'Topics', 'Library', 'Seminars', 'Business Network', 'People', 'All platforms', 'Analytics'] as $place) {
             $this->assertGreaterThanOrEqual(2, preg_match_all('#<a class="dh-(?:menu__item|dnav__link)"[^>]*>(?:<span class="dh-menu__label">)?\s*'.$place.'\b#', $html), $place.' is in the bar menu and in the drawer');
         }
     }

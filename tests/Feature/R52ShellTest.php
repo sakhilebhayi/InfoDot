@@ -289,7 +289,7 @@ class R52ShellTest extends TestCase
 
         // The drawer lists every place, the account section is inside it, and the bell stays in the 52px bar (always).
         preg_match('#<div class="dh-drawer".*?</section>#s', $html, $drawer);
-        foreach (['Home', 'Knowledge', 'Questions', 'Seminars', 'Network', 'Businesses', 'People', 'Platforms', 'All platforms', 'Analytics', 'Alice Acme', 'Profile', 'Log out'] as $label) {
+        foreach (['Home', 'Knowledge', 'Questions', 'Seminars', 'Network', 'Business Network', 'People', 'Platforms', 'All platforms', 'Analytics', 'Alice Acme', 'Profile', 'Log out'] as $label) {
             $this->assertStringContainsString($label, $drawer[0] ?? '', $label.' is in the drawer');
         }
         $this->assertStringContainsString('dh-bell--always', $html);

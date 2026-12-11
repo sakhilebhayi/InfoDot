@@ -21,8 +21,8 @@ class PublicPagesTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // R-80: the hero opens on a question; the owner's proposition is the turn of the story.
-        $this->assertStringContainsString('A better and connected way to build business.', $html);
+        // Owner, 2026-12-11: the hero says what InfoDot is; the four points of "How InfoDot works" follow.
+        $this->assertStringContainsString('InfoDot helps businesses start, run and grow.', $html);
         $this->assertStringContainsString('role="search"', $html);
         $this->assertStringContainsString('name="search"', $html);
         $this->assertStringContainsString('has-motion', $html);
@@ -30,13 +30,11 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('__motionFailsafe', $html);
         $this->assertStringContainsString("classList.add('motion-failsafe')", $html);
         $this->assertStringContainsString('prefers-reduced-motion', $html);
-        // R-80 (owner brief 2026-12-05): the story sells the dream, names the day, turns, then answers. HomepageStoryTest holds the order.
+        // HomepageStoryTest holds the order.
         foreach ([
-            "How's business going?", "Picture what it's all for.", 'Most days look more like this.',
-            "What if you didn't have to work it all out alone?", "Here's how InfoDot and the Dot platforms get you there.",
-            'One connected ecosystem. Different tools for the different things your business needs.', 'Is this for a business like mine?',
-            'What happens when I join?', 'Can I trust it?', "That business you've been dreaming about? Let's give it somewhere to grow.",
-            "Let's move your business forward", 'Start building with InfoDot', 'Explore the Dot.Ecosystem', 'Creating an account is free.',
+            "How's business going?", 'How InfoDot works', 'Most days look more like this.', 'Try it before you join.', 'Is this for a business like mine?',
+            'What happens when I join?', 'Can I trust it?', "There's a place for your business here.",
+            'Set up your business', 'Join InfoDot', 'See how it works', 'Everything is free for now, and paid plans are on the way.',
             "One million businesses is where we're headed. We start with yours."] as $words) {
             $this->assertStringContainsString($words, preg_replace('/\s+/', ' ', strip_tags(str_replace('&#039;', "'", $html))), $words);
         }
@@ -46,7 +44,7 @@ class PublicPagesTest extends TestCase
         // The old frame and the sections it replaced are gone, so the page does not say the same thing twice.
         foreach (['Most small businesses run on memory and chat.', "You don't have to figure it all out yourself.", 'Getting started with InfoDot is simple.', 'Your business journey starts here.', 'Learn what works',
             // R-73: the R-67 reality heading is replaced, and the ambition section is not said twice.
-            "most businesses don't really know what they're doing", 'InfoDot is here to change that.', "Wherever you are, there's a next step.", 'See how it works',
+            "most businesses don't really know what they're doing", 'InfoDot is here to change that.', "Wherever you are, there's a next step.",
             // The owner's tagline replaced the dream question and the line that followed it.
             'InfoDot brings business knowledge, tools and other businesses together in one free account.',
             // R-73 phase 2: the pillar cards, the five-day week and the logo wall are replaced by the support and the journey.
@@ -55,13 +53,16 @@ class PublicPagesTest extends TestCase
             'Build your business with InfoDot in your corner.', 'Creating an InfoDot account is free.',
             // R-80: the R-73 story and the R-75 add-ons made way for the question-led page.
             'A better, more connected way to build your business.', 'Every business starts with someone who decided to try.', 'Behind every business is a dream. Behind every growing business is the right support.',
-            'An ordinary week can look like this.', 'When something comes up, check InfoDot first.', 'Join InfoDot for free'] as $old) {
+            'An ordinary week can look like this.', 'When something comes up, check InfoDot first.', 'Join InfoDot for free',
+            // Owner, 2026-12-11: the R-80 story made way for the four points, and the cost is "free for now".
+            "Picture what it's all for.", 'A better and connected way to build business.', 'One connected ecosystem. Different tools for the different things your business needs.',
+            'Creating an account is free.', 'No card', 'Start building with InfoDot'] as $old) {
             $this->assertStringNotContainsString($old, strip_tags(str_replace('&#039;', "'", $html)), $old);
         }
         $this->assertStringContainsString(route('register'), $html);
         $this->assertStringContainsString(route('solution_search_results'), $html);
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('<title>InfoDot: free business answers and connected tools</title>', $html);
+        $this->assertStringContainsString('<title>InfoDot: business answers, processes and connected platforms</title>', $html);
         $this->assertStringContainsString('<meta name="description"', $html);
     }
 
@@ -69,16 +70,15 @@ class PublicPagesTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // R-80: the question has the hero to itself; the search sits where the story answers "look it up", inside the solution.
-        $this->assertMatchesRegularExpression('/class="hq".*class="hq__actions".*class="hs-solve".*role="search"/s', $html);
+        // Owner, 2026-12-11: the search sits under the questions point of "How InfoDot works".
+        $this->assertMatchesRegularExpression('/class="hq hq--asks".*class="hq__actions".*class="hs-how".*role="search"/s', $html);
         // Every in-page link has somewhere to land (a link left pointing at a removed section would go nowhere).
         preg_match_all('/href="#([a-z0-9-]+)"/', $html, $links);
         $this->assertNotEmpty($links[1]);
         foreach (array_unique($links[1]) as $id) {
             $this->assertStringContainsString('id="'.$id.'"', $html, "the page links to #{$id} but has no such section");
         }
-        $this->assertStringContainsString('href="#ecosystem"', $html, 'the close offers a way to explore the ecosystem');
-        $this->assertStringContainsString('href="#support"', $html, 'the hero offers a way to see what InfoDot can do');
+        $this->assertSame(2, substr_count($html, 'href="#how"'), 'the hero and the close both offer a way to see how it works');
         $this->assertSame(1, substr_count($html, '<h1'));
     }
 
@@ -95,58 +95,21 @@ class PublicPagesTest extends TestCase
         }
     }
 
-    public function test_the_journey_shows_only_live_platforms_with_their_problem_value_and_limits(): void
+    public function test_the_homepage_names_only_live_platforms_and_writes_no_platform_count(): void
     {
-        // R-73 phase 2: Start, Manage, Connect, Grow, from the same verified data as the Business Tools page.
+        // Owner, 2026-12-11: the journey tabs made way for "How InfoDot works"; a platform is still named only while it is live and public.
         $html = $this->get('/')->assertOk()->getContent();
-        $journey = BusinessTools::journey();
 
-        // R-74: five journeys, Special Platforms last, in the owner's exact order.
-        $this->assertSame(['start', 'manage', 'connect', 'grow', 'special'], array_column($journey, 'key'));
-        $order = collect($journey)->mapWithKeys(fn (array $s) => [$s['key'] => array_column($s['tools'], 'key')]);
-        $this->assertSame([], $order['start'], 'Start begins with InfoDot itself, not another platform');
-        $this->assertSame(['finance', 'hr', 'projects', 'files', 'tasks', 'assets', 'docs', 'press', 'sheet'], $order['manage']);
-        $this->assertSame(['pulse', 'engage', 'notify'], $order['connect']);
-        $this->assertSame(['analytics', 'forms'], $order['grow']);
-        $this->assertSame(['mines', 'tutor', 'design', 'auction', 'emall', 'ehail', 'charts'], $order['special']);
-        $this->assertSame('Not every opportunity starts with a business idea.', $journey[4]['heading']);
-        $this->assertStringContainsString('not a promise of income, work or customers', $html, 'Special Platforms promises no earnings');
-        $this->assertNotNull($journey[0]['lead']);
-        $this->assertStringContainsString('Where your business starts', $html);
-        foreach ($journey as $stage) {
-            $this->assertStringContainsString('id="stage-'.$stage['key'].'"', $html);
-            foreach ($stage['tools'] as $tool) {
-                $this->assertTrue(BusinessTools::shown($tool['key']), $tool['key'].' is shown only when it is live and public');
-                $this->assertStringContainsString(e($tool['problem']), $html, $tool['key'].' says the problem it addresses');
-                $value = $stage['key'] === 'special' ? $tool['opportunity'] : $tool['outcome'];
-                $this->assertStringContainsString(e($value), $html, $tool['key'].' says the value it offers');
-                $this->assertStringContainsString(route('business-tools').'#tool-'.$tool['key'], $html, $tool['key'].' links to its own entry');
-                if (filled($tool['note'] ?? null)) {
-                    $this->assertStringContainsString(e($tool['note']), $html, $tool['key'].' shows its limit before anyone signs up');
-                }
-            }
+        $this->assertStringNotContainsString('data-journey-tabs', $html);
+        foreach (['tasks' => 'Dot.Tasks', 'hr' => 'Dot.HR', 'finance' => 'Dot.Finance', 'forms' => 'Dot.Forms'] as $key => $name) {
+            $this->assertSame(BusinessTools::shown($key), str_contains($html, '<strong>'.$name.'</strong>'), $name.' is named only while it is live');
         }
-        // Retired platforms are never shown, and nothing implies every tool is in every account.
+        // Retired platforms are never shown.
         foreach (['Dot.Billing', 'Dot.Farms', 'Dot.Plug'] as $retired) {
             $this->assertStringNotContainsString($retired, $html, $retired);
         }
-        $this->assertStringContainsString('depends on your business and how access is arranged', $html);
         // No platform count is written into the page.
         $this->assertDoesNotMatchRegularExpression('/\b\d+ (Dot )?(platforms|tools)\b/i', strip_tags($html));
-    }
-
-    public function test_without_javascript_every_stage_is_on_the_page_and_the_tabs_are_hidden_until_the_script_runs(): void
-    {
-        $html = $this->get('/')->assertOk()->getContent();
-
-        $this->assertMatchesRegularExpression('/role="tablist"[^>]*data-journey-tabs hidden/', $html, 'the tab row only appears once the script turns the stages into tabs');
-        preg_match_all('/<section class="hp-stage[^"]*"[^>]*>/', $html, $panels);
-        $this->assertCount(5, $panels[0]);
-        foreach ($panels[0] as $panel) {
-            $this->assertStringNotContainsString(' hidden', $panel, 'no stage is hidden in the page as sent');
-        }
-        // Each platform is a native disclosure: it opens from the keyboard without any script.
-        $this->assertStringContainsString('<details class="hp-tool">', $html);
     }
 
     public function test_the_page_keeps_community_answers_accepted_solutions_and_verified_information_apart(): void
@@ -326,7 +289,7 @@ class PublicPagesTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringNotContainsString('class="lp-logos"', $html, 'the logo wall is gone');
-        $this->assertMatchesRegularExpression('/<summary>\s*<img [^>]*alt=""[^>]*>\s*<span class="hp-tool__name">Dot\.Finance/', $html);
+        $this->assertMatchesRegularExpression('/<img [^>]*alt=""[^>]*><span><strong>Dot\.Finance<\/strong>/', $html);
     }
 
     public function test_the_visitor_tab_row_has_the_search_links_the_directory_and_the_business_tools_page_and_nothing_else(): void
@@ -337,7 +300,7 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('Questions people ask', $m[1]);
         $this->assertStringContainsString('Browse public answers', $m[1]);
         // The directory is public too (R-33); without a tab the landing family of pages had no way to reach it.
-        $this->assertStringContainsString('>Businesses</a>', $m[1]);
+        $this->assertStringContainsString('>Business Network</a>', $m[1]);
         // R-56: the Business Tools page is a public place of its own.
         $this->assertStringContainsString('>Business tools</a>', $m[1]);
         $this->assertSame(4, substr_count($m[1], '<a '), 'four places, no more');

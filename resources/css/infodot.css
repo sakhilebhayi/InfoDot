@@ -15065,3 +15065,92 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-yd-box .ix-ws-list__why { font-size: var(--dot-text-caption-size); }
 .ix-yd-who__st.is-leave { color: var(--ix-warn); font-weight: 500; }
 .ix-yd-who__st.is-leave::before { background: currentColor; }
+
+/* ===== The value-proposition homepage (owner, 2026-12-11). The hero says what InfoDot is on the left and asks the owner's questions on the
+   right; "How InfoDot works" follows, four points from the owner's About us, each with real things from the site under it. ===== */
+.hq--asks .hq__copy { align-content: center; }
+.hq__title {
+    margin: 0;
+    max-width: 18ch;
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 4.2vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+.hq--asks .hq__actions { margin-top: 36px; }
+.hq__stage--asks {
+    display: grid;
+    align-content: center;
+    gap: 20px;
+    padding: 96px max(24px, calc((100vw - 1232px) / 2)) 96px 64px;
+    background: #232b2f;
+    border-left: 1px solid rgb(255 255 255 / 0.12);
+}
+.hq__stage--asks::after { display: none; }
+.hq__asks-label { margin: 0; color: var(--ix-stencil); font-weight: 600; font-size: var(--dot-text-body-size); }
+.hq__stage--asks .hq__q { max-width: 16ch; font-size: clamp(1.75rem, 2.6vw, 2.6rem); line-height: 1.08; margin-bottom: 16px; }
+.hq__stage--asks .hq__line { max-width: 40ch; font-size: var(--dot-text-body-size); }
+.hq__stage--asks .hq__ctl { position: static; margin: 8px 0 0; }
+.hq__photo-img { object-position: 38% 50%; }
+.has-motion.motion-failsafe .hq__title { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+
+.hs-how { background: var(--ix-bg); }
+.hs-how__inner { max-width: 1280px; margin-inline: auto; padding: 112px 24px 96px; }
+.hs-how__title { margin: 0 0 40px; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.1; letter-spacing: -0.02em; }
+.hs-how__row { --hs-tone: var(--ix-knowledge); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 16px 56px; padding: 36px 0 40px; border-top: 3px solid var(--hs-tone); }
+.hs-how__row--do { --hs-tone: var(--ix-platforms); }
+.hs-how__row--ask { --hs-tone: var(--ix-knowledge); }
+.hs-how__row--work { --hs-tone: var(--ix-documents); }
+.hs-how__row--found { --hs-tone: var(--ix-people); }
+.hs-how__n { display: block; margin-bottom: 12px; color: var(--hs-tone); font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1; font-variant-numeric: tabular-nums; }
+.hs-how__head h3 { margin: 0; font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.hs-how__body > p { margin: 0 0 20px; max-width: 64ch; color: var(--ix-text-2); font-size: var(--dot-text-body-lg-size); line-height: 1.6; }
+.hs-how__ex { margin: 0 0 20px; padding-top: 16px; border-top: 1px solid var(--ix-rule); }
+.hs-how__label { margin: 0 0 10px; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
+.hs-how__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hs-how__list li { color: var(--ix-text); font-weight: 600; line-height: 1.4; }
+.hs-how__list a { color: var(--ix-text); text-underline-offset: 3px; text-decoration-color: var(--ix-rule-strong); }
+.hs-how__list a:hover { text-decoration-color: currentColor; }
+.hs-how__plats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 0; padding: 0; list-style: none; }
+.hs-how__plats li { display: flex; gap: 12px; align-items: flex-start; color: var(--ix-text-2); line-height: 1.4; }
+.hs-how__plats img { flex: none; width: 45px; height: 30px; object-fit: contain; }
+.hs-how__plats strong { display: block; color: var(--ix-text); font-weight: 600; }
+.hs-how__biz { display: inline-flex; gap: 14px; align-items: center; padding: 12px 18px 12px 12px; border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius); color: var(--ix-text); text-decoration: none; transition: border-color var(--ix-dur-base) var(--ix-ease-out); }
+.hs-how__biz:hover { border-color: var(--ix-text); }
+.hs-how__biz:focus-visible, .hs-how__list a:focus-visible { outline: 3px solid var(--ix-text); outline-offset: 3px; }
+.hs-how__mono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ix-stencil); color: #1a1300; font-weight: 700; font-size: var(--dot-text-caption-size); letter-spacing: 0.02em; }
+.hs-how__biz strong { display: block; }
+.hs-how__biz span span { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.hs-close__line { margin: 16px 0 0; max-width: 46ch; color: var(--ix-top-ink); font-size: var(--dot-text-body-lg-size); line-height: 1.55; }
+
+/* The public list of process templates: titles only, by stage. */
+.pl-stage { margin-top: 48px; }
+.pl-stage h2 { display: flex; align-items: baseline; gap: 12px; }
+.pl-stage__count { color: var(--ix-text-3); font-weight: 600; font-size: var(--dot-text-body-size); }
+.pl-stage__about { margin-top: 0; color: var(--ix-text-2); }
+.pl-list { margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ix-text); }
+.pl-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
+.pl-list__title { font-weight: 600; }
+.pl-list__area { color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); text-align: right; }
+.pl-open { margin-top: 56px; padding-top: 24px; border-top: 3px solid var(--ix-platforms); }
+
+@media (max-width: 900px) {
+    .hq__stage--asks { padding: 36px 20px 40px; border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.12); aspect-ratio: auto; }
+    .hq__stage--asks .hq__ctl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .hq__title { font-size: clamp(2.2rem, 9vw, 3rem); }
+    .hs-how__inner { padding: 72px 20px 56px; }
+    .hs-how__row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 28px 0 32px; }
+    .hs-how__plats { grid-template-columns: minmax(0, 1fr); }
+    .pl-list li { grid-template-columns: minmax(0, 1fr); }
+    .pl-list__area { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hs-how__biz { transition: none; }
+}
+.hs-how__body > .lp-search { margin: 0 0 18px; max-width: 560px; }
+.hs-how__note { margin: 10px 0 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
+.hs-how__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -32,7 +32,7 @@
             ['label' => 'Seminars', 'href' => route('seminars'), 'current' => $routeIs('seminars*')],
         ]],
         ['label' => 'Network', 'items' => [
-            ['label' => 'Businesses', 'href' => route('businesses.index'), 'current' => $routeIs('businesses.*', 'business.show')],
+            ['label' => 'Business Network', 'href' => route('businesses.index'), 'current' => $routeIs('businesses.*', 'business.show')],
             ['label' => 'People', 'href' => route('people'), 'current' => $routeIs('people', 'teams.*', 'api-tokens.*')],
         ]],
         ['label' => 'Platforms', 'items' => $platformItems],
