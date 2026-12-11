@@ -6,6 +6,7 @@ use App\Models\PlatformActivity;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
+use App\Services\Platforms\AccessDecision;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\Input;
 use Carbon\CarbonInterface;
@@ -50,6 +51,9 @@ class PlatformActivityFeed
 
     /** Priorities from most to least pressing, for ordering work across platforms. */
     private const RANK = ['critical' => 0, 'high' => 1, 'normal' => 2, 'information' => 3];
+
+    /** @var array<string, list<string>> platforms each person may use, per company, for this request */
+    private array $usable = [];
 
     public function __construct(private PlatformAccess $platforms) {}
 
@@ -236,7 +240,8 @@ class PlatformActivityFeed
     }
 
     /**
-     * Items of the platforms the company holds that this person may see: for everyone, for owners and admins when they are one, or for them.
+     * Items this person may see: from a platform the company holds and this person may use (a platform limited to selected people, or
+     * one they hold no licence for, shows them nothing), and then for everyone, for owners and admins when they are one, or for them.
      *
      * @return Builder<PlatformActivity>
      */
@@ -249,7 +254,22 @@ class PlatformActivityFeed
                     $q->orWhere('audience', 'approvers');
                 }
             })
-            ->whereIn('platform', $this->held($team));
+            ->whereIn('platform', $this->usable($team, $user));
+    }
+
+    /**
+     * The platforms the company holds that this person may use here. One that cannot be reached right now still counts: the person keeps
+     * its work in view, as the office keeps its desk, marked unavailable.
+     *
+     * @return list<string>
+     */
+    private function usable(Team $team, User $user): array
+    {
+        return $this->usable[$team->id.'|'.$user->id] ??= array_values(array_filter($this->held($team), function (string $key) use ($team, $user) {
+            $decision = $this->platforms->decideFor($user, $team, $key);
+
+            return $decision->allowed || $decision->reason === AccessDecision::TEMPORARILY_UNAVAILABLE;
+        }));
     }
 
     /**

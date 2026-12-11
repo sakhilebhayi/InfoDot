@@ -14883,9 +14883,17 @@ body[data-area="home"] .ix-btn--primary:hover,
    ruled from the next. The journey room is the one dark room. Paper and ink: every colour is a Yard token, so light and dark match. */
 .ix-yd { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
 .ix-yd > .ix-alert { margin: 0 0 16px; }
-.ix-yd__wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-.ix-yd__side { flex: 1 1 300px; max-width: 336px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--ix-top-h) + 20px); }
-.ix-yd__main { flex: 999 1 600px; min-width: 0; }
+.ix-yd__wrap {
+    display: grid; grid-template-columns: minmax(280px, 336px) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "side main" "board main"; gap: 12px 24px; align-items: start;
+}
+/* Reception, then People and the notice board below it in the same column. Not sticky: with many platforms the column is taller than the screen. */
+.ix-yd__side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.ix-yd__side--board { grid-area: board; }
+.ix-yd__main { grid-area: main; min-width: 0; }
+.ix-yd-log__fold { display: block; padding: 0; }
+.ix-yd-log__fold .ix-yd-more summary { padding: 8px 0; }
+.ix-yd-log__fold .ix-yd-log { border-top: 0; }
 .ix-yd a:focus-visible, .ix-yd button:focus-visible, .ix-yd summary:focus-visible { outline: 2px solid var(--ix-ring); outline-offset: 2px; border-radius: 2px; }
 
 .ix-yd-rec { background: var(--ix-top); color: var(--ix-top-ink); border-radius: 14px; padding: 18px 20px 14px; }
@@ -14951,8 +14959,9 @@ body[data-area="home"] .ix-btn--primary:hover,
 
 .ix-yd-plan { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .ix-yd-room { grid-column: span 3; background: var(--ix-panel); border: 1px solid var(--ix-rule); border-top: 4px solid var(--ix-rule-strong); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.ix-yd-room--wide { grid-column: span 4; }
-.ix-yd-tray { grid-column: span 2; }
+.ix-yd-room--wide { grid-column: 1 / span 4; grid-row: 1; }
+/* First in the page, so it follows the week on a phone; on a wide plan it sits beside the first room. */
+.ix-yd-tray { grid-column: 5 / span 2; grid-row: 1; }
 .ix-yd-room.is-over { border-top-color: var(--ix-danger); }
 .ix-yd-room.is-wait { border-top-color: var(--ix-stencil); }
 .ix-yd-plate { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--ix-rule); }
@@ -15031,13 +15040,14 @@ body[data-area="home"] .ix-btn--primary:hover,
 .ix-yd-lot__list span { font-size: var(--dot-text-caption-size); color: var(--ix-text-2); overflow-wrap: break-word; }
 
 @media (max-width: 1100px) {
-    .ix-yd__side { position: static; max-width: none; }
+    /* One column: the reception, then the office with what needs the person first, then People and the notice board. */
+    .ix-yd__wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "side" "main" "board"; gap: 24px; }
     .ix-yd-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
     .ix-yd { padding: 20px 16px 48px; }
     .ix-yd-plan { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .ix-yd-plan > * { grid-column: auto !important; }
+    .ix-yd-plan > * { grid-column: auto !important; grid-row: auto !important; }
     .ix-yd-plate { padding: 12px 18px; }
     .ix-yd-room__body { padding: 14px 18px 18px; }
     .ix-yd-fig { border-left: 0; padding: 10px 0; border-top: 1px solid var(--ix-rule); border-radius: 0; }
