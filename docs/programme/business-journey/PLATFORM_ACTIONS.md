@@ -26,3 +26,16 @@ Each entry in `app/Support/Processes/PlatformActions.php` was checked on 9 Decem
 - A link goes through InfoDot's launch page with the company's uuid, so the person arrives signed in for that company.
 - If the company does not hold the platform, the step links to the platform's page in InfoDot's catalogue instead.
 - Opening a link never ticks the step.
+
+## Template links (actionable workflows W1, December 2026)
+
+Eighteen register entries open a platform's own template page with one template named and offered first. Nothing is made until the person presses that platform's button, and opening the page never ticks the step. Each needs its platform change live first:
+
+| Platform | Page that takes the name | Change |
+|---|---|---|
+| Dot.docs | `/documents?gallery=1&template=<built-in name as a slug>` (built-in templates only) | Dot.docs PR (template gallery) |
+| Dot.Sheet | `/spreadsheets/create?template=<blueprint key>` | Dot.Sheet PR (create page) |
+| Dot.Forms | `/templates?template=<built-in slug>`, which opens the working company's templates page | Dot.Forms PR (new `/templates` entry) |
+| Dot.Projects | `/projects/create?template=starter:<key>` | none, live already |
+
+Dot.Tasks is left out: its templates belong to each company, so a link cannot name one, and steps done in Dot.Tasks already become tasks with their checklists. Nineteen library steps carry a template link (`journey_actions.php`, migration `2026_12_15_100000`).

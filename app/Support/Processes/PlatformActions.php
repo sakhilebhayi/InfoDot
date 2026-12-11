@@ -26,6 +26,27 @@ final class PlatformActions
         'sheet.new_spreadsheet' => ['platform' => 'sheet', 'label' => 'Start a spreadsheet', 'path' => '/spreadsheets/create'],
         'tasks.new_list' => ['platform' => 'tasks', 'label' => 'Create a task list', 'path' => '/lists/create'],
         'tasks.add_task' => ['platform' => 'tasks', 'label' => 'Add the tasks', 'path' => '/inbox'],
+        // Actionable workflows W1: a page that opens with one named template offered first. Nothing is made until the person
+        // presses the platform's own button. Docs names a built-in template by its name as a slug, Sheet a blueprint key,
+        // Forms a built-in template slug, Projects a starter key (checked against each platform's main, December 2026).
+        'docs.meeting_notes' => ['platform' => 'docs', 'label' => 'Start from the meeting notes template', 'path' => '/documents?gallery=1&template=meeting-notes'],
+        'docs.board_memorandum' => ['platform' => 'docs', 'label' => 'Start from the board memorandum template', 'path' => '/documents?gallery=1&template=board-memorandum'],
+        'docs.safety_incident_report' => ['platform' => 'docs', 'label' => 'Start from the safety incident report template', 'path' => '/documents?gallery=1&template=safety-incident-report'],
+        'sheet.cash_flow' => ['platform' => 'sheet', 'label' => 'Start from the cash flow forecast template', 'path' => '/spreadsheets/create?template=cash-flow'],
+        'sheet.expense_tracker' => ['platform' => 'sheet', 'label' => 'Start from the expense tracker template', 'path' => '/spreadsheets/create?template=expense-tracker'],
+        'sheet.incident_register' => ['platform' => 'sheet', 'label' => 'Start from the incident register template', 'path' => '/spreadsheets/create?template=incident-register'],
+        'sheet.leave_tracker' => ['platform' => 'sheet', 'label' => 'Start from the leave tracker template', 'path' => '/spreadsheets/create?template=leave-tracker'],
+        'sheet.maintenance_schedule' => ['platform' => 'sheet', 'label' => 'Start from the maintenance schedule template', 'path' => '/spreadsheets/create?template=maintenance-schedule'],
+        'sheet.project_budget' => ['platform' => 'sheet', 'label' => 'Start from the project budget template', 'path' => '/spreadsheets/create?template=project-budget'],
+        'sheet.sales_tracker' => ['platform' => 'sheet', 'label' => 'Start from the sales tracker template', 'path' => '/spreadsheets/create?template=sales-tracker'],
+        'forms.customer_enquiry' => ['platform' => 'forms', 'label' => 'Start from the customer enquiry form', 'path' => '/templates?template=customer-enquiry'],
+        'forms.client_satisfaction_survey' => ['platform' => 'forms', 'label' => 'Start from the customer satisfaction survey', 'path' => '/templates?template=client-satisfaction-survey'],
+        'forms.exit_interview' => ['platform' => 'forms', 'label' => 'Start from the exit interview form', 'path' => '/templates?template=exit-interview'],
+        'forms.expense_claim' => ['platform' => 'forms', 'label' => 'Start from the expense claim form', 'path' => '/templates?template=expense-claim'],
+        'forms.job_application' => ['platform' => 'forms', 'label' => 'Start from the job application form', 'path' => '/templates?template=job-application'],
+        'forms.training_evaluation' => ['platform' => 'forms', 'label' => 'Start from the training evaluation form', 'path' => '/templates?template=training-evaluation'],
+        'projects.marketing_campaign' => ['platform' => 'projects', 'label' => 'Start from the marketing campaign plan', 'path' => '/projects/create?template=starter:marketing-campaign'],
+        'projects.product_launch' => ['platform' => 'projects', 'label' => 'Start from the product launch plan', 'path' => '/projects/create?template=starter:product-launch'],
     ];
 
     /**
