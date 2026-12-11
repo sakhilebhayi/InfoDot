@@ -150,6 +150,9 @@ class AcquisitionCaptureTest extends TestCase
         $this->assertSame('organic', $service->classify($touch(['h' => 'yandex.com']), null), 'a search host is never read as the social x.com');
         $this->assertSame('social', $service->classify($touch(['h' => 'l.facebook.com']), null));
         $this->assertSame('social', $service->classify($touch(['h' => 't.co']), null));
+        $this->assertSame('social', $service->classify($touch(['h' => 'm.facebook.com']), null));
+        $this->assertSame('organic', $service->classify($touch(['h' => 'takealot.co.za']), null), 'a host that only contains t.co is not social');
+        $this->assertSame('organic', $service->classify($touch(['h' => 'www.dropbox.com']), null), 'a host that only contains x.com is not social');
         $this->assertSame('social', $service->classify($touch(['u' => ['medium' => 'social', 'source' => 'tiktok']]), null), 'utm_medium=social is the social channel');
         $this->assertSame('social', $service->classify($touch(['u' => ['medium' => 'Social']]), null));
         $this->assertSame('campaign', $service->classify($touch(['u' => ['source' => 'tiktok'], 'h' => 'www.tiktok.com']), null), 'a campaign tag still comes before the host');

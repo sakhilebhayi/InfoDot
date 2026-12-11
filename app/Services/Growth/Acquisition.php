@@ -130,16 +130,23 @@ class Acquisition
             return 'campaign';
         }
 
-        if ($touch['h'] === null) {
+        if ($touch['h'] === null || ! $this->isOrganicHost($touch['h'])) {
             return 'direct';
         }
 
-        // Search first: a search host such as yandex.com would otherwise match the social x.com.
-        if ($this->hostIn($touch['h'], (array) config('acquisition.search_hosts'))) {
-            return 'organic';
+        return $this->isSocialHost($touch['h']) ? 'social' : 'organic';
+    }
+
+    /** A social site: the host is a listed social host or one of its subdomains (so t.co never matches microsoft.com, nor x.com yandex.com). */
+    private function isSocialHost(string $host): bool
+    {
+        foreach ((array) config('acquisition.social_hosts') as $social) {
+            if ($host === $social || str_ends_with($host, '.'.$social)) {
+                return true;
+            }
         }
 
-        return $this->hostIn($touch['h'], (array) config('acquisition.social_hosts')) ? 'social' : 'direct';
+        return false;
     }
 
     /**
@@ -221,13 +228,7 @@ class Acquisition
     /** Whether the host is a search or social site worth keeping on arrival. */
     private function isOrganicHost(string $host): bool
     {
-        return $this->hostIn($host, (array) config('acquisition.organic_hosts'));
-    }
-
-    /** @param  array<int, string>  $needles */
-    private function hostIn(string $host, array $needles): bool
-    {
-        foreach ($needles as $needle) {
+        foreach (config('acquisition.organic_hosts') as $needle) {
             if (str_contains($host, $needle)) {
                 return true;
             }
