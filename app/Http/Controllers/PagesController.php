@@ -88,7 +88,8 @@ class PagesController extends Controller
 
     public function solution_search_results()
     {
-        $search_term = Input::text(request()->query('search', ''));
+        // A search is words, not a document: anything past 200 characters is dropped rather than searched.
+        $search_term = Str::limit(Input::text(request()->query('search', '')), 200, '');
         $driver = \DB::connection()->getDriverName();
         $startedAt = microtime(true);
 

@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Support\EcosystemHandoff;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -15,6 +16,7 @@ use Livewire\Component;
  */
 class PlatformLink extends Component
 {
+    #[Locked]
     public string $platform = '';
 
     public string $label = '';

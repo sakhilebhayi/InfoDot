@@ -100,7 +100,7 @@
             <x-slot name="content">
                 <form wire:submit.prevent="inviteMany" data-bulk-invite>
                     <x-jet-label for="bulk-emails" value="{{ __('Email addresses') }}" />
-                    <textarea id="bulk-emails" class="ix-textarea" rows="4" wire:model.defer="bulkEmails" placeholder="{{ __('One per line, or separated by commas') }}"></textarea>
+                    <textarea id="bulk-emails" class="ix-textarea" rows="4" wire:model.defer="bulkEmails" required placeholder="{{ __('One per line, or separated by commas') }}"></textarea>
                     @php($bulkRoles = \App\Support\TeamRoles::assignableBy(auth()->user(), $team))
                     <x-jet-label for="bulk-role" value="{{ __('They join as') }}" />
                     <select class="ix-select" id="bulk-role" wire:model.defer="bulkRole">
