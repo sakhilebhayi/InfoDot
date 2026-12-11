@@ -24,7 +24,7 @@
                 ['Be easy to find', 'Give your business a page in the directory, and receive messages and appointment requests.'],
                 ['Bring your team and tools together', 'Add the people who work with you, and open the Dot tools your business uses with one account.'],
             ],
-            'foot' => 'Creating an account is free. You set up your company on the next step.',
+            'foot' => 'Everything is free for now, and paid plans are on the way. You set up your company on the next step.',
         ],
         'account' => [
             'img' => 'auth-market-hall', 'w' => 1400, 'h' => 933, 'pos' => '50% 55%',
