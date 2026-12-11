@@ -75,6 +75,21 @@ class PlatformActionsTest extends PlatformTestCase
         $this->assertNull(PlatformActions::key('finance.pay_salaries'), 'a page nobody checked is not in the register');
     }
 
+    public function test_every_template_link_opens_a_platforms_own_template_page_with_one_template_named(): void
+    {
+        // Each platform offers the named template first and makes nothing until the person presses its button (Docs gallery,
+        // Sheet create page, Forms templates page, Projects create page); these are the four entry points that take a name.
+        $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:'];
+        $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
+
+        $this->assertCount(18, $links);
+        foreach ($links as $key => $action) {
+            $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
+            $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
+            $this->assertStringStartsWith('Start from the ', $action['label'], $key);
+        }
+    }
+
     public function test_the_run_step_carries_the_action_and_links_through_the_launch_page_for_the_company(): void
     {
         $this->activatePlatforms($this->team, 'sheet');
