@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * A like a person gives a question, an answer, a solution or a comment (likable). Likes are soft-deleted, so taking one
+ * back can be undone.
+ */
 class Like extends Model
 {
     use HasFactory;

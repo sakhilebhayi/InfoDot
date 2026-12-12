@@ -24,7 +24,7 @@ The constants stay public and keep their values. `PLATFORM` is now inherited as 
 
 **Checks:**
 - full suite: 4,492 passed;
-- PHPStan: clean;
+- PHPStan: clean, baseline 58 of 58;
 - Pint: clean;
 - repeated 8-line blocks: 33 → 31.
 
@@ -50,7 +50,7 @@ The services are stand-ins, so nothing is sent and no outside service is called.
 
 **Checks:**
 - full suite: 4,501 passed;
-- PHPStan: clean;
+- PHPStan: clean, baseline 58 of 58;
 - Pint: clean.
 
 **Medium "Improvement identified" after 4b:** 76 files, down from 88.
@@ -92,7 +92,7 @@ Eight Medium-risk controllers. Two reviewers read them first. Every change below
 
 **Checks:**
 - full suite: 4,551 passed;
-- PHPStan: clean;
+- PHPStan: clean, baseline 58 of 58;
 - Pint: clean.
 
 **Medium "Improvement identified" after 4c:** 68 files, down from 76.
@@ -132,7 +132,7 @@ Splitting either would spread one table across several places.
 
 **Checks:**
 - full suite: 4,557 passed;
-- PHPStan: clean;
+- PHPStan: clean, baseline 58 of 58;
 - Pint: clean.
 
 **Medium "Improvement identified" after 4d:** 64 files, down from 68.
@@ -161,7 +161,7 @@ Three Medium-risk files. They were read in this session, without a separate revi
 
 **Checks:**
 - full suite: 4,561 passed;
-- PHPStan: clean;
+- PHPStan: clean, baseline 58 of 58;
 - Pint: clean.
 
 **Medium "Improvement identified" after 4e:** 61 files, down from 64.
@@ -242,3 +242,32 @@ Eight Medium-risk services. Pinning tests for four of them (`SafeFetcher`, `Demo
 - Pint: clean.
 
 **Medium "Improvement identified" after 4g:** 48 files, down from 56.
+
+## 4h: small models and mails
+
+Thirty-seven small models, one model trait and four mails, all Medium only because of low coverage: their relations, casts, defaults and helper methods were never run by a test. Every one is still in use somewhere, so none is dead. The tests were written by three separate agents from a brief and run against the unchanged code before anything else changed.
+
+**New tests** (66):
+- `Mail/MailablesPinTest` (15): for each support and journey mail, the subject, reply-to, view, unsubscribe headers and body, how text people typed is cleaned, and what each mail must not show.
+- `Models/SmallModelsAPinTest` (29) and `Models/SmallModelsBPinTest` (22): every relation (type, key, the row it returns), every cast and default, mass assignment, boot hooks, scopes, constants and helper methods, with their edges.
+
+**Changes:** a class description on `File`, `Like`, `Associates` and `RelatesToTeams`, which had none. No code changed: these files are short and plain, and there was nothing to simplify.
+
+**Found, not fixed:**
+- `Associates::user()` is a many-to-many relation to a link table, `associates_user`, that does not exist, so using it throws. The table holds `user_id` directly; a plain belongs-to looks intended. Nothing calls it today.
+- `RelatesToTeams::forCurrentTeam()` is never called, and throws when nobody is signed in. `File::sizeForHumans()` is never called, labels petabytes "pd", and shows exactly 1024 of a unit as the smaller unit (`1024kb`).
+- The `files`, `objects` and `folders` migrations spell `constrained` as `contrained`, so those columns have no foreign key; the `associates` migration chains `constrained()` on plain integer columns.
+- `PartnerCommission::create()` without a status leaves the status empty on the returned model (the database default is not read back), so `isPayable()` is false until the row is reloaded.
+- `SolutionRecommendation::solution()` ignores the visibility rules but `SolutionConfirmation::solution()` applies them, so the two disagree on a company solution.
+- `BusinessPack::lines()` drops a line that is exactly `0`.
+- Every email carries the "Manage your notifications" link from the shared mail layout, so the journey guidance email shows it twice, and the confirm-your-address email has it too.
+- Typed email addresses in staff support emails carry a hidden zero-width space after `@` (added so mail apps do not turn them into links), so a copied address carries the hidden character. Removing tags leaves words joined (`<script>x</script>Visit` reads `xVisit`).
+- An enquiry with no subject gets a subject that repeats the department: `Billing and payments: Billing and payments`.
+- Unused relations, kept as they are: listed per model in the agents' reports, among them `Like::children()`, `Like::likable()`, `UserAchievement::isActive()`, `BusinessPack::ratings()`.
+
+**Checks:**
+- full suite: 4,851 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4h:** 7 files, down from 48: `FortifyServiceProvider`, `SolutionImprovements` (Livewire), `TrustHosts` (not approved to change), `welcome.blade.php`, `controls.js`, `shell.css`, `routes/web.php`.
