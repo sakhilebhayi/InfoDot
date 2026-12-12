@@ -12,6 +12,16 @@ use Illuminate\Support\Str;
  */
 final class OwnerCode
 {
+    /**
+     * Codes a business would not want stencilled on its work (owner of Pure Systems Group, 2026-12-11: "PUSY"). A name that would make one
+     * of these is given the first four letters of its first word instead, and the next free code never lands on one either.
+     */
+    public const BLOCKED = [
+        'ANAL', 'ANUS', 'ARSE', 'BUTT', 'CLIT', 'COCK', 'COON', 'CRAP', 'CUNT', 'DAMN', 'DICK', 'DIKE', 'DYKE', 'FAGS', 'FUCK', 'FUCX', 'FUKK',
+        'GOOK', 'HOMO', 'JIZZ', 'KAFF', 'KIKE', 'KNOB', 'MOFO', 'NAZI', 'NIGA', 'NIGG', 'PAKI', 'PISS', 'POOP', 'PORN', 'PUSY', 'PUSS', 'RAPE',
+        'SHAG', 'SHIT', 'SLAG', 'SLUT', 'SPIC', 'SUCK', 'TITS', 'TWAT', 'WANK', 'WHOR', 'XXXX',
+    ];
+
     private const NOISE = ['team', 'ltd', 'limited', 'pty', 'inc', 'corp', 'corporation', 'co', 'company', 'the', 'and', 'of', 'workspace', 'personal'];
 
     /**
@@ -20,6 +30,7 @@ final class OwnerCode
     public static function for(string $name, Closure $taken): string
     {
         $base = self::base($name);
+        $taken = fn (string $code): bool => self::blocked($code) || $taken($code);
 
         if (! $taken($base)) {
             return $base;
@@ -42,6 +53,11 @@ final class OwnerCode
         return $candidate;
     }
 
+    public static function blocked(string $code): bool
+    {
+        return in_array(Str::upper($code), self::BLOCKED, true);
+    }
+
     private static function base(string $name): string
     {
         // "Sakhile's Team" -> "sakhile", "Northwind Finance (Pty) Ltd" -> northwind finance
@@ -56,8 +72,13 @@ final class OwnerCode
             default => substr($words[0], 0, 2).substr($words[1], 0, 2),
         };
 
-        $code = Str::upper(substr(preg_replace('/[^a-z0-9]/', '', $letters), 0, 4));
+        $code = str_pad(Str::upper(substr(preg_replace('/[^a-z0-9]/', '', $letters), 0, 4)), 4, 'X');
 
-        return str_pad($code, 4, 'X');
+        // A rude pairing of two words falls back to the first word alone: "Pure Systems Group" is PURE, not PUSY.
+        if (self::blocked($code) && $words->count() > 1) {
+            $code = str_pad(Str::upper(substr(preg_replace('/[^a-z0-9]/', '', $words[0]), 0, 4)), 4, 'X');
+        }
+
+        return $code;
     }
 }
