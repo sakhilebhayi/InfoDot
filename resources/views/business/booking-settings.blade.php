@@ -29,12 +29,12 @@
                 <div class="ix-choice">
                     <span class="ix-label">Taking appointments</span>
                     <x-form.switch name="enabled" :checked="$setting->enabled" :label="'Let people request appointments with '.$team->name" hint="Switch this off to stop new requests. Existing appointments stay on your side." />
-                    <x-form.switch name="calendar_published" :checked="$setting->calendar_published" label="Show when we are free and fully booked" hint="On the business page. Only the status of each day and time, never who has booked." />
+                    <x-form.switch name="calendar_published" :checked="$setting->calendar_published" label="Show when we are available and fully booked" hint="On the business page. Only the status of each day and time, never who has booked." />
                 </div>
 
                 <x-form.radio-group name="approval_mode" legend="When someone books" :value="$setting->approval_mode" :options="[
                     'approval' => ['We confirm each one', 'The customer is told the appointment is pending until you accept it.'],
-                    'auto' => ['Confirm automatically', 'A free time is booked and confirmed straight away.'],
+                    'auto' => ['Confirm automatically', 'An available time is booked and confirmed straight away.'],
                 ]" />
 
                 <x-form.field name="timezone" label="Time zone" hint="Every date and time is worked out here; customers see their own.">

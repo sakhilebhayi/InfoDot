@@ -207,7 +207,7 @@ class BusinessAppointmentsController extends Controller
         $this->mine($team, $booking);
         $note = $this->reason($request);
 
-        return $this->run($team, $booking, 'Cancelled. The time is free again.', fn ($b, $u) => $this->actions->cancel($b, $u, $note));
+        return $this->run($team, $booking, 'Cancelled. The time is open again.', fn ($b, $u) => $this->actions->cancel($b, $u, $note));
     }
 
     public function complete(Team $team, Booking $booking): RedirectResponse
