@@ -75,9 +75,66 @@ class KnowledgeSeeder
     public function parseFile(string $file, array &$errors): ?array
     {
         $name = basename($file);
-        $raw = (string) file_get_contents($file);
-        $raw = str_replace("\r\n", "\n", $raw);
+        $read = $this->frontMatter($name, str_replace("\r\n", "\n", (string) file_get_contents($file)), $errors);
 
+        if ($read === null) {
+            return null;
+        }
+
+        [$fields, $text] = $read;
+        $bad = count($errors);
+
+        foreach (['key', 'title', 'topics', 'tags', 'duration', 'duration_type', 'evidence'] as $required) {
+            if (($fields[$required] ?? '') === '') {
+                $errors[] = $name.': front matter is missing "'.$required.'".';
+            }
+        }
+
+        if (count($errors) > $bad) {
+            return null;
+        }
+
+        $key = $fields['key'];
+        $topics = $this->checkFields($name, pathinfo($file, PATHINFO_FILENAME), $fields, $errors);
+        $duration = (int) $fields['duration'];
+
+        // The body: everything before the first "## " heading is the discovery summary; each section is one step.
+        $parts = preg_split('/^## +/m', $text);
+        $description = trim($parts[0]);
+        $description .= ($description === '' ? '' : "\n\n").'Evidence: '.$fields['evidence'];
+
+        if (mb_strlen($description) < 3 || mb_strlen($description) > self::MAX_DESCRIPTION) {
+            $errors[] = $name.': the summary before the first "## " must be 3-'.self::MAX_DESCRIPTION.' characters.';
+        }
+
+        $steps = $this->steps($name, array_slice($parts, 1), $errors);
+
+        if (count($errors) > $bad) {
+            return null;
+        }
+
+        return [
+            'key' => $key,
+            'title' => $fields['title'],
+            'topics' => $topics,
+            'tags' => $fields['tags'],
+            'duration' => $duration,
+            'duration_type' => $fields['duration_type'],
+            'evidence' => $fields['evidence'],
+            'description' => $description,
+            'steps' => $steps,
+        ];
+    }
+
+    /**
+     * The front matter between two "---" lines as field => value, and the text after it; null when it is missing or
+     * has a line that is not a field.
+     *
+     * @param  list<string>  $errors
+     * @return array{0: array<string, string>, 1: string}|null
+     */
+    private function frontMatter(string $name, string $raw, array &$errors): ?array
+    {
         if (! preg_match('/\A---\n(.*?)\n---\n(.*)\z/s', $raw, $m)) {
             $errors[] = $name.': no front matter (the file must start with --- ... --- lines).';
 
@@ -97,24 +154,24 @@ class KnowledgeSeeder
             $fields[$f[1]] = trim($f[2]);
         }
 
-        $bad = count($errors);
+        return [$fields, $m[2]];
+    }
 
-        foreach (['key', 'title', 'topics', 'tags', 'duration', 'duration_type', 'evidence'] as $required) {
-            if (($fields[$required] ?? '') === '') {
-                $errors[] = $name.': front matter is missing "'.$required.'".';
-            }
-        }
-
-        if (count($errors) > $bad) {
-            return null;
-        }
-
+    /**
+     * The key, title, topics, tags and duration, each checked in turn; returns the topics.
+     *
+     * @param  array<string, string>  $fields
+     * @param  list<string>  $errors
+     * @return list<string>
+     */
+    private function checkFields(string $name, string $fileName, array $fields, array &$errors): array
+    {
         $key = $fields['key'];
         if (! preg_match('/\A[a-z0-9][a-z0-9-]{2,80}\z/', $key)) {
             $errors[] = $name.': key must be 3-81 characters of lower-case letters, digits and hyphens.';
         }
-        if ($key !== pathinfo($file, PATHINFO_FILENAME)) {
-            $errors[] = $name.': key must match the file name ("'.$key.'" vs "'.pathinfo($file, PATHINFO_FILENAME).'").';
+        if ($key !== $fileName) {
+            $errors[] = $name.': key must match the file name ("'.$key.'" vs "'.$fileName.'").';
         }
 
         if (mb_strlen($fields['title']) < 3 || mb_strlen($fields['title']) > 255) {
@@ -143,17 +200,21 @@ class KnowledgeSeeder
             $errors[] = $name.': duration_type must be one of '.implode(', ', self::DURATION_TYPES).'.';
         }
 
-        // The body: everything before the first "## " heading is the discovery summary; each section is one step.
-        $parts = preg_split('/^## +/m', $m[2]);
-        $description = trim($parts[0]);
-        $description .= ($description === '' ? '' : "\n\n").'Evidence: '.$fields['evidence'];
+        return $topics;
+    }
 
-        if (mb_strlen($description) < 3 || mb_strlen($description) > self::MAX_DESCRIPTION) {
-            $errors[] = $name.': the summary before the first "## " must be 3-'.self::MAX_DESCRIPTION.' characters.';
-        }
-
+    /**
+     * One step per "## " section, each heading and body checked; then the count, and the last section must be the
+     * sources, with a link and the date it was last reviewed.
+     *
+     * @param  list<string>  $sections
+     * @param  list<string>  $errors
+     * @return list<array{heading: string, body: string}>
+     */
+    private function steps(string $name, array $sections, array &$errors): array
+    {
         $steps = [];
-        foreach (array_slice($parts, 1) as $section) {
+        foreach ($sections as $section) {
             $heading = trim(strtok($section, "\n"));
             $body = trim((string) substr($section, strlen(strtok($section, "\n"))));
 
@@ -180,21 +241,7 @@ class KnowledgeSeeder
             }
         }
 
-        if (count($errors) > $bad) {
-            return null;
-        }
-
-        return [
-            'key' => $key,
-            'title' => $fields['title'],
-            'topics' => $topics,
-            'tags' => $fields['tags'],
-            'duration' => $duration,
-            'duration_type' => $fields['duration_type'],
-            'evidence' => $fields['evidence'],
-            'description' => $description,
-            'steps' => $steps,
-        ];
+        return $steps;
     }
 
     /**

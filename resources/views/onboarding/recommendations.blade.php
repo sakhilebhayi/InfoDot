@@ -14,7 +14,7 @@
         <section class="ix-panel ix-vgap" aria-labelledby="first-four-title" data-first-four>
             <div class="ix-panel__body">
                 <h2 class="ix-h2" id="first-four-title">Your first {{ $firstFour->count() === 1 ? 'platform' : $firstFour->count().' platforms' }}</h2>
-                <p class="ix-hint">These are free to switch on today and not on yet for {{ $team->name }}. Switching one on costs nothing and you can switch it off again.</p>
+                <p class="ix-hint">These have no charge to switch on today and are not on yet for {{ $team->name }}. Switching one on costs nothing and you can switch it off again.</p>
                 <form method="POST" action="{{ route('onboarding.platforms.activate') }}">
                     @csrf
                     <input type="hidden" name="company" value="{{ $team->uuid }}">

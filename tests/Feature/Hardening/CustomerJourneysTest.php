@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Http;
 use Laravel\Jetstream\Http\Livewire\CreateTeamForm;
 use Laravel\Jetstream\Http\Livewire\DeleteUserForm;
 use Livewire\Livewire;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /**
@@ -28,11 +29,12 @@ use Tests\TestCase;
  */
 class CustomerJourneysTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, SellsInLiveMode;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Cache::flush();
     }
 

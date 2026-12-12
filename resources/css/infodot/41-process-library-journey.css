@@ -1,0 +1,106 @@
+/* ==========================================================================================================================================
+   Knowledge to execution, Phase 2: the process template library and its review queue. Hallmark app screen inside DESIGN.md "The Yard" (locked
+   system): area people (BUSINESSES) · signature: the same step ledger as a business's own process, so a template reads as the thing it becomes
+   · states: no templates yet, filtered with no match, published, waiting for review, withdrawn. Critique: one primary action (use it); the
+   short list is ruled rows on a two-column grid, never cards; the filters are the existing pills; sources are plain links, read last.
+   ========================================================================================================================================== */
+.ix-proctpl__filters { display: grid; gap: 8px; margin: 0 0 24px; }
+.ix-proctpl__filters .ix-filters { margin: 0; }
+.ix-proctpl__start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.ix-proctpl__start li { min-width: 0; border-top: 1px solid var(--ix-rule); }
+.ix-proctpl__card { display: grid; gap: 4px; padding: 14px 0 16px; color: inherit; text-decoration: none; }
+.ix-proctpl__area { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-proctpl__name { color: var(--ix-text); font-weight: 700; overflow-wrap: break-word; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-proctpl__card:hover .ix-proctpl__name { color: var(--ix-signal-text); }
+.ix-proctpl__sum { color: var(--ix-text-2); line-height: 1.5; overflow-wrap: break-word; }
+.ix-proctpl__sources { display: grid; gap: 6px; max-width: 76ch; margin: 0; padding-left: 1.2em; overflow-wrap: anywhere; }
+.ix-procdecide { display: grid; gap: 20px; max-width: 880px; padding-top: 16px; border-top: 1px solid var(--ix-rule); }
+@media (prefers-reduced-motion: reduce) {
+    .ix-proctpl__name { transition: none; }
+}
+
+/* Business journey, Phase C1: the setup check. Two short answers side by side, then a ledger of processes, each with four answers set as
+   a compact segmented choice. The reason field shows only under "Not for us" where :has() is supported, and stays visible elsewhere. */
+.ix-jset__top { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 40px; align-items: start; }
+.ix-jset { display: grid; margin: 12px 0 20px; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jset__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-jset__what { display: grid; gap: 2px; min-width: 0; }
+.ix-jset__name { color: var(--ix-text); font-weight: 700; text-decoration: none; overflow-wrap: break-word; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-jset__name:hover { color: var(--ix-signal-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-jset__area { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-jset__answers { display: inline-flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 2px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius-sm); background: var(--ix-sunken, var(--ix-ground)); min-width: 0; }
+.ix-jset__opt { position: relative; display: inline-flex; }
+.ix-jset__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ix-jset__opt span { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: calc(var(--ix-radius-sm) - 2px); color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; white-space: nowrap; transition: background-color var(--ix-dur-fast) var(--ix-ease), color var(--ix-dur-fast) var(--ix-ease); }
+.ix-jset__opt:hover span { color: var(--ix-text); }
+.ix-jset__opt input:checked + span { background: var(--ix-panel); color: var(--ix-text); box-shadow: 0 0 0 1px var(--ix-text); }
+.ix-jset__opt input:focus-visible + span { outline: 2px solid var(--ix-focus, var(--ix-text)); outline-offset: 2px; }
+.ix-jset__why { grid-column: 1 / -1; display: grid; gap: 4px; max-width: 520px; }
+.ix-jset__row:not(:has(input[value='not_for_us']:checked)):not(:has(.ix-error)) .ix-jset__why { display: none; }
+.ix-jset__said { margin: 0; color: var(--ix-text-2); text-align: right; }
+@media (max-width: 768px) {
+    .ix-jset__row { grid-template-columns: minmax(0, 1fr); }
+    .ix-jset__said { text-align: left; }
+    .ix-jset__answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ix-jset__opt span { justify-content: center; width: 100%; }
+}
+@media (pointer: coarse), (max-width: 768px) {
+    .ix-jset__opt span { height: 44px; padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ix-jset__name, .ix-jset__opt span { transition: none; }
+}
+
+/* Business journey, Phase C2: the journey on the desk. A header with the level plate, the step up next under a top rule, a ledger of the
+   level's processes with their state on the right, and the six levels as a quiet index at the foot. */
+.ix-jdesk__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px; margin-bottom: 12px; }
+.ix-jdesk__head .ix-hint { margin: 4px 0 0; }
+.ix-jdesk .ix-h2 { margin: 0; font-size: var(--dot-text-h2-size); font-weight: 700; line-height: 1.2; }
+.ix-jdesk .ix-h3 { font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-jdesk__next { margin: 20px 0 8px; padding-top: 14px; border-top: 2px solid var(--area, var(--ix-text)); }
+.ix-jdesk__next .ix-h3 { margin: 0; overflow-wrap: break-word; }
+.ix-jdesk__next .ix-hint { margin: 4px 0 12px; }
+.ix-jdesk__list { display: grid; margin: 20px 0 12px; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jdesk__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-jdesk__what { display: grid; gap: 2px; min-width: 0; }
+.ix-jdesk__name { color: var(--ix-text); font-weight: 700; text-decoration: none; overflow-wrap: break-word; transition: color var(--ix-dur-fast) var(--ix-ease); }
+.ix-jdesk__name:hover { color: var(--ix-signal-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-jdesk__area, .ix-jdesk__count { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.ix-jdesk__count { white-space: nowrap; }
+.ix-jdesk__state { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.ix-jdesk__state form { margin: 0; }
+.ix-jdesk__aside { margin: 0 0 16px; color: var(--ix-text-2); }
+.ix-jdesk__aside summary { cursor: pointer; font-weight: 600; }
+.ix-jdesk__aside ul { margin: 8px 0 0; padding-left: 1.2em; }
+.ix-jdesk__levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 32px; margin: 8px 0 12px; padding: 12px 0 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jdesk__levels li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; }
+.ix-jdesk__levels a { color: var(--ix-text-2); text-decoration: none; }
+.ix-jdesk__levels a:hover { color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-jdesk__levels li[aria-current='step'] a { color: var(--ix-text); font-weight: 700; }
+.ix-jdesk__lvl { display: inline-block; min-width: 1.4em; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+    .ix-jdesk__row { grid-template-columns: minmax(0, 1fr); }
+    .ix-jdesk__state { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ix-jdesk__name { transition: none; }
+}
+
+/* Business journey, Phase C3: a step's link to the Dot platform page where the work is done. */
+.ix-jaction { margin: 10px 0 0; }
+.ix-jaction .ix-btn { max-width: 100%; white-space: normal; text-align: left; }
+
+/* Business journey, Phase C4: "I'm stuck". The note on the ask form says where the question comes from and what is posted; a step lists
+   the questions asked from it. */
+.ix-jaction { display: flex; flex-wrap: wrap; gap: 8px; }
+.ix-jstuck { margin: 0 0 16px; padding: 12px 0 4px; border-top: 2px solid var(--area, var(--ix-text)); }
+.ix-jstuck p { margin: 0 0 8px; max-width: 72ch; }
+.ix-jasked { margin: 8px 0 0; padding-left: 1.2em; font-size: var(--dot-text-body-sm-size); }
+.ix-jasked li + li { margin-top: 4px; }
+
+/* Business journey, Phase C5: "Your next steps", at most five, above the journey's progress. */
+.ix-jnext { margin: 4px 0 20px; }
+.ix-jnext .ix-h3 { margin: 0 0 8px; }
+.ix-jnext__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-jnext__list li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--ix-rule); min-width: 0; }
+

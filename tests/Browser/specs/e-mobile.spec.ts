@@ -141,8 +141,8 @@ test.describe('E. On a phone or tablet', () => {
         expect(rows('team_profiles', { team_id: team.id })[0].location).toBe('Soshanguve, Gauteng');
 
         // The directory: browse, search, open.
-        await goTo(page, 'Businesses', 'Network');
-        await expect(page.getByRole('heading', { level: 1, name: 'Businesses' })).toBeVisible();
+        await goTo(page, 'Business Network', 'Network');
+        await expect(page.getByRole('heading', { level: 1, name: 'Business Network' })).toBeVisible();
         await check(page, findings);
         await page.getByRole('searchbox', { name: 'What do you need, and where?' }).fill(name);
         await page.getByRole('search', { name: 'Search businesses' }).getByRole('button', { name: 'Search' }).click();

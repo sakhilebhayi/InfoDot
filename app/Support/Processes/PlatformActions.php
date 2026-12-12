@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Support\Processes;
+
+use App\Models\Team;
+use App\Models\User;
+use App\Services\Platforms\PlatformAccess;
+
+/**
+ * Business journey, Phase C3: the register of things a process step can open on a Dot platform. Each entry is a page that exists on the
+ * live platform today and that a signed-in person can open with no further choice (checked against each platform's code on its main
+ * branch before it was listed; see docs/programme/business-journey/PLATFORM_ACTIONS.md). A step names one entry by key; the link goes
+ * through InfoDot's launch page, so the person arrives signed in and in the company they are working for. Opening it never ticks the step.
+ */
+final class PlatformActions
+{
+    /** @var array<string, array{platform: string, label: string, path: string}> key => platform key, what the person does, in-platform path */
+    public const ACTIONS = [
+        'finance.new_customer' => ['platform' => 'finance', 'label' => 'Add the customer', 'path' => '/parties/create'],
+        'finance.new_invoice' => ['platform' => 'finance', 'label' => 'Create the invoice', 'path' => '/sales/invoices/create'],
+        'finance.new_quote' => ['platform' => 'finance', 'label' => 'Write the quote', 'path' => '/sales/quotes/create'],
+        'docs.new_document' => ['platform' => 'docs', 'label' => 'Write a new document', 'path' => '/documents?new=1'],
+        'files.upload' => ['platform' => 'files', 'label' => 'Upload and file the documents', 'path' => '/files'],
+        'forms.new_form' => ['platform' => 'forms', 'label' => 'Create a form', 'path' => '/dashboard'],
+        'hr.add_employee' => ['platform' => 'hr', 'label' => 'Add the employee', 'path' => '/employees/create'],
+        'hr.new_leave_request' => ['platform' => 'hr', 'label' => 'Ask for leave', 'path' => '/leave-requests/create'],
+        'hr.new_vacancy' => ['platform' => 'hr', 'label' => 'Open a vacancy', 'path' => '/hiring/roles/new'],
+        'projects.new_project' => ['platform' => 'projects', 'label' => 'Start a project', 'path' => '/projects/create'],
+        'sheet.new_spreadsheet' => ['platform' => 'sheet', 'label' => 'Start a spreadsheet', 'path' => '/spreadsheets/create'],
+        'tasks.new_list' => ['platform' => 'tasks', 'label' => 'Create a task list', 'path' => '/lists/create'],
+        'tasks.add_task' => ['platform' => 'tasks', 'label' => 'Add the tasks', 'path' => '/inbox'],
+        // Actionable workflows W1: a page that opens with one named template offered first. Nothing is made until the person
+        // presses the platform's own button. Docs names a built-in template by its name as a slug, Sheet a blueprint key,
+        // Forms a built-in template slug, Projects a starter key (checked against each platform's main, December 2026).
+        'docs.meeting_notes' => ['platform' => 'docs', 'label' => 'Start from the meeting notes template', 'path' => '/documents?gallery=1&template=meeting-notes'],
+        'docs.board_memorandum' => ['platform' => 'docs', 'label' => 'Start from the board memorandum template', 'path' => '/documents?gallery=1&template=board-memorandum'],
+        'docs.safety_incident_report' => ['platform' => 'docs', 'label' => 'Start from the safety incident report template', 'path' => '/documents?gallery=1&template=safety-incident-report'],
+        'sheet.cash_flow' => ['platform' => 'sheet', 'label' => 'Start from the cash flow forecast template', 'path' => '/spreadsheets/create?template=cash-flow'],
+        'sheet.expense_tracker' => ['platform' => 'sheet', 'label' => 'Start from the expense tracker template', 'path' => '/spreadsheets/create?template=expense-tracker'],
+        'sheet.incident_register' => ['platform' => 'sheet', 'label' => 'Start from the incident register template', 'path' => '/spreadsheets/create?template=incident-register'],
+        'sheet.leave_tracker' => ['platform' => 'sheet', 'label' => 'Start from the leave tracker template', 'path' => '/spreadsheets/create?template=leave-tracker'],
+        'sheet.maintenance_schedule' => ['platform' => 'sheet', 'label' => 'Start from the maintenance schedule template', 'path' => '/spreadsheets/create?template=maintenance-schedule'],
+        'sheet.project_budget' => ['platform' => 'sheet', 'label' => 'Start from the project budget template', 'path' => '/spreadsheets/create?template=project-budget'],
+        'sheet.sales_tracker' => ['platform' => 'sheet', 'label' => 'Start from the sales tracker template', 'path' => '/spreadsheets/create?template=sales-tracker'],
+        'forms.customer_enquiry' => ['platform' => 'forms', 'label' => 'Start from the customer enquiry form', 'path' => '/templates?template=customer-enquiry'],
+        'forms.client_satisfaction_survey' => ['platform' => 'forms', 'label' => 'Start from the customer satisfaction survey', 'path' => '/templates?template=client-satisfaction-survey'],
+        'forms.exit_interview' => ['platform' => 'forms', 'label' => 'Start from the exit interview form', 'path' => '/templates?template=exit-interview'],
+        'forms.expense_claim' => ['platform' => 'forms', 'label' => 'Start from the expense claim form', 'path' => '/templates?template=expense-claim'],
+        'forms.job_application' => ['platform' => 'forms', 'label' => 'Start from the job application form', 'path' => '/templates?template=job-application'],
+        'forms.training_evaluation' => ['platform' => 'forms', 'label' => 'Start from the training evaluation form', 'path' => '/templates?template=training-evaluation'],
+        'projects.marketing_campaign' => ['platform' => 'projects', 'label' => 'Start from the marketing campaign plan', 'path' => '/projects/create?template=starter:marketing-campaign'],
+        'projects.product_launch' => ['platform' => 'projects', 'label' => 'Start from the product launch plan', 'path' => '/projects/create?template=starter:product-launch'],
+    ];
+
+    /**
+     * The library steps' pages from the actions file, applied to one template's steps: a step gets its page only while its title still
+     * matches the file and it names none yet.
+     *
+     * @param  list<array<string, mixed>>  $steps
+     * @return list<array<string, mixed>>
+     */
+    public static function applyLibrary(string $slug, array $steps): array
+    {
+        static $file = null;
+        $file ??= (array) require database_path('processes/journey_actions.php');
+
+        foreach ($file[$slug] ?? [] as [$position, $title, $key]) {
+            if (isset($steps[$position]) && ($steps[$position]['title'] ?? null) === $title && ! isset($steps[$position]['action']) && self::key($key) !== null) {
+                $steps[$position]['action'] = $key;
+            }
+        }
+
+        return $steps;
+    }
+
+    /** @return array<string, string> key => "Label (Dot.Platform)", for an editor's choice */
+    public static function choices(): array
+    {
+        $choices = [];
+        foreach (self::ACTIONS as $key => $action) {
+            $choices[$key] = $action['label'].' in '.self::platformName($action['platform']);
+        }
+
+        return $choices;
+    }
+
+    /** The key when it is in the register, otherwise null (an unknown or retired key is dropped, never shown). */
+    public static function key(mixed $key): ?string
+    {
+        return is_string($key) && isset(self::ACTIONS[$key]) ? $key : null;
+    }
+
+    public static function platformName(string $platform): string
+    {
+        return (string) config("ecosystem.platforms.$platform.name", 'Dot.'.ucfirst($platform));
+    }
+
+    /**
+     * What a step shows for its action, for this person and company: the link and its words, or null when the step names none.
+     * A platform the company may not use links to its page in the catalogue, which says how to switch it on.
+     *
+     * @return array{url: string, text: string, held: bool}|null
+     */
+    public static function link(?string $key, User $user, Team $team): ?array
+    {
+        $action = $key !== null ? (self::ACTIONS[$key] ?? null) : null;
+
+        if ($action === null) {
+            return null;
+        }
+
+        $platform = $action['platform'];
+        $name = self::platformName($platform);
+        // A platform that is down or not on a trusted address is explained by the launch page itself.
+        $held = ! app(PlatformAccess::class)->decideFor($user, $team, $platform)->refused();
+
+        if (! $held) {
+            return ['url' => route('platforms.show', $platform), 'text' => $name.' is not switched on for '.$team->name.'. See how to switch it on', 'held' => false];
+        }
+
+        return [
+            'url' => route('platform.launch', ['platform' => $platform, 'redirect' => $action['path'], 'company' => $team->uuid]),
+            'text' => $action['label'].' in '.$name,
+            'held' => true,
+        ];
+    }
+}

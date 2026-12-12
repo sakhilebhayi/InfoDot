@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
+use Tests\Concerns\SellsInLiveMode;
 
 /**
  * R-53 phase 3: the upgrade journey, the purchase call to Dot.Finance (a fake one here), the owner's actions behind their warning pages, the
@@ -27,11 +28,14 @@ use Livewire\Livewire;
  */
 class TeamLicencesScreensTest extends LicenceTestCase
 {
+    use SellsInLiveMode;
+
     private const CHECKOUT = 'https://checkout.paystack.test/abc123';
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         config([
             'licensing.finance_connected' => true, 'licensing.finance.url' => 'https://finance.example.test', 'licensing.finance.secret' => 'finance-secret-for-tests',
             'licensing.finance.cancel_enabled' => false,
@@ -80,7 +84,7 @@ class TeamLicencesScreensTest extends LicenceTestCase
         } catch (ValidationException) {
             $this->assertSame(0, TeamInvitation::count());
         }
-        $this->actingAs($owner)->get(route('teams.show', $team))->assertSee('Your free licence covers you. Each extra person needs a licence.')->assertDontSee('Enter the email address');
+        $this->actingAs($owner)->get(route('teams.show', $team))->assertSee('Your included licence covers you. Each extra person needs a licence.')->assertDontSee('Enter the email address');
 
         // 2. Pay: the owner is sent to Finance's checkout; nothing is active.
         $this->buy($team, 1)->assertRedirect(self::CHECKOUT);
@@ -463,7 +467,7 @@ class TeamLicencesScreensTest extends LicenceTestCase
         $this->join($team);
         app(InviteTeamMember::class)->invite($team->owner, $team, 'later@example.test', 'member');
         $html = $this->actingAs($team->owner)->get(route('teams.show', $team))->assertOk()
-            ->assertSee('Free licence')->assertSee('Paid licences bought')->assertSee('Licences in use')->assertSee('2 of 4', false)->assertSee('Held by unanswered invitations')->assertSee('Licences available')
+            ->assertSee('Included licence')->assertSee('Paid licences bought')->assertSee('Licences in use')->assertSee('2 of 4', false)->assertSee('Held by unanswered invitations')->assertSee('Licences available')
             ->assertSee('Cost of your paid licences')->assertSee('297.00 ZAR a month', false)->assertSee('2 970.00 ZAR', false)->assertSee('Next renewal '.$batch->period_end->format('j M Y'))
             ->assertSee('Purchase history')->assertSee('Purchase paid and active')->assertSee('1 invitation is waiting')->assertSee('data-invoices-note', false)->getContent();
         $this->assertStringNotContainsString('three', strtolower(strip_tags($html)));

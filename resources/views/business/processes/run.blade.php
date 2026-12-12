@@ -46,6 +46,27 @@
                         @if ($step->needs_approval)<span class="ix-chip ix-chip--info">Approval by the owner or an administrator</span>@endif
                     </p>
 
+                    {{-- Phase C4, behind the journey desk switch: questions asked from this step, and "I'm stuck" while it is open. --}}
+                    @if ($journeyDesk)
+                        @php $asked = app(\App\Services\Journey\StuckQuestions::class)->asked($step); @endphp
+                        @if ($asked->isNotEmpty())
+                            <ul class="ix-jasked" aria-label="Questions asked about this step">
+                                @foreach ($asked as $q)
+                                    <li><a href="{{ route('questions.view', $q->id) }}">{{ $q->question }}</a></li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    @endif
+                    {{-- Phase C3, behind the journey desk switch: the Dot platform page this step opens. Opening it never ticks the step. --}}
+                    @if ($journeyDesk && $run->isOpen() && ! $step->isDone())
+                        <p class="ix-jaction">
+                            @if ($action = \App\Support\Processes\PlatformActions::link($step->platform_action, $me, $team))
+                                <a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ $action['url'] }}"><span class="material-symbols-rounded" aria-hidden="true">{{ $action['held'] ? 'open_in_new' : 'info' }}</span>{{ $action['text'] }}</a>
+                            @endif
+                            <a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ route('seek', ['step' => $step->id]) }}"><span class="material-symbols-rounded" aria-hidden="true">forum</span>I'm stuck, ask other businesses</a>
+                        </p>
+                    @endif
+
                     @if ($step->platform && ! $step->isDone())
                         @if ($sending)
                             <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Sending to {{ $where }}</span>@if ($step->platform_note)<span>{{ $step->platform_note }}</span>@endif</p>
@@ -63,7 +84,9 @@
                     @endif
 
                     @if ($step->isDone())
-                        @if ($step->platform_status === 'done')
+                        @if ($step->isNotApplicable())
+                            <p class="ix-procdone">Not needed for this business, set aside by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y') }}. Why: {{ $step->note }}</p>
+                        @elseif ($step->platform_status === 'done')
                             <p class="ix-procdone">Finished in {{ $where }}@if ($step->doer) by {{ $step->doer->name }}@endif, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->platform_url && $held). <a href="{{ $step->platform_url }}" rel="noopener">Open the {{ \App\Services\Processes\StepWork::noun($step->platform_kind) }}</a>@endif</p>
                         @else
                             <p class="ix-procdone">Done by {{ $step->doer?->name ?? 'someone who has left' }}, {{ $step->done_at->format('j M Y, H:i') }}@if ($step->note). Note: {{ $step->note }}@endif</p>
@@ -81,8 +104,62 @@
                             <input class="ix-input" id="note-{{ $step->id }}" name="note" type="text" maxlength="500">
                             <button type="submit" class="ix-btn ix-btn--primary ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">check</span>{{ $step->needs_approval ? 'Approve and mark done' : 'Mark done' }}</button>
                         </form>
-                    @elseif ($run->isOpen() && $step->needs_approval)
+                    @elseif ($run->isOpen() && $step->needs_approval && $step->sign_off_asked_at === null && $journeyDesk && $access->canAskSignOff($me, $step))
+                        <form method="POST" action="{{ route('business.processes.step.sign-off', [$team, $run, $step]) }}" class="ix-procdo">
+                            @csrf
+                            <p class="ix-hint">The owner or an administrator signs this step off.</p>
+                            <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">send</span>The work is done: ask for sign-off</button>
+                        </form>
+                    @elseif ($run->isOpen() && $step->needs_approval && $step->sign_off_asked_at === null)
                         <p class="ix-hint">Waiting for the owner or an administrator to approve.</p>
+                    @endif
+
+                    {{-- W5: a step waiting for information or blocked, with the reason, who said so and when. It stays open. --}}
+                    @if ($step->isHeld())
+                        <div class="ix-procwhere">
+                            <span @class(['ix-chip', 'ix-chip--open' => $step->hold === \App\Models\ProcessRunStep::BLOCKED, 'ix-chip--info' => $step->hold !== \App\Models\ProcessRunStep::BLOCKED])>{{ \App\Models\ProcessRunStep::HOLDS[$step->hold] }}</span>
+                            <span>{{ $step->hold_reason }} Said by {{ $step->holder?->name ?? 'someone who has left' }}, {{ $step->held_at?->format('j M Y') }}.</span>
+                            @if ($journeyDesk && $access->canHold($me, $step))
+                                <form method="POST" action="{{ route('business.processes.step.release', [$team, $run, $step]) }}">
+                                    @csrf
+                                    <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">{{ $step->hold === \App\Models\ProcessRunStep::BLOCKED ? 'It is no longer blocked' : 'The information arrived' }}</button>
+                                </form>
+                            @endif
+                        </div>
+                    @endif
+
+                    @if (! $step->isDone() && $step->sign_off_asked_at !== null)
+                        <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Ready for sign-off</span><span>{{ $step->signOffAsker?->name ?? 'Someone who has left' }} said the work was done on {{ $step->sign_off_asked_at->format('j M Y') }}.</span></p>
+                    @endif
+
+                    @if ($journeyDesk && $access->canHold($me, $step))
+                        <details class="ix-procgive">
+                            <summary class="ix-btn ix-btn--ghost ix-btn--sm">{{ $step->isHeld() ? 'Change the reason' : 'Waiting or blocked?' }}</summary>
+                            <form method="POST" action="{{ route('business.processes.step.hold', [$team, $run, $step]) }}" class="ix-procdo">
+                                @csrf
+                                <label class="ix-label" for="hold-{{ $step->id }}">This step is</label>
+                                <select class="ix-select ix-select--auto" id="hold-{{ $step->id }}" name="hold">
+                                    @foreach (\App\Models\ProcessRunStep::HOLDS as $value => $words)
+                                        <option value="{{ $value }}" @selected($step->hold === $value)>{{ mb_strtolower($words) }}</option>
+                                    @endforeach
+                                </select>
+                                <label class="ix-label" for="hold-why-{{ $step->id }}">Because</label>
+                                <input class="ix-input" id="hold-why-{{ $step->id }}" name="reason" type="text" minlength="3" maxlength="500" required value="{{ $step->hold_reason }}" placeholder="The supplier has not sent the quote yet">
+                                <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Save</button>
+                            </form>
+                        </details>
+                    @endif
+
+                    @if ($journeyDesk && $access->canMarkNotApplicable($me, $step))
+                        <details class="ix-procgive">
+                            <summary class="ix-btn ix-btn--ghost ix-btn--sm">Not needed for this business?</summary>
+                            <form method="POST" action="{{ route('business.processes.step.not-applicable', [$team, $run, $step]) }}" class="ix-procdo">
+                                @csrf
+                                <label class="ix-label" for="na-{{ $step->id }}">Why it does not apply</label>
+                                <input class="ix-input" id="na-{{ $step->id }}" name="reason" type="text" minlength="3" maxlength="500" required>
+                                <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Set this step aside</button>
+                            </form>
+                        </details>
                     @endif
 
                     @if ($canManage && ! $step->isDone() && ! $held && ! $sending)

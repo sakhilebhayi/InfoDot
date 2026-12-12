@@ -81,6 +81,28 @@ class BusinessVerificationTest extends TestCase
         return '/business/'.$this->acme->uuid.'/verification'.$suffix;
     }
 
+    public function test_a_registered_company_number_is_read_into_its_standard_form_and_other_entities_keep_theirs(): void
+    {
+        $fields = fn (array $over) => $over + ['category' => 'registered_company', 'registered_name' => 'Acme Boreholes (Pty) Ltd', 'registration_country' => 'South Africa',
+            'applicant_role' => 'Director', 'declaration' => '1', 'evidence' => [['label' => 'registration', 'file' => $this->pdf()]]];
+
+        $this->actingAs($this->owner)->post($this->url(), $fields(['registration_number' => 'pending']))->assertSessionHasErrors('registration_number');
+        $this->assertStringContainsString('2019/123456/07', session('errors')->first('registration_number'));
+
+        $this->actingAs($this->owner)->post($this->url(), $fields(['registration_number' => '2019 123456 07']))->assertSessionHasNoErrors();
+        $this->assertSame('2019/123456/07', BusinessVerification::firstOrFail()->registration_number);
+    }
+
+    public function test_a_trust_or_partnership_number_is_not_held_to_the_company_shape(): void
+    {
+        $this->actingAs($this->owner)->post($this->url(), [
+            'category' => 'other_entity', 'registered_name' => 'Acme Family Trust', 'registration_number' => 'IT 1234/2019', 'registration_country' => 'South Africa',
+            'applicant_role' => 'Trustee', 'declaration' => '1', 'evidence' => [['label' => 'registration', 'file' => $this->pdf()]],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('IT 1234/2019', BusinessVerification::firstOrFail()->registration_number);
+    }
+
     private function apply(?User $as = null): BusinessVerification
     {
         $this->actingAs($as ?? $this->owner)->post($this->url(), [

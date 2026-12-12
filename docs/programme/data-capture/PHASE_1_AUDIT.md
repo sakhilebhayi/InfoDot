@@ -230,3 +230,37 @@ Built on the branch `data-capture/phones-countries-slots`:
 Found and left alone: identity matching compares the country as text, so a verification stored as `ZA` before this build and one stored as `South Africa` after it do not match on country. Normalising the stored identities is a production data change and needs approval (Phase 5).
 
 Limits: a valid phone number fits its country's numbering; nothing here says the number is in service or who answers it.
+
+## 12. Third build (2026-12-11)
+
+Built on the branch `data-capture/identifiers-money-places`. Every new kind goes through `Capture::resolve`, so the save, the rule (`Readable`) and the page's preview say the same thing.
+
+- **Registration numbers** (`Identifier::registration`): a South African company number is written `2019/123456/07` (a close corporation's keeps `CK` in front) however it was typed: spaces, hyphens or no separators. It is **required** to have that shape only on a verification application in the "Registered company" category with South Africa as the country. On the business profile and in company set-up it is only tidied, because those forms do not say whether the business is a company, a trust, a partnership or an NPO, and those have other kinds of number. Another country's number keeps its own form; only the spacing changes.
+- **VAT numbers** (`Identifier::vat`): ten digits starting with 4 in South Africa, wherever the registration country is South Africa (the shape is the same for every kind of entity), and on seminar seller details. Elsewhere, only the spacing changes.
+- **Amounts** (`Money`): seminar ticket price and refund amount accept `R1 250`, `1250,50`, `1,250.50` and the like, and are stored as `1250.50`. An amount whose separator could mean thousands or cents (`1,250` or `1.250` on its own) is **asked about**, never guessed. The booking fee and the service price note stay free text, as before. The gig dispute share is now limited to the gig price on the form.
+- **Places** (`Place`): on a business location in South Africa, a province's short form (`kzn`, `WC`, `north-west`) is saved as its full name, and the field suggests the nine provinces while still taking any text; a name the list does not know is kept as typed. A South African postal code must be four digits. Other countries' provinces and codes are kept as typed.
+- **Dates:** the admin growth target date must be a calendar date within ten years. The appointment day read from the address bar was already safe: `LocalDate::parse` drops anything that is not a date.
+- **Found while doing this:** a refund amount the server refused was never shown on the seminar page. It now shows at the top of the page.
+- Matching is unaffected: every comparison of registration numbers (identity protection, duplicate companies, the verification snapshot) strips everything but letters and digits first.
+
+Values on record keep the rule of the earlier builds: one that the new checks do not accept can be saved unchanged, but not newly entered. Nothing stored is rewritten until its form is saved again; normalising stored values is a production data change and needs approval (Phase 5).
+
+Limits: a well-formed registration or VAT number says nothing about whether it is registered or belongs to the business that typed it. That stays the verification workflow's job.
+
+Still to do in the brief: the profile's single "Location" and "Service areas" boxes (structured places would need new columns: a decision for the owner), files, the remaining forms, the API endpoint list, and the browser pass on the 78 "no label found" rows.
+
+## 13. The rest of Phase 1, and the remaining forms (2026-12-11)
+
+**API endpoints that take input** (`routes/api.php`, 12 that accept a body). Every one proves the caller before reading anything: the platform's shared secret (`PlatformSecret::proves`) for the Connect API, ecosystem redeem and the resource registry; a signed, timestamped body for the Finance callbacks (ticket, gig escrow and platform subscription events); LiveKit's signed token carrying the body's hash for the seminar room webhook. Each then checks the shape of what it was sent by hand (types, uuids, list lengths, allowed values) and answers 422 or 400 on anything else; ecosystem redeem and the resource registry use Laravel rules. One gap was found and closed: the room webhook turned the room name and the person's identity into text without checking they were text, so a signed body of the wrong shape caused an error instead of being ignored.
+
+**File uploads.** Every upload's type is decided by reading the file's content, never its name: `AttachmentService` (questions, answers, enquiries, reports, appeals, verification evidence), `TeamMediaService` (business pictures and brochures), `SupportAttachments` (contact and support desk) and the company set-up document reader (PDF or plain text only). Every form that takes several files limits how many. Nothing needed changing; the onboarding finding in F11 is closed, the type check is in the reader.
+
+**The 78 "no label found" rows.** A script mistake: it read `<x-jet-input-error for=…>` as a field, and it did not follow `<x-jet-label for=…>`. Rechecked with that fixed, no field in a page lacks a label. The four form components that take their label where they are used, and the country list partial, are labelled by the page that includes them.
+
+**Required on one side only (F10).** Of the 15 fields marked required in the page and optional on the server, every one is either conditional on the server on purpose (a confirmation needed only for one action, the report form that is also used for the whole seminar) or was matched to the wrong rule by the script (the provider name, the restore reason). Of the 42 required on the server and not marked in the page, the lists always send a value, so only the boxes matter. Now marked required: the company set-up document, the three booking settings numbers, the ask box, the answer, a revised improvement's text and reason, and the bulk invitation list. The working hours rows stay optional; an empty row is skipped.
+
+**F11.** The comment rule now says the body is text. Searches on help, the packs page, solutions and the search box in the top bar are cut to 200 characters before they are searched or sent to another platform (the public homepage's search box posts to solutions). The gig dispute share is capped on the form (third build). The caption cut at 497 characters is deliberate: it leaves room for the ellipsis inside the 500 that forms allow.
+
+**Livewire values a browser could change.** A browser can set any public property of a Livewire component. Models are protected by Livewire itself. Three plain values that point at something were not: the solution on the confirmations and improvements panels, and the platform on a platform link. Changing them only reached what the person could open from another page, but they are now locked. The rest are a component's own working state (a search box, a panel being open, the bulk invitation form).
+
+Phase 1 is complete with this section. What is left in the brief is the owner's decision on structured places in the profile (Location and Service areas), and Phase 5, normalising stored values, which changes production data and needs approval.

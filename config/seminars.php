@@ -6,6 +6,8 @@
 | elsewhere, and InfoDot only shows that link to people who registered, inside the time window. No live video is claimed.
 */
 return [
+    // Owner, 2026-12-11: seminars keep working, but no menu, page or text points to them until this is switched on.
+    'listed' => (bool) env('SEMINARS_LISTED', false),
     'max_upcoming_per_host' => (int) env('SEMINARS_MAX_UPCOMING_PER_HOST', 5),
     'min_lead_minutes' => 60,          // a seminar must start at least this long after it is published
     'join_opens_minutes_before' => 15,
