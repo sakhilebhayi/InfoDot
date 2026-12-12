@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Connect\TokenIssuer;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
+use App\Support\Processes\ProcessShape;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
@@ -272,62 +273,136 @@ class ProcessDocuments
     {
         $process = $version->process;
         $roles = BusinessProcessController::roles();
+
+        $lines = $this->heading($version);
+        array_push($lines, ...$this->sections($version, ['purpose', 'trigger', 'prerequisites', 'required_information', 'resources', 'involved', 'approvers', 'duration', 'documents']));
+
+        array_push($lines, '', 'Steps', '-----');
+        foreach ($version->stepsForLevel() as $i => $step) {
+            array_push($lines, ...$this->step($i + 1, $step, $roles));
+        }
+
+        array_push($lines, ...$this->sections($version, ['expected_outcome', 'completion_criteria', 'measures', 'common_mistakes']));
+        array_push($lines, ...$this->indicators($version), ...$this->platforms($version));
+
+        array_push($lines, '', 'This document is saved from InfoDot each time a version is approved. Change the process in InfoDot, not here:',
+            route('business.processes.show', [$process->team, $process]), '');
+
+        return implode("\n", $lines);
+    }
+
+    /**
+     * The name, underlined, then the version, who approved it, the owner, what changed and the level.
+     *
+     * @return list<string>
+     */
+    private function heading(BusinessProcessVersion $version): array
+    {
         $lines = [$version->name, str_repeat('=', min(80, max(3, mb_strlen($version->name)))), ''];
         $lines[] = 'Version '.$version->number.', approved '.$version->approved_at?->format('j F Y').($version->approver ? ' by '.$version->approver->name : '').'.';
 
-        if ($process->owner) {
-            $lines[] = 'Owner: '.$process->owner->name.'.';
+        if ($version->process->owner) {
+            $lines[] = 'Owner: '.$version->process->owner->name.'.';
         }
 
         if ($version->change_summary) {
             $lines[] = 'What changed in this version: '.$version->change_summary;
         }
 
-        foreach (['What it is for' => $version->purpose, 'When it starts' => $version->trigger] as $heading => $text) {
-            if (filled($text)) {
+        $lines[] = 'Level: '.ProcessShape::levelName($version->level).'.';
+
+        return $lines;
+    }
+
+    /**
+     * Each filled section under its heading, underlined; an empty section is left out.
+     *
+     * @param  list<string>  $fields
+     * @return list<string>
+     */
+    private function sections(BusinessProcessVersion $version, array $fields): array
+    {
+        $lines = [];
+
+        foreach ($fields as $field) {
+            $heading = ProcessShape::SECTIONS[$field]['label'];
+            if (filled($text = $version->getAttribute($field))) {
                 array_push($lines, '', $heading, str_repeat('-', mb_strlen($heading)), trim((string) $text));
             }
         }
 
-        $steps = $version->steps;
-        array_push($lines, '', 'Steps', '-----');
+        return $lines;
+    }
 
-        foreach ($steps as $i => $step) {
-            $lines[] = '';
-            $lines[] = ($i + 1).'. '.$step['title'];
+    /**
+     * One step: its number and title, then its facts, then what to have ready and how, indented.
+     *
+     * @param  array<string, mixed>  $step
+     * @param  array<string, string>  $roles
+     * @return list<string>
+     */
+    private function step(int $number, array $step, array $roles): array
+    {
+        $lines = ['', $number.'. '.$step['title']];
 
-            $who = isset($step['role']) && isset($roles[$step['role']]) ? $roles[$step['role']] : null;
-            $facts = array_filter([
-                $who ? 'Done by: '.$who : null,
-                isset($step['due_days']) ? 'Due: '.((int) $step['due_days'] === 0 ? 'the day the run starts' : (int) $step['due_days'].' '.Str::plural('day', (int) $step['due_days']).' after the run starts') : null,
-                ! empty($step['approval']) ? 'Needs approval: only the owner or an administrator marks it done' : null,
-                isset($step['tool']) && $step['tool'] !== '' ? 'Done in: '.config("connect.work_labels.{$step['tool']}", 'Dot.'.Str::title((string) $step['tool'])).(isset($step['tool_kind']) ? ', as '.StepWork::record($step['tool_kind']) : '') : null,
-            ]);
+        foreach ($this->facts($step, $roles) as $fact) {
+            $lines[] = '   '.$fact;
+        }
 
-            foreach ($facts as $fact) {
-                $lines[] = '   '.$fact;
-            }
+        foreach (['Have ready' => $step['needs'] ?? null, 'How' => $step['instructions'] ?? null] as $label => $text) {
+            if (filled($text)) {
+                $lines[] = '   '.$label.':';
 
-            foreach (['Have ready' => $step['needs'] ?? null, 'How' => $step['instructions'] ?? null] as $label => $text) {
-                if (filled($text)) {
-                    $lines[] = '   '.$label.':';
-
-                    foreach (preg_split('/\R/', trim((string) $text)) ?: [] as $line) {
-                        $lines[] = '   '.$line;
-                    }
+                foreach (preg_split('/\R/', trim((string) $text)) ?: [] as $line) {
+                    $lines[] = '   '.$line;
                 }
             }
         }
 
-        foreach (['What done looks like' => $version->expected_outcome, 'How you check it went well' => $version->measures] as $heading => $text) {
-            if (filled($text)) {
-                array_push($lines, '', $heading, str_repeat('-', mb_strlen($heading)), trim((string) $text));
-            }
+        return $lines;
+    }
+
+    /**
+     * Who does the step, when it is due, whether it needs approval, and where it is done; only those it says.
+     *
+     * @param  array<string, mixed>  $step
+     * @param  array<string, string>  $roles
+     * @return array<int, string>
+     */
+    private function facts(array $step, array $roles): array
+    {
+        $who = isset($step['role']) && isset($roles[$step['role']]) ? $roles[$step['role']] : null;
+        $days = isset($step['due_days']) ? (int) $step['due_days'] : null;
+
+        return array_filter([
+            $who ? 'Done by: '.$who : null,
+            $days !== null ? 'Due: '.($days === 0 ? 'the day the run starts' : $days.' '.Str::plural('day', $days).' after the run starts') : null,
+            ! empty($step['approval']) ? 'Needs approval: only the owner or an administrator marks it done' : null,
+            isset($step['tool']) && $step['tool'] !== '' ? 'Done in: '.config("connect.work_labels.{$step['tool']}", 'Dot.'.Str::title((string) $step['tool'])).(isset($step['tool_kind']) ? ', as '.StepWork::record($step['tool_kind']) : '') : null,
+        ]);
+    }
+
+    /** @return list<string> */
+    private function indicators(BusinessProcessVersion $version): array
+    {
+        if (($indicators = $version->indicators ?? []) === []) {
+            return [];
         }
 
-        array_push($lines, '', 'This document is saved from InfoDot each time a version is approved. Change the process in InfoDot, not here:',
-            route('business.processes.show', [$process->team, $process]), '');
+        $lines = ['', 'What to measure', '---------------'];
+        foreach ($indicators as $row) {
+            $lines[] = '- '.$row['name'].(filled($row['unit'] ?? null) ? ' ('.$row['unit'].')' : '').(filled($row['how'] ?? null) ? ': '.$row['how'] : '');
+        }
 
-        return implode("\n", $lines);
+        return $lines;
+    }
+
+    /** @return list<string> */
+    private function platforms(BusinessProcessVersion $version): array
+    {
+        $names = ProcessShape::platformChoices();
+        $platforms = array_values(array_filter(array_map(fn ($k) => $names[$k] ?? null, $version->platforms ?? [])));
+
+        return $platforms === [] ? [] : ['', 'Dot platforms that help', '-----------------------', implode(', ', $platforms)];
     }
 }

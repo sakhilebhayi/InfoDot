@@ -18,18 +18,21 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /** Paid seminars: the host sets the price, InfoDot keeps 10%, money moves only through Dot.Finance, a ticket exists only after its verified callback. */
 class PaidSeminarsTest extends TestCase
 {
     use RefreshDatabase;
+    use SellsInLiveMode;
 
     private const CALLBACK_SECRET = 'callback-secret-for-tests';
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Cache::flush();
         config(['seminars.paid.agreement_approved' => true, 'seminars.paid.enabled' => true, 'seminars.paid.callback_secret' => self::CALLBACK_SECRET, 'licensing.finance.url' => 'https://finance.test', 'licensing.finance.secret' => 'platform-secret', 'licensing.finance.platform' => 'infodot']);
     }

@@ -77,7 +77,7 @@ class CatalogueAdmin
 
         $kind = $values['kind'] ?? 'free';
         if (! in_array($kind, PlatformFeature::KINDS, true)) {
-            throw new EntitlementRefused('A feature is free or paid.');
+            throw new EntitlementRefused('A feature is included or paid.');
         }
 
         $feature = new PlatformFeature(['platform_key' => $entry->key, 'key' => $values['key'], 'name' => trim((string) ($values['name'] ?? '')), 'description' => $values['description'] ?? null, 'kind' => $kind, 'state' => PlatformFeature::AVAILABLE]);
@@ -102,9 +102,7 @@ class CatalogueAdmin
     /** @param  array<string, mixed>  $values */
     public function createPlan(string $platformKey, array $values, User $actor, string $reason): PlatformPlan
     {
-        $entry = $this->access->governs($platformKey) ? $this->access->entry($platformKey) : null;
-
-        if ($entry === null || $entry->is_core || EcosystemHandoff::managesOwnAccess($platformKey)) {
+        if (! $this->switchedOnHere($platformKey)) {
             throw new EntitlementRefused('Plans belong to platforms a company switches on here. This one is core, has its own sign-in, or is not in the catalogue.');
         }
 
@@ -298,7 +296,7 @@ class CatalogueAdmin
         }
 
         if (! $bundle && $amount !== null && ($amount === 0) !== in_array($values['model'], ['free', 'included'], true)) {
-            throw new EntitlementRefused('A free or included plan costs 0, and every other kind of plan costs more than 0.');
+            throw new EntitlementRefused('A no-charge or included plan costs 0, and every other kind of plan costs more than 0.');
         }
 
         if ($bundle && $amount === 0) {
@@ -350,10 +348,8 @@ class CatalogueAdmin
         }
 
         foreach ($keys as $key) {
-            $entry = $this->access->governs($key) ? $this->access->entry($key) : null;
-
-            if ($entry === null || $entry->is_core || EcosystemHandoff::managesOwnAccess($key)) {
-                throw new EntitlementRefused('A bundle holds platforms a company switches on here: not the free core, and not a platform with its own sign-in.');
+            if (! $this->switchedOnHere($key)) {
+                throw new EntitlementRefused('A bundle holds platforms a company switches on here: not the core platforms, and not a platform with its own sign-in.');
             }
         }
 
@@ -381,5 +377,13 @@ class CatalogueAdmin
         }
 
         return $slug;
+    }
+
+    /** A platform in the catalogue that a company switches on here: not the free core, and not one that keeps its own sign-in. */
+    private function switchedOnHere(string $key): bool
+    {
+        $entry = $this->access->governs($key) ? $this->access->entry($key) : null;
+
+        return $entry !== null && ! $entry->is_core && ! EcosystemHandoff::managesOwnAccess($key);
     }
 }

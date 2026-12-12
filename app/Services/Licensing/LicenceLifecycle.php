@@ -5,6 +5,7 @@ namespace App\Services\Licensing;
 use App\Models\LicenceBatch;
 use App\Models\Team;
 use App\Models\TeamLicence;
+use App\Services\Commercial\CommercialSettings;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -71,7 +72,7 @@ class LicenceLifecycle
             }
 
             if ($licence->grace_until === null) {
-                $until = now()->addDays(max(1, (int) config('licensing.grace_days', 14)));
+                $until = now()->addDays(app(CommercialSettings::class)->graceDays());
                 $licence->forceFill(['grace_until' => $until])->save();
                 $this->ledger->record($locked, null, 'licence_grace_started', null, ['over_by' => $licensed - $capacity, 'until' => $until->toIso8601String()]);
                 $result['grace_started'] = true;
@@ -90,7 +91,7 @@ class LicenceLifecycle
     {
         $out = ['abandoned' => 0, 'to_grace' => 0, 'ended' => 0, 'rebalanced' => 0];
         $teams = [];   // team id => immediate
-        $graceDays = max(1, (int) config('licensing.grace_days', 14));
+        $graceDays = app(CommercialSettings::class)->graceDays();
 
         // A purchase that was started and never paid held nothing and is closed.
         LicenceBatch::where('status', LicenceBatch::PENDING)->where('created_at', '<', now()->subDays(max(1, (int) config('licensing.pending_batch_days', 7))))

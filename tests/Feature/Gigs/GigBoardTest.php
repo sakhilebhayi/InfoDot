@@ -21,12 +21,14 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\TestCase;
 
 /** R-76 P1: the gig board, from posting to payout, with the money held by Dot.Finance throughout. */
 class GigBoardTest extends TestCase
 {
     use RefreshDatabase;
+    use SellsInLiveMode;
 
     private const SECRET = 'gig-escrow-test-secret';
 
@@ -41,6 +43,7 @@ class GigBoardTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Mail::fake();
         config(['gigs.payments.enabled' => true, 'gigs.payments.url' => 'https://finance.test', 'gigs.payments.secret' => self::SECRET]);
         $this->fakeFinance();
@@ -454,6 +457,9 @@ class GigBoardTest extends TestCase
 
         $moderator = $this->moderator();
         $this->actingAs($moderator)->get(route('moderation.gigs'))->assertOk()->assertSee('Design a price list');
+        // More than the gig price is refused on the form, before the board is asked.
+        $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => $gig->price_cents / 100 + 1, 'note' => 'Half of the work was usable.'])->assertSessionHasErrors('earner_share');
+        $this->assertStringContainsString('at most the gig price', session('errors')->first('earner_share'));
         $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => 250, 'note' => 'Half of the work was usable.'])->assertSessionHasNoErrors();
 
         $gig->refresh();

@@ -29,12 +29,12 @@
                 <div class="ix-choice">
                     <span class="ix-label">Taking appointments</span>
                     <x-form.switch name="enabled" :checked="$setting->enabled" :label="'Let people request appointments with '.$team->name" hint="Switch this off to stop new requests. Existing appointments stay on your side." />
-                    <x-form.switch name="calendar_published" :checked="$setting->calendar_published" label="Show when we are free and fully booked" hint="On the business page. Only the status of each day and time, never who has booked." />
+                    <x-form.switch name="calendar_published" :checked="$setting->calendar_published" label="Show when we are available and fully booked" hint="On the business page. Only the status of each day and time, never who has booked." />
                 </div>
 
                 <x-form.radio-group name="approval_mode" legend="When someone books" :value="$setting->approval_mode" :options="[
                     'approval' => ['We confirm each one', 'The customer is told the appointment is pending until you accept it.'],
-                    'auto' => ['Confirm automatically', 'A free time is booked and confirmed straight away.'],
+                    'auto' => ['Confirm automatically', 'An available time is booked and confirmed straight away.'],
                 ]" />
 
                 <x-form.field name="timezone" label="Time zone" hint="Every date and time is worked out here; customers see their own.">
@@ -46,15 +46,15 @@
                 </x-form.field>
 
                 <x-form.field name="min_notice_hours" label="Least notice" hint="Hours before the appointment a customer can still book.">
-                    <x-form.input name="min_notice_hours" type="number" inputmode="numeric" min="0" max="336" step="1" :value="intdiv($setting->min_notice_minutes, 60)" />
+                    <x-form.input name="min_notice_hours" type="number" required inputmode="numeric" min="0" max="336" step="1" :value="intdiv($setting->min_notice_minutes, 60)" />
                 </x-form.field>
 
                 <x-form.field name="horizon_days" label="Furthest ahead" hint="Days from today a customer can book.">
-                    <x-form.input name="horizon_days" type="number" inputmode="numeric" min="1" max="365" step="1" :value="$setting->horizon_days" />
+                    <x-form.input name="horizon_days" type="number" required inputmode="numeric" min="1" max="365" step="1" :value="$setting->horizon_days" />
                 </x-form.field>
 
                 <x-form.field name="cancel_cutoff_hours" label="Cancellation cut-off" hint="Hours before the appointment after which a customer cannot cancel themselves.">
-                    <x-form.input name="cancel_cutoff_hours" type="number" inputmode="numeric" min="0" max="336" step="1" :value="$setting->cancel_cutoff_hours" />
+                    <x-form.input name="cancel_cutoff_hours" type="number" required inputmode="numeric" min="0" max="336" step="1" :value="$setting->cancel_cutoff_hours" />
                 </x-form.field>
 
                 <x-form.field name="instructions" label="Booking instructions" hint="Shown to the customer before they book." :optional="true">

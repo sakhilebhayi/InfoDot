@@ -1,0 +1,78 @@
+/* ==========================================================================================================================================
+   Knowledge to execution, Phase 1: a business's processes. Hallmark app screen inside DESIGN.md "The Yard" (locked system): shape: app screen
+   · area people (BUSINESSES) · signature: the step ledger, numbered legs in the yard's stencil numerals (reuses ix-legs), the same ledger on the
+   process page and on a run, where each leg carries who has it, when it is due and a tick · states: no processes, draft, waiting for approval,
+   in use, review due, retired; a run open, overdue, finished, cancelled; nothing waiting for you. Critique: tables before cards; one primary
+   action per screen; the draft editor is plain rows on rules, never cards inside a panel; overdue is the only warm colour on a run.
+   ========================================================================================================================================== */
+.ix-procnav { margin: 0 0 16px; }
+.ix-procsec { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; }
+.ix-proclist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ix-procstate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 6px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-procpre { white-space: pre-line; overflow-wrap: break-word; }
+.ix-procfacts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 4px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+/* Knowledge to execution Phase 3: where a step's work lives when a Dot platform holds it. */
+.ix-procwhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-procwhere .ix-btn .material-symbols-rounded { font-size: 1.1em; }
+.ix-proclegs { margin-top: 8px; }
+.ix-proclegs .ix-leg { padding-bottom: 24px; }
+.ix-proclegs .ix-leg__t { margin-top: 10px; }
+
+/* The process page: the ledger and its runs on the left, versions, owner, review and history on the right. */
+.ix-procpage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 1040px) {
+    .ix-procpage { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+}
+.ix-procpage__main { min-width: 0; max-width: 76ch; }
+.ix-procpage__side { min-width: 0; }
+.ix-procabout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 24px; margin: 0 0 28px; padding: 16px 0; border-top: 1px solid var(--ix-rule-strong); border-bottom: 1px solid var(--ix-rule); }
+.ix-procabout dt { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-procabout dd { margin: 4px 0 0; color: var(--ix-text); line-height: 1.55; }
+/* Business journey, Phase A: the platforms that help as a row of chips, and what to measure as a table under the sections. */
+.ix-procplatforms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ix-procind { margin: 0 0 28px; }
+.ix-procind .ix-table th:first-child, .ix-procind .ix-table td:first-child { min-width: 18ch; }
+/* In the editor: each measure is three inputs on one line where there is room, ruled like the steps. */
+.ix-procindedit { display: grid; gap: 0; border-top: 1px solid var(--ix-rule-strong); }
+.ix-procindedit__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr); gap: 12px 16px; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
+@media (max-width: 719px) {
+    .ix-procindedit__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+.ix-procplatpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 8px 16px; }
+.ix-procassign { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px 20px; }
+.ix-procversions, .ix-prochistory { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ix-procversions li, .ix-prochistory li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--ix-rule); }
+.ix-procversions li { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 4px 8px; }
+.ix-procversions li .ix-hint { grid-column: 1 / -1; margin: 0; }
+.ix-prochistory li { font-size: var(--dot-text-body-sm-size); }
+.ix-procside__form { display: grid; gap: 10px; margin: 0 0 16px; }
+.ix-procdanger { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--ix-rule); }
+
+/* A run: the tally in stencil numerals, each leg with its tick form and, for a manager, who it is given to. */
+.ix-proctally { margin: 0; color: var(--ix-text-2); white-space: nowrap; }
+.ix-proctally b { font-family: var(--ix-stencil-font); font-size: var(--dot-text-h1-size); font-weight: 700; color: var(--ix-text); font-variant-numeric: tabular-nums; }
+.ix-runlegs { max-width: 76ch; }
+.ix-runlegs .ix-leg.is-late .ix-leg__no { background: var(--ix-warn-wash); color: var(--ix-warn); }
+.ix-procdone { margin: 8px 0; color: var(--ix-ok); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-procdo, .ix-procgive { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.ix-procdo .ix-input { flex: 1 1 220px; min-width: 0; max-width: 420px; }
+.ix-procgive { color: var(--ix-text-2); }
+
+/* The draft editor: steps are numbered rows on rules, the number in stencil, the step's facts on one line when there is room. */
+.ix-procform { display: grid; gap: 24px; max-width: 880px; }
+.ix-procform fieldset { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ix-procform__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 20px; }
+.ix-psteps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule-strong); }
+.ix-pstepedit { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-pstepedit__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ix-radius); background: var(--area); color: var(--area-ink); font-family: var(--ix-stencil-font); font-size: var(--dot-text-h4-size); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ix-pstepedit__body { display: grid; gap: 12px; min-width: 0; }
+.ix-pstepedit__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 16px; }
+.ix-pstepedit__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ix-pstepedit__tools { display: flex; gap: 4px; }
+.ix-procform__acts { padding-top: 4px; }
+@media (max-width: 559px) {
+    .ix-pstepedit { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+.ix-makeproc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
+.ix-makeproc .ix-hint { margin: 0; flex: 1 1 260px; }
+

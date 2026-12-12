@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\PlatformCatalogue;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Platforms\AccessDecision;
@@ -56,6 +57,8 @@ class MinesSsoOwnAccessTest extends TestCase
 
     public function test_with_the_flag_off_go_mines_is_the_plain_redirect_and_no_token_exists(): void
     {
+        // About how Mines opens once it is open: lift the getting-ready hold of 2026-12-11 first.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         [$user] = $this->person();
         config(['ecosystem.platforms.mines.url' => 'https://mines.infodot.co.za']);
 
@@ -66,6 +69,8 @@ class MinesSsoOwnAccessTest extends TestCase
 
     public function test_with_the_flag_on_go_mines_mints_a_token_and_posts_it_to_the_receiver_form(): void
     {
+        // About how Mines opens once it is open: lift the getting-ready hold of 2026-12-11 first.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $this->ssoOn();
         [$user] = $this->person();
 
@@ -94,6 +99,8 @@ class MinesSsoOwnAccessTest extends TestCase
 
     public function test_the_company_parameter_still_works_for_mines_with_the_flag_on(): void
     {
+        // About how Mines opens once it is open: lift the getting-ready hold of 2026-12-11 first.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $this->ssoOn();
         [$user, $team] = $this->person(false);
 

@@ -12,6 +12,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Livewire\Livewire;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -70,7 +71,7 @@ class SignedInUiTest extends TestCase
 
         // The pages used to name Archivo in a Google Fonts link; since R-49 the typeface was served from this site, and since R-52 it is
         // Roboto from dot-ui (/dot-ui/css/dot-roboto.css, linked first in <head>), so the product's font token is the shared stack.
-        $this->assertStringContainsString('--ix-font: var(--dot-font-sans);', (string) file_get_contents(resource_path('css/infodot.css')));
+        $this->assertStringContainsString('--ix-font: var(--dot-font-sans);', InfodotCss::source());
         $this->assertStringNotContainsString("'Archivo'", (string) file_get_contents(resource_path('css/fonts.css')));
     }
 

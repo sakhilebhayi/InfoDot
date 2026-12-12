@@ -7,11 +7,23 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\Journey;
+use App\Services\Journey\JourneyDesk;
+use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Journey\NextSteps;
 use App\Services\Platforms\CompanyCatalogue;
+use App\Services\Processes\ProcessAccess;
+use App\Services\Workspace\CompanyActivity;
+use App\Services\Workspace\Office;
+use App\Services\Workspace\PlatformActivityFeed;
+use App\Services\Workspace\Workspace;
+use App\Services\Workspace\WorkspaceFeature;
+use App\Services\Workspace\Yard;
+use App\Support\CompanyEssentials;
 use App\Support\GettingStarted;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
@@ -25,6 +37,10 @@ class HomeController extends Controller
         $user = auth()->user();
         $team = $user->currentTeam;
 
+        if ($team instanceof Team && ! $team->personal_team && app(WorkspaceFeature::class)->available() && app(ProcessAccess::class)->isMember($user, $team)) {
+            return $this->workspace($user, $team);
+        }
+
         return view('home', [
             'unsolved' => Questions::query()->where('status', '!=', 1)->withCount('comments')->with(['user', 'team'])->latest()->limit(5)->get(),
             'unsolvedTotal' => Questions::query()->where('status', '!=', 1)->count(),
@@ -34,8 +50,82 @@ class HomeController extends Controller
             'memberCount' => $team ? $team->allUsers()->count() : 1,
             'role' => $team ? ($user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name) : null,
             'journey' => Journey::for($user),
+            'desk' => $this->desk($user, $team instanceof Team ? $team : null),
             'gettingStarted' => GettingStarted::stepsToShow($user),
             'company' => $this->companySummary($user, $team instanceof Team ? $team : null),
+        ]);
+    }
+
+    /**
+     * Business journey, Phase C2: the journey for the company in view, while the journey desk switch is on. Null otherwise (and for a
+     * personal workspace), when Home keeps the earlier journey panel.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function desk(User $user, ?Team $team): ?array
+    {
+        if ($team === null || $team->personal_team || ! app(JourneyDeskFeature::class)->available() || ! app(ProcessAccess::class)->isMember($user, $team)) {
+            return null;
+        }
+
+        $desk = app(JourneyDesk::class)->for($team, $user);
+        // While the library has no published process the desk has nothing to offer, so the earlier journey panel stays.
+        if ($desk['published'] === 0) {
+            return null;
+        }
+        // Phase C5: at most five next steps, from approvals, steps given to the person and the journey.
+        $desk['next_steps'] = app(NextSteps::class)->for($team, $user, $desk);
+
+        return $desk;
+    }
+
+    /**
+     * Business workspace, W1: the home as the company's workspace, while the workspace switch is on. Always the company in view (the header's
+     * company), never another one the person manages. The older journey panel and "Getting started" are not shown here: the journey desk and
+     * the next steps replace them.
+     */
+    private function workspace(User $user, Team $team): View
+    {
+        $workspace = app(Workspace::class);
+        $access = app(ProcessAccess::class);
+        $people = $team->allUsers();
+        $manages = $access->approves($user, $team);
+        $company = $this->companySummary($user, $team, $people->count());
+        $desk = $this->desk($user, $team);
+
+        $nextSteps = $desk['next_steps'] ?? [];
+        // The company page's missing essentials join the next steps for the people who can fix them, while there is room.
+        if ($manages && $company['missing'] !== [] && count($nextSteps) < NextSteps::LIMIT) {
+            $nextSteps[] = ['kind' => 'profile', 'title' => 'Finish the company page', 'why' => 'Still to add: '.implode(', ', $company['missing']), 'url' => route('business.edit', $team)];
+        }
+        if ($desk !== null) {
+            $desk['next_steps'] = $nextSteps;
+        }
+
+        $today = $workspace->today($team, $user, array_column($nextSteps, 'url'));
+        $office = app(Office::class)->for($team, $user, $manages, $company['rows'], $today);
+        $yard = app(Yard::class);
+
+        return view('workspace', [
+            'team' => $team,
+            'role' => $user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name,
+            'memberCount' => $people->count(),
+            'people' => $manages ? $people->take(8)->values() : collect(),
+            'manages' => $manages,
+            'desk' => $desk,
+            'nextSteps' => $nextSteps,
+            'company' => $company,
+            'today' => $today,
+            'customers' => $workspace->customers($team, $user),
+            'processes' => $workspace->processes($team, $user),
+            'activity' => app(CompanyActivity::class)->for($team, $user, 6),
+            'office' => $office,
+            // Digital office, B28: the week, who is in, how fresh each platform is, and the rooms the business could add.
+            'week' => $yard->week($office['attention']),
+            'booked' => $workspace->bookedThisWeek($team, $user),
+            'staff' => $manages ? $yard->people($team, $people->take(12)->values()) : [],
+            'freshness' => app(PlatformActivityFeed::class)->freshness($team),
+            'suggestions' => $company['can_manage'] ? $yard->suggestions($company['rows']) : [],
         ]);
     }
 
@@ -55,21 +145,15 @@ class HomeController extends Controller
      * What the company in view has, in one place: the platforms it holds (and the person may open), its people, and what is still missing from its
      * page. Null for a personal workspace, where the page asks the person to set a company up instead.
      *
-     * @return array{platforms: list<array{key: string, name: string}>, switched_on: int, switchable: int, people: int, missing: list<string>, essentials_total: int, can_manage: bool}|null
+     * @return array{platforms: list<array{key: string, name: string}>, switched_on: int, switchable: int, people: int, missing: list<string>, essentials_total: int, can_manage: bool, rows: Collection<string, array<string, mixed>>}|null
      */
-    private function companySummary(User $user, ?Team $team): ?array
+    private function companySummary(User $user, ?Team $team, ?int $people = null): ?array
     {
         if ($team === null || $team->personal_team) {
             return null;
         }
 
-        $profile = $team->profile()->first();
-        $essentials = [
-            'a description' => blank($profile?->description),
-            'an industry' => blank($team->industry) || $team->industry === 'general',
-            'a way to contact it' => blank($profile?->website) && blank($profile?->contact_email) && blank($profile?->contact_phone),
-            'a logo' => ! $team->logo()->exists(),
-        ];
+        $essentials = CompanyEssentials::check($team);
         $missing = array_keys(array_filter($essentials));
 
         $rows = CompanyCatalogue::shared()->rows($user, $team);
@@ -82,10 +166,11 @@ class HomeController extends Controller
             // Platforms the company chose, beyond the free core every company has.
             'switched_on' => $switchedOn,
             'switchable' => $switchedOn + $stillFree,
-            'people' => $team->allUsers()->count(),
+            'people' => $people ?? $team->allUsers()->count(),
             'missing' => $missing,
             'essentials_total' => count($essentials),
             'can_manage' => $user->can('managePlatforms', $team),
+            'rows' => $rows,
         ];
     }
 }

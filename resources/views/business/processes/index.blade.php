@@ -55,7 +55,7 @@
                                         <p class="sub">Version {{ $p->currentVersion?->number }}@if ($p->category), {{ $p->category }}@endif @if ($p->draft) <span class="ix-chip ix-chip--info">New version being written</span>@endif</p>
                                     </td>
                                     <td class="muted">{{ $p->owner?->name ?? 'Nobody yet' }}</td>
-                                    <td class="num">{{ count($p->currentVersion?->steps ?? []) }}</td>
+                                    <td class="num">{{ count($p->currentVersion?->stepsForLevel() ?? []) }}</td>
                                     <td class="num">{{ $p->open_runs_count }}</td>
                                     <td class="muted">
                                         @if ($p->reviewIsDue())<span class="ix-chip ix-chip--open">Due now</span>

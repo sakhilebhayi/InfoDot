@@ -110,25 +110,39 @@ class ParticipationClient
 
         $data = $response->json('data');
         if ($response->successful() && is_array($data) && is_array($data['topics'] ?? null) && array_is_list($data['topics']) && is_bool($data['consent']['granted'] ?? null)) {
-            $topics = [];
-            foreach ($data['topics'] as $row) {
-                if (! is_array($row) || ! is_string($row['topic'] ?? null) || ! preg_match('/\A[a-z0-9]+(-[a-z0-9]+)*\z/', $row['topic']) || ! is_int($row['count'] ?? null) || $row['count'] < 0) {
-                    continue; // Not the documented shape: leave it out rather than show something invented.
-                }
-                $kinds = [];
-                foreach ((array) ($row['kinds'] ?? []) as $kind => $n) {
-                    if (in_array($kind, ['accepted', 'verified'], true) && is_int($n) && $n >= 0) {
-                        $kinds[$kind] = $n;
-                    }
-                }
-                $topics[] = ['topic' => $row['topic'], 'count' => $row['count'], 'kinds' => $kinds];
-            }
-
-            return new ParticipationContext($data['consent']['granted'], $topics);
+            return new ParticipationContext($data['consent']['granted'], self::topics($data['topics']));
         }
 
         $this->note('context', $response->status(), $response->successful() ? 'malformed' : $this->codeOf($response));
         throw new ParticipationUnavailableException($response->successful() ? ParticipationUnavailableException::MALFORMED : ParticipationUnavailableException::REJECTED);
+    }
+
+    /**
+     * The topic rows in the documented shape. A row that is not is left out rather than shown as something invented; of
+     * its kinds, only accepted and verified counts are kept.
+     *
+     * @param  list<mixed>  $rows
+     * @return list<array{topic: string, count: int, kinds: array<string, int>}>
+     */
+    private static function topics(array $rows): array
+    {
+        $topics = [];
+
+        foreach ($rows as $row) {
+            if (! is_array($row) || ! is_string($row['topic'] ?? null) || ! preg_match('/\A[a-z0-9]+(-[a-z0-9]+)*\z/', $row['topic']) || ! is_int($row['count'] ?? null) || $row['count'] < 0) {
+                continue;
+            }
+
+            $kinds = [];
+            foreach ((array) ($row['kinds'] ?? []) as $kind => $n) {
+                if (in_array($kind, ['accepted', 'verified'], true) && is_int($n) && $n >= 0) {
+                    $kinds[$kind] = $n;
+                }
+            }
+            $topics[] = ['topic' => $row['topic'], 'count' => $row['count'], 'kinds' => $kinds];
+        }
+
+        return $topics;
     }
 
     /**

@@ -31,7 +31,7 @@ class Comments extends Component
     public string $mentionsPayload = '';
 
     protected array $rules = [
-        'newCommentState.body' => 'required|max:5000',
+        'newCommentState.body' => 'required|string|max:5000',
     ];
 
     protected array $validationAttributes = [

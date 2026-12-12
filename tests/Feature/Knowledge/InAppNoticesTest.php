@@ -99,6 +99,7 @@ class InAppNoticesTest extends TestCase
 
     public function test_seminar_service_notices_are_recorded_even_when_notices_are_switched_off_but_reminders_are_not(): void
     {
+        config(['seminars.listed' => true]); // seminar choices are on the page only while seminars are listed (owner, 2026-12-11)
         $u = $this->person('Quiet');
         $u->forceFill(['notices_in_app' => false])->save();
         $service = app(InAppNotices::class);

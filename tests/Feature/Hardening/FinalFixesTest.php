@@ -24,18 +24,20 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
+use Tests\Concerns\SellsInLiveMode;
 use Tests\Feature\Knowledge\Concerns\MakesCommunity;
 use Tests\TestCase;
 
 /** The remaining engineering items of the 2026-10-30 enterprise audit. */
 class FinalFixesTest extends TestCase
 {
-    use MakesCommunity;
+    use MakesCommunity, SellsInLiveMode;
     use RefreshDatabase;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->goLive();
         Cache::flush();
     }
 

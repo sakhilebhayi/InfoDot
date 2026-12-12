@@ -6,11 +6,13 @@ use App\Models\BusinessProcess;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
+use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
@@ -54,7 +56,7 @@ class ProcessRunController extends Controller
         $user = $request->user();
         abort_unless((int) $run->team_id === (int) $team->id && $this->access->canView($user, $run->process), 404);
 
-        $run->load(['process', 'version:id,number', 'starter:id,name', 'steps.assignee:id,name', 'steps.doer:id,name']);
+        $run->load(['process', 'version:id,number', 'starter:id,name', 'steps.assignee:id,name', 'steps.doer:id,name', 'steps.signOffAsker:id,name', 'steps.holder:id,name']);
 
         return view('business.processes.run', [
             'team' => $team,
@@ -62,6 +64,7 @@ class ProcessRunController extends Controller
             'process' => $run->process,
             'members' => $this->processes->members($team)->sortBy('name'),
             'canManage' => $this->access->canManageRun($user, $run),
+            'journeyDesk' => app(JourneyDeskFeature::class)->available(),
             'access' => $this->access,
             'work' => $this->work,
             'roleNames' => BusinessProcessController::roles(),
@@ -85,6 +88,61 @@ class ProcessRunController extends Controller
         $this->processes->reopen($step, $request->user());
 
         return back()->with('status', 'Step reopened.');
+    }
+
+    /** Phase C1, behind the journey desk switch: this step does not apply to this business. */
+    public function notApplicable(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        abort_unless(app(JourneyDeskFeature::class)->available(), 404);
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canMarkNotApplicable($request->user(), $step), 403);
+        $data = $request->validate(['reason' => ['required', 'string', 'min:3', 'max:500']], ['reason.required' => 'Say briefly why this step does not apply.']);
+        $this->processes->markNotApplicable($step, $request->user(), $data['reason']);
+
+        return back()->with('status', $run->fresh()->status === ProcessRun::DONE ? 'Step set aside as not needed. That was the last step: the run is finished.' : 'Step set aside as not needed. Reopen it if that changes.');
+    }
+
+    /** W5, behind the journey desk switch: an unfinished step is waiting for information or blocked, with the reason. */
+    public function hold(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        abort_unless(app(JourneyDeskFeature::class)->available(), 404);
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canHold($request->user(), $step), 403);
+        $data = $request->validate([
+            'hold' => ['required', Rule::in(array_keys(ProcessRunStep::HOLDS))],
+            'reason' => ['required', 'string', 'min:3', 'max:500'],
+        ], [
+            'hold.required' => 'Choose waiting for information or blocked.',
+            'hold.in' => 'Choose waiting for information or blocked.',
+            'reason.required' => 'Say briefly what it is waiting for, or what is in the way.',
+        ]);
+        $this->processes->hold($step, $request->user(), $data['hold'], $data['reason']);
+
+        return back()->with('status', $data['hold'] === ProcessRunStep::BLOCKED
+            ? 'Step marked blocked. It stays open, and the reason shows on the run and the desk.'
+            : 'Step marked as waiting for information. It stays open, and the reason shows on the run and the desk.');
+    }
+
+    /** W5: the information arrived, or the block is gone. */
+    public function release(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        abort_unless(app(JourneyDeskFeature::class)->available(), 404);
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canHold($request->user(), $step), 403);
+        $this->processes->release($step, $request->user());
+
+        return back()->with('status', 'Step taken off hold.');
+    }
+
+    /** Phase C1, behind the journey desk switch: the work of an approval step is ready for the owner's sign-off. */
+    public function askSignOff(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse
+    {
+        abort_unless(app(JourneyDeskFeature::class)->available(), 404);
+        $this->mustBelong($team, $run, $step);
+        abort_unless($this->access->canAskSignOff($request->user(), $step), 403);
+        $this->processes->askSignOff($step, $request->user());
+
+        return back()->with('status', 'The owner and administrators have been told this step is ready for their sign-off.');
     }
 
     public function assign(Request $request, Team $team, ProcessRun $run, ProcessRunStep $step): RedirectResponse

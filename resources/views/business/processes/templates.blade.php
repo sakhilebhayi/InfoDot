@@ -60,7 +60,7 @@
                                 <tr>
                                     <td data-label="Template"><a class="title" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a></td>
                                     <td class="muted" data-label="Area">{{ $t->functionName() }}</td>
-                                    <td class="muted" data-label="Stage">{{ $t->maturityName() }}</td>
+                                    <td class="muted" data-label="Stage">{{ $t->stageName() }}</td>
                                     <td class="num" data-label="Steps">{{ count($t->steps) }}</td>
                                 </tr>
                             @endforeach

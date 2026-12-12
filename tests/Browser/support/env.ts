@@ -29,6 +29,10 @@ export function appEnv(): NodeJS.ProcessEnv {
         DB_DATABASE: databaseFile,
         // Several processes (the server, the tests' helpers) write the one SQLite file: wait for a lock instead of failing.
         DB_BUSY_TIMEOUT: '10000',
+        // ...and begin every transaction with the write lock. A DEFERRED transaction that reads and then writes (creating a
+        // business does) fails at once with "database is locked" while another process is writing: SQLite skips the busy
+        // timeout in that case. IMMEDIATE waits for the lock like any other writer (config/database.php, transaction_mode).
+        DB_TRANSACTION_MODE: 'IMMEDIATE',
         DB_URL: '',
         DATABASE_URL: '',
         MAIL_MAILER: 'log',

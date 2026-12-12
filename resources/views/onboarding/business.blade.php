@@ -37,7 +37,8 @@
                     @if ($another)<input type="hidden" name="another" value="1">@endif
                     <div class="ix-field">
                         <x-jet-label for="website_url" value="Website address" />
-                        <x-jet-input id="website_url" type="text" name="website" :value="old('website')" maxlength="255" autocomplete="url" placeholder="yourcompany.co.za" />
+                        <x-jet-input id="website_url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" name="website" :value="old('website')" maxlength="255" autocomplete="url" placeholder="yourcompany.co.za" aria-describedby="website_url-hint" :aria-invalid="$errors->has('website') ? 'true' : null" />
+                        @include('partials.capture-hint', ['field' => 'website', 'id' => 'website_url', 'words' => \App\Support\Capture\WebAddress::HINT])
                     </div>
                     <button type="submit" class="ix-btn ix-btn--ghost">Read my website</button>
                 </form>
@@ -50,7 +51,7 @@
                     @if ($another)<input type="hidden" name="another" value="1">@endif
                     <div class="ix-field">
                         <x-jet-label for="document_file" value="Document" />
-                        <input id="document_file" class="ix-input" type="file" name="document" accept=".pdf,.txt,application/pdf,text/plain">
+                        <input id="document_file" class="ix-input" type="file" name="document" accept=".pdf,.txt,application/pdf,text/plain" required>
                     </div>
                     <button type="submit" class="ix-btn ix-btn--ghost">Read my document</button>
                 </form>
@@ -113,8 +114,8 @@
                     </div>
                     <div class="ix-field">
                         <x-jet-label for="registration_number" value="Registration number" />
-                        <x-jet-input id="registration_number" type="text" name="registration_number" :value="old('registration_number', $p['registration_number'] ?? '')" maxlength="60" />
-                        @isset($p['registration_number'])<p class="ix-hint">Read from {{ $isDoc ? 'your document' : $site }}. Nothing here is treated as verified.</p>@endisset
+                        <x-jet-input id="registration_number" type="text" name="registration_number" :value="old('registration_number', $p['registration_number'] ?? '')" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="registration_number-hint" data-capture="registration" data-capture-url="{{ route('capture.preview') }}" />
+                        @include('partials.capture-hint', ['field' => 'registration_number', 'id' => 'registration_number', 'words' => isset($p['registration_number']) ? 'Read from '.($isDoc ? 'your document' : $site).'. Nothing here is treated as verified.' : \App\Support\Capture\Identifier::registrationHint()])
                     </div>
                     @foreach (\App\Models\TeamProfile::LINK_KEYS as $slot)
                         <div class="ix-field">

@@ -1,0 +1,175 @@
+<?php
+
+namespace Tests\Feature\Processes;
+
+use App\Models\ProcessRun;
+use App\Models\ProcessTemplate;
+use App\Models\Team;
+use App\Models\User;
+use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Processes\ProcessService;
+use App\Support\EcosystemHandoff;
+use App\Support\Processes\PlatformActions;
+use App\Support\Processes\ProcessShape;
+use App\Support\Processes\TemplateDrafts;
+use Illuminate\Support\Facades\DB;
+use Tests\Feature\Platforms\PlatformTestCase;
+use Tests\Support\ActivatesPlatforms;
+
+/**
+ * Business journey, Phase C3: a step names one page from the platform action register. The name travels from the template to the
+ * company's copy and into its runs; the step links to the page through the launch page for the company, or to the catalogue when the
+ * company does not hold the platform. Behind the journey desk switch; opening the link never ticks the step.
+ */
+class PlatformActionsTest extends PlatformTestCase
+{
+    use ActivatesPlatforms;
+
+    private Team $team;
+
+    private User $owner;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        User::factory()->create(['email' => (string) config('knowledge.official.email')]);
+        $this->team = $this->company();
+        $this->owner = $this->team->owner;
+
+        foreach ((array) glob(database_path('processes/templates_*.php')) as $file) {
+            TemplateDrafts::load((string) $file);
+        }
+    }
+
+    private function openDesk(): void
+    {
+        DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'journey_desk')->update(['state' => 'available']);
+        app()->forgetInstance(JourneyDeskFeature::class);
+    }
+
+    /** A published template whose first step opens a new spreadsheet, and a run of the company's copy of it. */
+    private function runWithAction(string $action = 'sheet.new_spreadsheet'): ProcessRun
+    {
+        $template = ProcessTemplate::get()->first(fn (ProcessTemplate $t) => collect($t->steps)->every(fn ($s) => ! isset($s['tool_kind']) && ! $s['approval']))
+            ?? ProcessTemplate::firstOrFail();
+        $steps = $template->steps;
+        $steps[0]['action'] = $action;
+        $steps[0]['approval'] = false;
+        $template->forceFill(['steps' => $steps, 'status' => ProcessTemplate::PUBLISHED])->save();
+
+        $service = app(ProcessService::class);
+        $process = $service->createFromTemplate($this->team, $this->owner, $template);
+        $this->assertSame($action, $process->draft->steps[0]['action'] ?? null, 'the company copy keeps the action');
+        $process = $service->approve($process->draft, $this->owner);
+
+        return $service->startRun($process, $this->owner, null, []);
+    }
+
+    public function test_every_entry_names_a_live_platform_and_a_path_the_handoff_passes_on(): void
+    {
+        foreach (PlatformActions::ACTIONS as $key => $action) {
+            $this->assertNotNull(config("ecosystem.platforms.{$action['platform']}"), "$key names an unknown platform");
+            $this->assertSame($action['path'], EcosystemHandoff::safeRedirect($action['path']), "$key path is refused by the handoff");
+            $this->assertStringStartsWith($action['platform'].'.', $key);
+        }
+        $this->assertNull(PlatformActions::key('finance.pay_salaries'), 'a page nobody checked is not in the register');
+    }
+
+    public function test_every_template_link_opens_a_platforms_own_template_page_with_one_template_named(): void
+    {
+        // Each platform offers the named template first and makes nothing until the person presses its button (Docs gallery,
+        // Sheet create page, Forms templates page, Projects create page); these are the four entry points that take a name.
+        $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:'];
+        $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
+
+        $this->assertCount(18, $links);
+        foreach ($links as $key => $action) {
+            $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
+            $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
+            $this->assertStringStartsWith('Start from the ', $action['label'], $key);
+        }
+    }
+
+    public function test_the_run_step_carries_the_action_and_links_through_the_launch_page_for_the_company(): void
+    {
+        $this->activatePlatforms($this->team, 'sheet');
+        $run = $this->runWithAction();
+        $step = $run->steps()->orderBy('position')->firstOrFail();
+        $this->assertSame('sheet.new_spreadsheet', $step->platform_action);
+
+        // Switch off: no link.
+        $this->actingAs($this->owner)->get(route('business.processes.run', [$this->team, $run]))->assertOk()->assertDontSee('Start a spreadsheet in');
+
+        $this->openDesk();
+        $launch = route('platform.launch', ['platform' => 'sheet', 'redirect' => '/spreadsheets/create', 'company' => $this->team->uuid]);
+        $this->actingAs($this->owner)->get(route('business.processes.run', [$this->team, $run]))->assertOk()
+            ->assertSee('Start a spreadsheet in Dot.Sheet')->assertSee($launch);
+        $this->actingAs($this->owner)->get(route('dashboard'))->assertOk()->assertSee($launch);
+
+        // Opening it never ticks the step.
+        $this->assertNull($step->fresh()->done_at);
+
+        // A finished step shows no link.
+        app(ProcessService::class)->tick($step, $this->owner, null);
+        $this->actingAs($this->owner)->get(route('business.processes.run', [$this->team, $run]))->assertDontSee('Start a spreadsheet in Dot.Sheet');
+    }
+
+    public function test_a_platform_the_company_does_not_hold_links_to_the_catalogue(): void
+    {
+        $this->openDesk();
+        $run = $this->runWithAction('projects.new_project');
+
+        $this->actingAs($this->owner)->get(route('business.processes.run', [$this->team, $run]))->assertOk()
+            ->assertSee('Dot.Projects is not switched on for '.$this->team->name.'. See how to switch it on')
+            ->assertSee(route('platforms.show', 'projects'), false)
+            ->assertDontSee('/projects/create', false);
+    }
+
+    public function test_the_template_editor_keeps_a_known_action_and_refuses_an_unknown_one(): void
+    {
+        $moderator = $this->administrator();
+        $template = ProcessTemplate::firstOrFail();
+        $form = $this->editForm($template);
+
+        $form['steps'][0]['action'] = 'forms.new_form';
+        $this->actingAs($moderator)->post(route('process-templates.review.update', $template), $form)->assertRedirect();
+        $this->assertSame('forms.new_form', $template->fresh()->steps[0]['action'] ?? null);
+
+        $form['steps'][0]['action'] = 'finance.pay_salaries';
+        $this->actingAs($moderator)->post(route('process-templates.review.update', $template), $form)->assertSessionHasErrors('steps.0.action');
+    }
+
+    public function test_every_library_page_in_the_actions_file_lands_on_the_step_it_names(): void
+    {
+        $file = (array) require database_path('processes/journey_actions.php');
+        $total = 0;
+        $finance = [];
+
+        foreach ($file as $slug => $entries) {
+            $template = ProcessTemplate::where('slug', $slug)->first();
+            $this->assertNotNull($template, "$slug is not a library template");
+
+            foreach ($entries as [$position, $title, $key]) {
+                $this->assertNotNull(PlatformActions::key($key), "$slug: $key is not in the register");
+                $this->assertSame($title, $template->steps[$position]['title'] ?? null, "$slug step $position has another title");
+                $this->assertSame($key, $template->steps[$position]['action'] ?? null);
+                $finance[] = str_starts_with($key, 'finance.') ? $key : null;
+                $total++;
+            }
+        }
+
+        $this->assertGreaterThanOrEqual(30, $total);
+        // Dot.Finance pages are listed now that a launch for a company opens that company's books there.
+        $this->assertSame(['finance.new_customer', 'finance.new_invoice', 'finance.new_quote'], collect($finance)->filter()->unique()->sort()->values()->all());
+    }
+
+    /** @return array<string, mixed> the template as the editor posts it */
+    private function editForm(ProcessTemplate $template): array
+    {
+        $form = $template->only(['title', 'function', 'stage', 'summary', 'dot_tools', 'review_months', 'journey_level', ...array_keys(ProcessShape::SECTIONS)]);
+        $form['sources'] = is_array($template->sources) ? implode("\n", $template->sources) : (string) $template->sources;
+        $form['steps'] = array_map(fn ($s) => [...$s, 'approval' => $s['approval'] ? '1' : '0'], $template->steps);
+
+        return $form;
+    }
+}

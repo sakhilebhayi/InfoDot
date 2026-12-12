@@ -31,12 +31,17 @@ class DiscoveryController extends Controller
             'team' => $team,
             'stages' => config('onboarding.stages'),
             'offerings' => config('journey.offerings'),
+            'businessModels' => config('journey.business_models'),
+            'sizeBands' => config('onboarding.size_bands'),
             'challenges' => config('journey.challenges'),
             'objectives' => config('onboarding.objectives'),
             'maxChallenges' => (int) config('journey.max_challenges'),
             'maxObjectives' => (int) config('onboarding.max_objectives'),
             'stage' => $profile?->stage,
             'offering' => $profile?->offering,
+            'businessModel' => $profile?->business_model,
+            'sizeBand' => $profile?->size_band,
+            'employeeCount' => $profile?->employee_count,
             'selectedChallenges' => (array) ($profile->challenges ?? []),
             'selected' => (array) ($profile->objectives ?? []),
         ]);
@@ -51,6 +56,9 @@ class DiscoveryController extends Controller
         $data = $request->validate([
             'stage' => ['nullable', Rule::in(array_keys(config('onboarding.stages')))],
             'offering' => ['nullable', Rule::in(array_keys(config('journey.offerings')))],
+            'business_model' => ['nullable', Rule::in(array_keys(config('journey.business_models')))],
+            'size_band' => ['nullable', Rule::in(array_keys(config('onboarding.size_bands')))],
+            'employee_count' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'challenges' => ['nullable', 'array', 'max:'.(int) config('journey.max_challenges')],
             'challenges.*' => ['string', Rule::in(array_keys(config('journey.challenges')))],
             'objectives' => ['nullable', 'array', 'max:'.(int) config('onboarding.max_objectives')],
@@ -64,6 +72,10 @@ class DiscoveryController extends Controller
         $profile->forceFill([
             'stage' => $data['stage'] ?? null,
             'offering' => $data['offering'] ?? null,
+            'business_model' => $data['business_model'] ?? null,
+            // Kept as chosen during onboarding when the question is left as it was; a size is never worked out from the count.
+            'size_band' => $data['size_band'] ?? $profile->size_band,
+            'employee_count' => isset($data['employee_count']) ? (int) $data['employee_count'] : null,
             'challenges' => $challenges === [] ? null : $challenges,
             'objectives' => $objectives === [] ? null : $objectives,
         ])->save();

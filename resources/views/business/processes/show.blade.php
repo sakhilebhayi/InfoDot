@@ -11,7 +11,8 @@
             <h1 class="ix-h1">{{ $process->name }}</h1>
             <p class="ix-procstate">
                 <span class="ix-chip {{ $stateChip[1] }}">{{ $stateChip[0] }}</span>
-                @if ($version)<span>Version {{ $version->number }}, approved {{ $version->approved_at?->format('j M Y') }}@if ($version->approver) by {{ $version->approver->name }}@endif</span>@endif
+                @if ($version)<span>Version {{ $version->number }}, approved {{ $version->approved_at?->format('j M Y') }}@if ($version->approver) by {{ $version->approver->name }}@endif</span>
+                <span>{{ \App\Support\Processes\ProcessShape::levelName($version->level) }} level</span>@endif
                 <span>Owner: {{ $process->owner?->name ?? 'nobody yet' }}</span>
                 @if ($process->reviewIsDue())<span class="ix-chip ix-chip--open">Review due</span>@elseif ($process->next_review_on)<span>Next review {{ $process->next_review_on->format('j M Y') }}</span>@endif
             </p>
@@ -48,19 +49,18 @@
     @else
         <div class="ix-procpage">
             <div class="ix-procpage__main">
-                @if ($version->purpose || $version->trigger || $version->expected_outcome || $version->measures)
-                    <dl class="ix-procabout">
-                        @if ($version->purpose)<div><dt>What it is for</dt><dd class="ix-procpre">{{ $version->purpose }}</dd></div>@endif
-                        @if ($version->trigger)<div><dt>When it starts</dt><dd>{{ $version->trigger }}</dd></div>@endif
-                        @if ($version->expected_outcome)<div><dt>What done looks like</dt><dd class="ix-procpre">{{ $version->expected_outcome }}</dd></div>@endif
-                        @if ($version->measures)<div><dt>How you check it went well</dt><dd class="ix-procpre">{{ $version->measures }}</dd></div>@endif
-                    </dl>
-                @endif
+                @php($running = $version->stepsForLevel())
+                @include('business.processes._about', ['version' => $version, 'part' => 'before'])
 
                 <section aria-labelledby="steps-h">
-                    <h2 class="ix-procsec" id="steps-h">{{ count($version->steps) }} {{ \Illuminate\Support\Str::plural('step', count($version->steps)) }}</h2>
-                    @include('business.processes._ledger', ['version' => $version])
+                    <h2 class="ix-procsec" id="steps-h">{{ count($running) }} {{ \Illuminate\Support\Str::plural('step', count($running)) }}</h2>
+                    @if (count($running) < count($version->steps))
+                        <p class="ix-hint">The {{ \App\Support\Processes\ProcessShape::levelName($version->level) }} steps. {{ count($version->steps) - count($running) }} more belong to a higher level and are not run.</p>
+                    @endif
+                    @include('business.processes._ledger', ['version' => $version, 'steps' => $running])
                 </section>
+
+                <div class="ix-vgap">@include('business.processes._about', ['version' => $version, 'part' => 'after'])</div>
 
                 @if ($canStartRun)
                     <section class="ix-panel ix-vgap" id="start" aria-labelledby="start-h">
@@ -73,7 +73,7 @@
                             </div>
                             <p class="ix-hint">Give each step to someone now, or leave it and give it later. Everyone given a step is told.</p>
                             <div class="ix-procassign">
-                                @foreach ($version->steps as $i => $s)
+                                @foreach ($running as $i => $s)
                                     <div class="ix-field">
                                         <label class="ix-label" for="assign-{{ $i }}">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }} {{ $s['title'] }}</label>
                                         <select class="ix-select" id="assign-{{ $i }}" name="assignees[{{ $i }}]">
@@ -204,6 +204,23 @@
                                 <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Stop the form starting it</button>
                             </form>
                         @endif
+                    </section>
+                @endif
+
+                @if ($canStartVersion && ! $draft && $process->isApproved())
+                    <section aria-labelledby="level-h" class="ix-vgap">
+                        <h2 class="ix-procsec" id="level-h">Level</h2>
+                        <p class="ix-hint">Runs at {{ \App\Support\Processes\ProcessShape::levelName($version->level) }}. Another level starts a new draft; this version stays in use until the draft is approved.</p>
+                        <form method="POST" action="{{ route('business.processes.draft.start', [$team, $process]) }}" class="ix-form ix-procside__form">
+                            @csrf
+                            <div class="ix-field">
+                                <label class="ix-label" for="s-level">Level</label>
+                                <select class="ix-select" id="s-level" name="level">
+                                    @foreach (\App\Support\Processes\ProcessShape::LEVELS as $key => $l)<option value="{{ $key }}" @selected($version->level === $key)>{{ $l['name'] }}: {{ $l['about'] }}</option>@endforeach
+                                </select>
+                            </div>
+                            <div class="ix-actions"><button type="submit" class="ix-btn ix-btn--sm">Make a draft at this level</button></div>
+                        </form>
                     </section>
                 @endif
 

@@ -1,0 +1,761 @@
+/* ---------------------------------------------------------------- landing: search first */
+
+/* Tokens for the hero. The photograph is always lit and clean; a flat wash keeps the type legible in both themes. */
+:root {
+    --lp-veil: rgba(248, 249, 249, 0.74);
+    --lp-search-shadow: 0 10px 34px rgba(20, 24, 26, 0.16), 0 2px 6px rgba(20, 24, 26, 0.1);
+    --lp-ease: var(--ix-ease-out);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --lp-veil: rgba(14, 17, 18, 0.62);
+        --lp-search-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+.lp-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: min(82vh, 760px);
+    overflow: clip;
+    background: var(--ix-sunken);
+}
+
+.lp-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    transform-origin: 50% 40%;
+}
+
+.lp-hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--lp-veil);
+}
+
+.lp-hero__inner {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 72px 24px 80px;
+    text-align: center;
+}
+
+.lp-hero__title {
+    margin: 0 auto 14px;
+    max-width: 18ch;
+    color: var(--ix-text);
+    font-weight: 700;
+    font-size: var(--dot-text-display-size);
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+}
+
+.lp-hero__sub {
+    margin: 0 auto 32px;
+    max-width: 52ch;
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+/* The search box: the biggest thing on the page, the way a search engine's is */
+.lp-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 8px 8px 8px 22px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: 999px;
+    background: var(--ix-panel);
+    box-shadow: var(--lp-search-shadow);
+    transition: transform var(--ix-dur-base) var(--ix-ease-out), box-shadow var(--ix-dur-base) var(--ix-ease-out), border-color var(--ix-dur-base) var(--ix-ease);
+}
+
+.lp-search:focus-within {
+    transform: translateY(-2px) scale(1.012);
+    border-color: var(--ix-text);
+    box-shadow: var(--lp-search-shadow);
+}
+
+.lp-search__icon {
+    flex: none;
+    color: var(--ix-text-2);
+    font-size: 28px;
+}
+
+.lp-search__input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: var(--ix-text);
+    font: 500 var(--dot-text-body-lg-size)/ 1 var(--ix-font);
+}
+
+.lp-search__input::placeholder {
+    color: var(--ix-text-3);
+}
+
+.lp-search__input:focus,
+.lp-search__input:focus-visible {
+    outline: none;
+}
+
+.lp-search__go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #1b2124;
+    color: var(--ix-logo-gold);
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform var(--ix-dur-base) var(--ix-ease-out), background-color var(--ix-dur-base) var(--ix-ease);
+}
+
+.lp-search__go:hover {
+    background: #2b3439;
+}
+
+.lp-search__go:hover .ix-arrow {
+    transform: translateX(3px);
+}
+
+.lp-search__go:active {
+    transform: scale(0.97);
+}
+
+.lp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px auto 0;
+    padding: 0;
+    max-width: 760px;
+    list-style: none;
+}
+
+.lp-chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: 999px;
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    font-weight: 600;
+    font-size: var(--dot-text-body-size);
+    text-decoration: none;
+    transition: transform var(--ix-dur-base) var(--ix-ease-out), background-color var(--ix-dur-base) var(--ix-ease);
+}
+
+.lp-chips a:hover {
+    background: var(--ix-sunken);
+    transform: translateY(-1px);
+}
+
+.lp-chips a:active {
+    transform: scale(0.97);
+}
+
+/* Sections under the hero */
+.lp-split {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.lp-split--flip {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.lp-split--tint {
+    max-width: none;
+    background: var(--ix-sunken);
+    padding-left: max(24px, calc((100vw - 1232px) / 2));
+    padding-right: max(24px, calc((100vw - 1232px) / 2));
+}
+
+.lp-split h2,
+.lp-journey h2 {
+    margin: 0 0 10px;
+    font-weight: 600;
+    font-size: var(--dot-text-h2-size);
+    line-height: 1.15;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
+}
+
+.lp-lede {
+    margin: 0 0 24px;
+    max-width: 62ch;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.lp-photo {
+    margin: 0;
+}
+
+.lp-photo__frame,
+.lp-band__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ix-radius);
+    background: var(--ix-sunken);
+}
+
+.lp-photo__frame {
+    aspect-ratio: 4 / 5;
+}
+
+.lp-photo--tall .lp-photo__frame {
+    aspect-ratio: 3 / 4;
+}
+
+.lp-photo__frame img,
+.lp-band__frame img {
+    position: absolute;
+    top: -9%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+}
+
+.lp-photo__frame img {
+    object-position: 32% 40%;
+}
+
+.lp-checks {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.lp-checks li {
+    position: relative;
+    padding: 10px 0 10px 32px;
+    font-size: var(--dot-text-body-size);
+    line-height: 1.55;
+}
+
+.lp-checks li::before {
+    content: "check";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    font-family: 'Material Symbols Rounded';
+    font-size: 22px;
+    line-height: 1;
+    color: var(--ix-ok);
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+}
+
+.lp-btn {
+    height: 46px;
+    padding: 0 22px;
+    font-size: var(--dot-text-body-size);
+}
+
+/* The journey: seven stages, a line that fills as you scroll past them */
+.lp-journey {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 24px 64px;
+}
+
+.lp-journey__head {
+    max-width: 68ch;
+    margin-bottom: 36px;
+}
+
+.lp-stages {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0 16px;
+    margin: 0;
+    padding: 28px 0 0;
+    list-style: none;
+}
+
+.lp-stages::before,
+.lp-stages::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.lp-stages::before {
+    right: 0;
+    background: var(--ix-rule);
+}
+
+.lp-stages::after {
+    width: 100%;
+    background: var(--ix-platforms);
+    transform: scaleX(var(--lp-progress, 1));
+    transform-origin: left center;
+}
+
+.lp-stages a {
+    display: block;
+    padding: 4px 0 8px;
+    color: var(--ix-text);
+    text-decoration: none;
+}
+
+.lp-stages strong {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-lg-size);
+}
+
+.lp-stages span {
+    display: block;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.5;
+}
+
+.lp-stages a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.lp-band {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+}
+
+.lp-band__frame {
+    aspect-ratio: 21 / 9;
+}
+
+.lp-band__frame img {
+    object-position: 50% 45%;
+}
+
+.lp-credits {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.6;
+}
+
+.lp-credits a {
+    color: var(--ix-text-2);
+    text-underline-offset: 3px;
+}
+
+/* Motion: everything is visible by default. When motion is allowed (the has-motion flag), script-driven items start hidden and are
+   revealed by it; if the script does not finish, the failsafe class brings everything back. Only transform and opacity move. */
+.has-motion [data-hero] {
+    opacity: 0;
+}
+
+/* The failsafe has the last word. The motion script hides items with inline styles before animating them; if it then
+   stalls (a throttled or backgrounded tab), a plain rule would lose to those inline styles and the hero would stay empty. */
+.has-motion.motion-failsafe [data-hero],
+.has-motion.motion-failsafe [data-reveal],
+.has-motion.motion-failsafe .lp-hero__title,
+.has-motion.motion-failsafe .lp-hero__sub,
+.has-motion.motion-failsafe .lp-search,
+.has-motion.motion-failsafe .lp-chips,
+.has-motion.motion-failsafe .lp-chips li {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+@media (max-width: 900px) {
+    .lp-hero {
+        min-height: min(78vh, 680px);
+    }
+
+    .lp-hero__inner {
+        padding: 56px 16px 64px;
+    }
+
+    .lp-split,
+    .lp-split--flip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 56px 16px;
+    }
+
+    .lp-split--flip .lp-photo {
+        order: -1;
+    }
+
+    .lp-split--tint {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .lp-photo__frame,
+    .lp-photo--tall .lp-photo__frame {
+        aspect-ratio: 4 / 3;
+    }
+
+    .lp-journey {
+        padding: 56px 16px 40px;
+    }
+
+    .lp-stages {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 0 0 0 20px;
+    }
+
+    .lp-stages::before,
+    .lp-stages::after {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+        width: 4px;
+        height: auto;
+    }
+
+    .lp-stages::after {
+        transform: scaleY(var(--lp-progress, 1));
+        transform-origin: center top;
+    }
+
+    .lp-band {
+        padding: 0 16px 56px;
+    }
+
+    .lp-band__frame {
+        aspect-ratio: 4 / 3;
+    }
+
+    .lp-search {
+        padding-left: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .lp-search__icon {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-search,
+    .lp-search__go,
+    .lp-chips a {
+        transition: none;
+    }
+}
+
+/* The landing's top bar has no search of its own (the page is the search): brand left, actions right. */
+
+/* Two columns where a section is only words: the text, and where to read on */
+.lp-founder {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .lp-founder {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+/* The forward arrow from the InfoDot logo: the one glyph every search button uses. It is a shape, so it takes the colour of its button. */
+:root {
+    --ix-logo-gold: #f1c62e;
+}
+
+.ix-arrow {
+    display: inline-block;
+    flex: none;
+    height: 1em;
+    aspect-ratio: 196 / 310;
+    background: currentColor;
+    -webkit-mask: var(--ix-arrow-url) center / contain no-repeat;
+    mask: var(--ix-arrow-url) center / contain no-repeat;
+    transition: transform var(--ix-dur-base) var(--ix-ease);
+}
+
+.ix-btn--arrow {
+    width: 44px;
+    padding: 0;
+    background: #1b2124;
+    border-color: #1b2124;
+    color: var(--ix-logo-gold);
+    font-size: var(--dot-text-body-lg-size);
+}
+
+.ix-btn.ix-btn--arrow:hover {
+    background: #2b3439;
+}
+
+.ix-askbar__go .ix-arrow {
+    font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ix-arrow {
+        transition: none;
+    }
+
+    .lp-search__go:hover .ix-arrow {
+        transform: none;
+    }
+}
+
+/* The platforms around InfoDot, as their own logos. Every tile is the same size and the same graphite ground (the top bar's): the logos are mostly pale
+   (yellow discs, light wordmarks), which show clearly on it. The few logos with dark parts were lightened in their copies here so they show too.
+   Each logo is trimmed to its artwork, so they all fill their tile alike. */
+:root {
+    --lp-logo-ground: #1b2124;
+}
+
+/* Search bars never show the blue form-field ring: the box itself lifts and its border darkens (the hero), or its own gold outline shows (the top bar). */
+.ix-topicbar .ix-input[type='search']:focus,
+.ix-topicbar .ix-input[type='search']:focus-visible {
+    border-color: var(--ix-text);
+    box-shadow: none;
+}
+
+/* The Tailwind forms plugin draws a blue border and a blue 1px ring on every focused input[type=search]. Search fields here never show it: the field
+   keeps its own look, and the hero box carries the focus (it lifts and darkens its border). The header pill (.dsr-input, dot-ui) is left out: it draws
+   its own gold ring, which this rule's weight would otherwise remove (R-52). */
+.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus,
+.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus-visible {
+    border-color: var(--ix-text);
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-ring-color: transparent;
+}
+
+.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus:not(:focus-visible) {
+    outline: none;
+}
+
+.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus-visible {
+    outline: 2px solid var(--ix-ring);
+    outline-offset: 0;
+}
+
+.ix .lp-search .lp-search__input:focus,
+.ix .lp-search .lp-search__input:focus-visible {
+    outline: none;
+}
+
+.ix .lp-search .lp-search__input:focus,
+.ix .lp-search .lp-search__input:focus-visible {
+    border-color: transparent;
+}
+
+/* Legal pages: a contents list beside the text, the text at a reading measure */
+.ix-legal {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+}
+
+.ix-legal__toc {
+    position: sticky;
+    top: calc(var(--dot-header-offset, 56px) + 16px);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-legal__toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--ix-field-h-sm);
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ix-text);
+    font: 600 var(--dot-text-body-size)/1.3 var(--ix-font);
+    text-align: left;
+    cursor: default;
+}
+
+.ix-legal__toc-head .material-symbols-rounded {
+    display: none;
+}
+
+.ix-legal__toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ix-rule-strong);
+}
+
+.ix-legal__toc li {
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-legal__toc a {
+    display: block;
+    padding: 9px 4px;
+    color: var(--ix-text-2);
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.ix-legal__toc a:hover {
+    color: var(--ix-text);
+    background: var(--ix-sunken);
+}
+
+.ix-legal__body h2 {
+    scroll-margin-top: calc(var(--dot-header-offset, 56px) + 16px);
+}
+
+.ix-legal__body .ix-hint {
+    margin: 4px 0 8px;
+}
+
+.ix-legal__body hr {
+    margin: 28px 0;
+    border: 0;
+    border-top: 1px solid var(--ix-rule-strong);
+}
+
+.ix-legal__body .ix-tablewrap {
+    margin: 12px 0 20px;
+}
+
+.ix-legal__body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-legal__body th,
+.ix-legal__body td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ix-rule);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.ix-legal__body th {
+    background: var(--ix-sunken);
+    font-weight: 600;
+}
+
+.ix-legal__body code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--ix-sunken);
+    font-size: 0.92em;
+}
+
+.ix-prose ol {
+    margin: 0 0 12px;
+    padding-left: 22px;
+}
+
+.ix-prose h3 {
+    margin: 22px 0 4px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-lg-size);
+}
+
+@media (max-width: 899px) {
+    .ix-legal {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .ix-legal__toc {
+        position: static;
+        padding: 12px 14px;
+        border: 1px solid var(--ix-rule);
+        border-radius: var(--ix-radius);
+        background: var(--ix-panel);
+    }
+
+    .ix-legal__toc-head {
+        margin: 0;
+        padding: 6px 0;
+        cursor: pointer;
+    }
+
+    .ix-legal__toc-head .material-symbols-rounded {
+        display: inline-block;
+    }
+
+    .ix-legal__toc ol {
+        margin-top: 8px;
+    }
+
+    .ix-legal__toc a {
+        padding: 12px 4px;
+    }
+}
+
+/* Seminar room */
+.ix-room__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) { .ix-room__grid { grid-template-columns: minmax(0, 1fr) 320px; } }
+.ix-room__stage { min-height: 320px; background: var(--ix-panel); border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.ix-room__stage video { width: 100%; max-height: 70vh; object-fit: contain; background: #000; }
+.ix-room__side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ix-room__chat { list-style: none; margin: 0; padding: 8px 10px; height: 260px; overflow-y: auto; background: var(--ix-panel); border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); font-size: var(--dot-text-body-sm-size); }
+.ix-room__chat li { padding: 3px 0; overflow-wrap: anywhere; }
+.ix-room__form { display: flex; gap: 8px; }
+.ix-room__form .ix-input, .ix-room__form .ix-select { flex: 1; min-width: 0; }
+.ix-room__controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ix-room__controls [aria-pressed='true'] { background: var(--ix-signal-wash); }
+
