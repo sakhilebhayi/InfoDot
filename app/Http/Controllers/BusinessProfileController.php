@@ -198,30 +198,7 @@ class BusinessProfileController extends Controller
         $vat = $numbersCountry === null ? 'vat' : "vat:$numbersCountry";
         $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => "phone:$phoneCountry", 'registration_country' => 'country', 'billing_country' => 'country', 'registration_number' => 'registration', 'vat_number' => $vat] + $links['fields']);
 
-        $data = $request->validate([
-            'trading_name' => ['nullable', 'string', 'max:160'],
-            'description' => ['nullable', 'string', 'max:2000'],
-            'industry' => ['nullable', 'string', 'max:80', Rule::in([...array_values(Industry::options()), ...array_filter([$onRecord?->industry])])],
-            'category' => ['nullable', 'string', 'max:80', Rule::in([...BusinessCategory::where('active', true)->pluck('name')->all(), ...array_filter([$onRecord?->category])])],
-            'products_services' => ['nullable', 'string', 'max:2000'],
-            'location' => ['nullable', 'string', 'max:160'],
-            'regions' => ['nullable', 'string', 'max:160'],
-            'website' => Capture::website(),
-            'contact_email' => array_filter(['bail', 'nullable', $request->input('contact_email') !== $team->profile?->contact_email ? new DeliverableEmailDomain : null, 'email', 'max:255']),
-            'contact_phone' => Capture::phone($phoneCountry, $onRecord?->contact_phone),
-            'registration_number' => Capture::rule('registration', 60, $onRecord?->registration_number),
-            'registration_country' => Capture::country($onRecord?->registration_country),
-            'billing_country' => Capture::country($onRecord?->billing_country),
-            'vat_number' => Capture::rule($vat, 30, $onRecord?->vat_number),
-            'established_on' => ['nullable', 'date', 'before_or_equal:today'],
-            // An older free-text size may be kept as it is; any change is to one of the bands.
-            'size' => ['nullable', 'string', 'max:40', Rule::in(array_filter([...TeamProfile::SIZE_BANDS, $team->profile?->size]))],
-            'links' => ['nullable', 'array'],
-            ...$links['rules'],
-            'industries_served' => ['nullable', 'string', 'max:300'],
-            'public_contact' => ['nullable', 'array'],
-            'public_contact.*' => ['boolean'],
-        ]);
+        $data = $request->validate($this->profileRules($request, $team, $phoneCountry, $vat, $links['rules']));
 
         // Only the link slots the form offers are stored, and empty ones fall away.
         $data['links'] = array_filter(array_intersect_key($data['links'] ?? [], array_flip(TeamProfile::LINK_KEYS)));
@@ -251,6 +228,43 @@ class BusinessProfileController extends Controller
 
         return redirect()->route('business.edit', $team)
             ->with('status', 'The business profile was saved.');
+    }
+
+    /**
+     * The rules for a profile save. A value already on record stays valid even when the lists have moved on (an
+     * industry, category or free-text size from before), and a changed contact email must reach a real mail domain.
+     *
+     * @param  array<string, mixed>  $linkRules
+     * @return array<string, mixed>
+     */
+    private function profileRules(Request $request, Team $team, string $phoneCountry, string $vat, array $linkRules): array
+    {
+        $onRecord = $team->profile;
+
+        return [
+            'trading_name' => ['nullable', 'string', 'max:160'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'industry' => ['nullable', 'string', 'max:80', Rule::in([...array_values(Industry::options()), ...array_filter([$onRecord?->industry])])],
+            'category' => ['nullable', 'string', 'max:80', Rule::in([...BusinessCategory::where('active', true)->pluck('name')->all(), ...array_filter([$onRecord?->category])])],
+            'products_services' => ['nullable', 'string', 'max:2000'],
+            'location' => ['nullable', 'string', 'max:160'],
+            'regions' => ['nullable', 'string', 'max:160'],
+            'website' => Capture::website(),
+            'contact_email' => array_filter(['bail', 'nullable', $request->input('contact_email') !== $team->profile?->contact_email ? new DeliverableEmailDomain : null, 'email', 'max:255']),
+            'contact_phone' => Capture::phone($phoneCountry, $onRecord?->contact_phone),
+            'registration_number' => Capture::rule('registration', 60, $onRecord?->registration_number),
+            'registration_country' => Capture::country($onRecord?->registration_country),
+            'billing_country' => Capture::country($onRecord?->billing_country),
+            'vat_number' => Capture::rule($vat, 30, $onRecord?->vat_number),
+            'established_on' => ['nullable', 'date', 'before_or_equal:today'],
+            // An older free-text size may be kept as it is; any change is to one of the bands.
+            'size' => ['nullable', 'string', 'max:40', Rule::in(array_filter([...TeamProfile::SIZE_BANDS, $team->profile?->size]))],
+            'links' => ['nullable', 'array'],
+            ...$linkRules,
+            'industries_served' => ['nullable', 'string', 'max:300'],
+            'public_contact' => ['nullable', 'array'],
+            'public_contact.*' => ['boolean'],
+        ];
     }
 
     public function storeMedia(Request $request, Team $team, TeamMediaService $media)
