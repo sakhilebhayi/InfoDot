@@ -225,7 +225,9 @@ jobs:
 
           # ---- rollback copy, outside every web root; the newest three are kept
           BACKUP="$HOME/dot-infodot-$MODE-$STAMP.tgz"
-          tar czf "$BACKUP" --exclude=./vendor --exclude=./node_modules --exclude=./storage/logs --exclude=./public/build --exclude=./public/build.incoming .
+          # The live site keeps writing while this is read. Its runtime folders (cache, sessions, compiled views) are rebuilt on their own,
+          # so they are left out; a file that still changes as tar reads it is GNU tar's exit 1, a warning. Any other failure stops here.
+          tar czf "$BACKUP" --warning=no-file-changed --exclude=./vendor --exclude=./node_modules --exclude=./storage/logs --exclude=./storage/framework/cache --exclude=./storage/framework/sessions --exclude=./storage/framework/views --exclude=./public/build --exclude=./public/build.incoming . || { rc=$?; [ "$rc" -eq 1 ] || { echo "::error::the rollback copy failed (tar exit $rc); nothing was changed."; exit "$rc"; }; echo "== Rollback copy: a file changed while it was read (tar exit 1); the copy is kept."; }
           chmod 600 "$BACKUP"
           ls -1t "$HOME"/dot-infodot-*.tgz | tail -n +4 | xargs -r rm -f
           echo "== Rollback copy: $BACKUP ($(du -h "$BACKUP" | cut -f1))  [restore: stop writes, tar xzf it over $DEPLOY_PATH]"

@@ -53,6 +53,7 @@ class AcquisitionCaptureTest extends TestCase
     public function test_a_search_or_social_referrer_sets_it_but_an_own_or_unknown_referrer_does_not(): void
     {
         $this->withHeader('Referer', 'https://www.google.com/search?q=secret+words')->get('/')->assertCookie($this->cookieName());
+        $this->withHeader('Referer', 'https://www.linkedin.com/feed/')->get('/')->assertCookie($this->cookieName());
         $this->withHeader('Referer', 'https://random-blog.example/post')->get('/')->assertCookieMissing($this->cookieName());
         $this->withHeader('Referer', 'http://localhost/about')->get('/')->assertCookieMissing($this->cookieName());
     }
@@ -146,6 +147,17 @@ class AcquisitionCaptureTest extends TestCase
         $this->assertSame('institutional', $service->classify($touch(['u' => ['medium' => 'institution']]), null));
         $this->assertSame('campaign', $service->classify($touch(['u' => ['source' => 'newsletter']]), null));
         $this->assertSame('organic', $service->classify($touch(['h' => 'www.bing.com']), null));
+        $this->assertSame('organic', $service->classify($touch(['h' => 'yandex.com']), null), 'a search host is never read as the social x.com');
+        $this->assertSame('social', $service->classify($touch(['h' => 'l.facebook.com']), null));
+        $this->assertSame('social', $service->classify($touch(['h' => 't.co']), null));
+        $this->assertSame('social', $service->classify($touch(['h' => 'm.facebook.com']), null));
+        $this->assertSame('organic', $service->classify($touch(['h' => 'takealot.co.za']), null), 'a host that only contains t.co is not social');
+        $this->assertSame('organic', $service->classify($touch(['h' => 'www.dropbox.com']), null), 'a host that only contains x.com is not social');
+        $this->assertSame('social', $service->classify($touch(['u' => ['medium' => 'social', 'source' => 'tiktok']]), null), 'utm_medium=social is the social channel');
+        $this->assertSame('social', $service->classify($touch(['u' => ['medium' => 'Social']]), null));
+        $this->assertSame('campaign', $service->classify($touch(['u' => ['source' => 'tiktok'], 'h' => 'www.tiktok.com']), null), 'a campaign tag still comes before the host');
+        $this->assertSame('referral', $service->classify($touch(['r' => 'ABCD1234', 'u' => ['medium' => 'social']]), null));
+        $this->assertSame('direct', $service->classify($touch(['h' => 'random-blog.example']), null));
         $this->assertSame('direct', $service->classify(null, null));
     }
 

@@ -1,6 +1,6 @@
 <x-guest-layout title="Create your account" :panel="$platformBranding ? null : 'register'">
     <x-jet-authentication-card>
-        <x-auth.heading title="Create your free InfoDot account" kind="register" :brand="$platformBranding" lede="One account for the knowledge, tools and businesses on InfoDot. It takes a minute." />
+        <x-auth.heading title="Create your InfoDot account" kind="register" :brand="$platformBranding" lede="One account for the knowledge, tools and businesses on InfoDot. It takes a minute." />
         {{-- R-75 add-on: what happens next, so joining feels like opening a door, not starting a project. --}}
         <p class="ix-entry__lede ix-entry__next">Nothing to set up first. Once you're in, ask a question, read a solution or open a tool.</p>
 
@@ -48,7 +48,7 @@
             <x-auth.submit :label="$platformBranding?->ctaRegister ?? 'Create account'" busy="Creating your account…" />
         </form>
 
-        <p class="ix-hint">If a link brought you here and you allowed the optional cookie, InfoDot keeps its referral code or campaign tag with your account to learn which links work. Nothing follows you to other sites. See <a href="{{ route('cookies') }}">Cookies</a>.</p>
+        <p class="ix-hint">If a link or a search or social site brought you here, and you did not decline the optional cookie, InfoDot keeps its referral code or campaign tag with your account to learn which links work. Nothing follows you to other sites. See <a href="{{ route('cookies') }}">Cookies</a>.</p>
 
         <p class="ix-entry__links">
             <a href="{{ route('login', $platformFlow ? ['f' => $platformFlow] : []) }}">Already have an account? Sign in</a>

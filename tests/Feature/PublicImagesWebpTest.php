@@ -20,16 +20,12 @@ class PublicImagesWebpTest extends TestCase
     {
         $html = $this->source('partials/home-hero.blade.php');
 
-        // R-80: the hero has five photographs, one for each question. Each is drawn from its list of widths, WebP first.
-        $this->assertStringContainsString('<source type="image/webp" srcset="{{ $set(\'webp\') }}"', $html);
-        $this->assertStringContainsString('srcset="{{ $set(\'jpg\') }}"', $html);
-        preg_match_all("#'photo' => '([a-z0-9-]+)', 'widths' => \\[([0-9, ]+)\\]#", $html, $photos, PREG_SET_ORDER);
-        $this->assertGreaterThanOrEqual(5, count($photos));
-        foreach ($photos as [, $name, $widths]) {
-            foreach (array_map('trim', explode(',', $widths)) as $width) {
-                $this->assertFileExists(resource_path("img/pages/{$name}-{$width}.webp"));
-                $this->assertFileExists(resource_path("img/pages/{$name}-{$width}.jpg"));
-            }
+        // Owner, 2026-12-11: the hero's questions carry no photographs; the greeting a signed-in person sees keeps one, WebP first.
+        $this->assertStringContainsString('<source type="image/webp" srcset="{{ $img(\'rosebank-800.webp\') }} 800w, {{ $img(\'rosebank-1600.webp\') }} 1600w"', $html);
+        $this->assertStringContainsString('srcset="{{ $img(\'rosebank-800.jpg\') }} 800w, {{ $img(\'rosebank-1600.jpg\') }} 1600w"', $html);
+        foreach (['800', '1600'] as $width) {
+            $this->assertFileExists(resource_path("img/pages/rosebank-{$width}.webp"));
+            $this->assertFileExists(resource_path("img/pages/rosebank-{$width}.jpg"));
         }
     }
 

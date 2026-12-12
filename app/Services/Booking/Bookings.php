@@ -83,17 +83,7 @@ class Bookings
 
             // Requests waiting for an answer are capped per business, or many accounts could hold its whole calendar.
             if ($type->needsApproval($setting)) {
-                $cap = (int) config('booking.limits.pending_per_business');
-                $waiting = Booking::query()->where('team_id', $team->getKey())->where('status', Booking::PENDING)->where('starts_at', '>', now());
-                $young = now()->subHours((int) config('booking.limits.new_account_hours'));
-
-                // Accounts made in the last day may hold only part of the places, so a batch of throwaway accounts cannot shut real customers out.
-                $fromNewAccounts = (clone $waiting)->whereIn('customer_user_id', User::query()->where('created_at', '>', $young)->select('id'))->count();
-                $newShare = (int) floor($cap * (float) config('booking.limits.pending_new_account_share'));
-
-                if ((clone $waiting)->count() >= $cap || ($customer->created_at->gt($young) && $fromNewAccounts >= $newShare)) {
-                    throw new BookingRefused(BookingRefused::LIMIT, $team->name.' has a lot of requests waiting for an answer right now. Please try again a little later.');
-                }
+                $this->refuseIfTooManyWaiting($customer, $team);
             }
 
             // The type is read again under the lock: one switched off since the page was drawn is no longer offered.
@@ -144,6 +134,25 @@ class Bookings
         app(BookingNotifier::class)->submitted($booking);
 
         return $booking;
+    }
+
+    /**
+     * Requests waiting for an answer are capped per business, or many accounts could hold its whole calendar. Called under
+     * the business's lock, so two requests at the same moment are counted one after the other.
+     */
+    private function refuseIfTooManyWaiting(User $customer, Team $team): void
+    {
+        $cap = (int) config('booking.limits.pending_per_business');
+        $waiting = Booking::query()->where('team_id', $team->getKey())->where('status', Booking::PENDING)->where('starts_at', '>', now());
+        $young = now()->subHours((int) config('booking.limits.new_account_hours'));
+
+        // Accounts made in the last day may hold only part of the places, so a batch of throwaway accounts cannot shut real customers out.
+        $fromNewAccounts = (clone $waiting)->whereIn('customer_user_id', User::query()->where('created_at', '>', $young)->select('id'))->count();
+        $newShare = (int) floor($cap * (float) config('booking.limits.pending_new_account_share'));
+
+        if ((clone $waiting)->count() >= $cap || ($customer->created_at->gt($young) && $fromNewAccounts >= $newShare)) {
+            throw new BookingRefused(BookingRefused::LIMIT, $team->name.' has a lot of requests waiting for an answer right now. Please try again a little later.');
+        }
     }
 
     /** Whether this person may withdraw this booking themselves right now, and if not, why. */

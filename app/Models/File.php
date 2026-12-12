@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * A file a company keeps in InfoDot's own store: its name, size and path on the local disk, inside the company's folders
+ * (see Obj and Folder). Deleting the record deletes the stored file.
+ */
 class File extends Model
 {
     use HasFactory, HasTeamScope;

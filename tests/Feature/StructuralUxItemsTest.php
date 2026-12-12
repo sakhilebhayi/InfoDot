@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Profile\ProfilePhoto;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -65,7 +66,7 @@ class StructuralUxItemsTest extends TestCase
         $this->assertStringContainsString('<nav class="ix-settings__index" id="sections" aria-label="Profile sections">', $html);
         $this->assertStringContainsString('<a class="ix-settings__up" href="#sections">Sections</a>', $html);
 
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         $this->assertMatchesRegularExpression('/\.ix-settings__up\s*\{\s*display:\s*none;/', $css, 'hidden where the index stays beside the form');
         $this->assertMatchesRegularExpression('/@media \(max-width: 899px\)\s*\{.*?\.ix-settings__up\s*\{[^}]*position:\s*sticky;[^}]*min-height:\s*44px;/s', $css);
     }

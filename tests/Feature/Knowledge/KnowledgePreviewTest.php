@@ -120,7 +120,9 @@ class KnowledgePreviewTest extends TestCase
             ->assertSee('Written by Nomsa Khumalo')
             ->assertSee('Sign in to read the full solution')
             ->assertSee('This solution has 2 steps.')
-            ->assertSee('Creating an account is free.')
+            // Owner, 2026-12-12: the preview does not talk about price.
+            ->assertDontSee('free for now')
+            ->assertDontSee('Creating an account is free.')
             ->assertSee('href="'.route('register').'"', false)
             ->assertSee('href="'.route('login').'"', false)
             ->assertSee('https://wa.me/?text='.rawurlencode('Quote a geyser replacement: '.$url), false)

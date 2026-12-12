@@ -7,8 +7,8 @@
         </div>
     </div>
 
-    <div class="ix-split" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
-        <form class="ix-form" style="max-width:none" method="POST" action="{{ route('solutions.add') }}"
+    <div class="ix-split ix-split--wide-main">
+        <form class="ix-form ix-u-maxw-none" method="POST" action="{{ route('solutions.add') }}"
               x-data="{ steps: {{ json_encode(collect(old('solution_heading', ['']))->map(fn ($h, $i) => ['h' => $h, 'b' => old('solution_body.'.$i, ''), 'files' => []])->values()) }} }"
               @keydown.enter="if ($event.target.tagName !== 'TEXTAREA') $event.preventDefault()">
             @csrf
@@ -58,13 +58,13 @@
                 </div>
             </div>
 
-            <fieldset class="ix-panel" style="padding:0;margin:0;min-width:0">
+            <fieldset class="ix-panel ix-u-p-0 ix-u-m-0 ix-u-minw-0">
                 <legend class="ix-sr">Steps</legend>
                 <div class="ix-panel__head"><span>Steps</span><span class="ix-fig" x-text="String(steps.length).padStart(2, '0')"></span></div>
                 <template x-for="(step, i) in steps" :key="i">
                     <div class="ix-step">
                         <span class="ix-step__n ix-fig" x-text="String(i + 1).padStart(2, '0')"></span>
-                        <div style="display:grid;gap:12px">
+                        <div class="ix-u-grid ix-u-gap-12">
                             <div class="ix-field">
                                 <label class="ix-label" :for="'heading-' + i">Heading</label>
                                 <input class="ix-input" name="solution_heading[]" :id="'heading-' + i" type="text" x-model="step.h" maxlength="255" required>
@@ -81,15 +81,15 @@
                             ])
                             <div>
                                 <button type="button" class="ix-btn ix-btn--sm ix-btn--ghost" x-show="steps.length > 1" @click="steps.splice(i, 1)">
-                                    <span class="material-symbols-rounded" aria-hidden="true" style="font-size:16px">delete</span>Remove step
+                                    <span class="material-symbols-rounded ix-u-size-16" aria-hidden="true">delete</span>Remove step
                                 </button>
                             </div>
                         </div>
                     </div>
                 </template>
-                <div style="padding:12px 16px;border-top:1px solid var(--ix-rule);background:var(--ix-sunken)">
+                <div class="ix-u-p-12-16 ix-u-border-top ix-u-bg-sunken">
                     <button type="button" class="ix-btn ix-btn--sm" @click="steps.push({ h: '', b: '' })">
-                        <span class="material-symbols-rounded" aria-hidden="true" style="font-size:16px">add</span>Add step
+                        <span class="material-symbols-rounded ix-u-size-16" aria-hidden="true">add</span>Add step
                     </button>
                 </div>
             </fieldset>
@@ -115,21 +115,21 @@
 
         <aside class="ix-panel" aria-label="Writing guide">
             <div class="ix-panel__head">Writing a solution people use</div>
-            <div class="ix-panel__body" style="padding-bottom:0">
-                <p class="ix-ideas__sub" style="margin:0 0 8px">Ideas for {{ $industry['label'] }}. Tap one to use it as the title.</p>
+            <div class="ix-panel__body ix-u-pb-0">
+                <p class="ix-ideas__sub ix-u-m-0-0-8">Ideas for {{ $industry['label'] }}. Tap one to use it as the title.</p>
                 <ul class="ix-ideas__list">
                     @foreach ($industry['solutions'] as $idea)
                         <li><button type="button" class="ix-idea" x-data @click="const f = document.getElementById('solution_title'); f.value = $el.dataset.t; f.focus()" data-t="{{ $idea }}">{{ $idea }}</button></li>
                     @endforeach
                 </ul>
             </div>
-            <div class="ix-panel__body" style="display:grid;gap:16px;color:var(--ix-text-2)">
-                <p style="margin:0"><b style="color:var(--ix-text)">Title.</b> Short and specific. &ldquo;Register a business on the CIPC website&rdquo; beats &ldquo;Start a business&rdquo;.</p>
-                <p style="margin:0"><b style="color:var(--ix-text)">Description.</b> State the outcome and what is needed to get it, not a pitch.</p>
-                <p style="margin:0"><b style="color:var(--ix-text)">Topics.</b> Where it belongs. Pick the subject first, then add tags for the words someone would type when they are stuck.</p>
-                <p style="margin:0"><b style="color:var(--ix-text)">Tags.</b> The words someone would type when they are stuck.</p>
-                <p style="margin:0"><b style="color:var(--ix-text)">Time.</b> Realistic: &ldquo;1 week&rdquo; to register a business, not &ldquo;12 months&rdquo;.</p>
-                <p style="margin:0"><b style="color:var(--ix-text)">Steps.</b> Each step leads straight into the next, with nothing missing in between. Keep them brief but fully understandable.</p>
+            <div class="ix-panel__body ix-u-grid ix-u-gap-16 ix-u-ink-2">
+                <p class="ix-u-m-0"><b class="ix-u-ink">Title.</b> Short and specific. &ldquo;Register a business on the CIPC website&rdquo; beats &ldquo;Start a business&rdquo;.</p>
+                <p class="ix-u-m-0"><b class="ix-u-ink">Description.</b> State the outcome and what is needed to get it, not a pitch.</p>
+                <p class="ix-u-m-0"><b class="ix-u-ink">Topics.</b> Where it belongs. Pick the subject first, then add tags for the words someone would type when they are stuck.</p>
+                <p class="ix-u-m-0"><b class="ix-u-ink">Tags.</b> The words someone would type when they are stuck.</p>
+                <p class="ix-u-m-0"><b class="ix-u-ink">Time.</b> Realistic: &ldquo;1 week&rdquo; to register a business, not &ldquo;12 months&rdquo;.</p>
+                <p class="ix-u-m-0"><b class="ix-u-ink">Steps.</b> Each step leads straight into the next, with nothing missing in between. Keep them brief but fully understandable.</p>
             </div>
         </aside>
     </div>

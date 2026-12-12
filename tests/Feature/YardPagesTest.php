@@ -34,7 +34,7 @@ class YardPagesTest extends TestCase
         $this->assertStringContainsString('<span class="ix-bays__code">WORK</span>', $html);
         $this->assertStringContainsString('Company file storage', $html, 'each row says what the platform is for');
         $this->assertStringContainsString('Included', $html);
-        $this->assertStringContainsString('Free while pricing is being finalised', $html);
+        $this->assertStringContainsString('No price set, nothing is charged', $html);
         $this->assertMatchesRegularExpression('#ix-catrow__logo">\s*(<!--\[if BLOCK\]><!\[endif\]-->)?\s*<img#', $html, 'each platform row carries its logo');
     }
 

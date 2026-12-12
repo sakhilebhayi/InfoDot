@@ -8,6 +8,7 @@ use App\Models\LicenceNoticeSent;
 use App\Models\Team;
 use App\Models\TeamLicence;
 use App\Models\User;
+use App\Services\Commercial\BillingTestRecipients;
 use App\Support\TeamRoles;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
@@ -139,8 +140,8 @@ class LicenceReminders
             $year = $this->pricing->costOf($extras, 'year');
             $cost = $extras > 0 && $month ? ' For your '.($extras === 1 ? 'one extra person' : "{$extras} extra people").', that is '.SeatLedger::formatMoney($month['total_minor'], $month['currency']).' a month'.($year ? ' or '.SeatLedger::formatMoney($year['total_minor'], $year['currency']).' a year' : '').', excluding VAT.' : '';
 
-            $sent += $this->notify($team, 'grandfather', "gf{$l->grandfathered_until->format('Ymd')}:{$chosen}", 'The free period for your team ends on '.$until, [
-                "Every person already in {$team->name} keeps their place free until {$until}. After that each person other than the owner needs a licence.".$cost,
+            $sent += $this->notify($team, 'grandfather', "gf{$l->grandfathered_until->format('Ymd')}:{$chosen}", 'The transition period for your team ends on '.$until, [
+                "Every person already in {$team->name} keeps their place without a licence until {$until}. After that each person other than the owner needs a licence.".$cost,
                 'Nobody is removed on that day: anyone left without a licence gets a further 14 days, then loses access to the platforms. The owner and administrators never do, and nothing is deleted.',
             ], true);
         });
@@ -182,8 +183,16 @@ class LicenceReminders
         // everyone who already had it: only when nobody could be reached is the reminder left to be tried on the next run.
         $sent = 0;
         $failed = 0;
+        $held = 0;
         foreach ($to as $user) {
+            // C5: until InfoDot takes money, a reminder goes only to a listed test address; everyone else is skipped and the skip logged.
             if (blank($user->email)) {
+                continue;
+            }
+
+            if (! app(BillingTestRecipients::class)->allows($user, 'reminder_'.$kind)) {
+                $held++;
+
                 continue;
             }
 
@@ -197,7 +206,8 @@ class LicenceReminders
             }
         }
 
-        if ($sent === 0 && $failed > 0) {
+        // Nobody was reached (every address failed, or every person was held back before live): the reminder is not recorded as sent.
+        if ($sent === 0 && ($failed > 0 || $held > 0)) {
             $row->delete();
 
             return 0;
