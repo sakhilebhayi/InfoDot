@@ -5,6 +5,9 @@ namespace App\Console\Commands;
 use App\Services\Library\LibraryOutcomeOutbox;
 use Illuminate\Console\Command;
 
+/**
+ * Tells Dot.Memory what moderators decided about its library recommendations.
+ */
 class FlushLibraryOutcomes extends Command
 {
     protected $signature = 'library:flush-outcomes {--limit=50}';

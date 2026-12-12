@@ -201,3 +201,44 @@ Also a class description on `Livewire/Associates`.
 - Pint: clean.
 
 **Medium "Not reviewed" after 5f:** 0, down from 58. All 322 Medium-risk files have been read; one, `TrustHosts`, stays "Improvement identified" because it is not approved to change.
+
+## The Low-risk half: plan
+
+839 files were not yet read after 5f: 820 Low-risk and 19 not rated. None is below 80% coverage, so tests are written first only for a method that is split. Five steps, by folder:
+
+- 5g: HTTP and console (130): controllers, requests, responses, the kernel and commands.
+- 5h: services, support classes and rules (143).
+- 5i: models, mails, Livewire, events, listeners and the rest of `app/` (143).
+- 5j: Blade views (392), read for wording and logic in templates; no visual change.
+- 5k: scripts, stylesheets and route files (31).
+
+## 5g: HTTP and console
+
+All 130 read: 80 Low-risk controllers and 5 not rated, 39 commands, the HTTP kernel, requests and responses. Twelve had no description and now have one; two long methods were split.
+
+**New tests** (21, by an agent from a brief, run against the unchanged code and committed on their own):
+- `Phase5g/ContactStorePinTest` (15): every rule and message of the contact form, each refusal, and the order they are checked in.
+- `Phase5g/CaptureStoredReportPinTest` (6): the stored-data report's table, counts, ids and JSON, and that it changes nothing.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `ContactController` | `store()` reads its rules from `rules()` and its messages from `messages()` | 7 → 7 | 63 → 39 |
+| `Console/Commands/CaptureStoredReport` | each field is read by `check()` | 14 → 9 | 56 → 31 |
+
+Class descriptions on `HomeController`, `Controller`, `TopicSuggestionsController`, `AchievementsController`, `Solutions/SolutionsController`, `Questions/QuestionsController`, the HTTP `Kernel` and five commands (`FlushParticipationOutbox`, `CronEssentialStatus`, `ExpirePendingBookings`, `ApplyBookingRetention`, `FlushLibraryOutcomes`).
+
+**No change:** the other long ones (`Admin/Platforms/ConnectionsController` 56, `SolutionsController` 57, `SeedKnowledge` 60, `DemoInstall` 59) are one list or one ordered setup each.
+
+**Found, not fixed:**
+- The contact form gives one combined message for "too quick" and "too many links", so a person cannot tell which it was.
+- Its max-length errors and the account email's format error use Laravel's default wording, unlike the rest of the form.
+- `capture:stored-report --json` prints no "Nothing was changed." line.
+
+**Checks:**
+- full suite: 5,423 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Not reviewed after 5g:** 709 files, down from 839.
