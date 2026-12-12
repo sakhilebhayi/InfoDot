@@ -341,7 +341,7 @@ The homepage view (258 lines) is now 81: the data it reads, then the page in ord
 **How it was checked:** `tools/render_homepage.php` (committed first, on its own) renders `/` for a visitor and for a signed-in person on an in-memory database, with per-request values blanked. Before and after: the same 649 lines, differing only in the indentation at the start of lines (the partials start at the left margin). The page has no `<pre>` or `<textarea>`, where that would show, so browsers draw it the same.
 
 **Found, not fixed:**
-- The phone join bar on the homepage says "Free for now" (in `welcome.blade.php`, shown to visitors only). This goes against the owner's rule not to say InfoDot is free; wording for the owner to decide.
+- The homepage says InfoDot is free in two places: the phone join bar ("Free for now", in `welcome.blade.php`, visitors only) and the hero ("Free for now. Paid plans are on the way, so set your business up while it costs nothing.", in `partials/home-hero.blade.php`). This goes against the owner's rule not to say InfoDot is free; wording for the owner to decide.
 - The view runs six database queries in its own `@php` block (templates, the library, the official profile). Moving them into a class the route calls would make them testable on their own; that changes more than a split, so it is left.
 - The "Try it" section was indented four spaces deeper than its neighbours in the original; its include keeps that indentation.
 
