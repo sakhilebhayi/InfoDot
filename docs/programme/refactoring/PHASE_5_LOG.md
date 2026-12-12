@@ -163,3 +163,41 @@ The 47 Medium-risk models, mails, policies, service providers, listeners, the no
 - Pint: clean.
 
 **Medium "Not reviewed" after 5e:** 58 files, down from 105.
+
+## 5f: the remaining services and small classes
+
+The last 58 Medium-risk files: services across processes, knowledge, booking, seminars, trust, enquiries, onboarding, operations and privacy, plus Livewire components and support classes. All were read. One component had no description and now has one; three long methods were split. **Every Medium-risk file has now been read.**
+
+**New tests** (178, by two agents from a brief, run against the unchanged code and committed on their own):
+- Six files below 76% coverage: `UpdateProfileInformationForm` (7), `PlatformCategories` (7), `Money` (5), `OnboardingEvents` (7), `ProfilePhoto` (13) and `SupportMailer` (19).
+- Two more below 76%: `ProcessFormStarts` (24) and `MentionService` (22).
+- The three files to be split, every branch: `StepNotices` (25), `OpsCheck` (22, every check and its wording) and `EntitlementOutbox` (27, every answer a platform can give and what is stored).
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `Platforms/EntitlementOutbox` | `flush()` uses `claim()`, `send()` and `settle()`, as the points outbox does since 5c | 14 → 9 | 71 → 44 |
+| `Processes/StepNotices` | `flush()` uses `claim()`, `stillWanted()`, `send()` and `settle()` | 18 → 10 | 79 → 53 |
+| `Ops/OpsCheck` | `run()` is six named groups of checks, merged in the same order: outboxes, overdue queues, sign-in setup, commercial records, queued jobs, host | 16 → 5 | 74 → 31 |
+
+Also a class description on `Livewire/Associates`.
+
+**No change:** the other 54 are described, readable and covered. Several long ones (`Booking/Availability`, `Knowledge/ModerationService`, `Enquiries/EnquiryService`, `Trust/BusinessTrustService`) are long because they do many things, each in a short method.
+
+**Found, not fixed:**
+- `ops:check` prints three long check names with the count joined on (`ok      paid_entitlement_without_confirmation0`).
+- `ProcessFormStarts`: the form list offers ids taken from each form's uuid, but linking refuses any id that is not digits, so if Dot.Forms ever sends real uuids no form can be linked. A missing Dot.Forms address says "Choose it again from the list", which is misleading.
+- Process reminders to Dot.Notify are sent even when the secret is empty (signed with an empty key); a step due today gets neither a "due soon" nor an "overdue" reminder; 409 and 425 are refused for good here but retried by the entitlement outbox.
+- `MentionService`: an unknown mention type throws part-way through, after earlier mentions in the same item were stored and told; the hourly limit counts calls that store nothing; a business mention tells the owner and at most four administrators.
+- `SupportMailer`: when both emails fail only one reason is kept; an enquiry with no mailbox ("unrouted") is never picked up again by the retry command if a mailbox is set later.
+- `Money`: an empty currency gives " 1.00" with a leading space, and currency codes are matched with exact capitals.
+- `PlatformCategories::primary()` returns nothing for a collection.
+- The entitlement outbox's slow retry for a refused signature becomes six hours from the sixth attempt, and a missing secret is never logged.
+
+**Checks:**
+- full suite: 5,402 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Not reviewed" after 5f:** 0, down from 58. All 314 Medium-risk files have been read.
