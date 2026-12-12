@@ -1203,7 +1203,7 @@ routes/channels.php,Routes,,24,,,,,,,Low,,Not reviewed,,,
 routes/console.php,Routes,,19,,,,,,,Low,,Not reviewed,,,
 routes/jetstream.php,Routes,,46,,,,,,yes,Low,,Not reviewed,,,
 routes/oauth.php,Routes,,50,,,,,,yes,Low,,Not reviewed,,,
-routes/web.php,Routes,,768,,,,,,,Medium,768 lines,Improvement identified,,,
+routes/web.php,Routes,"The web routes: loads the public pages, the signed-in group and the outside pages from routes/web/, in order.",26,,,,,,,Medium,768 lines,Complete,"split into seven topic files under routes/web/ (public, account, business, knowledge, points-moderation, earn, pages); route table identical",docs/programme/refactoring/tools/route_table.php (before and after identical); full suite,"Route table compared line by line: 556 routes, same order, names, actions, middleware and patterns"
 app/Services/Platforms/InfoDotFeature.php,Service,Shared reader for an InfoDot feature row in the feature-control system,,,,,,,,Low,,Tests passed,New in Phase 2a,"Booking, Gigs, Journey, Workspace tests",Same output; tests pass
 app/Support/DeliverableMail.php,Support class,Whether mail sent now would really be delivered,,,,,,,,Low,,Tests passed,New in Phase 2a,tests/Feature/Points,Same output; tests pass
 resources/views/business/processes/_step-editor-script.blade.php,Blade view,"Step list add, move, remove and renumber script",,,,,,,,Low,,Tests passed,New in Phase 2a,tests/Feature/Processes,Same output; tests pass
