@@ -45,6 +45,12 @@ class SecurityNotice extends Mailable implements ShouldQueue
 
     public const OTHER_BROWSERS = 'other_browsers';
 
+    /** Every kind this mail can describe; any other is refused when the mail is made. */
+    public const KINDS = [
+        self::PASSWORD_CHANGED, self::TWO_FACTOR_ON, self::TWO_FACTOR_OFF, self::NEW_SIGN_IN, self::SUSPENDED, self::RESTORED,
+        self::PASSWORD_CHANGE_REFUSED, self::RECOVERY_CODES, self::OTHER_BROWSERS,
+    ];
+
     public int $tries = 3;
 
     /** An account deleted before the job runs means there is nobody to tell. */
@@ -56,7 +62,12 @@ class SecurityNotice extends Mailable implements ShouldQueue
         return [60, 300];
     }
 
-    public function __construct(public readonly string $kind, public readonly User $recipient, public readonly string $at, public readonly string $detail = '') {}
+    public function __construct(public readonly string $kind, public readonly User $recipient, public readonly string $at, public readonly string $detail = '')
+    {
+        if (! in_array($kind, self::KINDS, true)) {
+            throw new \InvalidArgumentException("Unknown security notice kind [{$kind}].");
+        }
+    }
 
     public function envelope(): Envelope
     {
@@ -69,7 +80,8 @@ class SecurityNotice extends Mailable implements ShouldQueue
             self::PASSWORD_CHANGE_REFUSED => 'Someone tried to change your '.config('app.name').' password',
             self::RECOVERY_CODES => 'New two-factor recovery codes were made for your '.config('app.name').' account',
             self::OTHER_BROWSERS => 'Your other browsers were signed out of '.config('app.name'),
-            default => 'Two-factor sign-in was turned off for your '.config('app.name').' account',
+            self::TWO_FACTOR_OFF => 'Two-factor sign-in was turned off for your '.config('app.name').' account',
+            default => throw new \UnexpectedValueException("Unknown security notice kind [{$this->kind}]."),
         });
     }
 
@@ -93,7 +105,8 @@ class SecurityNotice extends Mailable implements ShouldQueue
                 self::PASSWORD_CHANGE_REFUSED => 'Someone signed in as you tried to change your password but did not know the current one',
                 self::RECOVERY_CODES => 'New two-factor recovery codes were made for your account, and the old ones stopped working',
                 self::OTHER_BROWSERS => 'Your account was signed out of every other browser',
-                default => 'Two-factor sign-in was turned off for your account',
+                self::TWO_FACTOR_OFF => 'Two-factor sign-in was turned off for your account',
+                default => throw new \UnexpectedValueException("Unknown security notice kind [{$this->kind}]."),
             },
             'kind' => $this->kind,
             'reason' => in_array($this->kind, [self::SUSPENDED, self::RESTORED], true) ? MailText::safe($this->detail, '', 400) : '',

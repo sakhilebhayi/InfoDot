@@ -238,14 +238,15 @@ class InviteTeamMemberPinTest extends TestCase
         $this->assertSame(0, TeamInvitation::count());
     }
 
-    public function test_the_already_in_the_company_check_is_case_sensitive(): void
+    /** Defect fix: a member's address written with different capitals is still "already in the company". */
+    public function test_the_already_in_the_company_check_ignores_capitals(): void
     {
         $member = User::factory()->create(['email' => 'case@infodot.co.za']);
         $this->company->users()->attach($member, ['role' => 'member']);
 
-        $this->action()->invite($this->owner, $this->company, 'CASE@infodot.co.za', 'member');
-
-        $this->assertSame(1, TeamInvitation::where('email', 'CASE@infodot.co.za')->count());
+        $this->assertSame(['email' => ['This person is already in the company.']], $this->inviteRefusal('CASE@infodot.co.za')->errors());
+        $this->assertSame(['email' => ['This person is already in the company.']], $this->inviteRefusal(strtoupper($this->owner->email))->errors());
+        $this->assertSame(0, TeamInvitation::count());
     }
 
     public function test_a_full_company_refuses_and_records_the_block(): void
