@@ -758,417 +758,417 @@ app/Console/Commands/UxFriction.php,Console command,"Prints where people struggl
 app/Console/Commands/SyncProcessWork.php,Console command,"Knowledge to execution Phase 3: sends process steps still waiting to reach their Dot platform, then asks each platform",41,1,3,18,4,100,,Low,,Reviewed - no change required,"none: described, readable, covered",,Existing tests
 app/Console/Commands/Concerns/ChangesPlatformAdministrator.php,Console command,"The one piece of work behind the three platform administrator commands (R-50): find the account, change the role, say what happened. */",45,1,9,32,3,100,,Low,,Reviewed - no change required,"none: described, readable, covered",,Existing tests
 app/Console/Kernel.php,Console kernel,,116,2,5,85,5,100,,Low,longest method 85 lines; no description,Improvement identified,,,
-resources/views/about.blade.php,Blade view,,76,,,,,,,Low,,Not reviewed,,,
+resources/views/about.blade.php,Blade view,,76,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/admin/growth.blade.php,Blade view,,336,,,,,,,Medium,336 lines,Tests passed,"2j: split into 8 partials in resources/views/admin/growth/, each section moved verbatim and @included; 336 to 44 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
-resources/views/admin/platforms/_approval.blade.php,Blade view,,38,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_branding-preview.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_bundle-fields.blade.php,Blade view,,28,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_flash.blade.php,Blade view,,2,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_price-fields.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_reason.blade.php,Blade view,,5,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_status.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_tabs.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/_trail.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/audit.blade.php,Blade view,,23,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/branding-edit.blade.php,Blade view,,90,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/branding.blade.php,Blade view,,38,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/bundle.blade.php,Blade view,,46,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/bundles.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/commercial.blade.php,Blade view,,121,,,,,,yes,Low,,Not reviewed,,,
-resources/views/admin/platforms/companies.blade.php,Blade view,,55,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/company.blade.php,Blade view,,197,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/connections.blade.php,Blade view,,153,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/index.blade.php,Blade view,,60,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/infrastructure.blade.php,Blade view,,98,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/outbox.blade.php,Blade view,,59,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/payments.blade.php,Blade view,,54,,,,,,yes,Low,,Not reviewed,,,
-resources/views/admin/platforms/plan.blade.php,Blade view,,69,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/platforms/platform.blade.php,Blade view,,193,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/support/index.blade.php,Blade view,,54,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/support/show.blade.php,Blade view,,87,,,,,,,Low,,Not reviewed,,,
-resources/views/analytics/dashboard.blade.php,Blade view,,229,,,,,,,Low,,Not reviewed,,,
-resources/views/api/api-token-manager.blade.php,Blade view,,166,,,,,,,Low,,Not reviewed,,,
-resources/views/api/index.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/attachments/_haspills.blade.php,Blade view,,10,,,,,,,Low,,Not reviewed,,,
-resources/views/attachments/_list.blade.php,Blade view,,81,,,,,,,Low,,Not reviewed,,,
-resources/views/attachments/_meta.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/attachments/_uploader.blade.php,Blade view,,85,,,,,,,Low,,Not reviewed,,,
-resources/views/auth/confirm-password.blade.php,Blade view,,18,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/end-session.blade.php,Blade view,,22,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/forgot-password.blade.php,Blade view,,27,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/login.blade.php,Blade view,,45,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/oauth/authorize.blade.php,Blade view,,38,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/register.blade.php,Blade view,,57,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/reset-password.blade.php,Blade view,,31,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/two-factor-challenge.blade.php,Blade view,,54,,,,,,yes,Low,,Not reviewed,,,
-resources/views/auth/verify-email.blade.php,Blade view,,25,,,,,,yes,Low,,Not reviewed,,,
-resources/views/business-tools.blade.php,Blade view,,266,,,,,,,Low,,Not reviewed,,,
-resources/views/business/_activity-list.blade.php,Blade view,,18,,,,,,,Low,,Not reviewed,,,
-resources/views/business/_location-fields.blade.php,Blade view,,10,,,,,,,Low,,Not reviewed,,,
-resources/views/business/_offering-fields.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
-resources/views/business/_project-fields.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/business/_share.blade.php,Blade view,,2,,,,,,,Low,,Not reviewed,,,
-resources/views/business/activity.blade.php,Blade view,,37,,,,,,,Low,,Not reviewed,,,
-resources/views/business/appointments/_head.blade.php,Blade view,,45,,,,,,,Low,,Not reviewed,,,
-resources/views/business/appointments/_status.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/business/appointments/calendar.blade.php,Blade view,,87,,,,,,,Low,,Not reviewed,,,
-resources/views/business/appointments/list.blade.php,Blade view,,54,,,,,,,Low,,Not reviewed,,,
-resources/views/business/appointments/reports.blade.php,Blade view,,104,,,,,,,Low,,Not reviewed,,,
-resources/views/business/appointments/show.blade.php,Blade view,,190,,,,,,,Low,,Not reviewed,,,
-resources/views/business/book/_facts.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/business/book/confirm.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
+resources/views/admin/platforms/_approval.blade.php,Blade view,,38,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_branding-preview.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_bundle-fields.blade.php,Blade view,,28,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_flash.blade.php,Blade view,,2,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_price-fields.blade.php,Blade view,,20,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_reason.blade.php,Blade view,,5,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_status.blade.php,Blade view,,13,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_tabs.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/_trail.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/audit.blade.php,Blade view,,23,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/branding-edit.blade.php,Blade view,,90,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/branding.blade.php,Blade view,,38,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/bundle.blade.php,Blade view,,46,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/bundles.blade.php,Blade view,,52,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/commercial.blade.php,Blade view,,121,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/companies.blade.php,Blade view,,55,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/company.blade.php,Blade view,,197,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/connections.blade.php,Blade view,,153,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/index.blade.php,Blade view,,60,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/infrastructure.blade.php,Blade view,,98,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/outbox.blade.php,Blade view,,59,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/payments.blade.php,Blade view,,54,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/plan.blade.php,Blade view,,69,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/platforms/platform.blade.php,Blade view,,193,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/support/index.blade.php,Blade view,,54,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/admin/support/show.blade.php,Blade view,,87,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/analytics/dashboard.blade.php,Blade view,,229,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/api/api-token-manager.blade.php,Blade view,,166,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/api/index.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,"none: not used: the Jetstream API feature is off (reported, not removed)",,Existing tests
+resources/views/attachments/_haspills.blade.php,Blade view,,10,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/attachments/_list.blade.php,Blade view,,81,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/attachments/_meta.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/attachments/_uploader.blade.php,Blade view,,85,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/confirm-password.blade.php,Blade view,,18,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/end-session.blade.php,Blade view,,22,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/forgot-password.blade.php,Blade view,,27,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/login.blade.php,Blade view,,45,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/oauth/authorize.blade.php,Blade view,,38,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/register.blade.php,Blade view,,57,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/reset-password.blade.php,Blade view,,31,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/two-factor-challenge.blade.php,Blade view,,54,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/auth/verify-email.blade.php,Blade view,,25,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business-tools.blade.php,Blade view,,266,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/_activity-list.blade.php,Blade view,,18,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/_location-fields.blade.php,Blade view,,10,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/_offering-fields.blade.php,Blade view,,13,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/_project-fields.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/_share.blade.php,Blade view,,2,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/activity.blade.php,Blade view,,37,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/appointments/_head.blade.php,Blade view,,45,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/appointments/_status.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/appointments/calendar.blade.php,Blade view,,87,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/appointments/list.blade.php,Blade view,,54,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/appointments/reports.blade.php,Blade view,,104,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/appointments/show.blade.php,Blade view,,190,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/book/_facts.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/book/confirm.blade.php,Blade view,,63,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/business/book/show.blade.php,Blade view,,158,,,,,,,Low,10 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/business/booking-settings.blade.php,Blade view,,72,,,,,,,Low,,Not reviewed,,,
-resources/views/business/booking/_nav.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/business/booking/closures.blade.php,Blade view,,127,,,,,,,Low,,Not reviewed,,,
-resources/views/business/booking/hours.blade.php,Blade view,,95,,,,,,,Low,,Not reviewed,,,
-resources/views/business/booking/providers.blade.php,Blade view,,90,,,,,,,Low,,Not reviewed,,,
-resources/views/business/booking/type-form.blade.php,Blade view,,148,,,,,,,Low,,Not reviewed,,,
-resources/views/business/booking/types.blade.php,Blade view,,64,,,,,,,Low,,Not reviewed,,,
+resources/views/business/booking-settings.blade.php,Blade view,,72,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/booking/_nav.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/booking/closures.blade.php,Blade view,,127,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/booking/hours.blade.php,Blade view,,95,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/booking/providers.blade.php,Blade view,,90,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/booking/type-form.blade.php,Blade view,,148,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/booking/types.blade.php,Blade view,,64,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/business/edit.blade.php,Blade view,,472,,,,,,,Medium,472 lines,Tests passed,"2j: split into 12 partials in resources/views/business/edit/, each section moved verbatim and @included; 472 to 97 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
-resources/views/business/insights.blade.php,Blade view,,103,,,,,,,Low,,Not reviewed,,,
-resources/views/business/journey/progress.blade.php,Blade view,,91,,,,,,,Low,,Not reviewed,,,
-resources/views/business/journey/setup.blade.php,Blade view,,126,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_about.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_flash.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_ledger.blade.php,Blade view,,25,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_measures-platforms.blade.php,Blade view,,43,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_section-field.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_step-row.blade.php,Blade view,,93,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/_tabs.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
+resources/views/business/insights.blade.php,Blade view,,103,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/journey/progress.blade.php,Blade view,,91,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/journey/setup.blade.php,Blade view,,126,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_about.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_flash.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_ledger.blade.php,Blade view,,25,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_measures-platforms.blade.php,Blade view,,43,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_section-field.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_step-row.blade.php,Blade view,,93,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/_tabs.blade.php,Blade view,,9,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/business/processes/edit.blade.php,Blade view,,185,,,,,,,Low,,Tests passed,Step list script moved to _step-editor-script partial,tests/Feature/Processes,Rendered form compared before and after: identical
-resources/views/business/processes/index.blade.php,Blade view,,105,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/mine.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
+resources/views/business/processes/index.blade.php,Blade view,,105,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/mine.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/business/processes/review-template.blade.php,Blade view,,150,,,,,,,Low,,Tests passed,Step list script moved to _step-editor-script partial,tests/Feature/Processes,Rendered form compared before and after: identical
-resources/views/business/processes/review.blade.php,Blade view,,43,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/run.blade.php,Blade view,,159,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/show.blade.php,Blade view,,290,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/template.blade.php,Blade view,,86,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/templates.blade.php,Blade view,,73,,,,,,,Low,,Not reviewed,,,
-resources/views/business/processes/version.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
+resources/views/business/processes/review.blade.php,Blade view,,43,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/run.blade.php,Blade view,,159,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/show.blade.php,Blade view,,290,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/template.blade.php,Blade view,,86,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/templates.blade.php,Blade view,,73,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/business/processes/version.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/business/show.blade.php,Blade view,,461,,,,,,,Medium,461 lines,Tests passed,"2j: split into 15 partials in resources/views/business/show/, each section moved verbatim and @included; 461 to 160 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
 resources/views/business/verification.blade.php,Blade view,,333,,,,,,yes,Medium,333 lines,Tests passed,"2j: split into 8 partials in resources/views/business/verification/, each section moved verbatim and @included; 333 to 74 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
-resources/views/businesses/_card.blade.php,Blade view,,40,,,,,,,Low,,Not reviewed,,,
-resources/views/businesses/featured-rules.blade.php,Blade view,,35,,,,,,,Low,,Not reviewed,,,
-resources/views/businesses/index.blade.php,Blade view,,226,,,,,,,Low,,Not reviewed,,,
-resources/views/collections/index.blade.php,Blade view,,24,,,,,,,Low,,Not reviewed,,,
-resources/views/collections/show.blade.php,Blade view,,48,,,,,,,Low,,Not reviewed,,,
-resources/views/complains.blade.php,Blade view,,16,,,,,,,Low,,Not reviewed,,,
-resources/views/components/auth/brand-panel.blade.php,Blade view,,26,,,,,,yes,Low,,Not reviewed,,,
-resources/views/components/auth/heading.blade.php,Blade view,,7,,,,,,yes,Low,,Not reviewed,,,
-resources/views/components/auth/infodot-panel.blade.php,Blade view,,58,,,,,,yes,Low,,Not reviewed,,,
-resources/views/components/auth/powered-by.blade.php,Blade view,,11,,,,,,yes,Low,,Not reviewed,,,
-resources/views/components/auth/strength.blade.php,Blade view,,9,,,,,,yes,Low,,Not reviewed,,,
-resources/views/components/auth/submit.blade.php,Blade view,,7,,,,,,yes,Low,,Not reviewed,,,
-resources/views/components/booking-zone.blade.php,Blade view,,6,,,,,,,Low,,Not reviewed,,,
-resources/views/components/business-badge.blade.php,Blade view,,26,,,,,,,Low,,Not reviewed,,,
-resources/views/components/demo-mark.blade.php,Blade view,,8,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/account-menu.blade.php,Blade view,,105,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/bell.blade.php,Blade view,,51,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/drawer.blade.php,Blade view,,87,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/filter-search.blade.php,Blade view,,25,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/guest.blade.php,Blade view,,26,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/header.blade.php,Blade view,,133,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/menu-item.blade.php,Blade view,,42,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/nav-menu.blade.php,Blade view,,44,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/search-head.blade.php,Blade view,,4,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/search-row.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/search.blade.php,Blade view,,104,,,,,,,Low,,Not reviewed,,,
-resources/views/components/dot/switcher.blade.php,Blade view,,156,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/checkbox.blade.php,Blade view,,8,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/combobox.blade.php,Blade view,,61,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/date.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/field.blade.php,Blade view,,21,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/file.blade.php,Blade view,,29,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/input.blade.php,Blade view,,6,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/password.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/radio-group.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/select.blade.php,Blade view,,17,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/switch.blade.php,Blade view,,8,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/textarea.blade.php,Blade view,,5,,,,,,,Low,,Not reviewed,,,
-resources/views/components/form/time.blade.php,Blade view,,17,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/arrow.blade.php,Blade view,,2,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/avatar.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/brand.blade.php,Blade view,,8,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/figure.blade.php,Blade view,,2,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/person.blade.php,Blade view,,3,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/skeleton.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/toasts.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/components/ix/top-public.blade.php,Blade view,,37,,,,,,,Low,,Not reviewed,,,
-resources/views/components/journey/desk.blade.php,Blade view,,124,,,,,,,Low,,Not reviewed,,,
-resources/views/components/journey/panel.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
-resources/views/components/legal-page.blade.php,Blade view,,27,,,,,,,Low,,Not reviewed,,,
-resources/views/components/mention-box.blade.php,Blade view,,39,,,,,,,Low,,Not reviewed,,,
-resources/views/components/password-input.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/components/progress/bar.blade.php,Blade view,,25,,,,,,,Low,,Not reviewed,,,
-resources/views/components/progress/ring.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
-resources/views/components/progress/steps.blade.php,Blade view,,31,,,,,,,Low,,Not reviewed,,,
-resources/views/components/public-layout.blade.php,Blade view,,67,,,,,,,Low,,Not reviewed,,,
-resources/views/contact-thanks.blade.php,Blade view,,85,,,,,,,Low,,Not reviewed,,,
-resources/views/contact.blade.php,Blade view,,134,,,,,,,Low,,Not reviewed,,,
-resources/views/content/_author-actions.blade.php,Blade view,,62,,,,,,yes,Low,,Not reviewed,,,
-resources/views/content/edit.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/cookies.blade.php,Blade view,,3,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/challenge.blade.php,Blade view,,158,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/finder.blade.php,Blade view,,49,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/index.blade.php,Blade view,,108,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/kit.blade.php,Blade view,,60,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/model.blade.php,Blade view,,64,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/models-review.blade.php,Blade view,,16,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/models.blade.php,Blade view,,86,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/pack.blade.php,Blade view,,244,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/packs.blade.php,Blade view,,70,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/partials/pack-card.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/partners.blade.php,Blade view,,194,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/results.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/review-pack.blade.php,Blade view,,42,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/review.blade.php,Blade view,,49,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/sell.blade.php,Blade view,,92,,,,,,,Low,,Not reviewed,,,
-resources/views/earn/share.blade.php,Blade view,,80,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/account-closed.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/booking-activity.blade.php,Blade view,,60,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/enquiry-activity.blade.php,Blade view,,21,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/journey.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/licence-notice.blade.php,Blade view,,15,,,,,,yes,Low,,Not reviewed,,,
-resources/views/emails/membership-changed.blade.php,Blade view,,37,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/notice-digest.blade.php,Blade view,,22,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/notice.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/ops-alert.blade.php,Blade view,,30,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/points-digest.blade.php,Blade view,,25,,,,,,yes,Low,,Not reviewed,,,
-resources/views/emails/points-expiry.blade.php,Blade view,,11,,,,,,yes,Low,,Not reviewed,,,
-resources/views/emails/security-notice.blade.php,Blade view,,39,,,,,,yes,Low,,Not reviewed,,,
-resources/views/emails/support/assigned.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/support/confirmation.blade.php,Blade view,,35,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/support/person-replied.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/support/received.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/support/replied.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/support/status.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/team-invitation.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/emails/verification-code.blade.php,Blade view,,7,,,,,,yes,Low,,Not reviewed,,,
-resources/views/emails/welcome.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/403.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/404.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/413.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/419.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/429.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/500.blade.php,Blade view,,21,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/503.blade.php,Blade view,,8,,,,,,,Low,,Not reviewed,,,
-resources/views/errors/_ecosystem-layout.blade.php,Blade view,,103,,,,,,,Low,,Not reviewed,,,
-resources/views/faqs.blade.php,Blade view,,65,,,,,,,Low,,Not reviewed,,,
-resources/views/features.blade.php,Blade view,,91,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/_dispute-form.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/_status.blade.php,Blade view,,2,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/_track.blade.php,Blade view,,28,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/create.blade.php,Blade view,,53,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/earner.blade.php,Blade view,,42,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/index.blade.php,Blade view,,89,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/mine.blade.php,Blade view,,70,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/moderation.blade.php,Blade view,,59,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/payout.blade.php,Blade view,,45,,,,,,,Low,,Not reviewed,,,
-resources/views/gigs/show.blade.php,Blade view,,198,,,,,,,Low,,Not reviewed,,,
-resources/views/help/index.blade.php,Blade view,,44,,,,,,,Low,,Not reviewed,,,
-resources/views/help/show.blade.php,Blade view,,27,,,,,,,Low,,Not reviewed,,,
-resources/views/home.blade.php,Blade view,,178,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/_appointment.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/_row.blade.php,Blade view,,22,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/_thread.blade.php,Blade view,,59,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/business-index.blade.php,Blade view,,99,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/business-show.blade.php,Blade view,,131,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/create.blade.php,Blade view,,41,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/index.blade.php,Blade view,,60,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/request-appointment.blade.php,Blade view,,51,,,,,,,Low,,Not reviewed,,,
-resources/views/inbox/show.blade.php,Blade view,,41,,,,,,,Low,,Not reviewed,,,
-resources/views/journey/customers.blade.php,Blade view,,26,,,,,,,Low,,Not reviewed,,,
-resources/views/journey/discovery.blade.php,Blade view,,46,,,,,,,Low,,Not reviewed,,,
-resources/views/journey/growth.blade.php,Blade view,,49,,,,,,,Low,,Not reviewed,,,
-resources/views/journey/knowledge.blade.php,Blade view,,44,,,,,,,Low,,Not reviewed,,,
-resources/views/knowledge/preview.blade.php,Blade view,,62,,,,,,,Low,,Not reviewed,,,
-resources/views/launch.blade.php,Blade view,,34,,,,,,,Low,,Not reviewed,,,
-resources/views/layouts/app-footer.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/layouts/app.blade.php,Blade view,,92,,,,,,,Low,,Not reviewed,,,
-resources/views/layouts/guest-top.blade.php,Blade view,,4,,,,,,,Low,,Not reviewed,,,
-resources/views/layouts/guest.blade.php,Blade view,,66,,,,,,,Low,,Not reviewed,,,
-resources/views/library/index.blade.php,Blade view,,62,,,,,,,Low,,Not reviewed,,,
-resources/views/licences/_why.blade.php,Blade view,,21,,,,,,yes,Low,,Not reviewed,,,
-resources/views/licences/buy.blade.php,Blade view,,72,,,,,,yes,Low,,Not reviewed,,,
-resources/views/licences/confirm.blade.php,Blade view,,22,,,,,,yes,Low,,Not reviewed,,,
-resources/views/licences/returned.blade.php,Blade view,,42,,,,,,yes,Low,,Not reviewed,,,
-resources/views/livewire/answers.blade.php,Blade view,,127,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/associates.blade.php,Blade view,,6,,,,,,yes,Low,,Not reviewed,,,
-resources/views/livewire/comment.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/comments.blade.php,Blade view,,41,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/dot-switcher.blade.php,Blade view,,64,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/ecosystem-widget.blade.php,Blade view,,180,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/hidden-notice.blade.php,Blade view,,43,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/moderation/_tabs.blade.php,Blade view,,18,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/moderation/library.blade.php,Blade view,,178,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/moderation/queue.blade.php,Blade view,,212,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/moderation/topics.blade.php,Blade view,,106,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/platform-link.blade.php,Blade view,,22,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/report-content.blade.php,Blade view,,26,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/search.blade.php,Blade view,,96,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/solution-confirmations.blade.php,Blade view,,83,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/solution-improvements.blade.php,Blade view,,157,,,,,,,Low,,Not reviewed,,,
-resources/views/livewire/verify-solution.blade.php,Blade view,,21,,,,,,,Low,,Not reviewed,,,
-resources/views/moderation/_trust-open.blade.php,Blade view,,15,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/account.blade.php,Blade view,,110,,,,,,,Low,,Not reviewed,,,
-resources/views/moderation/accounts.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
-resources/views/moderation/friction.blade.php,Blade view,,72,,,,,,,Low,,Not reviewed,,,
-resources/views/moderation/identity-conflict.blade.php,Blade view,,109,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/identity.blade.php,Blade view,,57,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/trust-appeal.blade.php,Blade view,,59,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/trust-investigation.blade.php,Blade view,,77,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/trust-report.blade.php,Blade view,,80,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/trust.blade.php,Blade view,,130,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/verification.blade.php,Blade view,,176,,,,,,yes,Low,,Not reviewed,,,
-resources/views/moderation/verifications.blade.php,Blade view,,41,,,,,,yes,Low,,Not reviewed,,,
-resources/views/my-bookings/_status.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
-resources/views/my-bookings/index.blade.php,Blade view,,48,,,,,,,Low,,Not reviewed,,,
-resources/views/my-bookings/show.blade.php,Blade view,,82,,,,,,,Low,,Not reviewed,,,
-resources/views/navigation-menu.blade.php,Blade view,,96,,,,,,,Low,,Not reviewed,,,
-resources/views/notices/index.blade.php,Blade view,,102,,,,,,,Low,,Not reviewed,,,
-resources/views/notices/journey-unsubscribe.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/notices/preferences.blade.php,Blade view,,59,,,,,,,Low,,Not reviewed,,,
-resources/views/notices/unsubscribe.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/office/_card.blade.php,Blade view,,47,,,,,,,Low,,Not reviewed,,,
-resources/views/office/_feed-line.blade.php,Blade view,,5,,,,,,,Low,,Not reviewed,,,
-resources/views/office/_front.blade.php,Blade view,,45,,,,,,,Low,,Not reviewed,,,
-resources/views/office/_logo.blade.php,Blade view,,6,,,,,,,Low,,Not reviewed,,,
-resources/views/office/_tray.blade.php,Blade view,,32,,,,,,,Low,,Not reviewed,,,
-resources/views/office/_when.blade.php,Blade view,,6,,,,,,,Low,,Not reviewed,,,
-resources/views/onboarding/_objectives.blade.php,Blade view,,10,,,,,,,Low,,Not reviewed,,,
-resources/views/onboarding/business.blade.php,Blade view,,174,,,,,,,Low,,Not reviewed,,,
-resources/views/onboarding/duplicate.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/onboarding/recommendations.blade.php,Blade view,,69,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/acting-company.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/aim.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/capture-hint.blade.php,Blade view,,6,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/cookie-banner.blade.php,Blade view,,18,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/cookie-choice.blade.php,Blade view,,23,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/country-select.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/head-dot-ui.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/head-fonts.blade.php,Blade view,,10,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/head-icons.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/home-hero-panel.blade.php,Blade view,,32,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/home-hero.blade.php,Blade view,,107,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/mention-chips.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/pager.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/search-results.blade.php,Blade view,,127,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/share.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/partials/similar-panel.blade.php,Blade view,,25,,,,,,,Low,,Not reviewed,,,
-resources/views/people.blade.php,Blade view,,71,,,,,,,Low,,Not reviewed,,,
-resources/views/platforms/access.blade.php,Blade view,,32,,,,,,,Low,,Not reviewed,,,
-resources/views/platforms/confirm.blade.php,Blade view,,43,,,,,,,Low,,Not reviewed,,,
-resources/views/platforms/connected.blade.php,Blade view,,67,,,,,,,Low,,Not reviewed,,,
-resources/views/platforms/show.blade.php,Blade view,,204,,,,,,,Low,,Not reviewed,,,
-resources/views/platforms/trial.blade.php,Blade view,,40,,,,,,,Low,,Not reviewed,,,
+resources/views/businesses/_card.blade.php,Blade view,,40,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/businesses/featured-rules.blade.php,Blade view,,35,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/businesses/index.blade.php,Blade view,,226,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/collections/index.blade.php,Blade view,,24,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/collections/show.blade.php,Blade view,,48,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/complains.blade.php,Blade view,,16,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/auth/brand-panel.blade.php,Blade view,,26,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/auth/heading.blade.php,Blade view,,7,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/auth/infodot-panel.blade.php,Blade view,,58,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/auth/powered-by.blade.php,Blade view,,11,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/auth/strength.blade.php,Blade view,,9,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/auth/submit.blade.php,Blade view,,7,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/booking-zone.blade.php,Blade view,,6,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/business-badge.blade.php,Blade view,,26,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/demo-mark.blade.php,Blade view,,8,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/account-menu.blade.php,Blade view,,105,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/bell.blade.php,Blade view,,51,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/drawer.blade.php,Blade view,,87,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/filter-search.blade.php,Blade view,,25,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/guest.blade.php,Blade view,,26,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/header.blade.php,Blade view,,133,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/menu-item.blade.php,Blade view,,42,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/nav-menu.blade.php,Blade view,,44,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/search-head.blade.php,Blade view,,4,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/search-row.blade.php,Blade view,,20,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/search.blade.php,Blade view,,104,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/dot/switcher.blade.php,Blade view,,156,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/checkbox.blade.php,Blade view,,8,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/combobox.blade.php,Blade view,,61,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/date.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/field.blade.php,Blade view,,21,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/file.blade.php,Blade view,,29,,,,,,,Low,,Reviewed - no change required,"none: not used by any page (reported, not removed)",,Existing tests
+resources/views/components/form/input.blade.php,Blade view,,6,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/password.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,"none: not used by any page (reported, not removed)",,Existing tests
+resources/views/components/form/radio-group.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/select.blade.php,Blade view,,17,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/switch.blade.php,Blade view,,8,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/textarea.blade.php,Blade view,,5,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/form/time.blade.php,Blade view,,17,,,,,,,Low,,Reviewed - no change required,"none: not used by any page (reported, not removed)",,Existing tests
+resources/views/components/ix/arrow.blade.php,Blade view,,2,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/ix/avatar.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/ix/brand.blade.php,Blade view,,8,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/ix/figure.blade.php,Blade view,,2,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/ix/person.blade.php,Blade view,,3,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/ix/skeleton.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,"none: not used by any page (reported, not removed)",,Existing tests
+resources/views/components/ix/toasts.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/ix/top-public.blade.php,Blade view,,37,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/journey/desk.blade.php,Blade view,,124,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/journey/panel.blade.php,Blade view,,52,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/legal-page.blade.php,Blade view,,27,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/mention-box.blade.php,Blade view,,39,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/password-input.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/progress/bar.blade.php,Blade view,,25,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/components/progress/ring.blade.php,Blade view,,20,,,,,,,Low,,Reviewed - no change required,"none: not used by any page (reported, not removed)",,Existing tests
+resources/views/components/progress/steps.blade.php,Blade view,,31,,,,,,,Low,,Reviewed - no change required,"none: not used by any page (reported, not removed)",,Existing tests
+resources/views/components/public-layout.blade.php,Blade view,,67,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/contact-thanks.blade.php,Blade view,,85,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/contact.blade.php,Blade view,,134,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/content/_author-actions.blade.php,Blade view,,62,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/content/edit.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/cookies.blade.php,Blade view,,3,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/challenge.blade.php,Blade view,,158,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/finder.blade.php,Blade view,,49,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/index.blade.php,Blade view,,108,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/kit.blade.php,Blade view,,60,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/model.blade.php,Blade view,,64,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/models-review.blade.php,Blade view,,16,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/models.blade.php,Blade view,,86,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/pack.blade.php,Blade view,,244,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/packs.blade.php,Blade view,,70,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/partials/pack-card.blade.php,Blade view,,20,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/partners.blade.php,Blade view,,194,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/results.blade.php,Blade view,,63,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/review-pack.blade.php,Blade view,,42,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/review.blade.php,Blade view,,49,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/sell.blade.php,Blade view,,92,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/earn/share.blade.php,Blade view,,80,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/account-closed.blade.php,Blade view,,13,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/booking-activity.blade.php,Blade view,,60,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/enquiry-activity.blade.php,Blade view,,21,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/journey.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/licence-notice.blade.php,Blade view,,15,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/membership-changed.blade.php,Blade view,,37,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/notice-digest.blade.php,Blade view,,22,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/notice.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/ops-alert.blade.php,Blade view,,30,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/points-digest.blade.php,Blade view,,25,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/points-expiry.blade.php,Blade view,,11,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/security-notice.blade.php,Blade view,,39,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/support/assigned.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/support/confirmation.blade.php,Blade view,,35,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/support/person-replied.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/support/received.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/support/replied.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/support/status.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/team-invitation.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/verification-code.blade.php,Blade view,,7,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/emails/welcome.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/403.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/404.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/413.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/419.blade.php,Blade view,,9,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/429.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/500.blade.php,Blade view,,21,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/503.blade.php,Blade view,,8,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/errors/_ecosystem-layout.blade.php,Blade view,,103,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/faqs.blade.php,Blade view,,65,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/features.blade.php,Blade view,,91,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/_dispute-form.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/_status.blade.php,Blade view,,2,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/_track.blade.php,Blade view,,28,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/create.blade.php,Blade view,,53,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/earner.blade.php,Blade view,,42,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/index.blade.php,Blade view,,89,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/mine.blade.php,Blade view,,70,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/moderation.blade.php,Blade view,,59,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/payout.blade.php,Blade view,,45,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/gigs/show.blade.php,Blade view,,198,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/help/index.blade.php,Blade view,,44,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/help/show.blade.php,Blade view,,27,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/home.blade.php,Blade view,,178,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/_appointment.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/_row.blade.php,Blade view,,22,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/_thread.blade.php,Blade view,,59,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/business-index.blade.php,Blade view,,99,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/business-show.blade.php,Blade view,,131,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/create.blade.php,Blade view,,41,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/index.blade.php,Blade view,,60,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/request-appointment.blade.php,Blade view,,51,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/inbox/show.blade.php,Blade view,,41,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/journey/customers.blade.php,Blade view,,26,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/journey/discovery.blade.php,Blade view,,46,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/journey/growth.blade.php,Blade view,,49,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/journey/knowledge.blade.php,Blade view,,44,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/knowledge/preview.blade.php,Blade view,,62,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/launch.blade.php,Blade view,,34,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/layouts/app-footer.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/layouts/app.blade.php,Blade view,,92,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/layouts/guest-top.blade.php,Blade view,,4,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/layouts/guest.blade.php,Blade view,,66,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/library/index.blade.php,Blade view,,62,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/licences/_why.blade.php,Blade view,,21,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/licences/buy.blade.php,Blade view,,72,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/licences/confirm.blade.php,Blade view,,22,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/licences/returned.blade.php,Blade view,,42,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/answers.blade.php,Blade view,,127,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/associates.blade.php,Blade view,,6,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/comment.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/comments.blade.php,Blade view,,41,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/dot-switcher.blade.php,Blade view,,64,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/ecosystem-widget.blade.php,Blade view,,180,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/hidden-notice.blade.php,Blade view,,43,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/moderation/_tabs.blade.php,Blade view,,18,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/moderation/library.blade.php,Blade view,,178,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/moderation/queue.blade.php,Blade view,,212,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/moderation/topics.blade.php,Blade view,,106,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/platform-link.blade.php,Blade view,,22,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/report-content.blade.php,Blade view,,26,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/search.blade.php,Blade view,,96,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/solution-confirmations.blade.php,Blade view,,83,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/solution-improvements.blade.php,Blade view,,157,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/livewire/verify-solution.blade.php,Blade view,,21,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/_trust-open.blade.php,Blade view,,15,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/account.blade.php,Blade view,,110,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/accounts.blade.php,Blade view,,63,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/friction.blade.php,Blade view,,72,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/identity-conflict.blade.php,Blade view,,109,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/identity.blade.php,Blade view,,57,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/trust-appeal.blade.php,Blade view,,59,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/trust-investigation.blade.php,Blade view,,77,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/trust-report.blade.php,Blade view,,80,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/trust.blade.php,Blade view,,130,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/verification.blade.php,Blade view,,176,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/moderation/verifications.blade.php,Blade view,,41,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/my-bookings/_status.blade.php,Blade view,,13,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/my-bookings/index.blade.php,Blade view,,48,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/my-bookings/show.blade.php,Blade view,,82,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/navigation-menu.blade.php,Blade view,,96,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/notices/index.blade.php,Blade view,,102,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/notices/journey-unsubscribe.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/notices/preferences.blade.php,Blade view,,59,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/notices/unsubscribe.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/office/_card.blade.php,Blade view,,47,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/office/_feed-line.blade.php,Blade view,,5,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/office/_front.blade.php,Blade view,,45,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/office/_logo.blade.php,Blade view,,6,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/office/_tray.blade.php,Blade view,,32,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/office/_when.blade.php,Blade view,,6,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/onboarding/_objectives.blade.php,Blade view,,10,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/onboarding/business.blade.php,Blade view,,174,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/onboarding/duplicate.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/onboarding/recommendations.blade.php,Blade view,,69,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/acting-company.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/aim.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/capture-hint.blade.php,Blade view,,6,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/cookie-banner.blade.php,Blade view,,18,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/cookie-choice.blade.php,Blade view,,23,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/country-select.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/head-dot-ui.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/head-fonts.blade.php,Blade view,,10,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/head-icons.blade.php,Blade view,,9,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/home-hero-panel.blade.php,Blade view,,32,,,,,,,Low,,Reviewed - no change required,none: removed on main by a later homepage change,,Existing tests
+resources/views/partials/home-hero.blade.php,Blade view,,107,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/mention-chips.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/pager.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/search-results.blade.php,Blade view,,127,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/share.blade.php,Blade view,,19,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/partials/similar-panel.blade.php,Blade view,,25,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/people.blade.php,Blade view,,71,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/platforms/access.blade.php,Blade view,,32,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/platforms/confirm.blade.php,Blade view,,43,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/platforms/connected.blade.php,Blade view,,67,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/platforms/show.blade.php,Blade view,,204,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/platforms/trial.blade.php,Blade view,,40,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/points/index.blade.php,Blade view,,345,,,,,,yes,Medium,345 lines,Tests passed,"2j: split into 9 partials in resources/views/points/index/, each section moved verbatim and @included; 345 to 40 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
-resources/views/policy.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/profile/_achievements.blade.php,Blade view,,110,,,,,,,Low,,Not reviewed,,,
-resources/views/profile/_badges.blade.php,Blade view,,47,,,,,,,Low,,Not reviewed,,,
+resources/views/policy.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/profile/_achievements.blade.php,Blade view,,110,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/profile/_badges.blade.php,Blade view,,47,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/profile/delete-user-form.blade.php,Blade view,,73,,,,,,,Low,8 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/profile/edit.blade.php,Blade view,,35,,,,,,,Low,,Not reviewed,,,
-resources/views/profile/logout-other-browser-sessions-form.blade.php,Blade view,,85,,,,,,,Low,,Not reviewed,,,
+resources/views/profile/edit.blade.php,Blade view,,35,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/profile/logout-other-browser-sessions-form.blade.php,Blade view,,85,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/profile/show.blade.php,Blade view,,229,,,,,,,Low,18 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/profile/two-factor-authentication-form.blade.php,Blade view,,117,,,,,,yes,Low,10 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/profile/update-password-form.blade.php,Blade view,,39,,,,,,,Low,,Not reviewed,,,
-resources/views/profile/update-profile-information-form.blade.php,Blade view,,107,,,,,,,Low,,Not reviewed,,,
-resources/views/questions/index.blade.php,Blade view,,107,,,,,,,Low,,Not reviewed,,,
-resources/views/questions/seek.blade.php,Blade view,,80,,,,,,,Low,,Not reviewed,,,
-resources/views/questions/view.blade.php,Blade view,,82,,,,,,,Low,,Not reviewed,,,
-resources/views/referrals/show.blade.php,Blade view,,50,,,,,,,Low,,Not reviewed,,,
-resources/views/reputation/appeals.blade.php,Blade view,,28,,,,,,,Low,,Not reviewed,,,
-resources/views/reputation/off.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
-resources/views/reputation/rings.blade.php,Blade view,,47,,,,,,,Low,,Not reviewed,,,
-resources/views/reputation/show.blade.php,Blade view,,74,,,,,,,Low,,Not reviewed,,,
-resources/views/resources/unavailable.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/search_results.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
-resources/views/security.blade.php,Blade view,,1,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/_remove-form.blade.php,Blade view,,16,,,,,,yes,Low,,Not reviewed,,,
+resources/views/profile/update-password-form.blade.php,Blade view,,39,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/profile/update-profile-information-form.blade.php,Blade view,,107,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/questions/index.blade.php,Blade view,,107,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/questions/seek.blade.php,Blade view,,80,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/questions/view.blade.php,Blade view,,82,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/referrals/show.blade.php,Blade view,,50,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/reputation/appeals.blade.php,Blade view,,28,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/reputation/off.blade.php,Blade view,,15,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/reputation/rings.blade.php,Blade view,,47,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/reputation/show.blade.php,Blade view,,74,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/resources/unavailable.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/search_results.blade.php,Blade view,,9,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/security.blade.php,Blade view,,1,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/_remove-form.blade.php,Blade view,,16,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/seminars/form.blade.php,Blade view,,175,,,,,,yes,Low,8 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/seminars/index.blade.php,Blade view,,71,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/invoice.blade.php,Blade view,,38,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/invoices.blade.php,Blade view,,26,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/moderation-payments.blade.php,Blade view,,42,,,,,,yes,Low,,Not reviewed,,,
+resources/views/seminars/index.blade.php,Blade view,,71,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/invoice.blade.php,Blade view,,38,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/invoices.blade.php,Blade view,,26,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/moderation-payments.blade.php,Blade view,,42,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/seminars/moderation.blade.php,Blade view,,75,,,,,,yes,Low,11 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/seminars/p2p-room.blade.php,Blade view,,65,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/payouts.blade.php,Blade view,,119,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/receipt.blade.php,Blade view,,30,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/room.blade.php,Blade view,,35,,,,,,yes,Low,,Not reviewed,,,
+resources/views/seminars/p2p-room.blade.php,Blade view,,65,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/payouts.blade.php,Blade view,,119,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/receipt.blade.php,Blade view,,30,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/seminars/room.blade.php,Blade view,,35,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/seminars/show.blade.php,Blade view,,248,,,,,,yes,Low,15 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/solutions/create.blade.php,Blade view,,136,,,,,,,Low,22 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class. The 18px button icon rule needed a button-scoped utility.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/solutions/index.blade.php,Blade view,,105,,,,,,,Low,,Not reviewed,,,
-resources/views/solutions/view.blade.php,Blade view,,157,,,,,,,Low,,Not reviewed,,,
-resources/views/status.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
-resources/views/support/mine.blade.php,Blade view,,30,,,,,,,Low,,Not reviewed,,,
-resources/views/support/show.blade.php,Blade view,,50,,,,,,,Low,,Not reviewed,,,
+resources/views/solutions/index.blade.php,Blade view,,105,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/solutions/view.blade.php,Blade view,,157,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/status.blade.php,Blade view,,20,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/support/mine.blade.php,Blade view,,30,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/support/show.blade.php,Blade view,,50,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/teams/_seats.blade.php,Blade view,,173,,,,,,,Low,19 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/teams/create-team-form.blade.php,Blade view,,70,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/create.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/delete-team-form.blade.php,Blade view,,49,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/invitation-confirm.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/join.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/show.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
+resources/views/teams/create-team-form.blade.php,Blade view,,70,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/teams/create.blade.php,Blade view,,12,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/teams/delete-team-form.blade.php,Blade view,,49,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/teams/invitation-confirm.blade.php,Blade view,,13,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/teams/join.blade.php,Blade view,,36,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/teams/show.blade.php,Blade view,,52,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/teams/team-member-manager.blade.php,Blade view,,359,,,,,,,Medium,359 lines; 19 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class. 2j: split into 9 partials in resources/views/teams/team-member-manager/, each section moved verbatim and @included; 357 to 43 lines.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark. 2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css. 2j: 0 differences, light and dark, 1280 and 375 px."
-resources/views/teams/transfer-ownership-form.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/update-team-name-form.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
-resources/views/terms.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/_chips.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/_filter.blade.php,Blade view,,18,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/_picker.blade.php,Blade view,,29,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/_rail.blade.php,Blade view,,25,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/_search_filter.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/index.blade.php,Blade view,,57,,,,,,,Low,,Not reviewed,,,
+resources/views/teams/transfer-ownership-form.blade.php,Blade view,,52,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/teams/update-team-name-form.blade.php,Blade view,,63,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/terms.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/topics/_chips.blade.php,Blade view,,9,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/topics/_filter.blade.php,Blade view,,18,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/topics/_picker.blade.php,Blade view,,29,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/topics/_rail.blade.php,Blade view,,25,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/topics/_search_filter.blade.php,Blade view,,20,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/topics/index.blade.php,Blade view,,57,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/topics/show.blade.php,Blade view,,90,,,,,,,Low,9 inline styles,Tests passed,"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
-resources/views/trust/report.blade.php,Blade view,,34,,,,,,yes,Low,,Not reviewed,,,
-resources/views/trust/standing.blade.php,Blade view,,93,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/action-message.blade.php,Blade view,,11,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/action-section.blade.php,Blade view,,14,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/application-logo.blade.php,Blade view,,1,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/application-mark.blade.php,Blade view,,1,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/authentication-card-logo.blade.php,Blade view,,3,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/authentication-card.blade.php,Blade view,,6,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/banner.blade.php,Blade view,,29,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/button.blade.php,Blade view,,3,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/checkbox.blade.php,Blade view,,2,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/confirmation-modal.blade.php,Blade view,,21,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/confirms-password.blade.php,Blade view,,46,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/danger-button.blade.php,Blade view,,3,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/dialog-modal.blade.php,Blade view,,17,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/dropdown-link.blade.php,Blade view,,1,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/dropdown.blade.php,Blade view,,47,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/form-section.blade.php,Blade view,,26,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/input-error.blade.php,Blade view,,5,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/input.blade.php,Blade view,,3,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/label.blade.php,Blade view,,5,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/modal.blade.php,Blade view,,84,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/nav-link.blade.php,Blade view,,5,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/responsive-nav-link.blade.php,Blade view,,5,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/secondary-button.blade.php,Blade view,,3,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/section-border.blade.php,Blade view,,1,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/section-title.blade.php,Blade view,,11,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/switchable-team.blade.php,Blade view,,13,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/validation-errors.blade.php,Blade view,,12,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/components/welcome.blade.php,Blade view,,90,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/jetstream/mail/team-invitation.blade.php,Blade view,,15,,,,,,yes,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/button.blade.php,Blade view,,29,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/footer.blade.php,Blade view,,11,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/header.blade.php,Blade view,,8,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/layout.blade.php,Blade view,,71,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/message.blade.php,Blade view,,34,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/panel.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/subcopy.blade.php,Blade view,,7,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/html/table.blade.php,Blade view,,3,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/button.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/footer.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/header.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/layout.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/message.blade.php,Blade view,,29,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/panel.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/subcopy.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/vendor/mail/text/table.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
+resources/views/trust/report.blade.php,Blade view,,34,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/trust/standing.blade.php,Blade view,,93,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/action-message.blade.php,Blade view,,11,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/action-section.blade.php,Blade view,,14,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/application-logo.blade.php,Blade view,,1,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/application-mark.blade.php,Blade view,,1,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/authentication-card-logo.blade.php,Blade view,,3,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/authentication-card.blade.php,Blade view,,6,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/banner.blade.php,Blade view,,29,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/button.blade.php,Blade view,,3,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/checkbox.blade.php,Blade view,,2,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/confirmation-modal.blade.php,Blade view,,21,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/confirms-password.blade.php,Blade view,,46,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/danger-button.blade.php,Blade view,,3,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/dialog-modal.blade.php,Blade view,,17,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/dropdown-link.blade.php,Blade view,,1,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/dropdown.blade.php,Blade view,,47,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/form-section.blade.php,Blade view,,26,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/input-error.blade.php,Blade view,,5,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/input.blade.php,Blade view,,3,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/label.blade.php,Blade view,,5,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/modal.blade.php,Blade view,,84,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/nav-link.blade.php,Blade view,,5,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/responsive-nav-link.blade.php,Blade view,,5,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/secondary-button.blade.php,Blade view,,3,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/section-border.blade.php,Blade view,,1,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/section-title.blade.php,Blade view,,11,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/switchable-team.blade.php,Blade view,,13,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/validation-errors.blade.php,Blade view,,12,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/components/welcome.blade.php,Blade view,,90,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/jetstream/mail/team-invitation.blade.php,Blade view,,15,,,,,,yes,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/button.blade.php,Blade view,,29,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/footer.blade.php,Blade view,,11,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/header.blade.php,Blade view,,8,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/layout.blade.php,Blade view,,71,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/message.blade.php,Blade view,,34,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/panel.blade.php,Blade view,,14,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/subcopy.blade.php,Blade view,,7,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/html/table.blade.php,Blade view,,3,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/button.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/footer.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/header.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/layout.blade.php,Blade view,,9,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/message.blade.php,Blade view,,29,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/panel.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/subcopy.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
+resources/views/vendor/mail/text/table.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/welcome.blade.php,Blade view,"The homepage: the data it shows, then each section in order, included from resources/views/partials/home/.",81,,,,,,,Medium,477 lines; 16 inline styles,Complete,"seven sections moved to partials (how, day, try, who, steps, trust, close), comments kept as the outline; rendered page identical apart from leading indentation","tools/render_homepage.php (visitor and signed in, before and after); Support/HomepageSource (HomepageStoryTest, PublicDesignR57Test)","Rendered HTML compared: same 649 lines, differing only in leading indentation; no pre or textarea on the page"
-resources/views/workspace.blade.php,Blade view,,298,,,,,,,Low,,Not reviewed,,,
+resources/views/workspace.blade.php,Blade view,,298,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/js/analytics-chart.js,JavaScript,,84,,,,,,,Low,,Not reviewed,,,
 resources/js/app.js,JavaScript,,116,,,,,,,Low,,Not reviewed,,,
 resources/js/attachments.js,JavaScript,,170,,,,,,,Low,,Not reviewed,,,
