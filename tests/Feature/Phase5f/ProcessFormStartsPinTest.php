@@ -184,6 +184,10 @@ class ProcessFormStartsPinTest extends TestCase
         $this->assertSame(str_repeat('L', 200), $process->fresh()->start_form_title);
     }
 
+    /**
+     * The contract with Dot.Forms (decided 2026-12-12): its forms have number ids, its record list sends that number as text in
+     * the field called "uuid", and its link endpoint accepts digits only. So InfoDot refuses anything else before asking.
+     */
     public function test_link_refuses_an_id_that_is_not_digits_or_a_platform_without_a_trusted_address(): void
     {
         $process = $this->approvedProcess();
@@ -193,8 +197,9 @@ class ProcessFormStartsPinTest extends TestCase
             $this->assertSame('That form could not be linked. Choose it again from the list.', $this->service()->link($process, $this->owner, $id), "id '$id'");
         }
 
+        // Owner decision 2026-12-12: an address InfoDot does not trust (or none) is not the person's mistake, so it says so plainly.
         config(['ecosystem.platforms.forms.url' => 'https://forms.elsewhere.test']);
-        $this->assertSame('That form could not be linked. Choose it again from the list.', $this->service()->link($process, $this->owner, '12'));
+        $this->assertSame('Dot.Forms is not connected here yet, so no form can be linked. Try again later.', $this->service()->link($process, $this->owner, '12'));
 
         Http::assertNothingSent();
         $this->assertNull($process->fresh()->start_form_id);
