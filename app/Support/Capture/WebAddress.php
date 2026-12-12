@@ -25,31 +25,62 @@ final class WebAddress
         if (preg_match('/\s/u', $text) === 1) {
             return new Captured($text, message: 'A web address has no spaces. Type it like this: mybusiness.co.za');
         }
-        if (preg_match('#^[a-z][a-z0-9+.\-]*://#i', $text) !== 1) {
-            if (str_contains($text, '@') && ! str_contains($text, '/')) {
-                return new Captured($text, message: 'That looks like an email address. Type the website here, for example mybusiness.co.za');
-            }
-            $text = 'https://'.ltrim($text, '/');
+        $hasScheme = preg_match('#^[a-z][a-z0-9+.\-]*://#i', $text) === 1;
+        if (! $hasScheme && str_contains($text, '@') && ! str_contains($text, '/')) {
+            return new Captured($text, message: 'That looks like an email address. Type the website here, for example mybusiness.co.za');
         }
 
-        $parts = parse_url($text);
-        $scheme = strtolower((string) ($parts['scheme'] ?? ''));
-        $host = strtolower((string) ($parts['host'] ?? ''));
-        if ($parts === false || ! in_array($scheme, ['http', 'https'], true) || isset($parts['user']) || isset($parts['pass'])) {
+        $parts = parse_url($hasScheme ? $text : 'https://'.ltrim($text, '/'));
+        if (! self::isPlainWebLink($parts)) {
             return new Captured(self::clean($typed), message: 'Type the website address, for example mybusiness.co.za');
         }
-        if (preg_match('/[^\x00-\x7F]/', $host) === 1 && function_exists('idn_to_ascii')) {
-            $host = (string) idn_to_ascii($host, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
-        }
+
+        $host = self::asciiHost((string) ($parts['host'] ?? ''));
         if (preg_match('/^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z][a-z0-9\-]*[a-z]$/', $host) !== 1) {
             return new Captured(self::clean($typed), message: 'That address is not complete. It needs an ending such as .co.za or .com');
         }
 
-        $path = (string) ($parts['path'] ?? '');
-        $query = self::withoutTracking((string) ($parts['query'] ?? ''));
-        $value = $scheme.'://'.$host.(isset($parts['port']) ? ':'.$parts['port'] : '').($path === '/' && $query === '' ? '' : $path).($query === '' ? '' : '?'.$query);
+        $value = self::standard($parts, $host);
 
         return new Captured(self::clean($typed), $value, shown: self::shown($value));
+    }
+
+    /**
+     * An http or https link with no name or password in it.
+     *
+     * @param  array<string, int|string>|false  $parts
+     */
+    private static function isPlainWebLink(array|false $parts): bool
+    {
+        return $parts !== false
+            && in_array(strtolower((string) ($parts['scheme'] ?? '')), ['http', 'https'], true)
+            && ! isset($parts['user']) && ! isset($parts['pass']);
+    }
+
+    /** The host in lower case, a name in another script turned into its ascii form. */
+    private static function asciiHost(string $host): string
+    {
+        $host = strtolower($host);
+
+        if (preg_match('/[^\x00-\x7F]/', $host) === 1 && function_exists('idn_to_ascii')) {
+            return (string) idn_to_ascii($host, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+        }
+
+        return $host;
+    }
+
+    /**
+     * The stored form: scheme, host, port, path and the query without tracking. A lone closing slash goes when no query follows.
+     *
+     * @param  array<string, int|string>  $parts
+     */
+    private static function standard(array $parts, string $host): string
+    {
+        $path = (string) ($parts['path'] ?? '');
+        $query = self::withoutTracking((string) ($parts['query'] ?? ''));
+
+        return strtolower((string) $parts['scheme']).'://'.$host.(isset($parts['port']) ? ':'.$parts['port'] : '')
+            .($path === '/' && $query === '' ? '' : $path).($query === '' ? '' : '?'.$query);
     }
 
     /** The address without its scheme, a leading www or a closing slash: how it reads on a page. */
