@@ -47,6 +47,9 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Jetstream\Http\Middleware\AuthenticateSession;
 
+/**
+ * The HTTP middleware: what runs on every request, the order some of them must run in, the web and API groups, and the named middleware routes can ask for.
+ */
 class Kernel extends HttpKernel
 {
     /**

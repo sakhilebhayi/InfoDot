@@ -18,6 +18,9 @@ use App\Support\Related;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * The solutions pages: the list with its topic filter, the form to write one, saving it with its topics and attachments, and a single solution.
+ */
 class SolutionsController extends Controller
 {
     /** The list pages show the latest this many and say so; narrowing by topic reaches the rest. Unbounded, they grew with the table. */

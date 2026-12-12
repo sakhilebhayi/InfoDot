@@ -5,6 +5,9 @@ namespace App\Console\Commands;
 use App\Services\Participation\ParticipationOutbox;
 use Illuminate\Console\Command;
 
+/**
+ * Sends waiting participation events to Dot.Memory for people who opted in.
+ */
 class FlushParticipationOutbox extends Command
 {
     protected $signature = 'participation:flush-outbox {--limit=50}';
