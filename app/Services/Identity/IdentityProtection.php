@@ -298,21 +298,7 @@ class IdentityProtection
         }
 
         // The strongest single name signal counts once.
-        $best = null;
-        foreach ($facts['names'] as $name) {
-            foreach (array_filter([$id->name_key, $id->trading_key]) as $theirs) {
-                $candidate = match (true) {
-                    $name === $theirs => ['name_exact', 'Same name: “'.$name.'”'],
-                    IdentityNormalizer::skeleton($name) === IdentityNormalizer::skeleton($theirs) => ['name_lookalike', 'Look-alike name: “'.$name.'” against “'.$theirs.'”'],
-                    IdentityNormalizer::similarity($name, $theirs) >= (float) config('identity.name_similarity') => ['name_similar', 'Similar name: “'.$name.'” against “'.$theirs.'”'],
-                    default => null,
-                };
-                if ($candidate && (! $best || ($w[$candidate[0]] ?? 0) > ($w[$best[0]] ?? 0))) {
-                    $best = $candidate;
-                }
-            }
-        }
-        if ($best) {
+        if ($best = $this->strongestName($facts['names'], $id, $w)) {
             $add($best[0], $best[1]);
         }
 
@@ -326,11 +312,11 @@ class IdentityProtection
         }
 
         $limit = (int) config('identity.image_distance');
-        if ($id->logo_hash && $facts['logo'] && ImageFingerprint::distance($id->logo_hash, $facts['logo']) <= $limit) {
-            $add('logo', 'Near-identical logo ('.ImageFingerprint::distance($id->logo_hash, $facts['logo']).' of 64 bits differ)');
+        if ($id->logo_hash && $facts['logo'] && ($bits = ImageFingerprint::distance($id->logo_hash, $facts['logo'])) <= $limit) {
+            $add('logo', 'Near-identical logo ('.$bits.' of 64 bits differ)');
         }
-        if ($id->cover_hash && $facts['cover'] && ImageFingerprint::distance($id->cover_hash, $facts['cover']) <= $limit) {
-            $add('cover', 'Near-identical cover photograph ('.ImageFingerprint::distance($id->cover_hash, $facts['cover']).' of 64 bits differ)');
+        if ($id->cover_hash && $facts['cover'] && ($bits = ImageFingerprint::distance($id->cover_hash, $facts['cover'])) <= $limit) {
+            $add('cover', 'Near-identical cover photograph ('.$bits.' of 64 bits differ)');
         }
 
         if ($signals !== [] && $facts['country'] && $facts['country'] === $id->registration_country) {
@@ -338,6 +324,34 @@ class IdentityProtection
         }
 
         return $signals;
+    }
+
+    /**
+     * The strongest name match between their names and this verified identity's name and trading name: exact, look-alike or
+     * similar. On equal weight the first one found is kept.
+     *
+     * @param  list<string>  $names
+     * @param  array<string, int>  $w
+     * @return array{0: string, 1: string}|null
+     */
+    private function strongestName(array $names, VerifiedIdentity $id, array $w): ?array
+    {
+        $best = null;
+        foreach ($names as $name) {
+            foreach (array_filter([$id->name_key, $id->trading_key]) as $theirs) {
+                $candidate = match (true) {
+                    $name === $theirs => ['name_exact', 'Same name: “'.$name.'”'],
+                    IdentityNormalizer::skeleton($name) === IdentityNormalizer::skeleton($theirs) => ['name_lookalike', 'Look-alike name: “'.$name.'” against “'.$theirs.'”'],
+                    IdentityNormalizer::similarity($name, $theirs) >= (float) config('identity.name_similarity') => ['name_similar', 'Similar name: “'.$name.'” against “'.$theirs.'”'],
+                    default => null,
+                };
+                if ($candidate && (! $best || ($w[$candidate[0]] ?? 0) > ($w[$best[0]] ?? 0))) {
+                    $best = $candidate;
+                }
+            }
+        }
+
+        return $best;
     }
 
     private function level(int $score): ?string
