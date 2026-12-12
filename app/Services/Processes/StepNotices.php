@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -130,20 +131,14 @@ class StepNotices
             ->orderBy('id')->limit($limit)->get();
 
         foreach ($due as $row) {
-            // Claim the row, so two overlapping flushes do not both send it (Dot.Notify would still keep one).
-            $claimed = DB::table('process_notices')->where('id', $row->id)->where('status', self::PENDING)
-                ->where(fn ($q) => $q->whereNull('next_attempt_at')->orWhere('next_attempt_at', '<=', now()))
-                ->update(['next_attempt_at' => now()->addMinutes(5)]);
-
-            if ($claimed === 0) {
+            if (! $this->claim($row)) {
                 continue;
             }
 
             $step = ProcessRunStep::with(['run.process.team', 'assignee'])->find($row->step_id);
             $recipient = $row->recipient_id !== null ? User::find($row->recipient_id) : null;
 
-            // The step was finished, its run closed, or the person left before the reminder went: nothing to remind.
-            if ($step === null || $recipient === null || $step->isDone() || ! $step->run->isOpen() || ! $recipient->belongsToTeam($step->run->process->team)) {
+            if (! $this->stillWanted($step, $recipient)) {
                 $this->mark($row->id, self::SKIPPED, null);
 
                 continue;
@@ -155,20 +150,8 @@ class StepNotices
                 continue;
             }
 
-            $raw = (string) json_encode([
-                'platform' => 'infodot',
-                'company_uuid' => (string) $step->run->process->team->uuid,
-                'event' => $row->event,
-                'recipient' => ['email' => $recipient->email, 'user_uuid' => (string) $recipient->uuid],
-                'data' => json_decode((string) $row->data, true),
-                'idempotency_key' => $row->idempotency_key,
-            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-            $timestamp = now()->timestamp;
-            $signature = 'sha256='.hash_hmac('sha256', $timestamp.'.'.$raw, (string) config('connect.process_notices.secret'));
-
             try {
-                $response = Http::withHeaders(['X-InfoDot-Timestamp' => (string) $timestamp, 'X-InfoDot-Signature' => $signature])
-                    ->acceptJson()->timeout(5)->withBody($raw, 'application/json')->post($url);
+                $response = $this->send($row, $step, $recipient, $url);
             } catch (ConnectionException) {
                 $this->retry($row, 'unreachable');
 
@@ -179,20 +162,68 @@ class StepNotices
                 continue;
             }
 
-            if ($response->successful()) {
-                $this->mark($row->id, self::SENT, null, ['sent_at' => now()]);
+            if ($this->settle($row, $response)) {
                 $sent++;
-            } elseif ($response->status() === 429 || $response->status() === 503 || $response->serverError()) {
-                $this->retry($row, 'HTTP '.$response->status());
-            } elseif ($response->status() === 401) {
-                Log::error('Dot.Notify refused InfoDot\'s ingest signature for a process reminder.');
-                $this->retry($row, 'HTTP 401 (signature refused)', 3600);
-            } else {
-                $this->mark($row->id, self::REFUSED, Str::limit('HTTP '.$response->status().' '.(string) $response->json('error', ''), 255, ''));
             }
         }
 
         return $sent;
+    }
+
+    /** Claims the row, so two overlapping flushes do not both send it (Dot.Notify would still keep one). */
+    private function claim(object $row): bool
+    {
+        return DB::table('process_notices')->where('id', $row->id)->where('status', self::PENDING)
+            ->where(fn ($q) => $q->whereNull('next_attempt_at')->orWhere('next_attempt_at', '<=', now()))
+            ->update(['next_attempt_at' => now()->addMinutes(5)]) > 0;
+    }
+
+    /** False when the step was finished, its run closed, or the person left before the reminder went: nothing to remind. */
+    private function stillWanted(?ProcessRunStep $step, ?User $recipient): bool
+    {
+        return ! ($step === null || $recipient === null || $step->isDone() || ! $step->run->isOpen() || ! $recipient->belongsToTeam($step->run->process->team));
+    }
+
+    /** Posts the reminder to Dot.Notify's ingest, signed with the shared secret. */
+    private function send(object $row, ProcessRunStep $step, User $recipient, string $url): Response
+    {
+        $raw = (string) json_encode([
+            'platform' => 'infodot',
+            'company_uuid' => (string) $step->run->process->team->uuid,
+            'event' => $row->event,
+            'recipient' => ['email' => $recipient->email, 'user_uuid' => (string) $recipient->uuid],
+            'data' => json_decode((string) $row->data, true),
+            'idempotency_key' => $row->idempotency_key,
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $timestamp = now()->timestamp;
+        $signature = 'sha256='.hash_hmac('sha256', $timestamp.'.'.$raw, (string) config('connect.process_notices.secret'));
+
+        return Http::withHeaders(['X-InfoDot-Timestamp' => (string) $timestamp, 'X-InfoDot-Signature' => $signature])
+            ->acceptJson()->timeout(5)->withBody($raw, 'application/json')->post($url);
+    }
+
+    /**
+     * Records Dot.Notify's answer: taken (true); tried again later when busy or failing; tried again in an hour, loudly,
+     * when the signature is refused; refused for good, with its reason, on any other answer.
+     */
+    private function settle(object $row, Response $response): bool
+    {
+        if ($response->successful()) {
+            $this->mark($row->id, self::SENT, null, ['sent_at' => now()]);
+
+            return true;
+        }
+
+        if ($response->status() === 429 || $response->status() === 503 || $response->serverError()) {
+            $this->retry($row, 'HTTP '.$response->status());
+        } elseif ($response->status() === 401) {
+            Log::error('Dot.Notify refused InfoDot\'s ingest signature for a process reminder.');
+            $this->retry($row, 'HTTP 401 (signature refused)', 3600);
+        } else {
+            $this->mark($row->id, self::REFUSED, Str::limit('HTTP '.$response->status().' '.(string) $response->json('error', ''), 255, ''));
+        }
+
+        return false;
     }
 
     /** Reminders for this step go through Dot.Notify: switched on, held, and the work is not on Dot.Tasks. */
