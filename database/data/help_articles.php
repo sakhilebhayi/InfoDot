@@ -151,7 +151,7 @@ return [
             'steps' => [
                 'Sign in to InfoDot. Open the Dot Apps menu (the grid in the top bar) to see the platforms.',
                 'A platform your company already uses opens straight away, signed in.',
-                'If it is closed, the page says why. Owners and administrators will see a button to switch a free platform on for the company.',
+                'If it is closed, the page says why. Owners and administrators will see a button to switch a platform on for the company.',
                 'Other people in the company see who to ask. Some platforms are shared only with the people the company chooses.',
                 'The list of all platforms and what they do is on the Browse platforms page.',
             ],
@@ -212,9 +212,9 @@ return [
             'category' => 'money',
             'summary' => 'How seats and platform access work.',
             'steps' => [
-                'A company has a licence for each person in it. The owner holds the one free licence; every other person needs one.',
+                'A company has a licence for each person in it. The owner holds the one included licence; every other person needs one.',
                 'Owners and administrators see what the company holds, and buy more, on the licences page.',
-                'A platform may be free, on a trial or on a paid plan. The platform page says which, with the price if there is one, before anything is switched on.',
+                'A platform may have no charge, be on a trial or be on a paid plan. The platform page says which, with the price if there is one, before anything is switched on.',
                 'Nothing is switched on or charged without a confirmation step that shows the terms.',
             ],
             'if_not' => 'If you were charged and the page does not reflect it, see "A payment failed or looks wrong".',

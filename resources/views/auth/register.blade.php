@@ -48,7 +48,7 @@
             <x-auth.submit :label="$platformBranding?->ctaRegister ?? 'Create account'" busy="Creating your account…" />
         </form>
 
-        <p class="ix-hint">If a link brought you here and you allowed the optional cookie, InfoDot keeps its referral code or campaign tag with your account to learn which links work. Nothing follows you to other sites. See <a href="{{ route('cookies') }}">Cookies</a>.</p>
+        <p class="ix-hint">If a link or a search or social site brought you here, and you did not decline the optional cookie, InfoDot keeps its referral code or campaign tag with your account to learn which links work. Nothing follows you to other sites. See <a href="{{ route('cookies') }}">Cookies</a>.</p>
 
         <p class="ix-entry__links">
             <a href="{{ route('login', $platformFlow ? ['f' => $platformFlow] : []) }}">Already have an account? Sign in</a>
