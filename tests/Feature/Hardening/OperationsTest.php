@@ -208,4 +208,15 @@ class OperationsTest extends TestCase
         $this->assertSame('something happened', $decoded['message']);
         $this->assertSame('abc12345', $decoded['context']['request_id']);
     }
+
+    public function test_ops_check_keeps_every_name_apart_from_its_count(): void
+    {
+        \Illuminate\Support\Facades\Artisan::call('ops:check');
+        $lines = array_filter(explode("\n", trim(\Illuminate\Support\Facades\Artisan::output())));
+
+        $this->assertNotEmpty($lines);
+        foreach ($lines as $line) {
+            $this->assertMatchesRegularExpression('/^(PROBLEM|warn|ok)\s+[a-z_0-9]+\s+\d+$/', $line);
+        }
+    }
 }

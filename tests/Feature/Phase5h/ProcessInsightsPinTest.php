@@ -564,7 +564,7 @@ class ProcessInsightsPinTest extends TestCase
         $this->assertSame(0, $i['on_time'], 'Step 1 is late in every run.');
     }
 
-    public function test_a_step_title_comes_from_the_newest_run_and_only_its_first_letter_is_lowered(): void
+    public function test_a_step_title_comes_from_the_newest_run_and_an_abbreviation_keeps_its_capitals(): void
     {
         $old = $this->finished('2026-11-02', done: [1, 5, 3]);
         $old->steps()->where('position', 2)->update(['title' => 'An older title']);
@@ -575,7 +575,7 @@ class ProcessInsightsPinTest extends TestCase
         $i = $this->insights();
 
         $this->assertSame('VAT return filed', $i['steps'][1]['title']);
-        $this->assertSame(['Step 2, vAT return filed, was late in 2 of the last 3 runs. Check who it is given to, or give it more days.'], $this->texts($i));
+        $this->assertSame(['Step 2, VAT return filed, was late in 2 of the last 3 runs. Check who it is given to, or give it more days.'], $this->texts($i));
     }
 
     public function test_steps_are_listed_by_position_even_when_a_run_has_extra_steps(): void

@@ -34,7 +34,7 @@ class AccountMailsPinTest extends TestCase
         $html = (string) preg_replace('~<(style|head)[^>]*>.*?</\1>~s', '', $html);
         $flat = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($html))));
         $start = strpos($flat, 'Hello');
-        $end = strpos($flat, ' Manage your notifications');
+        $end = strpos($flat, ' ©');
         $this->assertNotFalse($start);
         $this->assertNotFalse($end);
 
@@ -239,5 +239,25 @@ class AccountMailsPinTest extends TestCase
         (new SecurityNotice(SecurityNotice::PASSWORD_CHANGED, $this->person(), 'AT'))->failed(new RuntimeException('boom'));
 
         Log::shouldHaveReceived('error')->once()->with('account.mail_failed', ['category' => 'mail', 'mail' => SecurityNotice::class, 'exception' => RuntimeException::class]);
+    }
+
+    public function test_the_recovery_codes_notice_gives_the_date_before_saying_the_old_codes_stopped(): void
+    {
+        $html = (new SecurityNotice(SecurityNotice::RECOVERY_CODES, $this->person(), '12 December 2026, 10:00'))->render();
+
+        $this->assertStringContainsString('New two-factor recovery codes were made for your account on 12 December 2026, 10:00. The old codes no longer work.', $this->bodyOf($html));
+        $this->assertStringNotContainsString('stopped working on', $html);
+    }
+
+    public function test_emails_that_cannot_be_switched_off_do_not_offer_to_manage_notifications(): void
+    {
+        foreach ([
+            (new SecurityNotice(SecurityNotice::PASSWORD_CHANGED, $this->person(), 'when'))->render(),
+            (new AccountClosed('Zodwa Dlamini', 'when'))->render(),
+        ] as $html) {
+            $this->assertStringNotContainsString('Manage your notifications', $html);
+            $this->assertStringNotContainsString(route('notices.preferences'), $html);
+            $this->assertStringContainsString('All rights reserved.', $html, 'the rest of the footer stays');
+        }
     }
 }

@@ -160,14 +160,14 @@ class LicenceBannerPinTest extends TestCase
         $this->assertNotNull($this->banner($other, $other->owner));
     }
 
-    public function test_the_date_is_written_in_the_app_timezone_not_the_display_timezone(): void
+    public function test_the_date_is_written_in_south_african_time(): void
     {
         $this->assertSame('UTC', config('app.timezone'));
         $team = $this->company();
         $this->licence($team);
         $this->batch($team, LicenceBatch::GRACE, 2, '2026-12-26 23:30:00');
 
-        $this->assertStringContainsString('keep working until 26 December 2026.', $this->banner($team, $team->owner)['text'], 'Late evening UTC is already the next day in Johannesburg, but the banner says the UTC day.');
+        $this->assertStringContainsString('keep working until 27 December 2026.', $this->banner($team, $team->owner)['text'], 'Late evening UTC is already the next day in Johannesburg.');
     }
 
     // ---------------------------------------------------------------- shortfall in its grace

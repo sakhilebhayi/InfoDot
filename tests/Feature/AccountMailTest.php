@@ -179,7 +179,7 @@ class AccountMailTest extends TestCase
         $this->assertStringNotContainsString('<strong>Co</strong>', $html);
     }
 
-    public function test_the_mail_theme_has_dark_mode_a_fallback_link_and_a_way_to_manage_notifications(): void
+    public function test_the_mail_theme_has_dark_mode_and_a_fallback_link_and_a_notice_that_cannot_be_switched_off_offers_no_manage_link(): void
     {
         $html = (new SecurityNotice(SecurityNotice::PASSWORD_CHANGED, $this->person(), '25 November 2026, 10:00'))->render();
 
@@ -187,8 +187,7 @@ class AccountMailTest extends TestCase
         $this->assertStringContainsString('color-scheme" content="light dark"', $html);
         $this->assertStringContainsString('If the button does not work, copy this link', $html);
         $this->assertStringContainsString(route('password.request'), $html);
-        $this->assertStringContainsString('Manage your notifications', $html);
-        $this->assertStringContainsString(route('notices.preferences'), $html);
+        $this->assertStringNotContainsString('Manage your notifications', $html);
         $this->assertStringContainsString('meta name="viewport"', $html, 'responsive');
         $this->assertStringContainsString('cannot be switched off', $html);
     }

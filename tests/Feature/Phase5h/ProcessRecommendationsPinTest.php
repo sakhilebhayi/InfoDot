@@ -379,10 +379,10 @@ class ProcessRecommendationsPinTest extends TestCase
         $words = array_column($this->recommend()['questions'], 'for_words', 'fact');
 
         $this->assertSame([
-            'stage' => 'monthly payroll and emp201, monthly stock count, registering the business and 1 more',
-            'size' => 'monthly payroll and emp201, monthly stock count and registering the business',
-            'model' => 'monthly payroll and emp201 and monthly stock count',
-            'industry' => 'monthly payroll and emp201',
+            'stage' => 'monthly payroll and EMP201, monthly stock count, registering the business and 1 more',
+            'size' => 'monthly payroll and EMP201, monthly stock count and registering the business',
+            'model' => 'monthly payroll and EMP201 and monthly stock count',
+            'industry' => 'monthly payroll and EMP201',
         ], $words);
     }
 
@@ -499,7 +499,7 @@ class ProcessRecommendationsPinTest extends TestCase
         $this->assertSame([
             ['offering', 'monthly stock count, taking and fulfilling a customer order, writing and sending a quote and 3 more'],
             ['challenges', 'forecasting cash flow each month, running the yearly compliance calendar, planning and running a marketing campaign and 2 more'],
-            ['employees', 'monthly payroll and emp201, approving and recording leave, drawing the first organisation chart and roles and 1 more'],
+            ['employees', 'monthly payroll and EMP201, approving and recording leave, drawing the first organisation chart and roles and 1 more'],
         ], array_map(fn ($q) => [$q['fact'], $q['for_words']], $result['questions']));
     }
 
@@ -514,5 +514,14 @@ class ProcessRecommendationsPinTest extends TestCase
         $this->team->profile()->first()->forceFill(['offering' => 'products'])->save();
 
         $this->assertSame(['monthly-stock-count'], $this->slugs($engine->for($this->team->fresh())));
+    }
+
+    public function test_every_rule_names_only_facts_it_requires_so_no_sentence_has_a_gap(): void
+    {
+        foreach (config('process_recommendations.rules') as $i => $rule) {
+            preg_match_all('/:(industry|stage|offering|model|size)\b/', (string) ($rule['reason'] ?? ''), $named);
+            $missing = array_diff(array_unique($named[1]), array_keys($rule['when'] ?? []));
+            $this->assertSame([], array_values($missing), "rule {$i} ({$rule['process']}) names a fact it does not require");
+        }
     }
 }

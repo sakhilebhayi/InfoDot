@@ -30,7 +30,9 @@ class ContactStorePinTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const REFUSED = 'We could not accept that message. Wait a few seconds, remove extra links if there are many, and send it again.';
+    private const TOO_QUICK = 'That was sent too quickly after the page opened, so it looked automatic. Wait a few seconds and send it again.';
+
+    private const TOO_MANY_LINKS = 'That message has more than four links. Remove some and send it again.';
 
     private const LIMITED = 'You have sent several messages in the last hour. We have them, so there is no need to send more. Wait a while, or add to an enquiry you already have.';
 
@@ -170,8 +172,8 @@ class ContactStorePinTest extends TestCase
     public function test_too_quick_is_refused_with_input_kept(): void
     {
         $this->send($this->form(['started' => Crypt::encryptString((string) (now()->timestamp - 2))]))
-            ->assertRedirect('/contact')->assertSessionHasErrors(['message' => self::REFUSED])->assertSessionHasInput('name', 'Thandi Nkosi');
-        $this->send($this->form(['started' => 'not encrypted']))->assertSessionHasErrors(['message' => self::REFUSED]);
+            ->assertRedirect('/contact')->assertSessionHasErrors(['message' => self::TOO_QUICK])->assertSessionHasInput('name', 'Thandi Nkosi');
+        $this->send($this->form(['started' => 'not encrypted']))->assertSessionHasErrors(['message' => self::TOO_QUICK]);
         $this->assertSame(0, SupportEnquiry::count());
         $this->assertSame(0, RateLimiter::attempts($this->limiterKey('thandi@example.org')), 'a refused message does not count a hit');
 
@@ -183,7 +185,7 @@ class ContactStorePinTest extends TestCase
     {
         $five = 'see http://a.example HTTPS://b.example https://c.example http://d.example http://e.example';
         $this->send($this->form(['message' => $five]))
-            ->assertRedirect('/contact')->assertSessionHasErrors(['message' => self::REFUSED])->assertSessionHasInput('message', $five);
+            ->assertRedirect('/contact')->assertSessionHasErrors(['message' => self::TOO_MANY_LINKS])->assertSessionHasInput('message', $five);
         $this->assertSame(0, SupportEnquiry::count());
 
         $this->send($this->form(['message' => 'see http://a.example HTTPS://b.example https://c.example http://d.example']))->assertSessionHasNoErrors();
@@ -279,8 +281,8 @@ class ContactStorePinTest extends TestCase
     {
         $this->fillLimiter('thandi@example.org');
 
-        $this->send($this->form(['started' => 'not encrypted']))->assertSessionHasErrors(['message' => self::REFUSED]);
-        $this->send($this->form(['message' => str_repeat('http://x.example ', 5)]))->assertSessionHasErrors(['message' => self::REFUSED]);
+        $this->send($this->form(['started' => 'not encrypted']))->assertSessionHasErrors(['message' => self::TOO_QUICK]);
+        $this->send($this->form(['message' => str_repeat('http://x.example ', 5)]))->assertSessionHasErrors(['message' => self::TOO_MANY_LINKS]);
         $this->send($this->form())->assertSessionHasErrors(['message' => self::LIMITED]);
     }
 
@@ -300,5 +302,22 @@ class ContactStorePinTest extends TestCase
         $this->send($this->form(['attachments' => [$this->disguisedFile()]]))
             ->assertRedirect('/contact')->assertSessionHasErrors('attachments');
         $this->assertSame(1, SupportEnquiry::count());
+    }
+
+    public function test_the_length_and_format_limits_are_in_plain_words(): void
+    {
+        $expected = [
+            'name' => [['name' => 'T'], 'Enter your name: at least 2 characters.'],
+            'name ' => [['name' => str_repeat('n', 121)], 'Keep your name under 120 characters.'],
+            'email' => [['email' => str_repeat('a', 180).'@example.org'], 'That email address is too long: 190 characters at most.'],
+            'business_name' => [['business_name' => str_repeat('b', 121)], 'Keep the business name under 120 characters.'],
+            'account_email' => [['account_email' => 'not-an-email'], 'The account email address does not look right. Check it, or leave it empty.'],
+            'account_email ' => [['account_email' => str_repeat('a', 180).'@example.org'], 'That account email address is too long: 190 characters at most.'],
+            'subject' => [['subject' => str_repeat('s', 151)], 'Keep the subject under 150 characters.'],
+        ];
+
+        foreach ($expected as $field => [$over, $message]) {
+            $this->send($this->form($over))->assertSessionHasErrors([trim($field) => $message]);
+        }
     }
 }
