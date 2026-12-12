@@ -309,14 +309,38 @@ class EventOutboxPinTest extends TestCase
         $this->assertSame('events.deliver', $token->claims()->get('scope'));
     }
 
-    public function test_flush_sends_even_while_connect_is_switched_off(): void
+    /** Defect fix: nothing queued goes out while Connect is switched off; it is held, not dropped, and goes once Connect is on again. */
+    public function test_flush_holds_queued_events_while_connect_is_switched_off(): void
     {
-        config(['connect.enabled' => false, 'connect.event_platforms' => []]);
+        config(['connect.enabled' => false]);
         $this->answerStatus(200);
-        $this->queueRow();
+        $id = $this->queueRow();
 
+        $this->assertSame(0, $this->outbox()->flush());
+        $this->assertCount(0, $this->sentRequests);
+        $this->assertNull($this->row($id)->sent_at);
+        $this->assertNull($this->row($id)->failed_at);
+
+        config(['connect.enabled' => true]);
         $this->assertSame(1, $this->outbox()->flush());
         $this->assertCount(1, $this->sentRequests);
+    }
+
+    /** Defect fix: a platform taken off the list is not sent to; its queued events are held, and go if it is listed again. */
+    public function test_flush_holds_queued_events_for_a_platform_taken_off_the_list(): void
+    {
+        config(['connect.event_platforms' => ['files']]);
+        $this->answerStatus(200);
+        $id = $this->queueRow(['platform_key' => 'forms']);
+
+        $this->assertSame(0, $this->outbox()->flush());
+        $this->assertCount(0, $this->sentRequests);
+        $this->assertNull($this->row($id)->sent_at);
+        $this->assertNull($this->row($id)->failed_at);
+        $this->assertSame(0, (int) $this->row($id)->attempts);
+
+        config(['connect.event_platforms' => ['files', 'forms']]);
+        $this->assertSame(1, $this->outbox()->flush());
     }
 
     // ------------------------------------------------------------------ answers
@@ -529,21 +553,24 @@ class EventOutboxPinTest extends TestCase
 
         $this->assertSame(1, $this->outbox()->flush());
 
-        foreach ([$forms, $unknown] as $id) {
-            $row = $this->row($id);
-            $this->assertSame(1, (int) $row->attempts);
-            $this->assertSame('no trusted address for this platform', $row->last_error);
-            $this->assertNull($row->failed_at);
-            $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addSeconds(3600)));
-        }
+        $row = $this->row($forms);
+        $this->assertSame(1, (int) $row->attempts);
+        $this->assertSame('no trusted address for this platform', $row->last_error);
+        $this->assertNull($row->failed_at);
+        $this->assertTrue($this->nextAttemptOf($forms)->equalTo(now()->addSeconds(3600)));
+
+        // Defect fix: a platform that is not on the list is held untouched rather than tried.
+        $row = $this->row($unknown);
+        $this->assertSame([0, null, null], [(int) $row->attempts, $row->last_error, $row->failed_at]);
         $this->assertCount(1, $this->sentRequests);
         $this->assertNotNull($this->row($files)->sent_at);
     }
 
     public function test_an_untrusted_address_on_the_last_attempt_gives_up(): void
     {
+        config(['ecosystem.platforms.forms.url' => 'https://forms.example.com']);
         $this->answerStatus(200);
-        $id = $this->queueRow(['platform_key' => 'nonsense', 'attempts' => 24]);
+        $id = $this->queueRow(['platform_key' => 'forms', 'attempts' => 24]);
 
         $this->outbox()->flush();
 
