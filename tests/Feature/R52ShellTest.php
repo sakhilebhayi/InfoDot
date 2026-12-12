@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Symfony\Component\Finder\Finder;
+use Tests\Support\ShellCss;
 use Tests\TestCase;
 
 /**
@@ -298,7 +299,7 @@ class R52ShellTest extends TestCase
 
     public function test_dot_apps_is_a_bottom_sheet_on_a_phone_and_keeps_its_own_entitlement_logic(): void
     {
-        $css = (string) file_get_contents(resource_path('css/shell.css'));
+        $css = ShellCss::source();
         $this->assertStringContainsString('.ix-yardscrim', $css);
         $this->assertMatchesRegularExpression('#@media \(max-width: 639px\)\s*\{[^@]*\.ix-yardmap\s*\{[^}]*position:\s*fixed#s', $css, 'a bottom sheet under 640px');
 
