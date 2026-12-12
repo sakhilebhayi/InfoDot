@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasTeamScope;
-use App\Models\Traits\RelatesToTeams;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -15,7 +14,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  */
 class Obj extends Model
 {
-    use HasFactory, HasRecursiveRelationships, HasTeamScope, RelatesToTeams, Searchable;
+    use HasFactory, HasRecursiveRelationships, HasTeamScope, Searchable;
 
     public $asYouType = true;
 

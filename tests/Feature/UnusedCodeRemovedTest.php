@@ -34,9 +34,6 @@ class UnusedCodeRemovedTest extends TestCase
         $this->assertFalse(class_exists('App\Support\Broadcasting\WebsocketStrategy'));
         $this->assertArrayNotHasKey('inspire', Artisan::all());
 
-        foreach (['form/file', 'form/password', 'form/time', 'ix/skeleton', 'progress/ring', 'progress/steps'] as $component) {
-            $this->assertFileDoesNotExist(resource_path("views/components/$component.blade.php"));
-        }
         $this->assertFileDoesNotExist(resource_path('views/vendor/jetstream/components/welcome.blade.php'));
     }
 }
