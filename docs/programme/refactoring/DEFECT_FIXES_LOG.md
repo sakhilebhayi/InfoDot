@@ -213,7 +213,7 @@ Batches 1 to 8 worked from the close-out's summary. This batch walked every "Fou
 |---|---|---|
 | A page read that answered 422 was counted as a failed form | 5a | It is counted as a failed page view (`nav.view`, validation); a form sent still counts as a failed form |
 | A page that is gone (410) recorded nothing | 5a | Counted as a page not found, like 404 |
-| A form sent after its page expired (419) recorded nothing, so that friction was invisible | 5a | Counted as a failed form submit with the `timeout` kind, which the signal list already had and nothing used. The count is stored; the "Where people struggle" page does not show it yet, because its report reads only failed forms, empty searches, slow pages, missing pages and server errors. Adding an "expired forms" rule there is a small follow-up |
+| A form sent after its page expired (419) recorded nothing, so that friction was invisible | 5a | Counted as a failed form submit with the `timeout` kind, which the signal list already had and nothing used. The count is stored; the "Where people struggle" page does not show it yet, because its report reads only failed forms, empty searches, slow pages, missing pages and server errors. Shown since the follow-up below |
 | Refusals the app writes itself as a 409 or 422 (the 20-collection and 200-business limits, "You have switched company since this page was opened") showed Laravel's bare page, so the message never reached the person | 5b | New `errors/409` and `errors/422` pages in the error-page layout show the app's own message and a "Go back" button; without a message they use general words. The status codes stay, so the security tests that pin them are unchanged |
 | An earner's block whose refusal came back was still shown as "Blocked" | 5b | The block action catches a refusal and shows it on the gig page; only a block that happened sends the earner back to the board |
 | Gig money was written two ways ("R1 500.00" in moderation, "R50" and "R20 000" when posting) | 5b | The moderation limit uses the pages' own `Gig::money`, so it reads "R1 500" |
@@ -241,3 +241,7 @@ Batches 1 to 8 worked from the close-out's summary. This batch walked every "Fou
 **Needs owner wording:** the validation messages mix Laravel's old defaults ("The email must be a valid email address." next to "The email field is required.") (5d). They come from `resources/lang/en/validation.php`, which every form shares, so a plain-language rewrite of that file is one wording pass for the owner to approve, not a defect fix.
 
 **Not defects, refactoring:** `TrustProxies` trusting no proxy (5a) is right while nothing sits in front of the site; revisit if a proxy or CDN is added. The template logic, long methods and repeated blocks are listed under Batch 8.
+
+## Follow-up: expired forms on the friction page (owner request, 2026-12-12)
+
+The "Where people struggle" page now has a rule for forms sent after their page expired (the 419 count added in Batch 9). A page with 5 or more in the window (`ux.rules.expired_form_count`) is listed as "Form had expired when sent", with the forms sent there as the base, the period before for the trend, and one suggestion: shorten the form, split it into steps, or save as people go. Tests first: two in `UxSignalsTest`, both failing on the code before.
