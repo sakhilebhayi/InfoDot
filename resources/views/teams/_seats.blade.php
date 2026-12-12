@@ -30,14 +30,14 @@
             <div class="ix-tablewrap">
             <table class="ix-table">
                 <tbody>
-                    <tr><th scope="row">{{ __('Free licence') }}</th><td>{{ $seats['included'] }} <span class="ix-hint" style="display:inline">{{ $ov['owner']?->name }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Free licence') }}</th><td>{{ $seats['included'] }} <span class="ix-hint ix-u-inline">{{ $ov['owner']?->name }}</span></td></tr>
                     <tr><th scope="row">{{ __('Paid licences bought') }}</th><td>{{ $seats['purchased'] }}</td></tr>
                     <tr><th scope="row">{{ __('Licences in use') }}</th><td>{{ $seats['people'] }} {{ __('of') }} {{ $seats['capacity'] }}</td></tr>
                     <tr><th scope="row">{{ __('Held by unanswered invitations') }}</th><td>{{ $seats['reserved'] }}</td></tr>
                     <tr><th scope="row">{{ __('Licences available') }}</th><td>{{ $seats['available'] }}</td></tr>
                     @if ($ov['held'] > 0)
                         <tr><th scope="row">{{ __('Cost of your paid licences') }}</th>
-                            <td>@if ($ov['cost']['month']){{ $fm($ov['cost']['month']['total_minor'], $ov['cost']['month']['currency']) }} {{ __('a month') }}@if ($ov['cost']['year']), {{ $fm($ov['cost']['year']['total_minor'], $ov['cost']['year']['currency']) }} {{ __('a year') }}@endif <span class="ix-hint" style="display:inline">{{ __('excluding VAT, at today\'s price') }}</span>@else{{ __('Not shown: no price has been set.') }}@endif</td></tr>
+                            <td>@if ($ov['cost']['month']){{ $fm($ov['cost']['month']['total_minor'], $ov['cost']['month']['currency']) }} {{ __('a month') }}@if ($ov['cost']['year']), {{ $fm($ov['cost']['year']['total_minor'], $ov['cost']['year']['currency']) }} {{ __('a year') }}@endif <span class="ix-hint ix-u-inline">{{ __('excluding VAT, at today\'s price') }}</span>@else{{ __('Not shown: no price has been set.') }}@endif</td></tr>
                     @endif
                 </tbody>
             </table>
@@ -54,26 +54,26 @@
                 <p class="ix-hint">{{ __('An extra licence costs :price.', ['price' => $money.' '.__('per person per month').($moneyYear ? ', '.$moneyYear.' '.__('per person per year') : '').', '.__('excluding VAT')]) }}</p>
             @endif
 
-            <p style="margin-top: 16px;" class="ix-actions">
+            <p class="ix-actions ix-u-mt-16">
                 @if (app(\App\Services\Commercial\BillingPageFeature::class)->available())<a class="ix-btn" href="{{ route('teams.billing', $team->uuid) }}" data-billing-link>{{ __('Billing') }}</a>@endif
                 <a class="ix-btn ix-btn--primary" href="{{ route('licences.buy', $team->uuid) }}" data-buy-link>{{ $isOwner ? __('Buy licences') : __('How licences work') }}</a>
             </p>
             @unless ($isOwner)<p class="ix-hint">{{ __('Only the owner can buy or change licences. Administrators can invite people while a licence is free.') }}</p>@endunless
 
             @if (count($ov['batches']) || $ov['pending']->isNotEmpty())
-                <h3 class="ix-label" style="margin-top: 24px;">{{ __('Purchases') }}</h3>
+                <h3 class="ix-label ix-u-mt-24">{{ __('Purchases') }}</h3>
                 <ul class="ix-list" data-batches>
                     @foreach ($ov['pending'] as $b)
-                        <li style="padding: 12px 14px;" data-batch-pending>
+                        <li class="ix-u-p-12-14" data-batch-pending>
                             <strong>{{ $b->quantity }} {{ $b->quantity === 1 ? __('licence') : __('licences') }}</strong>, {{ $b->interval === 'year' ? __('yearly') : __('monthly') }}, {{ $fm($b->total_minor, $b->currency) }}
                             <span class="ix-chip ix-chip--open">{{ __('Waiting for payment') }}</span>
                             <span class="ix-hint">{{ __('Nobody has a licence from this until the payment is confirmed.') }}</span>
-                            @if ($isOwner)<div class="ix-actions" style="margin-top:8px"><a class="ix-btn ix-btn--sm ix-btn--ghost" href="{{ route('licences.confirm', ['team' => $team->uuid, 'action' => 'close', 'batch' => $b->uuid]) }}">{{ __('Close this purchase') }}</a></div>@endif
+                            @if ($isOwner)<div class="ix-actions ix-u-mt-8"><a class="ix-btn ix-btn--sm ix-btn--ghost" href="{{ route('licences.confirm', ['team' => $team->uuid, 'action' => 'close', 'batch' => $b->uuid]) }}">{{ __('Close this purchase') }}</a></div>@endif
                         </li>
                     @endforeach
                     @foreach ($ov['batches'] as $row)
                         @php($b = $row['batch'])
-                        <li style="padding: 12px 14px;" data-batch="{{ $b->uuid }}">
+                        <li class="ix-u-p-12-14" data-batch="{{ $b->uuid }}">
                             <strong>{{ $b->quantity }} {{ $b->quantity === 1 ? __('licence') : __('licences') }}</strong>, {{ $b->interval === 'year' ? __('yearly') : __('monthly') }}, {{ $fm($b->total_minor, $b->currency) }}
                             @if ($b->status === 'active' && $b->cancelled_at === null)<span class="ix-chip ix-chip--done">{{ __('Active') }}</span>
                             @elseif ($b->status === 'active')<span class="ix-chip ix-chip--info">{{ __('Ending') }}</span>
@@ -89,13 +89,13 @@
                             </span>
                             @if ($isOwner && $b->status === 'active' && $b->cancelled_at === null && ! app(\App\Services\Licensing\FinanceCheckout::class)->cancelEnabled())
                                 {{-- R-72 (F-01): until the payment service can change a renewal, say how instead of offering buttons that lead nowhere. --}}
-                                <p class="ix-hint" style="margin-top:8px" data-renewal-by-request>{{ __('To renew with fewer licences or stop renewing, ask us') }}@if (filled(config('licensing.reminders.support_email'))) {{ __('at') }} <a href="mailto:{{ config('licensing.reminders.support_email') }}">{{ config('licensing.reminders.support_email') }}</a>@endif{{ __(' before :date. Nothing changes until then.', ['date' => $row['renews'] ? $day($row['renews']) : __('the renewal')]) }}</p>
+                                <p class="ix-hint ix-u-mt-8" data-renewal-by-request>{{ __('To renew with fewer licences or stop renewing, ask us') }}@if (filled(config('licensing.reminders.support_email'))) {{ __('at') }} <a href="mailto:{{ config('licensing.reminders.support_email') }}">{{ config('licensing.reminders.support_email') }}</a>@endif{{ __(' before :date. Nothing changes until then.', ['date' => $row['renews'] ? $day($row['renews']) : __('the renewal')]) }}</p>
                             @elseif ($isOwner && $b->status === 'active' && $b->cancelled_at === null)
-                                <div class="ix-actions" style="margin-top:8px">
+                                <div class="ix-actions ix-u-mt-8">
                                     @if ($b->quantity > 1)
                                         <form method="get" action="{{ route('licences.confirm', ['team' => $team->uuid, 'action' => 'reduce']) }}" class="ix-actions">
                                             <input type="hidden" name="batch" value="{{ $b->uuid }}">
-                                            <label class="ix-hint" for="q-{{ $b->id }}" style="margin:0">{{ __('Renew as') }}</label>
+                                            <label class="ix-hint ix-u-m-0" for="q-{{ $b->id }}">{{ __('Renew as') }}</label>
                                             <input id="q-{{ $b->id }}" class="ix-input ix-input--tiny" type="number" name="quantity" min="1" max="{{ $b->quantity - 1 }}" value="{{ $b->quantity - 1 }}">
                                             <button class="ix-btn ix-btn--sm" type="submit">{{ __('Reduce at renewal') }}</button>
                                         </form>
@@ -108,15 +108,15 @@
                 </ul>
             @endif
 
-            <h3 class="ix-label" style="margin-top: 24px;">{{ __('Who holds a licence') }}</h3>
+            <h3 class="ix-label ix-u-mt-24">{{ __('Who holds a licence') }}</h3>
             <ul class="ix-list" data-licence-people>
                 @foreach ($ov['people'] as $p)
                     @php($sl = $stateLabel[$p['state']] ?? ['Has a licence', 'done'])
-                    <li style="padding: 12px 14px;" data-person="{{ $p['user']->getKey() }}">
-                        <strong>{{ $p['user']->name }}</strong> <span class="ix-hint" style="display:inline">{{ $p['role'] === 'owner' ? __('Owner') : (\Laravel\Jetstream\Jetstream::findRole((string) $p['role'])?->name ?? ucfirst((string) $p['role'])) }}</span>
+                    <li class="ix-u-p-12-14" data-person="{{ $p['user']->getKey() }}">
+                        <strong>{{ $p['user']->name }}</strong> <span class="ix-hint ix-u-inline">{{ $p['role'] === 'owner' ? __('Owner') : (\Laravel\Jetstream\Jetstream::findRole((string) $p['role'])?->name ?? ucfirst((string) $p['role'])) }}</span>
                         <span class="ix-chip ix-chip--{{ $sl[1] }}">{{ __($sl[0]) }}</span>
                         @if ($isOwner && ! $p['locked'])
-                            <div class="ix-actions" style="margin-top:8px">
+                            <div class="ix-actions ix-u-mt-8">
                                 @if (in_array($p['state'], ['lapsed', 'released'], true))
                                     <a class="ix-btn ix-btn--sm" href="{{ route('licences.confirm', ['team' => $team->uuid, 'action' => 'assign', 'user' => $p['user']->getKey()]) }}">{{ __('Give a licence') }}</a>
                                 @else
@@ -124,7 +124,7 @@
                                     @if ($without->isNotEmpty())
                                         <form method="get" action="{{ route('licences.confirm', ['team' => $team->uuid, 'action' => 'reassign']) }}" class="ix-actions">
                                             <input type="hidden" name="user" value="{{ $p['user']->getKey() }}">
-                                            <label class="ix-hint" for="to-{{ $p['user']->getKey() }}" style="margin:0">{{ __('Move it to') }}</label>
+                                            <label class="ix-hint ix-u-m-0" for="to-{{ $p['user']->getKey() }}">{{ __('Move it to') }}</label>
                                             <select id="to-{{ $p['user']->getKey() }}" class="ix-select ix-select--auto" name="to">
                                                 @foreach ($without as $w)<option value="{{ $w['user']->getKey() }}">{{ $w['user']->name }}</option>@endforeach
                                             </select>
@@ -152,20 +152,20 @@
             @endif
 
             @if ($ov['history']->isNotEmpty())
-                <h3 class="ix-label" style="margin-top: 20px;">{{ __('Purchase history') }}</h3>
+                <h3 class="ix-label ix-u-mt-20">{{ __('Purchase history') }}</h3>
                 <ul class="ix-list" data-purchase-history>
                     @foreach ($ov['history'] as $event)
-                        <li style="padding: 10px 14px;">{{ __($labels[$event->type] ?? $event->type) }} <span class="ix-ref">{{ $event->created_at->diffForHumans() }}</span></li>
+                        <li class="ix-u-p-10-14">{{ __($labels[$event->type] ?? $event->type) }} <span class="ix-ref">{{ $event->created_at->diffForHumans() }}</span></li>
                     @endforeach
                 </ul>
             @endif
             <p class="ix-hint" data-invoices-note>{{ __('Invoices and receipts for every payment are issued by the payment service and sent to the owner by email. They are not shown here yet.') }}</p>
 
             @if ($ov['events']->isNotEmpty())
-                <h3 class="ix-label" style="margin-top: 20px;">{{ __('Recent changes') }}</h3>
+                <h3 class="ix-label ix-u-mt-20">{{ __('Recent changes') }}</h3>
                 <ul class="ix-list">
                     @foreach ($ov['events'] as $event)
-                        <li style="padding: 10px 14px;">{{ __($labels[$event->type] ?? $event->type) }}@if($event->subject) — {{ $event->subject }}@endif <span class="ix-ref">{{ $event->created_at->diffForHumans() }}</span></li>
+                        <li class="ix-u-p-10-14">{{ __($labels[$event->type] ?? $event->type) }}@if($event->subject) — {{ $event->subject }}@endif <span class="ix-ref">{{ $event->created_at->diffForHumans() }}</span></li>
                     @endforeach
                 </ul>
             @endif

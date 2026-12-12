@@ -817,7 +817,7 @@ resources/views/business/appointments/reports.blade.php,Blade view,,104,,,,,,,Lo
 resources/views/business/appointments/show.blade.php,Blade view,,190,,,,,,,Low,,Not reviewed,,,
 resources/views/business/book/_facts.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
 resources/views/business/book/confirm.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
-resources/views/business/book/show.blade.php,Blade view,,158,,,,,,,Low,10 inline styles,Improvement identified,,,
+resources/views/business/book/show.blade.php,Blade view,,158,,,,,,,Low,10 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/business/booking-settings.blade.php,Blade view,,72,,,,,,,Low,,Not reviewed,,,
 resources/views/business/booking/_nav.blade.php,Blade view,,14,,,,,,,Low,,Not reviewed,,,
 resources/views/business/booking/closures.blade.php,Blade view,,127,,,,,,,Low,,Not reviewed,,,
@@ -1066,11 +1066,11 @@ resources/views/points/index.blade.php,Blade view,,345,,,,,,yes,Medium,345 lines
 resources/views/policy.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
 resources/views/profile/_achievements.blade.php,Blade view,,110,,,,,,,Low,,Not reviewed,,,
 resources/views/profile/_badges.blade.php,Blade view,,47,,,,,,,Low,,Not reviewed,,,
-resources/views/profile/delete-user-form.blade.php,Blade view,,73,,,,,,,Low,8 inline styles,Improvement identified,,,
+resources/views/profile/delete-user-form.blade.php,Blade view,,73,,,,,,,Low,8 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/profile/edit.blade.php,Blade view,,35,,,,,,,Low,,Not reviewed,,,
 resources/views/profile/logout-other-browser-sessions-form.blade.php,Blade view,,85,,,,,,,Low,,Not reviewed,,,
-resources/views/profile/show.blade.php,Blade view,,229,,,,,,,Low,18 inline styles,Improvement identified,,,
-resources/views/profile/two-factor-authentication-form.blade.php,Blade view,,117,,,,,,yes,Low,10 inline styles,Improvement identified,,,
+resources/views/profile/show.blade.php,Blade view,,229,,,,,,,Low,18 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
+resources/views/profile/two-factor-authentication-form.blade.php,Blade view,,117,,,,,,yes,Low,10 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/profile/update-password-form.blade.php,Blade view,,39,,,,,,,Low,,Not reviewed,,,
 resources/views/profile/update-profile-information-form.blade.php,Blade view,,107,,,,,,,Low,,Not reviewed,,,
 resources/views/questions/index.blade.php,Blade view,,107,,,,,,,Low,,Not reviewed,,,
@@ -1085,31 +1085,31 @@ resources/views/resources/unavailable.blade.php,Blade view,,7,,,,,,,Low,,Not rev
 resources/views/search_results.blade.php,Blade view,,9,,,,,,,Low,,Not reviewed,,,
 resources/views/security.blade.php,Blade view,,1,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/_remove-form.blade.php,Blade view,,16,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/form.blade.php,Blade view,,175,,,,,,yes,Low,8 inline styles,Improvement identified,,,
+resources/views/seminars/form.blade.php,Blade view,,175,,,,,,yes,Low,8 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/seminars/index.blade.php,Blade view,,71,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/invoice.blade.php,Blade view,,38,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/invoices.blade.php,Blade view,,26,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/moderation-payments.blade.php,Blade view,,42,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/moderation.blade.php,Blade view,,75,,,,,,yes,Low,11 inline styles,Improvement identified,,,
+resources/views/seminars/moderation.blade.php,Blade view,,75,,,,,,yes,Low,11 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/seminars/p2p-room.blade.php,Blade view,,65,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/payouts.blade.php,Blade view,,119,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/receipt.blade.php,Blade view,,30,,,,,,yes,Low,,Not reviewed,,,
 resources/views/seminars/room.blade.php,Blade view,,35,,,,,,yes,Low,,Not reviewed,,,
-resources/views/seminars/show.blade.php,Blade view,,248,,,,,,yes,Low,15 inline styles,Improvement identified,,,
-resources/views/solutions/create.blade.php,Blade view,,136,,,,,,,Low,22 inline styles,Improvement identified,,,
+resources/views/seminars/show.blade.php,Blade view,,248,,,,,,yes,Low,15 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
+resources/views/solutions/create.blade.php,Blade view,,136,,,,,,,Low,22 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class. The 18px button icon rule needed a button-scoped utility.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/solutions/index.blade.php,Blade view,,105,,,,,,,Low,,Not reviewed,,,
 resources/views/solutions/view.blade.php,Blade view,,157,,,,,,,Low,,Not reviewed,,,
 resources/views/status.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
 resources/views/support/mine.blade.php,Blade view,,30,,,,,,,Low,,Not reviewed,,,
 resources/views/support/show.blade.php,Blade view,,50,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/_seats.blade.php,Blade view,,173,,,,,,,Low,19 inline styles,Improvement identified,,,
+resources/views/teams/_seats.blade.php,Blade view,,173,,,,,,,Low,19 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/teams/create-team-form.blade.php,Blade view,,70,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/create.blade.php,Blade view,,12,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/delete-team-form.blade.php,Blade view,,49,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/invitation-confirm.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/join.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/show.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/team-member-manager.blade.php,Blade view,,359,,,,,,,Medium,359 lines; 19 inline styles,Improvement identified,,,
+resources/views/teams/team-member-manager.blade.php,Blade view,,359,,,,,,,Medium,359 lines; 19 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class. Team member manager still keeps its long-file note for 2j.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/teams/transfer-ownership-form.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/update-team-name-form.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
 resources/views/terms.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
@@ -1119,7 +1119,7 @@ resources/views/topics/_picker.blade.php,Blade view,,29,,,,,,,Low,,Not reviewed,
 resources/views/topics/_rail.blade.php,Blade view,,25,,,,,,,Low,,Not reviewed,,,
 resources/views/topics/_search_filter.blade.php,Blade view,,20,,,,,,,Low,,Not reviewed,,,
 resources/views/topics/index.blade.php,Blade view,,57,,,,,,,Low,,Not reviewed,,,
-resources/views/topics/show.blade.php,Blade view,,90,,,,,,,Low,9 inline styles,Improvement identified,,,
+resources/views/topics/show.blade.php,Blade view,,90,,,,,,,Low,9 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
 resources/views/trust/report.blade.php,Blade view,,34,,,,,,yes,Low,,Not reviewed,,,
 resources/views/trust/standing.blade.php,Blade view,,93,,,,,,yes,Low,,Not reviewed,,,
 resources/views/vendor/jetstream/components/action-message.blade.php,Blade view,,11,,,,,,yes,Low,,Not reviewed,,,

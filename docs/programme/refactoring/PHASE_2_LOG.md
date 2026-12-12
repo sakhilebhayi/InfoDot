@@ -321,6 +321,29 @@ The lock, the history record and the message to the platform are unchanged, as a
 - Platform and licensing tests: 446 passed.
 - Full suite: 4,239 passed, 4 skipped, 9 incomplete, 1 failed. The failure is a flaky test that was already there: `SeminarVideoTest` checks the room page never contains `eyJ`, and a random token on the page can contain those letters. It passed on three re-runs. Reported, not changed here.
 
+## 2i: inline styles out of the views
+
+11 views had hard-coded `style=""` attributes. The homepage is left out while PR #528 is open: profile, account deletion, two-step sign-in, seats, the team member manager, the seminar form, page and moderation, the add-a-solution form, topics and the booking calendar.
+
+**The change.**
+- Each inline declaration became a class in a new `resources/css/utilities.css`, one class per declaration, holding the same token or value (`ix-u-ink-2` is `color: var(--ix-text-2)`, `ix-u-mt-16` is `margin-top: 16px`).
+- The file is imported last and unlayered, so like the inline styles it replaces it wins over the component rules.
+- Styles that depended on data became `@class` (Blade) or `:class` (Alpine).
+- Four one-off layouts got names: `ix-split--wide-main`, `ix-cal-grid`, `ix-cal-cell`, `ix-qr-plate`.
+- The prefix `ix-u-` keeps them clear of existing names (`ix-grid` and `ix-inline` were already taken).
+
+**How it was proved.**
+- **Page captures:** a temporary test captured 32 pages and states before and after. It covered every moved style: host, attendee and visitor seminar pages, the role dialog, the two-step sign-in setup and recovery codes, blocked deletion, the booking calendar with past days, and more.
+- **Browser comparison:** a comparison page loaded each pair with its own built CSS and compared the computed style of every element, including `::before` and `::after`, and every element's box. That ran at 1280 and 375 px wide, in light and dark.
+- **First run:** one difference. A button icon on the add-a-solution page grew from 16 to 18 px, because `.ix-btn .material-symbols-rounded` beats a single class. A button-scoped rule fixed it.
+- **Final run:** 0 differences across 25,062 elements, in light and dark.
+- **CSS build:** apart from `utilities.css`, the built CSS is byte-identical to before.
+- **Not covered by the comparison:** the two Alpine bindings change only in the browser. Neither element has a more specific rule that could beat the new class.
+
+**Checks:**
+- Impeccable detector: no findings.
+- Full suite: 4,240 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:

@@ -33,7 +33,7 @@
 
             <x-slot name="form">
                 <div class="col-span-6">
-                    <div class="max-w-xl text-sm" style="color: var(--ix-text-2);">
+                    <div class="max-w-xl text-sm ix-u-ink-2">
                         {{ __('Enter the email address of the person you want to add to this company.') }}
                     </div>
                 </div>
@@ -51,27 +51,26 @@
                         <x-jet-label id="add-member-role" value="{{ __('Role') }}" />
                         <x-jet-input-error for="role" />
 
-                        <div class="relative z-0 overflow-hidden" role="group" aria-labelledby="add-member-role" style="border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius);">
+                        <div class="relative z-0 overflow-hidden ix-u-border-strong ix-u-radius" role="group" aria-labelledby="add-member-role">
                             @foreach (collect($this->roles)->filter(fn ($r) => in_array($r->key, \App\Support\TeamRoles::assignableBy(auth()->user(), $team), true))->values() as $index => $role)
                                 @php($selected = isset($addTeamMemberForm['role']) && $addTeamMemberForm['role'] === $role->key)
-                                <button type="button" class="relative flex w-full items-start justify-between gap-3 px-4 py-3 text-left focus:z-10"
+                                <button type="button" @class(['relative flex w-full items-start justify-between gap-3 px-4 py-3 text-left focus:z-10', 'ix-u-border-top' => $index > 0, 'ix-u-bg-signal-wash' => $selected])
                                                 aria-pressed="{{ $selected ? 'true' : 'false' }}"
-                                                style="{{ $index > 0 ? 'border-top: 1px solid var(--ix-rule);' : '' }} {{ $selected ? 'background: var(--ix-signal-wash);' : '' }}"
                                                 wire:click="$set('addTeamMemberForm.role', '{{ $role->key }}')">
                                     <div>
                                         <!-- Role Name -->
-                                        <div class="text-sm" style="font-weight: {{ $selected ? '600' : '500' }};">
+                                        <div @class(['text-sm', 'ix-u-w-600' => $selected, 'ix-u-w-500' => ! $selected])>
                                             {{ $role->name }}
                                         </div>
 
                                         <!-- Role Description -->
-                                        <div class="mt-1 text-xs" style="color: var(--ix-text-2);">
+                                        <div class="mt-1 text-xs ix-u-ink-2">
                                             {{ $role->description }}
                                         </div>
                                     </div>
 
                                     @if ($selected)
-                                        <span class="material-symbols-rounded" aria-hidden="true" style="color: var(--ix-signal-text);">check</span>
+                                        <span class="material-symbols-rounded ix-u-ink-signal" aria-hidden="true">check</span>
                                     @endif
                                 </button>
                             @endforeach
@@ -177,10 +176,10 @@
             <x-slot name="content">
                 <div>
                     @foreach ($team->teamInvitations as $invitation)
-                        <div class="flex flex-wrap items-center justify-between gap-3 py-3" style="{{ $loop->first ? '' : 'border-top: 1px solid var(--ix-rule);' }}">
+                        <div @class(['flex flex-wrap items-center justify-between gap-3 py-3', 'ix-u-border-top' => ! $loop->first])>
                             <div class="min-w-0">
-                                <div class="truncate" style="color: var(--ix-text-2);">{{ $invitation->email }}</div>
-                                <div class="text-xs" style="color: var(--ix-text-3);">
+                                <div class="truncate ix-u-ink-2">{{ $invitation->email }}</div>
+                                <div class="text-xs ix-u-ink-3">
                                     @if ($invitation->isExpired())
                                         <span class="ix-chip ix-chip--open">{{ __('Expired') }}</span>
                                         {{ __('Ran out on :date and holds no licence. Send it again to give it another :days days.', ['date' => $invitation->expires_at->timezone(config('app.timezone'))->format('j M Y'), 'days' => config('licensing.invitation_days', 14)]) }}
@@ -197,7 +196,7 @@
                                 </button>
                                 @if (Gate::check('removeTeamMember', $team))
                                     <!-- Cancel Team Invitation -->
-                                    <button type="button" class="ix-btn ix-btn--sm ix-btn--ghost" style="color: var(--ix-danger);"
+                                    <button type="button" class="ix-btn ix-btn--sm ix-btn--ghost ix-u-ink-danger"
                                                         wire:click="cancelTeamInvitation({{ $invitation->id }})"
                                                         aria-label="{{ __('Cancel the invitation to :email', ['email' => $invitation->email]) }}">
                                         {{ __('Cancel') }}
@@ -227,7 +226,7 @@
             <x-slot name="content">
                 <div>
                     @foreach ($team->users->sortBy('name') as $user)
-                        <div class="flex items-center justify-between gap-3 py-3" style="{{ $loop->first ? '' : 'border-top: 1px solid var(--ix-rule);' }}">
+                        <div @class(['flex items-center justify-between gap-3 py-3', 'ix-u-border-top' => ! $loop->first])>
                             <div class="flex min-w-0 items-center gap-3">
                                 <x-ix.avatar :user="$user" :alt="$user->name" />
                                 <div class="min-w-0 truncate">{{ $user->name }}</div>
@@ -240,20 +239,20 @@
                                         {{ (Laravel\Jetstream\Jetstream::findRole(\App\Support\TeamRoles::normalise($user->membership->role))?->name ?? ucfirst($user->membership->role)) }}
                                     </button>
                                 @elseif (Laravel\Jetstream\Jetstream::hasRoles())
-                                    <div class="text-sm" style="color: var(--ix-text-2);">
+                                    <div class="text-sm ix-u-ink-2">
                                         {{ (Laravel\Jetstream\Jetstream::findRole(\App\Support\TeamRoles::normalise($user->membership->role))?->name ?? ucfirst($user->membership->role)) }}
                                     </div>
                                 @endif
 
                                 <!-- Leave Team -->
                                 @if ($this->user->id === $user->id)
-                                    <button class="ix-btn ix-btn--sm ix-btn--ghost" style="color: var(--ix-danger);" wire:click="$toggle('confirmingLeavingTeam')">
+                                    <button class="ix-btn ix-btn--sm ix-btn--ghost ix-u-ink-danger" wire:click="$toggle('confirmingLeavingTeam')">
                                         {{ __('Leave') }}
                                     </button>
 
                                 <!-- Remove Team Member -->
                                 @elseif (Gate::check('removeTeamMember', $team) && \App\Support\TeamRoles::canChange(auth()->user(), $team, $user))
-                                    <button class="ix-btn ix-btn--sm ix-btn--ghost" style="color: var(--ix-danger);" wire:click="confirmTeamMemberRemoval('{{ $user->id }}')">
+                                    <button class="ix-btn ix-btn--sm ix-btn--ghost ix-u-ink-danger" wire:click="confirmTeamMemberRemoval('{{ $user->id }}')">
                                         {{ __('Remove') }}
                                     </button>
                                 @endif
@@ -272,27 +271,26 @@
         </x-slot>
 
         <x-slot name="content">
-            <div class="relative z-0 overflow-hidden" style="border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius);">
+            <div class="relative z-0 overflow-hidden ix-u-border-strong ix-u-radius">
                 @foreach (collect($this->roles)->filter(fn ($r) => in_array($r->key, \App\Support\TeamRoles::assignableBy(auth()->user(), $team), true))->values() as $index => $role)
                     @php($selected = $currentRole == $role->key)
-                    <button type="button" class="relative flex w-full items-start justify-between gap-3 px-4 py-3 text-left focus:z-10"
+                    <button type="button" @class(['relative flex w-full items-start justify-between gap-3 px-4 py-3 text-left focus:z-10', 'ix-u-border-top' => $index > 0, 'ix-u-bg-signal-wash' => $selected])
                                     aria-pressed="{{ $selected ? 'true' : 'false' }}"
-                                    style="{{ $index > 0 ? 'border-top: 1px solid var(--ix-rule);' : '' }} {{ $selected ? 'background: var(--ix-signal-wash);' : '' }}"
                                     wire:click="$set('currentRole', '{{ $role->key }}')">
                         <div>
                             <!-- Role Name -->
-                            <div class="text-sm" style="font-weight: {{ $selected ? '600' : '500' }}; color: var(--ix-text);">
+                            <div @class(['text-sm', 'ix-u-w-600' => $selected, 'ix-u-w-500' => ! $selected, 'ix-u-ink'])>
                                 {{ $role->name }}
                             </div>
 
                             <!-- Role Description -->
-                            <div class="mt-1 text-xs" style="color: var(--ix-text-2);">
+                            <div class="mt-1 text-xs ix-u-ink-2">
                                 {{ $role->description }}
                             </div>
                         </div>
 
                         @if ($selected)
-                            <span class="material-symbols-rounded" aria-hidden="true" style="color: var(--ix-signal-text);">check</span>
+                            <span class="material-symbols-rounded ix-u-ink-signal" aria-hidden="true">check</span>
                         @endif
                     </button>
                 @endforeach
