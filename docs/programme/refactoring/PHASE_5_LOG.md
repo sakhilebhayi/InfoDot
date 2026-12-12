@@ -134,3 +134,32 @@ The 12 Medium-risk console commands and the 15 Jetstream and Fortify actions: si
 - Pint: clean.
 
 **Medium "Not reviewed" after 5d:** 105 files, down from 132.
+
+## 5e: models, mails, policies, providers, listeners and jobs
+
+The 47 Medium-risk models, mails, policies, service providers, listeners, the notice email job and the identity entity. All were read. They are small and nearly all covered; four had no description and now have one. No code changed.
+
+**New tests** (47, by an agent from a brief, run against the unchanged code and committed on their own):
+- `Phase5e/SmallModelsPinTest` (13): five models at 75% (`EarnerProfile`, `SupportMessage`, `BusinessFeature`, `AccountSuspensionEvent`, `ContentChange`): tables, casts, relations, scopes, and that the two trails refuse to be changed or deleted.
+- `Phase5e/AccountMailsPinTest` (13): the account-closed email (was 78%) and the security notice (was 90%) for every kind, word for word.
+- `Phase5e/TeamPolicyPinTest` (13): every company ability for the owner, administrator, manager, member, the old editor role, an outsider and a personal workspace.
+- `Phase5e/RecordPlatformSessionPinTest` (8, was 80%): how a platform sign-in is recorded, and what records nothing.
+
+**Changes:** class descriptions on `AuthServiceProvider`, `JetstreamServiceProvider`, `User` and `TeamPolicy`.
+
+**No change:** `SendNoticeEmail` (complexity 16) is a list of guards, each one line, in the order they must run. `Team`, `User` and `UserNotice` are long but made of short methods.
+
+**Found, not fixed:**
+- The account-closed email shows the person's name without the clean-up it was meant to get: the class cleans it, but Laravel lets the public `$name` property overwrite the cleaned value. Blade still escapes it, so nothing runs; Markdown characters are just not stripped.
+- An unknown security notice kind is sent with the "Two-factor sign-in was turned off" subject and text.
+- Some security notices read awkwardly because the date is added at the end: "...and the old ones stopped working on 12 December 2026."
+- Both emails say "Manage your notifications", though the security notice cannot be switched off and the account-closed email is the last one sent.
+- A platform sign-in is recorded for a person id with no account and for a switched-off platform.
+- A gig earner with no terms version counts as having accepted the terms when no version is configured.
+
+**Checks:**
+- full suite: 5,224 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Not reviewed" after 5e:** 58 files, down from 105.
