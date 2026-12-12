@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Contracts\Console\Kernel;
+
 /*
  * Prints every registered route in registration order (the order that decides which route answers a request): methods,
  * URI, name, action, middleware, parameter patterns and defaults. Used to show a routes refactor changes nothing:
@@ -11,7 +13,7 @@
 $root = $argv[1] ?? getcwd();
 require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
-$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+$app->make(Kernel::class)->bootstrap();
 
 foreach (app('router')->getRoutes()->getRoutes() as $route) {
     $action = $route->getAction();
