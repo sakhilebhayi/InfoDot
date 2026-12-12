@@ -66,7 +66,7 @@ class FirstFourPlatforms
                 if ($reasons === []) {
                     $reasons[] = $row['state'] === 'free_to_activate'
                         ? $row['name'].' is free to switch on.'
-                        : 'No price has been set for '.$row['name'].', so it is free for now.';
+                        : 'No price has been set for '.$row['name'].', so nothing is charged.';
                 }
 
                 return ['score' => $score, 'order' => $position++, 'pick' => $this->pick($key, $row, $reasons)];

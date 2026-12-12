@@ -38,8 +38,10 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
 
         $this->assertStringContainsString('Switch on Dot.Forms for Northwind Freight?', $html);
         $this->assertStringContainsString('everyone in Northwind Freight (2 people today)', $html);
-        $this->assertStringContainsString('It is free for now.', $html);
-        $this->assertStringContainsString('No price has been set for Dot.Forms, so nothing is charged', $html);
+        // Owner, 2026-12-12: no "free for now" here either; the page says plainly that nothing is charged.
+        $this->assertStringContainsString('Nothing is charged.', $html);
+        $this->assertStringContainsString('No price has been set for Dot.Forms.', $html);
+        $this->assertStringNotContainsStringIgnoringCase('free for now', $html);
         $this->assertStringContainsString('No charge will ever be made without new, explicit consent.', $html);
         $this->assertStringContainsString('You can switch it off again whenever you like', $html);
         $this->assertStringContainsString('data-platform-confirm="on"', $html);
@@ -54,7 +56,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
         $this->actingAs($team->owner)->get('/platforms/forms/switch-on')->assertOk()
             ->assertSee('It is free.')
             ->assertSee('no charge will ever be made without new, explicit consent')
-            ->assertDontSee('It is free for now.');
+            ->assertDontSee('No price has been set for Dot.Forms.');
     }
 
     public function test_an_owner_switches_an_unpriced_platform_on_from_the_catalogue(): void
