@@ -52,7 +52,6 @@
 
     <section class="ix-chap" id="path" aria-labelledby="path-h">
         <h2 class="ix-chap__h" id="path-h"><span class="material-symbols-rounded" aria-hidden="true">format_list_numbered</span>Your path</h2>
-        <p class="ix-chap__intro">Everything is free for now, and paid plans are on the way.</p>
         <ol class="ix-legs ix-legs--days">
             @foreach ($steps as [$title, $body, $done, $url, $go])
                 <li @class(['ix-leg', 'is-done' => $done, 'is-today' => $next === $loop->iteration]) id="step-{{ $loop->iteration }}">
