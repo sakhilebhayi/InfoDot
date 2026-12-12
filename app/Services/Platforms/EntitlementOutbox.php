@@ -80,6 +80,7 @@ class EntitlementOutbox
     {
         $sent = 0;
         $unreachable = 0;
+        $notReady = [];
 
         $due = DB::table('entitlement_outbox')->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
             ->orderBy('id')->limit($limit)->get();
@@ -97,6 +98,10 @@ class EntitlementOutbox
             $url = EcosystemHandoff::apiUrlFor((string) $row->platform_key, '/api/ecosystem/entitlement');
 
             if ($secret === '' || $url === null) {
+                if (! isset($notReady[$row->platform_key])) {
+                    $notReady[$row->platform_key] = true;
+                    Log::warning('Entitlement events for a platform are waiting: it has no service secret or no trusted address here.', ['platform' => $row->platform_key]);
+                }
                 $this->retryLater($row, 'no service secret or trusted address for this platform', 3600);
 
                 continue;

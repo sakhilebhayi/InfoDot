@@ -38,7 +38,7 @@ class GigModerationController extends Controller
         $data = $request->validate([
             'earner_share' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:'.number_format($gig->price_cents / 100, 2, '.', '')],
             'note' => ['required', 'string', 'min:10', 'max:2000'],
-        ], ['earner_share.max' => 'The earner can be paid at most the gig price, R'.number_format($gig->price_cents / 100, 2, '.', ' ').'.']);
+        ], ['earner_share.max' => 'The earner can be paid at most the gig price, '.Gig::money($gig->price_cents).'.']);
 
         try {
             $this->board->decideDispute($moderator, $gig, (int) round(((float) $data['earner_share']) * 100), $data['note']);
