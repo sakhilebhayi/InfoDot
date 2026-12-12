@@ -140,8 +140,8 @@ class LicenceReminders
             $year = $this->pricing->costOf($extras, 'year');
             $cost = $extras > 0 && $month ? ' For your '.($extras === 1 ? 'one extra person' : "{$extras} extra people").', that is '.SeatLedger::formatMoney($month['total_minor'], $month['currency']).' a month'.($year ? ' or '.SeatLedger::formatMoney($year['total_minor'], $year['currency']).' a year' : '').', excluding VAT.' : '';
 
-            $sent += $this->notify($team, 'grandfather', "gf{$l->grandfathered_until->format('Ymd')}:{$chosen}", 'The free period for your team ends on '.$until, [
-                "Every person already in {$team->name} keeps their place free until {$until}. After that each person other than the owner needs a licence.".$cost,
+            $sent += $this->notify($team, 'grandfather', "gf{$l->grandfathered_until->format('Ymd')}:{$chosen}", 'The transition period for your team ends on '.$until, [
+                "Every person already in {$team->name} keeps their place without a licence until {$until}. After that each person other than the owner needs a licence.".$cost,
                 'Nobody is removed on that day: anyone left without a licence gets a further 14 days, then loses access to the platforms. The owner and administrators never do, and nothing is deleted.',
             ], true);
         });
