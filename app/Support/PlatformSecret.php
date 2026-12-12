@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Services\Brains\Brains;
 use Illuminate\Http\Request;
 
 /**
@@ -29,9 +30,13 @@ final class PlatformSecret
         return false;
     }
 
-    /** Registered in the registry and switched on. */
+    /** Registered in the registry and switched on; or a companion service (Dot.Brains) that is switched on. */
     public static function live(string $platform): bool
     {
+        if (is_array(config('connect.companions.'.$platform))) {
+            return $platform === Brains::KEY && Brains::enabled();
+        }
+
         $entry = config('ecosystem.platforms.'.$platform);
 
         return is_array($entry) && ($entry['active'] ?? true) !== false;

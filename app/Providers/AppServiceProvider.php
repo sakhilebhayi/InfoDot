@@ -396,6 +396,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute((int) config('connect.token_per_minute', 600)), 'connect-token:',
             Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20)), 'connect-token-unproven:',
         ));
+        // Dot.Brains' context read: one per question (the answer is cached for 60 seconds), proved by a Connect token, not a secret.
+        RateLimiter::for('brain-context', fn (Request $request) => Limit::perMinute((int) config('connect.brain_context_per_minute', 120))->by('brain-context:'.$request->ip()));
         // Their own buckets, so a burst of payment or room callbacks cannot lock out sign-in redeems, or the reverse. Verification of the
         // signature happens after the limiter, so the allowance is generous: a 200-person room start sends 200 joins in a minute.
         RateLimiter::for('finance-callbacks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
