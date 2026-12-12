@@ -10,6 +10,7 @@ use App\Services\Connect\TokenIssuer;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -98,6 +99,12 @@ class StepWork
     public static function noun(?string $kind): string
     {
         return $kind === null ? 'task' : (string) config("connect.work_kind_words.$kind.noun", 'checklist');
+    }
+
+    /** Whether a step of this kind must be given to someone (onboarding is about one person; a document is not). */
+    public static function needsPerson(?string $kind): bool
+    {
+        return $kind !== null && (bool) config("connect.work_kind_words.$kind.needs_person", true);
     }
 
     /** Who a step of this kind must be given to: "the person joining", "the person claiming". */
@@ -320,6 +327,15 @@ class StepWork
             return $this->retry($step, 'unreachable');
         }
 
+        return $this->settle($step, $platform, $response);
+    }
+
+    /**
+     * What the platform's answer means for the step: a record made, a refusal (with its reason, a step it cannot read, or no
+     * work route at all), or a try to repeat. A refused token is logged before it is retried.
+     */
+    private function settle(ProcessRunStep $step, string $platform, Response $response): bool
+    {
         if ($response->successful() && is_array($response->json())) {
             $this->apply($step, $platform, $response->json());
 

@@ -1,0 +1,96 @@
+Taking on a new client
+======================
+
+Version 1, approved 1 December 2026 by Thandi Mokoena.
+Owner: Thandi Mokoena.
+What changed in this version: Deposit first.
+Level: Structured.
+
+What it is for
+--------------
+Every new client gets the same start.
+
+When it starts
+--------------
+A client signs the quote.
+
+Before you start
+----------------
+A signed quote.
+
+Information you need
+--------------------
+The client's billing details.
+
+What you need
+-------------
+The letter template.
+
+Who is involved
+---------------
+The owner and the bookkeeper.
+
+Who signs it off
+----------------
+The owner.
+
+How long it takes
+-----------------
+About a week.
+
+Documents to keep
+-----------------
+The welcome letter.
+
+Steps
+-----
+
+1. Send the welcome letter
+   Done by: Member
+   Due: 2 days after the run starts
+   Done in: Dot.docs
+   Have ready:
+   The signed quote
+   How:
+   Use the letter template.
+   Sign it yourself.
+
+2. Take the deposit
+   Done by: Owner
+   Due: the day the run starts
+   Needs approval: only the owner or an administrator marks it done
+   Done in: Dot.Finance, as a sales invoice
+
+3. Check the books
+   Due: 1 day after the run starts
+   Done in: Dot.Ledgerly
+
+4. Tool left empty
+
+What done looks like
+--------------------
+The client is set up and has paid the deposit.
+
+When it is complete
+-------------------
+Deposit received.
+
+How you check it went well
+--------------------------
+Days from quote to deposit.
+
+Common mistakes
+---------------
+Starting work before the deposit.
+
+What to measure
+---------------
+- Days to deposit (days): From the signed quote to the deposit.
+- Clients started
+
+Dot platforms that help
+-----------------------
+Dot.Finance, Dot.docs
+
+This document is saved from InfoDot each time a version is approved. Change the process in InfoDot, not here:
+{link to the process}

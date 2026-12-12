@@ -1,0 +1,12 @@
+Go
+===
+
+Version 1, approved 1 December 2026 by Thandi Mokoena.
+Owner: Thandi Mokoena.
+Level: Essential.
+
+Steps
+-----
+
+This document is saved from InfoDot each time a version is approved. Change the process in InfoDot, not here:
+{link to the process}

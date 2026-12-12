@@ -197,15 +197,7 @@ class CandidateFeed
 
     private function item(string $kind, object $row, array $topics, array $helpful, array $tried = [], array $reused = []): array
     {
-        if ($kind === 'answer') {
-            $independent = $row->accepted_at !== null && $row->accepted_by !== null && (int) $row->accepted_by !== (int) $row->user_id;
-            $hidden = $row->deleted_at !== null || $row->hidden_at !== null || $row->status !== Answer::PUBLISHED || $row->question_hidden_at !== null;
-            $url = route('questions.view', ['qid' => $row->question_id]).'#answer-'.$row->id;
-        } else {
-            $independent = $row->verified_at !== null && $row->verified_by !== null && (int) $row->verified_by !== (int) $row->user_id;
-            $hidden = $row->hidden_at !== null;
-            $url = route('solutions.view', ['id' => $row->id]);
-        }
+        [$independent, $hidden, $url] = $kind === 'answer' ? $this->answerFacts($row) : $this->solutionFacts($row);
 
         return [
             'contribution_ref' => LibraryEntry::refFor($kind, (int) $row->id),
@@ -227,6 +219,34 @@ class CandidateFeed
             'reuse_count' => $kind === 'solution' ? ($reused[$row->id] ?? 0) : 0,
             'hidden' => $hidden,
             'reversed' => ! $independent,
+        ];
+    }
+
+    /**
+     * An answer counts when someone other than its author accepted it; it is hidden when it, or its question, is out of sight.
+     *
+     * @return array{0: bool, 1: bool, 2: string} corroborated independently, hidden, address
+     */
+    private function answerFacts(object $row): array
+    {
+        return [
+            $row->accepted_at !== null && $row->accepted_by !== null && (int) $row->accepted_by !== (int) $row->user_id,
+            $row->deleted_at !== null || $row->hidden_at !== null || $row->status !== Answer::PUBLISHED || $row->question_hidden_at !== null,
+            route('questions.view', ['qid' => $row->question_id]).'#answer-'.$row->id,
+        ];
+    }
+
+    /**
+     * A solution counts when someone other than its author verified it.
+     *
+     * @return array{0: bool, 1: bool, 2: string} corroborated independently, hidden, address
+     */
+    private function solutionFacts(object $row): array
+    {
+        return [
+            $row->verified_at !== null && $row->verified_by !== null && (int) $row->verified_by !== (int) $row->user_id,
+            $row->hidden_at !== null,
+            route('solutions.view', ['id' => $row->id]),
         ];
     }
 

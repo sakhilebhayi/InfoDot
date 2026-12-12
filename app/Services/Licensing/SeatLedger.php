@@ -192,11 +192,11 @@ class SeatLedger
         if ($s['can_buy']) {
             $next = ' Buy a licence to invite someone else'.($price ? " ({$price} per person per month, excluding VAT)" : '').'.';
         } else {
-            $next = ' The owner holds the one free licence, and every other person needs a paid licence'.($price ? " ({$price} per person per month, excluding VAT)" : '').'. Paid licences cannot be bought just now: nothing has been charged and nobody has been removed. You can cancel an unanswered invitation to free its licence.';
+            $next = ' The owner holds the one included licence, and every other person needs a paid licence'.($price ? " ({$price} per person per month, excluding VAT)" : '').'. Paid licences cannot be bought just now: nothing has been charged and nobody has been removed. You can cancel an unanswered invitation to release its licence.';
         }
 
         if ($s['grandfathered']) {
-            $next .= ' This company keeps its current people free until '.$s['grandfathered_until']->format('j F Y').'; adding anyone beyond them needs a paid licence.';
+            $next .= ' This company keeps its current people without a licence until '.$s['grandfathered_until']->format('j F Y').'; adding anyone beyond them needs a paid licence.';
         }
 
         return $base.$next;

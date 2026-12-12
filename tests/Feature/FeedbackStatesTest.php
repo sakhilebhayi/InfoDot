@@ -8,6 +8,7 @@ use App\Support\Toast;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ViewErrorBag;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 10: working, waiting, asking and telling. Success is shown only after the server has said yes; nothing irreversible goes ahead without a question. */
@@ -74,7 +75,9 @@ class FeedbackStatesTest extends TestCase
         $this->assertSame([], $left, 'use data-confirm on the form instead of the native confirm()');
 
         foreach (['business/booking/providers', 'business/booking/types', 'business/verification', 'seminars/_remove-form', 'seminars/show', 'business/appointments/show', 'business/appointments/list', 'my-bookings/index', 'my-bookings/show'] as $view) {
-            $this->assertStringContainsString('data-confirm="', (string) file_get_contents(resource_path("views/$view.blade.php")), $view);
+            // A view split into partials (refactoring 2j) keeps them in a folder of its own name.
+            $source = (string) file_get_contents(resource_path("views/$view.blade.php")).implode('', array_map('file_get_contents', glob(resource_path("views/$view/_*.blade.php")) ?: []));
+            $this->assertStringContainsString('data-confirm="', $source, $view);
         }
     }
 
@@ -105,7 +108,7 @@ class FeedbackStatesTest extends TestCase
 
     public function test_the_stylesheet_has_the_spinner_skeleton_and_dialog_and_they_use_the_duration_tokens(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['@keyframes ix-spin', '@keyframes ix-pulse', '.ix-btn.is-busy::before', '.ix-skel', '.ix-confirm::backdrop', '.ixa-chart.is-loading'] as $needle) {
             $this->assertStringContainsString($needle, $css, $needle);

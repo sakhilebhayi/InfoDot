@@ -8,6 +8,7 @@ use App\Models\SeminarPayoutAccount;
 use App\Models\SeminarSellerProfile;
 use App\Services\Seminars\FinanceMarketplace;
 use App\Services\Seminars\MarketplaceUnavailable;
+use App\Support\Capture\Capture;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -85,11 +86,13 @@ class SeminarPayoutsController extends Controller
     public function seller(Request $request): RedirectResponse
     {
         $this->switchedOn();
+        // `412 345 6789` is read into its ten digits; seminar receipts are South African, so the South African shape applies.
+        Capture::read($request, ['vat_number' => 'vat:ZA']);
         $data = $request->validate([
             'trading_name' => ['required', 'string', 'max:100'],
-            'vat_number' => ['nullable', 'regex:/^4\d{9}$/'],
+            'vat_number' => Capture::rule('vat:ZA', 30),
             'authorises_receipts' => ['nullable', 'boolean'],
-        ], ['vat_number.regex' => 'A South African VAT number is 10 digits and starts with 4. Leave it empty if you are not registered for VAT.']);
+        ]);
 
         SeminarSellerProfile::updateOrCreate(['user_id' => $request->user()->id], [
             'trading_name' => $data['trading_name'], 'vat_number' => $data['vat_number'] ?: null, 'authorises_receipts' => $request->boolean('authorises_receipts'),

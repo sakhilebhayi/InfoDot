@@ -3,6 +3,7 @@
 namespace App\Services\Licensing;
 
 use App\Models\LicenceBatch;
+use App\Models\PlatformPlanOrder;
 use App\Models\Team;
 use App\Support\Knowledge\Signature;
 use Illuminate\Http\Client\ConnectionException;
@@ -46,7 +47,7 @@ class FinanceCheckout
             'total_minor' => $batch->total_minor, 'currency' => $batch->currency, 'customer' => ['name' => $name, 'email' => $email],
         ], JSON_UNESCAPED_SLASHES);
 
-        $json = $this->post((string) config('licensing.finance.checkout_path'), $body, $batch, 'checkout');
+        $json = $this->post((string) config('licensing.finance.checkout_path'), $body, $batch->uuid, 'checkout');
         $url = is_array($json) ? ($json['checkout_url'] ?? null) : null;
 
         if (! is_string($url) || ! $this->safeUrl($url)) {
@@ -71,15 +72,66 @@ class FinanceCheckout
         }
 
         $body = (string) json_encode([
-            'batch_uuid' => $batch->uuid, 'team_uuid' => (string) $team->uuid, 'action' => $newQuantity === null ? 'cancel' : 'reduce',
+            'batch_uuid' => $batch->uuid, 'team_uuid' => (string) $team->uuid, 'action' => $newQuantity === null ? 'cancel' : 'reduce', 'mode' => 'at_period_end',
             'quantity_next' => $newQuantity, 'effective' => $batch->period_end?->toIso8601String(),
         ], JSON_UNESCAPED_SLASHES);
 
-        $this->post((string) config('licensing.finance.cancel_path'), $body, $batch, 'change');
+        $this->post((string) config('licensing.finance.cancel_path'), $body, $batch->uuid, 'change');
+    }
+
+    /**
+     * Commercial readiness C8: starts Finance's checkout for one paid platform plan. The same signed call and contract as a licence batch,
+     * with `product: platform_plan` and the platform and plan it is for; the order uuid is the reference Finance is idempotent on.
+     *
+     * @return string the checkout address to send the owner to
+     *
+     * @throws LicenceRefused
+     */
+    public function startPlan(PlatformPlanOrder $order, Team $team, string $platform, string $plan, string $name, string $email): string
+    {
+        if (! $this->configured()) {
+            throw new LicenceRefused('Paid plans cannot be bought just now: payments are not connected yet. Nothing has been charged.');
+        }
+
+        $body = (string) json_encode([
+            'batch_uuid' => $order->uuid, 'team_uuid' => (string) $team->uuid, 'quantity' => 1, 'interval' => $order->interval,
+            'total_minor' => $order->amount_minor, 'currency' => $order->currency, 'customer' => ['name' => $name, 'email' => $email],
+            'product' => 'platform_plan', 'platform' => $platform, 'plan' => $plan,
+        ], JSON_UNESCAPED_SLASHES);
+
+        $json = $this->post((string) config('licensing.finance.checkout_path'), $body, $order->uuid, 'plan_checkout');
+        $url = is_array($json) ? ($json['checkout_url'] ?? null) : null;
+
+        if (! is_string($url) || ! $this->safeUrl($url)) {
+            Log::warning('licence.checkout_answer_unusable', ['batch' => $order->uuid]);
+
+            throw new LicenceRefused('The payment service did not give a checkout address. Nothing has been charged. Please try again in a few minutes.');
+        }
+
+        return $url;
+    }
+
+    /**
+     * Tells Finance a paid platform plan should stop renewing. Only when enabled; otherwise refused, so the owner is never told a plan
+     * will stop while the payment provider still charges it.
+     *
+     * @throws LicenceRefused
+     */
+    public function cancelPlan(PlatformPlanOrder $order, Team $team, ?string $effective): void
+    {
+        if (! $this->cancelEnabled()) {
+            throw new LicenceRefused('Stopping a paid plan online is not available yet. Nothing has been changed and nothing will stop renewing until it is.');
+        }
+
+        $body = (string) json_encode([
+            'batch_uuid' => $order->uuid, 'team_uuid' => (string) $team->uuid, 'action' => 'cancel', 'mode' => 'at_period_end', 'quantity_next' => null, 'effective' => $effective,
+        ], JSON_UNESCAPED_SLASHES);
+
+        $this->post((string) config('licensing.finance.cancel_path'), $body, $order->uuid, 'plan_change');
     }
 
     /** @return array<string, mixed>|null */
-    private function post(string $path, string $body, LicenceBatch $batch, string $what): ?array
+    private function post(string $path, string $body, string $ref, string $what): ?array
     {
         $url = rtrim((string) config('licensing.finance.url'), '/').'/'.ltrim($path, '/');
 
@@ -89,11 +141,11 @@ class FinanceCheckout
                 ->withHeaders(['X-InfoDot-Platform' => (string) config('licensing.finance.platform', 'infodot')] + Signature::headers((string) config('licensing.finance.secret'), $body))
                 ->post($url);
         } catch (ConnectionException $e) {
-            Log::warning('licence.finance_unreachable', ['what' => $what, 'batch' => $batch->uuid, 'reason' => class_basename($e)]);
+            Log::warning('licence.finance_unreachable', ['what' => $what, 'batch' => $ref, 'reason' => class_basename($e)]);
 
             throw new LicenceRefused('The payment service did not answer in time. Nothing has been charged. Please try again in a few minutes.');
         } catch (Throwable $e) {
-            Log::warning('licence.finance_failed', ['what' => $what, 'batch' => $batch->uuid, 'reason' => class_basename($e)]);
+            Log::warning('licence.finance_failed', ['what' => $what, 'batch' => $ref, 'reason' => class_basename($e)]);
 
             throw new LicenceRefused('The payment service could not be reached. Nothing has been charged. Please try again in a few minutes.');
         }
@@ -103,7 +155,7 @@ class FinanceCheckout
         }
 
         if (! $response->successful()) {
-            Log::warning('licence.finance_refused', ['what' => $what, 'batch' => $batch->uuid, 'status' => $response->status()]);
+            Log::warning('licence.finance_refused', ['what' => $what, 'batch' => $ref, 'status' => $response->status()]);
 
             throw new LicenceRefused('The payment service could not start this just now. Nothing has been charged. Please try again in a few minutes.');
         }

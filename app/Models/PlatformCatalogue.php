@@ -58,7 +58,7 @@ class PlatformCatalogue extends Model
         return match ($this->operational_status) {
             self::MAINTENANCE => "{$this->name} is under maintenance. Your data is safe and nothing about your account has changed. Please try again later.",
             self::UNAVAILABLE => "{$this->name} is temporarily unavailable. Your data is safe and nothing about your account has changed. Please try again later.",
-            self::DEVELOPMENT, self::NOT_LAUNCHED => "{$this->name} is not open to businesses yet.",
+            self::DEVELOPMENT, self::NOT_LAUNCHED => "We are getting {$this->name} ready. It opens here as soon as it is ready.",
             default => null,
         };
     }

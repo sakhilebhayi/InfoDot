@@ -1,0 +1,342 @@
+/* ---------------------------------------------------------------------------------------------------------------------------------
+   R-73: the support and the possibility.
+   The support: the heading holds its place beside five capabilities, each marked with a top rule in its area colour (the Yard's way
+   of marking a list item; never a side stripe). The possibility: the journey's stages as tabs once the script runs, stacked without
+   it; each platform a disclosure row so the stage reads as a short list, not a directory. */
+.hp-support {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 96px 24px 88px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px 64px;
+    align-items: start;
+}
+
+.hp-support__head { position: sticky; top: 96px; }
+
+.hp-support__head h2 {
+    margin: 0 0 20px;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.hp-support__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hp-support__item {
+    padding: 20px 0 24px;
+    border-top: 4px solid var(--tone, var(--ix-text));
+}
+
+.hp-support__item h3 {
+    margin: 0 0 8px;
+    font-weight: 600;
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.3;
+}
+
+.hp-support__item p {
+    margin: 0;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.6;
+}
+
+.hp-support__close {
+    max-width: 58ch;
+    margin: 32px 0 0;
+    color: var(--ix-text);
+    font-weight: 600;
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.55;
+}
+
+.hp-journey {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 88px 24px 96px;
+    border-top: 1px solid var(--ix-rule);
+}
+
+.hp-journey__head { max-width: 900px; }
+
+.hp-journey__head h2 {
+    margin: 0 0 16px;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.hp-journey__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 32px 0 0;
+    padding: 4px;
+    width: max-content;
+    max-width: 100%;
+    border-radius: var(--ix-radius);
+    background: var(--ix-sunken);
+}
+
+.hp-journey__tabs[hidden] { display: none; }
+
+.hp-journey__tab {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--ix-radius);
+    background: transparent;
+    color: var(--ix-text-2);
+    font: 600 var(--dot-text-body-lg-size)/1 var(--ix-font);
+    cursor: pointer;
+    transition: background-color var(--ix-dur-fast) var(--ix-ease), color var(--ix-dur-fast) var(--ix-ease);
+}
+
+.hp-journey__tab:hover { color: var(--ix-text); }
+
+.hp-journey__tab[aria-selected="true"] {
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.hp-journey__tab:focus-visible { outline: 3px solid var(--ix-focus); outline-offset: 2px; }
+
+.hp-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px 64px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 4px solid var(--ix-text);
+}
+
+.hp-stage[hidden] { display: none; }
+.hp-stage:focus-visible { outline: 3px solid var(--ix-focus); outline-offset: 6px; }
+
+/* Once the stages are tabs, the tab names the stage, so the panel's own title is kept for screen readers only. */
+.is-tabbed .hp-stage { margin-top: 24px; }
+.is-tabbed .hp-stage__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.hp-stage__title {
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: var(--dot-text-h2-size);
+    line-height: 1.15;
+}
+
+.hp-stage__line {
+    margin: 0 0 24px;
+    color: var(--ix-text);
+    font-weight: 600;
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
+.hp-stage__own {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hp-stage__own a {
+    display: block;
+    padding: 14px 0 16px;
+    border-top: 1px solid var(--ix-rule);
+    color: var(--ix-text);
+    text-decoration: none;
+}
+
+.hp-stage__own strong {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-lg-size);
+}
+
+.hp-stage__own span {
+    display: block;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.55;
+}
+
+.hp-stage__own a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+
+.hp-stage__label {
+    margin: 0 0 8px;
+    color: var(--ix-text-3);
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.hp-stage__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.hp-tool { border-top: 1px solid var(--ix-rule); }
+
+.hp-tool summary {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.1fr) 20px;
+    gap: 16px;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 0;
+    cursor: pointer;
+    list-style: none;
+}
+
+.hp-tool summary::-webkit-details-marker { display: none; }
+
+.hp-tool summary::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    justify-self: center;
+    border-right: 2px solid var(--ix-text-2);
+    border-bottom: 2px solid var(--ix-text-2);
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform var(--ix-dur-fast) var(--ix-ease);
+}
+
+.hp-tool[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.hp-tool summary:focus-visible { outline: 3px solid var(--ix-focus); outline-offset: 2px; }
+
+.hp-tool summary img { width: 60px; height: 40px; object-fit: contain; }
+
+.hp-tool__name {
+    color: var(--ix-text);
+    font-weight: 600;
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.25;
+}
+
+.hp-tool__role {
+    display: block;
+    color: var(--ix-text-2);
+    font-weight: 400;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.hp-tool__value {
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.45;
+}
+
+.hp-tool summary:hover .hp-tool__name { text-decoration: underline; text-underline-offset: 4px; }
+
+.hp-tool__body {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 12px 76px;
+}
+
+.hp-tool__body dt {
+    margin: 0 0 2px;
+    color: var(--ix-text-3);
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.hp-tool__body dd {
+    margin: 0;
+    max-width: 64ch;
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.6;
+}
+
+.hp-tool__note dd { color: var(--ix-text-2); }
+
+.hp-tool .hp-textlink {
+    display: inline-block;
+    margin: 0 0 18px 76px;
+}
+
+.hp-journey__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+    margin: 32px 0 0;
+}
+
+.hp-journey__more p {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.6;
+}
+
+.hp-support__photo {
+    margin: 32px 0 0;
+}
+
+.hp-support__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--ix-radius);
+}
+
+.hp-journey__week { margin-top: 72px; }
+
+.hp-journey__week h3 {
+    margin: 0;
+    font-weight: 600;
+    font-size: var(--dot-text-h2-size);
+    line-height: 1.2;
+}
+
+.hp-steps h4 {
+    margin: 0 0 6px;
+    font-weight: 600;
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.25;
+}
+
+@media (min-width: 1100px) {
+    .hp-journey .hp-steps--week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    .hp-support,
+    .hp-stage { grid-template-columns: minmax(0, 1fr); }
+    .hp-support__head { position: static; }
+}
+
+@media (max-width: 640px) {
+    .hp-support { padding: 64px 16px 56px; }
+    .hp-support__list { grid-template-columns: minmax(0, 1fr); }
+    .hp-journey { padding: 64px 16px 64px; }
+    .hp-journey__tabs { width: 100%; }
+    .hp-journey__tab { flex: 1 1 auto; padding: 0 12px; }
+    .hp-tool summary { grid-template-columns: 60px minmax(0, 1fr) 20px; }
+    .hp-tool summary::after { grid-column: 3; grid-row: 1; }
+    .hp-tool__value { grid-column: 2 / 3; grid-row: 2; }
+    .hp-tool__body,
+    .hp-tool .hp-textlink { margin-left: 0; }
+}
+

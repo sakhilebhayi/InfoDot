@@ -59,6 +59,7 @@ class NotificationPreferencesTest extends TestCase
 
     public function test_saving_takes_only_choices_a_category_offers(): void
     {
+        config(['seminars.listed' => true]); // seminar choices are on the page only while seminars are listed (owner, 2026-12-11)
         $me = $this->person();
 
         $this->prefs()->save($me, [
@@ -81,6 +82,7 @@ class NotificationPreferencesTest extends TestCase
 
     public function test_the_settings_page_shows_each_category_with_security_locked_and_saves(): void
     {
+        config(['seminars.listed' => true]); // seminar choices are on the page only while seminars are listed (owner, 2026-12-11)
         $me = $this->person();
 
         $this->actingAs($me)->get('/notifications/settings')->assertOk()

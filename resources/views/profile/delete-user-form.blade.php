@@ -13,20 +13,20 @@
             $blocking = app(\App\Actions\Jetstream\DeleteUser::class)->businessesOthersDependOn(auth()->user());
         @endphp
         @if ($blocking->isNotEmpty())
-            <div class="max-w-xl text-sm" style="color: var(--ix-text-2);" data-delete-blocked>
-                <p style="color: var(--ix-text); font-weight: 600;">{{ trans_choice('Your account cannot be deleted yet: you own a company that other people are members of.|Your account cannot be deleted yet: you own companies that other people are members of.', $blocking->count()) }}</p>
-                <p style="margin-top: 8px;">{{ __('Deleting your account would take the company away from everyone in it. For each company below, transfer its ownership to one of its members or delete the company. Then come back here.') }}</p>
+            <div class="max-w-xl text-sm ix-u-ink-2" data-delete-blocked>
+                <p class="ix-u-ink ix-u-w-600">{{ trans_choice('Your account cannot be deleted yet: you own a company that other people are members of.|Your account cannot be deleted yet: you own companies that other people are members of.', $blocking->count()) }}</p>
+                <p class="ix-u-mt-8">{{ __('Deleting your account would take the company away from everyone in it. For each company below, transfer its ownership to one of its members or delete the company. Then come back here.') }}</p>
             </div>
-            <ul class="ix-list" style="margin-top: 16px;">
+            <ul class="ix-list ix-u-mt-16">
                 @foreach ($blocking as $business)
-                    <li class="flex flex-wrap items-center justify-between gap-3" style="padding: 10px 14px;">
-                        <span class="min-w-0" style="font-weight: 600; overflow-wrap: anywhere;">{{ $business->name }} <span style="font-weight: 400; color: var(--ix-text-2);">&middot; {{ trans_choice(':n other member|:n other members', $business->users()->count(), ['n' => $business->users()->count()]) }}</span></span>
+                    <li class="flex flex-wrap items-center justify-between gap-3 ix-u-p-10-14">
+                        <span class="min-w-0 ix-u-w-600 ix-u-break">{{ $business->name }} <span class="ix-u-w-400 ix-u-ink-2">&middot; {{ trans_choice(':n other member|:n other members', $business->users()->count(), ['n' => $business->users()->count()]) }}</span></span>
                         <a class="ix-btn ix-btn--sm" href="{{ route('teams.show', $business->id) }}#transfer">{{ __('Transfer or delete') }}</a>
                     </li>
                 @endforeach
             </ul>
         @else
-        <div class="max-w-xl text-sm" style="color: var(--ix-text-2);">
+        <div class="max-w-xl text-sm ix-u-ink-2">
             {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
         </div>
 

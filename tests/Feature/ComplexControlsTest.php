@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ViewErrorBag;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 4: the searchable select, date picker, time list, file drop area and password field render the real controls underneath, so they work without scripts. */
@@ -171,7 +172,7 @@ class ComplexControlsTest extends TestCase
 
     public function test_the_stylesheet_styles_every_part_of_the_new_controls(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['.ix-combo__list', '.ix-combo__chip', '.ix-combo__box', '.ix-cal__day', '.ix-cal__day.is-selected', ".ix-cal__day[aria-disabled='true']", '.ix-drop.is-over', '.ix-drop__list', '.ix-pop-in--from'] as $selector) {
             $this->assertStringContainsString($selector, $css, $selector);

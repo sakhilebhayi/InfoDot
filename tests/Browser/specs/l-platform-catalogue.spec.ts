@@ -49,7 +49,7 @@ for (const scheme of ['light', 'dark'] as const) {
             await page.setViewportSize({ width: 1440, height: 900 });
             await page.getByRole('link', { name: 'Switch on Dot.Forms' }).click();
             await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Switch on Dot.Forms for ${business.name}?`);
-            await expect(page.getByText('It is free for now.')).toBeVisible();
+            await expect(page.getByText('Nothing is charged.', { exact: true })).toBeVisible();
             await expect(page.getByText('No charge will ever be made without new, explicit consent.')).toBeVisible();
             expect(rows('platform_entitlements', { team_id: business.id })).toHaveLength(0);
 

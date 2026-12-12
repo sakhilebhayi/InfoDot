@@ -13,6 +13,7 @@ use App\Http\Responses\VerifiedEmailResponse;
 use App\Models\User;
 use App\Services\Accounts\AccountSuspension;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -24,6 +25,10 @@ use Laravel\Fortify\Contracts\VerifyEmailResponse;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\Http\Controllers\EmailVerificationNotificationController;
 
+/**
+ * How InfoDot's sign-in works on top of Fortify: the replaced responses, the suspended-account check, the page for each
+ * step and the sign-in limits.
+ */
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
@@ -55,31 +60,41 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
-        // A suspended account cannot sign in. The credentials are checked first, exactly as before, so the suspension
-        // is only ever mentioned to someone who knows the password: a wrong password gets the usual answer.
-        Fortify::authenticateUsing(function (Request $request) {
-            $guard = Auth::guard(config('fortify.guard'));
-            $credentials = $request->only(Fortify::username(), 'password');
+        Fortify::authenticateUsing(fn (Request $request) => $this->authenticate($request));
 
-            if (! $guard->validate($credentials)) {
-                return null;
-            }
+        $this->views();
+        $this->rateLimits();
+    }
 
-            $user = $guard->getLastAttempted();
+    /**
+     * A suspended account cannot sign in. The credentials are checked first, exactly as before, so the suspension is
+     * only ever mentioned to someone who knows the password: a wrong password gets the usual answer.
+     */
+    private function authenticate(Request $request): ?Authenticatable
+    {
+        $guard = Auth::guard(config('fortify.guard'));
+        $credentials = $request->only(Fortify::username(), 'password');
 
-            if ($user instanceof User && $user->isSuspended()) {
-                throw ValidationException::withMessages([Fortify::username() => [AccountSuspension::MESSAGE]]);
-            }
+        if (! $guard->validate($credentials)) {
+            return null;
+        }
 
-            // The framework's own sign-in upgrades an old password hash at this point; keep doing so.
-            $guard->getProvider()->rehashPasswordIfRequired($user, $credentials);
+        $user = $guard->getLastAttempted();
 
-            return $user;
-        });
+        if ($user instanceof User && $user->isSuspended()) {
+            throw ValidationException::withMessages([Fortify::username() => [AccountSuspension::MESSAGE]]);
+        }
 
-        Fortify::loginView(function () {
-            return view('auth.login');
-        });
+        // The framework's own sign-in upgrades an old password hash at this point; keep doing so.
+        $guard->getProvider()->rehashPasswordIfRequired($user, $credentials);
+
+        return $user;
+    }
+
+    /** The page each sign-in step shows. */
+    private function views(): void
+    {
+        Fortify::loginView(fn () => view('auth.login'));
 
         Fortify::registerView(function () {
             // R-73: which homepage button brought the person here (only these values; anything else is ignored). Kept in the session,
@@ -92,26 +107,16 @@ class FortifyServiceProvider extends ServiceProvider
             return view('auth.register');
         });
 
-        Fortify::requestPasswordResetLinkView(function () {
-            return view('auth.forgot-password');
-        });
+        Fortify::requestPasswordResetLinkView(fn () => view('auth.forgot-password'));
+        Fortify::resetPasswordView(fn ($request) => view('auth.reset-password', ['request' => $request]));
+        Fortify::verifyEmailView(fn () => view('auth.verify-email'));
+        Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
+        Fortify::twoFactorChallengeView(fn () => view('auth.two-factor-challenge'));
+    }
 
-        Fortify::resetPasswordView(function ($request) {
-            return view('auth.reset-password', ['request' => $request]);
-        });
-
-        Fortify::verifyEmailView(function () {
-            return view('auth.verify-email');
-        });
-
-        Fortify::confirmPasswordView(function () {
-            return view('auth.confirm-password');
-        });
-
-        Fortify::twoFactorChallengeView(function () {
-            return view('auth.two-factor-challenge');
-        });
-
+    /** The sign-in and two-step code limits. */
+    private function rateLimits(): void
+    {
         RateLimiter::for('login', function (Request $request) {
             // R-54: the address is lower-cased and trimmed, so `A@x.com` and `a@x.com ` are one account to the limiter
             // (they were separate counters, which let a guesser multiply the allowance by changing case).
@@ -127,8 +132,6 @@ class FortifyServiceProvider extends ServiceProvider
             ];
         });
 
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
-        });
+        RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(5)->by($request->session()->get('login.id')));
     }
 }

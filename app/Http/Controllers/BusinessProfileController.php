@@ -192,7 +192,11 @@ class BusinessProfileController extends Controller
         $links = Capture::profileLinks();
         $onRecord = $team->profile;
         $phoneCountry = Country::code($request->input('registration_country')) ?? $onRecord?->phoneCountry() ?? Country::HOME;
-        $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => "phone:$phoneCountry", 'registration_country' => 'country', 'billing_country' => 'country'] + $links['fields']);
+        // A VAT number follows the registration country's shape. The registration number is only tidied (a South African
+        // company number written the standard way): the profile does not say whether the business is a company, a trust or a partnership.
+        $numbersCountry = Country::code($request->input('registration_country'));
+        $vat = $numbersCountry === null ? 'vat' : "vat:$numbersCountry";
+        $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => "phone:$phoneCountry", 'registration_country' => 'country', 'billing_country' => 'country', 'registration_number' => 'registration', 'vat_number' => $vat] + $links['fields']);
 
         $data = $request->validate([
             'trading_name' => ['nullable', 'string', 'max:160'],
@@ -205,10 +209,10 @@ class BusinessProfileController extends Controller
             'website' => Capture::website(),
             'contact_email' => array_filter(['bail', 'nullable', $request->input('contact_email') !== $team->profile?->contact_email ? new DeliverableEmailDomain : null, 'email', 'max:255']),
             'contact_phone' => Capture::phone($phoneCountry, $onRecord?->contact_phone),
-            'registration_number' => ['nullable', 'string', 'max:60'],
+            'registration_number' => Capture::rule('registration', 60, $onRecord?->registration_number),
             'registration_country' => Capture::country($onRecord?->registration_country),
             'billing_country' => Capture::country($onRecord?->billing_country),
-            'vat_number' => ['nullable', 'string', 'max:30', 'regex:/^[A-Za-z0-9 .\\-]+$/'],
+            'vat_number' => Capture::rule($vat, 30, $onRecord?->vat_number),
             'established_on' => ['nullable', 'date', 'before_or_equal:today'],
             // An older free-text size may be kept as it is; any change is to one of the bands.
             'size' => ['nullable', 'string', 'max:40', Rule::in(array_filter([...TeamProfile::SIZE_BANDS, $team->profile?->size]))],
