@@ -90,10 +90,38 @@ The new `PlatformRateLimitsTest` keeps the rate-limit answers.
 - PHPStan reports no errors.
 - Full suite: 4,066 passed, 4 skipped, 9 incomplete.
 
+## 2d: `ProcessService` split
+
+`ProcessService` was 662 lines and 30 methods doing three jobs. Tests came first: the coverage report showed 57 statements no test reached, mostly giving a step to someone, cancelling a run, throwing a draft away, a second version's level, and the guards that turn a repeat into nothing. The new `ProcessServiceLifecycleTest` (13 tests) covers them and passed before the split, then again after it.
+
+The work now sits in three classes, with the method bodies moved unchanged:
+- `ProcessDrafts`: creating a process, saving drafts, new versions, submitting and approving, plus the content helpers;
+- `ProcessRuns`: starting a run, and giving, ticking, setting aside, signing off, reopening and cancelling;
+- `ProcessUpkeep`: retiring, restoring, settings, marking reviewed and review reminders.
+
+`ProcessService` stays as the one door every caller uses (four controllers, `JourneyDesk`, `StepWork`, `ProcessFormStarts` and the reminders command), so none of them changed. Each of its methods passes straight through.
+
+One change inside a method: `startRun` built each step's row inline. That now lives in a private `stepRow()`, with the same checks and the same row. The two stacked doc comments on `tick` became one.
+
+Found while testing, left as it is: `ProcessAccess` remembers each person's role for as long as it lives. Within one request, someone who leaves a business still counts with their old role. The reminders command builds it fresh, so reminders are right.
+
+| | Before | After |
+|---|---|---|
+| Largest file | 662 lines (`ProcessService`) | 337 lines (`ProcessDrafts`) |
+| Most complex method | 23 (`startRun`) | 21 (`content`, in `ProcessDrafts`) |
+| Longest method | 60 lines (`startRun`) | 36 lines (`startRun`) |
+| Untested statements | 57 | covered by `ProcessServiceLifecycleTest` |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- 306 process, journey and workspace tests pass.
+- Full suite: 4,092 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
-   - `ProcessService` and `GigBoard`;
+   - `GigBoard` (`ProcessService` done in 2d);
    - then `InAppNotices`, `AttachmentService` and `TeamMediaService`;
    - `SeminarService` and `Entitlements` last.
 2. Views and CSS, in the design direction.
