@@ -759,7 +759,7 @@ app/Console/Commands/SyncProcessWork.php,Console command,"Knowledge to execution
 app/Console/Commands/Concerns/ChangesPlatformAdministrator.php,Console command,"The one piece of work behind the three platform administrator commands (R-50): find the account, change the role, say what happened. */",45,1,9,32,3,100,,Low,,Not reviewed,,,
 app/Console/Kernel.php,Console kernel,,116,2,5,85,5,100,,Low,longest method 85 lines; no description,Improvement identified,,,
 resources/views/about.blade.php,Blade view,,76,,,,,,,Low,,Not reviewed,,,
-resources/views/admin/growth.blade.php,Blade view,,336,,,,,,,Medium,336 lines,Improvement identified,,,
+resources/views/admin/growth.blade.php,Blade view,,336,,,,,,,Medium,336 lines,Refactored (2j),"2j: split into 8 partials in resources/views/admin/growth/, each section moved verbatim and @included; 336 to 44 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
 resources/views/admin/platforms/_approval.blade.php,Blade view,,38,,,,,,,Low,,Not reviewed,,,
 resources/views/admin/platforms/_branding-preview.blade.php,Blade view,,15,,,,,,,Low,,Not reviewed,,,
 resources/views/admin/platforms/_bundle-fields.blade.php,Blade view,,28,,,,,,,Low,,Not reviewed,,,
@@ -825,7 +825,7 @@ resources/views/business/booking/hours.blade.php,Blade view,,95,,,,,,,Low,,Not r
 resources/views/business/booking/providers.blade.php,Blade view,,90,,,,,,,Low,,Not reviewed,,,
 resources/views/business/booking/type-form.blade.php,Blade view,,148,,,,,,,Low,,Not reviewed,,,
 resources/views/business/booking/types.blade.php,Blade view,,64,,,,,,,Low,,Not reviewed,,,
-resources/views/business/edit.blade.php,Blade view,,472,,,,,,,Medium,472 lines,Improvement identified,,,
+resources/views/business/edit.blade.php,Blade view,,472,,,,,,,Medium,472 lines,Refactored (2j),"2j: split into 12 partials in resources/views/business/edit/, each section moved verbatim and @included; 472 to 97 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
 resources/views/business/insights.blade.php,Blade view,,103,,,,,,,Low,,Not reviewed,,,
 resources/views/business/journey/progress.blade.php,Blade view,,91,,,,,,,Low,,Not reviewed,,,
 resources/views/business/journey/setup.blade.php,Blade view,,126,,,,,,,Low,,Not reviewed,,,
@@ -846,8 +846,8 @@ resources/views/business/processes/show.blade.php,Blade view,,290,,,,,,,Low,,Not
 resources/views/business/processes/template.blade.php,Blade view,,86,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/templates.blade.php,Blade view,,73,,,,,,,Low,,Not reviewed,,,
 resources/views/business/processes/version.blade.php,Blade view,,19,,,,,,,Low,,Not reviewed,,,
-resources/views/business/show.blade.php,Blade view,,461,,,,,,,Medium,461 lines,Improvement identified,,,
-resources/views/business/verification.blade.php,Blade view,,333,,,,,,yes,Medium,333 lines,Improvement identified,,,
+resources/views/business/show.blade.php,Blade view,,461,,,,,,,Medium,461 lines,Refactored (2j),"2j: split into 15 partials in resources/views/business/show/, each section moved verbatim and @included; 461 to 160 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
+resources/views/business/verification.blade.php,Blade view,,333,,,,,,yes,Medium,333 lines,Refactored (2j),"2j: split into 8 partials in resources/views/business/verification/, each section moved verbatim and @included; 333 to 74 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
 resources/views/businesses/_card.blade.php,Blade view,,40,,,,,,,Low,,Not reviewed,,,
 resources/views/businesses/featured-rules.blade.php,Blade view,,35,,,,,,,Low,,Not reviewed,,,
 resources/views/businesses/index.blade.php,Blade view,,226,,,,,,,Low,,Not reviewed,,,
@@ -1062,7 +1062,7 @@ resources/views/platforms/confirm.blade.php,Blade view,,43,,,,,,,Low,,Not review
 resources/views/platforms/connected.blade.php,Blade view,,67,,,,,,,Low,,Not reviewed,,,
 resources/views/platforms/show.blade.php,Blade view,,204,,,,,,,Low,,Not reviewed,,,
 resources/views/platforms/trial.blade.php,Blade view,,40,,,,,,,Low,,Not reviewed,,,
-resources/views/points/index.blade.php,Blade view,,345,,,,,,yes,Medium,345 lines,Improvement identified,,,
+resources/views/points/index.blade.php,Blade view,,345,,,,,,yes,Medium,345 lines,Refactored (2j),"2j: split into 9 partials in resources/views/points/index/, each section moved verbatim and @included; 345 to 40 lines.","2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","2j: 0 differences, light and dark, 1280 and 375 px."
 resources/views/policy.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
 resources/views/profile/_achievements.blade.php,Blade view,,110,,,,,,,Low,,Not reviewed,,,
 resources/views/profile/_badges.blade.php,Blade view,,47,,,,,,,Low,,Not reviewed,,,
@@ -1109,7 +1109,7 @@ resources/views/teams/delete-team-form.blade.php,Blade view,,49,,,,,,,Low,,Not r
 resources/views/teams/invitation-confirm.blade.php,Blade view,,13,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/join.blade.php,Blade view,,36,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/show.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
-resources/views/teams/team-member-manager.blade.php,Blade view,,359,,,,,,,Medium,359 lines; 19 inline styles,Refactored (2i),"Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class. Team member manager still keeps its long-file note for 2j.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark.","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css."
+resources/views/teams/team-member-manager.blade.php,Blade view,,359,,,,,,,Medium,359 lines; 19 inline styles,"Refactored (2i, 2j)","Inline style attributes moved to classes in resources/css/utilities.css (one class per declaration, same token or value); conditional styles became @class or Alpine :class. 2j: split into 9 partials in resources/views/teams/team-member-manager/, each section moved verbatim and @included; 357 to 43 lines.","32 page captures before and after (ZzStyleCaptureTest, temporary): every element computed style and box compared in the browser at 1280 and 375 px, light and dark. 2j: 89 page captures before and after; rendered HTML identical (67 byte for byte, 22 differing only in whitespace run lengths, which were also compared in the browser).","0 differences across 25,062 elements per pass; built CSS identical apart from utilities.css. 2j: 0 differences, light and dark, 1280 and 375 px."
 resources/views/teams/transfer-ownership-form.blade.php,Blade view,,52,,,,,,,Low,,Not reviewed,,,
 resources/views/teams/update-team-name-form.blade.php,Blade view,,63,,,,,,,Low,,Not reviewed,,,
 resources/views/terms.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
