@@ -36,3 +36,27 @@ These three files take money events from Dot.Finance and redeem Dot Points. Each
 - full suite: 4,280 passed;
 - PHPStan: clean;
 - Pint: clean.
+
+## 3b: the three busiest services
+
+The three services with the most complex methods after 3a. In each, one method did several jobs. Each is now a short method that calls named steps, in the same order as before. Nothing new is added, and no query, email or response changes.
+
+| File | Lines | Highest complexity | Longest method (lines) | Steps now |
+|---|---|---|---|---|
+| `Points/PointsClient` | 501 → 534 | 48 → 24 | 38 → 31 | `digestFrom()` now calls `digestHeadIsValid()`, `awardsFrom()` and `expiringFrom()`. The 24 left is `redemptions()`, which this step did not touch. |
+| `Journey/JourneyMailer` | 290 → 340 | 44 → 17 | 82 → 41 | `nextDue()` now calls `mayReceive()` (staff switch, opt-out, confirmed), `dueIn()`, `unsent()`, `inactive()`, `anchored()` and `anchorFor()`. |
+| `Directory/BusinessDirectory` | 344 → 400 | 41 → 13 | 98 → 35 | `search()` now calls `filtered()`, `matchingAnyWord()`, `pageOptions()`, `unrankedPage()` and `rankedPage()`. |
+
+**Tests first.** These ran against the unchanged code before any refactoring. All 59 passed.
+
+- **`Points/DigestRowShapesTest`** (38 tests): each rule a digest row must meet, broken one at a time (36 cases), plus a good row read field for field, and a one-day period with no awards and nothing expiring. Before this, an unreadable expiry date and several single-rule breaks were not covered.
+- **`Journey/JourneyMailNextDueGapsTest`** (10 tests): the per-run limit, the first reminder for an unconfirmed account, the age limit, the profile email's waiting hours, someone never seen active, idle for under a week, the first gone-quiet step after 90 days, a sequence staff switched off, and guidance switched off. Dry runs and direct calls only: nothing is sent.
+- **`Directory/BusinessDirectorySearchGapsTest`** (11 tests): the region and size filters (not covered before), the three places a location can match, a location in the question and the location field winning over it, a `%` searched for as itself, each sort with and without words, the reasons and matched services, and the page links keeping only the filters given.
+
+**Checks:**
+- the related suites passed: points (202), journey (112), directory (33);
+- full suite: 4,339 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Next in Phase 3:** `KnowledgeSeeder` (39), `PlatformSubscriptionEventsController` (37), `PlatformRefusal` (37), `PlatformActivityFeed` (37), `ProcessDocuments` (34).
