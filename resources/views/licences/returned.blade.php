@@ -8,7 +8,7 @@
     <div class="ix-plat ix-plat--confirm" data-licence-return="{{ $state }}">
         @if ($state === 'active')
             <h1 class="ix-h1">Your {{ $batch->quantity }} {{ $batch->quantity === 1 ? 'licence is' : 'licences are' }} ready</h1>
-            <p class="ix-lede">The payment service confirmed your payment. {{ $team->name }} now has {{ $seats['available'] }} {{ $seats['available'] === 1 ? 'licence' : 'licences' }} free to give out.</p>
+            <p class="ix-lede">The payment service confirmed your payment. {{ $team->name }} now has {{ $seats['available'] }} {{ $seats['available'] === 1 ? 'licence' : 'licences' }} available to give out.</p>
             <ul class="ix-plat__terms">
                 <li>Renews {{ $batch->interval === 'year' ? 'every year' : 'every month' }}, next on {{ $batch->period_end?->timezone(config('app.timezone'))->format('j F Y') }}.</li>
                 <li>Invite the people you want, or give a licence to someone already in {{ $team->name }}.</li>

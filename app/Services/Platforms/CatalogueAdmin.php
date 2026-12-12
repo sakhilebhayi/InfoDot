@@ -77,7 +77,7 @@ class CatalogueAdmin
 
         $kind = $values['kind'] ?? 'free';
         if (! in_array($kind, PlatformFeature::KINDS, true)) {
-            throw new EntitlementRefused('A feature is free or paid.');
+            throw new EntitlementRefused('A feature is included or paid.');
         }
 
         $feature = new PlatformFeature(['platform_key' => $entry->key, 'key' => $values['key'], 'name' => trim((string) ($values['name'] ?? '')), 'description' => $values['description'] ?? null, 'kind' => $kind, 'state' => PlatformFeature::AVAILABLE]);
@@ -298,7 +298,7 @@ class CatalogueAdmin
         }
 
         if (! $bundle && $amount !== null && ($amount === 0) !== in_array($values['model'], ['free', 'included'], true)) {
-            throw new EntitlementRefused('A free or included plan costs 0, and every other kind of plan costs more than 0.');
+            throw new EntitlementRefused('A no-charge or included plan costs 0, and every other kind of plan costs more than 0.');
         }
 
         if ($bundle && $amount === 0) {
@@ -353,7 +353,7 @@ class CatalogueAdmin
             $entry = $this->access->governs($key) ? $this->access->entry($key) : null;
 
             if ($entry === null || $entry->is_core || EcosystemHandoff::managesOwnAccess($key)) {
-                throw new EntitlementRefused('A bundle holds platforms a company switches on here: not the free core, and not a platform with its own sign-in.');
+                throw new EntitlementRefused('A bundle holds platforms a company switches on here: not the core platforms, and not a platform with its own sign-in.');
             }
         }
 

@@ -3,7 +3,7 @@
 
     @php
         $sources = [
-            'core' => 'Core', 'free' => 'Free plan', 'unpriced_free' => 'No price set', 'included' => 'Included', 'complimentary' => 'Complimentary',
+            'core' => 'Core', 'free' => 'No-charge plan', 'unpriced_free' => 'No price set', 'included' => 'Included', 'complimentary' => 'Complimentary',
             'trial' => 'Trial', 'paid' => 'Paid', 'enterprise' => 'Enterprise',
         ];
         $said = [
@@ -53,7 +53,7 @@
                     <tr>
                         <td class="title">{{ $core->pluck('name')->implode(', ') }}</td>
                         <td><span class="ix-chip ix-chip--done">Included</span></td>
-                        <td colspan="5" class="ix-adm__soft">The free core. Every company has it, with no record and nothing to manage.</td>
+                        <td colspan="5" class="ix-adm__soft">The core platforms. Every company has them, with no record and nothing to manage.</td>
                     </tr>
                 </tbody>
             </table>

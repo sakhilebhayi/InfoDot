@@ -65,7 +65,7 @@ class FirstFourPlatforms
                 }
                 if ($reasons === []) {
                     $reasons[] = $row['state'] === 'free_to_activate'
-                        ? $row['name'].' is free to switch on.'
+                        ? $row['name'].' has no charge to switch on.'
                         : 'No price has been set for '.$row['name'].', so nothing is charged.';
                 }
 

@@ -83,7 +83,7 @@ class Entitlements
             }
 
             if (! in_array($current->source, PlatformEntitlement::SELF_SERVICE_SOURCES, true) || $current->status !== PlatformEntitlement::ACTIVE) {
-                throw new EntitlementRefused('Only a platform the company switched on for free can be switched off here.');
+                throw new EntitlementRefused('Only a platform the company switched on without a charge can be switched off here.');
             }
 
             return [$this->write($current, $team, $key, ['status' => PlatformEntitlement::CANCELLED, 'cancelled_at' => now(), 'ended_at' => now()]), 'deactivated', $actor, []];
@@ -604,7 +604,7 @@ class Entitlements
     private function mustBeActivatable(Team $team, string $key): void
     {
         if ($team->personal_team) {
-            throw new EntitlementRefused('A personal workspace has the free core only. Create a company to switch on more platforms.');
+            throw new EntitlementRefused('A personal workspace has the core platforms only. Create a company to switch on more platforms.');
         }
 
         $entry = $this->access->governs($key) ? $this->access->entry($key) : null;

@@ -54,8 +54,8 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
         PlatformPlan::create(['platform_key' => 'forms', 'slug' => 'free', 'name' => 'Free', 'model' => 'free', 'amount_minor' => 0, 'currency' => 'ZAR', 'approved_at' => now(), 'active' => true]);
 
         $this->actingAs($team->owner)->get('/platforms/forms/switch-on')->assertOk()
-            ->assertSee('It is free.')
-            ->assertSee('no charge will ever be made without new, explicit consent')
+            ->assertSee('Nothing is charged.')
+            ->assertSee('No charge will ever be made without new, explicit consent from the owner')
             ->assertDontSee('No price has been set for Dot.Forms.');
     }
 
@@ -204,7 +204,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
 
         $this->actingAs($team->owner)->get('/platforms/hr')->assertOk()->assertDontSee('Switch off Dot.HR');
         $this->actingAs($team->owner)->get('/platforms/hr/switch-off')->assertRedirect(route('platforms.show', ['platform' => 'hr']));
-        $this->actingAs($team->owner)->post('/platforms/hr/switch-off', ['company' => $team->uuid])->assertRedirect()->assertSessionHas('status', 'Only a platform the company switched on for free can be switched off here.');
+        $this->actingAs($team->owner)->post('/platforms/hr/switch-off', ['company' => $team->uuid])->assertRedirect()->assertSessionHas('status', 'Only a platform the company switched on without a charge can be switched off here.');
         $this->assertSame('active', $this->entitlement($team, 'hr')->status);
     }
 

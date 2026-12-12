@@ -75,7 +75,7 @@ class PlatformCataloguePageTest extends PlatformTestCase
             'forms' => ['active', 'Active', 'open'],
             'hr' => ['trial', 'Trial', 'open'],
             'projects' => ['activation_pending', 'Activation pending', 'details'],
-            'sheet' => ['free_to_activate', 'Free to switch on', 'switch_on'],
+            'sheet' => ['free_to_activate', 'No charge to switch on', 'switch_on'],
             'notify' => ['free_while_pricing_finalised', 'No price set, nothing is charged', 'switch_on'],
             'agents' => ['available_for_purchase', 'Available for purchase', 'details'],
             'design' => ['trial_available', 'Trial available', 'start_trial'],

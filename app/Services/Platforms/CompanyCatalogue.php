@@ -34,7 +34,7 @@ class CompanyCatalogue
         'active' => 'Active',
         'trial' => 'Trial',
         'activation_pending' => 'Activation pending',
-        'free_to_activate' => 'Free to switch on',
+        'free_to_activate' => 'No charge to switch on',
         'free_while_pricing_finalised' => 'No price set, nothing is charged',
         'available_for_purchase' => 'Available for purchase',
         'trial_available' => 'Trial available',
@@ -193,11 +193,11 @@ class CompanyCatalogue
         }
 
         return match ($state) {
-            'included' => "{$name} is part of the free core. Every company has it, with nothing to switch on.",
+            'included' => "{$name} is one of the core platforms. Every company has it, with nothing to switch on.",
             'active' => $this->activeBecause($name, $company, $entitlement),
             'trial' => "{$company} is trying {$name}".($entitlement?->trial_ends_at ? ' until '.$entitlement->trial_ends_at->format('j F Y') : '').'.',
             'activation_pending' => "{$company} asked for {$name}, and it opens as soon as the payment is confirmed.",
-            'free_to_activate' => $manages ? "{$name} is free. You can switch it on for {$company} now." : "{$name} is free. {$ask} to switch it on.",
+            'free_to_activate' => $manages ? "{$name} has no charge. You can switch it on for {$company} now." : "{$name} has no charge. {$ask} to switch it on.",
             'free_while_pricing_finalised' => $manages
                 ? "No price has been set for {$name}, so nothing is charged. You can switch it on for {$company}."
                 : "No price has been set for {$name}, so nothing is charged. {$ask} to switch it on.",
@@ -212,7 +212,7 @@ class CompanyCatalogue
             'temporarily_unavailable' => "{$name} is being worked on. Nothing is wrong with your account or your company's access.",
             'not_launched' => "We are getting {$name} ready. It opens here as soon as it is ready, and there is nothing to switch on until then.",
             'managed_in_platform' => "{$name} has its own sign-in. Accounts and access are managed in {$name} itself, not in InfoDot.",
-            'company_required' => "{$name} is for companies. A personal workspace has the free core only.",
+            'company_required' => "{$name} is for companies. A personal workspace has the core platforms only.",
             default => '',
         };
     }
@@ -231,7 +231,7 @@ class CompanyCatalogue
 
         return match ($entitlement->source) {
             'unpriced_free' => "{$company} switched {$name} on. No price has been set, so nothing is charged.",
-            'free' => "{$company} switched {$name} on. It is free.",
+            'free' => "{$company} switched {$name} on. Nothing is charged.",
             'complimentary' => "{$name} was given to {$company} at no charge{$until}.",
             'included' => "{$name} is included for {$company}{$until}.",
             default => "{$company} uses {$name}{$until}.",
@@ -281,7 +281,7 @@ class CompanyCatalogue
     public static function priceOf(PlatformPlan $plan): string
     {
         if ($plan->isFree()) {
-            return 'Free';
+            return 'No charge';
         }
 
         $amount = strtoupper((string) $plan->currency).' '.number_format(((int) $plan->amount_minor) / 100, 2);

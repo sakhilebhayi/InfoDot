@@ -93,7 +93,7 @@
             <h2>What it costs</h2>
             <div data-pricing="{{ $unpriced ? 'none' : 'approved' }}">
                 @if ($entry->is_core)
-                    <p>{{ $name }} is part of the free core that every company has. There is nothing to pay and nothing to switch on.</p>
+                    <p>{{ $name }} is one of the core platforms every company has. There is nothing to pay and nothing to switch on.</p>
                 @elseif ($row['state'] === 'managed_in_platform')
                     <p>{{ $name }} has its own sign-in and its own accounts. Anything it charges is arranged in {{ $name }} itself, not in InfoDot.</p>
                 @elseif ($unpriced)
@@ -127,7 +127,7 @@
                 @if (! $isCompany)
                     <p>{{ $entry->is_core ? 'You. A personal workspace belongs to one person.' : 'Nobody from a personal workspace. '.$name.' is for companies.' }}</p>
                 @elseif ($entry->is_core)
-                    <p>Everyone in {{ $team->name }}. The free core is always open to the whole company.</p>
+                    <p>Everyone in {{ $team->name }}. The core platforms are always open to the whole company.</p>
                 @elseif ($row['state'] === 'managed_in_platform')
                     <p>Whoever has an account in {{ $name }}. InfoDot does not decide who signs in there.</p>
                 @elseif ($entitlement === null || ! $row['held'])
