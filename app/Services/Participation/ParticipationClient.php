@@ -68,10 +68,7 @@ class ParticipationClient
 
         $response = $this->call('event', fn () => $this->request($body)->withBody($body, 'application/json')->post($this->endpoint('/api/participation/events')));
 
-        if ($response->status() === 204) {
-            return; // recorded, with nothing to say
-        }
-        if (in_array($response->status(), [200, 201, 202], true)) {
+        if (in_array($response->status(), [200, 201], true)) {
             if (is_array($response->json())) {
                 return;
             }
@@ -93,9 +90,6 @@ class ParticipationClient
         }
 
         $this->note('event', $response->status(), $code === '' ? 'unknown' : $code);
-        if ($response->status() === 403 && $code === 'forbidden_consumer') {
-            throw new ParticipationUnavailableException(ParticipationUnavailableException::FORBIDDEN);
-        }
         throw new ParticipationUnavailableException($response->status() === 403 ? ParticipationUnavailableException::REJECTED : ParticipationUnavailableException::MALFORMED);
     }
 

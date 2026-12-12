@@ -129,15 +129,12 @@ class ParticipationOutbox
         return false;
     }
 
-    /** Memory could not take the event: a refused signature or a caller it does not allow is tried again in an hour, loudly; anything else sooner. */
+    /** Memory could not take the event: a refused signature is tried again in an hour, loudly; anything else sooner. */
     private function unavailable(object $row, ParticipationUnavailableException $e): void
     {
         if ($e->reason === ParticipationUnavailableException::REJECTED) {
             Log::error('Dot.Memory refused our signature: the participation secret is wrong or missing on one side.');
             $this->retryLater($row, 'rejected (check the shared secret)', 3600);
-        } elseif ($e->reason === ParticipationUnavailableException::FORBIDDEN) {
-            Log::error('Dot.Memory does not let InfoDot send participation events: InfoDot is not an allowed caller there.');
-            $this->retryLater($row, 'forbidden (InfoDot is not an allowed caller in Dot.Memory)', 3600);
         } else {
             $this->retryLater($row, $e->reason);
         }
