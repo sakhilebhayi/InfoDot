@@ -25,9 +25,8 @@
         'finance' => ['Dot.Finance', 'An invoice, expense claim or supplier bill'],
         'forms' => ['Dot.Forms', 'A form that starts a process'],
     ])->filter(fn (array $platform, string $key): bool => $shown($key));
-    // InfoDot's own listing stands in for "a profile": no other business has agreed to be shown on the homepage.
-    $official = \App\Models\User::query()->where('email', (string) config('knowledge.official.email'))->value('id');
-    $profile = $official === null ? null : \App\Models\Team::query()->listedFor(null)->where('user_id', $official)->with('profile')->orderBy('id')->first();
+    // Owner, 2026-12-12: real businesses from the Business Network, the named ones first, then the most complete profiles the viewer may see.
+    $network = \App\Support\NetworkShowcase::for(auth()->user());
 @endphp
 <x-public-layout landing title="InfoDot" description="InfoDot helps businesses start, run and grow: answers from other business owners, ready-made processes, and connected Dot platforms to do the work.">
     {{-- Who publishes this site, for search engines (R-17 §13.3). Facts only: name, address, contact page. --}}
@@ -39,36 +38,38 @@
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
-    {{-- The page (owner, 2026-12-11): what InfoDot is comes first, then how it works in four points taken from the owner's About us, each
-         with real examples from the site. The day, the things to try, who it is for, joining, the aim and trust follow. --}}
+    {{-- The page (owner, 2026-12-12): what InfoDot is and the four things it gives a business come first, then one ordinary day, then how
+         it works in those four points with real examples from the site. Who it is for (with trying it and joining), the aim and trust follow. --}}
 
     @include('partials.home-hero')
+
+    {{-- What gets in the way: one ordinary day, told by the clock. Examples of a day, not claims about anyone. --}}
+    <section class="hs-day hs-day--lead" id="reality" aria-labelledby="day-title" data-hp-reach="day">
+        <div class="hs-day__body">
+            <h2 id="day-title" data-reveal>Most days look more like this.</h2>
+            <ol class="hs-day__list" role="list" data-journey data-vertical>
+                <li data-stage><time datetime="07:40">07:40</time><span>A supplier lets you down.</span></li>
+                <li data-stage><time datetime="11:15">11:15</time><span>A customer asks for a tax clearance certificate.</span></li>
+                <li data-stage><time datetime="16:00">16:00</time><span>Last week's quote still has no reply.</span></li>
+                <li data-stage><time datetime="21:30">21:30</time><span>The kids are asleep. You're still doing the books at the kitchen table.</span></li>
+            </ol>
+            <p class="hs-day__close" data-reveal>That's an ordinary Tuesday for a lot of owners. You're good at the work itself, and the rest keeps landing on you anyway.</p>
+        </div>
+        <figure class="lp-photo hs-day__photo" data-reveal>
+            <div class="lp-photo__frame" data-parallax>
+                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-vegetables-1200.jpg') }}" width="1200" height="800" alt="A vegetable stall at a Cape Town market: tomatoes, avocados, fennel, radishes and herbs in boxes" loading="lazy" decoding="async">
+            </div>
+        </figure>
+    </section>
 
     {{-- How InfoDot works: the four points, each said in the owner's words, then shown with what is on the site today. --}}
     <section class="hs-how" id="how" aria-labelledby="how-title" data-hp-reach="how">
         <div class="hs-how__inner">
             <h2 id="how-title" class="hs-how__title" data-reveal>How InfoDot works</h2>
 
-            <div class="hs-how__row hs-how__row--do" data-reveal>
-                <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">01</span><h3>When you know what to do, InfoDot helps you do it.</h3></div>
-                <div class="hs-how__body">
-                    <p>Choose from {{ $templateCount > 0 ? $templateCount.' ' : '' }}ready-to-use business process templates, grouped by where your business is: starting, managing or growing. Adopt one and it becomes your own process, with clear steps and someone responsible for each.</p>
-                    @if ($templates->isNotEmpty())
-                        <div class="hs-how__ex">
-                            <p class="hs-how__label">From the template library</p>
-                            <ul class="hs-how__list" role="list">
-                                @foreach ($templates as $title)
-                                    <li>{{ $title }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                    <a class="hp-textlink" href="{{ route('process-library') }}">See the process templates</a>
-                </div>
-            </div>
 
-            <div class="hs-how__row hs-how__row--ask" data-reveal>
-                <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">02</span><h3>Every business owner has questions the books don't answer.</h3></div>
+            <div class="hs-how__row hs-how__row--ask" id="how-ask" data-reveal>
+                <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">01</span><h3>Every business owner has questions the books don't answer.</h3></div>
                 <div class="hs-how__body">
                     <p>How to register, how to hire your first employee, how to get paid on time. On InfoDot you ask those questions and get answers from other business owners who have dealt with the same thing. Our library holds practical solutions, each checked against its source.</p>
                     @if ($library->isNotEmpty())
@@ -96,7 +97,25 @@
                 </div>
             </div>
 
-            <div class="hs-how__row hs-how__row--work" data-reveal>
+            <div class="hs-how__row hs-how__row--do" id="how-do" data-reveal>
+                <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">02</span><h3>When you know what to do, InfoDot helps you do it.</h3></div>
+                <div class="hs-how__body">
+                    <p>Choose from {{ $templateCount > 0 ? $templateCount.' ' : '' }}ready-to-use business process templates, grouped by where your business is: starting, managing or growing. Adopt one and it becomes your own process, with clear steps and a place to name who is responsible for each.</p>
+                    @if ($templates->isNotEmpty())
+                        <div class="hs-how__ex">
+                            <p class="hs-how__label">From the template library</p>
+                            <ul class="hs-how__list" role="list">
+                                @foreach ($templates as $title)
+                                    <li>{{ $title }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <a class="hp-textlink" href="{{ route('process-library') }}">See the process templates</a>
+                </div>
+            </div>
+
+            <div class="hs-how__row hs-how__row--work" id="how-work" data-reveal>
                 <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">03</span><h3>The work happens where it belongs.</h3></div>
                 <div class="hs-how__body">
                     <p>The steps in your process connect to the Dot ecosystem platforms. A step can become a task for your team, an onboarding checklist in HR, or an invoice, expense claim or supplier bill in Finance. A completed online form can start a process for you. You move between the platforms without signing in again, and every step is recorded.</p>
@@ -116,17 +135,27 @@
                 </div>
             </div>
 
-            <div class="hs-how__row hs-how__row--found" data-reveal>
-                <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">04</span><h3>Your business gets a profile in the InfoDot Business Network.</h3></div>
+            <div class="hs-how__row hs-how__row--found" id="how-found" data-reveal>
+                <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">04</span><h3>Your business can have a profile in the InfoDot Business Network.</h3></div>
                 <div class="hs-how__body">
-                    <p>Customers can find you and book you online.</p>
-                    @if ($profile)
+                    <p>List it when you are ready, and customers can find you and book you online.</p>
+                    @if ($network->isNotEmpty())
                         <div class="hs-how__ex">
-                            <p class="hs-how__label">A profile on the Business Network</p>
-                            <a class="hs-how__biz" href="{{ route('business.show', $profile) }}">
-                                <span class="hs-how__mono" aria-hidden="true">{{ $profile->code ?: mb_substr(trim($profile->name), 0, 1) }}</span>
-                                <span><strong>{{ $profile->name }}</strong>@if ($profile->profile?->location)<span>{{ $profile->profile->location }}</span>@endif</span>
-                            </a>
+                            <p class="hs-how__label">On the Business Network</p>
+                            <ul class="hs-how__bizlist">
+                                @foreach ($network as $biz)
+                                    <li>
+                                        <a class="hs-how__biz" href="{{ route('business.show', $biz) }}">
+                                            @if ($biz->logo?->onDisk())
+                                                <img class="hs-how__logo" src="{{ route('attachments.show', $biz->logo) }}" alt="" width="48" height="48" loading="lazy" decoding="async">
+                                            @else
+                                                <span class="hs-how__mono" aria-hidden="true">{{ $biz->code ?: mb_substr(trim($biz->name), 0, 1) }}</span>
+                                            @endif
+                                            <span><strong>{{ $biz->name }}</strong>@if ($biz->profile?->location)<span>{{ $biz->profile->location }}</span>@endif</span>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
                     <a class="hp-textlink" href="{{ route('businesses.index') }}">Visit the Business Network</a>
@@ -135,36 +164,7 @@
         </div>
     </section>
 
-    {{-- What gets in the way: one ordinary day, told by the clock. Examples of a day, not claims about anyone. --}}
-    <section class="hs-day" id="reality" aria-labelledby="day-title" data-hp-reach="day">
-        <div class="hs-day__body">
-            <h2 id="day-title" data-reveal>Most days look more like this.</h2>
-            <ol class="hs-day__list" role="list" data-journey data-vertical>
-                <li data-stage><time datetime="07:40">07:40</time><span>A supplier lets you down.</span></li>
-                <li data-stage><time datetime="11:15">11:15</time><span>A customer asks for a tax clearance certificate.</span></li>
-                <li data-stage><time datetime="16:00">16:00</time><span>Last week's quote still has no reply.</span></li>
-                <li data-stage><time datetime="21:30">21:30</time><span>The kids are asleep. You're still doing the books at the kitchen table.</span></li>
-            </ol>
-            <p class="hs-day__close" data-reveal>That's an ordinary Tuesday for a lot of owners. You're good at the work itself, and the rest keeps landing on you anyway.</p>
-        </div>
-        <figure class="lp-photo hs-day__photo" data-reveal>
-            <div class="lp-photo__frame" data-parallax>
-                <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/pages/market-vegetables-1200.jpg') }}" width="1200" height="800" alt="A vegetable stall at a Cape Town market: tomatoes, avocados, fennel, radishes and herbs in boxes" loading="lazy" decoding="async">
-            </div>
-        </figure>
-    </section>
 
-    {{-- Three things a visitor can do without an account, before being asked to join. --}}
-        <section class="hs-who hs-try" aria-labelledby="try-title" data-hp-reach="try">
-            <h2 id="try-title" data-reveal>Try it before you join.</h2>
-            <ul class="hs-who__list" role="list">
-                @if ($ideaFinder)
-                    <li data-reveal><a href="{{ route('earn.finder') }}"><strong>Find a business idea that fits you</strong><span class="hs-who__text">Six questions about your skills, time and budget. No account needed.</span><x-ix.arrow /></a></li>
-                @endif
-                <li data-reveal><a href="{{ route('solution_search_results') }}"><strong>Search the answers</strong><span class="hs-who__text">Type the thing you're stuck on and see what's already written down.</span><x-ix.arrow /></a></li>
-                <li data-reveal><a href="{{ route('businesses.index') }}"><strong>Browse the Business Network</strong><span class="hs-who__text">See who's already here, and what your own business profile would look like.</span><x-ix.arrow /></a></li>
-            </ul>
-        </section>
 
     {{-- Who it is for: nobody needs a registered company or a big operation to begin. Every row is a real public page. --}}
     <section class="hs-who" id="for" aria-labelledby="who-title" data-hp-reach="who">
@@ -181,20 +181,33 @@
             <li data-reveal><a href="{{ $tools }}"><strong>A small team</strong><span class="hs-who__text">Invite the people you work with and keep the work in one place.</span><x-ix.arrow /></a></li>
             <li data-reveal><a href="{{ $tools }}"><strong>Established</strong><span class="hs-who__text">Move the parts still running on spreadsheets, one at a time.</span><x-ix.arrow /></a></li>
         </ul>
+
+        {{-- Owner, 2026-12-12: trying it first and what joining involves sit with "who it is for", so the page asks the question once. --}}
+        <div class="hs-start">
+            <div class="hs-start__part" data-hp-reach="try">
+                <h3 id="try-title" data-reveal>Try it before you join.</h3>
+                <ul class="hs-start__links" role="list">
+                    @if ($ideaFinder)
+                        <li data-reveal><a href="{{ route('earn.finder') }}"><strong>Find a business idea that fits you</strong><span>Six questions about your skills, time and budget. No account needed.</span></a></li>
+                    @endif
+                    <li data-reveal><a href="{{ route('solution_search_results') }}"><strong>Search the answers</strong><span>Type the thing you're stuck on and see what's already written down.</span></a></li>
+                    <li data-reveal><a href="{{ route('process-library') }}"><strong>Look through the process templates</strong><span>See the steps for registering, hiring, invoicing and more.</span></a></li>
+                    <li data-reveal><a href="{{ route('businesses.index') }}"><strong>Browse the Business Network</strong><span>See who's already here, and what your own business profile would look like.</span></a></li>
+                </ul>
+            </div>
+            <div class="hs-start__part" id="how-it-works" data-hp-reach="steps">
+                <h3 id="steps-title" data-reveal>What happens when I join?</h3>
+                <ol class="hs-start__steps" role="list">
+                    <li data-reveal><span aria-hidden="true">1</span><p>Create your account.</p></li>
+                    <li data-reveal><span aria-hidden="true">2</span><p>Add your business, or just yourself for now.</p></li>
+                    <li data-reveal><span aria-hidden="true">3</span><p>Ask a question, adopt a process or open a tool, whichever you need first.</p></li>
+                    <li data-reveal><span aria-hidden="true">4</span><p>Come back when the next thing comes up.</p></li>
+                </ol>
+                <p class="hs-start__note" data-reveal>You don't have to learn the whole ecosystem first.</p>
+            </div>
+        </div>
     </section>
 
-    {{-- What happens after joining: five steps, in order. What joining costs is said once, in the hero and at the close. --}}
-    <section class="hs-steps" id="how-it-works" aria-labelledby="steps-title" data-hp-reach="steps">
-        <h2 id="steps-title" data-reveal>What happens when I join?</h2>
-        <ol class="hp-steps hs-steps__list" role="list" data-journey>
-            <li data-stage><span class="hp-steps__n" aria-hidden="true">1</span><p>Create your account.</p></li>
-            <li data-stage><span class="hp-steps__n" aria-hidden="true">2</span><p>Add your business, or just yourself for now.</p></li>
-            <li data-stage><span class="hp-steps__n" aria-hidden="true">3</span><p>We show you the answers and tools that fit what you're busy with.</p></li>
-            <li data-stage><span class="hp-steps__n" aria-hidden="true">4</span><p>Open the first tool you need.</p></li>
-            <li data-stage><span class="hp-steps__n" aria-hidden="true">5</span><p>Come back when the next thing comes up.</p></li>
-        </ol>
-        <p class="hs-steps__note" data-reveal>You don't have to learn the whole ecosystem first.</p>
-    </section>
 
     {{-- The aim (R-70): where InfoDot is going, in the owner's words. --}}
     @include('partials.aim', ['id' => 'aim'])
@@ -233,12 +246,9 @@
                 @endauth
             </div>
             @guest
-                <p class="hp-cta__support" data-reveal>Everything is free for now, and paid plans are on the way. <a href="{{ route('register', ['from' => 'close']) }}">Set your business up while it costs nothing</a>. Already have an account? <a href="{{ route('login') }}">Sign in</a>.</p>
+                <p class="hp-cta__support" data-reveal>Already have an account? <a href="{{ route('login') }}">Sign in</a>.</p>
             @endguest
                 <dl class="hs-doubts">
-                    @guest
-                        <div data-reveal><dt>Will it cost me anything?</dt><dd>Not right now. Paid plans are on the way, so this is the time to get your business set up.</dd></div>
-                    @endguest
                     <div data-reveal><dt>Do I need a registered company?</dt><dd>No. A company here can be just you.</dd></div>
                     <div data-reveal><dt>Who sees what I ask?</dt><dd>Only your company, unless you choose to make it public.</dd></div>
                     <div data-reveal><dt>What if I only want answers?</dt><dd>Then only use the answers. The tools are there when you need them.</dd></div>
@@ -250,7 +260,7 @@
         @guest
             <div class="hs-bar" data-hs-bar hidden>
                 <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">Set up your business</a>
-                <span>Free for now</span>
+                <span><a href="{{ route('login') }}">Sign in</a></span>
             </div>
         @endguest
 

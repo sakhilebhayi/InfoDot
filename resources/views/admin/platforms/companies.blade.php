@@ -22,7 +22,7 @@
             <span class="ix-hint">{{ $searching ? $companies->total() : $companies->count() }}</span>
         </div>
         @if ($companies->isEmpty())
-            <p class="ix-hint ix-panel__body">{{ $searching ? 'No company has that in its name or owner code. Check the spelling, or try part of the name.' : 'No company has switched a platform on yet. Every company holds the free core without a record here; search for one to grant it more.' }}</p>
+            <p class="ix-hint ix-panel__body">{{ $searching ? 'No company has that in its name or owner code. Check the spelling, or try part of the name.' : 'No company has switched a platform on yet. Every company holds the core platforms without a record here; search for one to grant it more.' }}</p>
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table ix-adm__table">

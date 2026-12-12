@@ -54,6 +54,9 @@
                         @endif
                     </p>
                     <p><a href="{{ route('business.processes', $team) }}">How the company does its work</a>: its processes, and <a href="{{ route('business.processes.mine', $team) }}">the steps given to you</a>.</p>
+                    @if (app(\App\Services\Brains\AskFeature::class)->available() && \App\Services\Brains\Brains::servesCompany($team))
+                        <p><a href="{{ route('business.ask', $team) }}">Ask about {{ $team->name }}</a>: questions about the business, answered from its own records, with what each answer rests on.</p>
+                    @endif
                     <div class="ix-prog-pair" data-company-progress>
                         <x-progress.bar label="Company page essentials" :value="$company['essentials_total'] - count($company['missing'])" :max="$company['essentials_total']"
                             :value-text="($company['essentials_total'] - count($company['missing'])).' of '.$company['essentials_total'].' in'" size="sm" :tone="$company['missing'] === [] ? 'ok' : null" />
