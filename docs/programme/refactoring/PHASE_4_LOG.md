@@ -263,7 +263,15 @@ Thirty-seven small models, one model trait and four mails, all Medium only becau
 - Every email carries the "Manage your notifications" link from the shared mail layout, so the journey guidance email shows it twice, and the confirm-your-address email has it too.
 - Typed email addresses in staff support emails carry a hidden zero-width space after `@` (added so mail apps do not turn them into links), so a copied address carries the hidden character. Removing tags leaves words joined (`<script>x</script>Visit` reads `xVisit`).
 - An enquiry with no subject gets a subject that repeats the department: `Billing and payments: Billing and payments`.
-- Unused relations, kept as they are: listed per model in the agents' reports, among them `Like::children()`, `Like::likable()`, `UserAchievement::isActive()`, `BusinessPack::ratings()`.
+- Methods nothing in the application calls, kept as they are (found by searching `app`, `resources` and `routes`; relations with common names such as `team()` may be called in ways a search cannot see):
+  - `Like`: `scopeParent()`, `children()`, `likable()`;
+  - `UserAchievement`: `isActive()`, `user()`;
+  - `BusinessPack`: `ratings()`, `suggestions()`;
+  - `SolutionRecommendation`: `answer()`, `recommender()`; `SolutionConfirmation`: `solution()`;
+  - `BusinessAnnouncement`: `team()`, `author()`; `PlatformActivity`, `TeamLicence`: `team()`;
+  - `SsoPlatformSession`, `UserTopicBadge`, `EnquiryBlock`: `user()`; `GigRating`: `gig()`; `ReferralCode`: `referrals()`; `SeminarTicketSale`: `registration()`;
+  - `PlatformBranding`: `editor()`; `Referral`: `referred()`; `JourneyAnswer`: `answerer()`; `BusinessCollectionItem`: `collection()`; `BusinessReport`: `investigation()`, `evidence()`;
+  - `Obj::toSearchableArray()` (Scout would call it, but `Obj` is not set up for search).
 
 **Checks:**
 - full suite: 4,851 passed;
