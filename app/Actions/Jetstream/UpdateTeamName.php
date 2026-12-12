@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Jetstream\Contracts\UpdatesTeamNames;
 
+/**
+ * Renames a company and sets its industry.
+ */
 class UpdateTeamName implements UpdatesTeamNames
 {
     /**
