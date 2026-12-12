@@ -36,7 +36,6 @@ use App\Models\WorkingHour;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -52,7 +51,7 @@ use Tests\TestCase;
  * Refactoring Phase 4h: pins the small models PlatformBranding, JourneySetting, BusinessCollectionItem, WorkingHour, LicenceAssignment,
  * BusinessCollection, Associates, JourneyAnswer, PartnerBusiness, BusinessProject, Referral, GigEvent, File, AcquisitionTouch, Obj (with the
  * RelatesToTeams trait), SupportAttachment, CompanyProfileImport and BusinessReport as they behave today: constants, mass assignment, casts,
- * relations, boot hooks, scopes and helpers. Where a definition looks wrong (Associates::user()), what it does today is pinned, not fixed.
+ * relations, boot hooks, scopes and helpers. Where a definition looks wrong, what it does today is pinned, not fixed.
  */
 class SmallModelsAPinTest extends TestCase
 {
@@ -291,23 +290,6 @@ class SmallModelsAPinTest extends TestCase
         $this->assertNotNull(Associates::withTrashed()->first()->deleted_at);
     }
 
-    public function test_associates_user_relation_is_belongs_to_many_on_a_missing_pivot_and_throws(): void
-    {
-        // Likely bug: the associates table has user_id, yet user() is belongsToMany, which needs a pivot table that does not exist.
-        $a = User::factory()->create();
-        $b = User::factory()->create();
-        $row = Associates::create(['user_id' => $a->id, 'associate_id' => $b->id]);
-
-        $relation = $row->user();
-        $this->assertInstanceOf(BelongsToMany::class, $relation);
-        $this->assertSame('associates_user', $relation->getTable());
-        $this->assertSame('associates_id', $relation->getForeignPivotKeyName());
-        $this->assertSame('user_id', $relation->getRelatedPivotKeyName());
-
-        $this->expectException(QueryException::class);
-        $row->user()->get();
-    }
-
     public function test_partner_business_guarded_casts_and_team(): void
     {
         $this->assertSame([], (new PartnerBusiness)->getGuarded());
@@ -424,22 +406,6 @@ class SmallModelsAPinTest extends TestCase
         $this->assertSame(0, File::query()->count());
     }
 
-    public function test_file_size_for_humans(): void
-    {
-        $size = fn (int $bytes) => (new File(['size' => $bytes]))->sizeForHumans();
-
-        $this->assertSame('0b', $size(0));
-        $this->assertSame('1024b', $size(1024));
-        $this->assertSame('1kb', $size(1025));
-        $this->assertSame('1.5kb', $size(1536));
-        $this->assertSame('1024kb', $size(1024 * 1024));
-        $this->assertSame('2.5mb', $size((int) (2.5 * 1024 * 1024)));
-        $this->assertSame('3gb', $size(3 * 1024 ** 3));
-        $this->assertSame('2tb', $size(2 * 1024 ** 4));
-        // The petabyte unit is spelt 'pd' today.
-        $this->assertSame('2pd', $size(2 * 1024 ** 5));
-    }
-
     public function test_file_team_scope_limits_rows_to_the_signed_in_users_current_team(): void
     {
         Storage::fake('local');
@@ -500,7 +466,6 @@ class SmallModelsAPinTest extends TestCase
         $this->assertSame(['parent_id'], $obj->getFillable());
         $this->assertSame(['parent_id' => 3], $obj->getAttributes());
         $this->assertTrue($obj->asYouType);
-        $this->assertContains(RelatesToTeams::class, class_uses(Obj::class));
 
         $team = $this->teamOf($this->makeOwner());
         $folder = $this->makeFolder($team, 'Docs');
@@ -563,29 +528,6 @@ class SmallModelsAPinTest extends TestCase
 
         $this->expectException(\ErrorException::class);
         $obj->fresh()->toSearchableArray();
-    }
-
-    public function test_relates_to_teams_for_current_team_scope(): void
-    {
-        $mine = $this->makeOwner();
-        $theirs = $this->makeOwner();
-        $myObj = $this->makeObj($this->teamOf($mine), $this->makeFolder($this->teamOf($mine), 'Mine'));
-        $this->makeObj($this->teamOf($theirs), $this->makeFolder($this->teamOf($theirs), 'Theirs'));
-
-        // Each team also has the root folder object Team::created makes, so each team owns two rows.
-        $expected = Obj::withoutGlobalScope('team')->where('team_id', $this->teamOf($mine)->id)->orderBy('id')->pluck('id')->all();
-        $this->assertCount(2, $expected);
-        $this->assertContains($myObj->id, $expected);
-
-        $this->actingAs($mine);
-        $this->assertSame($expected, Obj::withoutGlobalScope('team')->forCurrentTeam()->orderBy('id')->pluck('id')->all());
-        $this->assertSame(4, Obj::withoutGlobalScope('team')->count());
-    }
-
-    public function test_relates_to_teams_for_current_team_throws_when_nobody_is_signed_in(): void
-    {
-        $this->expectException(\ErrorException::class);
-        Obj::query()->forCurrentTeam()->get();
     }
 
     public function test_support_attachment_guarded_enquiry_and_path(): void

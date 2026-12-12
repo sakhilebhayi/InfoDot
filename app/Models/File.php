@@ -18,19 +18,6 @@ class File extends Model
 
     protected $fillable = ['name', 'size', 'path'];
 
-    public function sizeForHumans()
-    {
-        $bytes = $this->size;
-
-        $units = ['b', 'kb', 'mb', 'gb', 'tb', 'pd'];
-
-        for ($i = 0; $bytes > 1024; $i++) {
-            $bytes /= 1024;
-        }
-
-        return round($bytes, 2).$units[$i];
-    }
-
     public static function booted()
     {
         static::creating(function ($model) {

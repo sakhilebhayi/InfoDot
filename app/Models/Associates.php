@@ -16,9 +16,4 @@ class Associates extends Model
         'user_id',
         'associate_id',
     ];
-
-    public function user()
-    {
-        return $this->belongsToMany(User::class);
-    }
 }
