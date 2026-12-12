@@ -15,6 +15,7 @@
                                     'rejected' => 'Not approved', 'reconfirmed' => 'New details confirmed', 'suspended' => 'Suspended', 'reinstated' => 'Reinstated',
                                     'revoked' => 'Revoked', 'identity_changed' => 'Verified details changed — back for review', 'expired' => 'Lapsed',
                                     'superseded' => 'Replaced by a renewal', 'evidence_purged' => 'Documents deleted after the retention period',
+                                    'protection_ended' => 'Name protection ended',
                                 ][$e->event] ?? $e->event }}</span>
                             </li>
                         @endforeach

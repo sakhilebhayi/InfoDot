@@ -119,3 +119,9 @@ Cashier (Stripe) was installed but unused: InfoDot takes no Stripe payments, pay
 Phase 1 guessed that production holds Cashier's tables. It does not: every lock file in the history holds Cashier 16, which only publishes its migrations and never runs them itself, and this app never published them (no Cashier migration in `database/migrations`). So there is nothing to drop on the live database.
 
 Removed: `laravel/cashier` and the three packages only it needed (`stripe/stripe-php`, `moneyphp/money`, `symfony/polyfill-intl-icu`); the trait and the provider call. `UnusedCodeRemovedTest` was written first and failed before the removal; `SecurityFixesTest` still proves `/stripe/webhook` answers "not found". `composer audit` clean.
+
+## Leftover protection cleared (owner request, 2026-12-12)
+
+Before #594, a suspension, a reinstatement to expired or a re-confirmation after expiry left a business's name protected. The migration `2026_12_17_100000_end_protection_for_businesses_no_longer_verified` ends that protection on the live site: every active protected identity whose verification is not verified (or verified and being checked again) is switched off. Each one gets a "Name protection ended" line in that business's verification history, with no actor, because no person acted. The verification itself is not changed. A reviewer reinstating or re-confirming the business protects it again.
+
+It runs inside the normal deploy, after the database backup the deploy takes first. Running it again finds nothing. `EndStaleProtectionMigrationTest` was written first and failed before the migration existed. How many businesses it touches is not known here: the live database is not read from this side.
