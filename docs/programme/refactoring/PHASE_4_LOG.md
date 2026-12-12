@@ -279,3 +279,22 @@ Thirty-seven small models, one model trait and four mails, all Medium only becau
 - Pint: clean.
 
 **Medium "Improvement identified" after 4h:** 7 files, down from 48: `FortifyServiceProvider`, `SolutionImprovements` (Livewire), `TrustHosts` (not approved to change), `welcome.blade.php`, `controls.js`, `shell.css`, `routes/web.php`.
+
+## 4i: FortifyServiceProvider and SolutionImprovements
+
+**New tests** (35, written first and run against the unchanged code):
+- `Auth/FortifyServiceProviderPinTest` (9): the four replaced bindings, the view for each sign-in page, the register page's source, the suspended-account check (a wrong password never mentions the suspension), the hash upgrade on sign-in, and the exact keys, counts and windows of both rate limits.
+- `Knowledge/SolutionImprovementsComponentPinTest` (26, by an agent from a brief): every action of the component (propose, approve, reject, clarify, start and save a revision), its validation messages, flashes, events and the 20-proposal list.
+
+**Changes:**
+- `FortifyServiceProvider::boot()` is split into `authenticate()`, `views()` and `rateLimits()`; the longest method goes from 83 to 22 lines. A class description was added.
+- `SolutionImprovements`: the empty proposal form, written out twice, is now one constant.
+
+**Found, not fixed:**
+- Error texts people can see name the field by its code: "The selected form.target is invalid.", "The revision.body must be at least 10 characters.", "The revision.rationale field is required."
+- The author's list loads the 20 newest proposals from everyone, but the page shows other people's proposals only while they are open, so closed ones take places in the 20 and can push open ones out of view.
+- Approve, reject, clarify and the revision actions do not re-check that the person can still see the solution; they rely on the proposal belonging to the solution and on the service's own author and proposer checks.
+
+**Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58; Pint clean.
+
+**Medium "Improvement identified" after 4i:** 5 files: `TrustHosts` (not approved to change), `welcome.blade.php`, `controls.js`, `shell.css`, `routes/web.php`.
