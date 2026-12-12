@@ -191,7 +191,7 @@ class LicenceAssignments
         $holdsOne = ! LicenceAssignment::where('team_id', $team->getKey())->where('user_id', $member->getKey())->whereIn('state', LicenceAssignment::WITHOUT)->exists();
 
         if (! $holdsOne && $this->licensedCount($team) + 1 > $summary['capacity']) {
-            throw new LicenceRefused("{$team->name} has no licence free for this person. Buy another, or take one back from someone first. Nothing has been changed.");
+            throw new LicenceRefused("{$team->name} has no licence available for this person. Buy another, or take one back from someone first. Nothing has been changed.");
         }
 
         $row = LicenceAssignment::updateOrCreate(

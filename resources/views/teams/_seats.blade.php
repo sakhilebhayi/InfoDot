@@ -8,17 +8,17 @@
     $money = $seats['price'] ? $fm($seats['price']['amount_minor_units']) : null;
     $moneyYear = $seats['price'] && $seats['price']['annual_amount_minor_units'] ? $fm($seats['price']['annual_amount_minor_units']) : null;
     $day = fn ($d) => $d?->timezone(config('app.timezone'))->format('j M Y');
-    $labels = ['invited' => 'Invitation sent', 'joined' => 'Joined', 'left' => 'Left or removed', 'blocked' => 'Invitation blocked: no licence free', 'capacity_changed' => 'Licences changed', 'ownership_transferred' => 'Ownership transferred to', 'grandfathered' => 'Current people kept free for a transition period', 'grandfather_rolled_back' => 'Transition period undone',
+    $labels = ['invited' => 'Invitation sent', 'joined' => 'Joined', 'left' => 'Left or removed', 'blocked' => 'Invitation blocked: no licence available', 'capacity_changed' => 'Licences changed', 'ownership_transferred' => 'Ownership transferred to', 'grandfathered' => 'Current people kept without a licence for a transition period', 'grandfather_rolled_back' => 'Transition period undone',
         'batch_created' => 'Purchase started', 'batch_activated' => 'Purchase paid and active', 'batch_renewed' => 'Purchase renewed', 'batch_payment_failed' => 'Payment failed', 'batch_cancelled' => 'Purchase cancelled by the payment service', 'batch_cancel_requested' => 'Stop renewing requested', 'batch_reduction_scheduled' => 'Reduction scheduled for renewal', 'batch_refunded' => 'Purchase refunded', 'batch_ended' => 'Purchase ended', 'batch_payment_overdue' => 'Payment overdue',
         'licence_assigned' => 'Licence given to', 'licence_released' => 'Licence taken back from', 'licence_lapsed' => 'Licence ended for', 'licence_reactivated' => 'Licence restored for', 'licence_grace_started' => 'Time to fix licences started', 'licence_grace_cleared' => 'Licences back in order'];
-    $stateLabel = ['free' => ['Free licence', 'info'], 'active' => ['Has a licence', 'done'], 'lapsed' => ['No licence: payment ended', 'open'], 'released' => ['No licence: taken back', 'open'], 'reserved' => ['Reserved', 'info']];
+    $stateLabel = ['free' => ['Included licence', 'info'], 'active' => ['Has a licence', 'done'], 'lapsed' => ['No licence: payment ended', 'open'], 'released' => ['No licence: taken back', 'open'], 'reserved' => ['Reserved', 'info']];
     $without = collect($ov['people'])->filter(fn ($p) => in_array($p['state'], ['lapsed', 'released'], true));
 @endphp
 <x-jet-action-section>
     <x-slot name="title">{{ __('Licences') }}</x-slot>
     <x-slot name="description">{{ $seats['included'] === 1
-        ? __('A licence is one person in :team. The owner holds the one free licence; every other person needs a paid licence.', ['team' => $team->name])
-        : __('A licence is one person in :team. The first :n are free; every other person needs a paid licence.', ['team' => $team->name, 'n' => $seats['included']]) }}</x-slot>
+        ? __('A licence is one person in :team. The owner holds the one included licence; every other person needs a paid licence.', ['team' => $team->name])
+        : __('A licence is one person in :team. The first :n are included; every other person needs a paid licence.', ['team' => $team->name, 'n' => $seats['included']]) }}</x-slot>
     <x-slot name="content">
         <div data-seats>
             @if (session('licence_ok'))<p class="ix-alert" role="status" data-licence-ok>{{ session('licence_ok') }}</p>@endif
@@ -30,7 +30,7 @@
             <div class="ix-tablewrap">
             <table class="ix-table">
                 <tbody>
-                    <tr><th scope="row">{{ __('Free licence') }}</th><td>{{ $seats['included'] }} <span class="ix-hint ix-u-inline">{{ $ov['owner']?->name }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Included licence') }}</th><td>{{ $seats['included'] }} <span class="ix-hint ix-u-inline">{{ $ov['owner']?->name }}</span></td></tr>
                     <tr><th scope="row">{{ __('Paid licences bought') }}</th><td>{{ $seats['purchased'] }}</td></tr>
                     <tr><th scope="row">{{ __('Licences in use') }}</th><td>{{ $seats['people'] }} {{ __('of') }} {{ $seats['capacity'] }}</td></tr>
                     <tr><th scope="row">{{ __('Held by unanswered invitations') }}</th><td>{{ $seats['reserved'] }}</td></tr>
@@ -44,7 +44,7 @@
             </div>
 
             @if ($seats['grandfathered'])
-                <p class="ix-hint">{{ __('This company keeps the people it has now free until :date. Nobody is removed. Anyone added beyond them needs a paid licence.', ['date' => $seats['grandfathered_until']->format('j F Y')]) }}</p>
+                <p class="ix-hint">{{ __('This company keeps the people it has now without a licence until :date. Nobody is removed. Anyone added beyond them needs a paid licence.', ['date' => $seats['grandfathered_until']->format('j F Y')]) }}</p>
             @endif
             @if ($seats['over_by'] > 0)
                 <p class="ix-hint">{{ __('This company has :n more people than licences. Nobody is removed; you just cannot add anyone until there is room.', ['n' => $seats['over_by']]) }}</p>
@@ -58,7 +58,7 @@
                 @if (app(\App\Services\Commercial\BillingPageFeature::class)->available())<a class="ix-btn" href="{{ route('teams.billing', $team->uuid) }}" data-billing-link>{{ __('Billing') }}</a>@endif
                 <a class="ix-btn ix-btn--primary" href="{{ route('licences.buy', $team->uuid) }}" data-buy-link>{{ $isOwner ? __('Buy licences') : __('How licences work') }}</a>
             </p>
-            @unless ($isOwner)<p class="ix-hint">{{ __('Only the owner can buy or change licences. Administrators can invite people while a licence is free.') }}</p>@endunless
+            @unless ($isOwner)<p class="ix-hint">{{ __('Only the owner can buy or change licences. Administrators can invite people while a licence is available.') }}</p>@endunless
 
             @if (count($ov['batches']) || $ov['pending']->isNotEmpty())
                 <h3 class="ix-label ix-u-mt-24">{{ __('Purchases') }}</h3>
@@ -147,7 +147,7 @@
                 <p class="ix-hint" data-no-licence-free>
                     {{ $seats['can_buy'] && $seats['price']
                         ? __('Buy a licence to invite another person.')
-                        : __('Every person beyond the free :n needs a paid licence, and paid licences cannot be bought just now. Nothing has been charged. You can cancel an unanswered invitation to free its licence.', ['n' => $seats['included']]) }}
+                        : __('Every person beyond the included :n needs a paid licence, and paid licences cannot be bought just now. Nothing has been charged. You can cancel an unanswered invitation to release its licence.', ['n' => $seats['included']]) }}
                 </p>
             @endif
 

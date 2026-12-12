@@ -72,8 +72,8 @@ class PlatformRefusal
             'owns' => $team !== null && ! $team->personal_team && $user->ownsTeam($team),
             'canActivate' => $manages && $offer !== 'paid' && in_array($reason, [AccessDecision::NOT_ACTIVATED, AccessDecision::CANCELLED, AccessDecision::EXPIRED], true),
             'free' => $offer === 'free'
-                ? "{$platform} is free to switch on."
-                : "{$platform} is free while its pricing is being finalised. Nothing is charged now, and nothing will be charged later unless the owner agrees to a price first.",
+                ? "{$platform} has no charge to switch on."
+                : "No price has been set for {$platform}, so nothing is charged. Nothing will be charged later unless the owner agrees to a price first.",
             'ask' => $owner !== null ? "Ask {$owner}, who owns {$company}," : 'Ask the owner or an administrator of your company',
         ];
     }
