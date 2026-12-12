@@ -97,7 +97,7 @@
                 @elseif ($row['state'] === 'managed_in_platform')
                     <p>{{ $name }} has its own sign-in and its own accounts. Anything it charges is arranged in {{ $name }} itself, not in InfoDot.</p>
                 @elseif ($unpriced)
-                    <p>Free while pricing is being finalised. No price has been set for {{ $name }}.</p>
+                    <p>Nothing is charged. No price has been set for {{ $name }}.</p>
                     <p>Nothing is charged now. If a price is set later, nothing will be charged unless the owner of the company agrees to it first, in a new and separate step.</p>
                 @else
                     <ul class="ix-plat__plans">

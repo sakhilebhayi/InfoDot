@@ -35,7 +35,7 @@ class CompanyCatalogue
         'trial' => 'Trial',
         'activation_pending' => 'Activation pending',
         'free_to_activate' => 'Free to switch on',
-        'free_while_pricing_finalised' => 'Free while pricing is being finalised',
+        'free_while_pricing_finalised' => 'No price set, nothing is charged',
         'available_for_purchase' => 'Available for purchase',
         'trial_available' => 'Trial available',
         'payment_required' => 'Payment needed',
@@ -199,8 +199,8 @@ class CompanyCatalogue
             'activation_pending' => "{$company} asked for {$name}, and it opens as soon as the payment is confirmed.",
             'free_to_activate' => $manages ? "{$name} is free. You can switch it on for {$company} now." : "{$name} is free. {$ask} to switch it on.",
             'free_while_pricing_finalised' => $manages
-                ? "No price has been set for {$name}, so it is free for now. You can switch it on for {$company}."
-                : "No price has been set for {$name}, so it is free for now. {$ask} to switch it on.",
+                ? "No price has been set for {$name}, so nothing is charged. You can switch it on for {$company}."
+                : "No price has been set for {$name}, so nothing is charged. {$ask} to switch it on.",
             'available_for_purchase' => "{$name} has an approved price, but paid activation is not open yet: payment runs through Dot.Finance, which is not taking payments yet. Nothing can be charged.",
             'trial_available' => $manages
                 ? "{$name} has a price and offers a trial of {$trialDays} days. You can start it for {$company}. Nothing is charged, during the trial or when it ends."
@@ -230,7 +230,7 @@ class CompanyCatalogue
         $until = $entitlement->ended_at !== null ? ' until '.$entitlement->ended_at->format('j F Y') : '';
 
         return match ($entitlement->source) {
-            'unpriced_free' => "{$company} switched {$name} on. It is free while its pricing is being finalised.",
+            'unpriced_free' => "{$company} switched {$name} on. No price has been set, so nothing is charged.",
             'free' => "{$company} switched {$name} on. It is free.",
             'complimentary' => "{$name} was given to {$company} at no charge{$until}.",
             'included' => "{$name} is included for {$company}{$until}.",
@@ -252,7 +252,7 @@ class CompanyCatalogue
 
     /**
      * The price to show, from approved plan rows only. Null when there is none: the page then says nothing about
-     * money except that the platform is free while pricing is being finalised.
+     * money except that no price has been set, so nothing is charged.
      */
     public function price(string $key): ?string
     {

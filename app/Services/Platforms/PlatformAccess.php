@@ -151,7 +151,7 @@ class PlatformAccess
 
     /**
      * How a company that does not hold the platform could get it today: `free` (an approved plan that costs nothing),
-     * `unpriced_free` (no approved price exists, so it is free while pricing is being finalised), or `paid` (an
+     * `unpriced_free` (no approved price exists, so nothing is charged), or `paid` (an
      * approved price exists and there is no free plan: nothing in this step can activate it).
      */
     public function offer(string $key): string

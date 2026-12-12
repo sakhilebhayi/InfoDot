@@ -244,6 +244,7 @@
     .hs-bar:not([hidden]) { position: fixed; z-index: 40; inset: auto 0 0 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--ix-top); border-top: 1px solid rgb(255 255 255 / 0.18); box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25); color: var(--ix-top-ink-2); font-size: var(--dot-text-body-sm-size); }
     .hs-bar .ix-btn { flex: 1 1 auto; min-height: 48px; justify-content: center; background: var(--ix-stencil); border-color: var(--ix-stencil); color: #1a1300; font-weight: 700; }
     .hs-bar span { flex: 0 0 auto; }
+    .hs-bar span a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
 }
 
 /* Copy a business that works, while no business has shared: the reviewed packs under their own heading. */

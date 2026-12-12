@@ -26,7 +26,7 @@
             <p class="ix-hint ix-panel__body">{{ $entry->is_core ? 'A core platform is included for every company, so it has no plans.' : 'This platform has its own sign-in and is managed in the platform itself, so it has no plans here.' }}</p>
         @else
             @if ($plans->isEmpty())
-                <p class="ix-hint ix-panel__body">No plan exists, so a company can switch {{ $entry->name }} on for free while pricing is being finalised. Nothing is charged until a plan is created here, its price is approved, and the company agrees to it.</p>
+                <p class="ix-hint ix-panel__body">No plan exists, so a company can switch {{ $entry->name }} on without a price. Nothing is charged until a plan is created here, its price is approved, and the company agrees to it.</p>
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
