@@ -262,7 +262,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
             ->assertRedirect()->assertSessionHas('status', 'The company has not switched this platform on.');
         $this->assertSame(0, PlatformEntitlement::count());
         $this->actingAs($team->owner)->get('/platforms/forms')->assertOk()->assertDontSee('Save who may open it');
-        $this->actingAs($team->owner)->get('/platforms/files')->assertOk()->assertDontSee('Save who may open it')->assertSee('The free core is always open to the whole company.');
+        $this->actingAs($team->owner)->get('/platforms/files')->assertOk()->assertDontSee('Save who may open it')->assertSee('The core platforms are always open to the whole company.');
     }
 
     public function test_the_owner_and_administrators_are_told_in_infodot_when_the_entitlement_changes(): void
