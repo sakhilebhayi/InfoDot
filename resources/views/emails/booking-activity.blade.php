@@ -18,7 +18,7 @@ Your request to **{{ $business }}** for **{{ $type }}** on {{ $when }} has been 
 @if ($toCustomer)
 **{{ $business }}** cancelled your **{{ $type }}** on {{ $when }}.
 @else
-The customer cancelled **{{ $type }}** on {{ $when }}. The time is free again.
+The customer cancelled **{{ $type }}** on {{ $when }}. The time is open again.
 @endif
 @break
 @case(\App\Models\UserNotice::BOOKING_RESCHEDULED)
@@ -31,7 +31,7 @@ The customer asked to move **{{ $type }}** on {{ $when }}. Open the appointment 
 **{{ $business }}** kept your **{{ $type }}** at {{ $when }}; it could not be moved.
 @break
 @case(\App\Models\UserNotice::BOOKING_EXPIRED)
-**{{ $business }}** did not answer your request for **{{ $type }}** on {{ $when }} in time, so it was let go and the time is free for others. You are welcome to book again.
+**{{ $business }}** did not answer your request for **{{ $type }}** on {{ $when }} in time, so it was let go and the time is open for others. You are welcome to book again.
 @break
 @case(\App\Models\UserNotice::BOOKING_REMINDER)
 @if ($hours === 1)

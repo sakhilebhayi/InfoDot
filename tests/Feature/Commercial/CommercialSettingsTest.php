@@ -112,10 +112,10 @@ class CommercialSettingsTest extends LicenceTestCase
         $this->save(['free_seats' => 3])->assertSessionHasNoErrors();
 
         $this->save(['free_seats' => 3])->assertSessionHasErrors(['refused' => 'These are the settings already in force. Nothing was changed.']);
-        $this->save(['free_seats' => 1])->assertSessionHasErrors(['refused' => 'Lowering the free places puts companies above the new number into their grace days. Type "lower free places" to confirm. Nothing was changed.']);
+        $this->save(['free_seats' => 1])->assertSessionHasErrors(['refused' => 'Lowering the included places puts companies above the new number into their grace days. Type "lower included places" to confirm. Nothing was changed.']);
         $this->assertSame(3, $this->settings()->freeSeats());
 
-        $this->save(['free_seats' => 1, 'confirmation' => ' Lower Free Places '])->assertSessionHasNoErrors();
+        $this->save(['free_seats' => 1, 'confirmation' => ' Lower Included Places '])->assertSessionHasNoErrors();
         $this->assertSame(1, $this->settings()->freeSeats());
         $this->assertSame(2, PlatformCatalogueEvent::where('subject_key', 'settings')->count());
     }

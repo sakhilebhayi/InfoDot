@@ -23,7 +23,7 @@
     <header class="ix-yard">
         <div class="ix-yard__say">
             <h1 class="ix-yard__h">{{ count($ways) }} {{ \Illuminate\Support\Str::plural('way', count($ways)) }} to start earning without a business idea</h1>
-            <p class="ix-lede">Start with what you already have. Taking part is free; what you earn depends on the work you do.</p>
+            <p class="ix-lede">Start with what you already have. What you earn depends on the work you do.</p>
         </div>
         @if ($finder || $lucky)
             <div class="ix-yard__go">

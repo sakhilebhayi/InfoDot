@@ -26,7 +26,7 @@ use LogicException;
  * deletes an entitlement or its history: a platform that is switched off is marked cancelled and can come back.
  *
  * A company can itself switch on only what costs nothing: a platform with an approved free plan, or one with no
- * approved price yet ("free while pricing is being finalised"). A paid entitlement is created in one place only,
+ * approved price yet ("no price set, nothing is charged"). A paid entitlement is created in one place only,
  * applyPaymentEvent(), from a confirmation that Dot.Finance signed and PaymentConfirmations stored. Company actions
  * are authorised through TeamPolicy; complimentary access, administrator trials, suspension and restoration belong
  * to platform administrators. What time ends (trials, dated grants, grace) is ended by runLifecycle().
@@ -83,7 +83,7 @@ class Entitlements
             }
 
             if (! in_array($current->source, PlatformEntitlement::SELF_SERVICE_SOURCES, true) || $current->status !== PlatformEntitlement::ACTIVE) {
-                throw new EntitlementRefused('Only a platform the company switched on for free can be switched off here.');
+                throw new EntitlementRefused('Only a platform the company switched on without a charge can be switched off here.');
             }
 
             return [$this->write($current, $team, $key, ['status' => PlatformEntitlement::CANCELLED, 'cancelled_at' => now(), 'ended_at' => now()]), 'deactivated', $actor, []];
@@ -604,7 +604,7 @@ class Entitlements
     private function mustBeActivatable(Team $team, string $key): void
     {
         if ($team->personal_team) {
-            throw new EntitlementRefused('A personal workspace has the free core only. Create a company to switch on more platforms.');
+            throw new EntitlementRefused('A personal workspace has the core platforms only. Create a company to switch on more platforms.');
         }
 
         $entry = $this->access->governs($key) ? $this->access->entry($key) : null;

@@ -391,6 +391,53 @@
 .hq__photo-img { object-position: 38% 50%; }
 .has-motion.motion-failsafe .hq__title { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 
+/* Owner, 2026-12-12: the four things InfoDot gives a business, on the first screen. A rule in each point's area colour, as on its row in
+   "How InfoDot works" below; the hero is always graphite, so the rules use the brighter dark-theme tones. */
+.hq__four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; max-width: 620px; margin: 32px 0 0; padding: 0; list-style: none; }
+.hq__four-item { --four: #4a86d4; }
+.hq__four-item--do { --four: #d9a21b; }
+.hq__four-item--work { --four: #3f9a68; }
+.hq__four-item--found { --four: #8f9ea7; }
+.hq__four a { display: grid; gap: 4px; padding: 14px 0 16px; border-top: 3px solid var(--four); color: var(--ix-top-ink); text-decoration: none; transition: border-color var(--ix-dur-base) var(--ix-ease-out), padding var(--ix-dur-base) var(--ix-ease-out); }
+.hq__four strong { font-weight: 700; font-size: var(--dot-text-body-lg-size); line-height: 1.25; }
+.hq__four span { color: var(--ix-top-ink-2); font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+.hq__four a:hover { padding-top: 18px; padding-bottom: 12px; }
+.hq__four a:hover strong { text-decoration: underline; text-decoration-color: var(--four); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hq__four a:focus-visible { outline: 3px solid var(--ix-stencil); outline-offset: 3px; }
+.hq--asks .hq__four + .hq__actions { margin-top: 28px; }
+.hs-how__row { scroll-margin-top: 88px; }
+
+/* The day now opens the page under the hero. */
+.hs-day--lead { padding-top: 104px; }
+
+/* Who it is for, then trying it and joining, in one section. */
+.hs-start { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 72px; margin-top: 72px; }
+.hs-start h3 { margin: 0 0 20px; font-weight: 700; font-size: var(--dot-text-h2-size); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.hs-start__links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule-strong); }
+.hs-start__links a { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--ix-rule); color: var(--ix-text); text-decoration: none; transition: padding var(--ix-dur-base) var(--ix-ease-out), background-color var(--ix-dur-base) var(--ix-ease-out); }
+.hs-start__links strong { font-weight: 700; font-size: var(--dot-text-body-lg-size); line-height: 1.3; text-decoration: underline; text-decoration-color: var(--ix-rule-strong); text-underline-offset: 4px; }
+.hs-start__links span { color: var(--ix-text-2); font-size: var(--dot-text-body-size); line-height: 1.5; }
+.hs-start__links a:hover { background: var(--ix-hover); padding-inline: 12px; }
+.hs-start__links a:hover strong { text-decoration-color: currentColor; }
+.hs-start__links a:focus-visible { outline: 3px solid var(--ix-focus); outline-offset: 2px; }
+.hs-start__steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: none; border-top: 1px solid var(--ix-rule-strong); }
+.hs-start__steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--ix-rule); }
+.hs-start__steps span { color: var(--ix-platforms); font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1; font-variant-numeric: tabular-nums; }
+.hs-start__steps p { margin: 0; color: var(--ix-text); font-size: var(--dot-text-body-lg-size); line-height: 1.45; }
+.hs-start__note { margin: 20px 0 0; font-weight: 600; font-size: var(--dot-text-body-lg-size); }
+@media (max-width: 900px) {
+    .hq__four { margin-top: 24px; gap: 0 20px; }
+    .hs-day--lead { padding-top: 56px; }
+    .hs-start { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 48px; }
+}
+@media (max-width: 420px) {
+    .hq__four { grid-template-columns: minmax(0, 1fr); }
+    .hq__four a { padding: 10px 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hq__four a, .hs-start__links a { transition: none; }
+}
+
 .hs-how { background: var(--ix-bg); }
 .hs-how__inner { max-width: 1280px; margin-inline: auto; padding: 112px 24px 96px; }
 .hs-how__title { margin: 0 0 40px; font-weight: 700; font-size: var(--dot-text-h1-size); line-height: 1.1; letter-spacing: -0.02em; }
@@ -466,4 +513,33 @@
     border-color: var(--ix-stencil);
     color: var(--ix-stencil);
     font-weight: 600;
+}
+
+/* Owner, 2026-12-11: the hero's questions sit over a photograph that changes with them. A dark wash keeps the words readable over any of them. */
+.hq__backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hq__backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(90deg, rgb(27 33 36 / 0.92) 0%, rgb(27 33 36 / 0.72) 55%, rgb(27 33 36 / 0.35) 100%);
+    pointer-events: none;
+}
+.hq__stage--asks > :not(.hq__backdrop) { position: relative; z-index: 1; }
+.hq__photo-img--kalkbay-sign { object-position: 50% 30%; }
+.hq__photo-img--jhb-skyline,
+.hq__photo-img--bokaap-street,
+.hq__photo-img--market-jars,
+.hq__photo-img--vineyard { object-position: 50% 50%; }
+@media (max-width: 900px) {
+    .hq__backdrop::after { background: linear-gradient(180deg, rgb(27 33 36 / 0.88) 0%, rgb(27 33 36 / 0.8) 100%); }
+}
+
+/* Owner, 2026-12-12: point 4 shows several real businesses from the Business Network, each as its own small card. */
+.hs-how__bizlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hs-how__bizlist .hs-how__biz { display: flex; width: 100%; height: 100%; min-width: 0; }
+.hs-how__bizlist .hs-how__biz > span:last-child { min-width: 0; overflow-wrap: break-word; }
+.hs-how__logo { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--ix-panel); }
+@media (max-width: 900px) {
+    .hs-how__bizlist { grid-template-columns: minmax(0, 1fr); }
 }
