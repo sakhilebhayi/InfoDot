@@ -1,0 +1,28 @@
+/* ------------------------------------------------------------- tokens: dot-ui reads InfoDot's surfaces */
+:root {
+    /* the pill's dropdown, the menus and the drawer take the page's panel surfaces (light and dark follow the system, like the rest of the page) */
+    --dsr-panel: var(--ix-panel);
+    --dsr-hover: var(--ix-hover);
+    --dsr-rule: var(--ix-rule);
+    --dsr-rule-strong: var(--ix-rule-strong);
+    --dsr-text: var(--ix-text);
+    --dsr-text-2: var(--ix-text-2);
+    --dsr-text-3: var(--ix-text-3);
+    --dsr-icon: #aeb8bc;
+    /* the bar is InfoDot's graphite, its accent the owner gold; the logo is the 64x26 mark */
+    --dh-bg: var(--ix-top);
+    --dh-accent: var(--ix-stencil);
+    --dh-logo-h: 26px;
+    --dh-badge-bg: var(--ix-danger);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --dh-badge-bg: #a82a1e;
+    }
+}
+
+.ix-header {
+    z-index: 40;
+}
+

@@ -308,3 +308,13 @@ Thirty-seven small models, one model trait and four mails, all Medium only becau
 Routes still cache as the deploy caches them (`route:cache`, 556 routes).
 
 **Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58; Pint clean.
+
+## 4k: resources/css/shell.css
+
+`shell.css` (351 lines, the shared Dot header on InfoDot) now keeps its header and imports six section files from `resources/css/shell/`, in the order the rules always had: `00-tokens` (28 lines), `01-logo-search` (27), `02-dot-apps` (110), `03-bar` (28), `04-touch-sizes` (80), `05-small-screens` (71). Made by `tools/split_shell_css.py`, which cuts only at top-level comment lines found by their text and stops unless the parts rejoin to the original exactly.
+
+**Tests first:** two tests read the stylesheet's text for rules (`R52ShellTest`, `MotionTokensTest`). They now read it through `Tests\Support\ShellCss::source()`, which returns the file before the split and the parts joined in import order after it (as `InfodotCss` does since 2k). That change was committed on its own and passed on the unchanged stylesheet.
+
+**How it was checked:** `vite build` before and after gives the same stylesheet, byte for byte, under the same file name (`app-DaKKuFW1.css`), so no page can look different. The build output was not committed.
+
+**Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58; Pint clean.

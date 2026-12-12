@@ -1,0 +1,110 @@
+/* ------------------------------------------------------------- Dot Apps (InfoDot's switcher), mobile-fit */
+
+.ix-yardwrap {
+    position: static;
+}
+
+.ix-yardwrap .ix-btn {
+    min-width: 44px;
+}
+
+.ix-yardscrim,
+.ix-yardmap__close {
+    display: none;
+}
+
+/* up to the desktop width the label folds away and the trigger is a 44px icon button, like the other header tools */
+.ix-yardlabel {
+    display: none;
+}
+
+@media (min-width: 1280px) {
+    .ix-yardlabel {
+        display: inline;
+    }
+}
+
+@media (max-width: 1279px) {
+    .ix-yardwrap .ix-btn {
+        width: 44px;
+        padding: 0;
+    }
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+    .ix-yardwrap .ix-btn {
+        height: 44px;
+    }
+
+    .ix-yardmap__filter input {
+        height: 44px;
+        font-size: max(1rem, 16px);
+    }
+
+    .ix-yardmap__all {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+.ix-yardmap {
+    max-height: calc(100vh - var(--dot-header-offset, 56px) - 16px);
+    max-height: calc(100dvh - var(--dot-header-offset, 56px) - 16px);
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 639px) {
+    /* a bottom sheet under 640px: reachable with a thumb, the page behind it locked and dimmed, 44px controls, a visible close */
+    .ix-yardscrim {
+        position: fixed;
+        inset: 0;
+        z-index: 59;
+        display: block;
+        background: var(--dh-scrim, rgba(10, 14, 16, 0.55));
+    }
+
+    .ix-yardmap {
+        position: fixed;
+        inset: auto 0 0 0;
+        top: auto;
+        z-index: 60;
+        max-height: 88vh;
+        max-height: min(88dvh, 100dvh - var(--dot-header-offset, 52px));
+        border-bottom: 0;
+        border-top: 6px solid var(--ix-stencil);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .ix-yardmap__in {
+        position: relative;
+        padding-top: 12px;
+    }
+
+    .ix-yardmap__close {
+        position: absolute;
+        top: 4px;
+        right: 8px;
+        z-index: 1;
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--ix-radius-sm);
+        background: transparent;
+        color: #1b2124;
+        cursor: pointer;
+    }
+
+    .ix-yardmap__head {
+        padding-right: 44px;
+    }
+
+    /* the tiles are single, wide, 44px-plus rows of the platform's own logo and name */
+    .ix-bays__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
