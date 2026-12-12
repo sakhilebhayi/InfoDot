@@ -1195,7 +1195,7 @@ resources/js/tools.js,JavaScript,,131,,,,,,,Low,,Not reviewed,,,
 resources/css/app.css,CSS,,237,,,,,,,Low,,Not reviewed,,,
 resources/css/fonts.css,CSS,,35,,,,,,,Low,,Not reviewed,,,
 resources/css/infodot.css,CSS,,15067,,,,,,,Medium,15067 lines,Tests passed,"2k: split at its own section headings into 43 files in resources/css/infodot/ (00-tokens to 42-workspace-office), imported in the original order; infodot.css is now the list of imports. Cut by docs/programme/refactoring/tools/split_infodot_css.py.",2k: the parts join back to the original byte for byte; tests that read the stylesheet read it through tests/Support/InfodotCss.php.,"2k: built CSS byte-identical (same asset hash, app-LOjX0eqE.css)."
-resources/css/shell.css,CSS,,351,,,,,,,Medium,351 lines,Improvement identified,,,
+resources/css/shell.css,CSS,"The shared Dot header on InfoDot: imports its six sections from resources/css/shell/, in order.",16,,,,,,,Medium,351 lines,Complete,"split into six section files under resources/css/shell/ (tokens, logo-search, dot-apps, bar, touch-sizes, small-screens); built CSS byte-identical","Support/ShellCss (R52ShellTest, MotionTokensTest read the joined source); built CSS compared","Parts rejoin to the original exactly; vite build before and after gives the same file (app-DaKKuFW1.css), byte for byte"
 resources/css/tailwind-v3-palette.css,CSS,,118,,,,,,,Low,,Not reviewed,,,
 routes/admin.php,Routes,,99,,,,,,,Low,,Not reviewed,,,
 routes/api.php,Routes,,138,,,,,,,Low,,Not reviewed,,,

@@ -1,0 +1,28 @@
+/* ------------------------------------------------------------- content under a sticky bar */
+:target,
+[id] {
+    scroll-margin-top: calc(var(--dot-header-offset, 56px) + 8px);
+}
+
+/* ------------------------------------------------------------- the bar's own controls on the graphite */
+
+/* InfoDot's .ix-btn on the dark bar (the Dot Apps trigger): the outline button the old bar had, readable in both schemes */
+.ix-header .ix-btn {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--dh-ink);
+}
+
+.ix-header .ix-btn:hover,
+.ix-header .ix-btn:active {
+    background: #2b3439;
+}
+
+/* a bar with no search (the landing, the way in, error pages): the shared grid keeps its three tracks, so the end area would land in
+   the middle one. Two tracks instead: the start takes the room (the nav has it), the end sits at the right edge. */
+@media (min-width: 861px) {
+    .dh--nosearch .dh-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
+
