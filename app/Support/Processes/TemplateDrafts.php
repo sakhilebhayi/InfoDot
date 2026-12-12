@@ -31,28 +31,12 @@ final class TemplateDrafts
 
         foreach ($templates as $slug => $t) {
             $shape = $shapes[$slug] ?? [];
-            $steps = array_map(fn (array $s) => [
-                'title' => (string) $s['title'],
-                'instructions' => $s['instructions'] ?? null,
-                'needs' => $s['needs'] ?? null,
-                'role' => $s['role'] ?? null,
-                'due_days' => isset($s['due_days']) ? (int) $s['due_days'] : null,
-                'approval' => (bool) ($s['approval'] ?? false),
-                // A batch written in the Phase A shape names each step's level itself; a shape file may still set it.
-                'level' => ProcessShape::level($s['level'] ?? null),
-            ], $t['steps']);
-            $steps = self::withLevels($steps, $shape['levels'] ?? []);
+            $steps = self::withLevels(array_map(self::step(...), $t['steps']), $shape['levels'] ?? []);
             // Phase C3: the Dot platform page a step opens, from the actions file.
             $steps = PlatformActions::applyLibrary($slug, $steps);
 
             $added += DB::table('process_templates')->insertOrIgnore([
-                'slug' => $slug, 'title' => $t['title'], 'function' => $t['function'], 'maturity' => $t['maturity'], 'summary' => $t['summary'],
-                'purpose' => $t['purpose'] ?? null, 'trigger' => $t['trigger'] ?? null, 'involved' => $t['involved'] ?? null,
-                'resources' => $t['resources'] ?? null, 'documents' => $t['documents'] ?? null, 'dot_tools' => $t['dot_tools'] ?? null,
-                'expected_outcome' => $t['expected_outcome'] ?? null, 'measures' => $t['measures'] ?? null,
-                'review_months' => (int) ($t['review_months'] ?? 12), 'steps' => json_encode($steps), 'sources' => $t['sources'],
-                'based_on' => $t['based_on'] ?? null, 'status' => 'in_review', 'version' => 1, 'drafted_by_user_id' => $author,
-                'created_at' => now(), 'updated_at' => now(),
+                ...self::row($slug, $t, $steps, $author),
                 // An older migration loads the first batch before the shape's columns exist; the shape migration then fills them.
                 ...($shaped ? self::sections($t + $shape, (string) $t['maturity']) : []),
                 // Phase C1: the journey level from the template itself or the levels file; a template in neither has none until a moderator sets it.
@@ -61,6 +45,46 @@ final class TemplateDrafts
         }
 
         return $added;
+    }
+
+    /**
+     * One step as the library wrote it, in the stored form.
+     *
+     * @param  array<string, mixed>  $s
+     * @return array<string, mixed>
+     */
+    private static function step(array $s): array
+    {
+        return [
+            'title' => (string) $s['title'],
+            'instructions' => $s['instructions'] ?? null,
+            'needs' => $s['needs'] ?? null,
+            'role' => $s['role'] ?? null,
+            'due_days' => isset($s['due_days']) ? (int) $s['due_days'] : null,
+            'approval' => (bool) ($s['approval'] ?? false),
+            // A batch written in the Phase A shape names each step's level itself; a shape file may still set it.
+            'level' => ProcessShape::level($s['level'] ?? null),
+        ];
+    }
+
+    /**
+     * The columns every template has, as a first draft waiting for review.
+     *
+     * @param  array<string, mixed>  $t
+     * @param  list<array<string, mixed>>  $steps
+     * @return array<string, mixed>
+     */
+    private static function row(string $slug, array $t, array $steps, mixed $author): array
+    {
+        return [
+            'slug' => $slug, 'title' => $t['title'], 'function' => $t['function'], 'maturity' => $t['maturity'], 'summary' => $t['summary'],
+            'purpose' => $t['purpose'] ?? null, 'trigger' => $t['trigger'] ?? null, 'involved' => $t['involved'] ?? null,
+            'resources' => $t['resources'] ?? null, 'documents' => $t['documents'] ?? null, 'dot_tools' => $t['dot_tools'] ?? null,
+            'expected_outcome' => $t['expected_outcome'] ?? null, 'measures' => $t['measures'] ?? null,
+            'review_months' => (int) ($t['review_months'] ?? 12), 'steps' => json_encode($steps), 'sources' => $t['sources'],
+            'based_on' => $t['based_on'] ?? null, 'status' => 'in_review', 'version' => 1, 'drafted_by_user_id' => $author,
+            'created_at' => now(), 'updated_at' => now(),
+        ];
     }
 
     /**

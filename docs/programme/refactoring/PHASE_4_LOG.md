@@ -165,3 +165,36 @@ Three Medium-risk files. They were read in this session, without a separate revi
 - Pint: clean.
 
 **Medium "Improvement identified" after 4e:** 61 files, down from 64.
+
+## 4f: Support
+
+Five Medium-risk files in `app/Support`. They were read in this session, without a separate reviewer, because there were only five. The tests went in first, in their own commit, and passed on the unchanged code.
+
+**New tests** (29):
+- `Unit/Capture/WebAddressPinTest` (15): ports, a lone closing slash with and without a query, leading slashes, a name in another script, non-breaking and invisible spaces, a capital scheme, the part after `#`, empty query pairs; every question word for word.
+- `PlatformSearchPinTest` (5): the exact list returned, in order: five rows a platform read before the bad ones are dropped, labels cut to 140 characters, the icon for an unknown kind, the platform's key when the registry has no name. Also who is asked (no secret or no address means not asked), nothing sent without a company, a company id or three letters after trimming, and the log line when asking fails altogether.
+- `CentralLogin/BrandingViewPinTest` (4): every field when nothing is recorded; the name walking row, registry, platform name, then the slug; the colours walking row, identity, registry, then the default, with accent and secondary following the primary; the mode; the row's words and version.
+- `Processes/TemplateDraftsPinTest` (3): the stored row column by column with its shape merged and the template winning; an existing template never touched; a file not named as a batch part taking no shape.
+- `OptionalVitePinTest` (2): the paths no test reached.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `Capture/WebAddress` | `resolve()` keeps its checks in the same order; the scheme and sign-in check is `isPlainWebLink()`, the host is `asciiHost()`, the stored form is `standard()` | 21 → 10 | 35 → 28 |
+| `Branding/PlatformBrandingView` | the colour and mode fallbacks moved from `build()` into `colours()` and `mode()` | 27 → 15 (`colours()`, a chain of `??` fallbacks; `build()` is 13) | 39 → 32 |
+| `Processes/TemplateDrafts` | `load()` maps steps with `step()` and builds the common columns with `row()`; the columns are stored in the same order | 27 → 11 | 47 → 31 |
+| `PlatformSearch` | `search()` is four steps: `targets()`, `ask()`, `rows()`, `items()` | 27 → 12 | 81 → 26 |
+
+**No change:** `OptionalVite` is two short wrappers that report a missing build file and leave nothing on the page. Its 67% coverage was the found and empty paths, now tested.
+
+**Found, not fixed** (behaviour is preserved in a refactor):
+- A website typed in another script (`bücher.de`) is shown back on the page in its ascii form (`xn--bcher-kva.de`), which most people cannot read. The stored form is right; only the shown form is affected.
+- Platform search takes the first five rows a platform answers with, then drops the bad ones, so a platform that answers with bad rows first shows fewer than five good ones. This caps the work InfoDot does per platform and may be on purpose.
+
+**Checks:**
+- full suite: 4,590 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4f:** 56 files, down from 61.
