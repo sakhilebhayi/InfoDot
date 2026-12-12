@@ -22,8 +22,8 @@ class PublicPagesTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // Owner, 2026-12-11: the hero says what InfoDot is; the four points of "How InfoDot works" follow.
-        $this->assertStringContainsString('InfoDot helps businesses start, run and grow.', $html);
+        // Owner, 2026-12-12 (the repositioned homepage): the hero asks how business is going and says what InfoDot gives a business.
+        $this->assertStringContainsString('somewhere to work, something to work towards, and the tools to make progress', $html);
         $this->assertStringContainsString('role="search"', $html);
         $this->assertStringContainsString('name="search"', $html);
         $this->assertStringContainsString('has-motion', $html);
@@ -33,10 +33,9 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion', $html);
         // HomepageStoryTest holds the order.
         foreach ([
-            "How's business going?", 'How InfoDot works', 'Most days look more like this.', 'Is this for a business like mine?', 'Try it before you join.',
-            'What happens when I join?', 'Can I trust it?', "There's a place for your business here.",
-            'Set up your business', 'Join InfoDot', 'See how it works',
-            "One million businesses is where we're headed. We start with yours."] as $words) {
+            "How's business going?", 'Know what to do', 'Where is your business today?', 'How to do the things every business has to do.',
+            'A reason to open it on Monday.', 'What makes InfoDot different.', 'Can I trust it?', 'You started a business to build something.',
+            'Set up your business', 'Join InfoDot', 'Browse the processes'] as $words) {
             $this->assertStringContainsString($words, preg_replace('/\s+/', ' ', strip_tags(str_replace('&#039;', "'", $html))), $words);
         }
         foreach (['>Discover</span>', '>Manage</span>', '>Grow</span>', 'Discover, Manage and Grow'] as $old) {
@@ -57,7 +56,9 @@ class PublicPagesTest extends TestCase
             'An ordinary week can look like this.', 'When something comes up, check InfoDot first.', 'Join InfoDot for free',
             // Owner, 2026-12-11: the R-80 story made way for the four points, and the cost is "free for now".
             "Picture what it's all for.", 'A better and connected way to build business.', 'One connected ecosystem. Different tools for the different things your business needs.',
-            'Creating an account is free.', 'No card', 'Start building with InfoDot'] as $old) {
+            'Creating an account is free.', 'No card', 'Start building with InfoDot',
+            // Owner, 2026-12-12: the repositioned homepage replaced the four points, the ordinary day and "who it is for".
+            'InfoDot helps businesses start, run and grow.', 'Most days look more like this.', 'Is this for a business like mine?', "There's a place for your business here."] as $old) {
             $this->assertStringNotContainsString($old, strip_tags(str_replace('&#039;', "'", $html)), $old);
         }
         $this->assertStringContainsString(route('register'), $html);
@@ -71,15 +72,15 @@ class PublicPagesTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // Owner, 2026-12-11: the search sits under the questions point of "How InfoDot works".
-        $this->assertMatchesRegularExpression('/class="hq hq--asks".*class="hq__actions".*class="hs-how".*role="search"/s', $html);
+        // Owner, 2026-12-12: the search sits with the library, for the questions no process covers.
+        $this->assertMatchesRegularExpression('/class="hq ho-hero".*class="ho-hero__actions".*id="library".*role="search"/s', $html);
         // Every in-page link has somewhere to land (a link left pointing at a removed section would go nowhere).
         preg_match_all('/href="#([a-z0-9-]+)"/', $html, $links);
         $this->assertNotEmpty($links[1]);
         foreach (array_unique($links[1]) as $id) {
             $this->assertStringContainsString('id="'.$id.'"', $html, "the page links to #{$id} but has no such section");
         }
-        $this->assertSame(2, substr_count($html, 'href="#how"'), 'the hero and the close both offer a way to see how it works');
+        $this->assertGreaterThanOrEqual(2, substr_count($html, 'href="#library"'), 'the hero and the close both offer a way into the library');
         $this->assertSame(1, substr_count($html, '<h1'));
     }
 
@@ -321,7 +322,7 @@ class PublicPagesTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringNotContainsString('class="lp-logos"', $html, 'the logo wall is gone');
-        $this->assertMatchesRegularExpression('/<img [^>]*alt=""[^>]*><span><strong>Dot\.Finance<\/strong>/', $html);
+        $this->assertMatchesRegularExpression('/<img [^>]*alt=""[^>]*>\s*<p class="ho-plat__job"><strong>Dot\.Finance<\/strong>/', $html);
     }
 
     public function test_the_visitor_tab_row_has_the_search_links_the_directory_and_the_business_tools_page_and_nothing_else(): void
