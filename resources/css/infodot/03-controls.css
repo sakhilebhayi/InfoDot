@@ -1,0 +1,446 @@
+/* ---------------------------------------------------------------- controls */
+
+.ix-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--ix-sunken);
+    border: 1px solid var(--ix-rule-strong);
+    color: var(--ix-text);
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+    overflow: hidden;
+    cursor: default;
+}
+
+button.ix-avatar {
+    cursor: pointer;
+}
+
+.ix-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ix-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--ix-field-h);
+    padding: 0 14px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    font: 600 var(--dot-text-body-sm-size)/1 var(--ix-font);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--ix-dur-fast) var(--ix-ease), border-color var(--ix-dur-fast) var(--ix-ease), color var(--ix-dur-fast) var(--ix-ease);
+}
+
+.ix-btn:hover {
+    background: var(--ix-hover);
+}
+
+.ix-btn:active {
+    background: var(--ix-sunken);
+}
+
+.ix-btn[disabled],
+.ix-btn[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ix-btn .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.ix-btn--primary {
+    background: var(--ix-signal);
+    border-color: var(--ix-signal);
+    color: var(--ix-signal-ink);
+}
+
+.ix-btn--primary:hover {
+    filter: brightness(1.14);
+}
+
+@media (prefers-color-scheme: dark) {
+    .ix-btn--primary:hover {
+        filter: brightness(0.9);
+    }
+}
+
+/* The base .ix-btn:hover (same weight, earlier) paints a light background over a primary button, leaving white text on light grey. */
+.ix-btn.ix-btn--primary:hover,
+.ix-btn.ix-btn--primary:active {
+    background: var(--ix-signal);
+    border-color: var(--ix-signal);
+    color: var(--ix-signal-ink);
+}
+
+.ix-btn--ghost {
+    border-color: transparent;
+    background: transparent;
+}
+
+.ix-btn--danger {
+    color: var(--ix-danger);
+    border-color: var(--ix-danger);
+}
+
+.ix-btn--icon {
+    width: 36px;
+    padding: 0;
+}
+
+.ix-btn--sm {
+    height: var(--ix-field-h-sm);
+    padding: 0 10px;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text);
+}
+
+.ix-hint {
+    margin-top: 6px;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text-3);
+}
+
+.ix-input,
+.ix-textarea,
+.ix-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background-color: var(--ix-panel);
+    color: var(--ix-text);
+    font: 400 var(--dot-text-body-sm-size)/1.5 var(--ix-font);
+    transition: border-color var(--ix-dur-fast) var(--ix-ease), background-color var(--ix-dur-fast) var(--ix-ease);
+}
+
+.ix-input {
+    height: var(--ix-field-h);
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.ix-textarea {
+    min-height: 120px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    resize: vertical;
+}
+
+.ix-input::placeholder,
+.ix-textarea::placeholder {
+    color: var(--ix-text-3);
+    opacity: 1;
+}
+
+.ix-input:hover,
+.ix-textarea:hover,
+.ix-select:hover {
+    border-color: var(--ix-text-3);
+}
+
+/* Focus: the border takes the ink colour and the surface lifts; the gold ring shows for keyboard focus and for every text field. */
+.ix-input:focus,
+.ix-textarea:focus,
+.ix-select:focus {
+    outline: none;
+    border-color: var(--ix-text);
+    background-color: var(--ix-field-bg-focus);
+}
+
+.ix-input:focus-visible,
+.ix-textarea:focus-visible,
+.ix-select:focus-visible {
+    outline: 2px solid var(--ix-ring);
+    outline-offset: 0;
+}
+
+/* Invalid: a red border, and the message under the field says what to do (never colour alone). Works on selects as well. */
+.ix-input[aria-invalid='true'],
+.ix-textarea[aria-invalid='true'],
+.ix-select[aria-invalid='true'] {
+    border-color: var(--ix-danger);
+}
+
+.ix-input.is-valid,
+.ix-textarea.is-valid,
+.ix-select.is-valid {
+    border-color: var(--ix-ok);
+}
+
+/* Read-only: the value can be selected and copied but not changed, so it sits flat and plain. Disabled: dimmed and not clickable. Loading: wait cursor. */
+.ix-input[readonly],
+.ix-textarea[readonly] {
+    border-style: dashed;
+    background-color: var(--ix-field-bg-off);
+}
+
+.ix-input:disabled,
+.ix-textarea:disabled,
+.ix-select:disabled {
+    border-color: var(--ix-rule);
+    background-color: var(--ix-field-bg-off);
+    color: var(--ix-text-3);
+    cursor: not-allowed;
+}
+
+.ix-input[aria-busy='true'],
+.ix-textarea[aria-busy='true'],
+.ix-select[aria-busy='true'] {
+    cursor: progress;
+}
+
+/* Selects: one look, whether the class is ix-select or ix-input. The arrow is drawn with two gradients (no image file), and sits clear of the text. */
+.ix-select,
+select.ix-input {
+    height: var(--ix-field-h);
+    padding: 0 36px 0 12px;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ix-text-2) 50%), linear-gradient(135deg, var(--ix-text-2) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+}
+
+.ix-select[multiple],
+.ix-select[size]:not([size='1']),
+select.ix-input[multiple] {
+    height: auto;
+    padding: 6px 12px;
+    background-image: none;
+}
+
+/* Date, time and file controls keep the browser's own picker but take the field's finish. */
+.ix-input[type='date'],
+.ix-input[type='time'],
+.ix-input[type='datetime-local'],
+.ix-input[type='month'] {
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.ix-input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.ix-input--narrow {
+    max-width: 160px;
+}
+
+.ix-input--tiny {
+    width: 88px;
+}
+
+.ix-input--amount {
+    width: 110px;
+}
+
+.ix-select--auto {
+    width: auto;
+    max-width: 100%;
+}
+
+/* The invisible file input laid over a profile photo, so the picture itself is the button. */
+.ix-photo-input {
+    position: absolute;
+    width: 5rem;
+    height: 5rem;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.ix-textarea--short {
+    min-height: 88px;
+}
+
+.ix-input[type='file'] {
+    padding: 0 12px 0 0;
+    line-height: calc(var(--ix-field-h) - 2px);
+    color: var(--ix-text-2);
+}
+
+.ix-input[type='file']::file-selector-button {
+    height: calc(var(--ix-field-h) - 2px);
+    margin: 0 12px 0 0;
+    padding: 0 14px;
+    border: 0;
+    border-right: 1px solid var(--ix-rule-strong);
+    background: var(--ix-sunken);
+    color: var(--ix-text);
+    font: 600 var(--dot-text-body-sm-size)/1 var(--ix-font);
+    cursor: pointer;
+}
+
+/* The field component: label, control, then one reserved line for the hint or the error, so a message appearing never moves anything below it. */
+.ix-field {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    min-width: 0;
+}
+
+.ix-field > .ix-label,
+.ix-field > .ix-hint,
+.ix-field > .ix-error {
+    margin: 0;
+}
+
+/* The reserved line under each field already gives the rhythm, so the form's own row gap is smaller where it is used. */
+.ix-form:has(.ix-field__foot) {
+    gap: 10px;
+}
+
+.ix-label__flag {
+    margin-left: 8px;
+    font-weight: 400;
+    color: var(--ix-text-3);
+}
+
+.ix-field__foot {
+    min-height: calc(var(--dot-text-body-sm-size) * 1.5);
+}
+
+.ix-field__foot .ix-hint,
+.ix-field__foot .ix-error {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ix-field__foot .ix-error {
+    font-weight: 600;
+}
+
+/* Tick boxes and radios: one size, one edge, one focus ring, with the label as the target. The tick itself is drawn by the forms reset. */
+.ix [type='checkbox'],
+.ix [type='radio'] {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background-color: var(--ix-panel);
+    cursor: pointer;
+    flex: none;
+    transition: background-color var(--ix-dur-fast) var(--ix-ease), border-color var(--ix-dur-fast) var(--ix-ease);
+}
+
+.ix [type='radio'] {
+    border-radius: 50%;
+}
+
+.ix [type='checkbox']:hover:not(:disabled),
+.ix [type='radio']:hover:not(:disabled) {
+    border-color: var(--ix-text);
+}
+
+.ix [type='checkbox']:focus-visible,
+.ix [type='radio']:focus-visible,
+.ix-switch:focus-visible {
+    outline: 2px solid var(--ix-ring);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.ix [type='checkbox']:checked,
+.ix [type='radio']:checked {
+    border-color: var(--ix-check);
+}
+
+.ix [type='checkbox']:checked,
+.ix [type='radio']:checked {
+    background-color: var(--ix-check);
+}
+
+.ix [type='checkbox']:disabled,
+.ix [type='radio']:disabled {
+    background-color: var(--ix-field-bg-off);
+    border-color: var(--ix-rule);
+    cursor: not-allowed;
+}
+
+.ix [type='checkbox']:disabled:checked,
+.ix [type='radio']:disabled:checked {
+    opacity: 0.55;
+}
+
+.ix [type='checkbox'][aria-invalid='true'],
+.ix [type='radio'][aria-invalid='true'] {
+    border-color: var(--ix-danger);
+}
+
+/* The switch: a checkbox that takes effect at once, marked role="switch". The knob is a gradient that slides, so it needs no extra markup. */
+.ix .ix-switch {
+    appearance: none;
+    width: 40px;
+    height: 22px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: 999px;
+    background-color: var(--ix-sunken);
+    background-image: radial-gradient(circle, #fff 7px, transparent 8px);
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: 1px 50%;
+    cursor: pointer;
+    transition: background-color var(--ix-dur-fast) var(--ix-ease), background-position var(--ix-dur-base) var(--ix-ease), border-color var(--ix-dur-fast) var(--ix-ease);
+}
+
+.ix .ix-switch:checked {
+    border-color: var(--ix-check);
+    background-color: var(--ix-check);
+    background-image: radial-gradient(circle, #fff 7px, transparent 8px);
+    background-position: calc(100% - 1px) 50%;
+}
+
+.ix .ix-switch:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* A checkbox, radio or switch with its words: the whole row is the target, 44px on a touch screen. */
+.ix-check {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: start;
+    min-height: var(--ix-field-h);
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.ix-check > input {
+    margin-top: 1px;
+}
+
+.ix-check__text {
+    display: grid;
+    gap: 2px;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text);
+}
+
+.ix-check__text .ix-hint {
+    margin: 0;
+}
+

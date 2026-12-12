@@ -8,6 +8,7 @@ use App\Support\Toast;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ViewErrorBag;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 10: working, waiting, asking and telling. Success is shown only after the server has said yes; nothing irreversible goes ahead without a question. */
@@ -107,7 +108,7 @@ class FeedbackStatesTest extends TestCase
 
     public function test_the_stylesheet_has_the_spinner_skeleton_and_dialog_and_they_use_the_duration_tokens(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['@keyframes ix-spin', '@keyframes ix-pulse', '.ix-btn.is-busy::before', '.ix-skel', '.ix-confirm::backdrop', '.ixa-chart.is-loading'] as $needle) {
             $this->assertStringContainsString($needle, $css, $needle);

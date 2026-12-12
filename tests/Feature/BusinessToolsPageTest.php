@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Support\BusinessTools;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -207,7 +208,7 @@ class BusinessToolsPageTest extends TestCase
 
     public function test_motion_only_hides_things_while_the_motion_flag_is_set_and_respects_reduced_motion(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         preg_match_all('/([^{}]*\[data-bt-hero\][^{}]*)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
         $this->assertNotEmpty($rules);
         foreach ($rules as [, $selector, $body]) {

@@ -1,0 +1,2327 @@
+/* ---------------------------------------------------------------- Detail pages: a question, a solution */
+
+.ix-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 36px;
+    align-items: start;
+}
+
+.ix-detail__main {
+    min-width: 0;
+}
+
+.ix-detail__kind {
+    margin: 0 0 10px;
+}
+
+.ix-detail__title {
+    margin: 0;
+    font-size: var(--dot-text-h1-size);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.ix-statement {
+    margin: 20px 0 0;
+    padding: 18px 20px;
+    background: var(--ix-panel);
+    border: 1px solid var(--ix-rule-strong);
+    border-top: 3px solid var(--ix-knowledge);
+}
+
+.ix-statement .ix-prose {
+    margin: 0;
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.ix-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+}
+
+.ix-tags li {
+    padding: 2px 8px;
+    border: 1px solid var(--ix-rule-strong);
+    font-size: var(--dot-text-caption-size);
+    font-weight: 600;
+    color: var(--ix-text-2);
+}
+
+.ix-detail__rail {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: sticky;
+    top: calc(var(--dot-header-offset, 56px) + 24px);
+}
+
+.ix-facts h2,
+.ix-related h2 {
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--ix-knowledge);
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 700;
+}
+
+.ix-facts dl {
+    margin: 0;
+}
+
+.ix-facts dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ix-rule);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-facts dt {
+    color: var(--ix-text-3);
+}
+
+.ix-facts dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.ix-facts dd a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ix-related li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-related li a {
+    display: block;
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.35;
+}
+
+.ix-related li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-related .ix-ref {
+    margin-top: 3px;
+}
+
+.ix-thread__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 32px 0 0;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--ix-knowledge);
+    font-size: var(--dot-text-body-size);
+    font-weight: 700;
+}
+
+.ix-thread__head .ix-stencil-num {
+    font-size: var(--dot-text-h2-size);
+    line-height: 0.9;
+    color: var(--ix-knowledge);
+}
+
+.ix-avatar--sq {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 0;
+    background: var(--ix-sunken);
+    border: 1px solid var(--ix-rule-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.ix-comment__tag {
+    margin-left: 8px;
+    padding: 1px 6px;
+    background: var(--ix-stencil);
+    color: #1b2124;
+    font-family: var(--ix-stencil-font);
+    font-style: normal;
+    font-weight: 700;
+    font-size: var(--dot-text-caption-size);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ix-detail__main .ix-comment p {
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-size);
+    line-height: 1.55;
+}
+
+/* A solution is a procedure: each step can be ticked off while someone follows it. */
+.ix-proc {
+    margin-top: 32px;
+}
+
+.ix-proc__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.ix-proc__head h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-size: var(--dot-text-body-size);
+    font-weight: 700;
+}
+
+.ix-proc__head .ix-stencil-num {
+    font-size: var(--dot-text-h1-size);
+    line-height: 0.9;
+}
+
+.ix-proc__progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 600;
+    color: var(--ix-text-2);
+}
+
+.ix-proc__bar {
+    height: 6px;
+    margin: 10px 0 4px;
+    background: var(--ix-rule);
+}
+
+.ix-proc__bar span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--ix-documents);
+    transform-origin: left center;
+    transition: transform var(--ix-dur-base) var(--ix-ease);
+}
+
+.ix-proc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 3px solid #1b2124;
+}
+
+.ix-pstep {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-pstep__n {
+    position: relative;
+    height: 56px;
+    border: 0;
+    background: #1b2124;
+    color: var(--ix-stencil);
+    cursor: pointer;
+}
+
+.ix-pstep__n .ix-stencil-num {
+    font-size: var(--dot-text-h2-size);
+    line-height: 56px;
+}
+
+.ix-pstep__n .material-symbols-rounded {
+    display: none;
+    font-size: 34px;
+    line-height: 56px;
+}
+
+.ix-pstep__n:focus-visible {
+    outline: 3px solid var(--ix-stencil);
+    outline-offset: 2px;
+}
+
+.ix-pstep.is-done .ix-pstep__n {
+    background: var(--ix-documents);
+    color: #fff;
+}
+
+.ix-pstep.is-done .ix-pstep__n .ix-stencil-num {
+    display: none;
+}
+
+.ix-pstep.is-done .ix-pstep__n .material-symbols-rounded {
+    display: inline;
+}
+
+.ix-pstep h3 {
+    margin: 2px 0 4px;
+    font-size: var(--dot-text-body-lg-size);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ix-pstep p {
+    margin: 0;
+    font-size: var(--dot-text-body-size);
+    line-height: 1.6;
+    white-space: pre-line;
+    color: var(--ix-text-2);
+}
+
+.ix-pstep.is-done h3,
+.ix-pstep.is-done p {
+    color: var(--ix-text-3);
+}
+
+.ix-pstep.is-done h3 {
+    text-decoration: line-through;
+}
+
+@media (max-width: 899px) {
+    .ix-detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ix-detail__rail {
+        position: static;
+    }
+}
+
+@media (max-width: 639px) {
+    .ix-pstep {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+.ix-detail__main .ix-actions {
+    margin-top: 14px;
+}
+
+.ix-pstep--empty {
+    display: block;
+}
+
+/* -----------------------------------------------------------------------------------------------
+   Answers under a question: formal answers, the accepted one first and marked by a rule, not a badge.
+   ----------------------------------------------------------------------------------------------- */
+.ix-answers {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ix-rule-strong);
+}
+
+.ix-answers__title {
+    margin: 0 0 12px;
+    font: 700 var(--dot-text-body-size)/1.3 var(--ix-font);
+    color: var(--ix-text);
+}
+
+.ix-answers__status {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--ix-documents);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-answers__empty {
+    margin: 0 0 16px;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-answer {
+    padding: 14px 0 14px 14px;
+    border-left: 1px solid var(--ix-rule-strong);
+    margin: 0 0 14px;
+}
+
+.ix-answer.is-accepted {
+    border-left-color: var(--ix-documents);
+    background: var(--ix-panel);
+}
+
+.ix-answer__flag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: var(--ix-ok);
+    font: 700 var(--dot-text-body-sm-size)/1.2 var(--ix-font);
+}
+
+.ix-answer__flag .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.ix-answer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 10px;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-answer__meta a {
+    color: var(--ix-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.ix-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ix-text-2);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.ix-link:hover {
+    color: var(--ix-text);
+}
+
+.ix-answer__report {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-answer__report select,
+.ix-answerform textarea {
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    font: 400 var(--dot-text-body-size)/1.5 var(--ix-font);
+}
+
+.ix-answerform {
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+    margin-top: 20px;
+}
+
+.ix-answerform label {
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    color: var(--ix-text);
+}
+
+.ix-answerform textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.ix-answerform textarea:focus-visible,
+.ix-answer__report select:focus-visible,
+.ix-link:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-answerform .ix-btn {
+    justify-self: start;
+}
+
+.ix-error {
+    margin: 0;
+    color: var(--ix-danger);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+/* Profile: contribution counts and the owner's Dot Points (three separate things: counts, redeemable points, history). */
+.ix-contrib__note {
+    margin: 8px 0 0;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-points {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ix-rule);
+    max-width: 68ch;
+}
+
+.ix-points h3 {
+    margin: 0 0 6px;
+    font: 700 var(--dot-text-body-size)/1.3 var(--ix-font);
+}
+
+.ix-points__balance {
+    margin: 0 0 4px;
+    font-size: var(--dot-text-body-size);
+    color: var(--ix-text-2);
+}
+
+.ix-points__balance strong {
+    font: 700 var(--dot-text-h2-size)/1.1 var(--ix-font);
+    color: var(--ix-text);
+    margin-right: 4px;
+}
+
+.ix-points__note {
+    margin: 0 0 8px;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.5;
+}
+
+.ix-points__history {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-points__history th,
+.ix-points__history td {
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid var(--ix-rule);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ix-points__history th {
+    color: var(--ix-text-3);
+    font-weight: 600;
+}
+
+.ix-points__history td:last-child,
+.ix-points__history th:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ix-points__tag {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 1px solid var(--ix-rule-strong);
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-caption-size);
+}
+
+/* -----------------------------------------------------------------------------------------------
+   Moderation: the moderators' desk, the notice on hidden content, solution verification.
+   Flat, bordered, no colour for decoration: colour only says state (hidden = warn, verified = ok).
+   ----------------------------------------------------------------------------------------------- */
+.ix-mod__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--ix-rule-strong);
+}
+
+.ix-mod__tabs a {
+    padding: 8px 0;
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+    color: var(--ix-text-2);
+    font: 600 var(--dot-text-body-size)/1.3 var(--ix-font);
+    text-decoration: none;
+}
+
+.ix-mod__tabs a:hover {
+    color: var(--ix-text);
+}
+
+.ix-mod__tabs a[aria-current='page'] {
+    border-bottom-color: var(--ix-signal);
+    color: var(--ix-text);
+}
+
+.ix-mod__tabs a:focus-visible,
+.ix-mod__item a:focus-visible,
+.ix-mod__act summary:focus-visible,
+.ix-mod__history summary:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-mod__n {
+    margin-left: 6px;
+    color: var(--ix-text-3);
+    font-weight: 500;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-mod__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0 0 16px;
+}
+
+.ix-mod__filters label {
+    display: grid;
+    gap: 4px;
+    font: 600 var(--dot-text-body-sm-size)/1.2 var(--ix-font);
+    color: var(--ix-text-2);
+}
+
+.ix-mod__empty {
+    margin: 24px 0;
+    color: var(--ix-text-2);
+}
+
+.ix-mod__list {
+    display: grid;
+    gap: 14px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-mod__item {
+    padding: 14px 16px;
+    background: var(--ix-panel);
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+}
+
+.ix-mod__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 8px;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text-3);
+}
+
+.ix-mod__count {
+    color: var(--ix-text);
+    font-weight: 700;
+}
+
+.ix-mod__title {
+    margin: 0 0 4px;
+    font: 700 var(--dot-text-body-lg-size)/1.3 var(--ix-font);
+    overflow-wrap: anywhere;
+}
+
+.ix-mod__title a,
+.ix-mod__by a {
+    color: var(--ix-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.ix-mod__excerpt {
+    margin: 0 0 6px;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ix-mod__by {
+    margin: 0 0 8px;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-mod__sub {
+    margin: 12px 0 4px;
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    color: var(--ix-text-2);
+}
+
+.ix-mod__reports {
+    margin: 0;
+    padding-left: 18px;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text-2);
+}
+
+.ix-mod__reports li + li {
+    margin-top: 4px;
+}
+
+.ix-mod__detail {
+    display: block;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+    overflow-wrap: anywhere;
+}
+
+.ix-mod__facts {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0 0;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-mod__facts dt {
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 600;
+}
+
+.ix-mod__facts dd {
+    margin: 0;
+    color: var(--ix-text);
+    overflow-wrap: anywhere;
+}
+
+.ix-mod__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.ix-mod__act[open] {
+    flex: 1 0 100%;
+}
+
+.ix-mod__act summary {
+    list-style: none;
+}
+
+.ix-mod__act summary::-webkit-details-marker {
+    display: none;
+}
+
+.ix-mod__form {
+    display: grid;
+    gap: 8px;
+    width: min(100%, 62ch);
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-bg);
+}
+
+.ix-mod__form label,
+.ix-hidden__form label,
+.ix-verify__form label {
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    color: var(--ix-text);
+}
+
+.ix-mod__form textarea,
+.ix-hidden__form textarea,
+.ix-verify__form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    font: 400 var(--dot-text-body-size)/1.5 var(--ix-font);
+    resize: vertical;
+}
+
+.ix-mod__form textarea:focus-visible,
+.ix-hidden__form textarea:focus-visible,
+.ix-verify__form textarea:focus-visible,
+.ix-mod__filters select:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-mod__form .ix-btn,
+.ix-hidden__form .ix-btn,
+.ix-verify__form .ix-btn {
+    justify-self: start;
+}
+
+.ix-mod__history {
+    margin-top: 12px;
+    font-size: var(--dot-text-body-sm-size);
+    color: var(--ix-text-2);
+}
+
+.ix-mod__history summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ix-mod__history ol {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.ix-mod__history li + li {
+    margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+    .ix-mod__item {
+        padding: 12px;
+    }
+
+    .ix-mod__actions .ix-mod__act {
+        width: 100%;
+    }
+}
+
+/* The notice on content a moderator hid (shown to its author and to moderators only). */
+.ix-hidden {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--ix-warn);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-warn-wash);
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-sm-size);
+    max-width: 68ch;
+}
+
+.ix-hidden--ok {
+    border-left-color: var(--ix-ok);
+    background: var(--ix-ok-wash);
+}
+
+.ix-hidden__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+}
+
+.ix-hidden__title .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.ix-hidden__reason,
+.ix-hidden__meta,
+.ix-hidden__outcome {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ix-hidden__meta {
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-hidden__form {
+    display: grid;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.ix-hidden .ix-btn {
+    justify-self: start;
+}
+
+.ix-answer.is-hidden {
+    opacity: 0.85;
+    border-left-style: dashed;
+}
+
+.ix-report {
+    margin: 12px 0;
+}
+
+/* Verification of a solution. */
+.ix-verify {
+    margin: 0 0 20px;
+}
+
+.ix-verify h2 {
+    margin: 0 0 6px;
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ix-text-2);
+}
+
+.ix-verify__badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 4px;
+    color: var(--ix-ok);
+    font: 700 var(--dot-text-body-size)/1.3 var(--ix-font);
+}
+
+.ix-verify__badge .material-symbols-rounded {
+    font-size: 20px;
+}
+
+.ix-verify__form {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Profile: what moderators did about the person's own content. */
+.ix-modstatus__list {
+    display: grid;
+    gap: 12px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 68ch;
+}
+
+.ix-modstatus__title {
+    margin: 0 0 2px;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-modstatus__title a {
+    color: var(--ix-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------------------------------
+   Dot Points screen (/points): balance, lapsing points, rewards with Redeem, redemptions, terms.
+   Flat and bordered; colour only says state (available/fulfilled = ok, failed = danger, lapsing = warn),
+   and every state also carries a word, so it never relies on colour alone.
+   ----------------------------------------------------------------------------------------------- */
+.ix-pts__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+}
+
+.ix-pts__notice p {
+    margin: 0;
+    max-width: 72ch;
+    font-weight: 600;
+}
+
+.ix-pts__notice .material-symbols-rounded {
+    font-size: 20px;
+    flex: none;
+}
+
+.ix-pts__notice--ok {
+    border-color: var(--ix-ok);
+}
+
+.ix-pts__notice--ok .material-symbols-rounded {
+    color: var(--ix-ok);
+}
+
+.ix-pts__notice--error {
+    border-color: var(--ix-danger);
+}
+
+.ix-pts__notice--error .material-symbols-rounded {
+    color: var(--ix-danger);
+}
+
+.ix-pts__down {
+    max-width: 62ch;
+    margin-bottom: 32px;
+    padding: 20px;
+    border: 1px dashed var(--ix-rule-strong);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+}
+
+.ix-pts__down h2,
+.ix-pts__section h2,
+.ix-pts__box h2 {
+    margin: 0 0 8px;
+    font: 700 var(--dot-text-body-lg-size)/1.3 var(--ix-font);
+}
+
+.ix-pts__down p {
+    margin: 0 0 12px;
+    color: var(--ix-text-2);
+}
+
+.ix-pts__top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ix-pts__box {
+    padding: 16px 20px;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+}
+
+.ix-pts__box p {
+    margin: 0 0 8px;
+}
+
+.ix-pts__balance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    color: var(--ix-text-2);
+}
+
+.ix-pts__balance .ix-stencil-num {
+    font-size: calc(var(--dot-text-display-size) * 1.0);
+    color: var(--ix-text);
+}
+
+.ix-pts__muted {
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-pts__warn {
+    color: var(--ix-warn);
+    font-weight: 600;
+}
+
+.ix-pts__section {
+    margin-bottom: 32px;
+}
+
+.ix-pts__kind {
+    margin-bottom: 22px;
+}
+
+.ix-pts__kind h3 {
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ix-rule-strong);
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ix-text-2);
+}
+
+.ix-pts__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-pts__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-pts__what {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.ix-pts__what h4 {
+    margin: 0;
+    font: 600 var(--dot-text-body-size)/1.35 var(--ix-font);
+}
+
+.ix-pts__what p {
+    margin: 2px 0 0;
+    color: var(--ix-text-2);
+    max-width: 62ch;
+}
+
+.ix-pts__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 6px !important;
+}
+
+.ix-pts__cost {
+    font-weight: 700;
+    color: var(--ix-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.ix-pts__tag {
+    padding: 1px 8px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-caption-size);
+    font-weight: 600;
+}
+
+.ix-pts__tag--ok {
+    border-color: var(--ix-ok);
+    color: var(--ix-ok);
+}
+
+.ix-pts__redeem {
+    flex: 0 1 380px;
+    min-width: 0;
+}
+
+.ix-pts__redeem > summary {
+    list-style: none;
+    width: max-content;
+}
+
+.ix-pts__redeem > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ix-pts__redeem > summary:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+/* The link from the profile's points panel to the points screen. */
+.ix-points__link {
+    color: var(--ix-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* The base .ix-btn:hover paints a light background over primary buttons, which leaves white text on light grey. */
+.ix-pts__redeem > summary.ix-btn--primary:hover,
+.ix-pts__redeem > summary.ix-btn--primary:active,
+.ix-pts__confirm .ix-btn--primary:hover,
+.ix-pts__confirm .ix-btn--primary:active {
+    background: var(--ix-signal);
+    border-color: var(--ix-signal);
+    color: var(--ix-signal-ink);
+}
+
+.ix-pts__redeem > summary.ix-btn--primary:active,
+.ix-pts__confirm .ix-btn--primary:active {
+    filter: brightness(0.9);
+}
+
+.ix-pts__redeem[open] > summary {
+    margin-bottom: 10px;
+}
+
+.ix-pts__confirm {
+    display: grid;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-bg);
+}
+
+.ix-pts__confirm h5 {
+    margin: 0;
+    font: 700 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+}
+
+.ix-pts__confirm dl {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+}
+
+.ix-pts__confirm dl div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+}
+
+.ix-pts__confirm dt {
+    flex: 0 0 7.5em;
+    color: var(--ix-text-3);
+}
+
+.ix-pts__confirm dd {
+    margin: 0;
+    flex: 1 1 10em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ix-pts__confirm p {
+    margin: 0;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-pts__confirm .ix-btn {
+    justify-self: start;
+    white-space: normal;
+    height: auto;
+    min-height: 36px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.ix-pts__confirm .ix-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.ix-pts__table small {
+    display: block;
+}
+
+.ix-pts__status {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    font-size: var(--dot-text-caption-size);
+    font-weight: 700;
+}
+
+.ix-pts__status--fulfilled {
+    border-color: var(--ix-ok);
+    color: var(--ix-ok);
+}
+
+.ix-pts__status--failed,
+.ix-pts__status--cancelled {
+    border-color: var(--ix-danger);
+    color: var(--ix-danger);
+}
+
+.ix-pts__note {
+    margin-top: 2px;
+    color: var(--ix-text-2);
+}
+
+.ix-pts__pref form {
+    max-width: 62ch;
+    padding: 16px 20px;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+}
+
+.ix-pts__pref .ix-hint,
+.ix-pts__pref .ix-pts__muted {
+    margin: 6px 0 12px;
+}
+
+.ix-pts__check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ix-pts__check input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin: 0;
+    accent-color: var(--ix-check);
+    cursor: pointer;
+}
+
+.ix-pts__check input:focus-visible {
+    outline: 2px solid var(--ix-signal);
+    outline-offset: 2px;
+}
+
+.ix-pts__terms ul {
+    margin: 0;
+    padding-left: 1.2em;
+    max-width: 68ch;
+    color: var(--ix-text-2);
+}
+
+.ix-pts__terms li + li {
+    margin-top: 4px;
+}
+
+@media (max-width: 639px) {
+    .ix-pts__top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ix-pts__balance .ix-stencil-num {
+        font-size: calc(var(--dot-text-display-size) * 0.812);
+    }
+
+    .ix-pts__redeem {
+        flex-basis: 100%;
+    }
+
+    /* The redemptions table becomes one block per row so nothing scrolls sideways at phone width. */
+    .ix-pts__table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .ix-pts__table tr {
+        display: block;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--ix-rule);
+    }
+
+    .ix-pts__table tr:last-child {
+        border-bottom: 0;
+    }
+
+    .ix-pts__table td {
+        display: flex;
+        gap: 12px;
+        padding: 3px 0;
+        border: 0;
+    }
+
+    .ix-pts__table td::before {
+        content: attr(data-label);
+        flex: 0 0 5.5em;
+        color: var(--ix-text-3);
+        font-size: var(--dot-text-caption-size);
+        font-weight: 600;
+    }
+
+    .ix-pts__table td > * {
+        min-width: 0;
+    }
+
+    .ix-pts__table small {
+        display: inline;
+    }
+}
+
+/* -----------------------------------------------------------------------------------------------
+   Profile: achievements (milestones). A section of its own, never inside the Dot Points panel: they are not points.
+   Flat and bordered like the rest of the desk; no colour for decoration, no animation, nothing that counts down.
+   ----------------------------------------------------------------------------------------------- */
+.ix-ach {
+    /* The sticky header must not cover the heading when the page opens at #profile-achievements. */
+    scroll-margin-top: calc(var(--dot-header-offset, 56px) + 16px);
+}
+
+.ix-ach__title {
+    margin: 0 0 6px;
+    font-family: var(--ix-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h3-size);
+}
+
+.ix-ach__note {
+    margin: 0 0 12px;
+    max-width: 68ch;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.5;
+}
+
+.ix-ach__notice {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--ix-ok);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+    font-weight: 600;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-ach__empty {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+    color: var(--ix-text-2);
+}
+
+.ix-ach__list,
+.ix-ach__next {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-ach__item,
+.ix-ach__next > li {
+    padding: 10px 12px;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+}
+
+.ix-ach__areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-ach__areas > li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-ach__areas > li .ix-hint {
+    margin: 0;
+    font-weight: 400;
+}
+
+.ix-ach__name {
+    margin: 0 0 2px;
+    font-weight: 700;
+    font-size: var(--dot-text-body-size);
+}
+
+.ix-ach__meaning,
+.ix-ach__progress-text {
+    margin: 0 0 4px;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.45;
+}
+
+.ix-ach__date {
+    margin: 0;
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-ach__sub {
+    margin: 16px 0 8px;
+    font: 700 var(--dot-text-body-size)/1.3 var(--ix-font);
+}
+
+.ix-ach__bar {
+    display: block;
+    width: 100%;
+    height: 6px;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    background: var(--ix-sunken);
+    accent-color: var(--ix-text-2);
+}
+
+.ix-ach__bar::-webkit-progress-bar {
+    background: var(--ix-sunken);
+}
+
+.ix-ach__bar::-webkit-progress-value {
+    background: var(--ix-text-2);
+}
+
+.ix-ach__bar::-moz-progress-bar {
+    background: var(--ix-text-2);
+}
+
+.ix-ach__portfolio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.ix-ach__kind {
+    margin: 0 0 6px;
+    color: var(--ix-text-3);
+    font: 600 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+}
+
+.ix-ach__portfolio ul {
+    margin: 0;
+    padding-left: 1.1em;
+}
+
+.ix-ach__portfolio li {
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.ix-ach__portfolio a {
+    color: var(--ix-text);
+    text-decoration: underline;
+}
+
+.ix-ach__share {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ix-rule);
+    max-width: 68ch;
+}
+
+.ix-ach__share .ix-btn {
+    margin-top: 8px;
+}
+
+/* -----------------------------------------------------------------------------------------------
+   Topics: the subject questions and solutions are filed under. Chips are plain labels that link to the topic page;
+   "Untagged" is drawn as an empty outline because nothing has been decided for it. No colour per topic: colour only
+   ever says state in this system.
+   ----------------------------------------------------------------------------------------------- */
+.ix-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-topic {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 9px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: transparent;
+    color: var(--ix-text-2);
+    font: 600 var(--dot-text-caption-size)/1 var(--ix-font);
+    text-decoration: none;
+}
+
+a.ix-topic:hover {
+    border-color: var(--ix-text);
+    color: var(--ix-text);
+}
+
+a.ix-topic:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-topic--none {
+    border-style: dashed;
+    color: var(--ix-text-3);
+    font-weight: 500;
+}
+
+.ix-sol .ix-topics {
+    padding: 0 16px 12px;
+    margin-top: 0;
+}
+
+.ix-topicsec .ix-topics {
+    margin: 0 0 8px;
+}
+
+.ix-topicsec__fix {
+    margin-top: 10px;
+}
+
+/* In the side rail the list scrolls in a short window, so the form never grows taller than the rail can show. */
+.ix-topicsec .ix-topicpick__grid {
+    grid-template-columns: 1fr;
+    max-height: 190px;
+}
+
+.ix-topicbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 0 0 16px;
+}
+
+.ix-topicbar label {
+    color: var(--ix-text-3);
+    font: 600 var(--dot-text-body-sm-size)/1 var(--ix-font);
+}
+
+.ix-topicbar .ix-input, .ix-topicbar .ix-select {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ix-topicbar__clear,
+.ix-topicbar__all {
+    color: var(--ix-text-2);
+    font: 600 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    text-decoration: underline;
+}
+
+.ix-topicbar__all {
+    margin-left: auto;
+}
+
+.ix-topicbar__clear:hover,
+.ix-topicbar__all:hover {
+    color: var(--ix-text);
+}
+
+.ix-topicpick {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.ix-topicpick legend {
+    padding: 0;
+}
+
+.ix-topicpick__count {
+    margin-left: 6px;
+    color: var(--ix-text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ix-topicpick__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 2px 14px;
+    margin-top: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius-sm);
+    background: var(--ix-panel);
+}
+
+.ix-topicpick__opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    color: var(--ix-text);
+    font: 500 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    cursor: pointer;
+}
+
+.ix-topicpick__opt input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--ix-check);
+    cursor: pointer;
+}
+
+.ix-topicpick__opt input:disabled {
+    cursor: not-allowed;
+}
+
+.ix-topicpick__opt:has(input:disabled) {
+    color: var(--ix-text-3);
+    cursor: not-allowed;
+}
+
+.ix-topicpick__opt input:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-topicpick__opt small {
+    color: var(--ix-text-3);
+}
+
+.ix-topictable tbody th {
+    padding: 14px 16px;
+    background: transparent;
+    border-bottom: 1px solid var(--ix-rule);
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-size);
+    font-weight: 600;
+    white-space: normal;
+}
+
+.ix-topictable tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+.ix-topictable tbody tr:hover th {
+    background: var(--ix-hover);
+}
+
+.ix-topictable .sub {
+    display: block;
+    font-weight: 400;
+    white-space: normal;
+}
+
+.ix-topichint {
+    max-width: 72ch;
+    margin: 12px 0 0;
+}
+
+.ix-topichint a {
+    color: var(--ix-text);
+    text-decoration: underline;
+}
+
+.ix-topich2 {
+    margin: 0 0 10px;
+    font-family: var(--ix-font);
+    font-weight: 700;
+    font-size: var(--dot-text-h3-size);
+}
+
+@media (max-width: 767px) {
+    .ix-topictable tbody th {
+        display: block;
+        padding: 0 0 4px;
+        border: 0;
+    }
+
+    .ix-topictable tbody tr:hover th {
+        background: none;
+    }
+
+    .ix-topictable td.num {
+        display: inline-flex;
+        gap: 6px;
+        margin-right: 16px;
+    }
+
+    .ix-topictable td.num::before {
+        content: attr(data-label);
+        color: var(--ix-text-3);
+        font-weight: 500;
+    }
+
+    .ix-topicbar__all {
+        margin-left: 0;
+    }
+
+    .ix-topicbar {
+        align-items: stretch;
+    }
+
+    .ix-topicbar .ix-input, .ix-topicbar .ix-select {
+        flex: 1 1 140px;
+    }
+}
+
+/* Moderators' topic desk */
+.ix-mod__views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: -4px 0 16px;
+}
+
+.ix-mod__views a {
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ix-text-2);
+    font: 600 var(--dot-text-body-sm-size)/1.3 var(--ix-font);
+    text-decoration: none;
+}
+
+.ix-mod__views a:hover {
+    color: var(--ix-text);
+}
+
+.ix-mod__views a[aria-current='page'] {
+    border-bottom-color: var(--ix-text);
+    color: var(--ix-text);
+}
+
+.ix-mod__views a:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-mod__subh {
+    margin: 0;
+    font: 700 var(--dot-text-body-size)/1.3 var(--ix-font);
+}
+
+.ix-topicadd {
+    margin: 0 0 20px;
+}
+
+.ix-topicadd .ix-input, .ix-topicadd .ix-select,
+.ix-topiclist .ix-mod__form .ix-input, .ix-topiclist .ix-mod__form .ix-select {
+    width: 100%;
+}
+
+.ix-topiclist .ix-mod__title {
+    margin-top: 6px;
+}
+
+.ix-topiclist .ix-mod__actions {
+    align-items: center;
+}
+
+/* Self-directed suggestions on the points page: a plain list for the signed-in person alone. */
+.ix-suggest .ix-hint {
+    max-width: 68ch;
+}
+
+.ix-suggest__list {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ix-rule);
+    max-width: 68ch;
+}
+
+.ix-suggest__list .ix-topic {
+    margin: 0 4px 4px 0;
+}
+
+.ix-suggest__items {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-suggest__items li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-suggest__items li:last-child {
+    border-bottom: 0;
+}
+
+.ix-suggest__items a {
+    color: var(--ix-text);
+    font-weight: 600;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+/* Points page: the summary-email choice and what Dot.Memory holds, both for the signed-in person alone. */
+.ix-pts__choices {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+}
+
+.ix-pts__choices legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.ix-pts__choices .ix-pts__check + .ix-pts__check {
+    margin-top: 8px;
+}
+
+.ix-memory__facts {
+    max-width: 62ch;
+    margin: 14px 0 0;
+    padding-left: 1.2em;
+    color: var(--ix-text-2);
+}
+
+.ix-memory__facts li + li {
+    margin-top: 4px;
+}
+
+.ix-memory__held {
+    max-width: 62ch;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ix-rule);
+}
+
+.ix-memory__held h3 {
+    margin: 0 0 8px;
+    font-size: var(--dot-text-body-size);
+    font-weight: 700;
+}
+
+.ix-memory .ix-pts__notice {
+    max-width: 62ch;
+    margin: 6px 0 12px;
+}
+
+.ix-memory__held form {
+    max-width: none;
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.ix-memory__topics {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-memory__topics li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ix-rule);
+}
+
+.ix-memory__topics li:last-child {
+    border-bottom: 0;
+}
+
+/* Verified library: the page everyone reads, and the moderators' desk for it. */
+.ix-lib {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.ix-lib__item {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    border: 1px solid var(--ix-rule-strong);
+    background: var(--ix-panel);
+}
+
+.ix-lib__kind {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 0;
+    background: #1b2124;
+    color: var(--ix-stencil);
+}
+
+.ix-lib__kind .ix-stencil-num {
+    font-size: calc(var(--dot-text-display-size) * 0.688);
+    line-height: 0.95;
+}
+
+.ix-lib__kind small {
+    margin-top: 3px;
+    color: #f1f3f3;
+    font-size: var(--dot-text-caption-size);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ix-lib__body {
+    min-width: 0;
+    padding: 14px 16px;
+}
+
+.ix-lib__title {
+    display: block;
+    color: var(--ix-text);
+    font-weight: 700;
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.ix-lib__title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-lib__title:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+.ix-lib__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 10px 0 0;
+}
+
+.ix-lib__meta .ix-topics {
+    margin: 0;
+}
+
+.ix-lib__sec {
+    margin-top: 28px;
+}
+
+.ix-lib__sec > .ix-mod__subh {
+    margin-bottom: 10px;
+}
+
+.ix-lib__why {
+    display: grid;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-lib__why li {
+    padding-left: 2px;
+}
+
+.ix-lib__effect {
+    margin-left: 6px;
+    color: var(--ix-text-2);
+    font-weight: 600;
+}
+
+.ix-lib__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+.ix-lib__state {
+    margin: 0 0 12px;
+}
+
+.ix-lib__add {
+    max-width: 520px;
+}
+
+.ix-lib__add .ix-input, .ix-lib__add .ix-select {
+    width: 100%;
+}
+
+.ix-linkbtn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ix-text);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.ix-linkbtn:focus-visible {
+    outline: 2px solid var(--ix-focus);
+    outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+    .ix-lib__item {
+        grid-template-columns: 60px minmax(0, 1fr);
+    }
+
+    .ix-lib__kind .ix-stencil-num {
+        font-size: var(--dot-text-h2-size);
+    }
+
+    .ix-lib__kind small {
+        font-size: var(--dot-text-caption-size);
+        letter-spacing: 0;
+    }
+}
+
+/* Notifications page and the unread count in the account menu */
+.ix-pop__count {
+    margin-left: auto;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--ix-text);
+    color: var(--ix-panel);
+    font-size: var(--dot-text-caption-size);
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.ix-notices {
+    margin: 0 0 24px;
+}
+
+.ix-notices__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-weight: 600;
+    font-size: var(--dot-text-body-size);
+    line-height: 1.3;
+}
+
+.ix-notices__n {
+    color: var(--ix-text-2);
+    font-weight: 500;
+    font-size: var(--dot-text-body-sm-size);
+}
+
+.ix-notices__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-sunken);
+    overflow: hidden;
+}
+
+.ix-notices__item {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 12px 16px;
+}
+
+.ix-notices__item + .ix-notices__item {
+    border-top: 1px solid var(--ix-rule);
+}
+
+.ix-notices__kind {
+    color: var(--ix-text-2);
+    font-weight: 700;
+    font-size: var(--dot-text-caption-size);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ix-notices__body {
+    margin: 0;
+    max-width: 68ch;
+    font-size: var(--dot-text-body-size);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.ix-notices__text {
+    color: var(--ix-text-2);
+    text-decoration: none;
+}
+
+a.ix-notices__text:hover {
+    color: var(--ix-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ix-notices__text.is-gone {
+    font-style: italic;
+}
+
+.ix-notices__time {
+    color: var(--ix-text-3);
+    font-size: var(--dot-text-body-sm-size);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Unread: heavier text and a filled marker, not a coloured edge. The word "unread" is in the text for screen readers. */
+.ix-notices__item.is-unread {
+    background: var(--ix-panel);
+}
+
+.ix-notices__item.is-unread .ix-notices__kind::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--ix-text);
+}
+
+.ix-notices__item.is-unread .ix-notices__text {
+    color: var(--ix-text);
+    font-weight: 600;
+}
+
+.ix-notices__pref {
+    max-width: 68ch;
+    margin-top: 32px;
+    padding: 16px;
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+}
+
+.ix-notices__pref .ix-hint {
+    margin: 8px 0 0;
+}
+
+.ix-notices__pref .ix-btn {
+    margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+    .ix-notices__item {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .ix-notices__body {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+/* The bell in the top bar */
+
+/* Touch targets (WCAG 2.5.8): on touch screens and narrow windows, small links and controls get a real hit area.
+   Desktop keeps its compact look. */
+@media (pointer: coarse), (max-width: 640px) {
+    .ix-foot nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 4px;
+    }
+
+    .ix-crumbs a,
+    .ix-topic,
+    .ix-topicbar__all,
+    .ix-link,
+    .ix-copy {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+    }
+}
+
+/* Sign-in pages: a real heading and a password field that can be checked before it is sent */
+.ix-auth-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.ix-pw {
+    position: relative;
+}
+
+.ix-pw .ix-input {
+    padding-right: 48px;
+}
+
+.ix-pw__toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: var(--ix-radius-sm);
+    background: transparent;
+    color: var(--ix-text-2);
+    cursor: pointer;
+}
+
+.ix-pw__toggle:hover {
+    color: var(--ix-text);
+    background: var(--ix-hover);
+}
+
+.ix-pw__toggle .material-symbols-rounded {
+    font-size: 22px;
+}
+
+/* Previous / next under a list */
+.ix-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 0;
+}
+
+.ix-pager__where {
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The note a visitor who is not signed in sees above public results */
+.ix-guestnote {
+    margin: 0 0 16px;
+    max-width: 68ch;
+}
+
+/* Filter bars (words, topic) on a phone: one field per row with its label above, so nothing floats at a corner */
+@media (max-width: 640px) {
+    .ix-topicbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    .ix-topicbar label:not(:first-child) {
+        margin-top: 8px;
+    }
+
+    .ix-topicbar .ix-input, .ix-topicbar .ix-select,
+    .ix-topicbar .ix-btn {
+        width: 100%;
+    }
+
+    .ix-topicbar .ix-btn {
+        margin-top: 8px;
+    }
+
+    .ix-topicbar__all {
+        margin-left: 0;
+    }
+}
+
