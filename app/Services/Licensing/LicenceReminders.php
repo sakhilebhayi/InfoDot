@@ -163,21 +163,7 @@ class LicenceReminders
             return 0;
         }
 
-        /** @var array<int, User> $to */
-        $to = [];
-
-        if ($team->owner instanceof User) {
-            $to[$team->owner->getKey()] = $team->owner;
-        }
-
-        if ($toAdmins) {
-            foreach ($team->users as $member) {
-                /** @var User $member */
-                if (TeamRoles::normalise($member->membership->role ?? null) === TeamRoles::ADMIN) {
-                    $to[$member->getKey()] = $member;
-                }
-            }
-        }
+        $to = $this->recipients($team, $toAdmins);
 
         // R-72 (E-12): each person is sent to on their own. One address that fails no longer makes the whole reminder go again to
         // everyone who already had it: only when nobody could be reached is the reminder left to be tried on the next run.
@@ -216,6 +202,32 @@ class LicenceReminders
         $this->ledger->record($team, null, 'reminder_sent', $kind, ['ref' => $ref]);
 
         return 1;
+    }
+
+    /**
+     * Who a reminder goes to: the owner, and the company's administrators when $toAdmins. Each person once.
+     *
+     * @return array<int, User>
+     */
+    private function recipients(Team $team, bool $toAdmins): array
+    {
+        /** @var array<int, User> $to */
+        $to = [];
+
+        if ($team->owner instanceof User) {
+            $to[$team->owner->getKey()] = $team->owner;
+        }
+
+        if ($toAdmins) {
+            foreach ($team->users as $member) {
+                /** @var User $member */
+                if (TeamRoles::normalise($member->membership->role ?? null) === TeamRoles::ADMIN) {
+                    $to[$member->getKey()] = $member;
+                }
+            }
+        }
+
+        return $to;
     }
 
     private function daysLeft(Carbon $end): int

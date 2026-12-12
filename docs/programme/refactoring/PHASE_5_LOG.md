@@ -66,3 +66,40 @@ All 38 Medium-risk controllers nobody had read. All of them have a description, 
 - Pint: clean.
 
 **Medium "Not reviewed" after 5b:** 159 files, down from 197.
+
+## 5c: Points and Licensing
+
+The 27 Medium-risk services in `app/Services/Points` (14) and `app/Services/Licensing` (13): Dot Points delivery and redemption, and company licences, seats, reminders and the Finance checkout. Money is involved, so every file was read in full. All 27 have a description; three were changed.
+
+**New tests** (88 with their data sets, by an agent from a brief, run against the unchanged code and committed on their own):
+- `PointsLicensing/RedemptionRecordPinTest` (8, was 71%): the statuses and their labels, and every malformed row the points service could send, skipped.
+- `PointsLicensing/RedemptionRefusedExceptionPinTest` (18 with data sets, was 88%): every refusal's sentence word for word, the points numbers, and how the wait is read from the body or the header.
+- `PointsLicensing/FinanceCheckoutPinTest` (18, was 88%): when payments count as connected, the exact body and signature of each call, every failure's sentence and log line, and every unusable checkout address refused.
+- `PointsLicensing/LicenceBannerPinTest` (16, was 80%): who sees a banner, each banner's wording, which wins, and the 30-day window to the second.
+- `PointsLicensing/LicenceRemindersPinTest` (28, was 89%): which reminder each company gets on which day, the wording, the record that stops a second send, and what happens when a send fails or is held back before live.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `Points/RewardOutbox` | `flush()` claims each row with `claim()` and records the ledger's answer with `settle()` | 11 → 8 | 54 → 39 |
+| `Licensing/LicenceLifecycle` | `sweep()` is its four passes, in the same order: `closeUnpaid()`, `closePaidPeriods()`, `endGrace()`, `addTeamsToRebalance()` | 11 → 11 | 66 → 53 (`rebalance()`, one locked transaction, kept whole) |
+| `Licensing/LicenceReminders` | who a reminder goes to is `recipients()` | 14 → 9 | 62 → 48 |
+
+**No change:** the other 24 are described, readable and covered: small value objects and refusals, and services whose longest method is one transaction or one ordered list.
+
+**Found, not fixed:**
+- A licence reminder whose only recipient has no email address is recorded as sent, and the run counts it, though no email went anywhere.
+- When one recipient's email fails and another's succeeds, the reminder counts as sent, so the person whose email failed never gets it. The code says this is deliberate (R-72 E-12).
+- "renew with 1 licences instead": the scheduled-reduction line has no singular.
+- The licence banner and the reminders write dates in UTC, not South African time, so a grace ending late in the evening shows the day before.
+- The change and cancel calls to Finance reuse the checkout sentences "Nothing has been charged" and "could not start this just now", though they change or stop something.
+- A points refusal with a wait of 0 in its body ignores a valid `Retry-After` header and says "Try again later.".
+- For "not enough points", if only one of the two numbers comes back, the message shows neither.
+
+**Checks:**
+- full suite: 5,106 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Not reviewed" after 5c:** 132 files, down from 159.
