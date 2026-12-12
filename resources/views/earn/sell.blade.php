@@ -45,7 +45,6 @@
             <div @class(['is-free' => $p['listed']])><dt>Page</dt><dd>{{ $p['listed'] ? 'Public' : 'Not public yet' }}</dd></div>
         @else
             <div><dt>Path</dt><dd><b>{{ count($steps) }}</b> steps</dd></div>
-            <div class="is-free"><dt>Cost to start</dt><dd>Nothing for now</dd></div>
             <div><dt>Customers find you in</dt><dd>The Business Network</dd></div>
         @endif
     </dl>

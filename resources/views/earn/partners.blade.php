@@ -9,7 +9,7 @@
         ['Earn when they pay', 'When the business pays for licences, you earn '.$percent.'% of each payment for '.$months.' months from its first payment.'],
         ['Wait out the hold', 'Each share is held for '.$hold.' days in case of a refund, then you can be paid.'],
         ['Only paid licences count', 'You earn only on real, paid licences. Nothing for sign-ups, and nothing for bringing in other partners.'],
-        ['Never take money from a business', 'It is free. Never ask a business to pay you directly, or to pay to be set up. You are responsible for declaring what you earn to SARS.'],
+        ['Never take money from a business', 'Never ask a business to pay you directly, or to pay to be set up. You are responsible for declaring what you earn to SARS.'],
     ];
     $user = auth()->user();
     $claimable = $user ? $user->ownedTeams()->where('personal_team', false)->get()->filter(fn ($t) => app(\App\Services\Earn\PartnerProgramme::class)->whyNotClaim($user, $t) === null) : collect();
@@ -55,7 +55,6 @@
             <div><dt>Your share</dt><dd><b>{{ $percent }}</b>% of each licence payment</dd></div>
             <div><dt>For each business</dt><dd><b>{{ $months }}</b> months</dd></div>
             <div><dt>Held before payout</dt><dd><b>{{ $hold }}</b> days</dd></div>
-            <div class="is-free"><dt>Cost</dt><dd>Free to join</dd></div>
         </dl>
     @endif
     @if (session('status'))<p class="ix-alert" role="status">{{ session('status') }}</p>@endif

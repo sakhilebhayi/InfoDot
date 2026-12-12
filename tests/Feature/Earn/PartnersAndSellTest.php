@@ -180,6 +180,21 @@ class PartnersAndSellTest extends TestCase
         $this->assertNull($sell->whyNotCharge($this->partner));
     }
 
+    public function test_the_earn_pages_never_talk_about_infodot_being_free(): void
+    {
+        // Owner, 2026-12-12: no price talk about InfoDot on Earn: no "taking part is free", "free to join", "join free" or cost rows.
+        foreach (['earn', 'earn.challenge', 'earn.partners', 'earn.sell', 'earn.finder'] as $name) {
+            foreach ([null, $this->partner] as $user) {
+                $response = $user ? $this->actingAs($user)->get(route($name)) : $this->get(route($name));
+                $html = (string) $response->getContent();
+                foreach (['/taking part is free/i', '/free to join/i', '/join free/i', '/\bit is free\b/i', '/nothing for now/i'] as $pattern) {
+                    $this->assertDoesNotMatchRegularExpression($pattern, $html, $name.($user ? ' (signed in)' : ''));
+                }
+            }
+            auth()->logout();
+        }
+    }
+
     public function test_the_partner_page_states_the_terms_before_joining_and_the_money_after(): void
     {
         config(['earn.partners.commission_percent' => 20, 'earn.partners.months' => 12, 'earn.partners.hold_days' => 30]);
@@ -188,7 +203,7 @@ class PartnersAndSellTest extends TestCase
         $html = $this->get(route('earn.partners'))->assertOk()
             ->assertSee('Get businesses in your area online and earn 20% of their licence payments')
             ->assertSee('<b>20</b>% of each licence payment', false)->assertSee('<b>12</b> months', false)->assertSee('<b>30</b> days', false)
-            ->assertSee('Free to join')->assertSee('Never take money from a business')->assertSee('declaring what you earn to SARS')
+            ->assertDontSee('Free to join')->assertSee('Never take money from a business')->assertSee('declaring what you earn to SARS')
             ->assertSee('Sign in to join')->assertSee('Create an account')->assertDontSee('Your partner link')
             ->getContent();
         $this->assertSame(6, substr_count($html, 'class="ix-leg__no"'));
