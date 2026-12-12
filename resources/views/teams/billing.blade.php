@@ -2,7 +2,7 @@
     $fm = fn (int $minor, string $currency) => \App\Services\Licensing\SeatLedger::formatMoney($minor, $currency);
     $day = fn ($d) => $d === null ? null : \Illuminate\Support\Carbon::parse($d)->timezone(config('app.timezone'))->format('j M Y');
     $statusWords = ['active' => 'Active', 'trial' => 'Trial', 'payment_required' => 'Payment needed', 'pending' => 'Starting'];
-    $sourceWords = ['free' => 'Free', 'unpriced_free' => 'Free', 'included' => 'Included', 'complimentary' => 'Given free', 'trial' => 'Trial', 'paid' => 'Paid', 'enterprise' => 'Enterprise agreement'];
+    $sourceWords = ['free' => 'No charge', 'unpriced_free' => 'No charge', 'included' => 'Included', 'complimentary' => 'Complimentary', 'trial' => 'Trial', 'paid' => 'Paid', 'enterprise' => 'Enterprise agreement'];
     $paymentWords = ['paid' => null, 'refunded' => 'Refunded', 'partially_refunded' => 'Partly refunded'];
 @endphp
 <x-app-layout :title="'Billing: '.$team->name">
@@ -15,7 +15,7 @@
     </div>
 
     @unless ($live)
-        <p class="ix-alert" role="note" data-billing-preparation>Paid plans are not available yet. Nothing is charged: {{ $team->name }} uses its {{ $seats['included'] }} free {{ \Illuminate\Support\Str::plural('user', $seats['included']) }} and every platform it has switched on, and no card is asked for.</p>
+        <p class="ix-alert" role="note" data-billing-preparation>Paid plans are not available yet. Nothing is charged: {{ $team->name }} uses its {{ $seats['included'] }} included {{ \Illuminate\Support\Str::plural('user', $seats['included']) }} and every platform it has switched on, and no card is asked for.</p>
     @endunless
 
     <section class="ix-vgap" aria-labelledby="bill-users-h">
@@ -23,20 +23,20 @@
         <x-progress.bar :label="__('Users in use')" :value="$seats['people']" :max="$seats['capacity']" :value-text="$seats['people'].' '.__('of').' '.$seats['capacity']"
             :tone="$seats['people'] >= $seats['capacity'] ? 'warn' : null" class="ix-seats__bar" />
         <dl class="ix-inboxstats" data-billing-users>
-            <div><dt>Included free</dt><dd>{{ $seats['included'] }}</dd></div>
+            <div><dt>Included</dt><dd>{{ $seats['included'] }}</dd></div>
             <div><dt>Paid licences</dt><dd>{{ $seats['purchased'] }}</dd></div>
             <div><dt>In use</dt><dd>{{ $seats['people'] }}</dd><dd class="ix-hint">of {{ $seats['capacity'] }}</dd></div>
-            <div><dt>Free now</dt><dd>{{ $seats['available'] }}</dd>@if ($seats['reserved'] > 0)<dd class="ix-hint">{{ $seats['reserved'] }} held by invitations</dd>@endif</div>
+            <div><dt>Available now</dt><dd>{{ $seats['available'] }}</dd>@if ($seats['reserved'] > 0)<dd class="ix-hint">{{ $seats['reserved'] }} held by invitations</dd>@endif</div>
         </dl>
         @if ($seats['grandfathered'])
-            <p class="ix-hint">The people {{ $team->name }} has now stay free until {{ $day($seats['grandfathered_until']) }}.</p>
+            <p class="ix-hint">The people {{ $team->name }} has now stay without a licence until {{ $day($seats['grandfathered_until']) }}.</p>
         @endif
     </section>
 
     <section class="ix-vgap" aria-labelledby="bill-plan-h">
         <h2 class="ix-procsec" id="bill-plan-h">Paid licences</h2>
         @if ($purchases->isEmpty())
-            <p class="ix-hint">None. {{ $team->name }} is on the free plan.</p>
+            <p class="ix-hint">None. {{ $team->name }} has no paid plan.</p>
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table" data-billing-purchases>
@@ -59,7 +59,7 @@
     <section class="ix-vgap" aria-labelledby="bill-platforms-h">
         <h2 class="ix-procsec" id="bill-platforms-h">Platform plans</h2>
         @if ($plans === [])
-            <p class="ix-hint">Only the free core platforms.</p>
+            <p class="ix-hint">Only the core platforms.</p>
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table" data-billing-plans>
@@ -68,7 +68,7 @@
                         @foreach ($plans as $p)
                             <tr>
                                 <td>{{ $p['platform'] }}</td>
-                                <td>{{ $p['plan'] ?? ($sourceWords[$p['source']] ?? 'Free') }}</td>
+                                <td>{{ $p['plan'] ?? ($sourceWords[$p['source']] ?? 'No charge') }}</td>
                                 <td>{{ $statusWords[$p['status']] ?? $p['status'] }}</td>
                                 <td class="muted">{{ $p['status'] === 'trial' ? ($day($p['trial_ends']) ?? 'No end date') : ($day($p['period_ends']) ?? 'No end date') }}</td>
                             </tr>

@@ -6,7 +6,7 @@
         <x-slot name="content">
             @php($leaving = $teamMemberIdBeingRemoved ? $team->users->firstWhere('id', $teamMemberIdBeingRemoved) : null)
             @if ($leaving)
-                {{ __(':name loses access to :team on InfoDot and on every platform it has switched on, straight away. Their account and anything they wrote stay; nothing is deleted. The licence they held becomes free for you to use for someone else.', ['name' => $leaving->name, 'team' => $team->name]) }}
+                {{ __(':name loses access to :team on InfoDot and on every platform it has switched on, straight away. Their account and anything they wrote stay; nothing is deleted. The licence they held becomes available for you to give to someone else.', ['name' => $leaving->name, 'team' => $team->name]) }}
             @else
                 {{ __('Are you sure you would like to remove this person from the company?') }}
             @endif

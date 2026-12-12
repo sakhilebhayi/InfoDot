@@ -96,7 +96,7 @@
                         <button class="ix-btn ix-btn--primary" type="submit" @disabled($seminar->capacity && $registeredCount >= $seminar->capacity)>{{ $seminar->capacity && $registeredCount >= $seminar->capacity ? 'Sold out' : 'Buy a ticket ('.$seminar->priceLabel().')' }}</button>
                         <p class="ix-hint">Payments are handled by Dot.Finance: you pay on its secure payment page and come back here. If you cancel at least {{ config('seminars.paid.refund_hours_before', 24) }} hours before the start you get a full refund; later than that there is no refund. If the host cancels the seminar you are always refunded in full.</p>
                     @else
-                        <button class="ix-btn ix-btn--primary" type="submit">{{ $seminar->capacity && $registeredCount >= $seminar->capacity ? 'Join the waiting list' : 'Register for free' }}</button>
+                        <button class="ix-btn ix-btn--primary" type="submit">{{ $seminar->capacity && $registeredCount >= $seminar->capacity ? 'Join the waiting list' : 'Register' }}</button>
                     @endif
                 </form>
             @endif
