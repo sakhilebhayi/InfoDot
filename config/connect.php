@@ -66,6 +66,16 @@ return [
             'sheet' => ['summary.read'],
             'finance' => ['summary.read'],
         ],
+        // Dot.Brains, only for a company in its pilot and only while the person is asking it (see `companions`): it reads
+        // the business context here and the platforms' totals, and makes a task once the person approves one.
+        'brain' => [
+            'infodot' => ['context.read'],
+            'tasks' => ['summary.read', 'work.create'],
+            'projects' => ['summary.read'],
+            'forms' => ['summary.read'],
+            'sheet' => ['summary.read'],
+            'docs' => ['summary.read'],
+        ],
         // Knowledge to execution, Phase 3: InfoDot hands a process step to the platform that does that kind of work, for the person
         // who started the run, and asks later where it stands.
         'infodot' => [
@@ -88,19 +98,10 @@ return [
             'forms' => ['records.read', 'starts.manage', 'work.create', 'work.read'],
             // A step done in Dot.Projects becomes a project, from the step or a starter template; closing it there ticks the step.
             'projects' => ['work.create', 'work.read'],
-            // Dot.Brains: the person asks it a question about their business and decides on what it prepares. Minted by
-            // InfoDot itself for the person's browser (App\Services\Brains\Brains::askToken), never asked for by a platform.
-            'brain' => ['brain.ask', 'brain.actions'],
-        ],
-        // Dot.Brains, only for a company in its pilot and only while the person is asking it (see `companions`): it reads
-        // the business context here and the platforms' totals, and makes a task once the person approves one.
-        'brain' => [
-            'infodot' => ['context.read'],
-            'tasks' => ['summary.read', 'work.create'],
-            'projects' => ['summary.read'],
-            'forms' => ['summary.read'],
-            'sheet' => ['summary.read'],
-            'docs' => ['summary.read'],
+            // Dot.Brains: the person asks it a question about their business and decides on what it prepares (minted by InfoDot
+            // itself for the person's browser, App\Services\Brains\Brains::askToken), and InfoDot keeps its knowledge of the
+            // business's adopted procedures and verified solutions up to date (App\Services\Brains\BrainsKnowledge).
+            'brain' => ['brain.ask', 'brain.actions', 'brain.knowledge'],
         ],
     ],
 
@@ -147,6 +148,7 @@ return [
         'context.read' => 'reads the business profile, goals and processes, for the person who asks',
         'brain.ask' => 'answers a question about the business for the person who asks',
         'brain.actions' => 'shows what it prepared, and acts only on what the person approves',
+        'brain.knowledge' => 'keeps the procedures the business adopted and the solutions it verified, and forgets them when withdrawn',
     ],
 
     /*

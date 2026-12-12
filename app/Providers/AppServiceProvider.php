@@ -24,6 +24,7 @@ use App\Livewire\Teams\DeleteTeamForm;
 use App\Livewire\Teams\TeamMemberManager;
 use App\Livewire\Teams\TransferOwnershipForm;
 use App\Models\BusinessAppeal;
+use App\Models\BusinessProcess;
 use App\Models\BusinessReport;
 use App\Models\BusinessVerification;
 use App\Models\EnquiryMessage;
@@ -34,6 +35,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Accounts\SignInDevices;
+use App\Services\Brains\BrainsKnowledge;
 use App\Services\Commercial\BillingTestRecipients;
 use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
@@ -72,6 +74,7 @@ use Laravel\Cashier\Cashier;
 use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
 use Laravel\Fortify\Events\TwoFactorAuthenticationEnabled;
+use Laravel\Jetstream\Events\TeamDeleted;
 use Laravel\Jetstream\Events\TeamMemberAdded;
 use Laravel\Jetstream\Events\TeamMemberRemoved;
 use Laravel\Jetstream\Events\TeamMemberUpdated;
@@ -215,6 +218,21 @@ class AppServiceProvider extends ServiceProvider
         });
         // R-49: nothing is ever mailed to an address on a reserved domain (the demonstration accounts' addresses are).
         Event::listen(MessageSending::class, SkipMailToReservedDomains::class);
+        // Dot.Brains: a pilot company's adopted procedures and verified solutions reach its knowledge store; nothing while Brains is off.
+        BusinessProcess::saved(function (BusinessProcess $p): void {
+            if ($p->wasChanged(['status', 'current_version_id']) || $p->wasRecentlyCreated) {
+                app(BrainsKnowledge::class)->process($p);
+            }
+        });
+        BusinessProcess::deleted(fn (BusinessProcess $p) => app(BrainsKnowledge::class)->process($p->setAttribute('status', BusinessProcess::RETIRED)));
+        Solutions::saved(function (Solutions $s): void {
+            if ($s->team_id !== null && ($s->wasRecentlyCreated || $s->wasChanged(['verified_at', 'solution_title', 'solution_description', 'steps', 'team_id']))) {
+                app(BrainsKnowledge::class)->solution($s);
+            }
+        });
+        Solutions::deleted(fn (Solutions $s) => app(BrainsKnowledge::class)->solution($s));
+        Event::listen(TeamDeleted::class, fn (TeamDeleted $e) => app(BrainsKnowledge::class)->erase($e->team));
+
         Event::subscribe(RecordAuthEvents::class);
     }
 
