@@ -8,6 +8,7 @@ use App\Models\Team;
 use App\Services\Licensing\LicenceAssignments;
 use App\Services\Licensing\SeatLedger;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 
 /**
  * R-53: a read-only report of every company's licence state, for whoever runs the platform. Writes nothing, anywhere. `--problems` lists only
@@ -23,6 +24,36 @@ class LicenceReport extends Command
     {
         $rows = [];
 
+        // The ledger's summary creates a company's licence row when it has none. The report promises to change nothing, so it reads inside
+        // a transaction that is always rolled back.
+        DB::beginTransaction();
+        try {
+            $this->collect($rows, $ledger, $assignments);
+        } finally {
+            DB::rollBack();
+        }
+
+        if ($this->option('json')) {
+            $this->line((string) json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            return self::SUCCESS;
+        }
+
+        $this->table(['Company', 'Free', 'Paid', 'Cap', 'People', 'Held', 'Avail', 'Over', 'Act', 'Grace', 'Pend', 'Lapsed', 'Rel', 'Grace until', 'Free until'], array_map(fn ($r) => [
+            $r['company'], $r['free'], $r['paid'], $r['capacity'], $r['people'], $r['reserved'], $r['available'], $r['over_by'], $r['batches_active'], $r['batches_grace'], $r['batches_pending'], $r['lapsed'], $r['released'], $r['grace_until'] ?? '-', $r['grandfathered_until'] ?? '-',
+        ], $rows));
+        $this->info(count($rows).' company(ies).');
+
+        return self::SUCCESS;
+    }
+
+    /**
+     * One row per company, read without writing.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     */
+    private function collect(array &$rows, SeatLedger $ledger, LicenceAssignments $assignments): void
+    {
         Team::where('personal_team', false)->when($this->option('team'), fn ($q, $u) => $q->where('uuid', strtolower((string) $u)))->orderBy('id')->each(function (Team $team) use (&$rows, $ledger, $assignments) {
             $s = $ledger->summary($team);
             $batches = LicenceBatch::where('team_id', $team->getKey());
@@ -41,18 +72,5 @@ class LicenceReport extends Command
                 $rows[] = $row;
             }
         });
-
-        if ($this->option('json')) {
-            $this->line((string) json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-
-            return self::SUCCESS;
-        }
-
-        $this->table(['Company', 'Free', 'Paid', 'Cap', 'People', 'Held', 'Avail', 'Over', 'Act', 'Grace', 'Pend', 'Lapsed', 'Rel', 'Grace until', 'Free until'], array_map(fn ($r) => [
-            $r['company'], $r['free'], $r['paid'], $r['capacity'], $r['people'], $r['reserved'], $r['available'], $r['over_by'], $r['batches_active'], $r['batches_grace'], $r['batches_pending'], $r['lapsed'], $r['released'], $r['grace_until'] ?? '-', $r['grandfathered_until'] ?? '-',
-        ], $rows));
-        $this->info(count($rows).' company(ies).');
-
-        return self::SUCCESS;
     }
 }
