@@ -3,7 +3,7 @@
 
     @php
         $sources = [
-            'core' => 'Core', 'free' => 'Free plan', 'unpriced_free' => 'Free while pricing is finalised', 'included' => 'Included', 'complimentary' => 'Complimentary',
+            'core' => 'Core', 'free' => 'Free plan', 'unpriced_free' => 'No price set', 'included' => 'Included', 'complimentary' => 'Complimentary',
             'trial' => 'Trial', 'paid' => 'Paid', 'enterprise' => 'Enterprise',
         ];
         $said = [

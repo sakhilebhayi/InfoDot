@@ -274,7 +274,7 @@ class PlatformCatalogueController extends Controller
             $history->push([
                 'at' => $event->created_at,
                 'text' => match ($event->type) {
-                    'activated' => 'Switched on'.($source === 'unpriced_free' ? ', free while pricing is being finalised' : ($source === 'free' ? ', free' : '')),
+                    'activated' => 'Switched on'.($source === 'unpriced_free' ? ', nothing is charged' : ($source === 'free' ? ', free' : '')),
                     'deactivated' => 'Switched off',
                     'complimentary_granted' => 'Given at no charge by InfoDot',
                     'suspended' => 'Paused by InfoDot',

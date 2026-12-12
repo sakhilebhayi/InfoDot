@@ -11,8 +11,8 @@ use Illuminate\Support\Collection;
 /**
  * R-62 phase 5: the first platforms a new company is offered to switch on, chosen from what is really free and really on.
  *
- * "Free and on" means the catalogue says the company can switch it on for nothing today (CompanyCatalogue::SWITCHABLE: free, or free while
- * pricing is finalised) and the platform is reachable. Platforms the company already holds (the free core included), paid ones, suspended,
+ * "Free and on" means the catalogue says the company can switch it on for nothing today (CompanyCatalogue::SWITCHABLE: free, or no price set
+ * and nothing charged) and the platform is reachable. Platforms the company already holds (the free core included), paid ones, suspended,
  * not launched and temporarily unavailable ones are never offered, so the four are always platforms the company does not have yet.
  *
  * Order: the platforms the company's own aims, stage and size point to first (PlatformRecommender), then those its industry and activity point to
