@@ -8,6 +8,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneySetup;
 use App\Services\Processes\ProcessService;
 use App\Support\Processes\TemplateDrafts;
@@ -117,7 +118,7 @@ class JourneyDeskTest extends TestCase
         $this->openDesk();
         $template = $this->simpleTemplate();
         $second = Team::factory()->create(['user_id' => $this->owner->id, 'personal_team' => false]);
-        $state = fn (Team $team) => collect(app(\App\Services\Journey\JourneyDesk::class)->for($team, $this->owner->fresh())['items'])
+        $state = fn (Team $team) => collect(app(JourneyDesk::class)->for($team, $this->owner->fresh())['items'])
             ->first(fn (array $item) => $item['template']->is($template))['state'];
 
         $this->actingAs($this->owner)->post(route('business.journey.start', [$this->team, $template]));
