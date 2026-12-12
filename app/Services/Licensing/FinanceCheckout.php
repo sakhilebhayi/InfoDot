@@ -133,6 +133,10 @@ class FinanceCheckout
     /** @return array<string, mixed>|null */
     private function post(string $path, string $body, string $ref, string $what): ?array
     {
+        // A change or a cancel may reach Finance before it fails, and Finance answers a repeat as "replayed", so its failures ask
+        // to try again without claiming nothing changed; only a checkout can say nothing has been charged.
+        $isChange = in_array($what, ['change', 'plan_change'], true);
+
         $url = rtrim((string) config('licensing.finance.url'), '/').'/'.ltrim($path, '/');
 
         try {
@@ -143,21 +147,28 @@ class FinanceCheckout
         } catch (ConnectionException $e) {
             Log::warning('licence.finance_unreachable', ['what' => $what, 'batch' => $ref, 'reason' => class_basename($e)]);
 
-            throw new LicenceRefused('The payment service did not answer in time. Nothing has been charged. Please try again in a few minutes.');
+            throw new LicenceRefused($isChange
+                ? 'The payment service did not answer in time. Please try again in a few minutes.'
+                : 'The payment service did not answer in time. Nothing has been charged. Please try again in a few minutes.');
         } catch (Throwable $e) {
             Log::warning('licence.finance_failed', ['what' => $what, 'batch' => $ref, 'reason' => class_basename($e)]);
 
-            throw new LicenceRefused('The payment service could not be reached. Nothing has been charged. Please try again in a few minutes.');
+            throw new LicenceRefused($isChange
+                ? 'The payment service could not be reached. Please try again in a few minutes.'
+                : 'The payment service could not be reached. Nothing has been charged. Please try again in a few minutes.');
         }
 
         if ($response->status() === 409) {
-            throw new LicenceRefused('The payment service already has a different purchase under this reference. Nothing has been charged. Start the purchase again.');
+            // Finance's cancel answers 409 while the subscription is not ready to change; its checkout, for a reference conflict.
+            throw new LicenceRefused($isChange
+                ? 'The payment service is not ready to make this change yet. Nothing has been changed. Please try again in a few minutes.'
+                : 'The payment service already has a different purchase under this reference. Nothing has been charged. Start the purchase again.');
         }
 
         if (! $response->successful()) {
             Log::warning('licence.finance_refused', ['what' => $what, 'batch' => $ref, 'status' => $response->status()]);
 
-            throw new LicenceRefused(in_array($what, ['change', 'plan_change'], true)
+            throw new LicenceRefused($isChange
                 ? 'The payment service could not make this change just now. Nothing has been changed. Please try again in a few minutes.'
                 : 'The payment service could not start this just now. Nothing has been charged. Please try again in a few minutes.');
         }

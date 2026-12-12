@@ -182,7 +182,7 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 
 **Tests edited, not just added:** `MoneyPinTest` (one), `ProcessRecommendationsPinTest` (one), `SmallModelsBPinTest` (one), `PlatformCategoriesPinTest` (one, updated after the change: it recorded the old collection behaviour), `SafeFetcherPinTest` (the `cafe.de` refusal removed; the "any error is a timeout" pin now expects "could not be reached"). Added: one each in `PlatformCatalogueConsistencyTest`, `SafeFetcherPinTest` and `PlatformServicesPinTest`.
 
-## Batch 8: the last defects, and the items that need a decision (owner request, 2026-12-12)
+## Batch 8: demo removal, CI, long dashes, Finance wording, and the items that need a decision (owner request, 2026-12-12)
 
 | Defect | Found in | Fix |
 |---|---|---|
@@ -190,12 +190,13 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 | A real person's mention on demonstration content was not counted as theirs, because mentions name their author in `mentioner_id`, not `user_id` | 4 | The remover reads each table's author column (`mentioner_id` for mentions), so the person is told before their mention goes |
 | `tests/Js` was never run by CI | 4l | CI runs `node --test tests/Js/*.test.mjs` after installing from the lockfile. Node's own runner, no new packages |
 | Long dashes in 21 strings in `app/` that people read: four controller messages counted in 5b, plus three more controllers, model labels, notices and messages | 5b | Each rewritten with a colon, a comma or a full stop. A new guard, `NoLongDashInAppStringsTest`, reads every string in `app/` (comments are not strings); the one exception is the document reader's pattern, which matches dashes in uploaded text |
-| A busy answer from the points service with a wait of 0 in its body hid a real `Retry-After` header, so people read "Try again later" instead of the wait | 5c | A body wait of 0 or less falls back to a valid header |
-| Changing or cancelling a paid plan through Finance, when Finance failed, said "could not start this just now. Nothing has been charged" | 5c | A change or a cancel now says "could not make this change just now. Nothing has been changed." A checkout keeps its sentence |
+| A change or a cancel sent to Finance used the checkout sentences when it failed: "could not start this just now. Nothing has been charged", and on Finance's 409 "already has a different purchase under this reference... Start the purchase again" | 5c | Read against Finance's cancel endpoint, which answers 409 for "not ready yet, try again" and 502 for "nothing changed, try again", and treats a repeat as "replayed". A refused change now says "could not make this change just now. Nothing has been changed."; a 409 says "is not ready to make this change yet. Nothing has been changed."; a timeout or an unreachable service only asks to try again, because the change may have reached Finance. A checkout keeps its sentences |
 
-**Tests edited, not just added:** `DemoRemoverPinTest` (two: mentions now counted, both reset tables cleared), `RedemptionRefusedExceptionPinTest` (one: a body wait of 0 now falls back to the header), `FinanceCheckoutPinTest` (one: the change wording), `PlanPurchasesTest` (one line: the cancel wording), and `tests/Fixtures/notice-words.json` (two notice sentences without the long dash). Added: `NoLongDashInAppStringsTest`, one in `ReleasePipelineTest`.
+**Tests edited, not just added:** `DemoRemoverPinTest` (two: mentions now counted, both reset tables cleared), `FinanceCheckoutPinTest` (two: the change wording on a refusal and on an unreachable service; two tests added for a timeout and Finance's 409), `PlanPurchasesTest` (one line: the cancel wording), and `tests/Fixtures/notice-words.json` (two notice sentences without the long dash). Added: `NoLongDashInAppStringsTest`, one in `ReleasePipelineTest`.
 
-**Checked and not reachable:** the `DemoRemover` cases of a record registered under two spellings of its type, or under an alias. Every register row is written by `DemoRegistry::mark()` as `$model::class`, so neither can occur. No change.
+**Checked and not reachable:**
+- A points refusal with a wait of 0 in its body hides a valid `Retry-After` header (5c). Dot.Dopemine sends the same wait in the body and in the header, so a body of 0 means a header of 0. A first version of this batch changed it; that was taken out, and the pin now says why.
+- The `DemoRemover` cases of a record registered under two spellings of its type, or under an alias. Every register row is written by `DemoRegistry::mark()` as `$model::class`, so neither can occur. No change.
 
 **Needs an owner decision (not changed):**
 - **The partner share inside the paid-activation transaction** (Phase 3). `LicenceBatchEvents::apply` calls `PartnerProgramme::onLicenceEvent` inside `DB::transaction`. Moving it out would mean a retry after the commit is refused as a duplicate, and the partner's commission would be lost. Keeping it in means a failure in the partner share undoes the activation, which is then retried. That trade is a business choice.

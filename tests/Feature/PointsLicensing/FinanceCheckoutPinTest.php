@@ -283,7 +283,7 @@ class FinanceCheckoutPinTest extends TestCase
         Log::shouldHaveReceived('warning')->with('licence.finance_failed', ['what' => 'change', 'batch' => $batch->uuid, 'reason' => 'RuntimeException'])->once();
     }
 
-    public function test_a_change_that_times_out_or_meets_a_409_says_so_without_the_checkout_wording(): void
+    public function test_a_change_that_times_out_asks_to_try_again_without_the_checkout_wording(): void
     {
         $team = $this->team();
         $batch = $this->batch($team);
@@ -291,6 +291,12 @@ class FinanceCheckoutPinTest extends TestCase
         Http::fake(['https://finance.test/*' => Http::failedConnection()]);
         $this->assertSame(self::CHANGE_NOT_ANSWERED, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
         $this->assertSame(self::CHANGE_NOT_ANSWERED, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
+    }
+
+    public function test_a_change_that_meets_finance_s_409_is_told_to_try_again(): void
+    {
+        $team = $this->team();
+        $batch = $this->batch($team);
 
         // Finance's cancel answers 409 when the subscription is not ready to change yet (try again), not a reference conflict.
         Http::fake(['https://finance.test/*' => Http::response(['error' => 'subscription_not_ready'], 409)]);
