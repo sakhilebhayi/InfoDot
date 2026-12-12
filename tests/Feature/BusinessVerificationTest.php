@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Models\VerificationEvent;
+use App\Models\VerifiedIdentity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -352,5 +353,50 @@ class BusinessVerificationTest extends TestCase
         } finally {
             VerificationEvent::firstOrFail()->update(['note' => 'tampered']);
         }
+    }
+
+    private function protectedNow(): bool
+    {
+        return VerifiedIdentity::where('team_id', $this->acme->id)->where('active', true)->exists();
+    }
+
+    /**
+     * Owner decision 2026-12-12: an identity is protected only while the business is verified, or verified and being checked
+     * again. Expiry and revocation already took protection away; suspension and an expired outcome now do too, and
+     * reinstating to verified protects again.
+     */
+    public function test_protection_follows_verification_through_suspension_and_reinstatement(): void
+    {
+        $v = $this->apply();
+        $this->approve($v);
+        $this->assertTrue($this->protectedNow(), 'verified: protected');
+
+        $this->decide($v, 'suspend', ['message' => 'A report is being checked.'])->assertSessionHasNoErrors();
+        $this->assertFalse($this->protectedNow(), 'suspended: not protected');
+
+        $this->decide($v, 'reinstate')->assertSessionHasNoErrors();
+        $this->assertSame(BusinessVerification::VERIFIED, $v->fresh()->status);
+        $this->assertTrue($this->protectedNow(), 'reinstated to verified: protected again');
+
+        $this->decide($v, 'suspend', ['message' => 'Checked again.'])->assertSessionHasNoErrors();
+        $v->forceFill(['expires_at' => now()->subDay()])->save();
+        $this->decide($v, 'reinstate')->assertSessionHasNoErrors();
+        $this->assertSame(BusinessVerification::EXPIRED, $v->fresh()->status);
+        $this->assertFalse($this->protectedNow(), 'reinstated to expired: not protected');
+    }
+
+    public function test_a_reconfirmation_that_ends_expired_does_not_protect(): void
+    {
+        $v = $this->apply();
+        $this->approve($v);
+
+        $this->acme->forceFill(['name' => 'Acme Water Group'])->save();
+        $this->assertSame(BusinessVerification::UNDER_REVIEW, $v->fresh()->status);
+        $this->assertTrue($this->protectedNow(), 'a verified business being checked again stays protected');
+
+        $v->forceFill(['expires_at' => now()->subDay()])->save();
+        $this->decide($v, 'reconfirm')->assertSessionHasNoErrors();
+        $this->assertSame(BusinessVerification::EXPIRED, $v->fresh()->status);
+        $this->assertFalse($this->protectedNow(), 'reconfirmed but expired: not protected');
     }
 }
