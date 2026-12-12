@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Connect;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attachment;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Platforms\PlatformAccess;
@@ -101,15 +102,22 @@ class PersonContextController extends Controller
 
     /**
      * The business profile a company fills in once, so no platform asks for it again. Identity and contact details
-     * only: nothing commercial, no members, no discovery answers.
+     * only: nothing commercial, no members, no discovery answers. `description` and `logo` (actionable workflows W3) let a
+     * platform fill the company's brand kit and templates; the logo itself is read from CompanyLogoController.
      *
-     * @return array<string, string|null>
+     * @return array<string, mixed>
      */
     private function profile(Team $team): array
     {
         $profile = $team->profile;
+        $logo = $team->logo;
+        $description = trim((string) $profile?->description);
 
         return [
+            'description' => $description === '' ? null : mb_substr($description, 0, 1000),
+            'logo' => $logo instanceof Attachment && in_array($logo->mime, CompanyLogoController::MIMES, true)
+                ? ['updated_at' => $logo->updated_at?->toIso8601String()]
+                : null,
             'trading_name' => $profile?->trading_name,
             'business_type' => $profile?->business_type,
             'industry' => $profile?->industry,
