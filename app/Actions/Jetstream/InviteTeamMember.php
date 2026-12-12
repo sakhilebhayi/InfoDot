@@ -22,6 +22,10 @@ use Laravel\Jetstream\Mail\TeamInvitation;
 use Laravel\Jetstream\Rules\Role;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
+/**
+ * Invites someone to a company by email, within the seats the company has, and emails the invitation; also sends one
+ * again. An invitation whose email could not be sent does not keep a seat.
+ */
 class InviteTeamMember implements InvitesTeamMembers
 {
     /**

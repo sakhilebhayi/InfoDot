@@ -103,3 +103,34 @@ The 27 Medium-risk services in `app/Services/Points` (14) and `app/Services/Lice
 - Pint: clean.
 
 **Medium "Not reviewed" after 5c:** 132 files, down from 159.
+
+## 5d: console commands, Jetstream and Fortify actions
+
+The 12 Medium-risk console commands and the 15 Jetstream and Fortify actions: sign-up, passwords, and creating, joining and leaving companies. All 27 were read. Ten actions had no description and now have one; one command was changed.
+
+**New tests** (71, by an agent from a brief, run against the unchanged code and committed on their own):
+- `CommandsActions/JourneyMailCheckPinTest` (13, was 84%): the check table, every host warning word for word, the sample email and its failures, and the exit codes.
+- `CommandsActions/LicenceReportPinTest` (13, was 80%): every column and JSON key, each reason a company needs attention, and the filters.
+- `CommandsActions/ModeratorListPinTest` (4, was 71%) and `CommandsActions/PruneAttachmentsPinTest` (5, was 78%): what is listed, what is removed and what is kept.
+- `CommandsActions/InviteTeamMemberPinTest` (23, was 87%) and `CommandsActions/JoinByInviteLinkPinTest` (13, was 88%): every refusal, the seat limit, the email that could not be sent, resending, and joining by link.
+
+**Changes:**
+- Class descriptions on `PasswordValidationRules`, `UpdateUserPassword`, `ResetUserPassword`, `CreateNewUser`, `InviteTeamMember`, `RemoveTeamMember`, `DeleteTeam`, `AddTeamMember`, `UpdateTeamName` and `CreateTeam`.
+- `Console/Commands/JourneyMailCheck`: the host checks are `problems()` and the sample email is `sendSample()`, in the same order. Highest score 17 → 8, longest method 58 → 31.
+
+**No change:** `CreateTeam` (56 lines) is one locked transaction followed by its onboarding records; the other actions follow Jetstream's contracts and are covered. The other commands are short and covered.
+
+**Found, not fixed:**
+- `licence:report` says it writes nothing, but it creates a missing licence row for any company that has none.
+- Joining by link announces "adding a member" before the link is checked again, so a dead link or a full company still raises the event.
+- "Already in the company" is checked with exact capitals, so inviting a member's address written differently creates an invitation; the in-app notice lookup ignores capitals.
+- When an invitation email cannot be sent, the invitation is removed but the onboarding step "invited someone" stays.
+- The validation wording is mixed: "The email must be a valid email address." next to "The email field is required.".
+- The journey mail check accepts placeholder senders such as `example.org`, and counts people due even while journey emails are switched off.
+
+**Checks:**
+- full suite: 5,177 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Not reviewed" after 5d:** 105 files, down from 132.
