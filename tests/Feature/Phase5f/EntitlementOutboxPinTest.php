@@ -257,6 +257,18 @@ class EntitlementOutboxPinTest extends TestCase
         $this->assertSame(['no service secret or trusted address for this platform', 1, $this->at(3600)], [$row->last_error, (int) $row->attempts, $row->next_attempt_at]);
     }
 
+    public function test_a_platform_without_a_secret_is_logged_once_per_run_so_the_operator_can_see_why_nothing_arrives(): void
+    {
+        Http::fake();
+        Log::spy();
+        $this->outboxRow('projects');
+        $this->outboxRow('projects');
+
+        $this->outbox()->flush();
+
+        Log::shouldHaveReceived('warning')->with('Entitlement events for a platform are waiting: it has no service secret or no trusted address here.', ['platform' => 'projects'])->once();
+    }
+
     public function test_a_platform_whose_address_is_not_trusted_or_inactive_is_treated_like_a_missing_secret(): void
     {
         Http::fake();

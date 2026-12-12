@@ -156,6 +156,23 @@ class JourneyMailCheckPinTest extends TestCase
         }
     }
 
+    public function test_every_reserved_placeholder_domain_is_warned_about_and_a_real_one_that_merely_ends_alike_is_not(): void
+    {
+        // The names set aside for examples and tests (RFC 2606 and RFC 6761): no mail sent from them reaches anyone.
+        foreach (['hello@example.org', 'hello@example.net', 'hello@mail.example.com', 'hello@shop.example', 'hello@shop.invalid', 'hello@box.localhost', 'not-an-address'] as $from) {
+            config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.infodot-mail.co.za', 'mail.from.address' => $from]);
+
+            $this->artisan('journey:mail-check')
+                ->expectsOutput("From address '$from' does not look like a real sending address.")
+                ->assertExitCode(1);
+        }
+
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.infodot-mail.co.za', 'mail.from.address' => 'hello@myexample.com']);
+        $this->artisan('journey:mail-check')
+            ->doesntExpectOutput("From address 'hello@myexample.com' does not look like a real sending address.")
+            ->assertExitCode(0);
+    }
+
     public function test_an_invalid_sample_address_is_refused_and_nothing_is_sent(): void
     {
         $this->readyHost();

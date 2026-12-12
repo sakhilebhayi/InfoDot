@@ -431,6 +431,21 @@ class GigsControllerPinTest extends TestCase
         $this->assertDatabaseHas('gig_blocks', ['team_id' => $this->acme->id, 'user_id' => $this->earner->id, 'blocked_by' => 'earner']);
     }
 
+    public function test_an_earner_whose_block_is_refused_sees_the_refusal_not_blocked(): void
+    {
+        $gig = $this->postGig();
+        // Nothing refuses an earner's block today; this keeps a future refusal from being swallowed by "Blocked".
+        $deps = array_map(fn (string $class) => app($class), [\App\Services\Gigs\GigPayments::class, \App\Services\Gigs\GigNotifier::class, \App\Services\Gigs\GigRules::class, \App\Services\Gigs\GigMoney::class, \App\Services\Gigs\GigDisputes::class]);
+        $board = \Mockery::mock(\App\Services\Gigs\GigBoard::class.'[blockBusiness]', $deps);
+        $board->shouldReceive('blockBusiness')->andThrow(new \App\Services\Gigs\GigRefused('This business cannot be blocked just now.'));
+        $this->app->instance(\App\Services\Gigs\GigBoard::class, $board);
+
+        $this->actingAs($this->earner)->post(route('gigs.block', $gig), ['user' => $this->owner->id])
+            ->assertRedirect(route('gigs.show', $gig))
+            ->assertSessionHasErrors(['gig' => 'This business cannot be blocked just now.'])
+            ->assertSessionMissing('status');
+    }
+
     // ------------------------------------------------------------------------------------------------------------- money-holding steps
 
     public function test_saving_a_payout_account_goes_to_my_gigs_and_flashes(): void

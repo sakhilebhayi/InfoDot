@@ -134,10 +134,11 @@ class MiddlewarePinTest extends TestCase
         $this->assertSame([['request.failed', '/pin/{id}', 'failure', 'server']], $this->recordedFor('POST', 503));
     }
 
-    public function test_ux_signals_422_is_a_validation_failure_for_any_method(): void
+    public function test_ux_signals_422_is_a_form_validation_failure_on_a_form_and_a_failed_view_on_a_page(): void
     {
         $this->assertSame([['form.validation_failed', '/pin/{id}', 'failure', 'validation']], $this->recordedFor('POST', 422));
-        $this->assertSame([['form.validation_failed', '/pin/{id}', 'failure', 'validation']], $this->recordedFor('GET', 422));
+        // A page read that answers 422 (a bad filter, say) is not a form someone sent.
+        $this->assertSame([['nav.view', '/pin/{id}', 'failure', 'validation']], $this->recordedFor('GET', 422));
     }
 
     public function test_ux_signals_post_302_with_session_errors_is_a_validation_failure(): void
@@ -166,16 +167,17 @@ class MiddlewarePinTest extends TestCase
         $this->assertSame([['nav.view', '/pin/{id}', 'success']], $this->recordedFor('GET', 302, $this->requestWithSession('GET', withErrors: true)));
     }
 
-    public function test_ux_signals_get_401_and_410_record_nothing(): void
+    public function test_ux_signals_a_page_that_is_gone_is_a_not_found_view_and_401_records_nothing(): void
     {
+        $this->assertSame([['nav.view', '/pin/{id}', 'failure', 'not_found']], $this->recordedFor('GET', 410));
+        // Pages send people to sign in (302); a 401 comes only from the signed API, which is not page friction.
         $this->assertSame([], $this->recordedFor('GET', 401));
-        $this->assertSame([], $this->recordedFor('GET', 410));
+        $this->assertSame([], $this->recordedFor('POST', 401));
     }
 
-    public function test_ux_signals_post_4xx_other_than_the_named_ones_records_nothing(): void
+    public function test_ux_signals_a_form_sent_after_the_page_expired_is_a_timed_out_submit(): void
     {
-        $this->assertSame([], $this->recordedFor('POST', 401));
-        $this->assertSame([], $this->recordedFor('POST', 419));
+        $this->assertSame([['form.submit', '/pin/{id}', 'failure', 'timeout']], $this->recordedFor('POST', 419));
     }
 
     public function test_ux_signals_an_exception_inside_record_is_reported_and_not_thrown(): void
