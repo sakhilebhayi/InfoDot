@@ -303,19 +303,6 @@ class ParticipationClientTest extends TestCase
         }
     }
 
-    public function test_an_accepted_or_empty_answer_counts_as_recorded(): void
-    {
-        $user = User::factory()->create();
-
-        $this->memoryOverride['POST /api/participation/events'] = Http::response(['status' => 'queued'], 202);
-        $this->client()->sendEvent($this->event($user));
-
-        $this->memoryOverride['POST /api/participation/events'] = Http::response(null, 204);
-        $this->client()->sendEvent($this->event($user));
-
-        $this->assertCount(2, $this->memoryRequests);
-    }
-
     public function test_after_one_unreachable_call_the_rest_fails_fast(): void
     {
         $user = User::factory()->create();

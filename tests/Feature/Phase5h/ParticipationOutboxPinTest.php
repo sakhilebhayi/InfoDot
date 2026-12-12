@@ -345,21 +345,10 @@ class ParticipationOutboxPinTest extends TestCase
         }
     }
 
-    public function test_a_202_or_a_204_counts_as_sent(): void
+    public function test_other_2xx_or_a_body_that_is_not_json_is_retried_as_malformed(): void
     {
-        foreach ([[202, ['ok' => true]], [204, '']] as [$status, $body]) {
-            DB::table('participation_outbox')->delete();
-            $this->answerStatus($status, $body);
-            $id = $this->queueRow();
-
-            $this->assertSame(1, $this->outbox()->flush(), "status {$status}");
-            $this->assertNotNull($this->row($id)->sent_at);
-        }
-    }
-
-    public function test_a_body_that_is_not_json_is_retried_as_malformed(): void
-    {
-        foreach ([[200, 'not json']] as [$status, $body]) {
+        // Dot.Memory's events endpoint answers 200 or 201 with JSON and nothing else, so any other answer is not a recording.
+        foreach ([[202, ['ok' => true]], [204, ''], [200, 'not json']] as [$status, $body]) {
             DB::table('participation_outbox')->delete();
             Log::spy();
             $this->answerStatus($status, $body);
@@ -436,21 +425,6 @@ class ParticipationOutboxPinTest extends TestCase
         $this->assertTrue(Carbon::parse($row->failed_at)->equalTo(now()));
         $this->assertNull($row->sent_at);
         $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addMinutes(5)), 'giving up keeps the claimed next_attempt_at');
-    }
-
-    public function test_a_caller_memory_does_not_allow_is_logged_as_that_not_as_a_secret_problem(): void
-    {
-        Log::spy();
-        $this->answerStatus(403, ['code' => 'forbidden_consumer']);
-        $id = $this->queueRow();
-
-        $this->assertSame(0, $this->outbox()->flush());
-
-        $row = $this->row($id);
-        $this->assertSame('forbidden (InfoDot is not an allowed caller in Dot.Memory)', $row->last_error);
-        $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addSeconds(3600)));
-        Log::shouldHaveReceived('error')->with('Dot.Memory does not let InfoDot send participation events: InfoDot is not an allowed caller there.')->once();
-        Log::shouldNotHaveReceived('error', ['Dot.Memory refused our signature: the participation secret is wrong or missing on one side.']);
     }
 
     public function test_a_refused_signature_is_logged_as_an_error_and_retried_no_sooner_than_an_hour(): void

@@ -21,8 +21,9 @@ class RecordPlatformSession
 
         $platform = DotPlatform::findByClientId($event->clientId);
 
-        // A switched-off platform, or a person id with no account, is not a sign-in worth recording.
-        if (! $platform || ! $platform->isActive() || ! User::whereKey($event->userId)->exists()) {
+        // A person id with no account is not a sign-in worth recording. A switched-off platform still is: the token was issued, and
+        // signing out everywhere must reach the platform if it is switched on again.
+        if (! $platform || ! User::whereKey($event->userId)->exists()) {
             return;
         }
 
