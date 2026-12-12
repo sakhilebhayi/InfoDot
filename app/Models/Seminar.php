@@ -82,7 +82,7 @@ class Seminar extends Model
     /** "Free" or "R200.00". */
     public function priceLabel(): string
     {
-        return $this->isPaid() ? self::money($this->price_cents, $this->currency ?? 'ZAR') : 'Free';
+        return $this->isPaid() ? self::money($this->price_cents, $this->currency ?? 'ZAR') : 'No ticket price';
     }
 
     public static function money(int $cents, string $currency = 'ZAR'): string

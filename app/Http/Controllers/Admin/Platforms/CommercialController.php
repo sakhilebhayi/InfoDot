@@ -69,7 +69,7 @@ class CommercialController extends Controller
             'confirmation' => ['nullable', 'string', 'max:40'],
             'reason' => self::REASON,
         ], self::REASON_MESSAGES + [
-            'free_seats.min' => 'Every company keeps at least one free place, the owner\'s.',
+            'free_seats.min' => 'Every company keeps at least one included place, the owner\'s.',
             'monthly_price.regex' => 'Write the monthly price in rand, like 98 or 98.00.',
             'yearly_price.regex' => 'Write the yearly price in rand, like 980 or 980.00.',
             'grace_days.max' => 'Grace can be at most 60 days.',

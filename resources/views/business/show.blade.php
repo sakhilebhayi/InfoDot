@@ -153,7 +153,7 @@
 
         @guest
             @if ($public && ! $demo)
-                <p class="ix-madeon">{{ $team->name }} made this page on InfoDot. <a href="{{ route('register') }}">Make one for your business, free</a></p>
+                <p class="ix-madeon">{{ $team->name }} made this page on InfoDot. <a href="{{ route('register') }}">Make one for your business</a></p>
             @endif
         @endguest
     </div>
