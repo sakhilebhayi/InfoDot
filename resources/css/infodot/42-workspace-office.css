@@ -543,3 +543,13 @@
 @media (max-width: 900px) {
     .hs-how__bizlist { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Owner, 2026-12-12: the pause button and the question dots line up with the question above them. The rule above makes every child of
+   the panel position: relative, which brought back the old absolute offsets (left 104px, right 32px), so they are cleared here. On a
+   phone the button and the six dots share one row that fits the panel, each dot a full-height target. */
+.hq__stage--asks > .hq__ctl { inset: auto; align-self: start; }
+@media (max-width: 900px) {
+    .hq__stage--asks > .hq__ctl { display: flex; align-items: center; gap: 4px; margin: 12px 0 0; }
+    .hq__stage--asks .hq__pause { grid-column: auto; flex: none; margin-right: 8px; }
+    .hq__stage--asks .hq__dot { flex: 1 1 0; height: 44px; }
+}
