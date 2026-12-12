@@ -287,7 +287,7 @@ Thirty-seven small models, one model trait and four mails, all Medium only becau
 - `Knowledge/SolutionImprovementsComponentPinTest` (26, by an agent from a brief): every action of the component (propose, approve, reject, clarify, start and save a revision), its validation messages, flashes, events and the 20-proposal list.
 
 **Changes:**
-- `FortifyServiceProvider::boot()` is split into `authenticate()`, `views()` and `rateLimits()`; the longest method goes from 83 to 22 lines. A class description was added.
+- `FortifyServiceProvider::boot()` is split into `authenticate()`, `views()` and `rateLimits()`; the longest method goes from 83 to 21 lines. A class description was added.
 - `SolutionImprovements`: the empty proposal form, written out twice, is now one constant.
 
 **Found, not fixed:**
