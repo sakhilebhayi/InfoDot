@@ -41,6 +41,8 @@ class Search extends Component
 
     public function updatedQuery(): void
     {
+        // A search is words, not a document: anything past 200 characters is dropped before it is searched or sent to another platform.
+        $this->query = mb_substr($this->query, 0, 200);
         $this->highlightIndex = 0;
         $this->external = [];
         $this->externalFor = '';

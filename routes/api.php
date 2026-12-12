@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\CommercialModeController;
 use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\Connect\ActiveCompanyController;
 use App\Http\Controllers\Api\Connect\ActivityController;
+use App\Http\Controllers\Api\Connect\BrainContextController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
 use App\Http\Controllers\Api\Connect\ProcessStartController;
 use App\Http\Controllers\Api\Connect\RegistryController;
@@ -66,6 +67,12 @@ Route::post('/connect/v1/token', TokenController::class)
     ->name('api.connect.token');
 
 // Work contract 0.4 (knowledge to execution Phase 3): a platform says where the record it made for a process step stands.
+// Dot.Brains reads the business context it answers from (only for its pilot companies; see BrainContextController).
+Route::get('/connect/v1/companies/{uuid}/brain-context', BrainContextController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:brain-context')
+    ->name('api.connect.brain-context');
+
 Route::post('/connect/v1/work-updates', WorkUpdateController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-token')

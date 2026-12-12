@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Support\BusinessTools;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -187,7 +188,7 @@ class BusinessToolsPageTest extends TestCase
 
     public function test_the_homepage_button_opens_this_page_and_the_sitemap_lists_it(): void
     {
-        $this->get('/')->assertOk()->assertSee('href="'.route('business-tools').'"', false)->assertSee('Explore Business Tools');
+        $this->get('/')->assertOk()->assertSee('href="'.route('business-tools').'"', false)->assertSee('Explore the Dot ecosystem');
         $this->get('/sitemap.xml')->assertOk()->assertSee(route('business-tools'), false);
     }
 
@@ -207,7 +208,7 @@ class BusinessToolsPageTest extends TestCase
 
     public function test_motion_only_hides_things_while_the_motion_flag_is_set_and_respects_reduced_motion(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         preg_match_all('/([^{}]*\[data-bt-hero\][^{}]*)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
         $this->assertNotEmpty($rules);
         foreach ($rules as [, $selector, $body]) {

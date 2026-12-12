@@ -31,7 +31,7 @@ class NewCompanyScenariosTest extends ScenarioTestCase
 
         // What Platforms and Analytics show says the same: four included, the rest to switch on.
         $page = $this->actingAs($owner)->get('/platforms')->assertOk();
-        $page->assertSee('Free while pricing is being finalised');
+        $page->assertSee('No price set, nothing is charged');
         $analytics = (string) $this->actingAs($owner)->get('/analytics')->assertOk()->assertSee('Your company&#039;s platforms', false)->getContent();
         $this->assertMatchesRegularExpression('/4 of the \d+ in the catalogue/', $analytics);
     }
@@ -53,7 +53,7 @@ class NewCompanyScenariosTest extends ScenarioTestCase
         $this->assertTrue($this->lastTold($team, 'forms')['entitled'], 'the platform is told, once');
         $this->assertSame(0, DB::table('platform_payment_confirmations')->count());
 
-        // A platform with an approved free plan is "free", not "free while pricing is being finalised".
+        // A platform with an approved free plan is "free", not "no price set, nothing is charged".
         $this->plan('sheet', ['name' => 'Free', 'model' => 'free', 'amount_minor' => 0, 'interval' => null]);
         $this->switchOn($team, $team->owner, 'sheet')->assertRedirect();
         $this->assertSame('free', $this->held($team, 'sheet')->source);

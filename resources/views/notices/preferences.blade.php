@@ -40,7 +40,7 @@
                     @endif
 
                     @if ($key === 'knowledge')
-                        <x-form.switch name="knowledge_in_app" id="knowledge-in-app" label="Record these on my notifications page" :checked="$knowledgeInApp" hint="Turn this off and nothing new is recorded about your questions and answers. Notices about bookings, seminars you paid for and your companies are never held back by it." />
+                        <x-form.switch name="knowledge_in_app" id="knowledge-in-app" label="Record these on my notifications page" :checked="$knowledgeInApp" :hint="'Turn this off and nothing new is recorded about your questions and answers. Notices about bookings, '.(config('seminars.listed') ? 'seminars you paid for ' : '').'and your companies are never held back by it.'" />
                     @endif
                 </div>
             </section>

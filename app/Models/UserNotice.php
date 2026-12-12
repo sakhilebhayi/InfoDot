@@ -104,6 +104,9 @@ class UserNotice extends Model
     /** R-50: a platform was switched on, switched off, granted, suspended or restored for the company the reader runs. `ref` is "pe:{event}:{platform}:{type}". */
     public const PLATFORM_ENTITLEMENT = 'platform_entitlement';
 
+    /** Commercial readiness C5: a licence payment received, a renewal paid or a cancellation (reference "lb:{type}:{batch}:{event}"). */
+    public const LICENCE_BILLING = 'licence_billing';
+
     /** R-64 phase 6: you were invited to join a company. The invitation is the subject; the notice carries Accept and Decline. */
     public const TEAM_INVITATION = 'team_invitation';
 
@@ -213,7 +216,7 @@ class UserNotice extends Model
         self::IDENTITY_CONFLICT, self::IDENTITY_ALERT, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED,
         self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP,
         self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP,
-        self::PLATFORM_ENTITLEMENT, self::TEAM_INVITATION,
+        self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
         ...self::GIG_KINDS,
         ...self::SUPPORT_KINDS,
@@ -231,7 +234,7 @@ class UserNotice extends Model
         self::IDENTITY_CONFLICT, self::IDENTITY_ALERT, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED,
         self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP,
         self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP,
-        self::PLATFORM_ENTITLEMENT, self::TEAM_INVITATION,
+        self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
         ...self::GIG_KINDS,
         ...self::SUPPORT_KINDS,
@@ -264,7 +267,7 @@ class UserNotice extends Model
             in_array($kind, self::BOOKING_KINDS, true) => 'bookings',
             in_array($kind, self::GIG_KINDS, true) => 'gigs',
             in_array($kind, self::SUPPORT_KINDS, true) => 'support',
-            in_array($kind, [self::PLATFORM_ENTITLEMENT], true) => 'platforms',
+            in_array($kind, [self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING], true) => 'platforms',
             str_starts_with($kind, 'seminar_') => 'seminars',
             in_array($kind, self::PROCESS_KINDS, true) => 'business',
             in_array($kind, [self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED, self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP], true) => 'business',
@@ -277,7 +280,7 @@ class UserNotice extends Model
      * must not keep reading its name and standing on an old notice. (A reporter's reply and a reviewer's queue are about the person, not their company.)
      */
     public const MEMBERS_ONLY = [
-        self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP, self::PLATFORM_ENTITLEMENT,
+        self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP, self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING,
         self::IDENTITY_ALERT, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED,
     ];
 

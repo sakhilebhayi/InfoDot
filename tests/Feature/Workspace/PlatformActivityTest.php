@@ -121,4 +121,13 @@ class PlatformActivityTest extends TestCase
         $this->actingAs($this->owner)->get(route('business.activity', $this->team))->assertOk()
             ->assertDontSee('Send the quote to Mahlangu Builders')->assertDontSee('data-platform-feeds', false);
     }
+
+    public function test_dot_hr_reports_who_is_on_leave_through_the_api(): void
+    {
+        $this->report(['items' => [], 'away' => [['person' => $this->member->uuid, 'until' => now()->addDays(3)->toDateString()], ['person' => 'not-a-uuid', 'until' => 'soon']]])
+            ->assertOk()->assertJsonPath('away', 1);
+
+        $this->report(['items' => [], 'away' => 'everyone'])->assertStatus(422);
+        $this->report(['items' => [], 'away' => array_fill(0, 501, ['person' => $this->member->uuid, 'until' => '2026-12-14'])])->assertStatus(422);
+    }
 }

@@ -20,17 +20,22 @@ use Illuminate\Support\Carbon;
  * @property string $what
  * @property string $url
  * @property string $priority
+ * @property ?string $kind
+ * @property ?Carbon $due_on
  * @property Carbon $happened_at
  */
 class PlatformActivity extends Model
 {
     public const AUDIENCES = ['everyone', 'approvers', 'person'];
 
-    protected $fillable = ['platform', 'team_id', 'external_id', 'audience', 'user_id', 'title', 'what', 'url', 'priority', 'happened_at'];
+    /** What kind of work an item is (digital office, O1). Optional: a platform that does not say leaves it empty. */
+    public const KINDS = ['overdue', 'due_today', 'due_soon', 'approval', 'reply', 'review', 'in_progress', 'information'];
+
+    protected $fillable = ['platform', 'team_id', 'external_id', 'audience', 'user_id', 'title', 'what', 'url', 'priority', 'kind', 'due_on', 'happened_at'];
 
     protected function casts(): array
     {
-        return ['happened_at' => 'datetime', 'team_id' => 'integer', 'user_id' => 'integer'];
+        return ['happened_at' => 'datetime', 'due_on' => 'date', 'team_id' => 'integer', 'user_id' => 'integer'];
     }
 
     /** @return BelongsTo<Team, $this> */

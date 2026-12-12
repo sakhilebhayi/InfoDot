@@ -114,8 +114,40 @@
                         <p class="ix-hint">Waiting for the owner or an administrator to approve.</p>
                     @endif
 
+                    {{-- W5: a step waiting for information or blocked, with the reason, who said so and when. It stays open. --}}
+                    @if ($step->isHeld())
+                        <div class="ix-procwhere">
+                            <span @class(['ix-chip', 'ix-chip--open' => $step->hold === \App\Models\ProcessRunStep::BLOCKED, 'ix-chip--info' => $step->hold !== \App\Models\ProcessRunStep::BLOCKED])>{{ \App\Models\ProcessRunStep::HOLDS[$step->hold] }}</span>
+                            <span>{{ $step->hold_reason }} Said by {{ $step->holder?->name ?? 'someone who has left' }}, {{ $step->held_at?->format('j M Y') }}.</span>
+                            @if ($journeyDesk && $access->canHold($me, $step))
+                                <form method="POST" action="{{ route('business.processes.step.release', [$team, $run, $step]) }}">
+                                    @csrf
+                                    <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">{{ $step->hold === \App\Models\ProcessRunStep::BLOCKED ? 'It is no longer blocked' : 'The information arrived' }}</button>
+                                </form>
+                            @endif
+                        </div>
+                    @endif
+
                     @if (! $step->isDone() && $step->sign_off_asked_at !== null)
                         <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Ready for sign-off</span><span>{{ $step->signOffAsker?->name ?? 'Someone who has left' }} said the work was done on {{ $step->sign_off_asked_at->format('j M Y') }}.</span></p>
+                    @endif
+
+                    @if ($journeyDesk && $access->canHold($me, $step))
+                        <details class="ix-procgive">
+                            <summary class="ix-btn ix-btn--ghost ix-btn--sm">{{ $step->isHeld() ? 'Change the reason' : 'Waiting or blocked?' }}</summary>
+                            <form method="POST" action="{{ route('business.processes.step.hold', [$team, $run, $step]) }}" class="ix-procdo">
+                                @csrf
+                                <label class="ix-label" for="hold-{{ $step->id }}">This step is</label>
+                                <select class="ix-select ix-select--auto" id="hold-{{ $step->id }}" name="hold">
+                                    @foreach (\App\Models\ProcessRunStep::HOLDS as $value => $words)
+                                        <option value="{{ $value }}" @selected($step->hold === $value)>{{ mb_strtolower($words) }}</option>
+                                    @endforeach
+                                </select>
+                                <label class="ix-label" for="hold-why-{{ $step->id }}">Because</label>
+                                <input class="ix-input" id="hold-why-{{ $step->id }}" name="reason" type="text" minlength="3" maxlength="500" required value="{{ $step->hold_reason }}" placeholder="The supplier has not sent the quote yet">
+                                <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Save</button>
+                            </form>
+                        </details>
                     @endif
 
                     @if ($journeyDesk && $access->canMarkNotApplicable($me, $step))

@@ -13,6 +13,7 @@
 @import '../../dot-ui/tailwind/tailwind-theme.css';
 @import './infodot.css';
 @import './shell.css';
+@import './utilities.css';
 
 @source '../views/**/*.blade.php';
 @source '../views/vendor/**/*.blade.php';

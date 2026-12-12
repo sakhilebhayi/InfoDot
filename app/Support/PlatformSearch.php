@@ -34,9 +34,23 @@ final class PlatformSearch
             return [];
         }
 
-        $body = (string) json_encode(['team_uuid' => (string) $team->uuid, 'email' => strtolower($user->email), 'q' => $query], JSON_UNESCAPED_SLASHES);
+        $targets = self::targets();
 
+        if ($targets === []) {
+            return [];
+        }
+
+        $body = (string) json_encode(['team_uuid' => (string) $team->uuid, 'email' => strtolower($user->email), 'q' => $query], JSON_UNESCAPED_SLASHES);
+        $responses = self::ask($targets, $body);
+
+        return $responses === null ? [] : self::items($team, self::rows($targets, $responses));
+    }
+
+    /** @return array<string, array{0: string, 1: string}> each platform that can be asked, with its address and its secret */
+    private static function targets(): array
+    {
         $targets = [];
+
         foreach ((array) config('ecosystem.search_platforms', []) as $key) {
             $secret = (string) config('ecosystem.service_secrets.'.$key, '');
             $url = EcosystemHandoff::apiUrlFor((string) $key, '/api/ecosystem/search');
@@ -46,14 +60,21 @@ final class PlatformSearch
             }
         }
 
-        if ($targets === []) {
-            return [];
-        }
+        return $targets;
+    }
 
+    /**
+     * Asks every platform at once, each request signed with its own secret. Null when asking failed altogether.
+     *
+     * @param  array<string, array{0: string, 1: string}>  $targets
+     * @return array<array-key, mixed>|null
+     */
+    private static function ask(array $targets, string $body): ?array
+    {
         $timestamp = time();
 
         try {
-            $responses = Http::pool(function (Pool $pool) use ($targets, $body, $timestamp) {
+            return Http::pool(function (Pool $pool) use ($targets, $body, $timestamp) {
                 foreach ($targets as $key => [$url, $secret]) {
                     $pool->as($key)->withHeaders([
                         MembershipWebhook::HEADER_TIMESTAMP => (string) $timestamp,
@@ -64,9 +85,19 @@ final class PlatformSearch
         } catch (Throwable $e) {
             Log::warning('Cross-platform search failed.', ['error' => class_basename($e)]);
 
-            return [];
+            return null;
         }
+    }
 
+    /**
+     * The first five rows each platform answered with, keeping only those with a pointer and a title.
+     *
+     * @param  array<string, array{0: string, 1: string}>  $targets
+     * @param  array<array-key, mixed>  $responses
+     * @return array<string, list<array{resource: string, title: string}>>
+     */
+    private static function rows(array $targets, array $responses): array
+    {
         $found = [];
 
         foreach ($targets as $key => $_) {
@@ -83,6 +114,17 @@ final class PlatformSearch
             }
         }
 
+        return $found;
+    }
+
+    /**
+     * The rows that point at something InfoDot already holds for this company on that platform, ready to show.
+     *
+     * @param  array<string, list<array{resource: string, title: string}>>  $found
+     * @return list<array{kind: string, label: string, url: string, platform: string, icon: string}>
+     */
+    private static function items(Team $team, array $found): array
+    {
         $items = [];
 
         foreach ($found as $key => $rows) {

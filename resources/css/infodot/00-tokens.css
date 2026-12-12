@@ -1,0 +1,167 @@
+/*
+ * InfoDot design system ("ix-"): The Yard.
+ *
+ * A company's things are owned, so everything carries its owner. The company's
+ * four-letter owner code and a serial mark what it owns, the way a shipping
+ * container carries its owner's code; every business area owns a container colour
+ * and fills the band across the top of its pages with it. The world lends only
+ * type, palette, density and two signature moves (the owner code and reference, and
+ * the stencilled SOLVED stamp). Navigation and controls stay standard.
+ *
+ * Ground: cool concrete. Shell: graphite top bar. Area fields: container blue
+ * (Knowledge), oxide red (Files), green (Documents), mustard (Platforms), graphite
+ * (Analytics), steel (People and administration). Corners are square (2-3px), colour
+ * is flat, shadow is reserved for popovers.
+ *
+ * Type: Roboto for everything (R-52, from dot-ui: --ix-font and --ix-stencil-font are both the shared Roboto stack; the stencil
+ * plates keep their uppercase and tracking). The old Archivo and Big Shoulders Stencil Display faces were removed. Owner codes and
+ * big numerals are set in the same face. Light and dark follow the operating system.
+ */
+
+:root {
+    color-scheme: light;
+
+    --ix-bg: #e3e6e7;
+    --ix-panel: #f7f8f8;
+    --ix-sunken: #d9dddf;
+    --ix-hover: #eceeee;
+    --ix-rule: #c4c9cc;
+    --ix-rule-strong: #8c959a;
+
+    --ix-text: #14181a;
+    --ix-text-2: #394349;
+    --ix-text-3: #4f5a60;
+    --ix-ghost: #aab2b6;
+
+    /* the area in view; pages set it with data-area on <body> */
+    --area: #1b2124;
+    --area-ink: #f6f4ee;
+
+    --ix-signal: var(--area);
+    --ix-signal-ink: var(--area-ink);
+    /* The fill of a ticked box or chosen radio. The tick is drawn white by the forms reset, so the fill must stay
+       dark enough for it in both schemes: graphite by day, container blue by night. */
+    --ix-check: #1b2124;
+    --ix-signal-hover: #000;
+    --ix-signal-text: #14181a;
+    --ix-signal-wash: rgba(20, 24, 26, 0.07);
+    --ix-focus: #14181a;
+
+    --ix-top: #1b2124;
+    --ix-top-ink: #f1f3f3;
+    --ix-top-ink-2: #aeb8bc;
+    --ix-stencil: #e7a717;
+
+    --ix-knowledge: #1d4f91;
+    --ix-files: #a63a2b;
+    --ix-documents: #2f6a4a;
+    --ix-platforms: #c98f12;
+    --ix-analytics: #2b3439;
+    --ix-people: #56636b;
+
+    --ix-ok: #1a5c3b;
+    --ix-ok-wash: rgba(31, 107, 69, 0.12);
+    --ix-warn: #704400;
+    --ix-warn-wash: rgba(201, 143, 18, 0.2);
+    --ix-danger: #a82a1e;
+
+    --ix-font: var(--dot-font-sans);
+    --ix-stencil-font: var(--dot-font-sans);
+
+    --ix-top-h: 56px;
+    --ix-radius: 3px;
+    --ix-radius-sm: 2px;
+    --ix-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /*
+     * The motion system (R-64 phase 2): one set of durations and curves for the whole product. CSS reads these as they are; the GSAP side
+     * (resources/js/motion.js) mirrors the same numbers, and tests/Feature/MotionTokensTest.php fails if the two drift apart or a stylesheet
+     * declares a raw duration again. fast = hover, focus and colour; base = small movement and fades; slow = panels, menus and reveals' travel;
+     * scene = marketing pages only. Reduced motion is handled once, globally, in app.css.
+     */
+    --ix-dur-fast: 120ms;
+    --ix-dur-base: 200ms;
+    --ix-dur-slow: 300ms;
+    --ix-dur-scene: 400ms;
+    --ix-dur-scene-slow: 600ms;
+    --ix-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ix-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ix-rise: 24px;
+    --ix-rise-sm: 12px;
+    --ix-stagger: 60ms;
+
+    /* Control sizes: compact with a mouse, thumb-sized on a touch screen (WCAG 2.5.8 target size, 44 px). */
+    --ix-field-h: 36px;
+    --ix-field-h-sm: 30px;
+
+    /* Field finish (R-64 phase 3), taken from the header search: the same 2px gold ring at the edge, a surface that lifts to white on focus. On a light
+       panel a gold ring alone is too faint, so the border also darkens to the ink colour while a field is focused. */
+    --ix-ring: #f0bc2e;
+    --ix-field-bg-focus: #fff;
+    --ix-field-bg-off: var(--ix-sunken);
+}
+
+@media (pointer: coarse) {
+    :root {
+        --ix-field-h: 44px;
+        --ix-field-h-sm: 40px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --ix-bg: #111517;
+        --ix-panel: #191f22;
+        --ix-sunken: #14191b;
+        --ix-hover: #20272a;
+        --ix-rule: #2b3438;
+        --ix-rule-strong: #4c5960;
+
+        --ix-text: #e9ecec;
+        --ix-text-2: #b1babe;
+        --ix-text-3: #8d989d;
+        --ix-ghost: #4f5b61;
+
+        --area: #232b2f;
+        --area-ink: #f6f4ee;
+
+        /* The main action is ink on the ground in both schemes: graphite on concrete by day, and by night the
+           reverse. Left to follow --area it resolved to a slate one step off the panel, so a primary button, a ticked
+           box, the text selection and an upload bar all but vanished in the dark scheme. */
+        --ix-signal: #e9ecec;
+        --ix-signal-ink: #14181a;
+        --ix-check: #2f6fc0;
+        --ix-signal-hover: #fff;
+        --ix-signal-text: #e9ecec;
+        --ix-signal-wash: rgba(233, 236, 236, 0.08);
+        --ix-focus: #e9ecec;
+
+        --ix-top: #0b0e0f;
+
+        --ix-knowledge: #2f6fc0;
+        --ix-files: #c4513f;
+        --ix-documents: #2f7a52;
+        --ix-platforms: #d9a21b;
+        --ix-analytics: #3a454b;
+        --ix-people: #5b6a73;
+
+        --ix-ok: #4cc38a;
+        --ix-ok-wash: rgba(76, 195, 138, 0.14);
+        --ix-warn: #e0a24a;
+        --ix-warn-wash: rgba(224, 162, 74, 0.14);
+        --ix-danger: #ff8a80;
+        --ix-field-bg-focus: #1d2428;
+    }
+}
+
+/* The area in view sets --area; its ink keeps text legible on the field. */
+body[data-area='knowledge'] { --area: var(--ix-knowledge); --area-ink: #fff; }
+body[data-area='files'] { --area: var(--ix-files); --area-ink: #fff; }
+body[data-area='documents'] { --area: var(--ix-documents); --area-ink: #fff; }
+body[data-area='platforms'] { --area: var(--ix-platforms); --area-ink: #1a1300; }
+body[data-area='analytics'] { --area: var(--ix-analytics); --area-ink: #fff; }
+body[data-area='people'] { --area: var(--ix-people); --ix-area-ink: #fff; --area-ink: #fff; }
+body[data-area='home'] { --area: var(--ix-top); --area-ink: #f6f4ee; }
+

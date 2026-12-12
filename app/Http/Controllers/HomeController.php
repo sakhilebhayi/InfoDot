@@ -13,8 +13,11 @@ use App\Services\Journey\NextSteps;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\CompanyActivity;
+use App\Services\Workspace\Office;
+use App\Services\Workspace\PlatformActivityFeed;
 use App\Services\Workspace\Workspace;
 use App\Services\Workspace\WorkspaceFeature;
+use App\Services\Workspace\Yard;
 use App\Support\CompanyEssentials;
 use App\Support\GettingStarted;
 use Illuminate\Contracts\View\View;
@@ -99,6 +102,10 @@ class HomeController extends Controller
             $desk['next_steps'] = $nextSteps;
         }
 
+        $today = $workspace->today($team, $user, array_column($nextSteps, 'url'));
+        $office = app(Office::class)->for($team, $user, $manages, $company['rows'], $today);
+        $yard = app(Yard::class);
+
         return view('workspace', [
             'team' => $team,
             'role' => $user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name,
@@ -108,11 +115,17 @@ class HomeController extends Controller
             'desk' => $desk,
             'nextSteps' => $nextSteps,
             'company' => $company,
-            'today' => $workspace->today($team, $user, array_column($nextSteps, 'url')),
+            'today' => $today,
             'customers' => $workspace->customers($team, $user),
             'processes' => $workspace->processes($team, $user),
             'activity' => app(CompanyActivity::class)->for($team, $user, 6),
-            'ecosystem' => $workspace->ecosystem($company['rows']),
+            'office' => $office,
+            // Digital office, B28: the week, who is in, how fresh each platform is, and the rooms the business could add.
+            'week' => $yard->week($office['attention']),
+            'booked' => $workspace->bookedThisWeek($team, $user),
+            'staff' => $manages ? $yard->people($team, $people->take(12)->values()) : [],
+            'freshness' => app(PlatformActivityFeed::class)->freshness($team),
+            'suggestions' => $company['can_manage'] ? $yard->suggestions($company['rows']) : [],
         ]);
     }
 

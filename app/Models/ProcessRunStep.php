@@ -25,6 +25,10 @@ use Illuminate\Support\Carbon;
  * @property string|null $outcome
  * @property int|null $sign_off_asked_by
  * @property Carbon|null $sign_off_asked_at
+ * @property string|null $hold
+ * @property string|null $hold_reason
+ * @property int|null $held_by
+ * @property Carbon|null $held_at
  * @property string|null $platform
  * @property string|null $platform_kind
  * @property string|null $platform_action
@@ -33,6 +37,7 @@ use Illuminate\Support\Carbon;
  * @property-read ProcessRun $run
  * @property-read User|null $assignee
  * @property-read User|null $doer
+ * @property-read User|null $holder
  */
 class ProcessRunStep extends Model
 {
@@ -50,11 +55,18 @@ class ProcessRunStep extends Model
 
     public const AWAITING_SIGN_OFF = 'awaiting_sign_off';
 
+    /** W5: an unfinished step held up, with the reason. Both are holds as well as states. */
+    public const WAITING = 'waiting';
+
+    public const BLOCKED = 'blocked';
+
+    public const HOLDS = [self::WAITING => 'Waiting for information', self::BLOCKED => 'Blocked'];
+
     protected $guarded = ['id'];
 
     protected function casts(): array
     {
-        return ['needs_approval' => 'boolean', 'due_on' => 'date', 'done_at' => 'datetime', 'sign_off_asked_at' => 'datetime'];
+        return ['needs_approval' => 'boolean', 'due_on' => 'date', 'done_at' => 'datetime', 'sign_off_asked_at' => 'datetime', 'held_at' => 'datetime'];
     }
 
     /** @return BelongsTo<ProcessRun, $this> */
@@ -86,13 +98,27 @@ class ProcessRunStep extends Model
         return $this->belongsTo(User::class, 'sign_off_asked_by');
     }
 
+    /** @return BelongsTo<User, $this> */
+    public function holder(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'held_by');
+    }
+
+    /** W5: whether the step is waiting for information or blocked. Only an unfinished step can be. */
+    public function isHeld(): bool
+    {
+        return $this->done_at === null && isset(self::HOLDS[(string) $this->hold]);
+    }
+
     /**
-     * Open, in progress (live on a Dot platform), awaiting sign-off, done, verified on a platform, or not applicable to this business.
+     * Open, in progress (live on a Dot platform), awaiting sign-off, waiting for information, blocked, done, verified on a platform, or not
+     * applicable to this business. A hold is said by a person about the step as it stands, so it reads before the rest.
      */
     public function state(): string
     {
         if ($this->done_at === null) {
             return match (true) {
+                $this->isHeld() => (string) $this->hold,
                 $this->sign_off_asked_at !== null => self::AWAITING_SIGN_OFF,
                 in_array($this->platform_status, ['open', 'started'], true) => self::IN_PROGRESS,
                 default => self::OPEN,
