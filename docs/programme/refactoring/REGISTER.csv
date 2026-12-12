@@ -1176,7 +1176,7 @@ resources/js/bootstrap.js,JavaScript,,22,,,,,,,Low,,Not reviewed,,,
 resources/js/business-media.js,JavaScript,,110,,,,,,,Low,,Not reviewed,,,
 resources/js/capture.js,JavaScript,,37,,,,,,,Low,,Not reviewed,,,
 resources/js/controls-lib.js,JavaScript,,110,,,,,,,Low,,Not reviewed,,,
-resources/js/controls.js,JavaScript,,559,,,,,,,Medium,559 lines,Improvement identified,,,
+resources/js/controls.js,JavaScript,"The complex form controls: registers the searchable select, date picker and file dropzone (resources/js/controls/) on alpine:init.",15,,,,,,,Medium,559 lines,Complete,"split into resources/js/controls/: shared.js (id counter, panel placing), combobox.js, date-picker.js, dropzone.js; code unchanged apart from indentation","tools/alpine_controls_dump.mjs (before and after identical); tests/Js/controls-lib.test.mjs; browser specs F, H, I in Chromium","Registered controls compared: same names, order, factories and methods; 14 browser tests passed on the split code"
 resources/js/cookie-banner.js,JavaScript,,39,,,,,,,Low,,Not reviewed,,,
 resources/js/copy-link.js,JavaScript,,15,,,,,,,Low,,Not reviewed,,,
 resources/js/feedback.js,JavaScript,,126,,,,,,,Low,,Not reviewed,,,
