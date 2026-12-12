@@ -75,6 +75,7 @@ return [
             'forms' => ['summary.read'],
             'sheet' => ['summary.read'],
             'docs' => ['summary.read'],
+            'hr' => ['summary.read'],
         ],
         // Knowledge to execution, Phase 3: InfoDot hands a process step to the platform that does that kind of work, for the person
         // who started the run, and asks later where it stands.
