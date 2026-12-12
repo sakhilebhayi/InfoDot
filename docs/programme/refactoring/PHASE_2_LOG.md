@@ -249,10 +249,48 @@ Every refusal is checked by its exact words, with nothing stored. Three paths st
 - PHPStan reports no errors.
 - Full suite: 4,133 passed, 4 skipped, 9 incomplete.
 
+## 2h: `SeminarService` split
+
+`SeminarService` was the largest file in the register: 1,091 lines with 43 methods. It did five jobs: setting up a seminar, registering and joining, selling tickets and handling Finance's callbacks, cancelling, and moderation. Its worst methods were `save()` (complexity 50) and `startCheckout()` (105 lines).
+
+**Tests first.** The coverage report showed 35 statements no test reached, most of them on the money paths. `SeminarServiceGapsTest` (17 tests) now covers:
+- Finance being unreachable during a host's part refund, a cancellation, the release of an expired hold, and a checkout started again after its hold lapsed;
+- a repeated payment callback, money for a reference that was replaced (and the log line when it cannot be sent back), and callbacks about a sale the person has since replaced by buying again;
+- tickets refused before live mode, to the host, to a demonstration account and on a free seminar, and the payment page reused while a place is held;
+- editing a cancelled seminar, telling the people registered and waiting when a seminar moves, and the reason Sell What You Know gives for refusing a price;
+- a free place refused on a paid or unpublished seminar, giving up a place not held, and the host's link before and after publishing;
+- removing a seminar twice, and an appeal decided twice.
+
+**The change.** `SeminarService` stays the one door every caller uses, and hands each job to its own class:
+
+| Class | Does |
+|---|---|
+| `SeminarSetup` | creating, editing and publishing; `save()` now runs `checkedLink`, `deliveryPlan` and `attributes` as named steps |
+| `SeminarTickets` | checkout (`assertSelling`, `holdPlace`), Finance's callbacks, refunds, holds and revenue |
+| `SeminarCancellation` | cancelling, with the money side in `SeminarTickets::settleCancelled` |
+| `SeminarModeration` | reports, removal, appeals and room bans |
+| `SeminarAudience` | telling people, and reminders |
+| `SeminarService` | registering, joining, attending and rating; passes the rest on |
+
+Code moved unchanged apart from these splits. The lock order (seminar, then registration) and the refund-marked-before-sent rule are kept.
+
+| | Before | After |
+|---|---|---|
+| `SeminarService` | 1,091 lines | 339 lines (+ 240, 503, 55, 195, 61) |
+| Most complex method | 50 (`save`) | 28 (`applyTicketEvent`) |
+| Longest method | 105 lines | 67 lines |
+
+The one PHPStan baseline entry for this file moved with `save()` to `SeminarSetup`.
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- Full suite: 4,150 passed, 4 skipped, 9 incomplete.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
    - `ProcessService` (2d) and `GigBoard` (2e) done;
    - then `InAppNotices` (2f done), `AttachmentService` and `TeamMediaService` (2g done);
-   - `SeminarService` and `Entitlements` last.
+   - `SeminarService` (2h done) and `Entitlements` last.
 2. Views and CSS, in the design direction.
