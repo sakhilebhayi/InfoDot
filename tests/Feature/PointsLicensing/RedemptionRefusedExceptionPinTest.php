@@ -125,15 +125,19 @@ class RedemptionRefusedExceptionPinTest extends TestCase
         $this->assertStringEndsWith('Try again in about 15 minute(s).', $fromHeader->getMessage());
     }
 
-    public function test_a_body_wait_of_zero_hides_the_header_and_says_try_again_later(): void
+    public function test_a_body_wait_of_zero_or_less_falls_back_to_a_valid_header(): void
     {
         $e = RedemptionRefusedException::fromCode('rate_limited', ['retry_after' => 0], 900);
 
-        $this->assertSame(0, $e->retryAfter, 'Zero is a value, so the header is not consulted.');
-        $this->assertStringEndsWith('Nothing was spent. Try again later.', $e->getMessage());
+        $this->assertSame(900, $e->retryAfter, 'Zero says nothing about the wait, so the header is used.');
+        $this->assertStringEndsWith('Nothing was spent. Try again in about 15 minute(s).', $e->getMessage());
 
         $negative = RedemptionRefusedException::fromCode('rate_limited', ['retry_after' => -30], 900);
-        $this->assertSame(0, $negative->retryAfter, 'A negative wait is clamped to zero, also hiding the header.');
+        $this->assertSame(900, $negative->retryAfter, 'A negative wait falls back to the header too.');
+
+        $none = RedemptionRefusedException::fromCode('rate_limited', ['retry_after' => 0]);
+        $this->assertSame(0, $none->retryAfter);
+        $this->assertStringEndsWith('Nothing was spent. Try again later.', $none->getMessage());
         $this->assertStringEndsWith('Try again later.', $negative->getMessage());
 
         $zeroHeader = RedemptionRefusedException::fromCode('rate_limited', [], 0);

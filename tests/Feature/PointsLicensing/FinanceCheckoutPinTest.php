@@ -298,15 +298,16 @@ class FinanceCheckoutPinTest extends TestCase
         }
     }
 
-    public function test_the_change_and_plan_change_calls_reuse_the_charged_wording_and_name_their_own_operation_in_the_log(): void
+    public function test_the_change_and_plan_change_calls_say_nothing_was_changed_and_name_their_own_operation_in_the_log(): void
     {
         Log::spy();
         $this->answer([], 500);
         $team = $this->team();
         $batch = $this->batch($team);
+        $notChanged = 'The payment service could not make this change just now. Nothing has been changed. Please try again in a few minutes.';
 
-        $this->assertSame(self::NOT_STARTED, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
-        $this->assertSame(self::NOT_STARTED, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
+        $this->assertSame($notChanged, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
+        $this->assertSame($notChanged, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
         Log::shouldHaveReceived('warning')->with('licence.finance_refused', ['what' => 'change', 'batch' => $batch->uuid, 'status' => 500])->once();
         Log::shouldHaveReceived('warning')->with('licence.finance_refused', ['what' => 'plan_change', 'batch' => '6a1f9a3c-1111-4222-8333-944455556666', 'status' => 500])->once();
     }
