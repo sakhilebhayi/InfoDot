@@ -4,6 +4,7 @@ namespace Tests\Feature\Brains;
 
 use App\Models\BusinessProcess;
 use App\Models\Solutions;
+use App\Models\Steps;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -124,5 +125,50 @@ class BrainsKnowledgeTest extends TestCase
         Solutions::withoutSyncingToSearch(fn () => $solution->forceFill(['verified_at' => null])->save());
         $this->flush();
         Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/v1/knowledge/remove') && $r['ref'] === 'solution:'.$solution->id);
+    }
+
+    public function test_switching_on_later_sends_what_the_company_already_adopted(): void
+    {
+        config(['connect.companions.brain.enabled' => false]);
+        $process = $this->adopt();
+        $this->assertSame(0, DB::table('brains_outbox')->count());
+
+        config(['connect.companions.brain.enabled' => true]);
+        $this->artisan('brains:sync-knowledge')->expectsOutputToContain('1 change(s) queued')->assertSuccessful();
+        $this->artisan('brains:sync-knowledge')->assertSuccessful();
+        $this->assertSame(1, DB::table('brains_outbox')->whereNull('sent_at')->count(), 'Running it twice queues once.');
+
+        $this->flush();
+        Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/upsert') && $r['ref'] === 'process:'.$process->uuid);
+    }
+
+    public function test_a_refused_token_is_kept_and_retried_not_parked(): void
+    {
+        $this->adopt();
+        $this->brainsStatus = 401;
+        $this->flush();
+
+        $row = DB::table('brains_outbox')->first();
+        $this->assertNull($row->failed_at);
+        $this->assertStringContainsString('refused the token', $row->last_error);
+    }
+
+    public function test_a_draft_never_reaches_brains_and_editing_a_step_of_a_verified_solution_updates_it(): void
+    {
+        $this->actingAs($this->owner)->post(route('business.processes.store', $this->team), [
+            'name' => 'Draft only', 'steps' => [['title' => 'One', 'due_days' => 1, 'approval' => '0']],
+        ])->assertRedirect();
+        $this->assertSame(0, DB::table('brains_outbox')->count(), 'A draft queues nothing, not even a removal.');
+
+        $solution = Solutions::withoutSyncingToSearch(fn () => Solutions::create([
+            'user_id' => $this->owner->id, 'team_id' => $this->team->id, 'visibility' => 'private', 'solution_title' => 'Opening up',
+            'solution_description' => 'Before 8.', 'tags' => 'ops', 'duration' => 1, 'duration_type' => 'hours', 'steps' => 1,
+        ]));
+        Solutions::withoutSyncingToSearch(fn () => $solution->forceFill(['verified_at' => now()])->save());
+        $this->flush();
+
+        Steps::create(['user_id' => $this->owner->id, 'solution_id' => $solution->id, 'solution_heading' => 'Switch on the ovens', 'solution_body' => '<b>First</b> thing.']);
+        $this->flush();
+        Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/upsert') && str_contains((string) $r['text'], '1. Switch on the ovens: First thing.'));
     }
 }

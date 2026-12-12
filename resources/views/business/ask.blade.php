@@ -13,7 +13,7 @@
                       placeholder="For example: what should we finish before we hire our first employee?"
                       @keydown.enter.meta.prevent="ask()" @keydown.enter.ctrl.prevent="ask()" :disabled="busy"></textarea>
             <div class="ix-ask__formfoot">
-                <p class="ix-hint">An answer can take a minute. <kbd>Ctrl</kbd> <kbd>Enter</kbd> sends it.</p>
+                <p class="ix-hint">An answer can take a minute.<span class="ix-ask__keys"> <kbd>Ctrl</kbd> <kbd>Enter</kbd> sends it.</span></p>
                 <button type="submit" class="ix-btn ix-btn--primary" :disabled="busy || ! question.trim()">
                     <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
                     <span x-text="busy ? 'Working it out' : 'Ask'">Ask</span>
@@ -95,13 +95,13 @@
                                         <li>
                                             <div class="ix-ask__acthead">
                                                 <strong x-text="action.title"></strong>
-                                                <span class="ix-chip" :class="{ 'ix-chip--done': ['approved','executed'].includes(action.status), 'ix-chip--open': action.status === 'prepared', 'ix-chip--info': ! ['approved','executed','prepared'].includes(action.status) }" x-text="actionState(action.status)"></span>
+                                                <span class="ix-chip" :class="{ 'ix-chip--done': ['approved','executed'].includes(action.status), 'ix-chip--open': action.status === 'prepared', 'ix-chip--info': ! ['approved','executed','prepared'].includes(action.status) }" x-text="actionState(action)"></span>
                                             </div>
                                             <p x-text="action.description"></p>
                                             <ul class="ix-ask__items" x-show="action.items.length"><template x-for="(item, n) in action.items" :key="n"><li x-text="item"></li></template></ul>
                                             <p class="ix-hint" x-show="action.reason" x-text="action.reason"></p>
-                                            <div class="ix-actions" x-show="canDecide(action)">
-                                                <button type="button" class="ix-btn ix-btn--primary ix-btn--sm" :disabled="action.busy === true" @click="decide(action, true)"><span x-text="'Approve and add to ' + platform(action.platform)"></span></button>
+                                            <div class="ix-actions" x-show="canReject(action)">
+                                                <button type="button" class="ix-btn ix-btn--primary ix-btn--sm" x-show="canApprove(action)" :disabled="action.busy === true" @click="decide(action, true)"><span x-text="'Approve and add to ' + platform(action.platform)"></span></button>
                                                 <button type="button" class="ix-btn ix-btn--ghost ix-btn--sm" :disabled="action.busy === true" @click="decide(action, false)">Reject</button>
                                             </div>
                                             <p class="ix-ask__error" role="alert" x-show="action.problem" x-text="action.problem"></p>

@@ -32,6 +32,7 @@ use App\Models\File;
 use App\Models\Folder;
 use App\Models\Questions;
 use App\Models\Solutions;
+use App\Models\Steps;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Accounts\SignInDevices;
@@ -231,6 +232,9 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         Solutions::deleted(fn (Solutions $s) => app(BrainsKnowledge::class)->solution($s));
+        // A step edited on its own still changes what the solution says.
+        Steps::saved(fn (Steps $step) => app(BrainsKnowledge::class)->solutionStep($step));
+        Steps::deleted(fn (Steps $step) => app(BrainsKnowledge::class)->solutionStep($step));
         Event::listen(TeamDeleted::class, fn (TeamDeleted $e) => app(BrainsKnowledge::class)->erase($e->team));
 
         Event::subscribe(RecordAuthEvents::class);

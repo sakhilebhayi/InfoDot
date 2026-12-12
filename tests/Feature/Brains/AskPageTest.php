@@ -77,4 +77,13 @@ class AskPageTest extends TestCase
         auth()->logout();
         $this->get(route('business.ask', $this->team))->assertRedirect();
     }
+
+    public function test_the_company_home_links_to_the_page_only_while_it_is_open(): void
+    {
+        $this->owner->forceFill(['current_team_id' => $this->team->id])->save();
+        $this->actingAs($this->owner)->get('/home')->assertOk()->assertSee(route('business.ask', $this->team), false);
+
+        $this->open('development');
+        $this->actingAs($this->owner)->get('/home')->assertOk()->assertDontSee(route('business.ask', $this->team), false);
+    }
 }

@@ -27,7 +27,8 @@ document.addEventListener('alpine:init', () => {
         claimKind: (kind) => CLAIM_KINDS[kind] ?? kind,
         trust: (t) => TRUST[t] ?? t,
         platform: (p) => PLATFORM[p] ?? p,
-        actionState: (s) => ACTION_STATE[s] ?? s,
+        // A prepared action Brains may only prepare (not run) is the person's to do in the platform themselves.
+        actionState: (a) => (a.status === 'prepared' && a.action_class !== 'confirm_and_execute' ? 'For you to do' : ACTION_STATE[a.status] ?? a.status),
         date: (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''),
 
         async freshToken() {
@@ -96,7 +97,8 @@ document.addEventListener('alpine:init', () => {
             return answer.sources.find((s) => s.id === id);
         },
 
-        canDecide: (action) => action.status === 'prepared' && action.action_class === 'confirm_and_execute',
+        canApprove: (action) => action.status === 'prepared' && action.action_class === 'confirm_and_execute',
+        canReject: (action) => action.status === 'prepared' && action.action_class !== 'restricted',
 
         decide(action, approve) {
             if (action.busy) return;

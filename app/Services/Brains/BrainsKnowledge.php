@@ -5,6 +5,7 @@ namespace App\Services\Brains;
 use App\Models\BusinessProcess;
 use App\Models\BusinessProcessVersion;
 use App\Models\Solutions;
+use App\Models\Steps;
 use App\Models\Team;
 use App\Services\Connect\TokenIssuer;
 use Illuminate\Http\Client\ConnectionException;
@@ -46,7 +47,7 @@ class BrainsKnowledge
         $version = $process->current_version_id ? BusinessProcessVersion::find($process->current_version_id) : null;
 
         if ($process->status !== BusinessProcess::APPROVED || $version === null) {
-            $this->queue($team->uuid, 'remove', $ref);
+            $this->forget((string) $team->uuid, $ref);
 
             return;
         }
@@ -74,7 +75,7 @@ class BrainsKnowledge
         $ref = 'solution:'.$solution->id;
 
         if (! $solution->exists || $solution->verified_at === null) {
-            $this->queue($team->uuid, 'remove', $ref);
+            $this->forget((string) $team->uuid, $ref);
 
             return;
         }
@@ -97,6 +98,47 @@ class BrainsKnowledge
         ]);
     }
 
+    /**
+     * Everything a pilot company has adopted and verified, queued again: for the first switch-on, after a company joins the
+     * pilot, or to retry what was parked. Safe to run twice: a waiting change is replaced, and Brains replaces a reference
+     * it already holds. Returns how many were queued.
+     */
+    public function backfill(Team $team): int
+    {
+        if (! Brains::servesCompany($team)) {
+            return 0;
+        }
+
+        DB::table('brains_outbox')->where('company_uuid', $team->uuid)->whereNotNull('failed_at')->delete();
+        $count = 0;
+
+        foreach (BusinessProcess::where('team_id', $team->id)->where('status', BusinessProcess::APPROVED)->get() as $process) {
+            $this->process($process);
+            $count++;
+        }
+
+        foreach (Solutions::where('team_id', $team->id)->whereNotNull('verified_at')->get() as $solution) {
+            $this->solution($solution);
+            $count++;
+        }
+
+        return $count;
+    }
+
+    /** A step of a solution changed on its own. */
+    public function solutionStep(Steps $step): void
+    {
+        if (! Brains::enabled() || $step->solution_id === null) {
+            return;
+        }
+
+        $solution = Solutions::find($step->solution_id);
+
+        if ($solution !== null && $solution->team_id !== null && $solution->verified_at !== null) {
+            $this->solution($solution);
+        }
+    }
+
     /** A closed company: Brains forgets everything about it except its audit ledger. */
     public function erase(Team $team): void
     {
@@ -108,17 +150,25 @@ class BrainsKnowledge
         $this->queue((string) $team->uuid, 'erase', 'business:'.$team->uuid);
     }
 
-    /** Sends what is due. Returns how many went through. Stops early when Brains cannot be reached. */
-    public function flush(int $limit = 50): int
+    /**
+     * Sends what is due. Returns how many went through. Stops early when Brains cannot be reached or the time budget is spent:
+     * embedding a long procedure on a CPU server can take seconds, and this runs in the same minute as the identity events.
+     */
+    public function flush(int $limit = 10, int $budgetSeconds = 20): int
     {
         if (! Brains::enabled()) {
             return 0;
         }
 
         $sent = 0;
+        $stopAt = microtime(true) + $budgetSeconds;
         $due = DB::table('brains_outbox')->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())->orderBy('id')->limit($limit)->get();
 
         foreach ($due as $row) {
+            if (microtime(true) >= $stopAt) {
+                break;
+            }
+
             $claimed = DB::table('brains_outbox')->where('id', $row->id)->whereNull('sent_at')->where('next_attempt_at', '<=', now())
                 ->update(['next_attempt_at' => now()->addMinutes(5)]);
 
@@ -146,6 +196,10 @@ class BrainsKnowledge
                 $sent++;
             } elseif ($response->serverError() || $response->status() === 429) {
                 $this->retryLater($row, 'HTTP '.$response->status());
+            } elseif (in_array($response->status(), [401, 403], true)) {
+                // Most likely a setting at switch-on (Brains does not trust InfoDot's keys or scope yet): keep it and try hourly.
+                Log::error('Dot.Brains refused InfoDot\'s token for a knowledge change.', ['status' => $response->status()]);
+                $this->retryLater($row, 'HTTP '.$response->status().' (Brains refused the token)', 3600);
             } else {
                 DB::table('brains_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'attempts' => $row->attempts + 1, 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
                 Log::warning('Dot.Brains refused a knowledge change; it is parked.', ['op' => $row->op, 'status' => $response->status()]);
@@ -153,6 +207,16 @@ class BrainsKnowledge
         }
 
         return $sent;
+    }
+
+    /** Asks Brains to drop a reference, only if it was ever sent or is waiting to be: a draft never reached it. */
+    private function forget(string $companyUuid, string $ref): void
+    {
+        $known = DB::table('brains_outbox')->where('company_uuid', $companyUuid)->where('ref', $ref)->where('op', 'upsert')->exists();
+
+        if ($known) {
+            $this->queue($companyUuid, 'remove', $ref);
+        }
     }
 
     /** @param  array<string, string>|null  $payload */
@@ -172,13 +236,13 @@ class BrainsKnowledge
         DB::table('brains_outbox')->insert($values + ['company_uuid' => $companyUuid, 'ref' => $ref, 'created_at' => now()]);
     }
 
-    private function retryLater(object $row, string $error): void
+    private function retryLater(object $row, string $error, ?int $delay = null): void
     {
         $attempts = $row->attempts + 1;
         $failed = $attempts >= self::MAX_ATTEMPTS;
         DB::table('brains_outbox')->where('id', $row->id)->update([
             'attempts' => $attempts, 'last_error' => $error, 'updated_at' => now(),
-            'next_attempt_at' => now()->addSeconds(self::DELAYS[min($attempts - 1, count(self::DELAYS) - 1)]),
+            'next_attempt_at' => now()->addSeconds($delay ?? self::DELAYS[min($attempts - 1, count(self::DELAYS) - 1)]),
             'failed_at' => $failed ? now() : null,
         ]);
     }

@@ -40,7 +40,7 @@
 @media (min-width: 1024px) {
     .ix-ask__ledger { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; }
     .ix-ask__ledger > h3 { grid-column: 1; margin: 0; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); }
-    .ix-ask__ledger > :not(h3) { grid-column: 2; margin: 0; padding: 14px 0 22px; border-top: 1px solid var(--ix-rule-strong); }
+    .ix-ask__ledger > :not(h3) { grid-column: 2; margin: 0; padding-top: 14px; padding-bottom: 22px; border-top: 1px solid var(--ix-rule-strong); }
 }
 
 .ix-ask__claims { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -85,3 +85,4 @@
 .ix-ask__items, .ix-ask__plain { list-style: disc; }
 .ix-ask__recs ol { list-style: decimal; }
 .ix-ask__items li::marker, .ix-ask__plain li::marker, .ix-ask__recs li::marker { color: var(--ix-text-3); }
+@media (hover: none) { .ix-ask__keys { display: none; } }
