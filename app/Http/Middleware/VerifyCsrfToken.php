@@ -4,6 +4,10 @@ namespace App\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as Middleware;
 
+/**
+ * Refuses a form or request that changes something without this session's CSRF token. The exceptions below are
+ * posted by mail clients or the browser itself, without a session.
+ */
 class VerifyCsrfToken extends Middleware
 {
     /**
