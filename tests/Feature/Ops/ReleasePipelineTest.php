@@ -62,4 +62,22 @@ class ReleasePipelineTest extends TestCase
             }
         }
     }
+
+    /**
+     * The rollback copy is read while the live site keeps writing. On 2026-12-12 a deploy stopped before changing anything because
+     * tar met a file in storage/framework as it changed (GNU tar's exit 1). The runtime folders the site rewrites (cache, sessions,
+     * compiled views) are left out of the copy, they are rebuilt on their own; and a file changing under tar is a warning, while
+     * any other tar failure still stops the release.
+     */
+    public function test_the_rollback_copy_skips_runtime_files_and_survives_a_file_changing_as_it_is_read(): void
+    {
+        $deploy = (string) file_get_contents(base_path('.github/workflows/deploy.yml'));
+        $line = (string) collect(explode("\n", $deploy))->first(fn (string $l) => str_contains($l, 'tar czf "$BACKUP"'));
+
+        foreach (['cache', 'sessions', 'views'] as $runtime) {
+            $this->assertStringContainsString("--exclude=./storage/framework/$runtime", $line, "the copy leaves out storage/framework/$runtime");
+        }
+        $this->assertStringContainsString('--warning=no-file-changed', $line);
+        $this->assertMatchesRegularExpression('/\|\| \{ rc=\$\?; \[ "\$rc" -eq 1 \] \|\|/', $line, 'exit 1 (a file changed) is tolerated, anything else stops');
+    }
 }
