@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Cookie\Middleware\EncryptCookies as Middleware;
 
+/**
+ * Encrypts every cookie InfoDot sets; none is left in plain text.
+ */
 class EncryptCookies extends Middleware
 {
     /**

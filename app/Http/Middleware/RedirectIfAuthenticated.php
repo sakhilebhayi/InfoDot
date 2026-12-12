@@ -10,6 +10,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Sends someone already signed in away from the sign-in and registration pages: to a platform's waiting sign-in
+ * request if there is one, otherwise home.
+ */
 class RedirectIfAuthenticated
 {
     /**

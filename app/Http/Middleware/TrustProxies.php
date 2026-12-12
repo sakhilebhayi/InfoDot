@@ -5,6 +5,10 @@ namespace App\Http\Middleware;
 use Illuminate\Http\Middleware\TrustProxies as Middleware;
 use Illuminate\Http\Request;
 
+/**
+ * Which proxies may tell InfoDot the visitor's real address and scheme. None is trusted ($proxies is null), so the
+ * address used for rate limits and logs is the one that connected directly.
+ */
 class TrustProxies extends Middleware
 {
     /**
