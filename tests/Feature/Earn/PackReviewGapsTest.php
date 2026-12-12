@@ -148,17 +148,18 @@ class PackReviewGapsTest extends TestCase
         $this->assertNotNull($pack->reviewed_at);
     }
 
-    public function test_withdraw_and_publish_validate_before_the_reviewer_check(): void
+    public function test_withdraw_and_publish_check_the_reviewer_before_the_form(): void
     {
-        // A non-reviewer with valid input gets a 404; with invalid input the validation redirect comes first.
+        // Owner decision 2026-12-12: someone who is not a reviewer gets "not found" whatever they send, as save and
+        // suggestion already did. Form errors would show them the queue exists.
         $pack = $this->tutorPack();
         $plain = $this->makePlainUser();
 
         $this->actingAs($plain)->post(route('earn.review.withdraw', $pack), ['note' => 'Out of date prices.'])->assertNotFound();
-        $this->actingAs($plain)->post(route('earn.review.withdraw', $pack), ['note' => 'ab'])->assertRedirect()->assertSessionHasErrors('note');
+        $this->actingAs($plain)->post(route('earn.review.withdraw', $pack), ['note' => 'ab'])->assertNotFound();
 
         $this->actingAs($plain)->post(route('earn.review.publish', $pack), ['note' => 'Fine.'])->assertNotFound();
-        $this->actingAs($plain)->post(route('earn.review.publish', $pack), ['note' => str_repeat('a', 1001)])->assertRedirect()->assertSessionHasErrors('note');
+        $this->actingAs($plain)->post(route('earn.review.publish', $pack), ['note' => str_repeat('a', 1001)])->assertNotFound();
 
         $this->assertSame(BusinessPack::IN_REVIEW, $pack->fresh()->status);
     }
