@@ -36,7 +36,7 @@ return [
             'category' => 'finance_administration',
             'title' => 'Manage your money',
             'problem' => 'Who has paid, what you owe and what you can spend all need answers you can trust, not a guess from three places.',
-            'together' => 'One set of books that you, your team and your accountant can all work from.',
+            'together' => 'One set of books that you, your colleagues and your accountant can all work from.',
             'tools' => ['finance'],
         ],
         [
@@ -236,7 +236,7 @@ return [
             'headline' => 'Look after your people without the paperwork pile.',
             'problem' => 'Leave approved in a message, contracts in a drawer, a hire tracked in an inbox. People records scatter, and nobody is sure what is current.',
             'why' => 'Dot.HR keeps employee records, positions, leave, onboarding and offboarding checklists, shifts, attendance and timesheets together, with access limited by role. It also runs a public jobs board with applications, interviews and offers.',
-            'growth' => 'Hiring, onboarding and learning follow the same routine every time, so adding the next person to your team takes less of your own time.',
+            'growth' => 'Hiring, onboarding and learning follow the same routine every time, so adding the next person to your business takes less of your own time.',
             'outcome' => 'Organised records. Smoother hiring. Less admin.',
             'note' => 'It prepares payroll inputs for a period. It does not calculate pay or store salaries.',
         ],

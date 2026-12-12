@@ -119,7 +119,7 @@ class BusinessInboxController extends Controller
         if ($manager && $request->has('assigned_to')) {
             $assignee = filled($data['assigned_to'] ?? null) ? User::find($data['assigned_to']) : null;
             if (filled($data['assigned_to'] ?? null) && $assignee === null) {
-                throw ValidationException::withMessages(['assigned_to' => 'Choose someone from your team.']);
+                throw ValidationException::withMessages(['assigned_to' => 'Choose someone in your company.']);
             }
             $this->enquiries->assign($enquiry, $user, $assignee);
         }

@@ -20,7 +20,7 @@
         ->where('visibility', \App\Models\Solutions::VISIBILITY_PUBLIC)->whereNull('hidden_at')
         ->orderByDesc('id')->limit(3)->get(['id', 'solution_title']);
     $platforms = collect([
-        'tasks' => ['Dot.Tasks', 'A task for your team'],
+        'tasks' => ['Dot.Tasks', 'A task for a colleague'],
         'hr' => ['Dot.HR', 'An onboarding checklist'],
         'finance' => ['Dot.Finance', 'An invoice, expense claim or supplier bill'],
         'forms' => ['Dot.Forms', 'A form that starts a process'],

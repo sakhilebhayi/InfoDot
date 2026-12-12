@@ -68,7 +68,7 @@ return [
         'share_files' => ['label' => 'Store, write and share documents', 'platforms' => ['files', 'docs']],
         'collect_information' => ['label' => 'Collect information with forms', 'platforms' => ['forms']],
         'understand_business' => ['label' => 'Understand how the business is doing', 'platforms' => ['analytics', 'charts']],
-        'talk_to_people' => ['label' => 'Keep the team and customers informed', 'platforms' => ['notify', 'engage']],
+        'talk_to_people' => ['label' => 'Keep your colleagues and customers informed', 'platforms' => ['notify', 'engage']],
         'find_customers' => ['label' => 'Find customers and business partners', 'platforms' => ['pulse', 'emall']],
         'look_professional' => ['label' => 'Design and present the business well', 'platforms' => ['design', 'press']],
         'sell_or_auction' => ['label' => 'Sell goods or run auctions', 'platforms' => ['emall', 'auction']],

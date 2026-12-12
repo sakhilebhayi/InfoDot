@@ -9,7 +9,7 @@
     <ul class="hs-who__list" role="list">
         <li data-reveal><a href="{{ $ideaFinder ? route('earn.finder') : route('solution_search_results', ['topic' => 'starting-a-business']) }}"><strong>Still an idea</strong><span class="hs-who__text">Read the first steps.@if ($ideaFinder) If you haven't settled on an idea, try the idea finder.@endif</span><x-ix.arrow /></a></li>
         <li data-reveal><a href="{{ route('solution_search_results') }}"><strong>Just you</strong><span class="hs-who__text">Ask questions and use the tools on your own. A company here can be one person.</span><x-ix.arrow /></a></li>
-        <li data-reveal><a href="{{ $tools }}"><strong>A small team</strong><span class="hs-who__text">Invite the people you work with and keep the work in one place.</span><x-ix.arrow /></a></li>
+        <li data-reveal><a href="{{ $tools }}"><strong>A few of you</strong><span class="hs-who__text">Invite the people you work with and keep the work in one place.</span><x-ix.arrow /></a></li>
         <li data-reveal><a href="{{ $tools }}"><strong>Established</strong><span class="hs-who__text">Move the parts still running on spreadsheets, one at a time.</span><x-ix.arrow /></a></li>
     </ul>
 </section>

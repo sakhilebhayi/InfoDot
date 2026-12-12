@@ -57,7 +57,7 @@ return [
             ],
         ],
         'team' => [
-            'label' => 'Invite your team',
+            'label' => 'Invite your colleagues',
             'transactional' => false,
             'steps' => [
                 'team_168h' => ['after_hours' => 168, 'subject' => 'Build your business together', 'heading' => 'You do not have to do everything alone',
