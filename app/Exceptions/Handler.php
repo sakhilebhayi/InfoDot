@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 use Sentry\Laravel\Integration;
 use Throwable;
 
+/**
+ * Reports errors to Sentry when it is set up, never flashes passwords or bank account numbers back into a form, and explains a request that was too large.
+ */
 class Handler extends ExceptionHandler
 {
     /**

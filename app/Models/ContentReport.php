@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+/**
+ * A report someone made about a piece of content: the reason, any detail, and whether moderators actioned or dismissed it.
+ */
 class ContentReport extends Model
 {
     public const REASONS = ['spam', 'duplicate', 'low_quality', 'harmful', 'other'];

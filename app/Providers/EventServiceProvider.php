@@ -25,6 +25,9 @@ use Laravel\Jetstream\Events\TeamMemberUpdated;
 use Laravel\Jetstream\Events\TeamUpdated;
 use Laravel\Passport\Events\AccessTokenCreated;
 
+/**
+ * Wires events to their listeners: verification email, membership and company changes sent to the platforms and Dot.Finance, Connect events, and the single sign-on session and sign-out listeners.
+ */
 class EventServiceProvider extends ServiceProvider
 {
     /**
