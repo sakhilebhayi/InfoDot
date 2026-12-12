@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\HomepageSource;
 use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
@@ -109,7 +110,8 @@ class PublicDesignR57Test extends TestCase
         );
         $uses = [];
         foreach ($files as $file) {
-            $source = (string) file_get_contents($file);
+            // The homepage's sections are partials since refactoring 4m: read the page with them in place, as one file.
+            $source = basename($file) === 'welcome.blade.php' ? HomepageSource::source() : (string) file_get_contents($file);
             preg_match_all('#resources/img/(?:pages|landing)/([a-z0-9-]+?)(?:-\d+)?\.jpg#', $source, $m);
             // Some pages name their photographs through a small helper, $img('name-1600'); count those too.
             preg_match_all('#\$img\(\'([a-z0-9-]+?)(?:-\d+)?\'\)#', $source, $helper);
