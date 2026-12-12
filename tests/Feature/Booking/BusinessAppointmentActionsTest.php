@@ -132,7 +132,7 @@ class BusinessAppointmentActionsTest extends AppointmentsTestCase
         $this->mk('2026-11-30 09:00:00', Booking::CONFIRMED, $this->a);               // 11:00 local, also A: blocks A at 11:00
         $this->mk('2026-11-30 10:00:00', Booking::CANCELLED_BY_CUSTOMER, $this->a);   // free again
 
-        $r = $this->show($b, '?move=2026-11-30')->assertOk()->assertSee('Free times on Mon 30 Nov 2026');
+        $r = $this->show($b, '?move=2026-11-30')->assertOk()->assertSee('Available times on Mon 30 Nov 2026');
         $times = [];
         preg_match_all('/name="start" value="(2026-11-30T[0-9:]+Z)"/', $r->getContent(), $m);
         $times = $m[1];
@@ -149,7 +149,7 @@ class BusinessAppointmentActionsTest extends AppointmentsTestCase
     {
         $b = $this->mk('2026-11-30 08:00:00', Booking::CONFIRMED);
 
-        $this->show($b, '?move=2026-11-28')->assertSee('Nothing is free on Sat 28 Nov 2026');
+        $this->show($b, '?move=2026-11-28')->assertSee('Nothing is available on Sat 28 Nov 2026');
         $this->show($b, '?move=2026-02-30')->assertOk()->assertDontSee('Free times on')->assertDontSee('Nothing is free');
         $this->show($b, '?move[]=x')->assertOk();
     }
