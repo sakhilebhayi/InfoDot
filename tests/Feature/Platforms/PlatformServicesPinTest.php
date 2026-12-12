@@ -69,6 +69,21 @@ class PlatformServicesPinTest extends PlatformTestCase
         $this->assertStringContainsString('data-platform-action="details"', $m[0]);
     }
 
+    public function test_a_member_left_out_of_a_platform_being_got_ready_sees_it_as_getting_ready(): void
+    {
+        $team = $this->company();
+        $member = $this->memberOf($team);
+        $this->activatePlatforms($team, 'forms');
+        $this->entitlements()->setAccessMode($team, 'forms', 'selected', $team->owner);
+        PlatformCatalogue::where('key', 'forms')->update(['operational_status' => PlatformCatalogue::DEVELOPMENT]);
+
+        $html = $this->actingAs($member->fresh())->get('/platforms')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('#<li class="ix-catrow" data-platform="forms".*?</li>#s', $html, $m));
+        $this->assertStringNotContainsString('Active for selected people', $m[0]);
+        $this->assertStringNotContainsString('with selected people', $m[0]);
+        $this->assertStringContainsString('Getting ready', $m[0]);
+    }
+
     public function test_each_kind_of_notice_has_its_own_words(): void
     {
         $team = $this->company();

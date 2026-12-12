@@ -288,16 +288,18 @@ class ProcessRecommendationsPinTest extends TestCase
         $this->assertSame('wait', $items[0]['priority']);
     }
 
-    public function test_a_rule_with_an_empty_reason_hides_the_item_but_still_takes_the_process_and_its_questions(): void
+    public function test_a_rule_with_an_empty_reason_is_skipped_so_the_next_rule_for_the_process_can_take_it(): void
     {
         $this->business('retail', ['stage' => 'running']);
         $this->rules([
             ['process' => 'monthly-stock-count', 'priority' => 'first', 'when' => ['offering' => ['products']], 'reason' => 'Asks first.'],
             ['process' => 'monthly-stock-count', 'priority' => 'first', 'when' => ['stage' => ['running']], 'reason' => '   '],
-            ['process' => 'monthly-stock-count', 'priority' => 'wait', 'when' => ['stage' => ['running']], 'reason' => 'Never reached.'],
+            ['process' => 'monthly-stock-count', 'priority' => 'wait', 'when' => ['stage' => ['running']], 'reason' => 'Reached now.'],
         ]);
 
-        $this->assertSame(['items' => [], 'questions' => []], $this->recommend());
+        $result = $this->recommend();
+        $this->assertSame(['Reached now.'], array_column($result['items'], 'reason'));
+        $this->assertSame([], $result['questions'], 'the process is taken, so its question is not asked');
     }
 
     public function test_items_are_ordered_by_priority_then_level_then_rule_order(): void

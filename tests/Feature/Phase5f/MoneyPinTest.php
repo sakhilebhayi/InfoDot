@@ -42,10 +42,11 @@ class MoneyPinTest extends TestCase
         }
     }
 
-    public function test_the_currency_code_is_matched_exactly_and_written_as_given(): void
+    public function test_the_currency_code_is_trimmed_and_written_in_capitals_and_an_empty_one_leaves_the_amount_alone(): void
     {
-        $this->assertSame('jpy 1 234.56', Money::format(123456, 'jpy'));
+        $this->assertSame('JPY 123 456', Money::format(123456, 'jpy'), 'matched as JPY, so no decimals');
+        $this->assertSame('ZAR 1.00', Money::format(100, ' zar '));
         $this->assertSame('ABC 1.00', Money::format(100, 'ABC'));
-        $this->assertSame(' 1.00', Money::format(100, ''));
+        $this->assertSame('1.00', Money::format(100, ''));
     }
 }
