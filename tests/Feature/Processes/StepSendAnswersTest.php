@@ -14,6 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -191,21 +192,21 @@ class StepSendAnswersTest extends TestCase
         $stuck = [];
         foreach (range(1, 3) as $n) {
             $copy = $first->replicate();
-            $copy->forceFill(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'platform' => 'hr', 'position' => $first->position + $n, 'platform_synced_at' => null])->save();
+            $copy->forceFill(['uuid' => (string) Str::uuid(), 'platform' => 'hr', 'position' => $first->position + $n, 'platform_synced_at' => null])->save();
             $stuck[] = $copy->id;
         }
         $first->forceFill(['platform' => 'hr', 'platform_synced_at' => null])->save();
         $stuck[] = $first->id;
         $ready = $first->replicate();
-        $ready->forceFill(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'platform' => 'tasks', 'position' => $first->position + 9, 'platform_synced_at' => null])->save();
+        $ready->forceFill(['uuid' => (string) Str::uuid(), 'platform' => 'tasks', 'position' => $first->position + 9, 'platform_synced_at' => null])->save();
 
         Http::swap(new Factory);
-        Http::fake(['tasks.example.test/*' => Http::response(['record' => ['id' => 7, 'url' => 'https://tasks.example.test/t/7']], 201)]);
+        Http::fake(['tasks.example.test/*' => Http::response(null, 503)]);
 
         app(StepWork::class)->sendWaiting();
 
         Http::assertSentCount(1);
-        $this->assertNotSame('sending', $ready->fresh()->platform_status, 'the switched-on platform\'s step went');
+        $this->assertNotNull($ready->fresh()->platform_synced_at, 'the switched-on platform\'s step was claimed and sent');
         foreach ($stuck as $id) {
             $this->assertSame('sending', ProcessRunStep::find($id)->platform_status, 'a switched-off platform\'s step keeps waiting for it to come back');
         }
