@@ -1167,7 +1167,7 @@ resources/views/vendor/mail/text/message.blade.php,Blade view,,29,,,,,,,Low,,Not
 resources/views/vendor/mail/text/panel.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
 resources/views/vendor/mail/text/subcopy.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
 resources/views/vendor/mail/text/table.blade.php,Blade view,,1,,,,,,,Low,,Not reviewed,,,
-resources/views/welcome.blade.php,Blade view,,477,,,,,,,Medium,477 lines; 16 inline styles,Improvement identified,,,
+resources/views/welcome.blade.php,Blade view,"The homepage: the data it shows, then each section in order, included from resources/views/partials/home/.",81,,,,,,,Medium,477 lines; 16 inline styles,Complete,"seven sections moved to partials (how, day, try, who, steps, trust, close), comments kept as the outline; rendered page identical apart from leading indentation","tools/render_homepage.php (visitor and signed in, before and after); Support/HomepageSource (HomepageStoryTest, PublicDesignR57Test)","Rendered HTML compared: same 649 lines, differing only in leading indentation; no pre or textarea on the page"
 resources/views/workspace.blade.php,Blade view,,298,,,,,,,Low,,Not reviewed,,,
 resources/js/analytics-chart.js,JavaScript,,84,,,,,,,Low,,Not reviewed,,,
 resources/js/app.js,JavaScript,,116,,,,,,,Low,,Not reviewed,,,

@@ -331,3 +331,20 @@ Routes still cache as the deploy caches them (`route:cache`, 556 routes).
 **Found, not fixed:** `tests/Js/controls-lib.test.mjs` is not run by CI or by `php artisan test`; it runs only by hand (`node --test tests/Js/`).
 
 **Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58.
+
+## 4m: resources/views/welcome.blade.php
+
+The homepage view (258 lines) is now 81: the data it reads, then the page in order, with seven sections moved into `resources/views/partials/home/` (`how` 89 lines, `day` 17, `try` 10, `who` 15, `steps` 11, `trust` 16, `close` 26). The comment above each section stays in `welcome.blade.php`, so the file still reads as an outline of the page. An included partial sees the page's variables, so nothing is passed by hand. Made by `tools/split_welcome_view.py`, which finds each section by its opening tag and stops if one is missing.
+
+**Tests first:** two tests read the view's source (`HomepageStoryTest` for the street photograph, `PublicDesignR57Test` counting photographs per page). They now read it through `Tests\Support\HomepageSource::source()`, the page with each partial put back where it is included (before the split, the file itself). Both changes were committed on their own and passed on the unchanged view.
+
+**How it was checked:** `tools/render_homepage.php` (committed first, on its own) renders `/` for a visitor and for a signed-in person on an in-memory database, with per-request values blanked. Before and after: the same 649 lines, differing only in the indentation at the start of lines (the partials start at the left margin). The page has no `<pre>` or `<textarea>`, where that would show, so browsers draw it the same.
+
+**Found, not fixed:**
+- The phone join bar on the homepage says "Free for now" (in `welcome.blade.php`, shown to visitors only). This goes against the owner's rule not to say InfoDot is free; wording for the owner to decide.
+- The view runs six database queries in its own `@php` block (templates, the library, the official profile). Moving them into a class the route calls would make them testable on their own; that changes more than a split, so it is left.
+- The "Try it" section was indented four spaces deeper than its neighbours in the original; its include keeps that indentation.
+
+**Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58.
+
+**Medium "Improvement identified" after 4m:** 1 file, `TrustHosts`, not approved to change.
