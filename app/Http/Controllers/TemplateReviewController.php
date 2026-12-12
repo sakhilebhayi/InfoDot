@@ -70,20 +70,22 @@ class TemplateReviewController extends Controller
 
     public function publish(Request $request, ProcessTemplate $template): RedirectResponse
     {
+        $reviewer = $this->reviewer($request);
         $data = $request->validate(['note' => ['nullable', 'string', 'max:1000']]);
-        $this->review->publish($this->reviewer($request), $template, $data['note'] ?? null);
+        $this->review->publish($reviewer, $template, $data['note'] ?? null);
 
         return redirect()->route('process-templates.review')->with('status', '“'.$template->title.'” is published.');
     }
 
     public function publishAll(Request $request): RedirectResponse
     {
+        $reviewer = $this->reviewer($request);
         $data = $request->validate([
             'ids' => ['required', 'array', 'min:1', 'max:500'],
             'ids.*' => ['integer'],
             'note' => ['nullable', 'string', 'max:1000'],
         ]);
-        $result = $this->review->publishAll($this->reviewer($request), array_map('intval', $data['ids']), $data['note'] ?? null);
+        $result = $this->review->publishAll($reviewer, array_map('intval', $data['ids']), $data['note'] ?? null);
 
         $status = $result['published'] === 1 ? '1 template is published.' : $result['published'].' templates are published.';
         if ($result['left'] !== []) {
@@ -95,8 +97,9 @@ class TemplateReviewController extends Controller
 
     public function withdraw(Request $request, ProcessTemplate $template): RedirectResponse
     {
+        $reviewer = $this->reviewer($request);
         $data = $request->validate(['note' => ['required', 'string', 'min:5', 'max:1000']]);
-        $this->review->withdraw($this->reviewer($request), $template, $data['note']);
+        $this->review->withdraw($reviewer, $template, $data['note']);
 
         return redirect()->route('process-templates.review')->with('status', '“'.$template->title.'” is withdrawn.');
     }
