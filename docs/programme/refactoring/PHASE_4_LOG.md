@@ -271,7 +271,7 @@ Thirty-seven small models, one model trait and four mails, all Medium only becau
   - `BusinessAnnouncement`: `team()`, `author()`; `PlatformActivity`, `TeamLicence`: `team()`;
   - `SsoPlatformSession`, `UserTopicBadge`, `EnquiryBlock`: `user()`; `GigRating`: `gig()`; `ReferralCode`: `referrals()`; `SeminarTicketSale`: `registration()`;
   - `PlatformBranding`: `editor()`; `Referral`: `referred()`; `JourneyAnswer`: `answerer()`; `BusinessCollectionItem`: `collection()`; `BusinessReport`: `investigation()`, `evidence()`;
-  - `Obj::toSearchableArray()` (Scout would call it, but `Obj` is not set up for search).
+  - `Obj::toSearchableArray()`: only Scout calls it, when it indexes an object; nothing in the application calls it.
 
 **Checks:**
 - full suite: 4,851 passed;
