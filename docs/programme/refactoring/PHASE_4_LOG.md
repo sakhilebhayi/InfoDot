@@ -298,3 +298,13 @@ Thirty-seven small models, one model trait and four mails, all Medium only becau
 **Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58; Pint clean.
 
 **Medium "Improvement identified" after 4i:** 5 files: `TrustHosts` (not approved to change), `welcome.blade.php`, `controls.js`, `shell.css`, `routes/web.php`.
+
+## 4j: routes/web.php
+
+`routes/web.php` was 801 lines: every web route in one file. It is now 26 lines that load seven topic files from `routes/web/`, in the same order: `public` (124 lines), then inside the signed-in group `account` (106), `business` (267), `knowledge` (163), `points-moderation` (40) and `earn` (85), then `pages` (66). The topic files inside the group are loaded from within it, so the group's sign-in and confirmed-address middleware still applies to every one of their routes. Each file has only the imports it uses.
+
+**How it was checked:** order decides which route answers a request, so the check is the whole route table, not a sample. `tools/route_table.php` (committed first, on its own) prints every route in registration order with its methods, address, name, action, middleware, patterns and defaults; a closure is named by its own code, so moving it does not change its name. The table before and after is identical, line for line: 556 routes. The split itself is made by `tools/split_web_routes.py`, which cuts at heading text and stops if a heading is missing.
+
+Routes still cache as the deploy caches them (`route:cache`, 556 routes).
+
+**Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58; Pint clean.
