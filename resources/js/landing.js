@@ -138,8 +138,7 @@ if (picker) {
 }
 
 // Finding a process by its title, from the titles already on the page. Without the script the field stays hidden and the list is there.
-const finder = document.querySelector('[data-ho-find]');
-if (finder) {
+document.querySelectorAll('[data-ho-find]').forEach((finder) => {
     const field = finder.querySelector('[data-ho-find-input]');
     const hits = finder.querySelector('[data-ho-find-hits]');
     const titles = [...document.querySelectorAll('[data-ho-titles]')].flatMap((list) => {
@@ -150,8 +149,8 @@ if (finder) {
         const words = field.value.trim().toLowerCase();
         hits.replaceChildren();
         if (words.length < 2) return;
-        const found = titles.filter((t) => t.title.toLowerCase().includes(words) || t.area.toLowerCase().includes(words)).slice(0, 6);
-        const rows = found.length ? found : [{ title: 'Nothing by that name yet. Ask it as a question below.', area: '' }];
+        const found = titles.filter((t) => t.title.toLowerCase().includes(words) || t.area.toLowerCase().includes(words)).slice(0, finder.closest('.ho-office') ? 4 : 6);
+        const rows = found.length ? found : [{ title: 'Nothing by that name yet. Ask it as a question in the library.', area: '' }];
         rows.forEach((row) => {
             const li = document.createElement('li');
             li.textContent = row.title;
@@ -164,7 +163,7 @@ if (finder) {
         });
     });
     finder.hidden = false;
-}
+});
 
 // R-80: what the homepage is doing for its visitors, as counts only. A click on a marked button and the first time each part of the story
 // comes into view are each sent once, with nothing about the visitor: no cookie, no identifier. The page works the same if nothing arrives.

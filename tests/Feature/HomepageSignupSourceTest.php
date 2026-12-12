@@ -40,9 +40,9 @@ class HomepageSignupSourceTest extends TestCase
 
         $this->assertStringContainsString('href="'.route('register', ['from' => 'hero']).'"', $html);
         $this->assertStringContainsString('href="'.route('register', ['from' => 'close']).'"', $html);
-        // Owner, 2026-12-11: "Set up your business" at the top and "Join InfoDot" at the close. The hero's call is repeated once, in the
+        // Owner, 2026-12-12: "Set up your office" at the top and "Join InfoDot" at the close. The hero's call is repeated once, in the
         // join bar a phone keeps at the bottom of the screen, with the hero's source.
-        $this->assertSame(2, substr_count(strip_tags($html), 'Set up your business'));
+        $this->assertSame(2, substr_count(strip_tags($html), 'Set up your office'));
         $this->assertSame(2, substr_count($html, 'href="'.route('register', ['from' => 'hero']).'"'));
         $this->assertSame(1, substr_count(strip_tags($html), 'Join InfoDot'));
     }

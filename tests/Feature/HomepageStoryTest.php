@@ -44,16 +44,24 @@ class HomepageStoryTest extends TestCase
         ProcessTemplate::query()->update(['status' => ProcessTemplate::PUBLISHED]);
     }
 
-    public function test_the_hero_asks_how_business_is_going_and_says_what_infodot_gives(): void
+    public function test_the_hero_gives_the_business_an_office_and_asks_how_business_is_going_inside_it(): void
     {
+        $this->publishLibrary();
         $html = $this->html();
         $text = (string) preg_replace('/\s+/', ' ', strip_tags($html));
 
+        // Owner, 2026-12-12: hero option 3, the office is the hero.
         $this->assertSame(1, substr_count($html, '<h1'), 'one main heading');
-        $this->assertMatchesRegularExpression("#<h1[^>]*>How's business going\? <em[^>]*>Really\.</em></h1>#", $html);
-        $this->assertStringContainsString('somewhere to work, something to work towards, and the tools to make progress', $text);
-        $this->assertStringContainsString('href="'.route('register', ['from' => 'hero']).'"', $html);
-        $this->assertStringContainsString('href="#library"', $html);
+        $this->assertMatchesRegularExpression('#<h1[^>]*>Your business gets an office\.</h1>#', $html);
+        $this->assertStringContainsString('Somewhere to work, something to work towards, and the tools to make progress.', $text);
+        $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route('register', ['from' => 'hero']), '#').'"[^>]*>Set up your office</a>#', $html);
+        $this->assertMatchesRegularExpression('#<a href="\#where"[^>]*data-hp-event="hero_explore"[^>]*>See how it works</a>#', $html);
+        // Inside the example office: the greeting, what needs you, the journey, and the library with its own search.
+        $this->assertStringContainsString("Good morning. How's business going? Really.", $text);
+        $this->assertStringContainsString('Needs you today', $text);
+        $this->assertStringContainsString('Your journey', $text);
+        $this->assertStringContainsString('The library', $text);
+        $this->assertSame(2, substr_count($html, 'data-ho-find-input'), 'a process search in the hero and one in the library');
         // The old hero is gone: its sentence and the changing questions.
         $this->assertStringNotContainsString('InfoDot helps businesses start, run and grow.', $text);
         $this->assertStringNotContainsString('data-hq-slide', $html);
@@ -65,6 +73,7 @@ class HomepageStoryTest extends TestCase
         $text = $this->text();
 
         $order = [
+            'Your business gets an office.',
             "How's business going? Really.",
             'Know what to do', 'Learn how', 'Get the tools', 'Do the work', 'Track progress', 'Improve',
             'Where is your business today?',
@@ -103,7 +112,7 @@ class HomepageStoryTest extends TestCase
         $areas = $templates->pluck('function')->unique()->count();
         $text = $this->text();
 
-        $this->assertMatchesRegularExpression('/\b'.$templates->count().'\s*Business processes, all published/', $text);
+        $this->assertMatchesRegularExpression('/\b'.$templates->count().'\s*processes in '.$areas.' areas/', $text);
         $this->assertMatchesRegularExpression('/\b'.preg_quote(number_format($steps), '/').'\s*Steps, each with a person and a timing/', $text);
         $this->assertMatchesRegularExpression('/\b'.$areas.'\s*Business areas/', $text);
         $this->assertNotNull($inReview);
@@ -156,14 +165,32 @@ class HomepageStoryTest extends TestCase
         $this->assertStringNotContainsString($process->steps[0]['instructions'], $text);
     }
 
+    public function test_the_number_of_processes_is_said_twice_at_most(): void
+    {
+        $this->publishLibrary();
+        $count = ProcessTemplate::published()->count();
+        $html = $this->html();
+        $text = $this->text();
+
+        // Owner, 2026-12-12: the count was on almost every part of the page. It stays in the hero's library and on the library itself.
+        $this->assertSame(1, preg_match_all('/\b'.$count.'\s*processes in \d+ areas/', $text), 'once in the hero');
+        $this->assertSame(1, preg_match_all('#class="ho-stencil[^"]*"[^>]*>'.$count.'<#', $html), 'once on the library');
+        $this->assertSame(0, preg_match_all('/<dt>'.$count.'<\/dt>/', $html), 'not again in the library figures');
+        // A platform named by every process may still say so ("Named in N processes"): that is a different fact.
+        $this->assertDoesNotMatchRegularExpression('/(?<!Named in )\b'.$count.'\s+(step-by-step |business )?processes\b(?! in \d+ areas)/i', $text);
+        $this->assertStringNotContainsString('Business processes, all published', $text);
+        $this->assertDoesNotMatchRegularExpression('/of the '.$count.' processes/', $text);
+        $this->assertDoesNotMatchRegularExpression('/Browse the '.$count.' processes/', $text);
+    }
+
     public function test_without_a_library_the_parts_that_need_one_are_left_out(): void
     {
         $text = $this->text();
 
         $this->assertStringNotContainsString('Open one and it reads like a plan.', $text);
         $this->assertStringNotContainsString('Written for the rules you actually deal with.', $text);
-        $this->assertStringNotContainsString('Business processes, all published', $text);
-        $this->assertStringContainsString("How's business going? Really.", $text);
+        $this->assertStringNotContainsString('processes in', $text);
+        $this->assertStringContainsString('Your business gets an office.', $text);
     }
 
     public function test_platforms_are_shown_by_the_job_they_do_and_only_while_live(): void
@@ -174,7 +201,7 @@ class HomepageStoryTest extends TestCase
         foreach (['Dot.Tasks', 'Dot.Files', 'Dot.Finance'] as $platform) {
             $this->assertStringContainsString($platform, $text);
         }
-        $this->assertMatchesRegularExpression('/Named in \d+ of the \d+ processes/', $text);
+        $this->assertMatchesRegularExpression('/Named in \d+ processes/', $text);
 
         config(['ecosystem.platforms.tasks.active' => false]);
         $this->assertStringNotContainsString('Everyone thought someone else was doing it.', $this->text());
@@ -242,7 +269,7 @@ class HomepageStoryTest extends TestCase
         $html = html_entity_decode((string) $this->actingAs($user)->get('/')->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
 
         $this->assertStringContainsString('Welcome back, Thandi.', $html);
-        $this->assertStringNotContainsString("How's business going?", $html);
+        $this->assertStringNotContainsString('Your business gets an office.', $html);
         $this->assertSame(1, substr_count($html, '<h1'));
         $this->assertStringNotContainsString('data-hs-bar', $html);
     }

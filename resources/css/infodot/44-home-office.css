@@ -51,6 +51,27 @@
 .ho-office__next { margin: 12px 0 0; padding: 12px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); background: var(--ix-panel); }
 .ho-office__next strong { display: block; font-size: var(--dot-text-body-sm-size); }
 
+/* Hero option 3 (owner, 2026-12-12): the headline over one wide example office with three rooms. */
+.ho-hero .ho-hero__inner { display: block; }
+.ho-hero .ho-hero__title { max-width: 13ch; }
+.ho-office--wide { margin-top: clamp(32px, 4vw, 48px); }
+.ho-office__greet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0; padding: 18px 20px; border-bottom: 1px solid var(--ix-rule); }
+.ho-office__greet strong { font-size: var(--dot-text-h4-size, var(--dot-text-body-lg-size)); letter-spacing: -0.01em; }
+.ho-office__greet em { font-style: normal; color: var(--ix-platforms); }
+.ho-office__greet span { color: var(--ix-text-2); }
+.ho-office--wide .ho-office__body { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr); }
+.ho-office--wide .ho-office__body > div { padding: 16px 20px 20px; }
+.ho-office__lib { border-left: 1px solid var(--ix-rule); }
+.ho-office__count { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 12px; }
+.ho-office__count strong { font-weight: 800; font-size: var(--dot-text-h2-size, var(--dot-text-h3-size)); line-height: 1; letter-spacing: -0.04em; }
+.ho-find--office { margin-top: 0; }
+.ho-find--office .ho-find__box { background: var(--ix-bg); }
+.ho-find--office .ho-find__box .ho-find__input { height: 44px; font-size: var(--dot-text-body-sm-size); }
+.ho-find--office .ho-find__hits li { padding: 8px 12px; }
+.ho-office__browse { display: inline-block; margin-top: 12px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); text-decoration: underline; text-underline-offset: 3px; }
+.ho-office__browse:hover { color: var(--ix-text); }
+.ho-office__browse:focus-visible { outline: 2px solid var(--ix-ring); outline-offset: 2px; }
+
 /* The chain under the hero: the six links of the brief, and the page's index. */
 .ho-chain { background: var(--ix-top); border-top: 1px solid rgb(255 255 255 / 0.1); }
 .ho-chain__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 auto; list-style: none; }
@@ -216,7 +237,8 @@
 @media (max-width: 860px) {
     .ho-hero__inner, .ho-close__inner, .ho-lib, .ho-law, .ho-ask, .ho-doc, .ho-monday, .ho-level-box { grid-template-columns: minmax(0, 1fr); }
     .ho-office__body { grid-template-columns: minmax(0, 1fr); }
-    .ho-office__side { border-left: 0; border-top: 1px solid var(--ix-rule); }
+    .ho-office__side, .ho-office__lib { border-left: 0; border-top: 1px solid var(--ix-rule); }
+    .ho-office--wide .ho-office__body { grid-template-columns: minmax(0, 1fr); }
     .ho-doc__head { position: static; }
     .ho-level-list { columns: 1; }
     .ho-plat { grid-template-columns: 72px minmax(0, 1fr); }

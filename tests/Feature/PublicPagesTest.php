@@ -23,7 +23,7 @@ class PublicPagesTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         // Owner, 2026-12-12 (the repositioned homepage): the hero asks how business is going and says what InfoDot gives a business.
-        $this->assertStringContainsString('somewhere to work, something to work towards, and the tools to make progress', $html);
+        $this->assertStringContainsString('Somewhere to work, something to work towards, and the tools to make progress', $html);
         $this->assertStringContainsString('role="search"', $html);
         $this->assertStringContainsString('name="search"', $html);
         $this->assertStringContainsString('has-motion', $html);
@@ -33,9 +33,9 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion', $html);
         // HomepageStoryTest holds the order.
         foreach ([
-            "How's business going?", 'Know what to do', 'Where is your business today?', 'How to do the things every business has to do.',
+            'Your business gets an office.', 'Know what to do', 'Where is your business today?', 'How to do the things every business has to do.',
             'A reason to open it on Monday.', 'What makes InfoDot different.', 'Can I trust it?', 'You started a business to build something.',
-            'Set up your business', 'Join InfoDot', 'Browse the processes'] as $words) {
+            'Set up your office', 'Join InfoDot', 'Browse the processes'] as $words) {
             $this->assertStringContainsString($words, preg_replace('/\s+/', ' ', strip_tags(str_replace('&#039;', "'", $html))), $words);
         }
         foreach (['>Discover</span>', '>Manage</span>', '>Grow</span>', 'Discover, Manage and Grow'] as $old) {

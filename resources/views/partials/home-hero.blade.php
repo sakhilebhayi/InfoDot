@@ -1,6 +1,6 @@
-{{-- The hero. A visitor is asked how business is going, with what InfoDot gives a business said underneath and an example office beside it
-     (owner, 2026-12-12, the repositioned homepage). The office uses real step names from the library and says it is an example. A signed-in
-     person is greeted instead, beside a photograph. --}}
+{{-- The hero (owner, 2026-12-12, option 3 of the repositioned homepage): the office is the hero. The headline says the business gets an
+     office, and one wide example office asks how business is going, shows what needs you, the journey and the library with its own search.
+     It uses real step names from the library and says it is an example. A signed-in person is greeted instead, beside a photograph. --}}
 @php
     $img = fn (string $name) => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/'.$name);
     $logo = fn (string $key) => \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$key.'.png');
@@ -38,21 +38,22 @@
     <section class="hq ho-hero" data-hq data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
         <div class="ho-hero__inner">
             <div class="ho-hero__copy" data-hero-inner>
-                <h1 id="hero-title" class="ho-hero__title">How's business going? <em class="ho-hero__turn">Really.</em></h1>
-                <p class="ho-hero__lead">Whatever the honest answer is, you don't have to work it out alone. InfoDot gives your business <strong>somewhere to work, something to work towards, and the tools to make progress.</strong></p>
+                <h1 id="hero-title" class="ho-hero__title">Your business gets an office.</h1>
+                <p class="ho-hero__lead">Somewhere to work, something to work towards, and the tools to make progress. <strong>This is what yours could look like.</strong></p>
                 <div class="ho-hero__actions">
                     @auth
                         <a href="{{ route('seek') }}" class="ix-btn ix-btn--primary ho-btn">Ask a question</a>
                         <a href="{{ route('dashboard') }}" class="ix-btn ho-btn ho-btn--line">Go to your Home</a>
                     @else
-                        <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary ho-btn" data-hp-event="hero_cta">Set up your business</a>
-                        <a href="#library" class="ix-btn ho-btn ho-btn--line" data-hp-event="hero_explore">Browse the {{ ($lib['count'] ?? 0) > 0 ? $lib['count'].' ' : '' }}processes</a>
+                        <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary ho-btn" data-hp-event="hero_cta">Set up your office</a>
+                        <a href="#where" class="ix-btn ho-btn ho-btn--line" data-hp-event="hero_explore">See how it works</a>
                     @endauth
                 </div>
             </div>
             @if ($today->isNotEmpty() || $next)
-                <div class="ho-office" aria-label="An example office">
+                <div class="ho-office ho-office--wide" aria-label="An example office">
                     <div class="ho-office__top"><span class="ho-plate">YOUR</span><strong>Your business</strong><span class="ho-office__ex">Example office</span></div>
+                    <p class="ho-office__greet"><strong>Good morning. How's business going? <em>Really.</em></strong>@if ($today->isNotEmpty()) <span>{{ ['One thing needs', 'Two things need', 'Three things need'][$today->count() - 1] }} you today.</span>@endif</p>
                     <div class="ho-office__body">
                         @if ($today->isNotEmpty())
                             <div>
@@ -73,6 +74,18 @@
                                 <p class="ho-office__next"><span class="ho-small">Next for you</span><strong>{{ $next }}</strong></p>
                             @endif
                         </div>
+                        @if (($lib['count'] ?? 0) > 0)
+                            <div class="ho-office__lib">
+                                <p class="ho-office__h">The library</p>
+                                <p class="ho-office__count"><strong>{{ $lib['count'] }}</strong><span class="ho-small">processes in {{ count($lib['areas']) }} areas</span></p>
+                                {{-- Searches the titles listed in the library further down. Without the script it stays hidden. --}}
+                                <div class="ho-find ho-find--office" data-ho-find hidden>
+                                    <label class="ho-find__box"><span class="material-symbols-rounded" aria-hidden="true">search</span><span class="ix-sr">Find a process</span><input type="search" class="ix-input ho-find__input" placeholder="Find a process" autocomplete="off" data-ho-find-input></label>
+                                    <ul class="ho-find__hits" role="list" aria-live="polite" data-ho-find-hits></ul>
+                                </div>
+                                <a class="ho-office__browse" href="#library">Browse the library</a>
+                            </div>
+                        @endif
                     </div>
                 </div>
             @endif

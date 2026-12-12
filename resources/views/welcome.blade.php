@@ -123,7 +123,6 @@
                     <div class="ho-slab" data-reveal>
                         <p class="ho-stencil ho-stencil--gold" aria-hidden="true">{{ $lib['count'] }}</p>
                         <dl>
-                            <div><dt>{{ $lib['count'] }}</dt><dd>Business processes, all published</dd></div>
                             <div><dt>{{ number_format($lib['steps']) }}</dt><dd>Steps, each with a person and a timing</dd></div>
                             <div><dt>{{ count($lib['areas']) }}</dt><dd>Business areas</dd></div>
                             <div><dt>6</dt><dd>Levels from an idea to growth</dd></div>
@@ -257,7 +256,7 @@
                             <img src="{{ $logo($key) }}" alt="" width="84" height="56" loading="lazy" decoding="async">
                             <p class="ho-plat__job"><strong>{{ $name }}</strong>{{ $job }}</p>
                             @if (($lib['platforms'][$key] ?? 0) > 0)
-                                <p class="ho-small ho-plat__n">Named in {{ $lib['platforms'][$key] }}{{ $loop->first ? ' of the '.$lib['count'].' processes' : '' }}</p>
+                                <p class="ho-small ho-plat__n">Named in {{ $lib['platforms'][$key] }} {{ $lib['platforms'][$key] === 1 ? 'process' : 'processes' }}</p>
                             @endif
                         </li>
                     @endforeach
@@ -419,7 +418,7 @@
     {{-- On a phone, the join button stays in reach between the hero and the close (landing.js shows and hides it). --}}
     @guest
         <div class="hs-bar" data-hs-bar hidden>
-            <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">Set up your business</a>
+            <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">Set up your office</a>
             <span><a href="{{ route('login') }}">Sign in</a></span>
         </div>
     @endguest

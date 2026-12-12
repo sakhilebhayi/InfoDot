@@ -22,7 +22,7 @@ class HomepageAddOnMessagesTest extends TestCase
     {
         $html = $this->html();
 
-        $this->assertSame(1, substr_count(strip_tags($html), 'somewhere to work, something to work towards, and the tools to make progress'));
+        $this->assertSame(1, substr_count(strip_tags($html), 'Somewhere to work, something to work towards, and the tools to make progress'));
         $this->assertStringNotContainsString('A better and connected way to build business.', $html);
         $this->assertStringNotContainsString("It's one account", $html);
     }
