@@ -5,6 +5,9 @@ namespace App\View\Components;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
+/**
+ * The layout for pages seen when signed out, with an optional title and side panel.
+ */
 class GuestLayout extends Component
 {
     /**

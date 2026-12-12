@@ -5,6 +5,9 @@ namespace App\View\Components;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
+/**
+ * The layout for signed-in pages, with an optional title.
+ */
 class AppLayout extends Component
 {
     /** A page may name itself in the browser tab (a business page carries the business's name). */
