@@ -74,7 +74,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
 
         $this->actingAs($team->owner->fresh())->get('/platforms/forms')->assertOk()
             ->assertSee('data-state="active"', false)
-            ->assertSee('Switched on, free while pricing is being finalised')
+            ->assertSee('Switched on, nothing is charged')
             ->assertSee('data-platform-action="open"', false);
     }
 

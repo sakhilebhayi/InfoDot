@@ -26,7 +26,7 @@ use LogicException;
  * deletes an entitlement or its history: a platform that is switched off is marked cancelled and can come back.
  *
  * A company can itself switch on only what costs nothing: a platform with an approved free plan, or one with no
- * approved price yet ("free while pricing is being finalised"). A paid entitlement is created in one place only,
+ * approved price yet ("no price set, nothing is charged"). A paid entitlement is created in one place only,
  * applyPaymentEvent(), from a confirmation that Dot.Finance signed and PaymentConfirmations stored. Company actions
  * are authorised through TeamPolicy; complimentary access, administrator trials, suspension and restoration belong
  * to platform administrators. What time ends (trials, dated grants, grace) is ended by runLifecycle().

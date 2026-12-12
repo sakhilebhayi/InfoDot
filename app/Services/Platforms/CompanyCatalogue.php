@@ -35,7 +35,7 @@ class CompanyCatalogue
         'trial' => 'Trial',
         'activation_pending' => 'Activation pending',
         'free_to_activate' => 'Free to switch on',
-        'free_while_pricing_finalised' => 'Free while pricing is being finalised',
+        'free_while_pricing_finalised' => 'No price set, nothing is charged',
         'available_for_purchase' => 'Available for purchase',
         'trial_available' => 'Trial available',
         'payment_required' => 'Payment needed',
@@ -230,7 +230,7 @@ class CompanyCatalogue
         $until = $entitlement->ended_at !== null ? ' until '.$entitlement->ended_at->format('j F Y') : '';
 
         return match ($entitlement->source) {
-            'unpriced_free' => "{$company} switched {$name} on. It is free while its pricing is being finalised.",
+            'unpriced_free' => "{$company} switched {$name} on. No price has been set, so nothing is charged.",
             'free' => "{$company} switched {$name} on. It is free.",
             'complimentary' => "{$name} was given to {$company} at no charge{$until}.",
             'included' => "{$name} is included for {$company}{$until}.",
@@ -252,7 +252,7 @@ class CompanyCatalogue
 
     /**
      * The price to show, from approved plan rows only. Null when there is none: the page then says nothing about
-     * money except that the platform is free while pricing is being finalised.
+     * money except that no price has been set, so nothing is charged.
      */
     public function price(string $key): ?string
     {
