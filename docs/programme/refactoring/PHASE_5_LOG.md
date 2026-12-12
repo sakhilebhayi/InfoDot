@@ -27,3 +27,42 @@ All 25 Medium-risk files in `app/Http/Middleware`. Every request passes through 
 **Checks:** full suite 4,912 passed; PHPStan clean, baseline 58 of 58; Pint clean.
 
 **Medium "Not reviewed" after 5a:** 197 files, down from 222.
+
+## 5b: controllers
+
+All 38 Medium-risk controllers nobody had read. All of them have a description, and most were already well covered. Six were changed. The Connect, sign-in and sign-out controllers were read closely and left whole where the order of checks is the rule.
+
+**New tests** (106, committed before any change and run against the unchanged code):
+- `Attachments/AttachmentStreamPinTest` (11, written in this session): every form of `Range` header (a part, the last bytes, open-ended, an end past the file, unsatisfiable, malformed), the headers on each answer, and which answers carry the sandboxing policy.
+- `Controllers/*PinTest` (95, by an agent from a brief) for the five least-covered controllers: `BusinessCollectionController` (18, was 77%), `BusinessRelationshipController` (17, was 71%), `Onboarding/RecommendationsController` (13, was 71%), `Gigs/GigsController` (36, was 84%), `Gigs/GigModerationController` (11, was 75%). Every refusal, message word for word, and effect on the database.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `AttachmentController` | `stream()` reads the range with `byteRange()` and builds the headers with `headers()` | 17 → 9 | 66 → 37 |
+| `Api/Connect/PersonContextController` | each company entry built by `company()`, the same keys in the same order | 15 → 11 | 70 → 54 |
+| `Admin/Platforms/InfrastructureController` | the delivery counts into `outbox()`, the registry state into `registryState()` | 19 → 14 | 60 → 48 |
+| `BusinessProfileController` | the profile save rules into `profileRules()` | 13 → 13 | 68 → 60 |
+| `Api/Connect/TokenController`, `Api/Connect/ActiveCompanyController` | the "signed in to the calling platform recently" check was written in both; it is now `SsoPlatformSession::signedInRecently()` | unchanged | unchanged |
+
+**No change, with reasons:**
+- `PlatformLaunchController`, `Oidc/EndSessionController`, `Api/Connect/TokenController`'s main method, `ActiveCompanyController`, `ProcessStartController`: each is a list of checks whose order is the security rule, already short per check and fully covered.
+- `CspReportController`: short, and it reads untrusted input defensively on purpose.
+- The other 26: described, readable and covered.
+
+**Found, not fixed:**
+- Four messages people see contain a long dash, against the writing rule: the category limit on the business listing ("Choose up to ... categories — the ones ..."), the verification evidence message, and the reviewer messages on the verification and identity desks.
+- `GigsController`: validation runs before the board and visibility checks in apply, deliver, changes, dispute, reply, rate, report and block, so with the board closed, or on a gig the person cannot see, bad input gets validation errors instead of the promised "not found". That reveals the gig exists. The same order as the review queues found in 4c.
+- `GigsController::block`: for someone who does not manage the gig, the result of the action is thrown away and "Blocked" is always shown. Nothing refuses there today, so it is safe now but fragile.
+- `BusinessRelationshipController::end` does not check the link's status: a pending, declined or already ended link is "ended" again, and who decided it and when are overwritten.
+- `RecommendationsController::activate`: the 403 check can never fire, because the page already requires an owner or administrator (a plain member gets 404 first). The `platform_activated` event is recorded once per person and company, however many platforms are switched on, then or later.
+- Some refusals are a bare error page instead of a message on the page: the collection limits (20 collections, 200 businesses) and "You have switched company since this page was opened".
+- Money is written two ways: "R1 500.00" in the gig moderation limit, "R50" and "R20 000" in the posting messages.
+
+**Checks:**
+- full suite: 5,018 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Not reviewed" after 5b:** 159 files, down from 197.

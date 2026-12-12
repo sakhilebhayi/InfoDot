@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\Connect;
 use App\Http\Controllers\Controller;
 use App\Models\ConnectCallStat;
 use App\Models\ConnectCompanyLink;
-use App\Models\DotPlatform;
 use App\Models\SsoPlatformSession;
 use App\Models\Team;
 use App\Models\User;
@@ -152,7 +151,7 @@ class TokenController extends Controller
             return [null, null, 'company stopped this pair'];
         }
 
-        if ((bool) config('connect.on_behalf_requires_sign_in', true) && ! $this->signedInTo($person, $caller)) {
+        if ((bool) config('connect.on_behalf_requires_sign_in', true) && ! SsoPlatformSession::signedInRecently($person, $caller)) {
             return [null, null, 'person has not signed in to the caller'];
         }
 
@@ -179,21 +178,6 @@ class TokenController extends Controller
         }
 
         return ConnectCompanyLink::isStopped($company, $caller, $receiver) ? [null, 'company stopped this pair'] : [$company, null];
-    }
-
-    /** The person has a sign-in on record for the calling platform, newer than the allowed age. Sign-out everywhere removes it. */
-    private function signedInTo(User $person, string $caller): bool
-    {
-        $platform = DotPlatform::where('slug', $caller)->where('status', 'active')->first();
-
-        if ($platform === null) {
-            return false;
-        }
-
-        return SsoPlatformSession::where('user_id', $person->id)
-            ->where('dot_platform_id', $platform->id)
-            ->where('last_issued_at', '>=', now()->subDays(max(1, (int) config('connect.on_behalf_sign_in_days', 30))))
-            ->exists();
     }
 
     private function refuse(string $caller, string $receiver, string $kind, string $error, string $reason): JsonResponse

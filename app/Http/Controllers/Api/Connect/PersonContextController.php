@@ -61,23 +61,7 @@ class PersonContextController extends Controller
 
         $openable = array_values(array_filter(array_keys(Platforms::visible()), fn (string $key) => $key !== 'infodot'));
 
-        $companies = $person->allTeams()->values()->map(function (Team $team) use ($person, $caller, $access, $openable) {
-            $decision = $access->decideFor($person, $team, $caller);
-
-            return [
-                'uuid' => $team->uuid,
-                'name' => $team->name,
-                'personal' => (bool) $team->personal_team,
-                ...TeamRoles::payload($person->ownsTeam($team) ? TeamRoles::OWNER : ($person->teamRole($team)?->key)),
-                // Whether this person may use the calling platform for this company, and the reason when not.
-                'access' => ['allowed' => $decision->allowed, 'reason' => $decision->allowed ? null : $decision->reason],
-                ...($decision->allowed ? [
-                    'profile' => $this->profile($team),
-                    // The company's platforms this person may open, for the switcher and "open in" menus.
-                    'platforms' => array_values(array_filter($openable, fn (string $key) => $key === $caller || $access->decideFor($person, $team, $key)->allowed)),
-                ] : []),
-            ];
-        });
+        $companies = $person->allTeams()->values()->map(fn (Team $team) => $this->company($person, $team, $caller, $access, $openable));
 
         $active = $person->currentTeam;
 
@@ -97,6 +81,32 @@ class PersonContextController extends Controller
             'active_company_uuid' => $active instanceof Team ? $active->uuid : null,
             'companies' => $companies,
         ]);
+    }
+
+    /**
+     * One of the person's companies as the calling platform sees it: who they are there, whether they may use the
+     * calling platform for it, and only when they may, its profile and the platforms they may open for it.
+     *
+     * @param  list<string>  $openable
+     * @return array<string, mixed>
+     */
+    private function company(User $person, Team $team, string $caller, PlatformAccess $access, array $openable): array
+    {
+        $decision = $access->decideFor($person, $team, $caller);
+
+        return [
+            'uuid' => $team->uuid,
+            'name' => $team->name,
+            'personal' => (bool) $team->personal_team,
+            ...TeamRoles::payload($person->ownsTeam($team) ? TeamRoles::OWNER : ($person->teamRole($team)?->key)),
+            // Whether this person may use the calling platform for this company, and the reason when not.
+            'access' => ['allowed' => $decision->allowed, 'reason' => $decision->allowed ? null : $decision->reason],
+            ...($decision->allowed ? [
+                'profile' => $this->profile($team),
+                // The company's platforms this person may open, for the switcher and "open in" menus.
+                'platforms' => array_values(array_filter($openable, fn (string $key) => $key === $caller || $access->decideFor($person, $team, $key)->allowed)),
+            ] : []),
+        ];
     }
 
     /**
