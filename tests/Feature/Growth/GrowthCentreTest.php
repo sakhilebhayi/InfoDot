@@ -38,6 +38,11 @@ class GrowthCentreTest extends TestCase
         }
 
         $this->actingAs($admin)->get('/admin/growth/channels')->assertSee('Referral')->assertSee('100%');
+
+        $other = User::factory()->create();
+        AcquisitionTouch::create(['user_id' => $other->id, 'channel' => 'social', 'touched_at' => now(), 'created_at' => now()]);
+        $this->actingAs($admin)->get('/admin/growth/channels')->assertSee('Social media')->assertSee('50%');
+        $this->assertContains('social', config('acquisition.channels'));
         $this->actingAs($admin)->get('/admin/growth/funnel')->assertSee('Account created');
     }
 

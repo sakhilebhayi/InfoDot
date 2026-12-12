@@ -91,7 +91,7 @@ class BillingPageTest extends TestCase
         $response = $this->actingAs($this->owner)->get($this->page())->assertOk()
             ->assertSee('data-billing-preparation', false)
             ->assertSee('Paid plans are not available yet.')
-            ->assertSee('None. Northwind is on the free plan.')
+            ->assertSee('None. Northwind has no paid plan.')
             ->assertSee('Payments are recorded in Dot.Finance, which is not connected to this page yet.');
 
         $this->assertStringNotContainsString(route('licences.buy', $this->team->uuid), $response->getContent());
