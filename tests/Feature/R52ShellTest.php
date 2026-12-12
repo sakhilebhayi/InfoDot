@@ -100,7 +100,7 @@ class R52ShellTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('#class="dh-search".*?\sstyle=#s', substr($html, (int) strpos($html, 'class="dh-search"'), 3000), 'the search pill carries no inline style');
 
         // The two dot-ui tags in <head> are external files, and the script carries the page's CSP nonce.
-        $this->assertMatchesRegularExpression('#<script src="[^"]*/dot-ui/js/dot-ui-core\.min\.js" defer nonce="[^"]*"></script>#', $html);
+        $this->assertMatchesRegularExpression('#<script src="[^"]*/dot-ui/js/dot-ui-core\.min\.js\?v=[0-9a-f]{12}" defer nonce="[^"]*"></script>#', $html);
     }
 
     // ---- the header ------------------------------------------------------------------------------------------------
