@@ -553,21 +553,24 @@ class EventOutboxPinTest extends TestCase
 
         $this->assertSame(1, $this->outbox()->flush());
 
-        foreach ([$forms, $unknown] as $id) {
-            $row = $this->row($id);
-            $this->assertSame(1, (int) $row->attempts);
-            $this->assertSame('no trusted address for this platform', $row->last_error);
-            $this->assertNull($row->failed_at);
-            $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addSeconds(3600)));
-        }
+        $row = $this->row($forms);
+        $this->assertSame(1, (int) $row->attempts);
+        $this->assertSame('no trusted address for this platform', $row->last_error);
+        $this->assertNull($row->failed_at);
+        $this->assertTrue($this->nextAttemptOf($forms)->equalTo(now()->addSeconds(3600)));
+
+        // Defect fix: a platform that is not on the list is held untouched rather than tried.
+        $row = $this->row($unknown);
+        $this->assertSame([0, null, null], [(int) $row->attempts, $row->last_error, $row->failed_at]);
         $this->assertCount(1, $this->sentRequests);
         $this->assertNotNull($this->row($files)->sent_at);
     }
 
     public function test_an_untrusted_address_on_the_last_attempt_gives_up(): void
     {
+        config(['ecosystem.platforms.forms.url' => 'https://forms.example.com']);
         $this->answerStatus(200);
-        $id = $this->queueRow(['platform_key' => 'nonsense', 'attempts' => 24]);
+        $id = $this->queueRow(['platform_key' => 'forms', 'attempts' => 24]);
 
         $this->outbox()->flush();
 

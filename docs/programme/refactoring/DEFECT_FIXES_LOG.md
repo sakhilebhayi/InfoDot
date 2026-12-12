@@ -31,3 +31,18 @@ The defects found while reading (Phase 4 and Phase 5 close-out reports, section 
 **New wording:** two refusals on the business links page: "That link has already ended." and "That request was declined, so there is no link to end."
 
 **Checks:** full suite 5,553 passed; PHPStan clean, baseline 58 of 58; Pint clean.
+
+## Batch 3
+
+| Defect | Found in | Fix |
+|---|---|---|
+| The gig board validated input before checking the board is open and the person can see the gig, so validation errors revealed that a hidden gig exists | 5b | The board and visibility check runs first in every action that takes input (apply, deliver, changes, dispute, reply, rate, report, block); a closed board or hidden gig answers "not found" whatever was sent |
+| Queued Connect events still went out after Connect was switched off or a platform was taken off the list | 5h | Held, not dropped: nothing is sent while Connect is off, and a platform not on the list is not sent to. They go if Connect is switched on or the platform listed again; meanwhile they show as "waiting" on the admin Connections page |
+| The participation outbox did not claim a row, so two overlapping runs could send the same event twice | 5h | Each row is claimed for five minutes before it is sent, as the Connect, entitlement and points outboxes already do |
+
+**Tests edited, not just added:**
+- `GigsControllerPinTest`: the two "validation before the board check" pins now expect "not found" (one test added: a visible gig still gets validation errors).
+- `EventOutboxPinTest`: "flush sends even while Connect is switched off" replaced by two holding tests; the untrusted-address pins now use a listed platform, and an unlisted one is held.
+- `ParticipationOutboxPinTest`: the two "no claim" pins now expect the claim; two pins on parked rows expect the claimed next attempt, as Connect's do. One overlap test added.
+
+**Checks:** full suite 5,556 passed; PHPStan clean, baseline 58 of 58; Pint clean.

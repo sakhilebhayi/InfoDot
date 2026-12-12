@@ -83,6 +83,10 @@ class ParticipationOutbox
                 continue;
             }
 
+            if (! $this->claim($row)) {
+                continue; // another run took it first
+            }
+
             try {
                 $this->client->sendEvent(json_decode($row->payload, true));
             } catch (ParticipationRefusedException $e) {
@@ -148,6 +152,16 @@ class ParticipationOutbox
     }
 
     /** True while an earlier event about the same contribution of the same person has neither been delivered nor been parked. */
+    /**
+     * Takes the row for this run: moves its next attempt five minutes on while it is still due, so an overlapping run skips it.
+     * Every outcome then sets the row's next attempt (or marks it sent or failed) for itself.
+     */
+    private function claim(object $row): bool
+    {
+        return DB::table('participation_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
+            ->update(['next_attempt_at' => now()->addMinutes(5)]) > 0;
+    }
+
     private function waitsForEarlierEvent(object $row): bool
     {
         return DB::table('participation_outbox')->where('id', '<', $row->id)

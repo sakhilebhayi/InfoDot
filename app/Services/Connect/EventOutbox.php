@@ -140,6 +140,12 @@ class EventOutbox
     /** Sends what is due. Returns how many were delivered. Stops early when platforms are unreachable. */
     public function flush(int $limit = 50): int
     {
+        // While Connect is off nothing goes out. Queued events are held, not dropped, and go once it is on again.
+        if (! (bool) config('connect.enabled')) {
+            return 0;
+        }
+
+        $listed = array_values(array_filter((array) config('connect.event_platforms', []), 'is_string'));
         $sent = 0;
         $unreachable = 0;
 
@@ -147,6 +153,11 @@ class EventOutbox
             ->orderBy('id')->limit($limit)->get();
 
         foreach ($due as $row) {
+            // A platform taken off the list is not sent to; its events wait in case it is listed again.
+            if (! in_array($row->platform_key, $listed, true)) {
+                continue;
+            }
+
             if ($this->waitsForEarlierEvent($row)) {
                 continue;
             }

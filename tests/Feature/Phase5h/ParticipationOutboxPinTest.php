@@ -254,9 +254,9 @@ class ParticipationOutboxPinTest extends TestCase
         $this->assertSame(1, DB::table('participation_outbox')->whereNull('sent_at')->count());
     }
 
-    // ------------------------------------------------------------------ no claim
+    // ------------------------------------------------------------------ the claim (defect fix: rows were not claimed)
 
-    public function test_there_is_no_claim_the_row_is_unchanged_while_it_is_being_sent(): void
+    public function test_the_row_is_claimed_for_five_minutes_while_it_is_being_sent(): void
     {
         $id = $this->queueRow(['updated_at' => now()->subHour()]);
         $seen = null;
@@ -268,12 +268,12 @@ class ParticipationOutboxPinTest extends TestCase
 
         $this->outbox()->flush();
 
-        $this->assertTrue(Carbon::parse($seen->next_attempt_at)->equalTo(now()));
+        $this->assertTrue(Carbon::parse($seen->next_attempt_at)->equalTo(now()->addMinutes(5)));
         $this->assertTrue(Carbon::parse($seen->updated_at)->equalTo(now()->subHour()));
-        $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()), 'a delivered row keeps its next_attempt_at');
+        $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addMinutes(5)), 'a delivered row keeps the claimed next_attempt_at');
     }
 
-    public function test_a_row_another_flush_delivered_after_it_was_read_is_still_sent_again(): void
+    public function test_a_row_another_flush_delivered_after_it_was_read_is_not_sent_again(): void
     {
         $this->answerStatus(201);
         $id = $this->queueRow();
@@ -286,10 +286,10 @@ class ParticipationOutboxPinTest extends TestCase
             }
         });
 
-        $this->assertSame(1, $this->outbox()->flush());
+        $this->assertSame(0, $this->outbox()->flush());
 
-        $this->assertCount(1, $this->sentRequests);
-        $this->assertTrue(Carbon::parse($this->row($id)->sent_at)->equalTo(now()));
+        $this->assertCount(0, $this->sentRequests);
+        $this->assertTrue(Carbon::parse($this->row($id)->sent_at)->equalTo(now()->subMinute()));
     }
 
     // ------------------------------------------------------------------ what is sent
@@ -423,7 +423,7 @@ class ParticipationOutboxPinTest extends TestCase
         $this->assertSame('gave up: unreachable', $row->last_error);
         $this->assertTrue(Carbon::parse($row->failed_at)->equalTo(now()));
         $this->assertNull($row->sent_at);
-        $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->subMinute()), 'giving up leaves next_attempt_at as it was');
+        $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addMinutes(5)), 'giving up keeps the claimed next_attempt_at');
     }
 
     public function test_a_refused_signature_is_logged_as_an_error_and_retried_no_sooner_than_an_hour(): void
@@ -478,7 +478,7 @@ class ParticipationOutboxPinTest extends TestCase
             $this->assertSame(2, (int) $row->attempts);
             $this->assertTrue(Carbon::parse($row->failed_at)->equalTo(now()));
             $this->assertNull($row->sent_at);
-            $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->subMinute()));
+            $this->assertTrue($this->nextAttemptOf($id)->equalTo(now()->addMinutes(5)), 'a parked row keeps the claimed next_attempt_at');
             $warnings[$reason] = ($warnings[$reason] ?? 0) + 1;
             Log::shouldHaveReceived('warning')->with('participation.event_refused', ['reason' => $reason, 'kind' => 'verified'])->times($warnings[$reason]);
         }
