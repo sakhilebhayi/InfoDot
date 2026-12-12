@@ -8,6 +8,9 @@ use App\Models\User;
 use App\Support\TeamRoles;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
+/**
+ * What each person may do with a company, by their role in it. A personal workspace allows less than a business.
+ */
 class TeamPolicy
 {
     use HandlesAuthorization;
