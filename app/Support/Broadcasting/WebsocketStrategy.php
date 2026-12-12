@@ -4,6 +4,10 @@ namespace App\Support\Broadcasting;
 
 use Illuminate\Contracts\Config\Repository;
 
+/**
+ * Reads the broadcasting settings: which driver is in use, whether it is off or Pusher-compatible, whether the server is
+ * self-hosted, and the settings the browser needs to connect.
+ */
 class WebsocketStrategy
 {
     private string $defaultDriver;

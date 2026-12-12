@@ -242,3 +242,39 @@ Class descriptions on `HomeController`, `Controller`, `TopicSuggestionsControlle
 - Pint: clean.
 
 **Not reviewed after 5g:** 709 files, down from 839.
+
+## 5h: services, support classes and rules
+
+All 143 read: Low-risk and unrated services, support classes and validation rules. One had no description and now has one; four long methods were split.
+
+**New tests** (127, by two agents from a brief, run against the unchanged code and committed on their own):
+- `Phase5h/EventOutboxPinTest` (32) and `Phase5h/ParticipationOutboxPinTest` (27): every answer the Connect event outbox and the participation outbox can get, what is stored, the order rules and the switches.
+- `Phase5h/ProcessInsightsPinTest` (37) and `Phase5h/ProcessRecommendationsPinTest` (31): every branch of the journey's process insights and recommendations, with the wording and each threshold either side of its boundary.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `Connect/EventOutbox` | `flush()` uses `claim()` and `settle()`, as the entitlement and points outboxes do | 14 → 14 | 64 → 51 |
+| `Participation/ParticipationOutbox` | a refused event goes to `refused()`, an unavailable Memory to `unavailable()` | 12 → 11 | 58 → 49 |
+| `Journey/ProcessInsights` | `process()` uses `plannedDays()`, `tally()` and `stepSuggestions()`, in the same order | 26 → 12 | 89 → 45 |
+| `Journey/ProcessRecommendations` | `for()` uses `todo()` and `questions()` | 18 → 16 | 68 → 54 |
+
+Also a class description on `Support/Broadcasting/WebsocketStrategy`.
+
+**No change:** the other 138 are described, readable and covered. `Notifications/NoticeDigests` (64) and `Ux/FrictionReport` (60) are one ordered build each.
+
+**Found, not fixed:**
+- `WebsocketStrategy` is not used by the app, only by its own test.
+- Connect events already queued are still sent after Connect is switched off or a platform is taken off the list.
+- The participation outbox does not claim a row, so two overlapping runs can send an event twice (Dot.Memory removes repeats). It treats a busy Memory (5xx, 429) as unreachable, so three busy answers stop the run, and treats 202 and 204 as malformed. A 403 with an unknown reason is logged as a secret problem.
+- `participation.enabled` must be exactly `true`; a `1` leaves it off.
+- Process insights lower-case only the first letter of a step title ("Step 2, vAT return filed") and put a comma before "was".
+- Process recommendations fill a placeholder for a fact not given with nothing, leaving gaps such as "is in  and sells  to"; titles in the questions are lower-cased whole ("emp201"); a rule with an empty reason hides the item but still takes the process.
+
+**Checks:**
+- full suite: 5,550 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Not reviewed after 5h:** 566 files, down from 709.
