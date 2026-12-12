@@ -82,7 +82,8 @@ class PlatformActionsTest extends PlatformTestCase
         $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:'];
         $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
 
-        $this->assertCount(18, $links);
+        // W1's 18 links, and T3's 10 Docs templates and 9 Sheet blueprints.
+        $this->assertCount(37, $links);
         foreach ($links as $key => $action) {
             $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
             $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
@@ -161,6 +162,48 @@ class PlatformActionsTest extends PlatformTestCase
         $this->assertGreaterThanOrEqual(30, $total);
         // Dot.Finance pages are listed now that a launch for a company opens that company's books there.
         $this->assertSame(['finance.new_customer', 'finance.new_invoice', 'finance.new_quote'], collect($finance)->filter()->unique()->sort()->values()->all());
+    }
+
+    public function test_a_t3_entry_upgrades_the_blank_page_it_names_and_leaves_any_other_choice(): void
+    {
+        $steps = [
+            ['title' => 'List the one-time start-up costs', 'action' => 'sheet.new_spreadsheet'],
+        ];
+        $this->assertSame('sheet.start_up_costs', PlatformActions::applyLibrary('working-out-start-up-costs-and-a-first-budget', $steps)[0]['action']);
+
+        // A moderator picked another page: it stays.
+        $steps[0]['action'] = 'sheet.cash_flow';
+        $this->assertSame('sheet.cash_flow', PlatformActions::applyLibrary('working-out-start-up-costs-and-a-first-budget', $steps)[0]['action']);
+
+        // A moderator reworded the step: nothing changes.
+        $reworded = [['title' => 'List what it costs to open', 'action' => 'sheet.new_spreadsheet']];
+        $this->assertSame('sheet.new_spreadsheet', PlatformActions::applyLibrary('working-out-start-up-costs-and-a-first-budget', $reworded)[0]['action']);
+
+        // An entry without a fourth element never replaces a page already there.
+        $chosen = [1 => ['title' => 'Write the job description', 'action' => 'docs.new_document']];
+        $this->assertSame('docs.new_document', PlatformActions::applyLibrary('writing-a-job-description-and-advert', $chosen)[1]['action']);
+    }
+
+    public function test_the_actions_file_names_each_process_once(): void
+    {
+        // A second entry for the same process would silently replace the first when PHP builds the array.
+        preg_match_all("/^    '([a-z0-9-]+)' => /m", (string) file_get_contents(database_path('processes/journey_actions.php')), $matches);
+
+        $this->assertSame([], array_values(array_unique(array_diff_assoc($matches[1], array_unique($matches[1])))));
+    }
+
+    public function test_the_t3_migration_moves_steps_from_the_blank_page_to_the_template(): void
+    {
+        $template = ProcessTemplate::where('slug', 'keeping-the-business-running-through-a-power-cut-or-outage')->firstOrFail();
+        $steps = $template->steps;
+        $steps[7]['action'] = 'docs.new_document';
+        DB::table('process_templates')->where('id', $template->id)->update(['steps' => json_encode($steps)]);
+
+        $migration = require database_path('migrations/2026_12_19_100000_link_library_steps_to_the_new_templates.php');
+        $migration->up();
+        $migration->up();
+
+        $this->assertSame('docs.business_continuity_plan', $template->fresh()->steps[7]['action']);
     }
 
     /** @return array<string, mixed> the template as the editor posts it */
