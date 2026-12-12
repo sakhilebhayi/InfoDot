@@ -89,21 +89,46 @@ class Acquisition
     /** @return array{r: ?string, u: array<string, string>, h: ?string, p: ?string, at: int}|null a kept arrival, every field checked again */
     private function checked(mixed $data): ?array
     {
-        if (! is_array($data) || ! is_int($data['at'] ?? null) || $data['at'] > time() + 60 || $data['at'] < time() - config('acquisition.days') * 86400) {
+        if (! is_array($data) || ! $this->isRecent($data['at'] ?? null)) {
             return null;
         }
 
+        return [
+            'r' => $this->referralCode($data['r'] ?? null),
+            'u' => $this->keptTags($data['u'] ?? []),
+            'h' => $this->keptHost($data['h'] ?? null),
+            'p' => $this->keptPath($data['p'] ?? null),
+            'at' => $data['at'],
+        ];
+    }
+
+    /** A whole-second time no more than a minute ahead and no older than the cookie's life. */
+    private function isRecent(mixed $at): bool
+    {
+        return is_int($at) && $at <= time() + 60 && $at >= time() - config('acquisition.days') * 86400;
+    }
+
+    /** @return array<string, string> the campaign tags we keep, each cleaned, in the order the cookie holds them */
+    private function keptTags(mixed $tags): array
+    {
         $utm = [];
-        foreach ((array) ($data['u'] ?? []) as $key => $value) {
+        foreach ((array) $tags as $key => $value) {
             if (in_array($key, config('acquisition.utm_fields'), true) && ($clean = $this->tag($value)) !== null) {
                 $utm[$key] = $clean;
             }
         }
 
-        $host = is_string($data['h'] ?? null) && preg_match('/^[a-z0-9.-]{3,120}$/', $data['h']) ? $data['h'] : null;
-        $path = is_string($data['p'] ?? null) && strlen($data['p']) <= 190 && str_starts_with($data['p'], '/') ? $data['p'] : null;
+        return $utm;
+    }
 
-        return ['r' => $this->referralCode($data['r'] ?? null), 'u' => $utm, 'h' => $host, 'p' => $path, 'at' => $data['at']];
+    private function keptHost(mixed $host): ?string
+    {
+        return is_string($host) && preg_match('/^[a-z0-9.-]{3,120}$/', $host) ? $host : null;
+    }
+
+    private function keptPath(mixed $path): ?string
+    {
+        return is_string($path) && strlen($path) <= 190 && str_starts_with($path, '/') ? $path : null;
     }
 
     /** The channel of an account: the platform that started the sign-in, a referral, a named medium, a tagged link, a search or social referral, else direct. */

@@ -198,3 +198,47 @@ Five Medium-risk files in `app/Support`. They were read in this session, without
 - Pint: clean.
 
 **Medium "Improvement identified" after 4f:** 56 files, down from 61.
+
+## 4g: single services
+
+Eight Medium-risk services. Pinning tests for four of them (`SafeFetcher`, `DemoRemover`, `Journey`, `WebsiteExtractor`) were written by separate agents from a brief; the other four were written in this session. All went in first, in their own commit, and were run against the unchanged code before any change was made.
+
+**New tests** (195 with their data sets):
+- `Web/SafeFetcherPinTest` (140): every refusal word for word and the order they are checked in, every private or reserved range, host names refused before any look-up, redirects vetted again at each hop, the redirect, time and size limits. No request leaves the test.
+- `Onboarding/WebsiteExtractorPinTest` (20): each signal with its confidence and source, and which candidate wins a tie.
+- `Journey/JourneyPinTest` (13): the state of every stage, the counts and the next step, across the cases that change them.
+- `Participation/ParticipationContextPinTest` (7): rows at each edge of the documented shape; answers in another shape refused as malformed.
+- `Demo/DemoRemoverPinTest` (7): what removal plans and deletes, what it reports as added by real accounts, and what it keeps.
+- `Growth/AcquisitionCookiePinTest` (5): the age window to the second and each field at its limit.
+- `Knowledge/CandidateFeedPinTest` (3): every field of an answer and a solution item.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `Onboarding/WebsiteExtractor` | the address into `location()`; `signals()` into `metaSignals()` and `linkSignals()`, read in the same order | 29 → 18 | 56 → 38 |
+| `Participation/ParticipationClient` | the topic rows into `topics()` | 25 → 14 | 33 (unchanged, `sendEvent`) |
+| `Library/CandidateFeed` | the answer and solution facts into `answerFacts()` and `solutionFacts()` | 25 → 18 | 34 (unchanged) |
+| `Journey/Journey` | `facts()` and each stage's `state()`; `for()` only counts | 22 → 14 (`stageUrl`, a table of addresses) | 62 → 39 |
+| `Growth/Acquisition` | `fromCookie()` checks through `isRecent()`, `keptTags()`, `keptHost()`, `keptPath()` | 21 → 12 | 26 → 25 |
+| `Demo/DemoRemover` | reading the register into `registered()`; the last register row still sets a table's polymorphic names | 21 → 17 | 70 → 49 |
+
+**No change:**
+- `Web/SafeFetcher`: `vet()` is the guard against private and internal addresses. Its refusals read top to bottom in the order they are checked, and splitting it would hide that order. Its coverage is raised by the new tests.
+- `Connect/Registry`: `all()` is the registry other platforms read, one field a line with its reason. Its score is the fallbacks, and splitting it would scatter the contract.
+
+**Found, not fixed:**
+- Demo removal clears `password_reset_tokens`, a table this application does not have (it uses `password_resets`), so a demo user's reset tokens are left behind.
+- Demo removal: when one record is registered under two spellings, only the last spelling is used to find polymorphic rows, so rows stored under the other are left behind. A record registered by its morph alias is ignored. A real person's mention on demo content is deleted without being reported, because mentions name their author in `mentioner_id`, not `user_id`.
+- `SafeFetcher` refuses real domain names made only of the letters a to f, digits and dots (`cafe.de`, `bad.de`) as "not a web address", because they look like a number written in hexadecimal.
+- `SafeFetcher` reports every client failure, including a refused connection or a certificate error, as "The site did not answer in time."
+- `SafeFetcher` does not tie the port to the scheme: `https://host:80/` and `http://host:443/` are accepted. Both still go only to 80 or 443 on a checked public address.
+- The existing `SafeFetcherTest` does not block requests that are not faked, so a fake pattern that does not match would send a real request. The new pin test does block them.
+- `WebsiteExtractor`: a phone number can keep a trailing space (`'+27 (31) 555-0100 '`); a postal code given as a number is dropped; address parts are not trimmed one by one, so a location can read `1 Main Road , Durban`; a value of exactly `0` is skipped.
+
+**Checks:**
+- full suite: 4,785 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4g:** 48 files, down from 56.
