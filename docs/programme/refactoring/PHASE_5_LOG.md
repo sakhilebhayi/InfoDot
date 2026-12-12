@@ -200,4 +200,4 @@ Also a class description on `Livewire/Associates`.
 - PHPStan: clean, baseline 58 of 58;
 - Pint: clean.
 
-**Medium "Not reviewed" after 5f:** 0, down from 58. All 314 Medium-risk files have been read.
+**Medium "Not reviewed" after 5f:** 0, down from 58. All 322 Medium-risk files have been read; one, `TrustHosts`, stays "Improvement identified" because it is not approved to change.
