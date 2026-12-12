@@ -24,6 +24,7 @@ use App\Livewire\Teams\DeleteTeamForm;
 use App\Livewire\Teams\TeamMemberManager;
 use App\Livewire\Teams\TransferOwnershipForm;
 use App\Models\BusinessAppeal;
+use App\Models\BusinessProcess;
 use App\Models\BusinessReport;
 use App\Models\BusinessVerification;
 use App\Models\EnquiryMessage;
@@ -31,9 +32,11 @@ use App\Models\File;
 use App\Models\Folder;
 use App\Models\Questions;
 use App\Models\Solutions;
+use App\Models\Steps;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Accounts\SignInDevices;
+use App\Services\Brains\BrainsKnowledge;
 use App\Services\Commercial\BillingTestRecipients;
 use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
@@ -72,6 +75,7 @@ use Laravel\Cashier\Cashier;
 use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
 use Laravel\Fortify\Events\TwoFactorAuthenticationEnabled;
+use Laravel\Jetstream\Events\TeamDeleted;
 use Laravel\Jetstream\Events\TeamMemberAdded;
 use Laravel\Jetstream\Events\TeamMemberRemoved;
 use Laravel\Jetstream\Events\TeamMemberUpdated;
@@ -215,6 +219,24 @@ class AppServiceProvider extends ServiceProvider
         });
         // R-49: nothing is ever mailed to an address on a reserved domain (the demonstration accounts' addresses are).
         Event::listen(MessageSending::class, SkipMailToReservedDomains::class);
+        // Dot.Brains: a pilot company's adopted procedures and verified solutions reach its knowledge store; nothing while Brains is off.
+        BusinessProcess::saved(function (BusinessProcess $p): void {
+            if ($p->wasChanged(['status', 'current_version_id']) || $p->wasRecentlyCreated) {
+                app(BrainsKnowledge::class)->process($p);
+            }
+        });
+        BusinessProcess::deleted(fn (BusinessProcess $p) => app(BrainsKnowledge::class)->process($p->setAttribute('status', BusinessProcess::RETIRED)));
+        Solutions::saved(function (Solutions $s): void {
+            if ($s->team_id !== null && ($s->wasRecentlyCreated || $s->wasChanged(['verified_at', 'solution_title', 'solution_description', 'steps', 'team_id']))) {
+                app(BrainsKnowledge::class)->solution($s);
+            }
+        });
+        Solutions::deleted(fn (Solutions $s) => app(BrainsKnowledge::class)->solution($s));
+        // A step edited on its own still changes what the solution says.
+        Steps::saved(fn (Steps $step) => app(BrainsKnowledge::class)->solutionStep($step));
+        Steps::deleted(fn (Steps $step) => app(BrainsKnowledge::class)->solutionStep($step));
+        Event::listen(TeamDeleted::class, fn (TeamDeleted $e) => app(BrainsKnowledge::class)->erase($e->team));
+
         Event::subscribe(RecordAuthEvents::class);
     }
 
@@ -396,6 +418,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute((int) config('connect.token_per_minute', 600)), 'connect-token:',
             Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20)), 'connect-token-unproven:',
         ));
+        // Dot.Brains' context read: one per question (the answer is cached for 60 seconds), proved by a Connect token, not a secret.
+        RateLimiter::for('brain-context', fn (Request $request) => Limit::perMinute((int) config('connect.brain_context_per_minute', 120))->by('brain-context:'.$request->ip()));
         // Their own buckets, so a burst of payment or room callbacks cannot lock out sign-in redeems, or the reverse. Verification of the
         // signature happens after the limiter, so the allowance is generous: a 200-person room start sends 200 joins in a minute.
         RateLimiter::for('finance-callbacks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
