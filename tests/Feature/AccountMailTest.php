@@ -198,7 +198,7 @@ class AccountMailTest extends TestCase
         $text = (string) app(Markdown::class)->renderText('emails.security-notice', $mail->content()->with);
 
         $this->assertStringContainsString(route('password.request'), $text);
-        $this->assertStringContainsString(route('notices.preferences'), $text);
+        $this->assertStringNotContainsString(route('notices.preferences'), $text, 'it cannot be switched off');
     }
 
     public function test_the_scheduler_runs_a_queue_worker_with_a_real_queue_or_while_work_is_left_behind(): void

@@ -145,3 +145,22 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 - A step due today gets no reminder (5f). Dot.Notify's "due soon" email says "due tomorrow", so sending it on the day would be wrong. This needs a "due today" wording in Dot.Notify first. The step still gets the overdue reminder the day after.
 - Three busy answers from Dot.Memory stop the run (5h). This is intended: when Memory is under load the run backs off and tries again later. Nothing is lost.
 - When both support emails fail, only one reason is kept (5f). The desk shows that the enquiry needs sending again either way, and each failure is logged on its own.
+
+## Batch 6: wording people see (owner request, 2026-12-12)
+
+| Defect | Found in | Fix |
+|---|---|---|
+| Process insights lowered the first letter of a step title even in an abbreviation: "Step 2, vAT return filed" | 5h | A new `SentenceStart::lower` lowers only the first letter, and leaves an abbreviation (VAT, EMP201) as it is |
+| Recommendation questions lowered whole titles: "monthly payroll and emp201" | 5h | The same helper: "monthly payroll and EMP201" |
+| The recovery-codes security notice ended "...and the old ones stopped working on 12 December 2026." | 5e | "New two-factor recovery codes were made for your account on 12 December 2026. The old codes no longer work." |
+| "Manage your notifications" sat under the security notice and the account-closed email, which cannot be switched off (the notice itself says so) | 5e | Those two emails leave the link out; every other email keeps it |
+| The contact form gave one message for "too quick" and "too many links" | 5g | Two messages, each saying what to change |
+| The contact form's length and format limits used Laravel's wording | 5g | Plain messages for each limit (name, email, business name, account email, subject) |
+| `ops:check` ran three long check names into their counts (`paid_entitlement_without_confirmation0`) | 5f | The column is as wide as the longest name |
+| The licence banner and licence reminders wrote dates in UTC, so a grace ending late in the evening showed the day before | 5c | South African time. The conversion is made on a copy, so each reminder's once-only reference keeps the stored day and nothing is sent twice |
+
+**Checked and not a defect:** "process recommendations fill a placeholder for a fact not given with nothing" (5h). None of the 36 shipped rules names a fact it does not require, so no sentence can have a gap. A guard test now fails if a future rule does.
+
+**Left, with a reason:** the comma before "was" in "Step 2, VAT return filed, was late" (5h). The commas set the step's title apart and read correctly once the title keeps its capitals.
+
+**Tests edited, not just added:** `ProcessInsightsPinTest` (one), `ProcessRecommendationsPinTest` (the expected title words), `AccountMailsPinTest` (the body now ends at the footer; two pins of the old recovery-codes wording), `AccountMailTest` (two: the security notice no longer carries the manage link), `ContactStorePinTest` (the one combined message became two), `LicenceBannerPinTest` (one: UTC day became South African day), `OpsCheckPinTest` (two: the column width). The two recovery-codes pins and the plain-text footer pin were updated after the change, as they recorded the old wording word for word. Added: a rule guard in `ProcessRecommendationsPinTest`, two in `AccountMailsPinTest`, one each in `ContactStorePinTest`, `OperationsTest` and `LicenceRemindersPinTest`.

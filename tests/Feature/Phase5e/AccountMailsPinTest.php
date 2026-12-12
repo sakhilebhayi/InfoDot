@@ -155,7 +155,7 @@ class AccountMailsPinTest extends TestCase
             SecurityNotice::SUSPENDED => ['Your account was suspended by InfoDot', 'Chrome on Windows', false],
             SecurityNotice::RESTORED => ['Your account was opened again by InfoDot', 'Chrome on Windows', false],
             SecurityNotice::PASSWORD_CHANGE_REFUSED => ['Someone signed in as you tried to change your password but did not know the current one', '', true],
-            SecurityNotice::RECOVERY_CODES => ['New two-factor recovery codes were made for your account, and the old ones stopped working', '', false],
+            SecurityNotice::RECOVERY_CODES => ['New two-factor recovery codes were made for your account', '', false],
             SecurityNotice::OTHER_BROWSERS => ['Your account was signed out of every other browser', '', false],
         ];
 
@@ -205,7 +205,7 @@ class AccountMailsPinTest extends TestCase
 
         $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned on for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_ON, $person, 'AT'))->render()));
         $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned off for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_OFF, $person, 'AT'))->render()));
-        $this->assertSame('Hello Zodwa Dlamini, New two-factor recovery codes were made for your account, and the old ones stopped working'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::RECOVERY_CODES, $person, 'AT'))->render()));
+        $this->assertSame('Hello Zodwa Dlamini, New two-factor recovery codes were made for your account'.str_replace('on AT.', 'on AT. The old codes no longer work.', $tail), $this->bodyOf((new SecurityNotice(SecurityNotice::RECOVERY_CODES, $person, 'AT'))->render()));
 
         $unconfirmed = $this->person(['email_verified_at' => null]);
         $this->assertSame('Hello, Two-factor sign-in was turned on for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_ON, $unconfirmed, 'AT'))->render()));

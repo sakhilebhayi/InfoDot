@@ -103,7 +103,7 @@ class SecurityNotice extends Mailable implements ShouldQueue
                 self::SUSPENDED => 'Your account was suspended by InfoDot',
                 self::RESTORED => 'Your account was opened again by InfoDot',
                 self::PASSWORD_CHANGE_REFUSED => 'Someone signed in as you tried to change your password but did not know the current one',
-                self::RECOVERY_CODES => 'New two-factor recovery codes were made for your account, and the old ones stopped working',
+                self::RECOVERY_CODES => 'New two-factor recovery codes were made for your account',
                 self::OTHER_BROWSERS => 'Your account was signed out of every other browser',
                 self::TWO_FACTOR_OFF => 'Two-factor sign-in was turned off for your account',
                 default => throw new \UnexpectedValueException("Unknown security notice kind [{$this->kind}]."),

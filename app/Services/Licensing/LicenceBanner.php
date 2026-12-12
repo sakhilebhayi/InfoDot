@@ -34,7 +34,8 @@ class LicenceBanner
     /** @return array{text: string, tone: string}|null */
     private function compute(Team $team, User $user): ?array
     {
-        $day = fn ($d) => $d->timezone(config('app.timezone'))->format('j F Y');
+        // In South African time, on a copy: the stored date is left as it is.
+        $day = fn ($d) => $d->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
         $tail = $user->ownsTeam($team) ? '' : ' Tell the owner.';
 
         // One query for the common case (nothing to say): the company's licence row plus, as a sub-select, whether any batch is in a grace.

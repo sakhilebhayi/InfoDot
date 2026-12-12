@@ -50,7 +50,7 @@ class LicenceReminders
                 return;
             }
 
-            $on = $b->period_end->timezone(config('app.timezone'))->format('j F Y');
+            $on = $b->period_end->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $amount = $b->quantity_next ? null : SeatLedger::formatMoney($b->total_minor, $b->currency);
             $sent += $this->notify($team, 'renewal', "batch{$b->id}:{$b->period_end->format('Ymd')}:{$bucket}", 'Your licences renew soon', [
                 "{$b->quantity} ".($b->quantity === 1 ? 'licence renews' : 'licences renew')." on {$on}".($amount ? " ({$amount} excluding VAT)." : '.'),
@@ -72,7 +72,7 @@ class LicenceReminders
                 return;
             }
 
-            $until = $b->grace_until->timezone(config('app.timezone'))->format('j F Y');
+            $until = $b->grace_until->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $refunded = $b->status === LicenceBatch::REFUNDED;
             $sent += $this->notify($team, 'payment', "batch{$b->id}:{$b->grace_until->format('Ymd')}:{$bucket}", $refunded ? 'A licence purchase was refunded' : 'A licence payment failed', [
                 ($refunded ? 'A payment for ' : 'The payment for ')."{$b->quantity} ".($b->quantity === 1 ? 'licence' : 'licences').($refunded ? ' was refunded.' : ' did not go through.'),
@@ -104,7 +104,7 @@ class LicenceReminders
                 return;
             }
 
-            $until = $l->grace_until->timezone(config('app.timezone'))->format('j F Y');
+            $until = $l->grace_until->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $sent += $this->notify($team, 'shortfall', "grace{$l->grace_until->format('Ymd')}:{$bucket}", 'You have more people than licences', [
                 "{$team->name} has {$over} more ".($over === 1 ? 'person' : 'people').' than licences.',
                 "On {$until}, ".implode(', ', $names).' will lose access to the company on InfoDot and its platforms unless you buy licences or take one back from someone yourself. Their accounts and content stay.',
@@ -134,7 +134,7 @@ class LicenceReminders
                 return;
             }
 
-            $until = $l->grandfathered_until->timezone(config('app.timezone'))->format('j F Y');
+            $until = $l->grandfathered_until->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $extras = max(0, $this->ledger->summary($team)['people'] - 1);
             $month = $this->pricing->costOf($extras, 'month');
             $year = $this->pricing->costOf($extras, 'year');

@@ -17,12 +17,16 @@ class OpsCheckCommand extends Command
         $found = $ops->run();
         $ops->alert($found);
 
+        $warnings = $ops->warnings();
+        // Wide enough for the longest name, so a count never runs into it.
+        $width = max(array_map('strlen', array_keys($found + $warnings + ['' => 0]))) + 2;
+
         foreach ($found as $kind => $count) {
-            $this->line(($count > 0 ? 'PROBLEM ' : 'ok      ').str_pad($kind, 34).$count);
+            $this->line(($count > 0 ? 'PROBLEM ' : 'ok      ').str_pad($kind, $width).$count);
         }
 
-        foreach ($ops->warnings() as $kind => $count) {
-            $this->line(($count > 0 ? 'warn    ' : 'ok      ').str_pad($kind, 34).$count);
+        foreach ($warnings as $kind => $count) {
+            $this->line(($count > 0 ? 'warn    ' : 'ok      ').str_pad($kind, $width).$count);
         }
 
         return array_sum($found) > 0 ? self::FAILURE : self::SUCCESS;

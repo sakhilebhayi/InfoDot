@@ -1,7 +1,7 @@
-@component('mail::message')
+@component('mail::message', ['canSwitchOff' => false])
 Hello{{ $name !== '' ? ' '.$name : '' }},
 
-{{ $what }} on {{ $at }}.
+{{ $what }} on {{ $at }}.@if ($kind === 'recovery_codes') The old codes no longer work.@endif
 
 @if ($kind === 'suspended')
 While it is suspended you cannot sign in to InfoDot or the Dot platforms.

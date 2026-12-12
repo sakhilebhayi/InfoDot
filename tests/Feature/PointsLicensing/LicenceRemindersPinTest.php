@@ -544,12 +544,12 @@ class LicenceRemindersPinTest extends TestCase
     public function test_reminder_dates_are_in_south_african_time_and_the_reference_keeps_the_stored_day(): void
     {
         $team = $this->company();
-        $batch = $this->batch($team, LicenceBatch::GRACE, 2, ['grace_until' => $this->at('2026-12-26 23:30:00')]);
+        $batch = $this->batch($team, LicenceBatch::GRACE, 2, ['grace_until' => $this->at('2026-12-25 23:30:00')]);
 
         $this->remind();
 
-        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => str_contains(implode(' ', $m->lines), 'keep working until 27 December 2026.'));
-        $this->assertSame("batch{$batch->id}:20261226:14", LicenceNoticeSent::sole()->ref);
-        $this->assertSame('2026-12-26 23:30:00', $batch->fresh()->grace_until->format('Y-m-d H:i:s'));
+        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => str_contains(implode(' ', $m->lines), 'keep working until 26 December 2026.'));
+        $this->assertSame("batch{$batch->id}:20261225:14", LicenceNoticeSent::sole()->ref);
+        $this->assertSame('2026-12-25 23:30:00', $batch->fresh()->grace_until->format('Y-m-d H:i:s'));
     }
 }

@@ -422,19 +422,20 @@ class OpsCheckPinTest extends TestCase
         $this->assertSame(4321, $ops->minutesSinceHeartbeat(), 'never expires');
     }
 
-    public function test_the_command_prints_problem_ok_and_warn_lines_and_long_kinds_run_into_their_count(): void
+    public function test_the_command_prints_problem_ok_and_warn_lines_with_every_kind_apart_from_its_count(): void
     {
         Log::spy();
         Exceptions::fake();
         DB::table('reward_outbox')->insert(['event_id' => 'e1', 'type' => 't', 'payload' => '{}', 'failed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+        $w = strlen('licence_batch_active_without_activation_record') + 2; // the longest kind, plus two spaces
 
         $this->artisan('ops:check')
-            ->expectsOutput('PROBLEM '.str_pad('outbox_points_parked', 34).'1')
-            ->expectsOutput('ok      '.str_pad('outbox_points_backlog', 34).'0')
-            ->expectsOutput('ok      paid_entitlement_without_confirmation0')
-            ->expectsOutput('ok      licence_batch_active_without_activation_record0')
-            ->expectsOutput('ok      plan_on_sale_without_approval_record0')
-            ->expectsOutput('ok      '.str_pad('errors_logged_24h', 34).'0')
+            ->expectsOutput('PROBLEM '.str_pad('outbox_points_parked', $w).'1')
+            ->expectsOutput('ok      '.str_pad('outbox_points_backlog', $w).'0')
+            ->expectsOutput('ok      '.str_pad('paid_entitlement_without_confirmation', $w).'0')
+            ->expectsOutput('ok      '.str_pad('licence_batch_active_without_activation_record', $w).'0')
+            ->expectsOutput('ok      '.str_pad('plan_on_sale_without_approval_record', $w).'0')
+            ->expectsOutput('ok      '.str_pad('errors_logged_24h', $w).'0')
             ->assertExitCode(1);
     }
 
@@ -442,10 +443,11 @@ class OpsCheckPinTest extends TestCase
     {
         Log::spy();
         File::append($this->publicDir.'/logs/laravel-2026-12-12.log', "[2026-12-12 09:00:00] testing.ERROR: one\n");
+        $w = strlen('licence_batch_active_without_activation_record') + 2;
 
         $this->artisan('ops:check')
-            ->expectsOutput('ok      '.str_pad('outbox_points_parked', 34).'0')
-            ->expectsOutput('warn    '.str_pad('errors_logged_24h', 34).'1')
+            ->expectsOutput('ok      '.str_pad('outbox_points_parked', $w).'0')
+            ->expectsOutput('warn    '.str_pad('errors_logged_24h', $w).'1')
             ->assertExitCode(0);
     }
 }
