@@ -66,6 +66,18 @@ return [
             'sheet' => ['summary.read'],
             'finance' => ['summary.read'],
         ],
+        // Dot.Brains, only for a company in its pilot and only while the person is asking it (see `companions`): it reads
+        // the business context here and the platforms' totals, and makes a task once the person approves one.
+        'brain' => [
+            'infodot' => ['context.read'],
+            'tasks' => ['summary.read', 'work.create'],
+            'projects' => ['summary.read'],
+            'forms' => ['summary.read'],
+            'sheet' => ['summary.read'],
+            'docs' => ['summary.read'],
+            'hr' => ['summary.read'],
+            'finance' => ['summary.read'],
+        ],
         // Knowledge to execution, Phase 3: InfoDot hands a process step to the platform that does that kind of work, for the person
         // who started the run, and asks later where it stands.
         'infodot' => [
@@ -88,6 +100,25 @@ return [
             'forms' => ['records.read', 'starts.manage', 'work.create', 'work.read'],
             // A step done in Dot.Projects becomes a project, from the step or a starter template; closing it there ticks the step.
             'projects' => ['work.create', 'work.read'],
+            // Dot.Brains: the person asks it a question about their business and decides on what it prepares (minted by InfoDot
+            // itself for the person's browser, App\Services\Brains\Brains::askToken), and InfoDot keeps its knowledge of the
+            // business's adopted procedures and verified solutions up to date (App\Services\Brains\BrainsKnowledge).
+            'brain' => ['brain.ask', 'brain.actions', 'brain.knowledge'],
+        ],
+    ],
+
+    /*
+    | Companion services: Connect callers that are not platforms a business opens. They have no sign-in, are not in the
+    | catalogue and never act for a person on their own. Dot.Brains (its own server) asks for a token for a person only
+    | by showing the token InfoDot gave it for that person minutes earlier (`subject_token` in the exchange), and only
+    | for a company in its pilot. Off until BRAINS_ENABLED=true and BRAINS_URL are set.
+    */
+    'companions' => [
+        'brain' => [
+            'name' => 'Dot.Brains',
+            'enabled' => (bool) env('BRAINS_ENABLED', false),
+            'url' => (string) env('BRAINS_URL', ''),
+            'pilot_companies' => array_values(array_filter(array_map('trim', explode(',', (string) env('BRAINS_PILOT_COMPANIES', ''))))),
         ],
     ],
 
@@ -116,6 +147,10 @@ return [
         'work.create' => 'makes the record for a process step, for the person who started the run',
         'work.read' => 'reads whether that work is finished',
         'starts.manage' => 'starts a business process each time a chosen form is filled in, never reading the answers',
+        'context.read' => 'reads the business profile, goals and processes, for the person who asks',
+        'brain.ask' => 'answers a question about the business for the person who asks',
+        'brain.actions' => 'shows what it prepared, and acts only on what the person approves',
+        'brain.knowledge' => 'keeps the procedures the business adopted and the solutions it verified, and forgets them when withdrawn',
     ],
 
     /*
