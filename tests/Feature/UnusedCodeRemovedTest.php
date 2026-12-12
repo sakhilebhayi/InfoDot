@@ -36,4 +36,14 @@ class UnusedCodeRemovedTest extends TestCase
 
         $this->assertFileDoesNotExist(resource_path('views/vendor/jetstream/components/welcome.blade.php'));
     }
+
+    /**
+     * TrustHosts was written but never switched on. Host-header poisoning is handled by CanonicalUrl instead (pinned in
+     * SecurityFixesTest): on the live site a foreign Host gets every link fixed to APP_URL, without refusing the request.
+     */
+    public function test_trust_hosts_is_gone_because_canonical_url_covers_the_host_header(): void
+    {
+        $this->assertFalse(class_exists('App\Http\Middleware\TrustHosts'));
+        $this->assertStringNotContainsString('TrustHosts', (string) file_get_contents(app_path('Http/Kernel.php')));
+    }
 }
