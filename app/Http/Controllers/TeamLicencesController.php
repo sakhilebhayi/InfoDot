@@ -171,7 +171,7 @@ class TeamLicencesController extends Controller
         return ['person' => $p, 'title' => "Take the licence from {$p->name}?", 'done' => "{$p->name} no longer holds a licence.", 'button' => 'Take the licence back', 'danger' => true, 'terms' => [
             "{$p->name} loses access to {$team->name} on InfoDot and on every platform it has switched on, straight away.",
             "Their account, their content and their place in {$team->name} stay as they are. Nothing is deleted.",
-            'The licence becomes free. You can give it to someone else, or back to them, at any time.',
+            'The licence becomes available. You can give it to someone else, or back to them, at any time.',
         ]];
     }
 
@@ -184,8 +184,8 @@ class TeamLicencesController extends Controller
         return ['person' => $p, 'title' => "Give {$p->name} a licence?", 'done' => "{$p->name} holds a licence again.", 'button' => 'Give the licence', 'danger' => false, 'terms' => [
             "{$p->name} can use {$team->name} on InfoDot and on every platform it has switched on, straight away.",
             $summary['available'] > 0 || $this->assignments->licensedCount($team) < $summary['capacity']
-                ? 'This uses one of the licences you have free. Nothing is charged.'
-                : 'There is no free licence right now, so this will be refused. Buy another, or take one back from someone first.',
+                ? 'This uses one of the licences you have available. Nothing is charged.'
+                : 'There is no licence available right now, so this will be refused. Buy another, or take one back from someone first.',
         ]];
     }
 

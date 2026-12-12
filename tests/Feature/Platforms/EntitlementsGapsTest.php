@@ -116,7 +116,7 @@ class EntitlementsGapsTest extends AdminCentreTestCase
         $admin = $this->administrator();
         $personal = Team::findOrFail($this->team->owner->allTeams()->firstWhere('personal_team', true)->id);
 
-        $this->assertSame('A personal workspace has the free core only. Create a company to switch on more platforms.',
+        $this->assertSame('A personal workspace has the core platforms only. Create a company to switch on more platforms.',
             $this->refusal(fn () => $this->entitlements()->grantComplimentary($personal, 'hr', $admin)));
         $this->assertSame('This platform is not available to switch on.',
             $this->refusal(fn () => $this->entitlements()->grantComplimentary($this->team, 'no-such-platform', $admin)));

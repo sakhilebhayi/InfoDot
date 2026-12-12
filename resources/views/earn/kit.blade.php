@@ -19,7 +19,7 @@
                     <li>Enquiries switched on, so customers can message you from your page.</li>
                     @foreach ($platformSteps as [$platform, $title, $body])<li>A step to {{ strtolower($title) }} in {{ config('ecosystem.platforms.'.$platform.'.name') }}, opened with your InfoDot account.</li>@endforeach
                 </ul>
-                <p class="ix-hint">It is free. Nothing is created on another Dot platform until you do it there yourself.</p>
+                <p class="ix-hint">Nothing is created on another Dot platform until you do it there yourself.</p>
             </section>
             <section class="ix-settings__sec" aria-labelledby="name-h">
                 <h2 id="name-h">Name your business</h2>

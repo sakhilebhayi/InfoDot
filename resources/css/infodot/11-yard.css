@@ -830,7 +830,7 @@
     min-width: 0;
 }
 
-/* A state can be a whole phrase ("Free while pricing is being finalised"): the chip wraps instead of being cut. */
+/* A state can be a whole phrase ("No price set, nothing is charged"): the chip wraps instead of being cut. */
 .ix-catrow__state .ix-chip,
 .ix-plat__state .ix-chip {
     height: auto;

@@ -80,12 +80,12 @@ class LicencePlanWordingTest extends LicenceTestCase
         $this->assertSame(['title' => "Take the licence from {$member->name}?", 'done' => "{$member->name} no longer holds a licence.", 'button' => 'Take the licence back', 'danger' => true, 'terms' => [
             "{$member->name} loses access to {$t} on InfoDot and on every platform it has switched on, straight away.",
             "Their account, their content and their place in {$t} stay as they are. Nothing is deleted.",
-            'The licence becomes free. You can give it to someone else, or back to them, at any time.',
+            'The licence becomes available. You can give it to someone else, or back to them, at any time.',
         ]], $this->words($release));
 
         $this->assertSame(['title' => "Give {$member->name} a licence?", 'done' => "{$member->name} holds a licence again.", 'button' => 'Give the licence', 'danger' => false, 'terms' => [
             "{$member->name} can use {$t} on InfoDot and on every platform it has switched on, straight away.",
-            'There is no free licence right now, so this will be refused. Buy another, or take one back from someone first.',
+            'There is no licence available right now, so this will be refused. Buy another, or take one back from someone first.',
         ]], $this->words($this->planFor($team, 'assign', ['user' => $member->id])));
 
         $move = $this->planFor($team, 'reassign', ['user' => $member->id, 'to' => $other->id]);
@@ -107,7 +107,7 @@ class LicencePlanWordingTest extends LicenceTestCase
         $member = $this->join($team);
         $this->paid($team, 2);
 
-        $this->assertSame('This uses one of the licences you have free. Nothing is charged.', $this->planFor($team, 'assign', ['user' => $member->id])['terms'][1]);
+        $this->assertSame('This uses one of the licences you have available. Nothing is charged.', $this->planFor($team, 'assign', ['user' => $member->id])['terms'][1]);
     }
 
     public function test_reducing_that_leaves_one_person_without_a_licence_uses_the_singular(): void

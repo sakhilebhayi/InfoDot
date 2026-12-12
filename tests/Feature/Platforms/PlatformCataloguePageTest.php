@@ -75,8 +75,8 @@ class PlatformCataloguePageTest extends PlatformTestCase
             'forms' => ['active', 'Active', 'open'],
             'hr' => ['trial', 'Trial', 'open'],
             'projects' => ['activation_pending', 'Activation pending', 'details'],
-            'sheet' => ['free_to_activate', 'Free to switch on', 'switch_on'],
-            'notify' => ['free_while_pricing_finalised', 'Free while pricing is being finalised', 'switch_on'],
+            'sheet' => ['free_to_activate', 'No charge to switch on', 'switch_on'],
+            'notify' => ['free_while_pricing_finalised', 'No price set, nothing is charged', 'switch_on'],
             'agents' => ['available_for_purchase', 'Available for purchase', 'details'],
             'design' => ['trial_available', 'Trial available', 'start_trial'],
             'engage' => ['payment_required', 'Payment needed', 'finance'],
@@ -215,7 +215,7 @@ class PlatformCataloguePageTest extends PlatformTestCase
         foreach (['999', '777', 'R 9', 'R9'] as $figure) {
             $this->assertStringNotContainsString($figure, $this->rowOf($html, 'forms'));
         }
-        $this->assertStringContainsString('Free while pricing is being finalised', $this->rowOf($html, 'forms'));
+        $this->assertStringContainsString('No price set, nothing is charged', $this->rowOf($html, 'forms'));
         $this->assertStringContainsString('From ZAR 250.00 a month', $this->rowOf($html, 'agents'));
 
         // Across the whole page the only amount is the approved one.

@@ -60,7 +60,7 @@ class LicenceBanner
         }
 
         if ($licence->grandfathered_until?->isFuture() && $licence->grandfathered_until->lte(now()->addDays(30))) {
-            return ['tone' => 'info', 'text' => 'The free period for the people already in '.$team->name.' ends on '.$day($licence->grandfathered_until).'. After that each person other than the owner needs a licence.'.$tail];
+            return ['tone' => 'info', 'text' => 'The transition period for the people already in '.$team->name.' ends on '.$day($licence->grandfathered_until).'. After that each person other than the owner needs a licence.'.$tail];
         }
 
         return null;
