@@ -4,6 +4,7 @@ namespace App\Listeners\Sso;
 
 use App\Models\DotPlatform;
 use App\Models\SsoPlatformSession;
+use App\Models\User;
 use Laravel\Passport\Events\AccessTokenCreated;
 
 /**
@@ -20,7 +21,8 @@ class RecordPlatformSession
 
         $platform = DotPlatform::findByClientId($event->clientId);
 
-        if (! $platform) {
+        // A switched-off platform, or a person id with no account, is not a sign-in worth recording.
+        if (! $platform || ! $platform->isActive() || ! User::whereKey($event->userId)->exists()) {
             return;
         }
 

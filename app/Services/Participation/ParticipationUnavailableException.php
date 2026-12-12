@@ -17,6 +17,9 @@ class ParticipationUnavailableException extends RuntimeException
 
     public const REJECTED = 'rejected';
 
+    /** The signature was good, but Dot.Memory does not let InfoDot call this endpoint (its consumer list). */
+    public const FORBIDDEN = 'forbidden';
+
     public const MALFORMED = 'malformed';
 
     public function __construct(public readonly string $reason, string $message = 'Dot.Memory is unavailable right now.')

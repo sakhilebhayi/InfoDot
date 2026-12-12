@@ -125,3 +125,23 @@ Removed: `laravel/cashier` and the three packages only it needed (`stripe/stripe
 Before #594, a suspension, a reinstatement to expired or a re-confirmation after expiry left a business's name protected. The migration `2026_12_17_100000_end_protection_for_businesses_no_longer_verified` ends that protection on the live site: every active protected identity whose verification is not verified (or verified and being checked again) is switched off. Each one gets a "Name protection ended" line in that business's verification history, with no actor, because no person acted. The verification itself is not changed. A reviewer reinstating or re-confirming the business protects it again.
 
 It runs inside the normal deploy, after the database backup the deploy takes first. Running it again finds nothing. `EndStaleProtectionMigrationTest` was written first and failed before the migration existed. How many businesses it touches is not known here: the live database is not read from this side.
+
+## Batch 5: the rest of the quiet failures (owner request, 2026-12-12)
+
+| Defect | Found in | Fix |
+|---|---|---|
+| The account-closed email showed the name without its clean-up, because Laravel hands public properties to the view over the cleaned value | 5e | The name and date are private, so the view gets only the cleaned name |
+| A platform sign-in was recorded for a person id with no account, and for a switched-off platform | 5e | Neither is recorded |
+| A mention of an unknown kind was refused only after the mentions before it were stored and told, and the refused call still counted against the hourly limit | 5f | Every mention is read first; a bad one refuses the lot before anything is stored, told or counted |
+| The participation switch had to be exactly `true`, so `1` left it off | 5h | Read as a yes or no, so `1` and "true" are on |
+| A 202 or 204 answer from Dot.Memory was treated as malformed and sent again | 5h | Both count as recorded (Memory counts an event once however often it is sent) |
+| A 403 from Memory saying InfoDot is not an allowed caller (`forbidden_consumer`) was logged as "the participation secret is wrong" | 5h | Logged as what it is, so the fix is looked for in Memory's caller list, not the secret. Still retried in an hour |
+
+**Tests edited, not just added:** `AccountMailsPinTest` (one, now expects the cleaned name), `RecordPlatformSessionPinTest` (one replaced by two), `MentionServicePinTest` (one, now expects nothing stored or told), `ParticipationOutboxPinTest` (two: the switch now reads `1` as on, and 202 and 204 now count as sent). Added: two in `ParticipationClientTest`, one in `ParticipationOutboxPinTest`, one in `SupportMailerPinTest`.
+
+**Checked and not a defect:** "an enquiry with no mailbox is never retried once a mailbox is set" (5f). The retry command already picks it up. The new `SupportMailerPinTest` test passed on the unchanged code and stays as a guard.
+
+**Left, with reasons:**
+- A step due today gets no reminder (5f). Dot.Notify's "due soon" email says "due tomorrow", so sending it on the day would be wrong. This needs a "due today" wording in Dot.Notify first. The step still gets the overdue reminder the day after.
+- Three busy answers from Dot.Memory stop the run (5h). This is intended: when Memory is under load the run backs off and tries again later. Nothing is lost.
+- When both support emails fail, only one reason is kept (5f). The desk shows that the enquiry needs sending again either way, and each failure is logged on its own.

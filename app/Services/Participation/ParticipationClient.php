@@ -25,7 +25,7 @@ class ParticipationClient
 
     public function enabled(): bool
     {
-        return config('participation.enabled') === true && filled(config('participation.url')) && filled(config('participation.secret'));
+        return filter_var(config('participation.enabled'), FILTER_VALIDATE_BOOLEAN) && filled(config('participation.url')) && filled(config('participation.secret'));
     }
 
     /**
@@ -68,7 +68,10 @@ class ParticipationClient
 
         $response = $this->call('event', fn () => $this->request($body)->withBody($body, 'application/json')->post($this->endpoint('/api/participation/events')));
 
-        if (in_array($response->status(), [200, 201], true)) {
+        if ($response->status() === 204) {
+            return; // recorded, with nothing to say
+        }
+        if (in_array($response->status(), [200, 201, 202], true)) {
             if (is_array($response->json())) {
                 return;
             }
@@ -90,6 +93,9 @@ class ParticipationClient
         }
 
         $this->note('event', $response->status(), $code === '' ? 'unknown' : $code);
+        if ($response->status() === 403 && $code === 'forbidden_consumer') {
+            throw new ParticipationUnavailableException(ParticipationUnavailableException::FORBIDDEN);
+        }
         throw new ParticipationUnavailableException($response->status() === 403 ? ParticipationUnavailableException::REJECTED : ParticipationUnavailableException::MALFORMED);
     }
 
