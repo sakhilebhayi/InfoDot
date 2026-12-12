@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\Connect\ActiveCompanyController;
 use App\Http\Controllers\Api\Connect\ActivityController;
 use App\Http\Controllers\Api\Connect\BrainContextController;
+use App\Http\Controllers\Api\Connect\CompanyLogoController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
 use App\Http\Controllers\Api\Connect\ProcessStartController;
 use App\Http\Controllers\Api\Connect\RegistryController;
@@ -53,6 +54,13 @@ Route::get('/connect/v1/people/{uuid}/context', PersonContextController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-context')
     ->name('api.connect.people.context');
+
+// Actionable workflows W3: the company's logo, for a platform that offers it to the company's brand kit there. Same proof
+// and least-privilege rule as the context read. See CompanyLogoController.
+Route::get('/connect/v1/people/{uuid}/companies/{company}/logo', CompanyLogoController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-context')
+    ->name('api.connect.people.company-logo');
 
 // R-81 Dot Connect: a platform records that a person chose a business in its own switcher, so the choice follows them everywhere.
 Route::put('/connect/v1/people/{uuid}/active-company', ActiveCompanyController::class)
