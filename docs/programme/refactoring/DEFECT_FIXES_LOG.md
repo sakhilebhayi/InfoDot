@@ -164,3 +164,17 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 **Left, with a reason:** the comma before "was" in "Step 2, VAT return filed, was late" (5h). The commas set the step's title apart and read correctly once the title keeps its capitals.
 
 **Tests edited, not just added:** `ProcessInsightsPinTest` (one), `ProcessRecommendationsPinTest` (the expected title words), `AccountMailsPinTest` (the body now ends at the footer; two pins of the old recovery-codes wording), `AccountMailTest` (two: the security notice no longer carries the manage link), `ContactStorePinTest` (the one combined message became two), `LicenceBannerPinTest` (one: UTC day became South African day), `OpsCheckPinTest` (two: the column width). The two recovery-codes pins and the plain-text footer pin were updated after the change, as they recorded the old wording word for word. Added: a rule guard in `ProcessRecommendationsPinTest`, two in `AccountMailsPinTest`, one each in `ContactStorePinTest`, `OperationsTest` and `LicenceRemindersPinTest`.
+
+## Batch 7: smaller logic issues (owner request, 2026-12-12)
+
+| Defect | Found in | Fix |
+|---|---|---|
+| `Money` wrote an empty currency as " 1.00" with a leading space, and matched codes with exact capitals ("jpy" kept decimals) | 5f | The code is trimmed and written in capitals; an empty one leaves the amount on its own |
+| `PlatformCategories::primary()` returned nothing for a collection | 5f | It reads a list or a collection |
+| A recommendation rule with an empty reason hid its item but still took the process, so a later rule for the same process never showed | 5h | A rule with no reason is skipped |
+| `PartnerCommission::create()` without a status returned a model with no status, so it read as not payable until reloaded | 4h | A new commission is held in memory too |
+| `SafeFetcher` refused real names made of the letters a to f, such as `cafe.de`, as "not a web address" | 4g | As browsers do, a name is read as a number only when its last part is a number (`cafe.0x1`, `a.b.0xff` are still refused) |
+| `SafeFetcher` reported every failure as "did not answer in time" | 4g | Only a timeout says so; any other failure says "The site could not be reached." |
+| A person left out of a selected-people platform that is being got ready read "Active for selected people" | 4d | Being got ready is treated like maintenance: the row says "Getting ready" |
+
+**Tests edited, not just added:** `MoneyPinTest` (one), `ProcessRecommendationsPinTest` (one), `SmallModelsBPinTest` (one), `PlatformCategoriesPinTest` (one, updated after the change: it recorded the old collection behaviour), `SafeFetcherPinTest` (the `cafe.de` refusal removed; the "any error is a timeout" pin now expects "could not be reached"). Added: one each in `PlatformCatalogueConsistencyTest`, `SafeFetcherPinTest` and `PlatformServicesPinTest`.
