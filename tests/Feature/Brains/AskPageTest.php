@@ -45,7 +45,7 @@ class AskPageTest extends TestCase
     public function test_a_member_of_a_pilot_company_sees_the_page_and_gets_a_token_for_brains(): void
     {
         $this->actingAs($this->owner)->get(route('business.ask', $this->team))
-            ->assertOk()->assertSee('Ask about Northwind')->assertSee('https:\/\/brains.example.test', false)->assertDontSee('free');
+            ->assertOk()->assertSee('Ask about Northwind')->assertSee('https:\/\/brains.example.test', false)->assertSee('tasks.infodot.co.za', false)->assertDontSee('free');
 
         $token = $this->actingAs($this->owner)->postJson(route('business.ask.token', $this->team))->assertOk()->assertHeader('Cache-Control')->json('token');
         $claims = json_decode(base64_decode(strtr(explode('.', $token)[1], '-_', '+/')), true);

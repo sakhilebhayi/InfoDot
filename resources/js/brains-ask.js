@@ -28,7 +28,16 @@ document.addEventListener('alpine:init', () => {
         trust: (t) => TRUST[t] ?? t,
         platform: (p) => PLATFORM[p] ?? p,
         // A prepared action Brains may only prepare (not run) is the person's to do in the platform themselves.
-        actionState: (a) => (a.status === 'prepared' && a.action_class !== 'confirm_and_execute' ? 'For you to do' : ACTION_STATE[a.status] ?? a.status),
+        // A restricted action is never the person's to approve or do here, whatever status Brains gives it.
+        actionState: (a) => {
+            if (a.action_class === 'restricted') return 'Not allowed';
+            if (a.status === 'prepared' && a.action_class !== 'confirm_and_execute') return 'For you to do';
+            return ACTION_STATE[a.status] ?? a.status;
+        },
+        // A claim is confirmed only when Brains checked it and it names at least one source.
+        confirmed: (c) => c.supported === true && Array.isArray(c.source_ids) && c.source_ids.length > 0,
+        // Where the person does a prepared or restricted action themselves; null for a platform InfoDot has no address for.
+        openUrl: (a) => cfg.platformUrls?.[a.platform] ?? null,
         date: (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''),
 
         async freshToken() {

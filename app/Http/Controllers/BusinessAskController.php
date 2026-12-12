@@ -24,7 +24,10 @@ class BusinessAskController extends Controller
     {
         $this->member($request, $team);
 
-        return view('business.ask', ['team' => $team, 'brainsUrl' => Brains::url()]);
+        // Where a person does an action Dot.Brains may only prepare (or may not do at all): the platform's own address.
+        $platformUrls = collect((array) config('ecosystem.platforms'))->map(fn ($p) => is_array($p) ? ($p['url'] ?? null) : null)->filter()->all();
+
+        return view('business.ask', ['team' => $team, 'brainsUrl' => Brains::url(), 'platformUrls' => $platformUrls]);
     }
 
     /** A fresh token for the next question or decision. */

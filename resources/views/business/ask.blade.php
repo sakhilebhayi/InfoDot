@@ -1,5 +1,5 @@
 <x-app-layout :title="'Ask: '.$team->name">
-    <div class="ix-ask" x-data="brainsAsk({ tokenUrl: @js(route('business.ask.token', $team)), brainsUrl: @js($brainsUrl) })">
+    <div class="ix-ask" x-data="brainsAsk({ tokenUrl: @js(route('business.ask.token', $team)), brainsUrl: @js($brainsUrl), platformUrls: @js($platformUrls) })">
         <div class="ix-pagehead">
             <div>
                 <h1 class="ix-h1">Ask about {{ $team->name }}</h1>
@@ -56,14 +56,14 @@
                             <template x-if="turn.answer.claims.length">
                                 <ol class="ix-ask__claims">
                                     <template x-for="(claim, i) in turn.answer.claims" :key="i">
-                                        <li :class="claim.supported ? '' : 'is-unsupported'">
+                                        <li :class="confirmed(claim) ? '' : 'is-unsupported'">
                                             <span class="ix-ask__kind" :data-kind="claim.kind" x-text="claimKind(claim.kind)"></span>
                                             <span class="ix-ask__claim" x-text="claim.text"></span>
                                             <span class="ix-ask__refs">
                                                 <template x-for="id in claim.source_ids" :key="id">
                                                     <a class="ix-ref" :href="'#src-' + turn.key + '-' + id" x-text="source(turn.answer, id)?.title ?? id"></a>
                                                 </template>
-                                                <span class="ix-chip ix-chip--open" x-show="! claim.supported">Not confirmed by a source</span>
+                                                <span class="ix-chip ix-chip--open" x-show="! confirmed(claim)">Not confirmed by a source</span>
                                             </span>
                                         </li>
                                     </template>
@@ -95,14 +95,17 @@
                                         <li>
                                             <div class="ix-ask__acthead">
                                                 <strong x-text="action.title"></strong>
-                                                <span class="ix-chip" :class="{ 'ix-chip--done': ['approved','executed'].includes(action.status), 'ix-chip--open': action.status === 'prepared', 'ix-chip--info': ! ['approved','executed','prepared'].includes(action.status) }" x-text="actionState(action)"></span>
+                                                <span class="ix-chip" :class="{ 'ix-chip--done': ['approved','executed'].includes(action.status), 'ix-chip--open': action.status === 'prepared' && action.action_class !== 'restricted', 'ix-chip--info': action.action_class === 'restricted' || ! ['approved','executed','prepared'].includes(action.status) }" x-text="actionState(action)"></span>
                                             </div>
                                             <p x-text="action.description"></p>
                                             <ul class="ix-ask__items" x-show="action.items.length"><template x-for="(item, n) in action.items" :key="n"><li x-text="item"></li></template></ul>
                                             <p class="ix-hint" x-show="action.reason" x-text="action.reason"></p>
-                                            <div class="ix-actions" x-show="canReject(action)">
+                                            <div class="ix-actions" x-show="canReject(action) || (action.action_class !== 'confirm_and_execute' && openUrl(action))">
                                                 <button type="button" class="ix-btn ix-btn--primary ix-btn--sm" x-show="canApprove(action)" :disabled="action.busy === true" @click="decide(action, true)"><span x-text="'Approve and add to ' + platform(action.platform)"></span></button>
-                                                <button type="button" class="ix-btn ix-btn--ghost ix-btn--sm" :disabled="action.busy === true" @click="decide(action, false)">Reject</button>
+                                                <template x-if="action.action_class !== 'confirm_and_execute' && openUrl(action)">
+                                                    <a class="ix-btn ix-btn--sm ix-ask__open" :href="openUrl(action)" target="_blank" rel="noopener"><span x-text="'Open ' + platform(action.platform)"></span><span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a>
+                                                </template>
+                                                <button type="button" class="ix-btn ix-btn--ghost ix-btn--sm" x-show="canReject(action)" :disabled="action.busy === true" @click="decide(action, false)">Reject</button>
                                             </div>
                                             <p class="ix-ask__error" role="alert" x-show="action.problem" x-text="action.problem"></p>
                                         </li>
