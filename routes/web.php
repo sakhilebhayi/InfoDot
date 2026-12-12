@@ -16,6 +16,7 @@ use App\Http\Controllers\BookingTypesController;
 use App\Http\Controllers\BrandingAssetController;
 use App\Http\Controllers\BrandingImageController;
 use App\Http\Controllers\BusinessAppointmentsController;
+use App\Http\Controllers\BusinessAskController;
 use App\Http\Controllers\BusinessCollectionController;
 use App\Http\Controllers\BusinessDirectoryController;
 use App\Http\Controllers\BusinessFeatureController;
@@ -367,6 +368,10 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/business/{team:uuid}/save', [BusinessCollectionController::class, 'save'])->middleware('throttle:60,1,collections.save')->name('business.save');
     Route::post('/business/{team:uuid}/feature', [BusinessFeatureController::class, 'request'])->middleware('throttle:5,60,business.feature')->name('business.feature');
     Route::get('/business/{team:uuid}/insights', [BusinessInsightsController::class, 'show'])->name('business.insights');
+
+    // Dot.Brains: ask about the business, behind the brains_ask switch and the Brains pilot list.
+    Route::get('/business/{team:uuid}/ask', [BusinessAskController::class, 'show'])->name('business.ask');
+    Route::post('/business/{team:uuid}/ask/token', [BusinessAskController::class, 'token'])->middleware('throttle:30,1,business.ask.token')->name('business.ask.token');
 
     // Business workspace, W3: the company's activity.
     Route::get('/business/{team:uuid}/activity', [CompanyActivityController::class, 'show'])->middleware('throttle:60,1,business.activity')->name('business.activity');

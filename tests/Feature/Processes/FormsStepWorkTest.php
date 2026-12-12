@@ -110,7 +110,9 @@ class FormsStepWorkTest extends TestCase
 
         // A key written twice in one PHP array silently keeps only the last: every platform appears once per block.
         $source = (string) file_get_contents(config_path('connect.php'));
-        $block = substr($source, (int) strpos($source, "'infodot' => ["), (int) strpos($source, "],\n    ],", (int) strpos($source, "'infodot' => [")) - (int) strpos($source, "'infodot' => ["));
+        // The caller block opens at eight spaces of indent; another caller's own 'infodot' entry (twelve spaces) is not it.
+        $start = (int) strpos($source, "\n        'infodot' => [\n");
+        $block = substr($source, $start, (int) strpos($source, "\n        ],", $start) - $start);
         preg_match_all("/^\s{12}'([a-z]+)' => \[/m", $block, $keys);
         $this->assertSame(array_unique($keys[1]), $keys[1], 'A platform is listed twice in connections.infodot.');
     }
