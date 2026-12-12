@@ -59,7 +59,7 @@ final class BrainContext
                 'registration_number' => filled($profile?->registration_number) ? 'registered' : null,
                 'offering' => $profile?->products_services ?: $facts['offering'],
                 'description' => $profile?->description,
-                'regions' => array_values(array_filter(array_map('trim', explode(',', (string) ($profile?->regions ?? ''))))),
+                'regions' => array_values(array_filter(array_map('trim', explode(',', (string) ($profile === null ? '' : $profile->regions))))),
                 'objectives' => array_map(fn (string $k) => (string) config('onboarding.objectives.'.$k.'.label', $k), $facts['objectives'] ?? []),
                 'challenges' => array_map(fn (string $k) => (string) config('journey.challenges.'.$k, $k), $facts['challenges'] ?? []),
             ],

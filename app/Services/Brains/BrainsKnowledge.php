@@ -37,7 +37,7 @@ class BrainsKnowledge
             return;
         }
 
-        $team = $process->team;
+        $team = Team::find($process->team_id);
 
         if ($team === null || ! Brains::servesCompany($team)) {
             return;
@@ -128,7 +128,7 @@ class BrainsKnowledge
     /** A step of a solution changed on its own. */
     public function solutionStep(Steps $step): void
     {
-        if (! Brains::enabled() || $step->solution_id === null) {
+        if (! Brains::enabled()) {
             return;
         }
 
@@ -257,7 +257,7 @@ class BrainsKnowledge
         }
 
         $steps = [];
-        foreach (array_values($version->stepsForLevel()) as $i => $step) {
+        foreach ($version->stepsForLevel() as $i => $step) {
             $steps[] = ($i + 1).'. '.$step['title'].(filled($step['instructions'] ?? null) ? ' — '.trim((string) $step['instructions']) : '').(filled($step['role'] ?? null) ? ' (by '.$step['role'].')' : '');
         }
 
