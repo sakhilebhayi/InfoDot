@@ -12,6 +12,7 @@ use App\Services\Knowledge\ImprovementService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -20,11 +21,15 @@ use Livewire\Component;
  */
 class SolutionImprovements extends Component
 {
+    #[Locked]
     public int $solutionId;
 
     public bool $proposing = false;
 
-    public array $form = ['target' => 'description', 'step_id' => '', 'heading' => '', 'body' => '', 'rationale' => ''];
+    /** The proposal form as it starts, and as it goes back after a proposal is sent. */
+    private const EMPTY_FORM = ['target' => 'description', 'step_id' => '', 'heading' => '', 'body' => '', 'rationale' => ''];
+
+    public array $form = self::EMPTY_FORM;
 
     /** JSON the attachment widget keeps current for the proposal. */
     public string $attachmentsPayload = '';
@@ -84,7 +89,7 @@ class SolutionImprovements extends Component
         $attachments->bind($files, $improvement, Auth::user());
 
         $this->reset('proposing', 'attachmentsPayload');
-        $this->form = ['target' => 'description', 'step_id' => '', 'heading' => '', 'body' => '', 'rationale' => ''];
+        $this->form = self::EMPTY_FORM;
         $this->dispatch('improvement-attachments-clear');
         session()->flash('improvement-status', 'Your improvement was sent to the author. Nothing changes unless they approve it.');
     }

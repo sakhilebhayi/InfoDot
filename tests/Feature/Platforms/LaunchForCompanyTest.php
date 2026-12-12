@@ -86,6 +86,10 @@ class LaunchForCompanyTest extends PlatformTestCase
         $this->assertSame($without['teams'], $withCompany['teams']);
         $this->assertSame($b->uuid, $withCompany['current_team_uuid']);
         $this->assertSame($a->uuid, $without['current_team_uuid']);
+
+        // Only a launch made for a company says so, so a platform can tell a choice from the person's current company.
+        $this->assertSame($b->uuid, $withCompany['chosen_team_uuid']);
+        $this->assertArrayNotHasKey('chosen_team_uuid', $without);
     }
 
     public function test_without_the_parameter_the_token_and_the_answer_are_exactly_as_before(): void

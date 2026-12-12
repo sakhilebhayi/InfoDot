@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Platforms\EntitlementRefused;
 use App\Services\Platforms\Entitlements;
+use App\Services\Platforms\PlanPurchases;
 use App\Services\Platforms\PlatformRecommendations;
 use App\Support\EcosystemHandoff;
 use App\Support\Input;
@@ -48,6 +49,7 @@ class PlatformCatalogueController extends Controller
             'owns' => $company && $user->can('cancelPlatforms', $team),
             'canSwitchOff' => $company && $user->can('cancelPlatforms', $team) && $this->switchable($entitlement),
             'plans' => CompanyCatalogue::shared()->plans($platform),
+            'plansOpen' => $company && app(PlanPurchases::class)->open(),
             'trialPlans' => $row['state'] === 'trial_available' ? CompanyCatalogue::shared()->trialPlans($team, $platform) : collect(),
             'connections' => collect((array) $row['entry']->connects_with)->map(fn ($key) => $key === 'infodot' ? null : CompanyCatalogue::shared()->find($user, $team, (string) $key))->filter()->values(),
             'people' => $manages && $entitlement !== null ? $this->peopleOf($team) : collect(),
@@ -267,37 +269,47 @@ class PlatformCatalogueController extends Controller
             $actor = $actors->get($event->actor_id);
             $detail = $details($event);
             $person = (string) ($subjects->get((string) ($detail['user_uuid'] ?? ''))->name ?? 'someone who has since left');
-            $source = $detail['source'] ?? null;
-
             $history->push([
                 'at' => $event->created_at,
-                'text' => match ($event->type) {
-                    'activated' => 'Switched on'.($source === 'unpriced_free' ? ', free while pricing is being finalised' : ($source === 'free' ? ', free' : '')),
-                    'deactivated' => 'Switched off',
-                    'complimentary_granted' => 'Given at no charge by InfoDot',
-                    'suspended' => 'Paused by InfoDot',
-                    'restored' => 'Restored by InfoDot',
-                    'access_mode_changed' => ($detail['to'] ?? null) === PlatformEntitlement::SELECTED ? 'Limited to selected people' : 'Opened to everyone in the company',
-                    'user_granted' => "Added {$person}",
-                    'user_revoked' => "Removed {$person}",
-                    'complimentary_ended' => 'The period at no charge ended',
-                    'trial_started' => 'Trial started',
-                    'trial_ended' => 'Trial ended',
-                    'subscription_requested' => 'Paid plan asked for, waiting for the payment',
-                    'payment_confirmed' => 'Payment confirmed',
-                    'renewal_confirmed' => 'Plan renewed',
-                    'payment_failed' => 'Payment did not go through',
-                    'grace_ended' => 'Access stopped, payment not settled',
-                    'refunded' => 'Payment refunded, access ended',
-                    'cancelled' => 'Plan cancelled',
-                    'period_ended' => 'Paid period ended',
-                    default => ucfirst(str_replace('_', ' ', (string) $event->type)),
-                },
+                'text' => $this->historyText((string) $event->type, $detail, $person),
                 // A person outside the company who acted on it is InfoDot staff: their name is not the company's to see.
                 'by' => $actor !== null && in_array($actor->id, $members, true) ? (string) $actor->name : 'InfoDot',
             ]);
         }
 
         return $history;
+    }
+
+    /**
+     * What one event says on the company's history: "Switched on, free", "Added Sipho Dube", "Plan renewed".
+     *
+     * @param  array<string, mixed>  $detail
+     */
+    private function historyText(string $type, array $detail, string $person): string
+    {
+        $source = $detail['source'] ?? null;
+
+        return match ($type) {
+            'activated' => 'Switched on'.($source === 'unpriced_free' ? ', nothing is charged' : ($source === 'free' ? ', free' : '')),
+            'deactivated' => 'Switched off',
+            'complimentary_granted' => 'Given at no charge by InfoDot',
+            'suspended' => 'Paused by InfoDot',
+            'restored' => 'Restored by InfoDot',
+            'access_mode_changed' => ($detail['to'] ?? null) === PlatformEntitlement::SELECTED ? 'Limited to selected people' : 'Opened to everyone in the company',
+            'user_granted' => "Added {$person}",
+            'user_revoked' => "Removed {$person}",
+            'complimentary_ended' => 'The period at no charge ended',
+            'trial_started' => 'Trial started',
+            'trial_ended' => 'Trial ended',
+            'subscription_requested' => 'Paid plan asked for, waiting for the payment',
+            'payment_confirmed' => 'Payment confirmed',
+            'renewal_confirmed' => 'Plan renewed',
+            'payment_failed' => 'Payment did not go through',
+            'grace_ended' => 'Access stopped, payment not settled',
+            'refunded' => 'Payment refunded, access ended',
+            'cancelled' => 'Plan cancelled',
+            'period_ended' => 'Paid period ended',
+            default => ucfirst(str_replace('_', ' ', $type)),
+        };
     }
 }

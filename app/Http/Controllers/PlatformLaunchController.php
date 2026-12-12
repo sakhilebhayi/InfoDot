@@ -30,6 +30,11 @@ class PlatformLaunchController extends Controller
         // Bridge services are never opened by a person, even by a hand-made request.
         abort_if(Platforms::isInternal($platform), 404);
 
+        // Owner, 2026-12-11: a platform being got ready is explained, never opened, whichever way it signs people in.
+        if (app(PlatformAccess::class)->gettingReady($platform)) {
+            return app(PlatformRefusal::class)->response($user, $platform, AccessDecision::refuse(AccessDecision::NOT_LAUNCHED, null), null);
+        }
+
         // A platform with its own sign-in has no receiver for a token: send the person to its front door.
         if (EcosystemHandoff::hasNoReceiver($platform) && ($plain = EcosystemHandoff::plainUrl($platform)) !== null) {
             GettingStarted::notePlatformOpened($user);

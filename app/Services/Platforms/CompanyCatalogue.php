@@ -34,8 +34,8 @@ class CompanyCatalogue
         'active' => 'Active',
         'trial' => 'Trial',
         'activation_pending' => 'Activation pending',
-        'free_to_activate' => 'Free to switch on',
-        'free_while_pricing_finalised' => 'Free while pricing is being finalised',
+        'free_to_activate' => 'No charge to switch on',
+        'free_while_pricing_finalised' => 'No price set, nothing is charged',
         'available_for_purchase' => 'Available for purchase',
         'trial_available' => 'Trial available',
         'payment_required' => 'Payment needed',
@@ -43,7 +43,7 @@ class CompanyCatalogue
         'subscription_expired' => 'Subscription expired',
         'suspended' => 'Suspended',
         'temporarily_unavailable' => 'Temporarily unavailable',
-        'not_launched' => 'Not launched yet',
+        'not_launched' => 'Getting ready',
         'managed_in_platform' => 'Managed in the platform',
         'company_required' => 'Company required',
     ];
@@ -135,6 +135,12 @@ class CompanyCatalogue
         $reachable = EcosystemHandoff::endpointFor(config('ecosystem.platforms.'.$key)) !== null;
         $open = $decision->allowed && $reachable;
 
+        // Owner, 2026-12-11: a platform being got ready is shown as such and offers nothing to open, whatever the company holds.
+        if ($this->access->gettingReady($key)) {
+            $state = 'not_launched';
+            $open = false;
+        }
+
         // The registry's own switch: a platform that cannot be reached is shown as unavailable, whatever the company holds.
         if (! $reachable && $state !== 'not_launched') {
             $state = 'temporarily_unavailable';
@@ -145,13 +151,7 @@ class CompanyCatalogue
         $notForYou = $decision->reason === AccessDecision::NOT_PERMITTED_FOR_YOU;
         $trialDays = $state === 'trial_available' ? $this->access->trialPlans($key)->min(fn (PlatformPlan $plan) => (int) $plan->getAttribute('trial_days')) : null;
 
-        [$action, $actionLabel] = match (true) {
-            $open => ['open', 'Open'],
-            $manages && in_array($state, self::SWITCHABLE, true) => ['switch_on', 'Switch on'],
-            $manages && $state === 'trial_available' => ['start_trial', 'Start trial'],
-            $owns && in_array($state, ['payment_required', 'subscription_expired'], true) && $key !== 'finance' => ['finance', 'Open Dot.Finance'],
-            default => ['details', 'See details'],
-        };
+        [$action, $actionLabel] = self::action($open, $manages, $owns, $state, $key);
 
         return [
             'key' => $key,
@@ -161,7 +161,7 @@ class CompanyCatalogue
             'categories' => array_values(array_intersect((array) $entry->getAttribute('categories'), array_keys(PlatformCategories::ALL))),
             'category' => PlatformCategories::primary($entry->getAttribute('categories')),
             'state' => $state,
-            'label' => $notForYou && $state !== 'temporarily_unavailable' ? 'Active for selected people' : (self::LABELS[$state] ?? Str::headline($state)),
+            'label' => self::label($notForYou, $state),
             'why' => $this->why($state, $entry, $team, $entitlement, $user, $manages, $owns, $notForYou, $trialDays),
             'held' => $held,
             'open' => $open,
@@ -187,14 +187,14 @@ class CompanyCatalogue
         }
 
         return match ($state) {
-            'included' => "{$name} is part of the free core. Every company has it, with nothing to switch on.",
+            'included' => "{$name} is one of the core platforms. Every company has it, with nothing to switch on.",
             'active' => $this->activeBecause($name, $company, $entitlement),
             'trial' => "{$company} is trying {$name}".($entitlement?->trial_ends_at ? ' until '.$entitlement->trial_ends_at->format('j F Y') : '').'.',
             'activation_pending' => "{$company} asked for {$name}, and it opens as soon as the payment is confirmed.",
-            'free_to_activate' => $manages ? "{$name} is free. You can switch it on for {$company} now." : "{$name} is free. {$ask} to switch it on.",
+            'free_to_activate' => $manages ? "{$name} has no charge. You can switch it on for {$company} now." : "{$name} has no charge. {$ask} to switch it on.",
             'free_while_pricing_finalised' => $manages
-                ? "No price has been set for {$name}, so it is free for now. You can switch it on for {$company}."
-                : "No price has been set for {$name}, so it is free for now. {$ask} to switch it on.",
+                ? "No price has been set for {$name}, so nothing is charged. You can switch it on for {$company}."
+                : "No price has been set for {$name}, so nothing is charged. {$ask} to switch it on.",
             'available_for_purchase' => "{$name} has an approved price, but paid activation is not open yet: payment runs through Dot.Finance, which is not taking payments yet. Nothing can be charged.",
             'trial_available' => $manages
                 ? "{$name} has a price and offers a trial of {$trialDays} days. You can start it for {$company}. Nothing is charged, during the trial or when it ends."
@@ -204,9 +204,9 @@ class CompanyCatalogue
             'subscription_expired' => $owns ? "{$company}'s access to {$name} has ended. Nothing was deleted. Renewing is done in Dot.Finance." : "{$company}'s access to {$name} has ended. Nothing was deleted. {$ask} to renew it.",
             'suspended' => "An InfoDot administrator has paused {$company}'s use of {$name}. Nothing was deleted. Contact support to find out why.",
             'temporarily_unavailable' => "{$name} is being worked on. Nothing is wrong with your account or your company's access.",
-            'not_launched' => "{$name} is not open to businesses yet. There is nothing to switch on for now.",
+            'not_launched' => "We are getting {$name} ready. It opens here as soon as it is ready, and there is nothing to switch on until then.",
             'managed_in_platform' => "{$name} has its own sign-in. Accounts and access are managed in {$name} itself, not in InfoDot.",
-            'company_required' => "{$name} is for companies. A personal workspace has the free core only.",
+            'company_required' => "{$name} is for companies. A personal workspace has the core platforms only.",
             default => '',
         };
     }
@@ -224,8 +224,8 @@ class CompanyCatalogue
         $until = $entitlement->ended_at !== null ? ' until '.$entitlement->ended_at->format('j F Y') : '';
 
         return match ($entitlement->source) {
-            'unpriced_free' => "{$company} switched {$name} on. It is free while its pricing is being finalised.",
-            'free' => "{$company} switched {$name} on. It is free.",
+            'unpriced_free' => "{$company} switched {$name} on. No price has been set, so nothing is charged.",
+            'free' => "{$company} switched {$name} on. Nothing is charged.",
             'complimentary' => "{$name} was given to {$company} at no charge{$until}.",
             'included' => "{$name} is included for {$company}{$until}.",
             default => "{$company} uses {$name}{$until}.",
@@ -246,7 +246,7 @@ class CompanyCatalogue
 
     /**
      * The price to show, from approved plan rows only. Null when there is none: the page then says nothing about
-     * money except that the platform is free while pricing is being finalised.
+     * money except that no price has been set, so nothing is charged.
      */
     public function price(string $key): ?string
     {
@@ -275,7 +275,7 @@ class CompanyCatalogue
     public static function priceOf(PlatformPlan $plan): string
     {
         if ($plan->isFree()) {
-            return 'Free';
+            return 'No charge';
         }
 
         $amount = strtoupper((string) $plan->currency).' '.number_format(((int) $plan->amount_minor) / 100, 2);
@@ -295,5 +295,28 @@ class CompanyCatalogue
     public function access(): PreloadedAccess
     {
         return $this->access;
+    }
+
+    /**
+     * The one thing the reader can do from the row, and its words: open it, switch it on, start a trial, settle a payment
+     * in Dot.Finance (an owner, for any platform but Dot.Finance itself), or read the details.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private static function action(bool $open, bool $manages, bool $owns, string $state, string $key): array
+    {
+        return match (true) {
+            $open => ['open', 'Open'],
+            $manages && in_array($state, self::SWITCHABLE, true) => ['switch_on', 'Switch on'],
+            $manages && $state === 'trial_available' => ['start_trial', 'Start trial'],
+            $owns && in_array($state, ['payment_required', 'subscription_expired'], true) && $key !== 'finance' => ['finance', 'Open Dot.Finance'],
+            default => ['details', 'See details'],
+        };
+    }
+
+    /** The state in a few words; a person left out of a platform used by selected people is told that, unless it is unavailable to everyone. */
+    private static function label(bool $notForYou, string $state): string
+    {
+        return $notForYou && $state !== 'temporarily_unavailable' ? 'Active for selected people' : (self::LABELS[$state] ?? Str::headline($state));
     }
 }

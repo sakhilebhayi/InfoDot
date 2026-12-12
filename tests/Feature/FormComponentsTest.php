@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ViewErrorBag;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 3: the form components render the markup the stylesheet and screen readers rely on, and the field CSS keeps every state. */
@@ -109,7 +110,7 @@ class FormComponentsTest extends TestCase
 
     public function test_the_stylesheet_covers_every_field_state(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach ([':hover', ':focus-visible', "[aria-invalid='true']", '.is-valid', '[readonly]', ':disabled', "[aria-busy='true']", 'select.ix-input', '.ix-switch:checked', '.ix-field__foot'] as $needle) {
             $this->assertStringContainsString($needle, $css, $needle);
@@ -121,7 +122,7 @@ class FormComponentsTest extends TestCase
 
     public function test_the_ring_is_never_taken_off_a_search_field_that_has_no_box_of_its_own(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         $this->assertStringContainsString(".ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus-visible {\n    outline: 2px solid var(--ix-ring);", $css);
     }

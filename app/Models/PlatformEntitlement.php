@@ -76,9 +76,12 @@ class PlatformEntitlement extends Model
         return match ($this->status) {
             self::ACTIVE => $this->ended_at !== null && $this->ended_at->isPast() ? 'expired' : null,
             self::TRIAL => $this->trial_ends_at !== null && $this->trial_ends_at->isFuture() ? null : 'trial_ended',
-            self::PAYMENT_REQUIRED, self::PENDING => $this->status === self::PAYMENT_REQUIRED && $this->grace_until !== null && $this->grace_until->isFuture()
-                ? null
-                : ($this->status === self::PAYMENT_REQUIRED && $this->source === 'trial' ? 'trial_ended' : 'payment_required'),
+            self::PENDING => 'payment_required',
+            self::PAYMENT_REQUIRED => match (true) {
+                $this->grace_until !== null && $this->grace_until->isFuture() => null,
+                $this->source === 'trial' => 'trial_ended',
+                default => 'payment_required',
+            },
             self::CANCELLED => $this->current_period_ends_at !== null && $this->current_period_ends_at->isFuture() ? null : 'cancelled',
             self::EXPIRED => 'expired',
             self::SUSPENDED => 'suspended',

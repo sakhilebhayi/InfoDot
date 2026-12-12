@@ -1,0 +1,82 @@
+/*
+ * Single-declaration utilities (refactoring Phase 2i).
+ *
+ * These replace inline style="" attributes in the views, one class per declaration, with the same token or value
+ * the inline style used, so nothing on any page moves. They are imported last and unlayered, so that like the
+ * inline styles they replace they win over the component rules above them. New work should reach for a component
+ * class first; these exist so a view never needs a style attribute.
+ */
+.ix-u-align-middle { vertical-align: middle; }
+.ix-u-bg-signal-wash { background: var(--ix-signal-wash); }
+.ix-u-bg-sunken { background: var(--ix-sunken); }
+.ix-u-border { border: 1px solid var(--ix-rule); }
+.ix-u-border-left-0 { border-left: 0; }
+.ix-u-border-strong { border: 1px solid var(--ix-rule-strong); }
+.ix-u-border-top { border-top: 1px solid var(--ix-rule); }
+.ix-u-break { overflow-wrap: anywhere; }
+.ix-u-faded { opacity: .5; }
+.ix-u-flex { display: flex; }
+.ix-u-font { font-family: var(--ix-font); }
+.ix-u-gap-12 { gap: 12px; }
+.ix-u-gap-16 { gap: 16px; }
+.ix-u-gap-6 { gap: 6px; }
+.ix-u-gap-8 { gap: 8px; }
+.ix-u-grid { display: grid; }
+.ix-u-ink { color: var(--ix-text); }
+.ix-u-ink-2 { color: var(--ix-text-2); }
+.ix-u-ink-3 { color: var(--ix-text-3); }
+.ix-u-ink-danger { color: var(--ix-danger); }
+.ix-u-ink-signal { color: var(--ix-signal-text); }
+.ix-u-inline { display: inline; }
+.ix-u-items-center { align-items: center; }
+.ix-u-list-none { list-style: none; }
+.ix-u-m-0 { margin: 0; }
+.ix-u-m-0-0-10 { margin: 0 0 10px; }
+.ix-u-m-0-0-8 { margin: 0 0 8px; }
+.ix-u-m-12-0-4 { margin: 12px 0 4px; }
+.ix-u-maxw-480 { max-width: 480px; }
+.ix-u-maxw-520 { max-width: 520px; }
+.ix-u-maxw-none { max-width: none; }
+.ix-u-mb-16 { margin-bottom: 16px; }
+.ix-u-mb-20 { margin-bottom: 20px; }
+.ix-u-mb-24 { margin-bottom: 24px; }
+.ix-u-mb-8 { margin-bottom: 8px; }
+.ix-u-measure { max-width: 70ch; }
+.ix-u-minw-0 { min-width: 0; }
+.ix-u-mt-0 { margin-top: 0; }
+.ix-u-mt-12 { margin-top: 12px; }
+.ix-u-mt-16 { margin-top: 16px; }
+.ix-u-mt-2 { margin-top: 2px; }
+.ix-u-mt-20 { margin-top: 20px; }
+.ix-u-mt-24 { margin-top: 24px; }
+.ix-u-mt-6 { margin-top: 6px; }
+.ix-u-mt-8 { margin-top: 8px; }
+.ix-u-p-0 { padding: 0; }
+.ix-u-p-10-14 { padding: 10px 14px; }
+.ix-u-p-12-14 { padding: 12px 14px; }
+.ix-u-p-12-16 { padding: 12px 16px; }
+.ix-u-p-14 { padding: 14px; }
+.ix-u-p-6-2 { padding: 6px 2px; }
+.ix-u-pb-0 { padding-bottom: 0; }
+.ix-u-pre-line { white-space: pre-line; }
+.ix-u-radius { border-radius: var(--ix-radius); }
+.ix-u-radius-4 { border-radius: 4px; }
+.ix-u-size-16 { font-size: 16px; }
+/* An icon inside a button is sized by `.ix-btn .material-symbols-rounded`, which a single class cannot beat. */
+.ix-btn .ix-u-size-16 { font-size: 16px; }
+.ix-u-size-body { font-size: var(--dot-text-body-size); }
+.ix-u-size-caption { font-size: var(--dot-text-caption-size); }
+.ix-u-size-h3 { font-size: var(--dot-text-h3-size); }
+.ix-u-underline { text-decoration: underline; }
+.ix-u-w-400 { font-weight: 400; }
+.ix-u-w-500 { font-weight: 500; }
+.ix-u-w-600 { font-weight: 600; }
+.ix-u-w-700 { font-weight: 700; }
+
+/* Named pieces that were inline layouts. */
+.ix-split.ix-split--wide-main { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.ix-cal-grid { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
+.ix-cal-cell { padding: 6px 2px; border: 1px solid var(--ix-rule); }
+
+/* A QR code needs a light plate to scan, in dark mode too. */
+.ix-qr-plate { padding: 12px; background: white; border-radius: var(--ix-radius); }

@@ -305,4 +305,23 @@ class EnquiryInboxTest extends TestCase
         $this->actingAs($this->owner)->get($this->inbox('/'.$e->uuid))->assertOk();
         $this->actingAs($this->owner)->get($this->inbox())->assertOk()->assertDontSee('Unread');
     }
+
+    /** Refactoring Phase 2f: every enquiry notice, worded for the side the reader is on, and nothing for anyone else. */
+    public function test_each_enquiry_notice_is_worded_for_the_side_the_reader_is_on(): void
+    {
+        $e = $this->enquiry();
+        $notices = app(InAppNotices::class);
+        $say = fn (User $to, string $kind) => $notices->describe(UserNotice::create(['user_id' => $to->id, 'kind' => $kind, 'subject_type' => 'enquiry', 'subject_id' => $e->id, 'ref' => 'en:'.$kind.':'.$to->id, 'created_at' => now()]));
+        $handler = route('business.inbox.show', [$this->acme, $e]);
+
+        $this->assertSame(['text' => 'Cara Customer replied to “Borehole quote”.', 'url' => $handler], $say($this->owner, UserNotice::ENQUIRY_REPLY));
+        $this->assertSame(['text' => 'The enquiry “Borehole quote” for Acme Boreholes is now yours.', 'url' => $handler], $say($this->owner, UserNotice::ENQUIRY_ASSIGNED));
+        $this->assertSame(['text' => 'Today is the follow-up date for “Borehole quote”.', 'url' => $handler], $say($this->owner, UserNotice::ENQUIRY_FOLLOW_UP));
+        $this->assertSame(['text' => 'There is news on “Borehole quote”.', 'url' => $handler], $say($this->owner, UserNotice::ANSWER_RECEIVED));
+        $this->assertSame(['text' => 'Acme Boreholes replied to your enquiry “Borehole quote”.', 'url' => route('inbox.show', $e)], $say($this->customer, UserNotice::ENQUIRY_REPLY));
+        $this->assertTrue($say($this->editor, UserNotice::ENQUIRY_REPLY)['gone'] ?? false, 'an editor who was not given it reads nothing');
+
+        $orphan = UserNotice::create(['user_id' => $this->owner->id, 'kind' => UserNotice::ENQUIRY_REPLY, 'subject_type' => 'enquiry', 'subject_id' => $e->id + 999, 'ref' => 'en:gone', 'created_at' => now()]);
+        $this->assertTrue($notices->describe($orphan)['gone'] ?? false);
+    }
 }

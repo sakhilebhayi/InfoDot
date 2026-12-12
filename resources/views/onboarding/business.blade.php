@@ -37,7 +37,8 @@
                     @if ($another)<input type="hidden" name="another" value="1">@endif
                     <div class="ix-field">
                         <x-jet-label for="website_url" value="Website address" />
-                        <x-jet-input id="website_url" type="text" name="website" :value="old('website')" maxlength="255" autocomplete="url" placeholder="yourcompany.co.za" />
+                        <x-jet-input id="website_url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" name="website" :value="old('website')" maxlength="255" autocomplete="url" placeholder="yourcompany.co.za" aria-describedby="website_url-hint" :aria-invalid="$errors->has('website') ? 'true' : null" />
+                        @include('partials.capture-hint', ['field' => 'website', 'id' => 'website_url', 'words' => \App\Support\Capture\WebAddress::HINT])
                     </div>
                     <button type="submit" class="ix-btn ix-btn--ghost">Read my website</button>
                 </form>
@@ -50,7 +51,7 @@
                     @if ($another)<input type="hidden" name="another" value="1">@endif
                     <div class="ix-field">
                         <x-jet-label for="document_file" value="Document" />
-                        <input id="document_file" class="ix-input" type="file" name="document" accept=".pdf,.txt,application/pdf,text/plain">
+                        <input id="document_file" class="ix-input" type="file" name="document" accept=".pdf,.txt,application/pdf,text/plain" required>
                     </div>
                     <button type="submit" class="ix-btn ix-btn--ghost">Read my document</button>
                 </form>
