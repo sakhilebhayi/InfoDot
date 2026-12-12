@@ -25,7 +25,7 @@
                         <li>
                             <time datetime="{{ $inv->created_at->toIso8601String() }}">{{ $inv->created_at->format('j M Y') }}</time>
                             <span>
-                                <b>{{ $inv->isOpen() ? 'InfoDot is reviewing the business' : $inv->statusLabel() }}</b>@if ($inv->restricted) — out of the directory meanwhile @endif
+                                <b>{{ $inv->isOpen() ? 'InfoDot is reviewing the business' : $inv->statusLabel() }}</b>@if ($inv->restricted), out of the directory meanwhile @endif
                                 @if ($inv->message_to_business)<span class="ix-standing__msg">{{ $inv->message_to_business }}</span>@endif
                             </span>
                         </li>
@@ -56,7 +56,7 @@
                     @foreach ($appeals as $a)
                         <li>
                             <time datetime="{{ $a->created_at->toIso8601String() }}">{{ $a->created_at->format('j M Y') }}</time>
-                            <span><b>{{ \App\Models\BusinessAppeal::STATUSES[$a->status] }}</b> — appeal against a {{ $a->subject_type === 'investigation' ? 'review outcome' : 'verification decision' }}
+                            <span><b>{{ \App\Models\BusinessAppeal::STATUSES[$a->status] }}</b>: appeal against a {{ $a->subject_type === 'investigation' ? 'review outcome' : 'verification decision' }}
                                 @if ($a->decision_note)<span class="ix-standing__msg">{{ $a->decision_note }}</span>@endif
                                 @if ($a->status === 'upheld' && $a->subject_type === 'verification')<span class="ix-hint">You can <a href="{{ route('business.verification', $team) }}">apply for verification again</a>; reviewers will see this decision.</span>@endif
                             </span>

@@ -2,7 +2,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Report {{ $team->name }}</h1>
-            <p class="ix-lede">Tell InfoDot what is wrong. A reviewer looks at every report. A report alone changes nothing about the business — it is a reason to look, not a finding — and the business is never told who reported it.</p>
+            <p class="ix-lede">Tell InfoDot what is wrong. A reviewer looks at every report. A report alone changes nothing about the business. It is a reason to look, not a finding, and the business is never told who reported it.</p>
         </div>
         <a href="{{ route('business.show', $team) }}" class="ix-btn ix-btn--ghost">Back to the business</a>
     </div>

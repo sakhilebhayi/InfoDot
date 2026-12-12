@@ -75,7 +75,7 @@
     <div class="ix-biz">
         <figure class="ix-biz__yard">
             @if ($cover)
-                <img class="ix-biz__cover" src="{{ route('attachments.show', $cover) }}" alt="{{ $team->name }} — cover photograph" width="{{ $cover->meta['width'] ?? 1600 }}" height="{{ $cover->meta['height'] ?? 500 }}">
+                <img class="ix-biz__cover" src="{{ route('attachments.show', $cover) }}" alt="Cover photograph: {{ $team->name }}" width="{{ $cover->meta['width'] ?? 1600 }}" height="{{ $cover->meta['height'] ?? 500 }}">
             @else
                 <div class="ix-biz__field" aria-hidden="true"><span>{{ $team->code ?: 'IDNT' }}</span></div>
             @endif
@@ -132,7 +132,7 @@
                 @if ($sectionNo === 0)
                     <div class="ix-empty">
                         <h2>{{ $team->name }} has not filled in its profile yet</h2>
-                        <p>@if ($canEdit)Say what the business does, where it operates and what it looks like — that is what people here see first.@else This business has not said anything about itself yet.@endif</p>
+                        <p>@if ($canEdit)Say what the business does, where it operates and what it looks like. That is what people here see first.@else This business has not said anything about itself yet.@endif</p>
                         @if ($canEdit)<a href="{{ route('business.edit', $team) }}" class="ix-btn ix-btn--primary">Fill in the profile</a>@endif
                     </div>
                 @endif

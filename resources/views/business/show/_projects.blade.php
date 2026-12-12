@@ -19,7 +19,7 @@
                                         <ul class="ix-work__pics">
                                             @foreach ($pics as $shot)
                                                 <li><figure>
-                                                    <img src="{{ route('attachments.show', $shot) }}" alt="{{ $shot->caption ?: $project->title.' — photograph' }}" loading="lazy" width="{{ $shot->meta['width'] ?? 1600 }}" height="{{ $shot->meta['height'] ?? 1200 }}">
+                                                    <img src="{{ route('attachments.show', $shot) }}" alt="{{ $shot->caption ?: 'Photograph: '.$project->title }}" loading="lazy" width="{{ $shot->meta['width'] ?? 1600 }}" height="{{ $shot->meta['height'] ?? 1200 }}">
                                                     @if ($shot->caption)<figcaption>{{ $shot->caption }}</figcaption>@endif
                                                 </figure></li>
                                             @endforeach

@@ -108,7 +108,7 @@
                         <label class="ix-label" for="rating">How was it?</label>
                         <select class="ix-select" id="rating" name="rating" required>
                             @foreach ([5 => 'Excellent', 4 => 'Good', 3 => 'Fine', 2 => 'Poor', 1 => 'Not useful'] as $v => $l)
-                                <option value="{{ $v }}" @selected(($myFeedback->rating ?? null) === $v)>{{ $v }} — {{ $l }}</option>
+                                <option value="{{ $v }}" @selected(($myFeedback->rating ?? null) === $v)>{{ $v }}: {{ $l }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -229,7 +229,7 @@
                 <h2 class="ix-label ix-u-mt-20">Feedback (only you see the notes)</h2>
                 <ul class="ix-list">
                     @foreach ($feedback as $f)
-                        <li class="ix-u-p-10-14"><strong>{{ $f->rating }}/5</strong>@if($f->comment) — {{ $f->comment }}@endif</li>
+                        <li class="ix-u-p-10-14"><strong>{{ $f->rating }}/5</strong>@if($f->comment): {{ $f->comment }}@endif</li>
                     @endforeach
                 </ul>
             @endif

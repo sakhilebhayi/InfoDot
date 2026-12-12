@@ -1,7 +1,7 @@
 <section class="ix-tried" aria-labelledby="tried-h">
     <div class="ix-tried__head">
         <h2 id="tried-h">Tried in practice</h2>
-        <p class="ix-hint" style="margin:0">These are people saying they implemented this and it worked for them — community-reported, not independently verified, and no promise it works for every business.</p>
+        <p class="ix-hint" style="margin:0">These are people saying they implemented this and it worked for them. They are community-reported, not independently verified, and no promise it works for every business.</p>
     </div>
 
     @if (session('confirmation-status'))
@@ -12,7 +12,7 @@
         @unless ($isAuthor)
             <button type="button" class="ix-btn {{ $mine ? '' : 'ix-btn--primary' }}" wire:click="toggle" aria-pressed="{{ $mine ? 'true' : 'false' }}">
                 <span class="material-symbols-rounded" aria-hidden="true">{{ $mine ? 'check_circle' : 'task_alt' }}</span>
-                {{ $mine ? 'You tried this — undo' : 'I tried this and it works' }}
+                {{ $mine ? 'You tried this. Undo' : 'I tried this and it works' }}
             </button>
         @endunless
         <p class="ix-tried__count" aria-live="polite">

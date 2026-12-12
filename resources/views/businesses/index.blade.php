@@ -140,7 +140,7 @@
             <section class="ix-dir__browse ix-featured" aria-labelledby="feat-h">
                 <div class="ix-featured__head">
                     <h2 id="feat-h" class="ix-dir__h2">Featured</h2>
-                    <p class="ix-hint">A placement InfoDot gave under <a href="{{ route('businesses.featured') }}">published rules</a> — not a rating, a recommendation or a verification.</p>
+                    <p class="ix-hint">A placement InfoDot gave under <a href="{{ route('businesses.featured') }}">published rules</a>. It is not a rating, a recommendation or a verification.</p>
                 </div>
                 <ul class="ix-dir__results is-grid">
                     @foreach ($featured as $team)
