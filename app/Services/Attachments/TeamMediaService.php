@@ -50,6 +50,48 @@ class TeamMediaService
      */
     public function put(User $user, Team $team, string $role, UploadedFile $file, ?array $crop = null, ?string $caption = null, ?int $ref = null): Attachment
     {
+        $this->checkRole($role, $ref);
+        [$mime, $width, $height] = $this->checkPicture($role, $file);
+        [$bytes, $asPng, $outW, $outH] = $this->process($file, $mime, $width, $height, $role, $crop);
+
+        $uuid = (string) Str::uuid();
+        $path = 'attachments/branding/'.now()->format('Y/m').'/'.$uuid.'.'.($asPng ? 'png' : 'jpg');
+        if (! Storage::disk(Attachment::DISK)->put($path, $bytes)) {
+            throw ValidationException::withMessages(['file' => 'The image could not be stored. Try again.']);
+        }
+
+        $branding = in_array($role, ['logo', 'cover'], true);
+        $attachment = new Attachment;
+        $attachment->uuid = $uuid;
+        $attachment->user_id = $user->id;
+        $attachment->team_id = $team->id;
+        $attachment->kind = Attachment::IMAGE;
+        $attachment->role = $role;
+        $attachment->path = $path;
+        $attachment->thumb_path = null; // branding derivatives are already display-sized
+        $attachment->name = Str::limit($team->name, 120, '').' '.$role.($asPng ? '.png' : '.jpg');
+        $attachment->mime = $asPng ? 'image/png' : 'image/jpeg';
+        $attachment->size = strlen($bytes);
+        $attachment->caption = in_array($role, ['gallery', 'project'], true) && $caption !== null ? Str::limit(trim($caption), 500, '') : null;
+        // Logo and cover carry a fingerprint for impersonation matching (R-29 §17).
+        $attachment->meta = ['width' => $outW, 'height' => $outH]
+            + ($ref !== null ? ['ref' => $ref] : [])
+            + ($branding && ($hash = ImageFingerprint::of($bytes)) ? ['dhash' => $hash] : []);
+        $attachment->attachable()->associate($team);
+
+        $this->retireCurrent($team, $role, $ref);
+        $attachment->save();
+
+        if ($branding) {
+            $this->protectBranding($team);
+        }
+
+        return $attachment;
+    }
+
+    /** The role is one InfoDot knows, and a picture of one item (a service, a project) says which item, while no other picture does. */
+    private function checkRole(string $role, ?int $ref): void
+    {
         if (! in_array($role, self::ROLES, true)) {
             throw ValidationException::withMessages(['role' => 'Unknown image role.']);
         }
@@ -57,7 +99,17 @@ class TeamMediaService
         if (in_array($role, self::REF_ROLES, true) !== ($ref !== null)) {
             throw ValidationException::withMessages(['file' => 'That picture has nothing to belong to.']);
         }
+    }
 
+    /**
+     * Everything a picture must pass before it is decoded, in this order: the server can process images, the upload arrived whole and
+     * within the size, its sniffed type is an image, its header can be read, it is not a pixel bomb, it is big enough for the role, and
+     * this process has the memory to decode it.
+     *
+     * @return array{0: string, 1: int, 2: int} sniffed mime, width and height
+     */
+    private function checkPicture(string $role, UploadedFile $file): array
+    {
         if (! function_exists('imagecreatefromstring')) {
             throw ValidationException::withMessages(['file' => 'Image processing is not available on this server right now.']);
         }
@@ -97,49 +149,38 @@ class TeamMediaService
             throw ValidationException::withMessages(['file' => 'That image is too large to process here. Export a smaller copy (about 4000 pixels on the long side) and try again.']);
         }
 
+        return [$mime, (int) $info[0], (int) $info[1]];
+    }
+
+    /**
+     * Decode, crop and re-encode: the stored file is always this derivative, never the raw upload. A logo keeps PNG transparency;
+     * photographs are flattened to JPEG.
+     *
+     * @return array{0: string, 1: bool, 2: int, 3: int} the encoded bytes, whether they are PNG, and the output size
+     */
+    private function process(UploadedFile $file, string $mime, int $width, int $height, string $role, ?array $crop): array
+    {
         $source = @imagecreatefromstring((string) file_get_contents($file->getRealPath()));
         if ($source === false) {
             throw ValidationException::withMessages(['file' => 'That image could not be decoded.']);
         }
 
-        [$image, $outW, $outH] = $this->render($source, $info[0], $info[1], $role, $this->cleanCrop($crop));
+        [$image, $outW, $outH] = $this->render($source, $width, $height, $role, $this->cleanCrop($crop));
         imagedestroy($source);
 
-        // A logo keeps PNG transparency; photographs are flattened to JPEG.
         $asPng = $role === 'logo' && in_array($mime, ['image/png', 'image/webp', 'image/gif'], true);
         ob_start();
         $asPng ? imagepng($image, null, 8) : imagejpeg($image, null, 82);
         $bytes = (string) ob_get_clean();
         imagedestroy($image);
 
-        $uuid = (string) Str::uuid();
-        $path = 'attachments/branding/'.now()->format('Y/m').'/'.$uuid.'.'.($asPng ? 'png' : 'jpg');
-        if (! Storage::disk(Attachment::DISK)->put($path, $bytes)) {
-            throw ValidationException::withMessages(['file' => 'The image could not be stored. Try again.']);
-        }
+        return [$bytes, $asPng, $outW, $outH];
+    }
 
-        $attachment = new Attachment;
-        $attachment->uuid = $uuid;
-        $attachment->user_id = $user->id;
-        $attachment->team_id = $team->id;
-        $attachment->kind = Attachment::IMAGE;
-        $attachment->role = $role;
-        $attachment->path = $path;
-        $attachment->thumb_path = null; // branding derivatives are already display-sized
-        $attachment->name = Str::limit($team->name, 120, '').' '.$role.($asPng ? '.png' : '.jpg');
-        $attachment->mime = $asPng ? 'image/png' : 'image/jpeg';
-        $attachment->size = strlen($bytes);
-        $branding = in_array($role, ['logo', 'cover'], true);
-        $attachment->caption = in_array($role, ['gallery', 'project'], true) && $caption !== null ? Str::limit(trim($caption), 500, '') : null;
-        // Logo and cover carry a fingerprint for impersonation matching (R-29 §17).
-        $attachment->meta = ['width' => $outW, 'height' => $outH]
-            + ($ref !== null ? ['ref' => $ref] : [])
-            + ($branding && ($hash = ImageFingerprint::of($bytes)) ? ['dhash' => $hash] : []);
-        $attachment->attachable()->associate($team);
-
-        // One current logo, one current cover and one picture per offering; the gallery and
-        // project pictures accumulate. History stays.
-        if ($branding) {
+    /** One current logo, one current cover and one picture per offering; the gallery and project pictures accumulate. History stays. */
+    private function retireCurrent(Team $team, string $role, ?int $ref): void
+    {
+        if (in_array($role, ['logo', 'cover'], true)) {
             Attachment::query()
                 ->where('attachable_type', 'team')->where('attachable_id', $team->id)
                 ->where('role', $role)->whereNull('superseded_at')
@@ -147,18 +188,15 @@ class TeamMediaService
         } elseif ($role === 'offering') {
             $this->retire($team, 'offering', $ref);
         }
+    }
 
-        $attachment->save();
-
-        // A verified business's new branding becomes protected; anyone else's is compared with it.
-        if ($branding) {
-            $identity = app(IdentityProtection::class);
-            if (! $identity->refreshBranding($team)) {
-                $identity->evaluate($team, 'media_uploaded');
-            }
+    /** A verified business's new branding becomes protected; anyone else's is compared with it. */
+    private function protectBranding(Team $team): void
+    {
+        $identity = app(IdentityProtection::class);
+        if (! $identity->refreshBranding($team)) {
+            $identity->evaluate($team, 'media_uploaded');
         }
-
-        return $attachment;
     }
 
     /**
@@ -244,34 +282,14 @@ class TeamMediaService
             return [$out, $w, $h];
         }
 
-        // The source window to read from: the given crop, else a centred window of the right shape.
+        // The output shape for the role; window() picks the part of the source that fills it.
         [$targetW, $targetH] = $role === 'logo'
             ? [self::LOGO_SIZE, self::LOGO_SIZE]
             : [self::COVER_W, self::COVER_H];
 
         $aspect = $targetW / $targetH;
 
-        if ($crop !== null) {
-            $cx = (int) round($crop['x'] * $sw);
-            $cy = (int) round($crop['y'] * $sh);
-            $cw = max(1, (int) round($crop['w'] * $sw));
-            $ch = max(1, (int) round($crop['h'] * $sh));
-            $cw = min($cw, $sw - $cx);
-            $ch = min($ch, $sh - $cy);
-        } else {
-            // Centre-crop to the target shape.
-            if ($sw / $sh > $aspect) {
-                $ch = $sh;
-                $cw = max(1, (int) round($sh * $aspect));
-                $cx = (int) floor(($sw - $cw) / 2);
-                $cy = 0;
-            } else {
-                $cw = $sw;
-                $ch = max(1, (int) round($sw / $aspect));
-                $cx = 0;
-                $cy = (int) floor(($sh - $ch) / 2);
-            }
-        }
+        [$cx, $cy, $cw, $ch] = $this->window($sw, $sh, $aspect, $crop);
 
         // Never upscale past the source: shrink the output to what the window can honestly fill.
         $outW = min($targetW, max(1, $cw));
@@ -286,6 +304,34 @@ class TeamMediaService
         imagealphablending($out, false);
 
         return [$out, $outW, $outH];
+    }
+
+    /**
+     * The part of the source to read from: the given crop, else a centred window of the target shape.
+     *
+     * @param  array{x: float, y: float, w: float, h: float}|null  $crop
+     * @return array{0: int, 1: int, 2: int, 3: int} x, y, width and height in source pixels
+     */
+    private function window(int $sw, int $sh, float $aspect, ?array $crop): array
+    {
+        if ($crop !== null) {
+            $cx = (int) round($crop['x'] * $sw);
+            $cy = (int) round($crop['y'] * $sh);
+            $cw = max(1, (int) round($crop['w'] * $sw));
+            $ch = max(1, (int) round($crop['h'] * $sh));
+
+            return [$cx, $cy, min($cw, $sw - $cx), min($ch, $sh - $cy)];
+        }
+
+        if ($sw / $sh > $aspect) {
+            $cw = max(1, (int) round($sh * $aspect));
+
+            return [(int) floor(($sw - $cw) / 2), 0, $cw, $sh];
+        }
+
+        $ch = max(1, (int) round($sw / $aspect));
+
+        return [0, (int) floor(($sh - $ch) / 2), $sw, $ch];
     }
 
     /** @return array{x: float, y: float, w: float, h: float}|null */
