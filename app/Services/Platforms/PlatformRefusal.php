@@ -43,7 +43,7 @@ class PlatformRefusal
 
         $canActivate = $manages && $offer !== 'paid' && in_array($reason, [AccessDecision::NOT_ACTIVATED, AccessDecision::CANCELLED, AccessDecision::EXPIRED], true);
         $free = $offer === 'free'
-            ? "{$platform} is free to switch on."
+            ? "{$platform} has no charge to switch on."
             : "No price has been set for {$platform}, so nothing is charged. Nothing will be charged later unless the owner agrees to a price first.";
 
         [$title, $message] = match ($reason) {
