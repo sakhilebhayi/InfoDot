@@ -318,3 +318,16 @@ Routes still cache as the deploy caches them (`route:cache`, 556 routes).
 **How it was checked:** `vite build` before and after gives the same stylesheet, byte for byte, under the same file name (`app-DaKKuFW1.css`), so no page can look different. The build output was not committed.
 
 **Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58; Pint clean.
+
+## 4l: resources/js/controls.js
+
+`controls.js` (559 lines) held three separate form controls and the two helpers they share. It is now 15 lines that register the three on `alpine:init` in the same order, from `resources/js/controls/`: `shared.js` (29 lines: the id counter and placing a panel), `combobox.js` (204, the searchable select), `date-picker.js` (231) and `dropzone.js` (98). The id counter stays one counter in one module, so ids come out in the same sequence across every control on a page. The code moved unchanged apart from indentation; made by `tools/split_controls_js.py`, which cuts at the section headings and stops if one is missing.
+
+**How it was checked:**
+- `tools/alpine_controls_dump.mjs` (committed first, on its own) loads `controls.js` in Node with a stand-in Alpine and prints each control's name, factory and every method, lines trimmed. Before and after: identical (1,280 lines). The shared helpers were compared as text: identical apart from `export`.
+- `tests/Js/controls-lib.test.mjs`: 7 passed. `vite build`: builds (output not committed).
+- The browser specs that use these controls (F investor walkthrough, H accessibility, I keyboard) in Chromium on the split code: 14 passed. The run rewrites `docs/programme/r49/ACCESSIBILITY_SCAN.md` with a demo record's number; that change was put back.
+
+**Found, not fixed:** `tests/Js/controls-lib.test.mjs` is not run by CI or by `php artisan test`; it runs only by hand (`node --test tests/Js/`).
+
+**Checks:** full suite 4,886 passed; PHPStan clean, baseline 58 of 58.
