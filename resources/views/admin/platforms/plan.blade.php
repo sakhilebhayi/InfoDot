@@ -1,7 +1,7 @@
 <x-app-layout :title="$plan->name">
     @include('admin.platforms._tabs', ['current' => 'catalogue'])
 
-    @php $models = ['free' => 'Free', 'included' => 'Included', 'subscription' => 'Subscription', 'per_user' => 'Per person', 'usage' => 'By usage', 'enterprise' => 'Enterprise']; @endphp
+    @php $models = ['free' => 'No charge', 'included' => 'Included', 'subscription' => 'Subscription', 'per_user' => 'Per person', 'usage' => 'By usage', 'enterprise' => 'Enterprise']; @endphp
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">{{ $plan->name }}</h1>
