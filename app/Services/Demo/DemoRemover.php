@@ -103,28 +103,7 @@ class DemoRemover
      */
     private function plan(): array
     {
-        /** @var array<string, array<string, true>> $keyed table => keys to delete */
-        $keyed = [];
-        $order = [];
-        /** @var array<string, list<string>> $aliases table => the names a polymorphic column may use for it */
-        $aliases = [];
-        $keys = [];
-
-        foreach (DemoRecord::query()->orderBy('id')->get() as $record) {
-            if (! class_exists($record->record_type) || ! is_subclass_of($record->record_type, Model::class)) {
-                continue;
-            }
-
-            $model = new ($record->record_type);
-            $table = $model->getTable();
-            $keys[$table] = $model->getKeyName();
-            $aliases[$table] = array_values(array_unique([$record->record_type, $model->getMorphClass()]));
-
-            if (! isset($keyed[$table][$record->record_id])) {
-                $keyed[$table][$record->record_id] = true;
-                $order[] = [$table, $keys[$table], $record->record_id];
-            }
-        }
+        [$keyed, $order, $aliases, $keys] = $this->registered();
 
         $demoUsers = $keyed['users'] ?? [];
         $foreign = [];
@@ -170,6 +149,40 @@ class DemoRemover
         $emails = $demoUsers === [] ? [] : DB::table('users')->whereIn('id', array_keys($demoUsers))->pluck('email')->map(fn ($e) => (string) $e)->all();
 
         return ['keyed' => $keyed, 'order' => $order, 'links' => $links, 'foreign' => $foreign, 'emails' => $emails];
+    }
+
+    /**
+     * The rows the register names, once each, in register order. A register row that does not name a model class is
+     * skipped. A table's polymorphic names come from the last register row for it.
+     *
+     * @return array{0: array<string, array<string, true>>, 1: list<array{0: string, 1: string, 2: string}>, 2: array<string, list<string>>, 3: array<string, string>}
+     */
+    private function registered(): array
+    {
+        /** @var array<string, array<string, true>> $keyed table => keys to delete */
+        $keyed = [];
+        $order = [];
+        /** @var array<string, list<string>> $aliases table => the names a polymorphic column may use for it */
+        $aliases = [];
+        $keys = [];
+
+        foreach (DemoRecord::query()->orderBy('id')->get() as $record) {
+            if (! class_exists($record->record_type) || ! is_subclass_of($record->record_type, Model::class)) {
+                continue;
+            }
+
+            $model = new ($record->record_type);
+            $table = $model->getTable();
+            $keys[$table] = $model->getKeyName();
+            $aliases[$table] = array_values(array_unique([$record->record_type, $model->getMorphClass()]));
+
+            if (! isset($keyed[$table][$record->record_id])) {
+                $keyed[$table][$record->record_id] = true;
+                $order[] = [$table, $keys[$table], $record->record_id];
+            }
+        }
+
+        return [$keyed, $order, $aliases, $keys];
     }
 
     /**
