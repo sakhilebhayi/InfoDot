@@ -3,7 +3,9 @@
 namespace Tests\Feature\Phase5e;
 
 use App\Mail\AccountClosed;
+use App\Mail\LicenceNotice;
 use App\Mail\SecurityNotice;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -259,5 +261,10 @@ class AccountMailsPinTest extends TestCase
             $this->assertStringNotContainsString(route('notices.preferences'), $html);
             $this->assertStringContainsString('All rights reserved.', $html, 'the rest of the footer stays');
         }
+
+        // An email people can switch off still offers the link.
+        $html = (new LicenceNotice('A licence payment failed', ['One line.'], Team::factory()->create(), $this->person()))->render();
+        $this->assertStringContainsString('Manage your notifications', $html);
+        $this->assertStringContainsString(route('notices.preferences'), $html);
     }
 }
