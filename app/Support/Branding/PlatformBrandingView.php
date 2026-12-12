@@ -70,14 +70,7 @@ final class PlatformBrandingView
         $catalogue = PlatformCatalogue::query()->where('key', $slug)->first();
 
         $name = self::text($row?->display_name) ?? self::text($catalogue?->name) ?? self::text($registry['name'] ?? null) ?? self::text($platform->name) ?? ucfirst($slug);
-
-        // Before a row exists, the platform's recorded identity (config/platform_branding.php, from its own design record) answers;
-        // the registry accent is the last resort for the one colour a platform always has.
-        $identity = (array) config('platform_branding.'.$slug, []);
-        $primary = self::hex($row?->primary_color) ?? self::hex($identity['primary'] ?? null) ?? self::hex($registry['accent'] ?? null) ?? '#2f8fd6';
-        $accent = self::hex($row?->accent_color) ?? self::hex($identity['accent'] ?? null) ?? $primary;
-        $secondary = self::hex($row?->secondary_color) ?? self::hex($identity['secondary'] ?? null) ?? $primary;
-        $mode = in_array($row?->mode, PlatformBranding::MODES, true) ? (string) $row->mode : (in_array($identity['mode'] ?? null, PlatformBranding::MODES, true) ? (string) $identity['mode'] : 'light');
+        [$primary, $secondary, $accent, $mode] = self::colours($slug, $row, $registry);
 
         return new self(
             slug: $slug,
@@ -101,6 +94,29 @@ final class PlatformBrandingView
             logoDarkUrl: self::bundledLogoDark($slug),
             heroSet: self::bundledHero($slug),
         );
+    }
+
+    /**
+     * Primary, secondary and accent colours and the mode. Before a row exists, the platform's recorded identity
+     * (config/platform_branding.php, from its own design record) answers; the registry accent is the last resort for
+     * the one colour a platform always has. Accent and secondary follow the primary when nothing names them.
+     *
+     * @param  array<string, mixed>  $registry
+     * @return array{0: string, 1: string, 2: string, 3: string}
+     */
+    private static function colours(string $slug, ?PlatformBranding $row, array $registry): array
+    {
+        $identity = (array) config('platform_branding.'.$slug, []);
+        $primary = self::hex($row?->primary_color) ?? self::hex($identity['primary'] ?? null) ?? self::hex($registry['accent'] ?? null) ?? '#2f8fd6';
+        $secondary = self::hex($row?->secondary_color) ?? self::hex($identity['secondary'] ?? null) ?? $primary;
+        $accent = self::hex($row?->accent_color) ?? self::hex($identity['accent'] ?? null) ?? $primary;
+
+        return [$primary, $secondary, $accent, self::mode($row?->mode) ?? self::mode($identity['mode'] ?? null) ?? 'light'];
+    }
+
+    private static function mode(mixed $value): ?string
+    {
+        return in_array($value, PlatformBranding::MODES, true) ? (string) $value : null;
     }
 
     /** The custom properties a page sets on its root element. Every value was validated above, so the string is safe. */
