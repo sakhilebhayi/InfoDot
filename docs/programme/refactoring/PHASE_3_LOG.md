@@ -59,4 +59,39 @@ The three services with the most complex methods after 3a. In each, one method d
 - PHPStan: clean;
 - Pint: clean.
 
-**Next in Phase 3:** `KnowledgeSeeder` (39), `PlatformSubscriptionEventsController` (37), `PlatformRefusal` (37), `PlatformActivityFeed` (37), `ProcessDocuments` (34).
+
+## 3c: five more High-risk files
+
+The five remaining files with a method scoring 34 or more. As before, each long method now calls named steps in the same order, and nothing new is added.
+
+| File | Lines | Highest complexity | Longest method (lines) | Steps now |
+|---|---|---|---|---|
+| `Knowledge/KnowledgeSeeder` | 344 → 391 | 39 → 17 | 124 → 53 | `parseFile()` now calls `frontMatter()`, `checkFields()` and `steps()`. The errors come out in the same order, in the same words. |
+| `Api/PlatformSubscriptionEventsController` | 166 → 209 | 37 → 20 | 35 → 32 | The platform and licence shape checks now share `eventId()`, `string()`, `optionalString()`, `uuid()`, `money()`, `date()` and `periodAhead()`. The date check had been written out twice. |
+| `Platforms/PlatformRefusal` | 133 → 202 | 37 → 11 | 80 → 28 | `explain()` now calls `facts()` (about the platform and the reader), `wording()`, `switchedOff()`, `unpaid()` and `toFinance()`. |
+| `Workspace/PlatformActivityFeed` | 458 → 477 | 37 → 26 | 63 → 63 | `row()` now calls `dueOn()`, `complete()` and `memberId()`. The 26 left comes from reading each field with its default, which I left as it is. The 63-line method is `receive()`, untouched. |
+| `Processes/ProcessDocuments` | 351 → 409 | 34 → 18 | 78 → 68 | `document()` now calls `heading()`, `sections()`, `step()`, `facts()`, `indicators()` and `platforms()`. The 18 and the 68 lines left are `send()`, untouched. |
+
+**Tests first.** These were committed on their own (`a071b1d6`) before any refactoring, and ran against the unchanged code. All 98 passed.
+
+- **`Knowledge/KnowledgeEntryRulesTest`** (29 tests): every rule an entry file must meet, broken one at a time, with the exact words each error gives and the order when several break at once. Also covers a good file read field for field, and that errors from earlier files are kept. Before this, most of these messages were not covered.
+- **`Platforms/SubscriptionEventShapesTest`** (39 tests): every shape rule for both kinds of event, one at a time, including an impossible date such as 2026-13-45, which was not covered. A broken rule is a 400 and changes nothing; a body that keeps every rule gets past the shape check.
+- **`Platforms/RefusalWordingTest`** (2 tests): every refusal page compared with a snapshot taken from the unchanged code. That is 252 pages: 14 reasons, 6 kinds of reader and 3 kinds of price. The snapshot is `tests/Fixtures/refusal-wording.json`. It holds 68 different messages and covers the activate, ask-the-owner, Dot.Finance and owner-with-no-name paths.
+  - The personal workspace gets a random id on each run. I first wrote the snapshot with that id in it. When the tests ran together it failed, so the test now masks that one field. The snapshot was written again, still from the unchanged `PlatformRefusal`, and that field is the only difference.
+- **`Workspace/ActivityRowRulesTest`** (26 tests): each rule a reported item must meet, one at a time; items without a usable id dropped without naming them; a good item kept field for field; and the defaults.
+- **`Processes/ProcessDocumentTextTest`** (2 tests): the procedure document word for word, for a process that fills every part and one that fills almost nothing. The documents are in `tests/Fixtures/process-document-*.txt`. Before this, the measures and platforms parts were not covered.
+
+The two snapshot tests can write their snapshots again with an environment switch. A refactoring must never need that switch; it is there for when the wording is changed on purpose.
+
+**Checks:**
+- the related suites passed: platforms and licensing (502), workspace (73), processes (214), knowledge (475);
+- full suite: 4,437 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**What is left.** Three methods in `app/` still score 30 or more:
+- `NoticeWords::words()` (34);
+- `PlatformCatalogueController::history()` (32);
+- `MemoryRecommendationsClient::item()` (31).
+
+They are the next candidates.
