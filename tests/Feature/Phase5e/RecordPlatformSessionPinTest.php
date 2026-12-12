@@ -135,15 +135,24 @@ class RecordPlatformSessionPinTest extends TestCase
         $this->assertNull($platform->fresh()->last_authenticated_at);
     }
 
-    public function test_an_inactive_platform_and_a_user_id_with_no_account_are_still_recorded(): void
+    public function test_a_switched_off_platform_records_nothing(): void
     {
+        $user = User::factory()->create();
         $platform = $this->makePlatform('pin', ['status' => 'inactive']);
+
+        $this->fire((string) $user->id, 'client-pin');
+
+        $this->assertSame(0, SsoPlatformSession::query()->count());
+        $this->assertNull($platform->fresh()->last_authenticated_at);
+    }
+
+    public function test_a_user_id_with_no_account_records_nothing(): void
+    {
+        $platform = $this->makePlatform('pin');
 
         $this->fire('999999', 'client-pin');
 
-        $session = SsoPlatformSession::query()->sole();
-        $this->assertSame(999999, (int) $session->user_id);
-        $this->assertSame($platform->id, (int) $session->dot_platform_id);
-        $this->assertNotNull($platform->fresh()->last_authenticated_at);
+        $this->assertSame(0, SsoPlatformSession::query()->count());
+        $this->assertNull($platform->fresh()->last_authenticated_at);
     }
 }

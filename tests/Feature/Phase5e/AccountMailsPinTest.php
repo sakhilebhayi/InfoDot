@@ -63,7 +63,7 @@ class AccountMailsPinTest extends TestCase
         $this->assertSame('Your Other account was deleted', $mail->envelope()->subject);
     }
 
-    public function test_account_closed_content_cleans_the_name_but_the_public_property_wins_in_the_view(): void
+    public function test_account_closed_shows_the_cleaned_name_in_the_email(): void
     {
         $mail = new AccountClosed('Zodwa <b>Dl</b> *star*', 'when');
 
@@ -71,8 +71,9 @@ class AccountMailsPinTest extends TestCase
         $this->assertSame('', (new AccountClosed('<i></i>', 'when'))->content()->with['name']);
 
         $html = $mail->render();
-        $this->assertSame('Zodwa <b>Dl</b> *star*', $mail->buildViewData()['name']);
-        $this->assertStringContainsString('Hello Zodwa &lt;b&gt;Dl&lt;/b&gt;', $html);
+        $this->assertSame('Zodwa Dl star', $mail->buildViewData()['name']);
+        $this->assertStringContainsString('Hello Zodwa Dl star,', $html);
+        $this->assertStringNotContainsString('&lt;b&gt;', $html);
     }
 
     public function test_account_closed_renders_word_for_word(): void
