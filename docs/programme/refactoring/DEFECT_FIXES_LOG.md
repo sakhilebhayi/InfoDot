@@ -111,3 +111,11 @@ Not changed: businesses already suspended or lapsed this way on the live site ke
 The Phase 5 finding: InfoDot's form list takes each form's id from a field called `uuid`, but linking refuses any id that is not digits, so real uuids could never be linked. Dot.Forms' own code (main) settles it: its forms have number ids (`$table->id()`), its record list sends `(string) $form->id` in the `uuid` field, and its link endpoint (`InfoDotProcessStartController`) also accepts digits only. Both sides agree, so nothing is broken. The digits check stays and the contract is now written next to it; if Dot.Forms ever moves to real uuids, both of its endpoints and this check change together.
 
 The other half of the finding was a real defect: with no trusted Dot.Forms address, linking said "Choose it again from the list", which cannot help. It now says "Dot.Forms is not connected here yet, so no form can be linked. Try again later." Test first: `ProcessFormStartsPinTest` changed and failed on the unchanged code.
+
+## Laravel Cashier decided: removed (owner asked for a decision, 2026-12-12)
+
+Cashier (Stripe) was installed but unused: InfoDot takes no Stripe payments, payments are Dot.Finance's, and the commercial plan uses Paystack. Its only uses were the `Billable` trait on `User`, which nothing called, and `Cashier::ignoreRoutes()`, which kept its webhook switched off.
+
+Phase 1 guessed that production holds Cashier's tables. It does not: every lock file in the history holds Cashier 16, which only publishes its migrations and never runs them itself, and this app never published them (no Cashier migration in `database/migrations`). So there is nothing to drop on the live database.
+
+Removed: `laravel/cashier` and the three packages only it needed (`stripe/stripe-php`, `moneyphp/money`, `symfony/polyfill-intl-icu`); the trait and the provider call. `UnusedCodeRemovedTest` was written first and failed before the removal; `SecurityFixesTest` still proves `/stripe/webhook` answers "not found". `composer audit` clean.

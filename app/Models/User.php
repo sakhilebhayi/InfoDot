@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Laravel\Cashier\Billable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Jetstream\HasTeams;
@@ -25,7 +24,6 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
  */
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use Billable;
     use HasApiTokens;
     use HasFactory;
     use HasProfilePhoto;

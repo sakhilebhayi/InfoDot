@@ -68,7 +68,6 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\NotPwnedVerifier;
 use Illuminate\Validation\Rules\Password;
-use Laravel\Cashier\Cashier;
 use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
 use Laravel\Fortify\Events\TwoFactorAuthenticationEnabled;
@@ -93,10 +92,6 @@ class AppServiceProvider extends ServiceProvider
         // The commercial settings are read once per request (or queued job) from the audit trail (commercial readiness C3).
         $this->app->scoped(CommercialSettings::class);
         $this->app->scoped(BillingTestRecipients::class);
-
-        // Cashier registers POST /stripe/webhook. InfoDot takes no payments through Stripe (payments are Dot.Finance's), so the route is
-        // never registered, whatever is in the environment (R-72, F-03).
-        Cashier::ignoreRoutes();
 
         // R-72 (S-03): the breached-password check asks Pwned Passwords for the first five characters of the password's SHA-1 hash only.
         // Laravel's default waits up to 30 seconds; three is plenty, and if the service does not answer the password is not refused.
