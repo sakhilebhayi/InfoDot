@@ -115,6 +115,24 @@ class AppServiceProvider extends ServiceProvider
     {
         EssentialCron::listen();
 
+        // In this order: listeners for the same event run in the order they are added.
+        $this->passwordsAndLazyLoading();
+        $this->frameworkMail();
+        $this->canonicalUrl();
+        $this->wayInPages();
+        $this->livewireComponents();
+        $this->demonstrationAndMail();
+        $this->funnelEvents();
+        $this->accountMail();
+        $this->knowledgeEvents();
+        $this->jetstreamComponents();
+        $this->rateLimiters();
+        $this->morphMap();
+    }
+
+    /** Password rules, and lazy loading logged on the live site. */
+    private function passwordsAndLazyLoading(): void
+    {
         // R-72 (S-03): every new or changed password is at least 12 characters and not one found in a public breach.
         Password::defaults(fn () => Password::min(12)->uncompromised());
 
@@ -123,7 +141,11 @@ class AppServiceProvider extends ServiceProvider
             Model::preventLazyLoading();
             Model::handleLazyLoadingViolationUsing(new LazyLoadLog);
         }
+    }
 
+    /** The wording of the two framework emails. */
+    private function frameworkMail(): void
+    {
         // R-72 (E-13): the two framework emails speak in InfoDot's own words, without the default "Regards" sign-off.
         ResetPassword::toMailUsing(fn ($notifiable, string $token) => (new MailMessage)
             ->subject('Choose a new InfoDot password')
@@ -141,11 +163,19 @@ class AppServiceProvider extends ServiceProvider
             ->action('Confirm my email address', $url)
             ->line('If you did not create an InfoDot account, you can ignore this email.')
             ->salutation('InfoDot'));
+    }
 
+    /** On the live site, one canonical address for every page. */
+    private function canonicalUrl(): void
+    {
         if ($this->app->isProduction()) {
             CanonicalUrl::apply($this->app->runningInConsole() ? null : $this->app['request']);
         }
+    }
 
+    /** What the sign-in and onboarding pages know about the platform that sent the person, and entitlement notices. */
+    private function wayInPages(): void
+    {
         // R-54: the way-in pages know which platform started the sign-in, and only the allowlisted branding of it (null on a
         // direct visit). Resolved lazily from the server-side pending request; nothing in the address is read.
         View::composer(['auth.*', 'onboarding.*', 'layouts.guest'], function ($view) {
@@ -161,7 +191,11 @@ class AppServiceProvider extends ServiceProvider
 
         // R-50: the owner and administrators of a company are told when its entitlement to a platform changes.
         PlatformNotices::register();
+    }
 
+    /** InfoDot's own versions of four Jetstream Livewire components. */
+    private function livewireComponents(): void
+    {
         // Jetstream's team member manager with a server-side check on cancelling invitations (app/Livewire/Teams/TeamMemberManager.php).
         Livewire::component('teams.team-member-manager', TeamMemberManager::class);
         // R-49: the owner hands a company to one of its members (app/Livewire/Teams/TransferOwnershipForm.php).
@@ -170,7 +204,11 @@ class AppServiceProvider extends ServiceProvider
         Livewire::component('teams.delete-team-form', DeleteTeamForm::class);
         // Jetstream's profile form, returning to the account page after a picture is saved (app/Livewire/Profile/UpdateProfileInformationForm.php).
         Livewire::component('profile.update-profile-information-form', UpdateProfileInformationForm::class);
+    }
 
+    /** The demonstration register, the reserved-domain mail guard and the sign-in audit. */
+    private function demonstrationAndMail(): void
+    {
         // R-49: the demonstration register hears of every record created, and keeps the ones `demo:install` or a demonstration account made.
         Event::listen('eloquent.created: *', function (string $event, array $models): void {
             $this->app->make(DemoRegistry::class)->created($models[0]);
@@ -178,7 +216,11 @@ class AppServiceProvider extends ServiceProvider
         // R-49: nothing is ever mailed to an address on a reserved domain (the demonstration accounts' addresses are).
         Event::listen(MessageSending::class, SkipMailToReservedDomains::class);
         Event::subscribe(RecordAuthEvents::class);
+    }
 
+    /** Steps of the onboarding funnel, recorded from framework and Jetstream events. */
+    private function funnelEvents(): void
+    {
         // R-59 Phase 1B: the moment an address is confirmed is a step of its own in the funnel.
         Event::listen(Verified::class, function (Verified $e): void {
             if ($e->user instanceof User) {
@@ -214,7 +256,11 @@ class AppServiceProvider extends ServiceProvider
                 app(OnboardingEvents::class)->record($e->user, 'company_joined', $e->team);
             }
         });
+    }
 
+    /** Account and membership emails to the person an event is about. */
+    private function accountMail(): void
+    {
         // R-64 phase 7: account protection and company membership, told to the person they are about.
         Event::listen(TwoFactorAuthenticationEnabled::class, fn ($e) => $e->user instanceof User && app(AccountMail::class)->twoFactor($e->user, true));
         Event::listen(TwoFactorAuthenticationDisabled::class, fn ($e) => $e->user instanceof User && app(AccountMail::class)->twoFactor($e->user, false));
@@ -241,7 +287,11 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         Event::listen(Verified::class, fn (Verified $e) => $e->user instanceof User && app(AccountMail::class)->welcome($e->user));
+    }
 
+    /** Where community knowledge events go: the points ledger, milestones, in-app notices and Dot.Memory. */
+    private function knowledgeEvents(): void
+    {
         // Community knowledge events -> durable outbox -> the Dot Points ledger (signed, retried).
         foreach ([
             QuestionSubmitted::class,
@@ -272,7 +322,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Hidden, restored, verified or unverified: these change what counts as contribution (they are not ledger events).
         Event::listen(ContentModerationChanged::class, RefreshAchievements::class);
+    }
 
+    /** The jet-* Blade names for Jetstream's own components. */
+    private function jetstreamComponents(): void
+    {
         foreach ([
             'action-message',
             'action-section',
@@ -303,7 +357,11 @@ class AppServiceProvider extends ServiceProvider
         ] as $component) {
             Blade::component("vendor.jetstream.components.{$component}", "jet-{$component}");
         }
+    }
 
+    /** The named rate limits used by the routes. */
+    private function rateLimiters(): void
+    {
         RateLimiter::for('knowledge-candidates', fn (Request $request) => Limit::perMinute((int) config('knowledge.candidates.per_minute', 60))->by($request->ip()));
         RateLimiter::for('ecosystem-redeem', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
         // R-50: the platforms read has its own bucket, so sign-in redemption and entitlement checks can never starve each other. A platform
@@ -311,42 +369,42 @@ class AppServiceProvider extends ServiceProvider
         // The bucket belongs to the calling platform once its secret has been proved here (the same check the endpoint makes), never to
         // the address alone: platforms often share a host, and one platform's burst must not slow another's. Anything that does not prove
         // itself falls back to a small bucket per address, so guessing is throttled and cannot spend a real platform's allowance.
-        RateLimiter::for('platform-companies', function (Request $request) {
-            $caller = Input::text($request->query('platform')) ?: Input::text($request->header('X-Dot-Platform'));
-
-            return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
-                ? Limit::perMinute((int) config('ecosystem.companies_read_per_minute', 600))->by('platform:'.$caller)
-                : Limit::perMinute((int) config('ecosystem.companies_read_unproven_per_minute', 30))->by('unproven:'.$request->ip());
-        });
+        RateLimiter::for('platform-companies', fn (Request $request) => self::platformOrAddress(
+            $request,
+            Input::text($request->query('platform')) ?: Input::text($request->header('X-Dot-Platform')),
+            Limit::perMinute((int) config('ecosystem.companies_read_per_minute', 600)), 'platform:',
+            Limit::perMinute((int) config('ecosystem.companies_read_unproven_per_minute', 30)), 'unproven:',
+        ));
         // R-81: the Connect registry read, keyed the same way (the caller names itself in the header only).
-        RateLimiter::for('connect-registry', function (Request $request) {
-            $caller = Input::text($request->header('X-Dot-Platform'));
-
-            return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
-                ? Limit::perMinute((int) config('connect.registry_per_minute', 120))->by('connect-registry:'.$caller)
-                : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-registry-unproven:'.$request->ip());
-        });
+        RateLimiter::for('connect-registry', fn (Request $request) => self::platformOrAddress(
+            $request,
+            Input::text($request->header('X-Dot-Platform')),
+            Limit::perMinute((int) config('connect.registry_per_minute', 120)), 'connect-registry:',
+            Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20)), 'connect-registry-unproven:',
+        ));
         // R-81: the Connect context read. A platform asks once per signed-in person per minute at most (it caches the answer for 60 seconds).
-        RateLimiter::for('connect-context', function (Request $request) {
-            $caller = Input::text($request->header('X-Dot-Platform'));
-
-            return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
-                ? Limit::perMinute((int) config('connect.context_per_minute', 1200))->by('connect-context:'.$caller)
-                : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-context-unproven:'.$request->ip());
-        });
+        RateLimiter::for('connect-context', fn (Request $request) => self::platformOrAddress(
+            $request,
+            Input::text($request->header('X-Dot-Platform')),
+            Limit::perMinute((int) config('connect.context_per_minute', 1200)), 'connect-context:',
+            Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20)), 'connect-context-unproven:',
+        ));
         // R-81: the Connect token endpoint. A platform keeps a token for its five minutes, so this is far above normal use.
-        RateLimiter::for('connect-token', function (Request $request) {
-            $caller = Input::text($request->header('X-Dot-Platform'));
-
-            return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
-                ? Limit::perMinute((int) config('connect.token_per_minute', 600))->by('connect-token:'.$caller)
-                : Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20))->by('connect-token-unproven:'.$request->ip());
-        });
+        RateLimiter::for('connect-token', fn (Request $request) => self::platformOrAddress(
+            $request,
+            Input::text($request->header('X-Dot-Platform')),
+            Limit::perMinute((int) config('connect.token_per_minute', 600)), 'connect-token:',
+            Limit::perMinute((int) config('connect.registry_unproven_per_minute', 20)), 'connect-token-unproven:',
+        ));
         // Their own buckets, so a burst of payment or room callbacks cannot lock out sign-in redeems, or the reverse. Verification of the
         // signature happens after the limiter, so the allowance is generous: a 200-person room start sends 200 joins in a minute.
         RateLimiter::for('finance-callbacks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
         RateLimiter::for('livekit-webhook', fn (Request $request) => Limit::perMinute(600)->by($request->ip()));
+    }
 
+    /** The short names stored for polymorphic relations. */
+    private function morphMap(): void
+    {
         Relation::morphMap([
             'file' => File::class,
             'folder' => Folder::class,
@@ -358,5 +416,17 @@ class AppServiceProvider extends ServiceProvider
             'business_report' => BusinessReport::class,
             'business_appeal' => BusinessAppeal::class,
         ]);
+    }
+
+    /**
+     * A limit per platform once the caller has proved its secret here (the same check the endpoint makes), never per address alone:
+     * platforms often share a host, and one platform's burst must not slow another's. A caller that does not prove itself gets the small
+     * limit per address, so guessing is throttled and cannot spend a real platform's allowance.
+     */
+    private static function platformOrAddress(Request $request, string $caller, Limit $proven, string $provenKey, Limit $unproven, string $unprovenKey): Limit
+    {
+        return $caller !== '' && strlen($caller) <= 40 && PlatformSecret::proves($request, $caller)
+            ? $proven->by($provenKey.$caller)
+            : $unproven->by($unprovenKey.$request->ip());
     }
 }
