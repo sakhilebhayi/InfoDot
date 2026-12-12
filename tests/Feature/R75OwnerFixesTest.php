@@ -25,9 +25,9 @@ class R75OwnerFixesTest extends TestCase
     {
         $text = $this->text('/');
 
-        // Owner, 2026-12-11: the hero says what InfoDot is in one line, and how it works follows in four points.
-        $this->assertStringContainsString('InfoDot helps businesses start, run and grow.', $text);
-        $this->assertStringContainsString('How InfoDot works', $text);
+        // Owner, 2026-12-12: the repositioned hero says what InfoDot gives a business in one line, and the chain of how it works follows.
+        $this->assertStringContainsString('somewhere to work, something to work towards, and the tools to make progress', $text);
+        $this->assertStringContainsString('Know what to do', $text);
         $this->assertStringNotContainsString('grow, get it right the first time', $text);
     }
 

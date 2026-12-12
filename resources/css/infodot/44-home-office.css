@@ -94,7 +94,7 @@
 .ho-find { margin-top: 24px; }
 .ho-find__box { display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius); background: var(--ix-panel); }
 .ho-find__box:focus-within { border-color: var(--ix-text); box-shadow: 0 0 0 3px var(--ix-ring); }
-.ho-find__box input { flex: 1; min-width: 0; height: 56px; border: 0; background: none; color: var(--ix-text); font: inherit; font-size: var(--dot-text-body-lg-size); outline: none; }
+.ho-find__box .ho-find__input { flex: 1; min-width: 0; height: 56px; padding: 0; border: 0; box-shadow: none; background: none; color: var(--ix-text); font: inherit; font-size: var(--dot-text-body-lg-size); outline: none; }
 .ho-find__hits { margin: 6px 0 0; padding: 0; list-style: none; }
 .ho-find__hits li { display: flex; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); }
 .ho-find__hits li span { margin-left: auto; color: var(--ix-text-3); font-size: var(--dot-text-small-size); text-align: right; }
