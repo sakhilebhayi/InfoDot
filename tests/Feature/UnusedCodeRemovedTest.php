@@ -46,4 +46,18 @@ class UnusedCodeRemovedTest extends TestCase
         $this->assertFalse(class_exists('App\Http\Middleware\TrustHosts'));
         $this->assertStringNotContainsString('TrustHosts', (string) file_get_contents(app_path('Http/Kernel.php')));
     }
+
+    /**
+     * Owner asked for a decision, 2026-12-12: Laravel Cashier (Stripe) is removed. InfoDot takes no Stripe payments (payments are
+     * Dot.Finance's, and the commercial plan uses Paystack). Only Cashier 16 was ever installed, which never runs its migrations
+     * itself and was never published here, so no Cashier table or Stripe column was created.
+     */
+    public function test_laravel_cashier_is_gone(): void
+    {
+        $composer = json_decode((string) file_get_contents(base_path('composer.json')), true);
+
+        $this->assertArrayNotHasKey('laravel/cashier', $composer['require']);
+        $this->assertNotContains('Laravel\\Cashier\\Billable', class_uses(\App\Models\User::class));
+        $this->assertStringNotContainsString('Cashier', (string) file_get_contents(app_path('Providers/AppServiceProvider.php')));
+    }
 }
