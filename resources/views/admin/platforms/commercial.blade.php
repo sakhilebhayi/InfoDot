@@ -4,7 +4,7 @@
     @php
         $names = ['preparation' => 'Preparation', 'ready' => 'Commercial-ready', 'live' => 'Live'];
         $means = [
-            'preparation' => 'People use what is free. No payment starts anywhere: licences, seminar tickets, gigs and platform plans all stay unpaid.',
+            'preparation' => 'Nothing is charged. No payment starts anywhere: licences, seminar tickets, gigs and platform plans all stay unpaid.',
             'ready' => 'Plans, prices and payment keys can be set up and checked. No payment starts and nobody is charged.',
             'live' => 'New payments may start. Paid licences, tickets, gigs and plans can be bought, renewals run and billing messages are sent.',
         ];
@@ -64,10 +64,10 @@
         $rand = fn (?int $cents) => $cents === null ? '' : number_format($cents / 100, 2, '.', '');
     @endphp
     <section class="ix-panel ix-vgap" aria-labelledby="cm-settings" data-commercial-settings>
-        <div class="ix-panel__head"><h2 id="cm-settings">Free places and prices</h2><span class="ix-hint">{{ $savedHere ? 'Set here' : 'The server\'s values, until saved here' }}</span></div>
+        <div class="ix-panel__head"><h2 id="cm-settings">Included places and prices</h2><span class="ix-hint">{{ $savedHere ? 'Set here' : 'The server\'s values, until saved here' }}</span></div>
         <div class="ix-panel__body">
             <dl class="ix-biz__facts">
-                <div><dt>Free places per company</dt><dd>{{ $settings['free_seats'] }}</dd></div>
+                <div><dt>Included places per company</dt><dd>{{ $settings['free_seats'] }}</dd></div>
                 <div><dt>Extra licence, per user per month</dt><dd>{{ \App\Services\Licensing\SeatLedger::formatMoney($settings['monthly_price_cents'], $settings['currency']) ?? 'No price set' }}</dd></div>
                 <div><dt>Extra licence, per user per year</dt><dd>{{ \App\Services\Licensing\SeatLedger::formatMoney($settings['yearly_price_cents'], $settings['currency']) ?? 'No price set' }}</dd></div>
                 <div><dt>Grace after a failed payment or a shortfall</dt><dd>{{ $settings['grace_days'] }} {{ $settings['grace_days'] === 1 ? 'day' : 'days' }}</dd></div>
@@ -78,7 +78,7 @@
                 @csrf
                 <div class="ix-form__row">
                     <div class="ix-field">
-                        <label class="ix-label" for="cs-free">Free places per company, the owner's included</label>
+                        <label class="ix-label" for="cs-free">Included places per company, the owner's among them</label>
                         <input id="cs-free" name="free_seats" type="number" inputmode="numeric" min="1" max="{{ (int) config('licensing.max_online_users', 100) }}" class="ix-input ix-adm__short" value="{{ old('free_seats', $settings['free_seats']) }}" required>
                     </div>
                     <div class="ix-field">
@@ -104,7 +104,7 @@
                     </select>
                 </div>
                 <div class="ix-field">
-                    <label class="ix-label" for="cs-confirm">Only when lowering the free places: type "lower free places"</label>
+                    <label class="ix-label" for="cs-confirm">Only when lowering the included places: type "lower included places"</label>
                     <input id="cs-confirm" name="confirmation" type="text" maxlength="40" class="ix-input ix-adm__code" autocomplete="off" autocapitalize="off" spellcheck="false">
                     <p class="ix-hint">Companies with more people than the new number start their grace days. Nobody is removed.</p>
                 </div>

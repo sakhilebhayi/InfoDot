@@ -35,6 +35,38 @@ class OwnerCodeTest extends TestCase
         $this->assertMatchesRegularExpression('/^[A-Z0-9]{4}$/', OwnerCode::for('Zürich & Söhne (Pty) Ltd', $none));
     }
 
+    public function test_a_rude_code_is_never_given_and_falls_back_to_the_first_word(): void
+    {
+        $none = fn () => false;
+
+        // Owner of Pure Systems Group, 2026-12-11.
+        $this->assertSame('PURE', OwnerCode::for('Pure Systems Group', $none));
+        $this->assertSame('PURE', OwnerCode::for('Pure Systems Group (Pty) Ltd', $none));
+        $this->assertNotContains(OwnerCode::for('Pure Systems', fn ($c) => $c === 'PURE'), OwnerCode::BLOCKED);
+
+        // The next free code never lands on a blocked one either.
+        foreach (['Shi Tan', 'Fuchsia Kitchen', 'Puss Boots'] as $name) {
+            $this->assertFalse(OwnerCode::blocked(OwnerCode::for($name, $none)), $name);
+        }
+    }
+
+    public function test_the_migration_replaces_a_blocked_code_and_its_stored_booking_references(): void
+    {
+        $owner = User::factory()->create();
+        $team = Team::forceCreate(['user_id' => $owner->id, 'name' => 'Pure Systems Group', 'personal_team' => false]);
+        $team->forceFill(['code' => 'PUSY'])->save();
+        $other = Team::forceCreate(['user_id' => $owner->id, 'name' => 'Northwind Finance', 'personal_team' => false]);
+
+        $type = DB::table('appointment_types')->insertGetId(['team_id' => $team->id, 'name' => 'Call', 'duration_minutes' => 30, 'created_at' => now(), 'updated_at' => now()]);
+        $booking = DB::table('bookings')->insertGetId(['team_id' => $team->id, 'appointment_type_id' => $type, 'reference' => 'PUSY-B-ABCDEF1234', 'customer_name' => 'Lerato', 'customer_email' => 'lerato@example.test', 'starts_at' => now()->addDay(), 'ends_at' => now()->addDay()->addMinutes(30), 'blocks_from' => now()->addDay(), 'blocks_until' => now()->addDay()->addMinutes(30), 'status' => 'pending', 'created_at' => now(), 'updated_at' => now()]);
+
+        (require database_path('migrations/2026_12_17_100000_replace_blocked_owner_codes.php'))->up();
+
+        $this->assertSame('PURE', $team->fresh()->code);
+        $this->assertSame('NOFI', $other->fresh()->code);
+        $this->assertSame('PURE-B-ABCDEF1234', DB::table('bookings')->where('id', $booking)->value('reference'));
+    }
+
     public function test_a_taken_code_keeps_the_name_readable_and_stays_unique(): void
     {
         $taken = ['ACHO'];
