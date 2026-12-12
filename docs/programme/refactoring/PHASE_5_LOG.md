@@ -293,3 +293,29 @@ All 143 read: Low-risk models, mails, Livewire components, events, listeners, no
 - Pint: clean.
 
 **Not reviewed after 5i:** 423 files, down from 566: 392 Blade views and 31 scripts, stylesheets and route files.
+
+## 5j: Blade views
+
+All 392 Low-risk views read, as they stand on main (`54fd6b9e`), for wording people see and for logic that sits in a template. Nothing was changed: the brief keeps the look and the words as they are, so every finding below is for the owner to decide. One view on this branch, `partials/home-hero-panel`, is already gone from main.
+
+**How:** every view was read, with a scan of the visible text (comments, `@php`, scripts and styles left out) for long dashes, the word "team" and the word "free", and of the whole template for database queries, large `@php` blocks and unescaped output.
+
+**Found, not fixed:**
+- **Long dashes in visible text** (the writing rule allows none), in 22 views. Most are in moderator pages (`moderation/verification`, `moderation/identity-conflict`, `moderation/trust-report`, `moderation/account`, `moderation/verifications`). The ones people outside InfoDot see:
+  - the attachment uploader ("short videos (MP4/WebM) — drop them here");
+  - the business directory placement note;
+  - "Your own lists of businesses — suppliers, contractors...";
+  - "These are people saying they implemented this and it worked for them — community-reported";
+  - "You tried this — undo";
+  - the solution improvement labels ("— the solution has moved on");
+  - the similar-content panel and the ask-a-question hint;
+  - the business trust report and standing pages;
+  - the business verification code email;
+  - the "— by" line under a recommended answer and in search results.
+- **"Team" in customer copy:** the contact form says "Choose a team" and "Pick the team that fits best"; the booking pages say "Only your team sees this" three times; the business inbox says "add a note for the team"; the About page says "a task for your team in Dot.Tasks".
+- **"Free":** only "R0 extra to start" on an Earn pack card, which is the price, and Jetstream's unused welcome text. Main's #566 removed the rest.
+- **Logic in templates:** `solutions/view` runs a database query for "saved" from the view; `navigation-menu` has an 83-line `@php` block, `business-tools` 45 and `faqs` 35. All are covered by page tests. Moving them into their controllers or view models is a later refactoring step, with tests first.
+- **Not used:** six components (`form/file`, `form/password`, `form/time`, `ix/skeleton`, `progress/ring`, `progress/steps`) and Jetstream's `api/index`, because its API feature is off. Reported, not removed.
+- **Unescaped output:** 50 places. Each was checked: they escape first (`nl2br(e(...))`), print the app's own HTML (legal pages, Vite tags, mail layout slots) or print values the code builds. None prints a person's text unescaped.
+
+**Not reviewed after 5j:** 31 files, down from 423: scripts, stylesheets and route files.
