@@ -593,4 +593,24 @@ class ParticipationOutboxPinTest extends TestCase
         $this->assertNotNull($this->row($waiting));
         $this->assertSame([], $this->sentRequests);
     }
+
+    /** Defect fix: each row is claimed before it is sent, so a second run that overlaps the first does not send the same event again. */
+    public function test_an_overlapping_run_does_not_send_a_row_the_first_run_is_sending(): void
+    {
+        $nested = false;
+        $this->answerWith(function () use (&$nested) {
+            if (! $nested) {
+                $nested = true;
+                $this->outbox()->flush(); // a second run starts while the first is still waiting for Memory
+            }
+
+            return Http::response(['data' => ['ok' => true]], 200);
+        });
+        $this->queueRow();
+
+        $this->outbox()->flush();
+
+        $this->assertCount(1, $this->sentRequests, 'The event went to Memory once.');
+        $this->assertSame(1, DB::table('participation_outbox')->whereNotNull('sent_at')->count());
+    }
 }

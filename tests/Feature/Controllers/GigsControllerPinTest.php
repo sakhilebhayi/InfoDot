@@ -488,24 +488,42 @@ class GigsControllerPinTest extends TestCase
         $this->assertSame($gig->totalCents(), $gig->refund_cents);
     }
 
-    // --------------------------------------------------------------------------------------------------- validation before the board check
+    // ------------------------------------------------------------------------------------------- the board check comes before validation
 
-    public function test_on_a_closed_board_invalid_input_gets_validation_errors_and_valid_input_gets_not_found(): void
+    /** Defect fix: with the board closed, any input gets "not found", so validation errors no longer reveal that the gig exists. */
+    public function test_on_a_closed_board_invalid_and_valid_input_both_get_not_found(): void
     {
         $gig = $this->postGig();
         $this->earnerReady($this->earner);
         $this->board(PlatformFeature::DEVELOPMENT);
 
-        $this->actingAs($this->earner)->post(route('gigs.apply', $gig), ['pitch' => 'short'])->assertSessionHasErrors(['pitch']);
+        $this->actingAs($this->earner)->post(route('gigs.apply', $gig), ['pitch' => 'short'])->assertNotFound();
         $this->actingAs($this->earner)->post(route('gigs.apply', $gig), ['pitch' => 'I design menus and price lists for local shops every week.'])->assertNotFound();
+
+        foreach (['gigs.deliver', 'gigs.changes', 'gigs.dispute', 'gigs.dispute.reply', 'gigs.rate', 'gigs.report', 'gigs.block'] as $name) {
+            $this->actingAs($this->earner)->post(route($name, $gig), ['user' => 'not a number'])->assertNotFound();
+        }
     }
 
-    public function test_on_a_gig_the_person_cannot_see_invalid_input_gets_validation_errors_and_valid_input_gets_not_found(): void
+    /** Defect fix: on a gig the person cannot see, any input gets "not found". */
+    public function test_on_a_gig_the_person_cannot_see_invalid_and_valid_input_both_get_not_found(): void
     {
         $gig = $this->postGig();
         $gig->forceFill(['status' => Gig::CANCELLED])->save();
 
-        $this->actingAs($this->stranger)->post(route('gigs.report', $gig), ['about' => 'gig', 'reason' => 'short'])->assertSessionHasErrors(['reason']);
+        $this->actingAs($this->stranger)->post(route('gigs.report', $gig), ['about' => 'gig', 'reason' => 'short'])->assertNotFound();
         $this->actingAs($this->stranger)->post(route('gigs.report', $gig), ['about' => 'gig', 'reason' => 'They asked me to pay R200 to start.'])->assertNotFound();
+
+        foreach (['gigs.apply', 'gigs.deliver', 'gigs.changes', 'gigs.dispute', 'gigs.dispute.reply', 'gigs.rate', 'gigs.block'] as $name) {
+            $this->actingAs($this->stranger)->post(route($name, $gig), ['user' => 'not a number'])->assertNotFound();
+        }
+    }
+
+    public function test_on_a_gig_the_person_can_see_invalid_input_still_gets_validation_errors(): void
+    {
+        $gig = $this->postGig();
+        $this->earnerReady($this->earner);
+
+        $this->actingAs($this->earner)->post(route('gigs.apply', $gig), ['pitch' => 'short'])->assertSessionHasErrors(['pitch']);
     }
 }
