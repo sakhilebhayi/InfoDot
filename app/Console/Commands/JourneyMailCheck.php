@@ -26,17 +26,7 @@ class JourneyMailCheck extends Command
         $driver = (string) config("mail.mailers.$default.transport", $default);
         $host = (string) config("mail.mailers.$default.host", '');
         $from = (string) config('mail.from.address');
-        $problems = [];
-
-        if (in_array($driver, ['log', 'array'], true)) {
-            $problems[] = "Mailer is '$driver': nothing would leave the server.";
-        }
-        if ($driver === 'smtp' && in_array($host, ['', 'mailpit', 'localhost', '127.0.0.1'], true)) {
-            $problems[] = "SMTP host is '$host': set MAIL_HOST to the real mail server.";
-        }
-        if ($from === '' || str_ends_with($from, '.test') || str_ends_with($from, 'example.com')) {
-            $problems[] = "From address '$from' does not look like a real sending address.";
-        }
+        $problems = $this->problems($driver, $host, $from);
 
         $due = $mailer->run(true);
         $bySequence = collect($due)->groupBy('sequence')->map->count();
@@ -55,27 +45,58 @@ class JourneyMailCheck extends Command
             $this->warn($p);
         }
 
-        if ($to = trim((string) $this->option('send-to'))) {
-            if (! filter_var($to, FILTER_VALIDATE_EMAIL)) {
-                $this->error('That is not a valid email address.');
-
-                return self::FAILURE;
-            }
-            $user = User::where('email', $to)->first() ?? new User(['name' => 'there', 'email' => $to]);
-            $step = config('journey_mail.sequences.profile.steps.profile_24h');
-            $copy = ['subject' => '[Test] '.$step['subject'], 'heading' => $step['heading'], 'lines' => $step['lines'], 'action' => $step['action']];
-            $unsub = $user->exists ? URL::signedRoute('journey.unsubscribe', ['user' => $user->id]) : null;
-
-            try {
-                Mail::to($to)->send(new JourneyMail($user, $copy, route('dashboard'), $unsub));
-            } catch (\Throwable $e) {
-                $this->error('Sample failed: '.$e::class.' '.mb_substr($e->getMessage(), 0, 200));
-
-                return self::FAILURE;
-            }
-            $this->info("Sample handed to the mailer for $to. Check the inbox and spam folder, and that the unsubscribe link works.");
+        if (($to = trim((string) $this->option('send-to'))) && ! $this->sendSample($to)) {
+            return self::FAILURE;
         }
 
         return $problems === [] ? self::SUCCESS : self::FAILURE;
+    }
+
+    /**
+     * What would stop journey emails reaching anyone: a mailer that keeps mail on the server, a development SMTP host,
+     * or a sending address that is a placeholder.
+     *
+     * @return list<string>
+     */
+    private function problems(string $driver, string $host, string $from): array
+    {
+        $problems = [];
+
+        if (in_array($driver, ['log', 'array'], true)) {
+            $problems[] = "Mailer is '$driver': nothing would leave the server.";
+        }
+        if ($driver === 'smtp' && in_array($host, ['', 'mailpit', 'localhost', '127.0.0.1'], true)) {
+            $problems[] = "SMTP host is '$host': set MAIL_HOST to the real mail server.";
+        }
+        if ($from === '' || str_ends_with($from, '.test') || str_ends_with($from, 'example.com')) {
+            $problems[] = "From address '$from' does not look like a real sending address.";
+        }
+
+        return $problems;
+    }
+
+    /** Sends one sample journey email to the address through the real mailer. False when it could not be sent. */
+    private function sendSample(string $to): bool
+    {
+        if (! filter_var($to, FILTER_VALIDATE_EMAIL)) {
+            $this->error('That is not a valid email address.');
+
+            return false;
+        }
+        $user = User::where('email', $to)->first() ?? new User(['name' => 'there', 'email' => $to]);
+        $step = config('journey_mail.sequences.profile.steps.profile_24h');
+        $copy = ['subject' => '[Test] '.$step['subject'], 'heading' => $step['heading'], 'lines' => $step['lines'], 'action' => $step['action']];
+        $unsub = $user->exists ? URL::signedRoute('journey.unsubscribe', ['user' => $user->id]) : null;
+
+        try {
+            Mail::to($to)->send(new JourneyMail($user, $copy, route('dashboard'), $unsub));
+        } catch (\Throwable $e) {
+            $this->error('Sample failed: '.$e::class.' '.mb_substr($e->getMessage(), 0, 200));
+
+            return false;
+        }
+        $this->info("Sample handed to the mailer for $to. Check the inbox and spam folder, and that the unsubscribe link works.");
+
+        return true;
     }
 }

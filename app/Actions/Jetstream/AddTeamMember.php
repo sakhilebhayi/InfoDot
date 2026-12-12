@@ -14,6 +14,9 @@ use Laravel\Jetstream\Events\TeamMemberAdded;
 use Laravel\Jetstream\Jetstream;
 use Laravel\Jetstream\Rules\Role;
 
+/**
+ * Adds an existing account to a company directly, with a role the adder may give, within the seats the company has.
+ */
 class AddTeamMember implements AddsTeamMembers
 {
     /**

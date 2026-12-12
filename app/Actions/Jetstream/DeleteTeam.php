@@ -6,6 +6,9 @@ use App\Mail\MembershipChanged;
 use App\Services\Notifications\AccountMail;
 use Laravel\Jetstream\Contracts\DeletesTeams;
 
+/**
+ * Deletes a company and everything in it, then tells its other people it is gone.
+ */
 class DeleteTeam implements DeletesTeams
 {
     /**
