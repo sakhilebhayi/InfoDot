@@ -154,7 +154,7 @@ final class Journey
             $stage === 'tools' => ['stage' => $stage, 'title' => 'Switch on your first tools', 'why' => 'Pick the platforms that fit what you told us. Each one is explained before you switch it on.', 'url' => route('onboarding.recommendations'), 'action' => 'See the suggestions'],
             $stage === 'account' => ['stage' => $stage, 'title' => 'Confirm your email address', 'why' => 'It keeps your account safe and lets us reach you about your business.', 'url' => route('verification.notice'), 'action' => 'Confirm my email'],
             $stage === 'customers' => ['stage' => $stage, 'title' => 'Help customers find you', 'why' => 'A published business page that accepts enquiries is how customers write to you. Check that yours says what you offer.', 'url' => route('business.edit', $business), 'action' => 'Review the business page'],
-            default => ['stage' => $stage, 'title' => 'Bring your team in', 'why' => 'Running a business should not mean doing everything alone. Invite a colleague and open one of your platforms; you decide who can see what.', 'url' => $business === null ? route('onboarding.business') : route('teams.show', $business).'#members', 'action' => 'Invite someone'],
+            default => ['stage' => $stage, 'title' => 'Bring your colleagues in', 'why' => 'Running a business should not mean doing everything alone. Invite a colleague and open one of your platforms; you decide who can see what.', 'url' => $business === null ? route('onboarding.business') : route('teams.show', $business).'#members', 'action' => 'Invite someone'],
         };
     }
 

@@ -285,7 +285,7 @@ class JourneyPinTest extends TestCase
         $this->assertSame(6, $j['done']);
         $this->assertSame(7, $j['counted']);
         $this->assertSame([
-            'stage' => 'operations', 'title' => 'Bring your team in',
+            'stage' => 'operations', 'title' => 'Bring your colleagues in',
             'why' => 'Running a business should not mean doing everything alone. Invite a colleague and open one of your platforms; you decide who can see what.',
             'url' => route('teams.show', $this->journeyOf($user)['business']).'#members', 'action' => 'Invite someone',
         ], $j['next']);

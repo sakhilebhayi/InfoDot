@@ -55,9 +55,9 @@
                 <div><dt>From</dt><dd>{{ $enquiry->name }}<br>{{ $enquiry->email }}@if ($enquiry->user_id) <span class="ix-hint">(signed in)</span>@endif</dd></div>
                 @if ($enquiry->business_name)<div><dt>Business</dt><dd>{{ $enquiry->business_name }}</dd></div>@endif
                 @if ($enquiry->account_email)<div><dt>Account email</dt><dd>{{ $enquiry->account_email }}</dd></div>@endif
-                <div><dt>Team</dt><dd>{{ $enquiry->teamLabel() }} → {{ $recipient ?? 'no mailbox set' }}</dd></div>
+                <div><dt>Department</dt><dd>{{ $enquiry->teamLabel() }} → {{ $recipient ?? 'no mailbox set' }}</dd></div>
                 <div><dt>Platform</dt><dd>{{ $enquiry->platformLabel() ?? 'None' }}</dd></div>
-                <div><dt>Emails</dt><dd>Team: {{ $enquiry->department_mail }} · Person: {{ $enquiry->confirmation_mail }} · tried {{ $enquiry->mail_attempts }}×</dd></div>
+                <div><dt>Emails</dt><dd>Department: {{ $enquiry->department_mail }} · Person: {{ $enquiry->confirmation_mail }} · tried {{ $enquiry->mail_attempts }}×</dd></div>
                 <div><dt>First answer</dt><dd>{{ $enquiry->minutesToFirstResponse() !== null ? $enquiry->minutesToFirstResponse().' minutes after it arrived' : 'Not answered yet' }}</dd></div>
                 <div><dt>Resolved</dt><dd>{{ $enquiry->minutesToResolution() !== null ? $enquiry->minutesToResolution().' minutes after it arrived' : 'Not yet' }}</dd></div>
             </dl>

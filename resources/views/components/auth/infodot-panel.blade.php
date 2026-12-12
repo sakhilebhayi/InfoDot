@@ -10,7 +10,7 @@
             'title' => 'A better, more connected way to build your business.',
             'points' => [
                 ['Your knowledge', "Your company's questions and solutions, and everything other businesses have shared."],
-                ['Your business', 'Your business page, your team, and the messages and appointments in your inbox.'],
+                ['Your business', 'Your business page, your colleagues, and the messages and appointments in your inbox.'],
                 ['Your tools', 'Every Dot tool your business uses, opened with this one sign-in.'],
             ],
             'foot' => null,
@@ -22,7 +22,7 @@
             'points' => [
                 ['Stop figuring it out alone', 'Ask questions, see what other businesses learned and follow researched solutions.'],
                 ['Be easy to find', 'Give your business a page in the directory, and receive messages and appointment requests.'],
-                ['Bring your team and tools together', 'Add the people who work with you, and open the Dot tools your business uses with one account.'],
+                ['Bring your colleagues and tools together', 'Add the people who work with you, and open the Dot tools your business uses with one account.'],
             ],
             'foot' => 'Everything is free for now, and paid plans are on the way. You set up your company on the next step.',
         ],
@@ -31,7 +31,7 @@
             'alt' => 'Stalls and shoppers under the roof of the Rosebank Sunday Market in Johannesburg',
             'title' => 'One account for the knowledge, tools and businesses around you.',
             'points' => [
-                ['Kept for you', "Your company's questions and solutions, your team, your inbox and the Dot tools you use all sit behind this account."],
+                ['Kept for you', "Your company's questions and solutions, your colleagues, your inbox and the Dot tools you use all sit behind this account."],
                 ['Kept safe', 'Checking it is really you keeps all of that out of anyone else\'s hands.'],
             ],
             'foot' => null,

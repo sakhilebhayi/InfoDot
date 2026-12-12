@@ -332,7 +332,7 @@ class LicenceRemindersPinTest extends TestCase
         $this->assertSame($this->only('grandfather'), $this->remind());
 
         Mail::assertSent(LicenceNotice::class, 2);
-        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($team->owner->email) && $m->heading === 'The free period for your team ends on 12 March 2027' && $m->lines === [
+        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($team->owner->email) && $m->heading === 'The free period for your company ends on 12 March 2027' && $m->lines === [
             'Every person already in Northwind Freight keeps their place free until 12 March 2027. After that each person other than the owner needs a licence. For your 2 extra people, that is 198.00 ZAR a month or 1 980.00 ZAR a year, excluding VAT.',
             'Nobody is removed on that day: anyone left without a licence gets a further 14 days, then loses access to the platforms. The owner and administrators never do, and nothing is deleted.',
         ]);

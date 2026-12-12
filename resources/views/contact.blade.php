@@ -56,12 +56,12 @@
                     <div class="ix-field">
                         <label class="ix-label" for="c-dept">Who would you like to contact?</label>
                         <select class="ix-select" id="c-dept" name="department" required x-model="dept" aria-describedby="c-dept-h" @error('department') aria-invalid="true" @enderror>
-                            <option value="" disabled>Choose a team</option>
+                            <option value="" disabled>Choose a department</option>
                             @foreach ($departments as $key => $d)
                                 <option value="{{ $key }}" @selected(old('department', $prefillDepartment) === $key)>{{ $d['label'] }}</option>
                             @endforeach
                         </select>
-                        <p class="ix-hint" id="c-dept-h" x-text="dept ? hints[dept] : 'Pick the team that fits best. If you are not sure, choose General enquiries.'">Pick the team that fits best. If you are not sure, choose General enquiries.</p>
+                        <p class="ix-hint" id="c-dept-h" x-text="dept ? hints[dept] : 'Pick the department that fits best. If you are not sure, choose General enquiries.'">Pick the department that fits best. If you are not sure, choose General enquiries.</p>
                         @error('department')<p class="ix-error">{{ $message }}</p>@enderror
                     </div>
                     <div class="ix-field">
@@ -109,7 +109,7 @@
             <div class="ix-cs__scrim" aria-hidden="true"></div>
             <div class="ix-cs__sidecopy">
                 <h2 id="side-h" class="ix-cs__sidetitle">We are here to help you keep moving forward.</h2>
-                <p>A real person reads what you send. Tell us what went wrong or what you need, and we will point it to the team that can help.</p>
+                <p>A real person reads what you send. Tell us what went wrong or what you need, and we will point it to the people who can help.</p>
                 <p class="ix-cs__eco">InfoDot is the home of the Dot ecosystem: connected platforms that help a business start, manage and grow. If one of them stops you, the others stay open.</p>
                 <ul class="ix-cs__links" aria-label="More help">
                     <li><a href="{{ route('help') }}">Help centre: step-by-step answers</a></li>
@@ -121,7 +121,7 @@
                 </ul>
                 <div class="ix-cs__mail">
                     <h3>Prefer to write by email?</h3>
-                    <p>These go to the same team, but the form gives you a reference number and lets you follow the reply.</p>
+                    <p>These go to the same people, but the form gives you a reference number and lets you follow the reply.</p>
                     <dl>
                         @foreach ($mailboxes as $address => $teams)
                             <div><dt>{{ implode(', ', $teams) }}</dt><dd><a href="mailto:{{ $address }}">{{ $address }}</a></dd></div>

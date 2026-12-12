@@ -52,7 +52,7 @@
         <div class="hs-how__row hs-how__row--work" data-reveal>
             <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">03</span><h3>The work happens where it belongs.</h3></div>
             <div class="hs-how__body">
-                <p>The steps in your process connect to the Dot ecosystem platforms. A step can become a task for your team, an onboarding checklist in HR, or an invoice, expense claim or supplier bill in Finance. A completed online form can start a process for you. You move between the platforms without signing in again, and every step is recorded.</p>
+                <p>The steps in your process connect to the Dot ecosystem platforms. A step can become a task for a colleague, an onboarding checklist in HR, or an invoice, expense claim or supplier bill in Finance. A completed online form can start a process for you. You move between the platforms without signing in again, and every step is recorded.</p>
                 @if ($platforms->isNotEmpty())
                     <div class="hs-how__ex">
                         <p class="hs-how__label">Where the steps go</p>
