@@ -132,7 +132,7 @@ class Phase3dPinsTest extends TestCase
             ['Switched on', 'InfoDot'],
             ['Switched on', 'Thandi Mokoena'],
             ['Switched on, free', 'Thandi Mokoena'],
-            ['Switched on, free while pricing is being finalised', 'Thandi Mokoena'],
+            ['Switched on, nothing is charged', 'Thandi Mokoena'],
         ], $history->map(fn (array $line) => [$line['text'], $line['by']])->all());
         $this->assertSame('2026-12-10 10:00:00', $history->first()['at']->toDateTimeString());
     }

@@ -33,7 +33,7 @@ for (const scheme of ['light', 'dark'] as const) {
                 await page.setViewportSize({ width, height });
                 expect((await page.goto('/go/forms'))?.status()).toBe(403);
                 await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${business.name} has not switched on Dot.Forms`);
-                await expect(page.getByText('free while its pricing is being finalised')).toBeVisible();
+                await expect(page.getByText('so nothing is charged. Nothing will be charged later')).toBeVisible();
                 await expect(page.getByRole('button', { name: 'Switch on Dot.Forms' })).toBeVisible();
                 await expectNoSidewaysScroll(page);
 

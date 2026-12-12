@@ -1,4 +1,4 @@
-<x-public-layout title="What InfoDot does" reveal band="WHAT IT DOES" crumb="What InfoDot does" description="What InfoDot does today: business knowledge, connected tools, a way to reach other businesses, and somewhere to keep what you learn. Everything is free for now, and paid plans are on the way.">
+<x-public-layout title="What InfoDot does" reveal band="WHAT IT DOES" crumb="What InfoDot does" description="What InfoDot does today: business knowledge, connected tools, a way to reach other businesses, and somewhere to keep what you learn.">
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>What it does</span>
         <h1 class="ix-h1 pg-title" data-pg-in>What InfoDot does</h1>
