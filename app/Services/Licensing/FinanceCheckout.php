@@ -157,7 +157,9 @@ class FinanceCheckout
         if (! $response->successful()) {
             Log::warning('licence.finance_refused', ['what' => $what, 'batch' => $ref, 'status' => $response->status()]);
 
-            throw new LicenceRefused('The payment service could not start this just now. Nothing has been charged. Please try again in a few minutes.');
+            throw new LicenceRefused(in_array($what, ['change', 'plan_change'], true)
+                ? 'The payment service could not make this change just now. Nothing has been changed. Please try again in a few minutes.'
+                : 'The payment service could not start this just now. Nothing has been charged. Please try again in a few minutes.');
         }
 
         $json = $response->json();

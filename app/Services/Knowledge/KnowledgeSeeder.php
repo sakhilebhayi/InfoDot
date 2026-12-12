@@ -325,7 +325,7 @@ class KnowledgeSeeder
                     ->exists();
 
                 if ($taken) {
-                    return 'skipped: a community solution already has this title — review it, then rerun with --force to publish anyway.';
+                    return 'skipped: a community solution already has this title. Review it, then rerun with --force to publish anyway.';
                 }
             }
 

@@ -54,7 +54,8 @@ class RedemptionRefusedException extends RuntimeException
             self::OUT_OF_STOCK => new self($code, 'That reward has just run out. Nothing was spent.'),
             self::MONTHLY_LIMIT => new self($code, 'This reward has reached its limit for this month. Nothing was spent. Try again next month.'),
             self::KEY_REUSED => new self($code, 'This form was already used for a different reward. Nothing was spent. Reload the page and try again.'),
-            self::RATE_LIMITED => self::rateLimited($int('retry_after') ?? $retryAfterHeader),
+            // A body wait of zero says nothing about the wait, so a valid header is used instead.
+            self::RATE_LIMITED => self::rateLimited(($int('retry_after') ?? 0) > 0 ? $int('retry_after') : ($retryAfterHeader ?? $int('retry_after'))),
             default => new self(self::VALIDATION_FAILED, 'We could not process that request. Nothing was spent. Reload the page and try again.'),
         };
     }

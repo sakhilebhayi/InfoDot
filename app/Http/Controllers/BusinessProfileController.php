@@ -157,7 +157,7 @@ class BusinessProfileController extends Controller
             'categories' => ['nullable', 'array', 'max:'.self::MAX_CATEGORIES],
             'categories.*' => ['integer', Rule::exists('business_categories', 'id')->where('active', true)],
             'accepts_enquiries' => ['nullable', 'boolean'],
-        ], ['categories.max' => 'Choose up to '.self::MAX_CATEGORIES.' categories — the ones a customer would look under first.']);
+        ], ['categories.max' => 'Choose up to '.self::MAX_CATEGORIES.' categories: the ones a customer would look under first.']);
 
         $profile = $team->profileOrNew();
         $before = $profile->visibility;

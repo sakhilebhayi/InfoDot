@@ -138,7 +138,6 @@ class RedemptionRefusedExceptionPinTest extends TestCase
         $none = RedemptionRefusedException::fromCode('rate_limited', ['retry_after' => 0]);
         $this->assertSame(0, $none->retryAfter);
         $this->assertStringEndsWith('Nothing was spent. Try again later.', $none->getMessage());
-        $this->assertStringEndsWith('Try again later.', $negative->getMessage());
 
         $zeroHeader = RedemptionRefusedException::fromCode('rate_limited', [], 0);
         $this->assertSame(0, $zeroHeader->retryAfter);

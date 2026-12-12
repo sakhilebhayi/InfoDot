@@ -97,6 +97,8 @@ jobs:
           cache: npm
       - name: Install from the lockfile
         run: npm ci --no-audit
+      - name: JavaScript unit tests (Node's own runner, no extra packages)
+        run: node --test tests/Js/*.test.mjs
       - name: Advisories (high or critical block the release)
         run: npm audit --audit-level=high
       - name: Production build
