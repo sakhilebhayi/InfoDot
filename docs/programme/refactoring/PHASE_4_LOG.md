@@ -54,3 +54,45 @@ The services are stand-ins, so nothing is sent and no outside service is called.
 - Pint: clean.
 
 **Medium "Improvement identified" after 4b:** 76 files, down from 88.
+
+## 4c: controllers
+
+Eight Medium-risk controllers. Two reviewers read them first. Every change below was checked against the code, and the tests were written and passing on the unchanged controllers before any change, in their own commit.
+
+**New tests (50), all passing on the code as it was:**
+- `Processes/TemplateReviewUpdateTest` (8): which steps a reviewer's save keeps and drops, how each field is cleaned, an unknown role refused, and the three messages ("Saved as version 2…", "Moved to level…", "No changes.").
+- `Search/SearchFirstPageTest` (4): only the first page of a search with words in it is counted and offered close matches; the slow-search log carries the length of the words, never the words.
+- `Booking/AppointmentsCalendarGapsTest` (9): the day, week and month ranges, the links at the two-year edges, a block across midnight shown on both days, and the closed-appointments link keeping the chosen person.
+- `Onboarding/BusinessOnboardingGapsTest` (17): the entry guard on all four actions, a reader that fails, a file with nothing in it, and where each save goes with which message.
+- `Earn/PackReviewGapsTest` (12): the review paths that had no test (edit, the save's checks, withdraw, suggestions). Coverage of `PackReviewController` was 69%.
+
+**Changes (behaviour unchanged):**
+
+| File | Change | Highest score | Longest method |
+|---|---|---|---|
+| `TemplateReviewController` | `update()` split into `dropEmptySteps()`, `rules()` and `normalised()`; the order is the same: reviewer check, drop empty steps, check, clean, save | 28 → 18 | 64 → 23 |
+| `BusinessAppointmentsController` | `calendar()` split into `calendarRange()`, `calendarDays()` and `calendarNeighbours()` | 23 → 13 | 57 → 37 |
+| `Onboarding/BusinessController` | the entry guard written four times is now `leaveIfDone()`; marking an import abandoned, written six times, is now `abandon()` | 16 → 13 | 80 → 78 |
+| `PagesController` | the first-page-of-a-word-search condition, written twice, is now one named value; a class description added | 24 → 21 | 88 → 91 |
+
+`PagesController`'s longest method grew by three lines (the named value and its comment). Its three database branches (SQLite, Postgres, MySQL) were left as they are: only the SQLite one runs under the tests.
+
+**No change:**
+- `Api/EcosystemRedeemController`: the order of its checks is the security logic (the email check before the token is spent, the single delete as the gate, suspension and entitlement after it), each step is commented, and its tests cover 98%.
+- `Api/CompanyPlatformsController` and `Api/Connect/ActivityController`: short and covered.
+- `Earn/PackReviewController`: its methods are short; it needed tests, not changes.
+
+**Found, reported, not fixed** (each would change behaviour):
+1. **Validation before the reviewer check.** In both review queues, publish and withdraw check the form before checking that the person is a reviewer. Someone who is not a reviewer and sends a bad form gets the form's errors instead of "not found", which shows the page exists. The save and suggestion actions check the reviewer first.
+2. **"Saved" with nothing saved.** A business pack already waiting for review, sent back unchanged, shows "Saved. The pack is waiting for review." The service does not report whether anything changed.
+3. **"Blocked 00:00 to 00:00".** A block covering a whole day shows this in the calendar.
+4. **Month view at the edges.** At the two-year limits the month view lists days outside the range; their links open the limit day instead.
+5. **Onboarding:** the 403 for asking for another company cannot happen today (the team policy always allows it); a save refused inside the team action leaves a draft import each time; the website reader keeps what was typed after an error and the document reader does not.
+6. **Search:** `%` and `_` typed into a search act as wildcards (the words are bound, so this is not an injection).
+
+**Checks:**
+- full suite: 4,551 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4c:** 68 files, down from 76.
