@@ -287,6 +287,40 @@ The one PHPStan baseline entry for this file moved with `save()` to `SeminarSetu
 - PHPStan reports no errors.
 - Full suite: 4,150 passed, 4 skipped, 9 incomplete.
 
+## 2h part 2: `Entitlements` in steps
+
+`Entitlements` is the only class that writes which Dot platforms a company has on. It does one job, and every change runs through the same locked transaction, so it stays one class. Its three long methods were the problem: `applyPaymentEvent()` (79 lines, complexity 30), `runLifecycle()` (58 lines) and `startTrial()` (46 lines).
+
+**Tests first.** 16 statements had no test. `EntitlementsGapsTest` (8 tests) now covers 14 of them:
+- a change asked for twice records once: switching off, suspending, restoring, the access mode, and choosing or removing a person;
+- refusals, checked by their words: an unknown access mode, a trial over a platform the company already has, a personal workspace, and a platform not in the catalogue;
+- a payment that names no plan or bundle leaves nothing behind;
+- a second refund, and a cancellation after a refund, change nothing.
+
+The two left are races: a due row whose company has gone, and a row that is no longer due once it is locked.
+
+**The change.** Each long method now reads as its steps:
+
+| Method | Steps |
+|---|---|
+| `startTrial` | `trialDays()` checks the plan and the length |
+| `applyPaymentEvent` | `paidChange()` for paid or renewed; `lossChange()` for a failed payment, a refund or a cancellation (null when nothing would change) |
+| `runLifecycle` | `due()` finds what time has ended; `endedByTime()` decides each locked row |
+
+The lock, the history record and the message to the platform are unchanged, as are the event details and their order.
+
+| | Before | After |
+|---|---|---|
+| Lines | 572 | 625 |
+| Most complex method | 30 | 19 |
+| Longest method | 79 lines | 41 lines |
+
+**Checks:**
+- Pint passes.
+- PHPStan reports no errors.
+- Platform and licensing tests: 446 passed.
+- Full suite: 4,239 passed, 4 skipped, 9 incomplete, 1 failed. The failure is a flaky test that was already there: `SeminarVideoTest` checks the room page never contains `eyJ`, and a random token on the page can contain those letters. It passed on three re-runs. Reported, not changed here.
+
 ## Next, as approved
 
 1. The large services, one at a time, tests first:
