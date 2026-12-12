@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\Brains\BrainContext;
 use App\Services\Brains\Brains;
 use App\Services\Connect\TokenVerifier;
+use App\Support\PlatformSecret;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Tests\Feature\Platforms\PlatformTestCase;
@@ -156,5 +157,19 @@ class BrainsConnectTest extends PlatformTestCase
         $this->assertSame('growing', BrainContext::maturity('growing', 30, null, true));
         $this->assertSame('established', BrainContext::maturity('running', null, '21-100', true));
         $this->assertSame('large', BrainContext::maturity('established', 600, null, true));
+    }
+
+    public function test_the_brains_secret_opens_the_token_exchange_and_no_platform_endpoint(): void
+    {
+        $as = ['Authorization' => 'Bearer '.self::SECRET, 'X-Dot-Platform' => 'brain'];
+
+        // Handoff codes are for platforms a person signs in to; Brains has no sign-in.
+        $this->flushHeaders()->withHeaders(['Authorization' => 'Bearer '.self::SECRET])
+            ->postJson('/api/ecosystem/redeem', ['token' => 'anything', 'platform' => 'brain'])->assertForbidden();
+        $this->flushHeaders()->withHeaders($as)->getJson('/api/connect/v1/registry')->assertStatus(403);
+        $this->flushHeaders()->withHeaders($as)->postJson('/api/connect/v1/work-updates', [])->assertStatus(403);
+
+        $this->assertFalse(PlatformSecret::live('brain'));
+        $this->assertTrue(PlatformSecret::companionLive('brain'));
     }
 }
