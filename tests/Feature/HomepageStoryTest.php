@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\Support\HomepageSource;
 use Tests\TestCase;
 
 /**
@@ -262,7 +263,7 @@ class HomepageStoryTest extends TestCase
 
     public function test_the_story_carries_a_photograph_no_other_page_uses(): void
     {
-        $source = (string) file_get_contents(resource_path('views/welcome.blade.php'));
+        $source = HomepageSource::source();
 
         $this->assertStringContainsString('resources/img/pages/houtbay-street-800.webp', $source);
         $this->assertStringContainsString('resources/img/pages/houtbay-street-800.jpg', $source);
