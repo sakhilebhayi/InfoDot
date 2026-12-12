@@ -255,6 +255,14 @@ class IdentityProtection
         $parent = $relationship->parent()->firstOrFail();
         abort_unless($by->ownsTeam($team) || $by->hasTeamRole($team, 'admin') || $by->ownsTeam($parent) || $by->hasTeamRole($parent, 'admin'), 403);
 
+        // A waiting request may be withdrawn and a confirmed link ended; one that already ended or was declined keeps who decided it and when.
+        if ($relationship->status === 'ended') {
+            throw ValidationException::withMessages(['status' => 'That link has already ended.']);
+        }
+        if ($relationship->status === 'rejected') {
+            throw ValidationException::withMessages(['status' => 'That request was declined, so there is no link to end.']);
+        }
+
         $relationship->forceFill(['status' => 'ended', 'decided_by' => $by->id, 'decided_at' => now()])->save();
     }
 

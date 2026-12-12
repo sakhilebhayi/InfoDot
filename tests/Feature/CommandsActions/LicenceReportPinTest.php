@@ -239,18 +239,16 @@ class LicenceReportPinTest extends TestCase
         $this->assertSame(['Over Co'], array_column($this->jsonRows(['--team' => (string) $over->uuid, '--problems' => true]), 'company'));
     }
 
-    public function test_the_report_creates_a_missing_licence_row_but_changes_nothing_else(): void
+    /** Defect fix: the report says it changes nothing, so it no longer creates a missing licence row either. */
+    public function test_the_report_changes_nothing_even_for_a_company_with_no_licence_row(): void
     {
         $team = $this->company('No Row Co');
         $this->assertSame(0, TeamLicence::where('team_id', $team->id)->count());
 
+        $this->assertSame(['No Row Co'], array_column($this->jsonRows(['--team' => (string) $team->uuid]), 'company'));
         $this->artisan('licence:report')->assertExitCode(0);
 
-        $licence = TeamLicence::where('team_id', $team->id)->sole();
-        $this->assertSame('free', $licence->payment_status);
+        $this->assertSame(0, TeamLicence::where('team_id', $team->id)->count());
         $this->assertSame([0, 0], [LicenceBatch::count(), LicenceAssignment::count()]);
-
-        $this->artisan('licence:report')->assertExitCode(0);
-        $this->assertSame(1, TeamLicence::where('team_id', $team->id)->count(), 'A second run adds no second row.');
     }
 }
