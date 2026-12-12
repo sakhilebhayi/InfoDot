@@ -43,6 +43,11 @@ class R52ShellTest extends TestCase
 
     // ---- Roboto and the head --------------------------------------------------------------------------------------
 
+    private function fingerprint(string $file): string
+    {
+        return substr((string) hash_file('sha256', public_path($file)), 0, 12);
+    }
+
     public function test_every_layout_is_roboto_from_this_site_and_links_the_minified_dot_ui_first(): void
     {
         $user = $this->member();
@@ -56,7 +61,10 @@ class R52ShellTest extends TestCase
             $this->assertStringContainsString('/dot-ui/js/dot-ui-core.min.js', $html, $path);
             // The shared stylesheet is the FIRST stylesheet, ahead of the product's own.
             $first = strpos($html, '<link rel="stylesheet"');
-            $this->assertSame($first, strpos($html, '<link rel="stylesheet" href="'.url('/dot-ui/css/dot-ui.min.css').'">'), $path.': dot-ui is not the first stylesheet');
+            // Each address carries a fingerprint of the file, so a changed file is fetched at once rather than after the week browsers
+            // keep it (it is served with max-age 7 days). Without it, a deploy that changed dot-ui showed old styles until a hard refresh.
+            $this->assertSame($first, strpos($html, '<link rel="stylesheet" href="'.url('/dot-ui/css/dot-ui.min.css').'?v='.$this->fingerprint('dot-ui/css/dot-ui.min.css').'">'), $path.': dot-ui is not the first stylesheet, or has no fingerprint');
+            $this->assertStringContainsString(url('/dot-ui/js/dot-ui-core.min.js').'?v='.$this->fingerprint('dot-ui/js/dot-ui-core.min.js').'"', $html, $path);
             $this->assertStringNotContainsString('fonts.googleapis', $html, $path);
             $this->assertStringNotContainsString('fonts.gstatic', $html, $path);
             $this->assertStringNotContainsString('Archivo', $html, $path);
