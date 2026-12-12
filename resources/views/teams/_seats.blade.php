@@ -165,7 +165,7 @@
                 <h3 class="ix-label ix-u-mt-20">{{ __('Recent changes') }}</h3>
                 <ul class="ix-list">
                     @foreach ($ov['events'] as $event)
-                        <li class="ix-u-p-10-14">{{ __($labels[$event->type] ?? $event->type) }}@if($event->subject) — {{ $event->subject }}@endif <span class="ix-ref">{{ $event->created_at->diffForHumans() }}</span></li>
+                        <li class="ix-u-p-10-14">{{ __($labels[$event->type] ?? $event->type) }}@if($event->subject): {{ $event->subject }}@endif <span class="ix-ref">{{ $event->created_at->diffForHumans() }}</span></li>
                     @endforeach
                 </ul>
             @endif

@@ -1,6 +1,6 @@
             <section id="linked" class="ix-settings__sec">
                 <h2>Linked businesses</h2>
-                <p class="ix-hint">Branches, subsidiaries, franchises, distributors and staff accounts of a verified business share its name or branding legitimately. A link is confirmed by the verified business — then sharing is expected, not suspicious.</p>
+                <p class="ix-hint">Branches, subsidiaries, franchises, distributors and staff accounts of a verified business share its name or branding legitimately. A link is confirmed by the verified business, and then sharing is expected, not suspicious.</p>
                 @if ($outgoing->isEmpty() && $incoming->isEmpty())
                     <p class="ix-hint">No links yet.</p>
                 @else

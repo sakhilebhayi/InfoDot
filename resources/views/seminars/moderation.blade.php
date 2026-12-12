@@ -38,7 +38,7 @@
                 @foreach ($rows as $r)
                     <li class="ix-u-p-10-14">
                         @if ($r->about_name)<span class="ix-chip">About a person: {{ $r->about_name }}</span> @endif
-                        <b>{{ \App\Models\SeminarReport::REASONS[$r->reason] ?? $r->reason }}</b> — {{ $r->reporter->name }}@if ($r->detail): {{ $r->detail }}@endif
+                        <b>{{ \App\Models\SeminarReport::REASONS[$r->reason] ?? $r->reason }}</b>, reported by {{ $r->reporter->name }}@if ($r->detail): {{ $r->detail }}@endif
                         @if ($r->about_name)
                             @forelse ($registrants($seminar, $r->about_name) as $who)
                                 <form class="ix-u-flex ix-u-gap-6 ix-u-mt-6" method="POST" action="{{ route('moderation.seminars.bar', [$seminar, $who->id]) }}">@csrf
@@ -68,7 +68,7 @@
         <h2 class="ix-label">Recently decided</h2>
         <ul class="ix-list">
             @foreach ($recent as $r)
-                <li class="ix-u-p-10-14">{{ $r->seminar->title }} — {{ $r->status }}@if ($r->resolution_note): {{ $r->resolution_note }}@endif <span class="ix-ref">{{ $r->resolved_at?->diffForHumans() }}</span></li>
+                <li class="ix-u-p-10-14">{{ $r->seminar->title }}, {{ $r->status }}@if ($r->resolution_note): {{ $r->resolution_note }}@endif <span class="ix-ref">{{ $r->resolved_at?->diffForHumans() }}</span></li>
             @endforeach
         </ul>
     @endif

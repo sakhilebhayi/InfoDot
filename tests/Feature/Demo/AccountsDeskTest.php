@@ -142,7 +142,7 @@ class AccountsDeskTest extends TestCase
         $this->assertSame(1, AccountSuspensionEvent::count());
 
         $this->get(route('moderation.accounts.show', $person))->assertOk()
-            ->assertSee('Suspended since')->assertSee(self::REASON)->assertSee('Suspended — Mod Mokoena')->assertSee('Restore the account');
+            ->assertSee('Suspended since')->assertSee(self::REASON)->assertSee('Suspended: Mod Mokoena')->assertSee('Restore the account');
 
         $this->post(route('moderation.accounts.restore', $person), ['reason' => str_repeat('x', 256)])->assertSessionHasErrors('reason');
         $this->post(route('moderation.accounts.restore', $person))->assertRedirect(route('moderation.accounts.show', $person));
@@ -150,7 +150,7 @@ class AccountsDeskTest extends TestCase
         $this->assertFalse($person->fresh()->isSuspended());
         $restored = AccountSuspensionEvent::orderByDesc('id')->first();
         $this->assertSame([AccountSuspensionEvent::RESTORED, null, $moderator->id], [$restored->action, $restored->reason, $restored->actor_id]);
-        $this->get(route('moderation.accounts.show', $person))->assertOk()->assertSee('Restored — Mod Mokoena')->assertSee('Active');
+        $this->get(route('moderation.accounts.show', $person))->assertOk()->assertSee('Restored: Mod Mokoena')->assertSee('Active');
 
         // Restoring an account that is not suspended changes nothing.
         $this->post(route('moderation.accounts.restore', $person), ['reason' => 'Twice.'])->assertRedirect();

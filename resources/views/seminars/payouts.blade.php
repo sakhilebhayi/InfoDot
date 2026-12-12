@@ -104,7 +104,7 @@
                 <tbody>
                     @foreach ($debts as $d)
                         <tr>
-                            <td>{{ $d->opened_at?->format('j M Y') ?? '—' }}</td>
+                            <td>{{ $d->opened_at?->format('j M Y') ?? 'Not yet' }}</td>
                             <td>{{ \App\Models\Seminar::money($d->amount_cents, $d->currency) }}</td>
                             <td>{{ \App\Models\Seminar::money($d->recovered_cents, $d->currency) }}</td>
                             <td>{{ \App\Models\Seminar::money($d->remaining_cents, $d->currency) }}</td>

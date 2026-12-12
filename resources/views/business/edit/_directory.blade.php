@@ -42,7 +42,7 @@
                     </div>
 
                     <fieldset class="ix-choice">
-                        <legend class="ix-label">Categories <span class="ix-hint">up to three — where a customer would look first</span></legend>
+                        <legend class="ix-label">Categories <span class="ix-hint">up to three, where a customer would look first</span></legend>
                         <div class="ix-choice__grid">
                             @foreach ($categories as $c)
                                 <label class="ix-choice__chk"><input type="checkbox" name="categories[]" value="{{ $c->id }}" @checked(in_array($c->id, old('categories', $chosen)))> {{ $c->name }}</label>

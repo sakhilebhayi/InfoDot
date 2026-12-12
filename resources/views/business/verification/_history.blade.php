@@ -13,7 +13,7 @@
                                     'withdrawn' => 'Withdrawn', 'email_code_sent' => 'Code sent to the official email', 'email_confirmed' => 'Official email confirmed',
                                     'review_started' => 'A reviewer started', 'info_requested' => 'InfoDot asked for more information', 'approved' => 'Verified',
                                     'rejected' => 'Not approved', 'reconfirmed' => 'New details confirmed', 'suspended' => 'Suspended', 'reinstated' => 'Reinstated',
-                                    'revoked' => 'Revoked', 'identity_changed' => 'Verified details changed — back for review', 'expired' => 'Lapsed',
+                                    'revoked' => 'Revoked', 'identity_changed' => 'Verified details changed, back for review', 'expired' => 'Lapsed',
                                     'superseded' => 'Replaced by a renewal', 'evidence_purged' => 'Documents deleted after the retention period',
                                 ][$e->event] ?? $e->event }}</span>
                             </li>
