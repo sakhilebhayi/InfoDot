@@ -22,38 +22,69 @@ class GigEscrowEventsController extends Controller
     /** Payouts not tied to a gig (R-76 P4, partner commission): they carry a payout_ref and no gig_ref. */
     private const PAYOUT_TYPES = ['payout.succeeded', 'payout.failed'];
 
+    private const UUID = '/\A[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\z/';
+
     public function __invoke(Request $request, GigBoard $board): JsonResponse
     {
-        $secret = (string) config('gigs.payments.secret');
-
-        if (! Signature::valid($secret, $request->header(Signature::TIMESTAMP_HEADER), $request->header(Signature::SIGNATURE_HEADER), $request->getContent(), (int) config('gigs.payments.signature_window', 300))) {
+        if (! $this->signed($request)) {
             return response()->json(['error' => 'invalid_request'], 401);
         }
 
         $event = json_decode($request->getContent(), true);
-        $uuid = '/\A[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\z/';
 
         if (is_array($event) && in_array($event['type'] ?? null, self::PAYOUT_TYPES, true)) {
-            if (! is_string($event['event_id'] ?? null) || ! preg_match($uuid, $event['event_id']) || ! is_string($event['payout_ref'] ?? null) || ! preg_match($uuid, $event['payout_ref'])) {
-                return response()->json(['error' => 'invalid_event'], 422);
-            }
-
-            if (! Cache::add('gig-escrow-event:'.strtolower($event['event_id']), 1, now()->addDays(30))) {
-                return response()->json(['ok' => true, 'outcome' => 'duplicate']);
-            }
-
-            return response()->json(['ok' => true, 'outcome' => app(PartnerProgramme::class)->payoutEvent($event['type'], strtolower($event['payout_ref']))]);
+            return $this->payout($event);
         }
 
-        if (! is_array($event) || ! is_string($event['event_id'] ?? null) || ! preg_match($uuid, $event['event_id'])
-            || ! in_array($event['type'] ?? null, self::TYPES, true) || ! is_string($event['gig_ref'] ?? null) || ! preg_match($uuid, $event['gig_ref'])
-            || ! is_int($event['amount_cents'] ?? 0) || (isset($event['key']) && ! is_string($event['key']))) {
-            return response()->json(['error' => 'invalid_event'], 422);
+        if (! $this->isGigEvent($event)) {
+            return $this->invalid();
         }
 
         $outcome = $board->paymentEvent(['event_id' => strtolower($event['event_id']), 'type' => $event['type'], 'gig_ref' => strtolower($event['gig_ref']),
             'amount_cents' => (int) ($event['amount_cents'] ?? 0), 'key' => $event['key'] ?? null]);
 
         return response()->json(['ok' => true, 'outcome' => $outcome]);
+    }
+
+    private function signed(Request $request): bool
+    {
+        return Signature::valid((string) config('gigs.payments.secret'), $request->header(Signature::TIMESTAMP_HEADER), $request->header(Signature::SIGNATURE_HEADER),
+            $request->getContent(), (int) config('gigs.payments.signature_window', 300));
+    }
+
+    /**
+     * A partner payout: stored once by event id (Finance may resend), then handed to the partner programme.
+     *
+     * @param  array<mixed>  $event
+     */
+    private function payout(array $event): JsonResponse
+    {
+        if (! self::isUuid($event['event_id'] ?? null) || ! self::isUuid($event['payout_ref'] ?? null)) {
+            return $this->invalid();
+        }
+
+        if (! Cache::add('gig-escrow-event:'.strtolower($event['event_id']), 1, now()->addDays(30))) {
+            return response()->json(['ok' => true, 'outcome' => 'duplicate']);
+        }
+
+        return response()->json(['ok' => true, 'outcome' => app(PartnerProgramme::class)->payoutEvent($event['type'], strtolower($event['payout_ref']))]);
+    }
+
+    /** @phpstan-assert-if-true array{event_id: string, type: string, gig_ref: string, amount_cents?: int, key?: string|null} $event */
+    private function isGigEvent(mixed $event): bool
+    {
+        return is_array($event) && self::isUuid($event['event_id'] ?? null) && in_array($event['type'] ?? null, self::TYPES, true)
+            && self::isUuid($event['gig_ref'] ?? null) && is_int($event['amount_cents'] ?? 0) && (! isset($event['key']) || is_string($event['key']));
+    }
+
+    /** @phpstan-assert-if-true string $value */
+    private static function isUuid(mixed $value): bool
+    {
+        return is_string($value) && preg_match(self::UUID, $value) === 1;
+    }
+
+    private function invalid(): JsonResponse
+    {
+        return response()->json(['error' => 'invalid_event'], 422);
     }
 }

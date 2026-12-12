@@ -39,14 +39,32 @@ class PaymentConfirmations
      */
     public function apply(array $body): string
     {
-        $event = (string) $body['event'];
-        $key = (string) $body['platform'];
-        $confirms = in_array($event, [PlatformPaymentConfirmation::PAID, PlatformPaymentConfirmation::RENEWED], true);
-
         if (PlatformPaymentConfirmation::where('event_id', $body['event_id'])->exists()) {
             return self::DUPLICATE;
         }
 
+        [$team, $plan, $bundle] = $this->subject($body);
+
+        try {
+            return DB::transaction(fn () => $this->store($body, $team, $plan, $bundle));
+        } catch (EntitlementRefused $e) {
+            // The transaction rolled back: the event is not stored and may be sent again once the cause is put right.
+            throw new PaymentEventRefused($e->getMessage(), 0, $e);
+        }
+    }
+
+    /**
+     * What the event is about: the company, and the plan or bundle it names, each checked before anything is stored.
+     *
+     * @param  array<string, mixed>  $body
+     * @return array{0: Team, 1: ?PlatformPlan, 2: ?PlatformBundle}
+     *
+     * @throws PaymentEventRefused
+     */
+    private function subject(array $body): array
+    {
+        $event = (string) $body['event'];
+        $key = (string) $body['platform'];
         $team = Team::where('uuid', (string) $body['company_uuid'])->where('personal_team', false)->first();
 
         if ($team === null || app(DemoRegistry::class)->isDemoTeam($team)) {
@@ -67,56 +85,70 @@ class PaymentConfirmations
             throw new PaymentEventRefused('unknown plan or bundle');
         }
 
-        if ($confirms) {
+        if (in_array($event, [PlatformPaymentConfirmation::PAID, PlatformPaymentConfirmation::RENEWED], true)) {
             $this->mustBeWhatWasSold($event, $key, $plan, $bundle, $current);
         }
 
+        return [$team, $plan, $bundle];
+    }
+
+    /**
+     * Inside the transaction: store the event once, then apply it unless a newer one for the same company and platform
+     * was already applied.
+     *
+     * @param  array<string, mixed>  $body
+     */
+    private function store(array $body, Team $team, ?PlatformPlan $plan, ?PlatformBundle $bundle): string
+    {
+        $event = (string) $body['event'];
+        $key = (string) $body['platform'];
         $occurred = CarbonImmutable::parse((string) $body['occurred_at']);
-        $periodEnd = isset($body['period_end']) ? CarbonImmutable::parse((string) $body['period_end']) : null;
-        $grace = isset($body['grace_until']) ? CarbonImmutable::parse((string) $body['grace_until'])->min(now()->addDays((int) config('platform_subscriptions.max_grace_days'))) : null;
 
-        try {
-            return DB::transaction(function () use ($body, $event, $key, $team, $plan, $bundle, $occurred, $periodEnd, $grace) {
-                // Events about one company are applied one at a time.
-                Team::whereKey($team->id)->lockForUpdate()->first();
+        // Events about one company are applied one at a time.
+        Team::whereKey($team->id)->lockForUpdate()->first();
 
-                $newer = PlatformPaymentConfirmation::where('team_id', $team->id)->where('platform_key', $key)
-                    ->where('outcome', PlatformPaymentConfirmation::APPLIED)->where('occurred_at', '>', $occurred)->exists();
+        $newer = PlatformPaymentConfirmation::where('team_id', $team->id)->where('platform_key', $key)
+            ->where('outcome', PlatformPaymentConfirmation::APPLIED)->where('occurred_at', '>', $occurred)->exists();
 
-                $inserted = DB::table('platform_payment_confirmations')->insertOrIgnore([
-                    'event_id' => (string) $body['event_id'], 'event' => $event, 'team_id' => $team->id, 'platform_key' => $key,
-                    'plan_id' => $plan?->id, 'bundle_id' => $bundle?->id, 'amount_minor' => $body['amount_minor'] ?? null,
-                    'currency' => $body['currency'] ?? null, 'reference' => (string) $body['reference'], 'period_ends_at' => $periodEnd,
-                    'occurred_at' => $occurred, 'outcome' => $newer ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(), 'test_mode' => PlatformPaymentConfirmation::isTest($body),
-                ]);
+        $inserted = DB::table('platform_payment_confirmations')->insertOrIgnore([
+            'event_id' => (string) $body['event_id'], 'event' => $event, 'team_id' => $team->id, 'platform_key' => $key,
+            'plan_id' => $plan?->id, 'bundle_id' => $bundle?->id, 'amount_minor' => $body['amount_minor'] ?? null,
+            'currency' => $body['currency'] ?? null, 'reference' => (string) $body['reference'], 'period_ends_at' => isset($body['period_end']) ? CarbonImmutable::parse((string) $body['period_end']) : null,
+            'occurred_at' => $occurred, 'outcome' => $newer ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(), 'test_mode' => PlatformPaymentConfirmation::isTest($body),
+        ]);
 
-                if ($inserted === 0) {
-                    return self::DUPLICATE;
-                }
-
-                if ($newer) {
-                    return self::IGNORED;
-                }
-
-                $confirmation = PlatformPaymentConfirmation::where('event_id', (string) $body['event_id'])->firstOrFail();
-
-                if (! $this->entitlements->applyPaymentEvent($confirmation, $team, $plan, $bundle, $grace)) {
-                    PlatformPaymentConfirmation::whereKey($confirmation->id)->update(['outcome' => PlatformPaymentConfirmation::IGNORED]);
-
-                    return self::IGNORED;
-                }
-
-                // C8: a plan bought online through Finance's checkout: its order is now the paid one.
-                if ($event === PlatformPaymentConfirmation::PAID) {
-                    PlanPurchases::confirmed($team, $key, $plan);
-                }
-
-                return self::APPLIED;
-            });
-        } catch (EntitlementRefused $e) {
-            // The transaction rolled back: the event is not stored and may be sent again once the cause is put right.
-            throw new PaymentEventRefused($e->getMessage(), 0, $e);
+        if ($inserted === 0) {
+            return self::DUPLICATE;
         }
+
+        if ($newer) {
+            return self::IGNORED;
+        }
+
+        $confirmation = PlatformPaymentConfirmation::where('event_id', (string) $body['event_id'])->firstOrFail();
+
+        if (! $this->entitlements->applyPaymentEvent($confirmation, $team, $plan, $bundle, $this->grace($body))) {
+            PlatformPaymentConfirmation::whereKey($confirmation->id)->update(['outcome' => PlatformPaymentConfirmation::IGNORED]);
+
+            return self::IGNORED;
+        }
+
+        // C8: a plan bought online through Finance's checkout: its order is now the paid one.
+        if ($event === PlatformPaymentConfirmation::PAID) {
+            PlanPurchases::confirmed($team, $key, $plan);
+        }
+
+        return self::APPLIED;
+    }
+
+    /**
+     * How long a company keeps access after a failed payment: Finance's date, never more than the configured cap.
+     *
+     * @param  array<string, mixed>  $body
+     */
+    private function grace(array $body): ?CarbonImmutable
+    {
+        return isset($body['grace_until']) ? CarbonImmutable::parse((string) $body['grace_until'])->min(now()->addDays((int) config('platform_subscriptions.max_grace_days'))) : null;
     }
 
     /** A payment must be for something on sale; a renewal may also be for the plan the company already holds, at whatever price it had. */
