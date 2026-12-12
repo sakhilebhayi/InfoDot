@@ -43,7 +43,49 @@ final class Journey
         $profile = $business?->profile()->first();
         $held = $business === null ? [] : self::heldPlatforms($business);
 
-        $facts = [
+        $facts = self::facts($user, $business, $profile, $held);
+        $setAside = DB::table('journey_skips')->where('user_id', $user->id)->pluck('stage')->all();
+        $planningNeeded = in_array($profile?->stage, (array) config('journey.planning_stages'), true);
+
+        $stages = [];
+        $currentSet = false;
+        $done = 0;
+        $counted = 0;
+
+        foreach (config('journey.stages') as $key => $meta) {
+            $state = self::state($key, $facts, $setAside, $planningNeeded, $currentSet);
+            if ($state === self::DONE || $state === self::CURRENT || $state === self::UPCOMING) {
+                $counted++;
+            }
+            if ($state === self::DONE) {
+                $done++;
+            }
+            if ($state === self::CURRENT) {
+                $currentSet = true;
+            }
+            $stages[] = ['key' => $key, 'label' => $meta['label'], 'state' => $state, 'milestone' => $meta['milestone'], 'url' => self::stageUrl($key, $business), 'can_set_aside' => in_array($key, self::SKIPPABLE, true)];
+        }
+
+        $current = collect($stages)->firstWhere('state', self::CURRENT);
+
+        return [
+            'stages' => $stages,
+            'done' => $done,
+            'counted' => $counted,
+            'next' => $current === null ? null : self::nextAction($current['key'], $business),
+            'business' => $business,
+        ];
+    }
+
+    /**
+     * What is true of the person and their business, stage by stage.
+     *
+     * @param  list<string>  $held
+     * @return array<string, bool>
+     */
+    private static function facts(User $user, ?Team $business, ?TeamProfile $profile, array $held): array
+    {
+        return [
             'account' => $user->hasVerifiedEmail(),
             'profile' => $business !== null && self::essentialsComplete($business),
             'discovery' => $profile !== null && filled($profile->stage) && filled($profile->offering) && (! empty($profile->challenges) || ! empty($profile->objectives)),
@@ -58,46 +100,31 @@ final class Journey
                 || Enquiry::query()->where('team_id', $business->id)->exists()
             ),
         ];
-        $untracked = ['revenue', 'growth'];
-        $setAside = DB::table('journey_skips')->where('user_id', $user->id)->pluck('stage')->all();
-        $planningNeeded = in_array($profile?->stage, (array) config('journey.planning_stages'), true);
+    }
 
-        $stages = [];
-        $currentSet = false;
-        $done = 0;
-        $counted = 0;
-
-        foreach (config('journey.stages') as $key => $meta) {
-            if (in_array($key, $untracked, true)) {
-                $state = self::UNTRACKED;
-            } elseif ($key === 'planning' && ! $planningNeeded) {
-                $state = self::SKIPPED;
-            } elseif (in_array($key, $setAside, true) && ! $facts[$key]) {
-                $state = self::SET_ASIDE;
-            } else {
-                $counted++;
-                if ($facts[$key]) {
-                    $state = self::DONE;
-                    $done++;
-                } elseif (! $currentSet) {
-                    $state = self::CURRENT;
-                    $currentSet = true;
-                } else {
-                    $state = self::UPCOMING;
-                }
-            }
-            $stages[] = ['key' => $key, 'label' => $meta['label'], 'state' => $state, 'milestone' => $meta['milestone'], 'url' => self::stageUrl($key, $business), 'can_set_aside' => in_array($key, self::SKIPPABLE, true)];
+    /**
+     * One stage's state. Revenue and growth are not tracked; planning is skipped when the business is past needing it; a stage the
+     * person set aside stays aside until it is done. The rest are done, or the first one not done is current and the others upcoming.
+     *
+     * @param  array<string, bool>  $facts
+     * @param  list<string>  $setAside
+     */
+    private static function state(string $key, array $facts, array $setAside, bool $planningNeeded, bool $currentSet): string
+    {
+        if (in_array($key, ['revenue', 'growth'], true)) {
+            return self::UNTRACKED;
+        }
+        if ($key === 'planning' && ! $planningNeeded) {
+            return self::SKIPPED;
+        }
+        if (in_array($key, $setAside, true) && ! $facts[$key]) {
+            return self::SET_ASIDE;
+        }
+        if ($facts[$key]) {
+            return self::DONE;
         }
 
-        $current = collect($stages)->firstWhere('state', self::CURRENT);
-
-        return [
-            'stages' => $stages,
-            'done' => $done,
-            'counted' => $counted,
-            'next' => $current === null ? null : self::nextAction($current['key'], $business),
-            'business' => $business,
-        ];
+        return $currentSet ? self::UPCOMING : self::CURRENT;
     }
 
     /** Where a person goes to look at, or change, what a stage is about. Null when there is nothing to open yet. */
