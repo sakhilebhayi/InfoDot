@@ -245,7 +245,7 @@
             <p class="lp-lede" data-reveal>InfoDot is the starting point for discovering and opening the Dot platforms. You register once, here, and you never need a separate sign-up for each tool.</p>
         </div>
         <ol class="bt-access__steps" role="list" data-journey>
-            <li data-stage><h3>Register through InfoDot.</h3><p>One account is the way in to every platform. It is free for now, and paid plans are on the way. Nothing else is created behind your back.</p></li>
+            <li data-stage><h3>Register through InfoDot.</h3><p>One account is the way in to every platform. Nothing else is created behind your back.</p></li>
             <li data-stage><h3>Discover the tools that fit.</h3><p>Look at what your business needs and see the platforms that cover it. Looking does not switch anything on.</p></li>
             <li data-stage><h3>Access depends on your arrangements.</h3><p>What you can open depends on your business, who you are and how access to each platform is arranged. Not every tool comes with every account.</p></li>
             <li data-stage><h3>Add more as you grow.</h3><p>Start with what you need today. As your business changes, you can discover and add other tools from the same account.</p></li>
