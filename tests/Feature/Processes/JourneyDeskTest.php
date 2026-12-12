@@ -112,6 +112,33 @@ class JourneyDeskTest extends TestCase
         $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertDontSee('data-journey-desk', false);
     }
 
+    public function test_a_person_with_two_businesses_has_two_separate_journeys(): void
+    {
+        $this->openDesk();
+        $template = $this->simpleTemplate();
+        $second = Team::factory()->create(['user_id' => $this->owner->id, 'personal_team' => false]);
+        $state = fn (Team $team) => collect(app(\App\Services\Journey\JourneyDesk::class)->for($team, $this->owner->fresh())['items'])
+            ->first(fn (array $item) => $item['template']->is($template))['state'];
+
+        $this->actingAs($this->owner)->post(route('business.journey.start', [$this->team, $template]));
+        $run = ProcessRun::firstOrFail();
+        app(ProcessService::class)->tick($run->steps()->orderBy('position')->firstOrFail(), $this->owner, null);
+
+        $this->assertSame('running', $state($this->team));
+        $this->assertSame('todo', $state($second), 'progress in one business never shows in the other');
+
+        // Starting the same process in the second business makes that business its own copy.
+        $this->actingAs($this->owner)->post(route('business.journey.start', [$second, $template]));
+        $this->assertSame(2, BusinessProcess::where('source_template_id', $template->id)->count());
+        $secondRun = ProcessRun::where('process_id', BusinessProcess::where('team_id', $second->id)->value('id'))->firstOrFail();
+        $this->assertGreaterThan(0, $secondRun->steps()->count());
+        $this->assertSame(0, $secondRun->steps()->whereNotNull('done_at')->count(), 'it starts with nothing done');
+
+        // A step of the first business cannot be ticked through the second.
+        $open = $run->steps()->whereNull('done_at')->orderBy('position')->firstOrFail();
+        $this->actingAs($this->owner)->post(route('business.processes.step.done', [$second, $run, $open]))->assertNotFound();
+    }
+
     public function test_an_owner_starts_a_process_from_the_desk_and_ticks_the_step_up_next(): void
     {
         $this->openDesk();
