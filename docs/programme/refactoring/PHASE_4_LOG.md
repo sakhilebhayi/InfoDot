@@ -27,3 +27,30 @@ The constants stay public and keep their values. `PLATFORM` is now inherited as 
 - PHPStan: clean;
 - Pint: clean;
 - repeated 8-line blocks: 33 → 31.
+
+## 4b: the console commands
+
+This is the first folder of the 88 Medium-risk files marked "Improvement identified". Twelve of them are in `app/Console/Commands`.
+
+**Eleven small commands, all measured at 0% coverage.** These are the ones the scheduler runs (outboxes, seminar payments and reminders, notice pruning and digests, licence reminders, journey mail) plus a few the owner runs by hand. Each one checks a switch, passes its options on to a service that already has its own tests, and prints a count. There was nothing to restructure; what was missing was a test of the command itself.
+
+`Console/ScheduledCommandsTest` (9 tests) now pins, for each command:
+- what it passes on (limits, days, the dry-run flag, the minimum of one day for notice pruning);
+- the switch it checks first: Dot Connect for the event outbox, the journey mail switch for `journey:mail`, and the interaction-signals switch, which only warns;
+- the exact line it prints, and the table where there is one.
+
+The services are stand-ins, so nothing is sent and no outside service is called. `journey:suppress` writes to the test database for real: one row per address, in lower case, and an unknown reason is stored as `manual`.
+
+`FlushRewardOutbox` and `SendNoticeDigests` had no description and now have a one-line one. No code changed.
+
+**`ConsolidateOfficialAccount`: no change.**
+- It was the one-off R-77 move of the library account onto `info@`, already run on 2026-12-02.
+- Its 100-line method is one ordered transaction: workspace rows first, then the workspace, then user rows, then the account. Splitting it would hide that order in a destructive command that is not expected to run again.
+- `ConsolidateOfficialAccountTest` covers 74% of it.
+
+**Checks:**
+- full suite: 4,501 passed;
+- PHPStan: clean;
+- Pint: clean.
+
+**Medium "Improvement identified" after 4b:** 76 files, down from 88.
