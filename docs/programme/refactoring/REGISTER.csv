@@ -1169,40 +1169,40 @@ resources/views/vendor/mail/text/subcopy.blade.php,Blade view,,1,,,,,,,Low,,Revi
 resources/views/vendor/mail/text/table.blade.php,Blade view,,1,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
 resources/views/welcome.blade.php,Blade view,"The homepage: the data it shows, then each section in order, included from resources/views/partials/home/.",81,,,,,,,Medium,477 lines; 16 inline styles,Complete,"seven sections moved to partials (how, day, try, who, steps, trust, close), comments kept as the outline; rendered page identical apart from leading indentation","tools/render_homepage.php (visitor and signed in, before and after); Support/HomepageSource (HomepageStoryTest, PublicDesignR57Test)","Rendered HTML compared: same 649 lines, differing only in leading indentation; no pre or textarea on the page"
 resources/views/workspace.blade.php,Blade view,,298,,,,,,,Low,,Reviewed - no change required,none: read for wording and logic,,Existing tests
-resources/js/analytics-chart.js,JavaScript,,84,,,,,,,Low,,Not reviewed,,,
-resources/js/app.js,JavaScript,,116,,,,,,,Low,,Not reviewed,,,
-resources/js/attachments.js,JavaScript,,170,,,,,,,Low,,Not reviewed,,,
-resources/js/bootstrap.js,JavaScript,,22,,,,,,,Low,,Not reviewed,,,
-resources/js/business-media.js,JavaScript,,110,,,,,,,Low,,Not reviewed,,,
-resources/js/capture.js,JavaScript,,37,,,,,,,Low,,Not reviewed,,,
-resources/js/controls-lib.js,JavaScript,,110,,,,,,,Low,,Not reviewed,,,
+resources/js/analytics-chart.js,JavaScript,,84,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/app.js,JavaScript,,116,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/attachments.js,JavaScript,,170,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/bootstrap.js,JavaScript,,22,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/business-media.js,JavaScript,,110,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/capture.js,JavaScript,,37,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/controls-lib.js,JavaScript,,110,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
 resources/js/controls.js,JavaScript,"The complex form controls: registers the searchable select, date picker and file dropzone (resources/js/controls/) on alpine:init.",15,,,,,,,Medium,559 lines,Complete,"split into resources/js/controls/: shared.js (id counter, panel placing), combobox.js, date-picker.js, dropzone.js; code unchanged apart from indentation","tools/alpine_controls_dump.mjs (before and after identical); tests/Js/controls-lib.test.mjs; browser specs F, H, I in Chromium","Registered controls compared: same names, order, factories and methods; 14 browser tests passed on the split code"
-resources/js/cookie-banner.js,JavaScript,,39,,,,,,,Low,,Not reviewed,,,
-resources/js/copy-link.js,JavaScript,,15,,,,,,,Low,,Not reviewed,,,
-resources/js/feedback.js,JavaScript,,126,,,,,,,Low,,Not reviewed,,,
-resources/js/finder.js,JavaScript,,44,,,,,,,Low,,Not reviewed,,,
-resources/js/landing.js,JavaScript,,292,,,,,,,Low,,Not reviewed,,,
-resources/js/load-more.js,JavaScript,,98,,,,,,,Low,,Not reviewed,,,
-resources/js/mentions.js,JavaScript,,238,,,,,,,Low,,Not reviewed,,,
-resources/js/motion.js,JavaScript,,140,,,,,,,Low,,Not reviewed,,,
-resources/js/notices.js,JavaScript,,133,,,,,,,Low,,Not reviewed,,,
-resources/js/pack.js,JavaScript,,90,,,,,,,Low,,Not reviewed,,,
-resources/js/pages.js,JavaScript,,50,,,,,,,Low,,Not reviewed,,,
-resources/js/reveal.js,JavaScript,,37,,,,,,,Low,,Not reviewed,,,
-resources/js/seminar-p2p.js,JavaScript,,256,,,,,,yes,Low,,Not reviewed,,,
-resources/js/seminar-room.js,JavaScript,,104,,,,,,yes,Low,,Not reviewed,,,
-resources/js/tools.js,JavaScript,,131,,,,,,,Low,,Not reviewed,,,
-resources/css/app.css,CSS,,237,,,,,,,Low,,Not reviewed,,,
-resources/css/fonts.css,CSS,,35,,,,,,,Low,,Not reviewed,,,
+resources/js/cookie-banner.js,JavaScript,,39,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/copy-link.js,JavaScript,,15,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/feedback.js,JavaScript,,126,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/finder.js,JavaScript,,44,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/landing.js,JavaScript,,292,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/load-more.js,JavaScript,,98,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/mentions.js,JavaScript,,238,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/motion.js,JavaScript,,140,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/notices.js,JavaScript,,133,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/pack.js,JavaScript,,90,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/pages.js,JavaScript,,50,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/reveal.js,JavaScript,,37,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/seminar-p2p.js,JavaScript,,256,,,,,,yes,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/seminar-room.js,JavaScript,,104,,,,,,yes,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/js/tools.js,JavaScript,,131,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/css/app.css,CSS,,237,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+resources/css/fonts.css,CSS,,35,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
 resources/css/infodot.css,CSS,,15067,,,,,,,Medium,15067 lines,Tests passed,"2k: split at its own section headings into 43 files in resources/css/infodot/ (00-tokens to 42-workspace-office), imported in the original order; infodot.css is now the list of imports. Cut by docs/programme/refactoring/tools/split_infodot_css.py.",2k: the parts join back to the original byte for byte; tests that read the stylesheet read it through tests/Support/InfodotCss.php.,"2k: built CSS byte-identical (same asset hash, app-LOjX0eqE.css)."
 resources/css/shell.css,CSS,"The shared Dot header on InfoDot: imports its six sections from resources/css/shell/, in order.",16,,,,,,,Medium,351 lines,Complete,"split into six section files under resources/css/shell/ (tokens, logo-search, dot-apps, bar, touch-sizes, small-screens); built CSS byte-identical","Support/ShellCss (R52ShellTest, MotionTokensTest read the joined source); built CSS compared","Parts rejoin to the original exactly; vite build before and after gives the same file (app-DaKKuFW1.css), byte for byte"
-resources/css/tailwind-v3-palette.css,CSS,,118,,,,,,,Low,,Not reviewed,,,
-routes/admin.php,Routes,,99,,,,,,,Low,,Not reviewed,,,
-routes/api.php,Routes,,138,,,,,,,Low,,Not reviewed,,,
-routes/channels.php,Routes,,24,,,,,,,Low,,Not reviewed,,,
-routes/console.php,Routes,,19,,,,,,,Low,,Not reviewed,,,
-routes/jetstream.php,Routes,,46,,,,,,yes,Low,,Not reviewed,,,
-routes/oauth.php,Routes,,50,,,,,,yes,Low,,Not reviewed,,,
+resources/css/tailwind-v3-palette.css,CSS,,118,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+routes/admin.php,Routes,,99,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+routes/api.php,Routes,,138,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+routes/channels.php,Routes,,24,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+routes/console.php,Routes,,19,,,,,,,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+routes/jetstream.php,Routes,,46,,,,,,yes,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
+routes/oauth.php,Routes,,50,,,,,,yes,Low,,Reviewed - no change required,"none: read; used, readable",,Existing tests
 routes/web.php,Routes,"The web routes: loads the public pages, the signed-in group and the outside pages from routes/web/, in order.",26,,,,,,,Medium,768 lines,Complete,"split into seven topic files under routes/web/ (public, account, business, knowledge, points-moderation, earn, pages); route table identical",docs/programme/refactoring/tools/route_table.php (before and after identical); full suite,"Route table compared line by line: 556 routes, same order, names, actions, middleware and patterns"
 app/Services/Platforms/InfoDotFeature.php,Service,Shared reader for an InfoDot feature row in the feature-control system,,,,,,,,Low,,Tests passed,New in Phase 2a,"Booking, Gigs, Journey, Workspace tests",Same output; tests pass
 app/Support/DeliverableMail.php,Support class,Whether mail sent now would really be delivered,,,,,,,,Low,,Tests passed,New in Phase 2a,tests/Feature/Points,Same output; tests pass
