@@ -93,15 +93,47 @@ class LicenceLifecycle
         $teams = [];   // team id => immediate
         $graceDays = app(CommercialSettings::class)->graceDays();
 
-        // A purchase that was started and never paid held nothing and is closed.
+        $out['abandoned'] = $this->closeUnpaid();
+        [$out['to_grace'], $out['ended']] = $this->closePaidPeriods($graceDays, $teams);
+        $out['ended'] += $this->endGrace($teams);
+        $this->addTeamsToRebalance($teams);
+
+        foreach ($teams as $id => $immediate) {
+            if ($team = Team::find($id)) {
+                $this->rebalance($team, $immediate);
+                $out['rebalanced']++;
+            }
+        }
+
+        return $out;
+    }
+
+    /** A purchase that was started and never paid held nothing and is closed. Returns how many. */
+    private function closeUnpaid(): int
+    {
+        $closed = 0;
+
         LicenceBatch::where('status', LicenceBatch::PENDING)->where('created_at', '<', now()->subDays(max(1, (int) config('licensing.pending_batch_days', 7))))
-            ->each(function (LicenceBatch $b) use (&$out) {
+            ->each(function (LicenceBatch $b) use (&$closed) {
                 $b->forceFill(['status' => LicenceBatch::ENDED])->save();
                 $this->ledger->record($b->team, null, 'batch_ended', $b->uuid, ['reason' => 'never_paid']);
-                $out['abandoned']++;
+                $closed++;
             });
 
-        // A batch whose paid period is over: cancelled ones end (their people get the 14 days of D5); the rest wait in grace for Finance's word.
+        return $closed;
+    }
+
+    /**
+     * A batch whose paid period is over: cancelled ones end (their people get the 14 days of D5); the rest wait in grace
+     * for Finance's word. Each company touched is noted for rebalancing.
+     *
+     * @param  array<int, bool>  $teams
+     * @return array{0: int, 1: int} moved to grace, ended
+     */
+    private function closePaidPeriods(int $graceDays, array &$teams): array
+    {
+        $out = ['to_grace' => 0, 'ended' => 0];
+
         LicenceBatch::where('status', LicenceBatch::ACTIVE)->whereNotNull('period_end')->get()->each(function (LicenceBatch $b) use (&$out, &$teams, $graceDays) {
             if ($b->covers()) {
                 return;
@@ -128,29 +160,40 @@ class LicenceLifecycle
             });
         });
 
-        // A batch whose grace has run out ends, and its people have already had their time.
-        LicenceBatch::whereIn('status', [LicenceBatch::GRACE, LicenceBatch::REFUNDED])->whereNotNull('grace_until')->where('grace_until', '<=', now())->each(function (LicenceBatch $b) use (&$out, &$teams) {
+        return [$out['to_grace'], $out['ended']];
+    }
+
+    /**
+     * A batch whose grace has run out ends, and its people have already had their time: its company is rebalanced at once.
+     *
+     * @param  array<int, bool>  $teams
+     */
+    private function endGrace(array &$teams): int
+    {
+        $ended = 0;
+
+        LicenceBatch::whereIn('status', [LicenceBatch::GRACE, LicenceBatch::REFUNDED])->whereNotNull('grace_until')->where('grace_until', '<=', now())->each(function (LicenceBatch $b) use (&$ended, &$teams) {
             $b->forceFill(['status' => LicenceBatch::ENDED])->save();
             $this->ledger->record($b->team, null, 'batch_ended', $b->uuid, ['reason' => 'grace_ended']);
-            $out['ended']++;
+            $ended++;
             $teams[$b->team_id] = true;
         });
 
-        // Companies whose own grace has run out, or that have lapsed people who may now have room.
+        return $ended;
+    }
+
+    /**
+     * Companies whose own grace has run out, or that have lapsed people who may now have room.
+     *
+     * @param  array<int, bool>  $teams
+     */
+    private function addTeamsToRebalance(array &$teams): void
+    {
         TeamLicence::whereNotNull('grace_until')->where('grace_until', '<=', now())->pluck('team_id')->each(function ($id) use (&$teams) {
             $teams[(int) $id] ??= false;
         });
         DB::table('licence_assignments')->where('state', 'lapsed')->distinct()->pluck('team_id')->each(function ($id) use (&$teams) {
             $teams[(int) $id] ??= false;
         });
-
-        foreach ($teams as $id => $immediate) {
-            if ($team = Team::find($id)) {
-                $this->rebalance($team, $immediate);
-                $out['rebalanced']++;
-            }
-        }
-
-        return $out;
     }
 }
