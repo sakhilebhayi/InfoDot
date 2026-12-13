@@ -150,8 +150,8 @@ class PlatformCatalogueConsistencyTest extends TestCase
 
     public function test_the_primary_category_is_read_from_a_list_or_a_collection(): void
     {
-        $this->assertSame('business_management', \App\Support\PlatformCategories::primary(['nope', 'business_management']));
-        $this->assertSame('business_management', \App\Support\PlatformCategories::primary(collect(['nope', 'business_management'])));
-        $this->assertNull(\App\Support\PlatformCategories::primary(collect()));
+        $this->assertSame('business_management', PlatformCategories::primary(['nope', 'business_management']));
+        $this->assertSame('business_management', PlatformCategories::primary(collect(['nope', 'business_management'])));
+        $this->assertNull(PlatformCategories::primary(collect()));
     }
 }
