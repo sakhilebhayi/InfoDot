@@ -48,6 +48,12 @@ class Questions extends Model
         'user_id', 'team_id', 'visibility', 'question', 'description', 'status',
     ];
 
+    /** The library details of a question published from database/knowledge-questions/ (QuestionLibrary). */
+    protected function casts(): array
+    {
+        return ['library' => 'array'];
+    }
+
     public function topicLinkTable(): string
     {
         return 'question_topic';
