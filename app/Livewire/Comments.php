@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 use Livewire\Component;
 
+/**
+ * The comments under a question or solution: posting one with attachments and mentions, liking, and letting the asker mark the question solved.
+ */
 class Comments extends Component
 {
     public mixed $model;

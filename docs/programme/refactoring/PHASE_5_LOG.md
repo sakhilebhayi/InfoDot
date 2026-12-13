@@ -278,3 +278,18 @@ Also a class description on `Support/Broadcasting/WebsocketStrategy`.
 - Pint: clean.
 
 **Not reviewed after 5h:** 566 files, down from 709.
+
+## 5i: models, mails, Livewire and the rest of `app/`
+
+All 143 read: Low-risk models, mails, Livewire components, events, listeners, notifications, view components, providers and the exception handler. None has a method long or busy enough to split, so no new tests were needed. Fourteen had no description and now have one. **With this step every file under `app/` has been read.**
+
+**Changes:** class descriptions on the route, broadcast and event service providers; the `ContentReport`, `ReputationAppeal`, `Folder`, `Membership` and `Comment` models; the exception `Handler`; the `Comments` and `Comment` Livewire components; the guest and app layout components; and the database notification channel. No code changed.
+
+**No change:** the longest here are `Actions/Teams/TransferTeamOwnership` (47, one locked transaction), `Livewire/Comments` (46, one save with its attachments and mentions) and `Livewire/Moderation/Library` (43).
+
+**Checks:**
+- full suite: 5,550 passed;
+- PHPStan: clean, baseline 58 of 58;
+- Pint: clean.
+
+**Not reviewed after 5i:** 423 files, down from 566: 392 Blade views and 31 scripts, stylesheets and route files.
