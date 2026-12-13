@@ -54,7 +54,7 @@ class LicenceReminders
             $amount = $b->quantity_next ? null : SeatLedger::formatMoney($b->total_minor, $b->currency);
             $sent += $this->notify($team, 'renewal', "batch{$b->id}:{$b->period_end->format('Ymd')}:{$bucket}", 'Your licences renew soon', [
                 "{$b->quantity} ".($b->quantity === 1 ? 'licence renews' : 'licences renew')." on {$on}".($amount ? " ({$amount} excluding VAT)." : '.'),
-                $b->quantity_next ? "You asked for this purchase to renew with {$b->quantity_next} licences instead." : 'Nothing needs to be done to keep them.',
+                $b->quantity_next ? "You asked for this purchase to renew with {$b->quantity_next} ".($b->quantity_next === 1 ? 'licence' : 'licences').' instead.' : 'Nothing needs to be done to keep them.',
             ], false);
         });
 
@@ -168,8 +168,6 @@ class LicenceReminders
         // R-72 (E-12): each person is sent to on their own. One address that fails no longer makes the whole reminder go again to
         // everyone who already had it: only when nobody could be reached is the reminder left to be tried on the next run.
         $sent = 0;
-        $failed = 0;
-        $held = 0;
         foreach ($to as $user) {
             // C5: until InfoDot takes money, a reminder goes only to a listed test address; everyone else is skipped and the skip logged.
             if (blank($user->email)) {
@@ -177,8 +175,6 @@ class LicenceReminders
             }
 
             if (! app(BillingTestRecipients::class)->allows($user, 'reminder_'.$kind)) {
-                $held++;
-
                 continue;
             }
 
@@ -186,14 +182,14 @@ class LicenceReminders
                 Mail::to($user->email)->send(new LicenceNotice($heading, $lines, $team, $user));
                 $sent++;
             } catch (Throwable $e) {
-                $failed++;
                 // R-72 (E-09): at error level, so the ops alert counts it.
                 Log::error('licence.reminder_failed', ['category' => 'mail', 'team' => $team->getKey(), 'kind' => $kind, 'user_id' => $user->getKey(), 'reason' => class_basename($e)]);
             }
         }
 
-        // Nobody was reached (every address failed, or every person was held back before live): the reminder is not recorded as sent.
-        if ($sent === 0 && ($failed > 0 || $held > 0)) {
+        // Nobody was reached (every address failed, every person was held back before live, or nobody had an address): the reminder is
+        // not recorded as sent, so the next run tries again.
+        if ($sent === 0) {
             $row->delete();
 
             return 0;

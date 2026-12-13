@@ -177,8 +177,9 @@ class InviteTeamMember implements InvitesTeamMembers
     protected function ensureUserIsNotAlreadyOnTeam($team, string $email)
     {
         return function ($validator) use ($team, $email) {
+            // Addresses are compared without regard to capitals, as the in-app invitation lookup below does.
             $validator->errors()->addIf(
-                $team->hasUserWithEmail($email),
+                $team->allUsers()->contains(fn ($user) => mb_strtolower((string) $user->email) === mb_strtolower($email)),
                 'email',
                 __('This person is already in the company.')
             );

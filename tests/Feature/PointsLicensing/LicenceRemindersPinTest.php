@@ -142,7 +142,7 @@ class LicenceRemindersPinTest extends TestCase
 
         $this->remind();
 
-        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->lines === ['3 licences renew on 14 December 2026.', 'You asked for this purchase to renew with 1 licences instead.']);
+        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->lines === ['3 licences renew on 14 December 2026.', 'You asked for this purchase to renew with 1 licence instead.']);
     }
 
     public function test_a_large_renewal_price_is_written_with_a_space_between_thousands(): void
@@ -463,15 +463,22 @@ class LicenceRemindersPinTest extends TestCase
         $this->assertSame(1, TeamLicenceEvent::where('type', 'reminder_sent')->count());
     }
 
-    public function test_an_owner_without_an_email_is_recorded_as_sent_although_nobody_received_it(): void
+    /** Defect fix: a reminder that reached nobody is not recorded as sent, so it is tried again once the owner has an address. */
+    public function test_an_owner_without_an_email_is_not_recorded_as_sent_and_is_tried_again_on_the_next_run(): void
     {
         $team = $this->company('Northwind Freight', ['email' => '']);
         $this->batch($team, LicenceBatch::ACTIVE, 1, ['period_end' => $this->at('2026-12-15 10:00:00')]);
 
-        $this->assertSame(1, $this->remind()['renewal']);
+        $this->assertSame(0, $this->remind()['renewal']);
         Mail::assertNothingSent();
+        $this->assertSame(0, LicenceNoticeSent::count());
+        $this->assertSame(0, TeamLicenceEvent::where('type', 'reminder_sent')->count());
+
+        $team->owner->forceFill(['email' => 'owner-later@infodot.co.za'])->save();
+
+        $this->assertSame(1, $this->remind()['renewal']);
+        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo('owner-later@infodot.co.za'));
         $this->assertSame(1, LicenceNoticeSent::count());
-        $this->assertSame(1, TeamLicenceEvent::where('type', 'reminder_sent')->count());
     }
 
     public function test_when_every_send_fails_the_record_is_removed_an_error_is_logged_and_the_next_run_tries_again(): void

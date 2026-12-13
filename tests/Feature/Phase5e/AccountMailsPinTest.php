@@ -128,12 +128,19 @@ class AccountMailsPinTest extends TestCase
             SecurityNotice::PASSWORD_CHANGE_REFUSED => 'Someone tried to change your InfoDot password',
             SecurityNotice::RECOVERY_CODES => 'New two-factor recovery codes were made for your InfoDot account',
             SecurityNotice::OTHER_BROWSERS => 'Your other browsers were signed out of InfoDot',
-            'unknown_kind' => 'Two-factor sign-in was turned off for your InfoDot account',
         ];
 
         foreach ($subjects as $kind => $subject) {
             $this->assertSame($subject, (new SecurityNotice($kind, $person, 'AT'))->envelope()->subject, $kind);
         }
+    }
+
+    /** Defect fix: a kind the mail does not know is refused, instead of being sent as "two-factor sign-in was turned off". */
+    public function test_an_unknown_security_notice_kind_is_refused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new SecurityNotice('unknown_kind', $this->person(), 'AT');
     }
 
     public function test_security_notice_view_data_for_every_kind(): void
@@ -149,7 +156,6 @@ class AccountMailsPinTest extends TestCase
             SecurityNotice::PASSWORD_CHANGE_REFUSED => ['Someone signed in as you tried to change your password but did not know the current one', '', true],
             SecurityNotice::RECOVERY_CODES => ['New two-factor recovery codes were made for your account, and the old ones stopped working', '', false],
             SecurityNotice::OTHER_BROWSERS => ['Your account was signed out of every other browser', '', false],
-            'unknown_kind' => ['Two-factor sign-in was turned off for your account', '', false],
         ];
 
         foreach ($rows as $kind => [$what, $reason, $wasPassword]) {
@@ -199,7 +205,6 @@ class AccountMailsPinTest extends TestCase
         $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned on for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_ON, $person, 'AT'))->render()));
         $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned off for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_OFF, $person, 'AT'))->render()));
         $this->assertSame('Hello Zodwa Dlamini, New two-factor recovery codes were made for your account, and the old ones stopped working'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::RECOVERY_CODES, $person, 'AT'))->render()));
-        $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned off for your account'.$tail, $this->bodyOf((new SecurityNotice('unknown_kind', $person, 'AT'))->render()));
 
         $unconfirmed = $this->person(['email_verified_at' => null]);
         $this->assertSame('Hello, Two-factor sign-in was turned on for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_ON, $unconfirmed, 'AT'))->render()));
