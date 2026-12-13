@@ -23,7 +23,7 @@ return [
         [4, 'Write the equipment, information and staff privacy policy', 'docs.company_policy_pack', 'docs.new_document'],
     ],
     'approving-and-paying-expense-claims' => [[0, 'Write a short expense claims policy', 'docs.new_document'], [1, 'Submit the claim with the slips', 'forms.expense_claim']],
-    'handling-returns-and-refunds' => [[0, 'Write a returns policy that matches the law', 'docs.new_document']],
+    'handling-returns-and-refunds' => [[0, 'Write a returns policy that matches the law', 'docs.new_document'], [1, 'Receive the return and check the item and the proof of purchase', 'forms.returns_refund_request']],
     'training-employees-and-keeping-training-records' => [[7, 'Write a yearly training plan linked to performance reviews', 'docs.new_document'], [8, 'Check whether the training made a difference', 'forms.training_evaluation']],
     'responding-to-a-data-breach' => [[6, 'Write a breach plan before you need it', 'docs.new_document']],
     'managing-passwords-and-system-access' => [[6, 'Write a recovery plan for the key accounts', 'docs.new_document']],
@@ -85,4 +85,7 @@ return [
     'keeping-a-risk-register' => [[0, 'List what could hurt the business', 'sheet.risk_register']],
     'keeping-a-fixed-asset-register' => [[1, 'Record each asset', 'sheet.fixed_asset_register']],
     'setting-the-yearly-budget' => [[3, 'List overheads line by line', 'sheet.monthly_budget']],
+
+    // Connected template library: the Dot.Forms Priority 1 forms (Dot.Forms #200).
+    'handling-a-customer-complaint' => [[0, 'Log the complaint the same day', 'forms.customer_complaint']],
 ];
