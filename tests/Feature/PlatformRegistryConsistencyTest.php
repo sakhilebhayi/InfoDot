@@ -77,7 +77,9 @@ class PlatformRegistryConsistencyTest extends TestCase
         preg_match_all("/'([a-z]+)'/", $m[1], $names);
 
         $this->assertNotEmpty($names[1]);
-        $this->assertSame([], array_values(array_diff($names[1], self::KEYS)));
+        // A registered companion (config/connect.php `companions`, today only Dot.Brains) is not a platform but signs in to
+        // the token endpoint with a secret of its own.
+        $this->assertSame([], array_values(array_diff($names[1], self::KEYS, array_keys((array) config('connect.companions')))));
     }
 
     public function test_the_platforms_page_holds_every_visible_platform_and_nothing_else(): void
