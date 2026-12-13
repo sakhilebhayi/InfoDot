@@ -7,7 +7,7 @@
                         <thead><tr><th scope="col">Channel</th><th scope="col" class="num">People</th><th scope="col" class="num">Share of recorded arrivals</th></tr></thead>
                         <tbody>
                             @foreach ($channels['rows'] as $row)
-                                <tr><td class="title">{{ ucfirst(str_replace('_', ' ', $row['channel'])) }}</td><td class="num">{{ number_format($row['people']) }}</td><td class="num">{{ $row['share'] }}%</td></tr>
+                                <tr><td class="title">{{ $row['label'] }}</td><td class="num">{{ number_format($row['people']) }}</td><td class="num">{{ $row['share'] }}%</td></tr>
                             @endforeach
                         </tbody>
                     </table>
