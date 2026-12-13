@@ -319,3 +319,18 @@ All 392 Low-risk views read, as they stand on main (`54fd6b9e`), for wording peo
 - **Unescaped output:** 50 places. Each was checked: they escape first (`nl2br(e(...))`), print the app's own HTML (legal pages, Vite tags, mail layout slots) or print values the code builds. None prints a person's text unescaped.
 
 **Not reviewed after 5j:** 31 files, down from 423: scripts, stylesheets and route files.
+
+## 5k: scripts, stylesheets and route files
+
+The last 31 files read, as they stand on main: 22 scripts, 3 stylesheets and 6 route files. Nothing was changed. **With this step every file in the register has been read.**
+
+**What was checked:**
+- **Scripts:** each one is used (loaded by `app.js`, a Vite entry or a page); none uses `eval`, `new Function` or leftover `console` calls. The one `innerHTML` (the confirm dialog in `feedback.js`) writes a fixed template; the message is set as text.
+- **Stylesheets:** `app.css` imports the font faces and the Tailwind v3 palette; both are used.
+- **Routes:** the private broadcast channel lets a person listen only to their own; the old `question` channel authorises nobody. Eight API routes carry no auth middleware: each is a callback from Dot.Finance, LiveKit or another platform and checks a signature or a shared secret in its controller (`CommercialMode`, `CompanyPlatforms`, `GigEscrowEvents`, `FinancePlatformPlans`, `PlatformSubscriptionEvents`, `SeminarTicketEvents`, `LicenceReconcile`, `SeminarRoomWebhook`).
+
+**Found, not fixed:**
+- `routes/console.php` still has Laravel's sample `inspire` command.
+- Two scripts have a long dash in a code comment (`business-media.js`, `mentions.js`); nobody sees these.
+
+**Not reviewed after 5k:** 0. Every file in the register (1,245) has been read.
