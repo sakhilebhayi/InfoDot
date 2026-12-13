@@ -108,7 +108,7 @@ class CommercialSettings
     }
 
     /**
-     * An administrator saves a new set. Lowering the free places needs "lower free places" typed, because companies above the new
+     * An administrator saves a new set. Lowering the included places needs "lower included places" typed, because companies above the new
      * number start their grace days; nobody is removed either way.
      *
      * @param  array{free_seats: int, monthly_price_cents: ?int, yearly_price_cents: ?int, currency: ?string, grace_days: int}  $next
@@ -139,8 +139,8 @@ class CommercialSettings
                 throw new CommercialRefused('These are the settings already in force. Nothing was changed.');
             }
 
-            if ($after[self::FREE_SEATS] < $before[self::FREE_SEATS] && Str::lower(trim($confirmation)) !== 'lower free places') {
-                throw new CommercialRefused('Lowering the free places puts companies above the new number into their grace days. Type "lower free places" to confirm. Nothing was changed.');
+            if ($after[self::FREE_SEATS] < $before[self::FREE_SEATS] && Str::lower(trim($confirmation)) !== 'lower included places') {
+                throw new CommercialRefused('Lowering the included places puts companies above the new number into their grace days. Type "lower included places" to confirm. Nothing was changed.');
             }
 
             PlatformCatalogueEvent::create([
