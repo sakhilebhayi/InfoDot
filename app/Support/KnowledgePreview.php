@@ -63,7 +63,8 @@ final class KnowledgePreview
             $holds = $replies > 0 ? 'This question has '.$replies.' '.Str::plural('reply', $replies).'.' : 'This question is waiting for an answer.';
         }
 
-        $official = $item->user?->isOfficialAccount() === true;
+        // A former member's items have no author: those are never the official library.
+        $official = $item->user()->first()?->isOfficialAccount() === true;
 
         return [
             'item' => $item,
