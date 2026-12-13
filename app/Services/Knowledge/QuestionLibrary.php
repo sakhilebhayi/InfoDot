@@ -116,7 +116,8 @@ class QuestionLibrary
             return null;
         }
 
-        $this->checkWording($name, $raw, $errors);
+        // What people read: the question, the context and the answer. Topic names ("People and teams") are the catalogue's own.
+        $this->checkWording($name, $fields['question']."\n".$text, $errors);
         $library = $this->checkFields($name, pathinfo($file, PATHINFO_FILENAME), $fields, $errors);
         [$description, $answer, $reviewed] = $this->sections($name, $text, $errors);
         $library['last_reviewed'] = $reviewed;

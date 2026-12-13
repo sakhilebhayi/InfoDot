@@ -148,6 +148,22 @@ class QuestionLibraryTest extends TestCase
         $this->assertStringContainsString($problem, implode("\n", $errors));
     }
 
+    public function test_a_catalogue_topic_name_is_not_a_wording_problem(): void
+    {
+        $this->write(['topics' => 'People and teams | Starting a business']);
+        [, $errors] = $this->parse();
+
+        $this->assertSame([], $errors);
+    }
+
+    public function test_the_word_team_in_the_question_itself_is_refused(): void
+    {
+        $this->write(['question' => 'How do I build a team for my business idea?']);
+        [, $errors] = $this->parse();
+
+        $this->assertStringContainsString('"team"', implode("\n", $errors));
+    }
+
     public function test_the_same_question_asked_twice_is_refused(): void
     {
         $this->write();
