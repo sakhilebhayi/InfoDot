@@ -6,6 +6,7 @@ use App\Models\JourneySetting;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Support\Industry;
+use App\Support\SentenceStart;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -216,7 +217,7 @@ class ProcessRecommendations
      */
     private function titles(array $titles): string
     {
-        $named = array_map(fn (string $t) => mb_strtolower($t), array_slice($titles, 0, 3));
+        $named = array_map(fn (string $t) => SentenceStart::lower($t), array_slice($titles, 0, 3));
         $more = count($titles) - count($named);
 
         return $more > 0 ? implode(', ', $named).' and '.$more.' more' : Arr::join($named, ', ', ' and ');

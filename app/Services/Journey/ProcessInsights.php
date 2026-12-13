@@ -7,6 +7,7 @@ use App\Models\BusinessProcessEvent;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
+use App\Support\SentenceStart;
 use Illuminate\Support\Collection;
 
 /**
@@ -157,7 +158,7 @@ class ProcessInsights
         $suggestions = [];
 
         foreach ($steps as $s) {
-            $name = 'Step '.$s['position'].', '.mb_strtolower(mb_substr($s['title'], 0, 1)).mb_substr($s['title'], 1);
+            $name = 'Step '.$s['position'].', '.SentenceStart::lower($s['title']);
             if ($s['late'] >= self::MIN_TIMES && $counted <= $s['late'] * 2) {
                 $suggestions[] = ['text' => "{$name}, was late in {$s['late']} of the last {$counted} runs. Check who it is given to, or give it more days.", 'runs' => array_values($s['late_runs'])];
             }

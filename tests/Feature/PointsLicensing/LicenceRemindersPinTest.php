@@ -540,4 +540,16 @@ class LicenceRemindersPinTest extends TestCase
         Mail::assertNotSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($a->owner->email) && ! $m->team->is($a));
         $this->assertSame(2, LicenceNoticeSent::where('team_id', $b->id)->where('kind', 'payment')->count());
     }
+
+    public function test_reminder_dates_are_in_south_african_time_and_the_reference_keeps_the_stored_day(): void
+    {
+        $team = $this->company();
+        $batch = $this->batch($team, LicenceBatch::GRACE, 2, ['grace_until' => $this->at('2026-12-25 23:30:00')]);
+
+        $this->remind();
+
+        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => str_contains(implode(' ', $m->lines), 'keep working until 26 December 2026.'));
+        $this->assertSame("batch{$batch->id}:20261225:14", LicenceNoticeSent::sole()->ref);
+        $this->assertSame('2026-12-25 23:30:00', $batch->fresh()->grace_until->format('Y-m-d H:i:s'));
+    }
 }

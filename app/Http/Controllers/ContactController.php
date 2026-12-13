@@ -55,8 +55,11 @@ class ContactController extends Controller
             return $this->toThanks($existing);
         }
 
-        if ($this->tooQuick((string) $data['started']) || $this->tooManyLinks((string) $data['message'])) {
-            return back()->withInput()->withErrors(['message' => 'We could not accept that message. Wait a few seconds, remove extra links if there are many, and send it again.']);
+        if ($this->tooQuick((string) $data['started'])) {
+            return back()->withInput()->withErrors(['message' => 'That was sent too quickly after the page opened, so it looked automatic. Wait a few seconds and send it again.']);
+        }
+        if ($this->tooManyLinks((string) $data['message'])) {
+            return back()->withInput()->withErrors(['message' => 'That message has more than four links. Remove some and send it again.']);
         }
 
         $key = 'support-email:'.sha1(mb_strtolower((string) $data['email']));
@@ -119,8 +122,15 @@ class ContactController extends Controller
     {
         return [
             'name.required' => 'Tell us your name, so we know who to reply to.',
+            'name.min' => 'Enter your name: at least 2 characters.',
+            'name.max' => 'Keep your name under 120 characters.',
             'email.required' => 'Enter the email address we should reply to.',
             'email.email' => 'That email address does not look right. Check it and try again.',
+            'email.max' => 'That email address is too long: 190 characters at most.',
+            'business_name.max' => 'Keep the business name under 120 characters.',
+            'account_email.email' => 'The account email address does not look right. Check it, or leave it empty.',
+            'account_email.max' => 'That account email address is too long: 190 characters at most.',
+            'subject.max' => 'Keep the subject under 150 characters.',
             'department.required' => 'Choose who you would like to contact.',
             'department.in' => 'Choose someone from the list.',
             'platform.in' => 'Choose a platform from the list, or leave it empty.',

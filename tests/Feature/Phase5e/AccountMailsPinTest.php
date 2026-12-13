@@ -3,7 +3,9 @@
 namespace Tests\Feature\Phase5e;
 
 use App\Mail\AccountClosed;
+use App\Mail\LicenceNotice;
 use App\Mail\SecurityNotice;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,7 +36,7 @@ class AccountMailsPinTest extends TestCase
         $html = (string) preg_replace('~<(style|head)[^>]*>.*?</\1>~s', '', $html);
         $flat = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($html))));
         $start = strpos($flat, 'Hello');
-        $end = strpos($flat, ' Manage your notifications');
+        $end = strpos($flat, ' ©');
         $this->assertNotFalse($start);
         $this->assertNotFalse($end);
 
@@ -155,7 +157,7 @@ class AccountMailsPinTest extends TestCase
             SecurityNotice::SUSPENDED => ['Your account was suspended by InfoDot', 'Chrome on Windows', false],
             SecurityNotice::RESTORED => ['Your account was opened again by InfoDot', 'Chrome on Windows', false],
             SecurityNotice::PASSWORD_CHANGE_REFUSED => ['Someone signed in as you tried to change your password but did not know the current one', '', true],
-            SecurityNotice::RECOVERY_CODES => ['New two-factor recovery codes were made for your account, and the old ones stopped working', '', false],
+            SecurityNotice::RECOVERY_CODES => ['New two-factor recovery codes were made for your account', '', false],
             SecurityNotice::OTHER_BROWSERS => ['Your account was signed out of every other browser', '', false],
         ];
 
@@ -205,7 +207,7 @@ class AccountMailsPinTest extends TestCase
 
         $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned on for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_ON, $person, 'AT'))->render()));
         $this->assertSame('Hello Zodwa Dlamini, Two-factor sign-in was turned off for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_OFF, $person, 'AT'))->render()));
-        $this->assertSame('Hello Zodwa Dlamini, New two-factor recovery codes were made for your account, and the old ones stopped working'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::RECOVERY_CODES, $person, 'AT'))->render()));
+        $this->assertSame('Hello Zodwa Dlamini, New two-factor recovery codes were made for your account'.str_replace('on AT.', 'on AT. The old codes no longer work.', $tail), $this->bodyOf((new SecurityNotice(SecurityNotice::RECOVERY_CODES, $person, 'AT'))->render()));
 
         $unconfirmed = $this->person(['email_verified_at' => null]);
         $this->assertSame('Hello, Two-factor sign-in was turned on for your account'.$tail, $this->bodyOf((new SecurityNotice(SecurityNotice::TWO_FACTOR_ON, $unconfirmed, 'AT'))->render()));
@@ -239,5 +241,30 @@ class AccountMailsPinTest extends TestCase
         (new SecurityNotice(SecurityNotice::PASSWORD_CHANGED, $this->person(), 'AT'))->failed(new RuntimeException('boom'));
 
         Log::shouldHaveReceived('error')->once()->with('account.mail_failed', ['category' => 'mail', 'mail' => SecurityNotice::class, 'exception' => RuntimeException::class]);
+    }
+
+    public function test_the_recovery_codes_notice_gives_the_date_before_saying_the_old_codes_stopped(): void
+    {
+        $html = (new SecurityNotice(SecurityNotice::RECOVERY_CODES, $this->person(), '12 December 2026, 10:00'))->render();
+
+        $this->assertStringContainsString('New two-factor recovery codes were made for your account on 12 December 2026, 10:00. The old codes no longer work.', $this->bodyOf($html));
+        $this->assertStringNotContainsString('stopped working on', $html);
+    }
+
+    public function test_emails_that_cannot_be_switched_off_do_not_offer_to_manage_notifications(): void
+    {
+        foreach ([
+            (new SecurityNotice(SecurityNotice::PASSWORD_CHANGED, $this->person(), 'when'))->render(),
+            (new AccountClosed('Zodwa Dlamini', 'when'))->render(),
+        ] as $html) {
+            $this->assertStringNotContainsString('Manage your notifications', $html);
+            $this->assertStringNotContainsString(route('notices.preferences'), $html);
+            $this->assertStringContainsString('All rights reserved.', $html, 'the rest of the footer stays');
+        }
+
+        // An email people can switch off still offers the link.
+        $html = (new LicenceNotice('A licence payment failed', ['One line.'], Team::factory()->create(), $this->person()))->render();
+        $this->assertStringContainsString('Manage your notifications', $html);
+        $this->assertStringContainsString(route('notices.preferences'), $html);
     }
 }
