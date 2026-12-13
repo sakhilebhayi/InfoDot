@@ -50,7 +50,7 @@ return [
     'finding-and-leasing-premises' => [[7, 'Record every key date and set reminders', 'tasks.add_task']],
     'submitting-the-vat-return' => [[9, 'Keep a VAT filing calendar for the year', 'tasks.add_task']],
     'hiring-and-onboarding-an-employee' => [[2, 'Issue and sign the written particulars on or before day one', 'hr.add_employee']],
-    'writing-a-job-description-and-advert' => [[1, 'Write the job description', 'docs.job_description'], [4, 'Place the advert and set the closing date', 'hr.new_vacancy'], [5, 'Collect the applications safely', 'forms.job_application']],
+    'writing-a-job-description-and-advert' => [[1, 'Write the job description', 'docs.job_description'], [3, 'Write the advert from the job description', 'design.recruitment_poster'], [4, 'Place the advert and set the closing date', 'hr.new_vacancy'], [5, 'Collect the applications safely', 'forms.job_application']],
     'approving-and-recording-leave' => [[0, 'Receive the request and check the employee is covered', 'hr.new_leave_request'], [7, 'Review balances at the end of each cycle', 'sheet.leave_tracker']],
     // Actionable workflows W1 (December 2026): steps that start from a named template on Docs, Sheet, Forms or Projects.
     'answering-a-customer-enquiry' => [[1, 'Write a set first answer and reply quickly', 'docs.customer_service_procedure'], [3, 'Record each enquiry, using the details only for the enquiry', 'forms.customer_enquiry']],
