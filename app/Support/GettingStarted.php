@@ -164,7 +164,7 @@ final class GettingStarted
         }
 
         return $step + [
-            'note' => 'We offer the first free platforms that fit your business. Switching one on is free and does not buy anything.',
+            'note' => 'We offer the first platforms that fit your business. Switching one on does not buy anything.',
             'done' => $held > 0 || $user->platform_opened_at !== null,
             'url' => route('onboarding.recommendations'),
             'action' => 'Choose your first platforms',
