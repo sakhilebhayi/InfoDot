@@ -281,7 +281,8 @@ class TokenEndpointTest extends PlatformTestCase
 
     public function test_every_connection_names_platforms_in_the_registry(): void
     {
-        $known = array_keys(config('ecosystem.platforms'));
+        // The registry's platforms, and the companion services (Dot.Brains) that are not platforms a business opens.
+        $known = [...array_keys(config('ecosystem.platforms')), ...array_keys(config('connect.companions'))];
 
         foreach (config('connect.connections') as $caller => $receivers) {
             $this->assertContains($caller, $known);
