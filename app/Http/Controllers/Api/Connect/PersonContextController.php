@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Attachment;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\JourneySetup;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\Input;
 use App\Support\Platforms;
 use App\Support\PlatformSecret;
+use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -29,6 +31,8 @@ use Illuminate\Support\Str;
  */
 class PersonContextController extends Controller
 {
+    public function __construct(private JourneySetup $journey) {}
+
     public function __invoke(Request $request, string $uuid, PlatformAccess $access): JsonResponse
     {
         abort_unless((bool) config('connect.enabled'), 404);
@@ -139,6 +143,27 @@ class PersonContextController extends Controller
             'website' => $profile?->website,
             'contact_email' => $profile?->contact_email,
             'contact_phone' => $profile?->contact_phone,
+            'journey' => $this->journey($team),
+        ];
+    }
+
+    /**
+     * Where the company is on its business journey (connected template library, owner decision 13 December 2026), so a platform
+     * can put the templates for that stage first, with a one-line reason. The level is the one the business desk shows: the owner's
+     * chosen level, or the one the company's answers point to. The stage is the level's, one of Start, Manage and Grow.
+     *
+     * @return array{stage: string, stage_name: string, level: int, level_name: string}
+     */
+    private function journey(Team $team): array
+    {
+        $level = $this->journey->currentLevel($team);
+        $stage = ProcessShape::JOURNEY_LEVELS[$level]['stage'];
+
+        return [
+            'stage' => $stage,
+            'stage_name' => ProcessShape::STAGES[$stage]['name'],
+            'level' => $level,
+            'level_name' => ProcessShape::JOURNEY_LEVELS[$level]['name'],
         ];
     }
 
