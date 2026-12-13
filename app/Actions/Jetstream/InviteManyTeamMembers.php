@@ -44,7 +44,7 @@ class InviteManyTeamMembers
 
         foreach ($emails as $email) {
             if ($full) {
-                $skipped[] = ['email' => $email, 'reason' => __('Not tried: the company has no licence free.')];
+                $skipped[] = ['email' => $email, 'reason' => __('Not tried: the company has no licence available.')];
 
                 continue;
             }
@@ -54,7 +54,7 @@ class InviteManyTeamMembers
                 $invited[] = $email;
             } catch (SeatLimitReached $e) {
                 $full = true;
-                $skipped[] = ['email' => $email, 'reason' => collect($e->errors())->flatten()->first() ?? __('The company has no licence free.')];
+                $skipped[] = ['email' => $email, 'reason' => collect($e->errors())->flatten()->first() ?? __('The company has no licence available.')];
             } catch (ValidationException $e) {
                 $skipped[] = ['email' => $email, 'reason' => (string) (collect($e->errors())->flatten()->first() ?? __('Could not be invited.'))];
             }
