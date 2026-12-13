@@ -48,6 +48,8 @@ final class PlatformActions
         'forms.expense_claim' => ['platform' => 'forms', 'label' => 'Start from the expense claim form', 'path' => '/templates?template=expense-claim'],
         'forms.job_application' => ['platform' => 'forms', 'label' => 'Start from the job application form', 'path' => '/templates?template=job-application'],
         'forms.training_evaluation' => ['platform' => 'forms', 'label' => 'Start from the training evaluation form', 'path' => '/templates?template=training-evaluation'],
+        'forms.customer_complaint' => ['platform' => 'forms', 'label' => 'Start from the customer complaint form', 'path' => '/templates?template=customer-complaint'],
+        'forms.returns_refund_request' => ['platform' => 'forms', 'label' => 'Start from the returns and refunds request form', 'path' => '/templates?template=returns-refund-request'],
         'projects.marketing_campaign' => ['platform' => 'projects', 'label' => 'Start from the marketing campaign plan', 'path' => '/projects/create?template=starter:marketing-campaign'],
         'projects.product_launch' => ['platform' => 'projects', 'label' => 'Start from the product launch plan', 'path' => '/projects/create?template=starter:product-launch'],
         // Actionable workflows T3: the templates added in Dot.docs #265 and Dot.Sheet #490 (December 2026).

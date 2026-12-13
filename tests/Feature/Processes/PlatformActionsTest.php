@@ -82,8 +82,8 @@ class PlatformActionsTest extends PlatformTestCase
         $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:'];
         $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
 
-        // W1's 18 links, and T3's 10 Docs templates and 9 Sheet blueprints.
-        $this->assertCount(37, $links);
+        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, and the 2 Forms Priority 1 forms.
+        $this->assertCount(39, $links);
         foreach ($links as $key => $action) {
             $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
             $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
@@ -204,6 +204,36 @@ class PlatformActionsTest extends PlatformTestCase
         $migration->up();
 
         $this->assertSame('docs.business_continuity_plan', $template->fresh()->steps[7]['action']);
+    }
+
+    public function test_the_forms_migration_links_the_complaint_and_returns_steps_and_keeps_a_moderators_choice(): void
+    {
+        $complaint = ProcessTemplate::where('slug', 'handling-a-customer-complaint')->firstOrFail();
+        $returns = ProcessTemplate::where('slug', 'handling-returns-and-refunds')->firstOrFail();
+
+        $clear = function (ProcessTemplate $template, int $position, ?string $action): void {
+            $steps = $template->steps;
+            $steps[$position]['action'] = $action;
+            DB::table('process_templates')->where('id', $template->id)->update(['steps' => json_encode($steps)]);
+        };
+        $clear($complaint, 0, null);
+        $clear($returns, 1, 'sheet.new_spreadsheet');
+
+        $migration = require database_path('migrations/2026_12_21_100000_link_library_steps_to_the_new_forms.php');
+        $migration->up();
+        $migration->up();
+
+        $this->assertSame('forms.customer_complaint', $complaint->fresh()->steps[0]['action']);
+        $this->assertSame('sheet.new_spreadsheet', $returns->fresh()->steps[1]['action']);
+        $this->assertSame('docs.new_document', $returns->fresh()->steps[0]['action']);
+    }
+
+    public function test_the_new_forms_are_work_kinds_with_their_own_words(): void
+    {
+        foreach (['customer-complaint', 'returns-refund-request'] as $kind) {
+            $this->assertContains($kind, config('connect.work_kinds.forms'));
+            $this->assertSame('form', config("connect.work_kind_words.{$kind}.noun"));
+        }
     }
 
     /** @return array<string, mixed> the template as the editor posts it */

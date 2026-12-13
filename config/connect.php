@@ -198,7 +198,7 @@ return [
             'production-log', 'equipment-hours',
             'customer-register', 'supplier-register', 'procurement-tracker', 'performance-dashboard', 'risk-register', 'fixed-asset-register', 'start-up-costs', 'monthly-budget', 'employee-register'],
         // Dot.Forms: an empty form, or one of its built-in templates named by slug (the template links use the same names).
-        'forms' => ['form', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
+        'forms' => ['form', 'customer-complaint', 'returns-refund-request', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
             'job-application', 'employee-onboarding', 'leave-application', 'exit-interview', 'training-evaluation', 'expense-claim',
             'purchase-request', 'incident-report', 'site-inspection', 'maintenance-request', 'equipment-inspection'],
         // Dot.Projects: a project made from the step (its checklist as tasks), or one of its starter templates by key.
@@ -259,6 +259,8 @@ return [
         // Dot.Forms forms, like documents and workbooks, need not be given to anyone.
         'form' => ['record' => 'a form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'customer-enquiry' => ['record' => 'a customer enquiry form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'customer-complaint' => ['record' => 'a customer complaint form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'returns-refund-request' => ['record' => 'a returns and refunds request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'quotation-request' => ['record' => 'a quotation request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'client-satisfaction' => ['record' => 'a client satisfaction survey', 'noun' => 'survey', 'who' => 'the person who builds it', 'needs_person' => false],
         'event-registration' => ['record' => 'an event registration form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
