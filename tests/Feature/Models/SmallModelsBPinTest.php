@@ -213,15 +213,6 @@ class SmallModelsBPinTest extends TestCase
         $this->assertSame(1, $root->fresh()->like);
         $this->assertSame(0, $older->fresh()->like);
 
-        // scopeParent keeps only rows without a parent.
-        $this->assertEqualsCanonicalizing([$root->id, $hidden->id], Like::query()->parent()->pluck('id')->all());
-
-        // children: HasMany on parent_id, oldest first.
-        $children = $root->children();
-        $this->assertInstanceOf(HasMany::class, $children);
-        $this->assertSame('parent_id', $children->getForeignKeyName());
-        $this->assertSame([$older->id, $newer->id], $root->children->pluck('id')->all());
-
         $this->assertBelongsTo($root->user(), User::class, 'user_id');
         $this->assertSame($author->id, $root->user->id);
 

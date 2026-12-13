@@ -56,3 +56,23 @@ The defects found while reading (Phase 4 and Phase 5 close-out reports, section 
 **Tests edited, not just added:** `StepNoticesPinTest`: "flush sends even with an empty secret" replaced by "flush sends nothing while the secret is empty and the reminders wait", which failed on the unchanged code.
 
 **Checks:** full suite 5,556 passed; PHPStan clean, baseline 58 of 58; Pint clean.
+
+## Unused code removed (owner request, 2026-12-12)
+
+Removed, each with no caller in `app`, `resources`, `routes`, `config` or `database`, and either broken or meaningless for its model:
+
+- `Associates::user()`: `belongsToMany` on a link table that does not exist, so calling it threw.
+- `File::sizeForHumans()`: never called; labelled petabytes "pd".
+- `Like::scopeParent()` and `Like::children()`: copied from comments; likes are not threaded.
+- `RelatesToTeams` (trait on `Obj`): its one scope was never called and threw with nobody signed in.
+- `App\Support\Broadcasting\WebsocketStrategy` and its unit test: only the test used it.
+- The `inspire` sample command in `routes/console.php`.
+- Jetstream's `welcome` component: never rendered, and it carried "free" wording.
+
+Kept, with the reason:
+
+- The six components `form/file`, `form/password`, `form/time`, `ix/skeleton`, `progress/ring` and `progress/steps`: no page uses them yet, but they are part of the R-64 component kit, with their own tests.
+- Jetstream's `api/index` view: the API feature is off, but its route and menu item come back if it is switched on.
+- Relations that are correct but have no caller yet (for example `SolutionRecommendation::recommender()`, `Like::likable()`, `UserAchievement::isActive()`). Re-checking the Phase 4 list also showed several are in use after all: `Referral::referred` (`Referrals`, `ReferralsAdvance`) and `JourneyAnswer::answerer` (`JourneySetup`). Relations named `user`, `team`, `answer` or `solution` cannot be proved unused by a search, so they stay.
+
+Test first: `UnusedCodeRemovedTest`, committed alone, failed on the unchanged code. Pins for the removed methods were dropped from `SmallModelsAPinTest` and `SmallModelsBPinTest`.
