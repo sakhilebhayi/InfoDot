@@ -68,11 +68,26 @@ class JourneyMailCheck extends Command
         if ($driver === 'smtp' && in_array($host, ['', 'mailpit', 'localhost', '127.0.0.1'], true)) {
             $problems[] = "SMTP host is '$host': set MAIL_HOST to the real mail server.";
         }
-        if ($from === '' || str_ends_with($from, '.test') || str_ends_with($from, 'example.com')) {
+        if ($this->placeholder($from)) {
             $problems[] = "From address '$from' does not look like a real sending address.";
         }
 
         return $problems;
+    }
+
+    /** No address, or a domain set aside for examples and tests (RFC 2606, RFC 6761): mail from it reaches no one. */
+    private function placeholder(string $from): bool
+    {
+        $domain = strtolower((string) substr((string) strrchr($from, '@'), 1));
+        if ($domain === '') {
+            return true;
+        }
+
+        $labels = explode('.', $domain);
+        $tld = end($labels);
+        $base = implode('.', array_slice($labels, -2));
+
+        return in_array($tld, ['test', 'example', 'invalid', 'localhost'], true) || in_array($base, ['example.com', 'example.org', 'example.net'], true);
     }
 
     /** Sends one sample journey email to the address through the real mailer. False when it could not be sent. */

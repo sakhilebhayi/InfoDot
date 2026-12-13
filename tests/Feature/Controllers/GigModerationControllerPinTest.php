@@ -135,7 +135,7 @@ class GigModerationControllerPinTest extends TestCase
         $moderator = $this->moderator();
 
         $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => 1500.01, 'note' => 'Half of the work was usable.'])
-            ->assertSessionHasErrors(['earner_share' => 'The earner can be paid at most the gig price, R1 500.00.']);
+            ->assertSessionHasErrors(['earner_share' => 'The earner can be paid at most the gig price, R1 500.']);
         $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => '10.555', 'note' => 'Half of the work was usable.'])
             ->assertSessionHasErrors(['earner_share']);
         $this->actingAs($moderator)->post(route('moderation.gigs.decide', $gig), ['earner_share' => -1, 'note' => 'short'])

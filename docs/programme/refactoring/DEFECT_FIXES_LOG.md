@@ -201,3 +201,40 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 - **"Free for now" in the homepage hero and the phone bar** (found in 4m). The owner's rule is never to say InfoDot is free; the words are the owner's to choose.
 
 **Not defects, still to do as refactoring (Phase 5 close-out P3.2, P3.4, P3.5):** the database query in `solutions/view` and the long `@php` blocks in the navigation menu, business tools and FAQs; the three long methods; the 31 repeated blocks.
+
+## Batch 9: the findings left in the full Phase 5 log (owner request, 2026-12-12)
+
+Batches 1 to 8 worked from the close-out's summary. This batch walked every "Found, not fixed" line in `PHASE_5_LOG.md` (5a to 5k) and gives each one not already settled a status.
+
+| Defect | Found in | Fix |
+|---|---|---|
+| A page read that answered 422 was counted as a failed form | 5a | It is counted as a failed page view (`nav.view`, validation); a form sent still counts as a failed form |
+| A page that is gone (410) recorded nothing | 5a | Counted as a page not found, like 404 |
+| A form sent after its page expired (419) recorded nothing, so that friction was invisible | 5a | Counted as a failed form submit with the `timeout` kind, which the signal list already had and nothing used. The count is stored; the "Where people struggle" page does not show it yet, because its report reads only failed forms, empty searches, slow pages, missing pages and server errors. Adding an "expired forms" rule there is a small follow-up |
+| Refusals the app writes itself as a 409 or 422 (the 20-collection and 200-business limits, "You have switched company since this page was opened") showed Laravel's bare page, so the message never reached the person | 5b | New `errors/409` and `errors/422` pages in the error-page layout show the app's own message and a "Go back" button; without a message they use general words. The status codes stay, so the security tests that pin them are unchanged |
+| An earner's block whose refusal came back was still shown as "Blocked" | 5b | The block action catches a refusal and shows it on the gig page; only a block that happened sends the earner back to the board |
+| Gig money was written two ways ("R1 500.00" in moderation, "R50" and "R20 000" when posting) | 5b | The moderation limit uses the pages' own `Gig::money`, so it reads "R1 500" |
+| The journey mail check let placeholder senders through (`example.org`, `example.net`, `.example`, `.invalid`, `.localhost`) and warned about real domains that merely end in "example.com" | 5d | It checks the domain against the names set aside for examples and tests (RFC 2606, RFC 6761) |
+| **P1: process steps could stop sending** (Phase 3, carried as P1 in Phases 4 and 5). Steps for a platform switched off for process steps stayed "sending"; each counted as unreachable, and three at the lowest ids ended every minute's round before any other platform's steps went | Phase 3 | `StepWork::sendWaiting` picks up only steps for platforms switched on for process steps. A switched-off platform's steps keep waiting and go when it comes back; they no longer fill the round or count as unreachable. No data changes |
+| The entitlement outbox retried a platform with no secret or no trusted address without saying so, though its own notes treat it like a wrong secret, which is logged | 5f | A warning is logged once per platform per run |
+
+**Tests edited, not just added:** `MiddlewarePinTest` (two: a 422 page read, and 401/410/419), `GigModerationControllerPinTest` (one line: "R1 500."). Added: one in `StepSendAnswersTest` (fails on the old code: nothing is sent), `RefusalPagesTest` (three), one in `MiddlewarePinTest`, one in `GigsControllerPinTest`, one in `JourneyMailCheckPinTest`, one in `EntitlementOutboxPinTest`.
+
+**Checked and not a defect, or not reachable:**
+- `RecordUxSignals` records nothing for 401 (5a). Pages send people to sign in with a 302; a 401 comes only from the signed API, which is not page friction.
+- The slow-request count needs `LARAVEL_START` (5a). The web and console entry points define it, so it works where it is used; it only cannot be tested.
+- `RecommendationsController::activate`'s 403 can never fire (5b). It is a second guard behind the page's own owner check; harmless, kept.
+- `platform_activated` is recorded once per person and company (5b). It is an onboarding step, written once by design (`OnboardingEvents`).
+- A licence reminder counts as sent when one recipient's email fails and another's goes (5c). Deliberate, R-72 E-12, as the code says.
+- "Not enough points" with only one of the two numbers shows neither (5c). Dot.Dopemine always sends both (`PointsRedemptionController`).
+- The journey mail check counts people due while the emails are switched off (5d). That is its purpose: it is the dry count for the first run, and its pin says so.
+- A gig earner with no terms version counts as accepted when no version is configured (5e). The version is fixed in `config/gigs.php` as `v1`, never empty.
+- A business mention tells the owner and at most four administrators (5f). A cap chosen so one mention never fans out widely, as the code says.
+- The entitlement outbox's slow retry becomes six hours from the sixth attempt (5f). That is its stated schedule ("retried slowly").
+- `capture:stored-report --json` prints no "Nothing was changed." line (5g). JSON output is for machines and carries no sentences.
+- 50 places that print unescaped output (5j). Each was checked in Phase 5: none prints a person's text unescaped.
+- Long dashes in two script comments (5k). Comments, which nobody sees.
+
+**Needs owner wording:** the validation messages mix Laravel's old defaults ("The email must be a valid email address." next to "The email field is required.") (5d). They come from `resources/lang/en/validation.php`, which every form shares, so a plain-language rewrite of that file is one wording pass for the owner to approve, not a defect fix.
+
+**Not defects, refactoring:** `TrustProxies` trusting no proxy (5a) is right while nothing sits in front of the site; revisit if a proxy or CDN is added. The template logic, long methods and repeated blocks are listed under Batch 8.

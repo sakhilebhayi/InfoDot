@@ -303,12 +303,13 @@ class GigsController extends Controller
 
     public function block(Request $request, Gig $gig): RedirectResponse
     {
-        $this->reachable($request, $gig);
+        $user = $this->reachable($request, $gig);
 
         $data = $request->validate(['user' => ['nullable', 'integer']]);
+        $manages = $this->board->managesGig($user, $gig);
 
-        $done = $this->act($request, $gig, function (User $u) use ($gig, $data) {
-            if ($this->board->managesGig($u, $gig)) {
+        try {
+            if ($manages) {
                 $earner = User::find($data['user'] ?? 0);
                 $applied = $earner && ($gig->applications()->where('user_id', $earner->getKey())->exists() || (int) $gig->earner_user_id === (int) $earner->getKey());
 
@@ -316,16 +317,19 @@ class GigsController extends Controller
                     throw new GigRefused('You can block only someone who applied for or did one of your gigs.');
                 }
 
-                $this->board->blockEarner($u, $gig, $earner);
+                $this->board->blockEarner($user, $gig, $earner);
             } else {
-                $this->board->blockBusiness($u, $gig);
+                $this->board->blockBusiness($user, $gig);
             }
-        }, 'Blocked. You will not be matched again.');
+        } catch (GigRefused $refused) {
+            // Any refusal is shown on the gig page; only a block that happened sends an earner back to the board.
+            return redirect()->route('gigs.show', $gig)->withErrors(['gig' => $refused->getMessage()]);
+        }
 
-        return $this->board->managesGig($this->user($request), $gig) ? $done : redirect()->route('gigs.index')->with('status', 'Blocked. You will not see this business\'s gigs again.');
+        return $manages
+            ? redirect()->route('gigs.show', $gig)->with('status', 'Blocked. You will not be matched again.')
+            : redirect()->route('gigs.index')->with('status', 'Blocked. You will not see this business\'s gigs again.');
     }
-
-    // ------------------------------------------------------------------------------------------------------------------------------ internals
 
     private function act(Request $request, Gig $gig, \Closure $action, string $done): RedirectResponse
     {
