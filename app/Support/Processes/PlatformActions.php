@@ -52,6 +52,8 @@ final class PlatformActions
         'forms.returns_refund_request' => ['platform' => 'forms', 'label' => 'Start from the returns and refunds request form', 'path' => '/templates?template=returns-refund-request'],
         // Connected template library: Dot.Design's template browser opens a named template and makes nothing until the person acts (Dot.Design #79).
         'design.recruitment_poster' => ['platform' => 'design', 'label' => 'Start from the We are hiring poster', 'path' => '/design/templates?template=recruitment-poster-tabs'],
+        // Connected template library: Dot.Press's library opens its New sheet on a named deck and makes nothing until the person acts (Dot.Press #513).
+        'press.company_announcement' => ['platform' => 'press', 'label' => 'Start from the company announcement deck', 'path' => '/dashboard?template=company-announcement'],
         'projects.marketing_campaign' => ['platform' => 'projects', 'label' => 'Start from the marketing campaign plan', 'path' => '/projects/create?template=starter:marketing-campaign'],
         'projects.product_launch' => ['platform' => 'projects', 'label' => 'Start from the product launch plan', 'path' => '/projects/create?template=starter:product-launch'],
         // Actionable workflows T3: the templates added in Dot.docs #265 and Dot.Sheet #490 (December 2026).
