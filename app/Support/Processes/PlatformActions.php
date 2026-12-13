@@ -54,6 +54,8 @@ final class PlatformActions
         'design.recruitment_poster' => ['platform' => 'design', 'label' => 'Start from the We are hiring poster', 'path' => '/design/templates?template=recruitment-poster-tabs'],
         // Connected template library: Dot.Press's library opens its New sheet on a named deck and makes nothing until the person acts (Dot.Press #513).
         'press.company_announcement' => ['platform' => 'press', 'label' => 'Start from the company announcement deck', 'path' => '/dashboard?template=company-announcement'],
+        // Dot.Files #169: the business records folder tree, offered with every folder listed; nothing is made until the person presses its button.
+        'files.business_records' => ['platform' => 'files', 'label' => 'Start from the business records folders', 'path' => '/files?template=business-records'],
         'projects.marketing_campaign' => ['platform' => 'projects', 'label' => 'Start from the marketing campaign plan', 'path' => '/projects/create?template=starter:marketing-campaign'],
         'projects.product_launch' => ['platform' => 'projects', 'label' => 'Start from the product launch plan', 'path' => '/projects/create?template=starter:product-launch'],
         // Actionable workflows T3: the templates added in Dot.docs #265 and Dot.Sheet #490 (December 2026).
