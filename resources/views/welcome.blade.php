@@ -113,7 +113,7 @@
                     <p class="ho-sub" data-reveal>Each process tells you what to do, who does it, what you need and how you'll know it worked. Anyone can read the titles.</p>
                     @if ($lib['count'] > 0)
                         <div class="ho-find" data-ho-find hidden>
-                            <label class="ho-find__box"><span class="material-symbols-rounded" aria-hidden="true">search</span><span class="ix-sr">Find a process</span><input type="search" class="ix-input ho-find__input" placeholder="What do you need to get done?" autocomplete="off" data-ho-find-input></label>
+                            <form class="lp-search ho-find__box" action="{{ route('process-library') }}" method="GET" role="search"><label for="ho-find-library" class="ix-sr">Find a process</label><span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span><input id="ho-find-library" type="search" class="lp-search__input" placeholder="What do you need to get done?" autocomplete="off" data-ho-find-input><button type="submit" class="lp-search__go" aria-label="See every process"><x-ix.arrow /></button></form>
                             <ul class="ho-find__hits" role="list" aria-live="polite" data-ho-find-hits></ul>
                         </div>
                     @endif

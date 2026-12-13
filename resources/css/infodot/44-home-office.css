@@ -65,8 +65,6 @@
 .ho-office__count { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 12px; }
 .ho-office__count strong { font-weight: 800; font-size: var(--dot-text-h2-size, var(--dot-text-h3-size)); line-height: 1; letter-spacing: -0.04em; }
 .ho-find--office { margin-top: 0; }
-.ho-find--office .ho-find__box { background: var(--ix-bg); }
-.ho-find--office .ho-find__box .ho-find__input { height: 44px; font-size: var(--dot-text-body-sm-size); }
 .ho-find--office .ho-find__hits li { padding: 8px 12px; }
 .ho-office__browse { display: inline-block; margin-top: 12px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); text-decoration: underline; text-underline-offset: 3px; }
 .ho-office__browse:hover { color: var(--ix-text); }
@@ -113,9 +111,8 @@
 .ho-lib { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .ho-lib .hp-textlink { margin-top: 18px; }
 .ho-find { margin-top: 24px; }
-.ho-find__box { display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius); background: var(--ix-panel); }
-.ho-find__box:focus-within { border-color: var(--ix-text); box-shadow: 0 0 0 3px var(--ix-ring); }
-.ho-find__box .ho-find__input { flex: 1; min-width: 0; height: 56px; padding: 0; border: 0; box-shadow: none; background: none; color: var(--ix-text); font: inherit; font-size: var(--dot-text-body-lg-size); outline: none; }
+/* The process finders wear the same search box as "Stuck on something?" (.lp-search); only the width is set here. */
+.ho-find .lp-search { max-width: 620px; margin: 0; }
 .ho-find__hits { margin: 6px 0 0; padding: 0; list-style: none; }
 .ho-find__hits li { display: flex; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); }
 .ho-find__hits li span { margin-left: auto; color: var(--ix-text-3); font-size: var(--dot-text-small-size); text-align: right; }

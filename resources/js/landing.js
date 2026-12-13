@@ -162,6 +162,10 @@ document.querySelectorAll('[data-ho-find]').forEach((finder) => {
             hits.append(li);
         });
     });
+    // Enter keeps the visitor here with the matches; only the arrow opens the full library.
+    field.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') event.preventDefault();
+    });
     finder.hidden = false;
 });
 
