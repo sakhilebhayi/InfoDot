@@ -28,7 +28,7 @@ What to do
 3. Choose one customer group and one or two things you will do better for them, such as speed, a specialism, a guarantee or easier ordering.
 4. Check that you can deliver that promise on every job, and change how you work if needed.
 5. Write the promise in one sentence and use it in your profile, signage, quotes and replies, keeping the wording in one document, for example in Dot.docs.
-6. Collect proof: ask happy customers for reviews that mention the point you want to be known for.
+6. Collect proof: ask every customer for an honest review, without telling them what to write, since Google's rules forbid asking only happy customers or requesting specific content. Ask satisfied customers whether you may quote them about the point you want to be known for.
 7. Check every few months whether competitors have copied you, and improve the offer if they have.
 
 Example
@@ -49,4 +49,5 @@ U.S. Small Business Administration, Marketing and sales (competitive advantage):
 U.S. Small Business Administration, Market research and competitive analysis: https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis
 business.gov.au (Australian Government), Develop your marketing plan (positioning your business): https://business.gov.au/planning/business-plans/develop-your-marketing-plan
 business.gov.au (Australian Government), Identify your target market: https://business.gov.au/marketing-and-advertising/identify-your-target-market
+Google Maps user contributed content policy, Prohibited and restricted content (fake engagement, review requests): https://support.google.com/contributionpolicy/answer/7400114
 Last reviewed: 2026-12-13

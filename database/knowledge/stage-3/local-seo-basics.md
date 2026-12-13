@@ -44,7 +44,7 @@ Go to Search Console and add your site as a property. A Domain property covers e
 In Search Console open the Sitemaps report, paste your sitemap address (many website builders and plugins create one for you), and submit. Status should read Success; "Couldn't fetch" often means a wrong address or a block in robots.txt. Google says a sitemap is not required, but it helps. Optionally add LocalBusiness structured data (JSON-LD) to your site with your name and address as required fields, plus recommended ones such as phone, website, opening hours and geographic coordinates. Test it with Google's Rich Results Test. Google says valid markup does not guarantee any special display.
 
 ## Step 9: Review monthly
-Once a month check Search Console for errors, look at which searches show your site, update opening hours and service pages, ask satisfied customers for reviews (see InfoDot's Business Profile entry for the permitted way), and compare against the notes from Step 1.
+Once a month check Search Console for errors, look at which searches show your site, update opening hours and service pages, ask every customer for a review, not only the happy ones (see InfoDot's Business Profile entry for the permitted way), and compare against the notes from Step 1.
 
 ## Common mistakes and when to get help
 Common mistakes: the same title on every page; a site that only works on a desktop; changing your domain or website platform without redirecting old pages; removing the Search Console verification record; buying links or directory spam; and promising customers or staff a "page one in 30 days" result. Ask any agency exactly what they will do and what evidence they will show you.
@@ -60,4 +60,5 @@ Local business structured data: Google Search Central: https://developers.google
 Verify your site ownership: Search Console Help: https://support.google.com/webmasters/answer/9008080 (undated).
 Build and submit a sitemap: Search Console Help: https://support.google.com/webmasters/answer/7451001 (undated).
 Tips to improve your local ranking on Google: Google Business Profile Help: https://support.google.com/business/answer/7091 (undated).
-Last reviewed: 2026-12-02.
+Prohibited and restricted content (review requests): Google Maps contributed content policy: https://support.google.com/contributionpolicy/answer/7400114 (undated).
+Last reviewed: 2026-12-13.
