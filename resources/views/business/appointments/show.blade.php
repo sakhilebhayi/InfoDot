@@ -97,7 +97,7 @@
                 @endif
 
                 @if ($can['cancel'])
-                    <form method="post" action="{{ route('business.appointments.cancel', [$team, $booking]) }}" class="ix-form" data-confirm="Cancel this appointment? The customer is told, and the time becomes free." data-confirm-label="Cancel the appointment">@csrf
+                    <form method="post" action="{{ route('business.appointments.cancel', [$team, $booking]) }}" class="ix-form" data-confirm="Cancel this appointment? The customer is told, and the time becomes open." data-confirm-label="Cancel the appointment">@csrf
                         <div>
                             <label class="ix-label" for="cancel-note">Reason for the customer <span class="ix-hint">optional, they will see it</span></label>
                             <input class="ix-input" id="cancel-note" name="note" type="text" maxlength="300">
@@ -115,18 +115,18 @@
             <div class="ix-panel__body">
                 <form method="get" action="{{ route('business.appointments.show', [$team, $booking]) }}#move-h" class="ix-form">
                     <div>
-                        <label class="ix-label" for="move">Day <span class="ix-hint">see the free times on that day</span></label>
+                        <label class="ix-label" for="move">Day <span class="ix-hint">see the available times on that day</span></label>
                         <input class="ix-input" id="move" name="move" type="date" required value="{{ $move?->format('Y-m-d') }}">
                     </div>
-                    <div><button type="submit" class="ix-btn ix-btn--sm">Show free times</button></div>
+                    <div><button type="submit" class="ix-btn ix-btn--sm">Show available times</button></div>
                 </form>
                 @if ($move)
                     @if ($slots->isEmpty())
-                        <p class="ix-hint">Nothing is free on {{ $move->format('D j M Y') }}. Try another day.</p>
+                        <p class="ix-hint">Nothing is available on {{ $move->format('D j M Y') }}. Try another day.</p>
                     @else
                         <form method="post" action="{{ route('business.appointments.reschedule', [$team, $booking]) }}" class="ix-form">@csrf
                             <fieldset class="ix-choice">
-                                <legend class="ix-label">Free times on {{ $move->format('D j M Y') }}</legend>
+                                <legend class="ix-label">Available times on {{ $move->format('D j M Y') }}</legend>
                                 @foreach ($slots as $slot)
                                     <label class="ix-choice__opt"><input type="radio" name="start" value="{{ $slot['stamp'] }}" required><span>{{ $slot['local']->format('H:i') }}</span></label>
                                 @endforeach
@@ -147,12 +147,12 @@
                     <div>
                         <label class="ix-label" for="provider">Who takes it</label>
                         <select class="ix-select" id="provider" name="provider">
-                            <option value="any">Whoever is free</option>
+                            <option value="any">Whoever is available</option>
                             @foreach ($providers as $p)
                                 <option value="{{ $p->id }}" @selected($booking->booking_provider_id === $p->id)>{{ $p->public_name }}</option>
                             @endforeach
                         </select>
-                        <p class="ix-hint">The person must be free at this time.</p>
+                        <p class="ix-hint">The person must be available at this time.</p>
                     </div>
                     <div><button type="submit" class="ix-btn ix-btn--sm">Hand over</button></div>
                 </form>

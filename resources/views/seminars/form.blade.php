@@ -3,7 +3,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">{{ $editing ? 'Edit your seminar' : 'Host a seminar' }}</h1>
-            <p class="ix-lede">Seminars are free. @if (config('seminars.video.enabled')) You can run it in an InfoDot room or bring your own meeting link; @else InfoDot does not run video here yet: you bring your own meeting room (any video call or webinar link); @endif only people who registered get in, from {{ config('seminars.join_opens_minutes_before', 15) }} minutes before the start.</p>
+            <p class="ix-lede">@if (config('seminars.video.enabled')) You can run it in an InfoDot room or bring your own meeting link; @else InfoDot does not run video here yet: you bring your own meeting room (any video call or webinar link); @endif only people who registered get in, from {{ config('seminars.join_opens_minutes_before', 15) }} minutes before the start.</p>
         </div>
     </div>
 
@@ -58,7 +58,7 @@
         @if ($paidOn)
             <div class="ix-field">
                 @if ($hasPayout || $seminar?->isPaid())
-                    <label class="ix-label" for="price">Ticket price in rand (leave empty for a free seminar)</label>
+                    <label class="ix-label" for="price">Ticket price in rand (leave empty for no ticket price)</label>
                     <input class="ix-input" id="price" name="price" type="text" inputmode="decimal" placeholder="200.00" value="{{ old('price', $seminar?->price_cents ? number_format($seminar->price_cents / 100, 2, '.', '') : '') }}" aria-describedby="price-hint" data-capture="money" data-capture-url="{{ route('capture.preview') }}" @error('price') aria-invalid="true" @enderror>
                     @include('partials.capture-hint', ['field' => 'price', 'id' => 'price', 'words' => \App\Support\Capture\Money::hint()])
                     <p class="ix-hint">You set the price. InfoDot keeps {{ $percent }}% of each ticket. Payment is handled by Dot.Finance, and the card processing fee comes out of your share, so on a R200.00 ticket you receive R{{ number_format(200 * (100 - $percent) / 100, 2) }} before that fee. Tickets are refunded in full if you cancel. Once someone buys a ticket the price cannot change.</p>
