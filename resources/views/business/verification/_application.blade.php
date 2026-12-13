@@ -7,7 +7,7 @@
                         @if ($open->registration_number)<div><dt>Registration no.</dt><dd>{{ $open->registration_number }}</dd></div>@endif
                         <div><dt>Registered in</dt><dd>{{ $open->registration_country }}</dd></div>
                         @if ($open->website)<div><dt>Website</dt><dd>{{ $open->website }}</dd></div>@endif
-                        <div><dt>Applied by</dt><dd>{{ $open->applicant?->name ?? '—' }}, {{ $open->applicant_role }}</dd></div>
+                        <div><dt>Applied by</dt><dd>{{ $open->applicant?->name ?? 'Account deleted' }}, {{ $open->applicant_role }}</dd></div>
                         <div><dt>Submitted</dt><dd>{{ $open->created_at->format('j F Y') }}</dd></div>
                     </dl>
 

@@ -7,7 +7,7 @@
                             <li>
                                 <div>
                                     <b>{{ $a->title }}</b>
-                                    <p class="ix-hint">{{ $a->published_at->format('j M Y') }} — @if ($a->isShowing())showing{{ $a->ends_at ? ' until '.$a->ends_at->format('j M Y') : '' }}@else off the page since {{ $a->ends_at?->format('j M Y') }}@endif</p>
+                                    <p class="ix-hint">{{ $a->published_at->format('j M Y') }}: @if ($a->isShowing())showing{{ $a->ends_at ? ' until '.$a->ends_at->format('j M Y') : '' }}@else off the page since {{ $a->ends_at?->format('j M Y') }}@endif</p>
                                 </div>
                                 @if ($a->isShowing())
                                     <form method="post" action="{{ route('business.announcements.withdraw', [$team, $a]) }}">

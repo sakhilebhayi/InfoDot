@@ -38,7 +38,7 @@
         <button type="button" class="ix-btn ix-btn--sm" @click="pick()">
             <span class="material-symbols-rounded" aria-hidden="true" style="font-size:16px">attach_file</span>Add files
         </button>
-        <p class="ix-hint" style="margin:0">Images, PDFs or short videos (MP4/WebM) — drop them here, up to <span x-text="max"></span>.</p>
+        <p class="ix-hint" style="margin:0">Images, PDFs or short videos (MP4/WebM). Drop them here, up to <span x-text="max"></span>.</p>
     </div>
 
     <p class="ix-error" x-show="note" x-text="note" x-cloak role="alert"></p>

@@ -29,7 +29,7 @@
             <dl class="ix-biz__facts">
                 <div><dt>Name</dt><dd>{{ $account->name }}</dd></div>
                 <div><dt>Email</dt><dd>{{ $account->email }} @if ($account->email_verified_at)<span class="ix-chip ix-chip--done">verified</span>@else<span class="ix-chip">not verified</span>@endif</dd></div>
-                <div><dt>Joined</dt><dd>{{ $account->created_at?->format('j M Y, H:i') ?? '—' }}</dd></div>
+                <div><dt>Joined</dt><dd>{{ $account->created_at?->format('j M Y, H:i') ?? 'Not known' }}</dd></div>
                 <div><dt>Companies</dt><dd>@forelse ($companies as $company){{ $company->name }} <span class="ix-ref">{{ $company->code }}</span>@if (! $loop->last)<br>@endif @empty None @endforelse</dd></div>
             </dl>
         </section>
@@ -98,7 +98,7 @@
                     @foreach ($events as $event)
                         <li>
                             <time datetime="{{ $event->created_at?->toIso8601String() }}">{{ $event->created_at?->format('j M Y, H:i') }}</time>
-                            <span>{{ $event->action === \App\Models\AccountSuspensionEvent::SUSPENDED ? 'Suspended' : 'Restored' }} — {{ $event->actor?->name ?? 'from the command line, or by an account that no longer exists' }}
+                            <span>{{ $event->action === \App\Models\AccountSuspensionEvent::SUSPENDED ? 'Suspended' : 'Restored' }}: {{ $event->actor?->name ?? 'from the command line, or by an account that no longer exists' }}
                                 @if ($event->reason)<span class="ix-vhist__note">{{ $event->reason }}</span>@endif
                             </span>
                         </li>

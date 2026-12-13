@@ -5,7 +5,7 @@
                             @foreach ($gallery as $shot)
                                 <li>
                                     <figure>
-                                        <img src="{{ route('attachments.show', $shot) }}" alt="{{ $shot->caption ?: $team->name.' — photograph' }}" loading="lazy" width="{{ $shot->meta['width'] ?? 1600 }}" height="{{ $shot->meta['height'] ?? 1200 }}">
+                                        <img src="{{ route('attachments.show', $shot) }}" alt="{{ $shot->caption ?: 'Photograph: '.$team->name }}" loading="lazy" width="{{ $shot->meta['width'] ?? 1600 }}" height="{{ $shot->meta['height'] ?? 1200 }}">
                                         @if ($shot->caption)<figcaption>{{ $shot->caption }}</figcaption>@endif
                                     </figure>
                                 </li>

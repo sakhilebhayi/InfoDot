@@ -119,7 +119,7 @@
                 <li class="ix-similar__item {{ $row['label'] === 'very-similar' ? 'is-strong' : '' }}">
                     <span class="ix-similar__badge">{{ $row['label'] === 'very-similar' ? 'Very similar' : 'Related' }}</span>
                     <a href="{{ $row['url'] }}">{{ $row['kind'] === 'question' ? 'Question: ' : 'Solution: ' }}{{ $row['title'] }}</a>
-                    <small>{{ $row['excerpt'] }} — {{ $row['author'] }}, {{ $row['date'] }}@if ($row['tried']), tried by {{ $row['tried'] }}@endif</small>
+                    <small>{{ $row['excerpt'] }} by {{ $row['author'] }}, {{ $row['date'] }}@if ($row['tried']), tried by {{ $row['tried'] }}@endif</small>
                 </li>
             @endforeach
         </ul>
