@@ -122,6 +122,49 @@ if (hq && hqSlides.length > 1) {
     run();
 }
 
+// The repositioned homepage (owner, 2026-12-12): "Where is your business today?" shows the processes at the level the visitor picks. Without
+// this script every level is shown in turn, so nothing depends on it. It is navigation, not decoration, so it runs with reduced motion too.
+const picker = document.querySelector('[data-ho-picker]');
+if (picker) {
+    const picks = [...picker.querySelectorAll('[data-ho-pick]')];
+    const boxes = [...document.querySelectorAll('[data-level]')];
+    const choose = (level) => {
+        picks.forEach((pick) => pick.setAttribute('aria-pressed', pick.dataset.hoPick === level ? 'true' : 'false'));
+        boxes.forEach((box) => { box.hidden = box.dataset.level !== level; });
+    };
+    picks.forEach((pick) => pick.addEventListener('click', () => choose(pick.dataset.hoPick)));
+    picker.hidden = false;
+    choose('1');
+}
+
+// Finding a process by its title, from the titles already on the page. Without the script the field stays hidden and the list is there.
+document.querySelectorAll('[data-ho-find]').forEach((finder) => {
+    const field = finder.querySelector('[data-ho-find-input]');
+    const hits = finder.querySelector('[data-ho-find-hits]');
+    const titles = [...document.querySelectorAll('[data-ho-titles]')].flatMap((list) => {
+        const area = list.closest('details')?.querySelector('summary span')?.textContent ?? '';
+        return [...list.querySelectorAll('li')].map((li) => ({ title: li.textContent.trim(), area }));
+    });
+    field.addEventListener('input', () => {
+        const words = field.value.trim().toLowerCase();
+        hits.replaceChildren();
+        if (words.length < 2) return;
+        const found = titles.filter((t) => t.title.toLowerCase().includes(words) || t.area.toLowerCase().includes(words)).slice(0, finder.closest('.ho-office') ? 4 : 6);
+        const rows = found.length ? found : [{ title: 'Nothing by that name yet. Ask it as a question in the library.', area: '' }];
+        rows.forEach((row) => {
+            const li = document.createElement('li');
+            li.textContent = row.title;
+            if (row.area) {
+                const span = document.createElement('span');
+                span.textContent = row.area;
+                li.append(span);
+            }
+            hits.append(li);
+        });
+    });
+    finder.hidden = false;
+});
+
 // R-80: what the homepage is doing for its visitors, as counts only. A click on a marked button and the first time each part of the story
 // comes into view are each sent once, with nothing about the visitor: no cookie, no identifier. The page works the same if nothing arrives.
 const trackBase = document.querySelector('[data-hp-track]')?.dataset.hpTrack;

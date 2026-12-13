@@ -27,12 +27,13 @@ class R75QaFixesTest extends TestCase
         $this->assertStringNotContainsString('Dot.Farms', (string) $this->get(route('solution_search_results'))->getContent());
     }
 
-    public function test_the_first_steps_links_go_to_the_topic_that_has_solutions(): void
+    public function test_someone_with_only_an_idea_starts_at_the_first_level(): void
     {
         $html = html_entity_decode((string) $this->get('/')->getContent(), ENT_QUOTES | ENT_HTML5);
 
-        // R-80: one "Still an idea" row now, where the old page had two first-steps links.
-        $this->assertSame(1, substr_count($html, route('solution_search_results', ['topic' => 'starting-a-business'])));
+        // Owner, 2026-12-12: "Where is your business today?" replaced the first-steps rows; an idea starts at Business foundations.
+        $this->assertMatchesRegularExpression('#data-ho-pick="1"[^>]*>I have an idea</button>#', $html);
+        $this->assertStringContainsString('Business foundations', $html);
         $this->assertStringNotContainsString('topic=getting-started', $html);
     }
 
@@ -40,7 +41,8 @@ class R75QaFixesTest extends TestCase
     {
         $html = html_entity_decode((string) $this->get('/')->getContent(), ENT_QUOTES | ENT_HTML5);
 
-        $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route('business-tools'), '#').'"><strong>Established</strong>#', $html);
+        $this->assertStringContainsString("We're ready to grow", $html);
+        $this->assertStringContainsString('href="'.route('business-tools').'"', $html);
     }
 
     public function test_features_links_to_business_tools_not_a_missing_anchor(): void
