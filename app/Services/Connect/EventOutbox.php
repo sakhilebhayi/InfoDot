@@ -9,6 +9,7 @@ use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
 use App\Support\Platforms;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -150,12 +151,7 @@ class EventOutbox
                 continue;
             }
 
-            // Claim the row before sending: overlapping flushes must not both send it, and a process that dies mid-send
-            // gives the row back after five minutes (at least once; the receiver ignores a repeated id).
-            $claimed = DB::table('connect_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
-                ->update(['next_attempt_at' => now()->addMinutes(5)]);
-
-            if ($claimed === 0) {
+            if (! $this->claim($row)) {
                 continue;
             }
 
@@ -179,23 +175,8 @@ class EventOutbox
                 continue;
             }
 
-            if ($response->successful()) {
-                DB::table('connect_outbox')->where('id', $row->id)->update(['sent_at' => now(), 'last_error' => null, 'updated_at' => now()]);
+            if ($this->settle($row, $response)) {
                 $sent++;
-            } elseif ($response->status() === 404) {
-                if ($row->attempts + 1 >= self::NOT_IMPLEMENTED_AFTER) {
-                    DB::table('connect_outbox')->where('id', $row->id)->update(['attempts' => $row->attempts + 1, 'sent_at' => now(), 'last_error' => self::NOT_IMPLEMENTED, 'updated_at' => now()]);
-                } else {
-                    $this->retryLater($row, 'HTTP 404');
-                }
-            } elseif ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
-                $this->retryLater($row, 'HTTP '.$response->status());
-            } elseif (in_array($response->status(), [401, 403], true)) {
-                Log::error('A platform refused a Connect event: it does not accept our token.', ['platform' => $row->platform_key, 'status' => $response->status()]);
-                $this->retryLater($row, 'HTTP '.$response->status().' (the platform refused the token)', 3600);
-            } else {
-                DB::table('connect_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
-                Log::warning('A Connect event was refused by its platform and parked.', ['platform' => $row->platform_key, 'type' => $row->type, 'status' => $response->status()]);
             }
         }
 
@@ -207,6 +188,48 @@ class EventOutbox
     {
         return DB::table('connect_outbox')->where('id', $id)->whereNull('sent_at')
             ->update(['failed_at' => null, 'attempts' => 0, 'next_attempt_at' => now(), 'updated_at' => now()]) === 1;
+    }
+
+    /**
+     * Claims the row before sending: overlapping flushes must not both send it, and a process that dies mid-send gives the
+     * row back after five minutes (at least once; the receiver ignores a repeated id).
+     */
+    private function claim(object $row): bool
+    {
+        return DB::table('connect_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
+            ->update(['next_attempt_at' => now()->addMinutes(5)]) > 0;
+    }
+
+    /**
+     * Records the platform's answer: delivered (true); a missing receiver tried three times, then written down as not
+     * implemented; tried again later on a server error, a conflict or a rate limit; tried again in an hour, loudly, when
+     * the token is refused; parked for good on any other refusal.
+     */
+    private function settle(object $row, Response $response): bool
+    {
+        if ($response->successful()) {
+            DB::table('connect_outbox')->where('id', $row->id)->update(['sent_at' => now(), 'last_error' => null, 'updated_at' => now()]);
+
+            return true;
+        }
+
+        if ($response->status() === 404) {
+            if ($row->attempts + 1 >= self::NOT_IMPLEMENTED_AFTER) {
+                DB::table('connect_outbox')->where('id', $row->id)->update(['attempts' => $row->attempts + 1, 'sent_at' => now(), 'last_error' => self::NOT_IMPLEMENTED, 'updated_at' => now()]);
+            } else {
+                $this->retryLater($row, 'HTTP 404');
+            }
+        } elseif ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
+            $this->retryLater($row, 'HTTP '.$response->status());
+        } elseif (in_array($response->status(), [401, 403], true)) {
+            Log::error('A platform refused a Connect event: it does not accept our token.', ['platform' => $row->platform_key, 'status' => $response->status()]);
+            $this->retryLater($row, 'HTTP '.$response->status().' (the platform refused the token)', 3600);
+        } else {
+            DB::table('connect_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
+            Log::warning('A Connect event was refused by its platform and parked.', ['platform' => $row->platform_key, 'type' => $row->type, 'status' => $response->status()]);
+        }
+
+        return false;
     }
 
     /** Try once straight after the response that caused the events, so a platform usually hears within a second. */

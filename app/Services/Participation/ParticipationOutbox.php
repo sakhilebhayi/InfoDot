@@ -86,12 +86,8 @@ class ParticipationOutbox
             try {
                 $this->client->sendEvent(json_decode($row->payload, true));
             } catch (ParticipationRefusedException $e) {
-                if ($e->reason === ParticipationRefusedException::CONFLICT) {
-                    $this->markSent($row); // Memory already holds this very event.
+                if ($this->refused($row, $e)) {
                     $sent++;
-                } else {
-                    DB::table('participation_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => $e->reason, 'updated_at' => now()]);
-                    Log::warning('participation.event_refused', ['reason' => $e->reason, 'kind' => $row->kind]);
                 }
 
                 continue;
@@ -99,12 +95,7 @@ class ParticipationOutbox
                 if ($e->reason === ParticipationUnavailableException::NOT_CONFIGURED) {
                     break;
                 }
-                if ($e->reason === ParticipationUnavailableException::REJECTED) {
-                    Log::error('Dot.Memory refused our signature: the participation secret is wrong or missing on one side.');
-                    $this->retryLater($row, 'rejected (check the shared secret)', 3600);
-                } else {
-                    $this->retryLater($row, $e->reason);
-                }
+                $this->unavailable($row, $e);
                 if ($e->reason === ParticipationUnavailableException::UNREACHABLE && ++$unreachable >= 3) {
                     break;
                 }
@@ -117,6 +108,32 @@ class ParticipationOutbox
         }
 
         return $sent;
+    }
+
+    /** Memory refused the event: a conflict means it already holds this very event (counted as sent); anything else is parked. */
+    private function refused(object $row, ParticipationRefusedException $e): bool
+    {
+        if ($e->reason === ParticipationRefusedException::CONFLICT) {
+            $this->markSent($row);
+
+            return true;
+        }
+
+        DB::table('participation_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => $e->reason, 'updated_at' => now()]);
+        Log::warning('participation.event_refused', ['reason' => $e->reason, 'kind' => $row->kind]);
+
+        return false;
+    }
+
+    /** Memory could not take the event: a refused signature is tried again in an hour, loudly; anything else sooner. */
+    private function unavailable(object $row, ParticipationUnavailableException $e): void
+    {
+        if ($e->reason === ParticipationUnavailableException::REJECTED) {
+            Log::error('Dot.Memory refused our signature: the participation secret is wrong or missing on one side.');
+            $this->retryLater($row, 'rejected (check the shared secret)', 3600);
+        } else {
+            $this->retryLater($row, $e->reason);
+        }
     }
 
     /** Delivered rows are only kept as long as they are useful for not queueing the same fact again. */
