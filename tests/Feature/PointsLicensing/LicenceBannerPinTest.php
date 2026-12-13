@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 /**
  * Refactoring Phase 5c: pins LicenceBanner, the one banner an owner or administrator sees: who sees it, the exact wording for a failed or
- * refunded payment, a shortfall in its grace and the end of the free period, which one wins when several apply, the 30 day window, and what
+ * refunded payment, a shortfall in its grace and the end of the transition period, which one wins when several apply, the 30 day window, and what
  * is remembered for the request.
  */
 class LicenceBannerPinTest extends TestCase
@@ -224,15 +224,15 @@ class LicenceBannerPinTest extends TestCase
         $this->assertStringStartsWith('Northwind Freight has 1 more person than licences.', $this->banner($team, $team->owner)['text']);
     }
 
-    // ---------------------------------------------------------------- end of the free period
+    // ---------------------------------------------------------------- end of the transition period
 
     public function test_the_free_period_ending_inside_30_days_is_an_info_banner(): void
     {
         $team = $this->company();
         $this->licence($team, ['grandfathered_until' => Carbon::parse('2027-01-05 10:00:00'), 'included_seats' => 5]);
 
-        $this->assertSame(['tone' => 'info', 'text' => 'The free period for the people already in Northwind Freight ends on 5 January 2027. After that each person other than the owner needs a licence.'], $this->banner($team, $team->owner));
-        $this->assertSame('The free period for the people already in Northwind Freight ends on 5 January 2027. After that each person other than the owner needs a licence. Tell the owner.', $this->banner($team, $this->memberOf($team, 'admin'))['text']);
+        $this->assertSame(['tone' => 'info', 'text' => 'The transition period for the people already in Northwind Freight ends on 5 January 2027. After that each person other than the owner needs a licence.'], $this->banner($team, $team->owner));
+        $this->assertSame('The transition period for the people already in Northwind Freight ends on 5 January 2027. After that each person other than the owner needs a licence. Tell the owner.', $this->banner($team, $this->memberOf($team, 'admin'))['text']);
     }
 
     public function test_the_free_period_window_is_exactly_30_days_and_an_ended_period_says_nothing(): void
