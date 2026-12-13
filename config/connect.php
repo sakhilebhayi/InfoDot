@@ -66,6 +66,18 @@ return [
             'sheet' => ['summary.read'],
             'finance' => ['summary.read'],
         ],
+        // Dot.Brains, only for a company in its pilot and only while the person is asking it (see `companions`): it reads
+        // the business context here and the platforms' totals, and makes a task once the person approves one.
+        'brain' => [
+            'infodot' => ['context.read'],
+            'tasks' => ['summary.read', 'work.create'],
+            'projects' => ['summary.read'],
+            'forms' => ['summary.read'],
+            'sheet' => ['summary.read'],
+            'docs' => ['summary.read'],
+            'hr' => ['summary.read'],
+            'finance' => ['summary.read'],
+        ],
         // Knowledge to execution, Phase 3: InfoDot hands a process step to the platform that does that kind of work, for the person
         // who started the run, and asks later where it stands.
         'infodot' => [
@@ -88,6 +100,25 @@ return [
             'forms' => ['records.read', 'starts.manage', 'work.create', 'work.read'],
             // A step done in Dot.Projects becomes a project, from the step or a starter template; closing it there ticks the step.
             'projects' => ['work.create', 'work.read'],
+            // Dot.Brains: the person asks it a question about their business and decides on what it prepares (minted by InfoDot
+            // itself for the person's browser, App\Services\Brains\Brains::askToken), and InfoDot keeps its knowledge of the
+            // business's adopted procedures and verified solutions up to date (App\Services\Brains\BrainsKnowledge).
+            'brain' => ['brain.ask', 'brain.actions', 'brain.knowledge'],
+        ],
+    ],
+
+    /*
+    | Companion services: Connect callers that are not platforms a business opens. They have no sign-in, are not in the
+    | catalogue and never act for a person on their own. Dot.Brains (its own server) asks for a token for a person only
+    | by showing the token InfoDot gave it for that person minutes earlier (`subject_token` in the exchange), and only
+    | for a company in its pilot. Off until BRAINS_ENABLED=true and BRAINS_URL are set.
+    */
+    'companions' => [
+        'brain' => [
+            'name' => 'Dot.Brains',
+            'enabled' => (bool) env('BRAINS_ENABLED', false),
+            'url' => (string) env('BRAINS_URL', ''),
+            'pilot_companies' => array_values(array_filter(array_map('trim', explode(',', (string) env('BRAINS_PILOT_COMPANIES', ''))))),
         ],
     ],
 
@@ -116,6 +147,10 @@ return [
         'work.create' => 'makes the record for a process step, for the person who started the run',
         'work.read' => 'reads whether that work is finished',
         'starts.manage' => 'starts a business process each time a chosen form is filled in, never reading the answers',
+        'context.read' => 'reads the business profile, goals and processes, for the person who asks',
+        'brain.ask' => 'answers a question about the business for the person who asks',
+        'brain.actions' => 'shows what it prepared, and acts only on what the person approves',
+        'brain.knowledge' => 'keeps the procedures the business adopted and the solutions it verified, and forgets them when withdrawn',
     ],
 
     /*
@@ -154,12 +189,14 @@ return [
         'finance' => ['expense_claim', 'invoice', 'bill'],
         // Dot.docs: a blank document, or one of its built-in templates named as Dot.docs names them (the template links use
         // the same names).
-        'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal'],
+        'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal',
+            'one-page-business-plan', 'standard-operating-procedure', 'company-policy-pack', 'job-description', 'customer-service-procedure', 'business-continuity-plan', 'company-profile', 'sales-proposal', 'business-letter', 'customer-terms-and-conditions'],
         // Dot.Sheet: a workbook made from the step, or one of its business blueprints named by key (the template links use
         // the same names). The household budget is left out (it is for a person) and so is the task tracker (Dot.Tasks does that).
         'sheet' => ['workbook', 'cash-flow', 'expense-tracker', 'sales-tracker', 'invoice-register', 'financial-summary', 'project-budget',
             'leave-tracker', 'attendance-register', 'incident-register', 'maintenance-schedule', 'stock-register',
-            'production-log', 'equipment-hours'],
+            'production-log', 'equipment-hours',
+            'customer-register', 'supplier-register', 'procurement-tracker', 'performance-dashboard', 'risk-register', 'fixed-asset-register', 'start-up-costs', 'monthly-budget', 'employee-register'],
         // Dot.Forms: an empty form, or one of its built-in templates named by slug (the template links use the same names).
         'forms' => ['form', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
             'job-application', 'employee-onboarding', 'leave-application', 'exit-interview', 'training-evaluation', 'expense-claim',
@@ -185,6 +222,16 @@ return [
         'board-memorandum' => ['record' => 'a board memorandum', 'noun' => 'document', 'who' => 'the person who writes it', 'needs_person' => false],
         'safety-incident-report' => ['record' => 'a safety incident report', 'noun' => 'report', 'who' => 'the person who writes it', 'needs_person' => false],
         'project-proposal' => ['record' => 'a project proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
+        'one-page-business-plan' => ['record' => 'a one-page business plan', 'noun' => 'plan', 'who' => 'the person who writes it', 'needs_person' => false],
+        'standard-operating-procedure' => ['record' => 'a standard operating procedure', 'noun' => 'procedure', 'who' => 'the person who writes it', 'needs_person' => false],
+        'company-policy-pack' => ['record' => 'a company policy pack', 'noun' => 'policy pack', 'who' => 'the person who writes it', 'needs_person' => false],
+        'job-description' => ['record' => 'a job description', 'noun' => 'job description', 'who' => 'the person who writes it', 'needs_person' => false],
+        'customer-service-procedure' => ['record' => 'a customer service procedure', 'noun' => 'procedure', 'who' => 'the person who writes it', 'needs_person' => false],
+        'business-continuity-plan' => ['record' => 'a business continuity plan', 'noun' => 'plan', 'who' => 'the person who writes it', 'needs_person' => false],
+        'company-profile' => ['record' => 'a company profile', 'noun' => 'profile', 'who' => 'the person who writes it', 'needs_person' => false],
+        'sales-proposal' => ['record' => 'a sales proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
+        'business-letter' => ['record' => 'a business letter', 'noun' => 'letter', 'who' => 'the person who writes it', 'needs_person' => false],
+        'customer-terms-and-conditions' => ['record' => 'customer terms and conditions', 'noun' => 'terms', 'who' => 'the person who writes it', 'needs_person' => false],
         // Dot.Sheet workbooks, like documents, need not be given to anyone.
         'workbook' => ['record' => 'a workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
         'cash-flow' => ['record' => 'a cash flow workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
@@ -200,6 +247,15 @@ return [
         'stock-register' => ['record' => 'a stock register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
         'production-log' => ['record' => 'a production log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
         'equipment-hours' => ['record' => 'an equipment hours log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'customer-register' => ['record' => 'a customer register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'supplier-register' => ['record' => 'a supplier register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'procurement-tracker' => ['record' => 'a procurement tracker', 'noun' => 'tracker', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'performance-dashboard' => ['record' => 'a monthly performance dashboard', 'noun' => 'dashboard', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'risk-register' => ['record' => 'a risk register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'fixed-asset-register' => ['record' => 'a fixed asset register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'start-up-costs' => ['record' => 'a start-up costs and first budget workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'monthly-budget' => ['record' => 'a monthly business budget', 'noun' => 'budget', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'employee-register' => ['record' => 'an employee register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
         // Dot.Forms forms, like documents and workbooks, need not be given to anyone.
         'form' => ['record' => 'a form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'customer-enquiry' => ['record' => 'a customer enquiry form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],

@@ -25,7 +25,7 @@ use Tests\TestCase;
 
 /**
  * Refactoring Phase 5c: pins LicenceReminders: which companies get which reminder on which day (renewal, failed or refunded payment,
- * shortfall, end of the free period), the exact heading and lines, who receives each, the reference recorded so a reminder is never sent
+ * shortfall, end of the transition period), the exact heading and lines, who receives each, the reference recorded so a reminder is never sent
  * twice, and the cases that send nothing (outside the window, already sent, held before live, nobody reachable).
  */
 class LicenceRemindersPinTest extends TestCase
@@ -320,7 +320,7 @@ class LicenceRemindersPinTest extends TestCase
         Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->lines[0] === 'Northwind Freight has 1 more person than licences.' && str_starts_with($m->lines[1], 'On 19 December 2026, Newest Person will lose access'));
     }
 
-    // ---------------------------------------------------------------- end of the free period
+    // ---------------------------------------------------------------- end of the transition period
 
     public function test_the_free_period_reminder_on_day_0_names_the_cost_for_several_extra_people(): void
     {
@@ -332,8 +332,8 @@ class LicenceRemindersPinTest extends TestCase
         $this->assertSame($this->only('grandfather'), $this->remind());
 
         Mail::assertSent(LicenceNotice::class, 2);
-        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($team->owner->email) && $m->heading === 'The free period for your company ends on 12 March 2027' && $m->lines === [
-            'Every person already in Northwind Freight keeps their place free until 12 March 2027. After that each person other than the owner needs a licence. For your 2 extra people, that is 198.00 ZAR a month or 1 980.00 ZAR a year, excluding VAT.',
+        Mail::assertSent(LicenceNotice::class, fn (LicenceNotice $m) => $m->hasTo($team->owner->email) && $m->heading === 'The transition period for your company ends on 12 March 2027' && $m->lines === [
+            'Every person already in Northwind Freight keeps their place without a licence until 12 March 2027. After that each person other than the owner needs a licence. For your 2 extra people, that is 198.00 ZAR a month or 1 980.00 ZAR a year, excluding VAT.',
             'Nobody is removed on that day: anyone left without a licence gets a further 14 days, then loses access to the platforms. The owner and administrators never do, and nothing is deleted.',
         ]);
         $this->assertSame('gf20270312:0', LicenceNoticeSent::sole()->ref);
@@ -363,7 +363,7 @@ class LicenceRemindersPinTest extends TestCase
         $sent = $this->notices();
         $this->assertCount(2, $sent);
         foreach ($sent as $m) {
-            $this->assertStringEndsWith('keeps their place free until 12 March 2027. After that each person other than the owner needs a licence.', $m->lines[0]);
+            $this->assertStringEndsWith('keeps their place without a licence until 12 March 2027. After that each person other than the owner needs a licence.', $m->lines[0]);
         }
     }
 
