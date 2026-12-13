@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\Support\HomepageSource;
 use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
@@ -90,8 +89,8 @@ class PublicDesignR57Test extends TestCase
 
         $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once, not once per scene');
         $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
-        // Owner, 2026-12-11: the questions stand beside what InfoDot is, without photographs; a signed-in person gets one photograph.
-        $this->assertSame(0, substr_count($html, 'data-hq-photo'));
+        // Owner, 2026-12-11: each question stands over its own photograph, changing with it.
+        $this->assertSame(substr_count($html, 'data-hq-slide '), substr_count($html, 'data-hq-photo'));
         $this->assertSame(5, substr_count($html, 'data-hq-slide '));
         $this->assertStringContainsString('data-hq-pause', $html, 'the changing questions can always be paused');
         $this->assertStringContainsString('aria-label="Pause the changing questions"', $html);
@@ -110,8 +109,7 @@ class PublicDesignR57Test extends TestCase
         );
         $uses = [];
         foreach ($files as $file) {
-            // The homepage's sections are partials since refactoring 4m: read the page with them in place, as one file.
-            $source = basename($file) === 'welcome.blade.php' ? HomepageSource::source() : (string) file_get_contents($file);
+            $source = (string) file_get_contents($file);
             preg_match_all('#resources/img/(?:pages|landing)/([a-z0-9-]+?)(?:-\d+)?\.jpg#', $source, $m);
             // Some pages name their photographs through a small helper, $img('name-1600'); count those too.
             preg_match_all('#\$img\(\'([a-z0-9-]+?)(?:-\d+)?\'\)#', $source, $helper);
