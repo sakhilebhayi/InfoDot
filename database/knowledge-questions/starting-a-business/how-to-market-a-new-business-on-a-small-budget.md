@@ -29,7 +29,7 @@ What to do
 1. Write one sentence: who your customer is, what problem you solve, and why you rather than the alternative.
 2. List three to five low-cost ways to reach those people, and choose the two that best match where they already spend time.
 3. Set up the basics that cost little: a Google Business Profile if customers find you locally, and simple, consistent graphics, for example made in Dot.Design.
-4. Ask every satisfied customer for a review and for the name of one person who could use your service.
+4. Ask every customer for a review, not only the ones you think were happy, since Google's rules forbid asking selectively or offering anything in return. Ask satisfied customers for the name of one person who could use your service.
 5. Approach one business that serves the same customers and agree to recommend each other.
 6. Keep a simple sheet, for example in Dot.Sheet, with each activity, what it cost in money and hours, the enquiries it brought and the sales it led to.
 7. After four to six weeks, stop what is not working and put that time into what is.
@@ -51,4 +51,5 @@ business.gov.au (Australian Government), Identify your target market: https://bu
 business.gov.au (Australian Government), Develop your marketing plan: https://business.gov.au/planning/business-plans/develop-your-marketing-plan
 business.gov.au (Australian Government), Online reviews: https://business.gov.au/online-and-digital/online-reviews
 Google Business Profile Help, Get started with Google Business Profile: https://support.google.com/business/answer/3038063
+Google Maps user contributed content policy, Prohibited and restricted content (fake engagement, review requests): https://support.google.com/contributionpolicy/answer/7400114
 Last reviewed: 2026-12-13
