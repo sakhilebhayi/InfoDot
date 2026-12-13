@@ -87,8 +87,11 @@
     @if ($canAnswer)
         <form wire:submit="publish" class="ix-answerform">
             <label for="answer-body">Your answer</label>
+            @if ($question->isPublic())
+                <p class="ix-hint" id="answer-public">This question is public. Anyone can read your answer, including through search engines such as Google.</p>
+            @endif
             <x-mention-box payload-model="mentionsPayload" clear-event="answer-attachments-clear">
-                <textarea class="ix-textarea" id="answer-body" wire:model="body" rows="6" maxlength="10000" required
+                <textarea class="ix-textarea" id="answer-body" wire:model="body" @if ($question->isPublic()) aria-describedby="answer-public" @endif rows="6" maxlength="10000" required
                           placeholder="What did you do, what happened, and what would you do differently? Steps and numbers help."></textarea>
             </x-mention-box>
             @error('body') <p class="ix-error" role="alert">{{ $message }}</p> @enderror

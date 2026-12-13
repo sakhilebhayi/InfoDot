@@ -8,8 +8,8 @@ Disallow: /questions
 Disallow: /question/
 Disallow: /solutions
 Disallow: /solution/
-# A question or solution shared with everyone has a preview page (the longer rule wins); reading in full needs an account,
-# and a private one answers with the sign-in page.
+# A question shared with everyone is read in full, and a solution shared with everyone has a page too (the longer rule
+# wins); a private one answers with the sign-in page.
 Allow: /solution/view/
 Allow: /question/view/
 Disallow: /library

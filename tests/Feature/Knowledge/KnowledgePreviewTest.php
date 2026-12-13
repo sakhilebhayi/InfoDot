@@ -146,20 +146,20 @@ class KnowledgePreviewTest extends TestCase
             ->assertDontSee('href="'.route('library').'"', false);
     }
 
-    public function test_a_visitor_meets_a_preview_of_a_public_question_and_none_of_its_answers(): void
+    public function test_a_visitor_reads_a_public_question_in_full_but_not_its_comments(): void
     {
+        // Owner, 2026-12-13 ("make both public"): a question shared with everyone is read in full (PublicQuestionsOpenTest).
         $this->comment($this->question, 'REPLY-ONLY-MEMBERS-READ');
         $url = $this->questionPage($this->question);
 
         $this->get($url)->assertOk()
             ->assertViewIs('knowledge.preview')
             ->assertSee('How do I price a call-out fee?')
-            ->assertSee(Str::limit(self::LONG, KnowledgePreview::EXCERPT))
+            ->assertSee('<meta name="description" content="'.e(Str::limit(self::LONG, KnowledgePreview::EXCERPT)).'">', false)
             ->assertSee('Asked by Nomsa Khumalo')
-            ->assertSee('Sign in to read the question and its answers')
-            ->assertSee('This question has 1 reply.')
+            ->assertSee('THE-PART-ONLY-MEMBERS-READ')
+            ->assertDontSee('Sign in to read the question and its answers')
             ->assertSee('<link rel="canonical" href="'.$url.'">', false)
-            ->assertDontSee('THE-PART-ONLY-MEMBERS-READ')
             ->assertDontSee('REPLY-ONLY-MEMBERS-READ')
             ->assertDontSee('Sipho Dube')
             ->assertDontSeeLivewire('answers')
