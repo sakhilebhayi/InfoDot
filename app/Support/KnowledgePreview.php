@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Answer;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Steps;
@@ -17,6 +18,10 @@ use Illuminate\Support\Str;
  * words a search result shows, and the way in. Everything else is as it always was: a company's own item, a hidden or
  * withdrawn one and a number that does not exist all send a signed-out visitor to sign in, so the answer never says
  * whether it is there.
+ *
+ * The official library is the exception (owner, 2026-12-13, "Yes, official only"): what the official InfoDot account has
+ * shared with everyone is read in full, the whole text, the steps of a solution and the official answers to a question.
+ * The conversation around it (comments, other people's answers) and the files stay for members.
  */
 final class KnowledgePreview
 {
@@ -58,8 +63,21 @@ final class KnowledgePreview
             $holds = $replies > 0 ? 'This question has '.$replies.' '.Str::plural('reply', $replies).'.' : 'This question is waiting for an answer.';
         }
 
+        // A former member's items have no author: those are never the official library.
+        $official = $item->user()->first()?->isOfficialAccount() === true;
+
         return [
             'item' => $item,
+            // The official library is read in full; everything else is the preview.
+            'full' => $official,
+            'text' => $official ? (string) ($isSolution ? $item->solution_description : $item->description) : '',
+            'steps' => $official && $isSolution
+                ? Steps::where('solution_id', $item->id)->orderBy('id')->get(['solution_heading', 'solution_body'])
+                : collect(),
+            'answers' => $official && ! $isSolution
+                ? Answer::where('question_id', $item->id)->where('user_id', $item->user_id)
+                    ->where('status', Answer::PUBLISHED)->orderByRaw('accepted_at is null')->orderBy('id')->get(['body', 'accepted_at'])
+                : collect(),
             'kind' => $isSolution ? 'solution' : 'question',
             'title' => $isSolution ? $item->solution_title : $item->question,
             'excerpt' => Str::limit($text, self::EXCERPT),
