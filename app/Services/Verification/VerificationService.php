@@ -267,7 +267,7 @@ class VerificationService
             'decided_by' => $reviewer->id,
             'decided_at' => now(),
         ]);
-        $this->identity->protect($standing->fresh());
+        $this->protectWhileVerified($standing);
         $this->tellBusiness($standing);
     }
 
@@ -276,6 +276,7 @@ class VerificationService
         $this->assertReviewer($reviewer, $standing);
         $this->assertStanding($standing);
         $this->move($standing, [BusinessVerification::VERIFIED, BusinessVerification::UNDER_REVIEW], BusinessVerification::SUSPENDED, 'suspended', $reviewer, $note, ['message_to_applicant' => $message]);
+        $this->identity->unprotect($standing->team);
         $this->tellBusiness($standing);
     }
 
@@ -285,6 +286,7 @@ class VerificationService
         $this->assertStanding($standing);
         $to = $standing->expires_at?->isFuture() ? BusinessVerification::VERIFIED : BusinessVerification::EXPIRED;
         $this->move($standing, [BusinessVerification::SUSPENDED], $to, 'reinstated', $reviewer, $note, ['message_to_applicant' => null]);
+        $this->protectWhileVerified($standing);
         $this->tellBusiness($standing);
     }
 
@@ -396,6 +398,21 @@ class VerificationService
             $v->forceFill(['status' => $to] + $extra)->save();
             $this->log($v, $event, $was, $to, $actor, $note);
         });
+    }
+
+    /**
+     * Owner decision 2026-12-12: an identity is protected only while its business is verified (a verified business being checked
+     * again keeps it, see identityChanged). An outcome of expired leaves it unprotected, as expiry and revocation already did.
+     */
+    private function protectWhileVerified(BusinessVerification $standing): void
+    {
+        $standing = $standing->fresh() ?? $standing;
+
+        if ($standing->status === BusinessVerification::VERIFIED) {
+            $this->identity->protect($standing);
+        } else {
+            $this->identity->unprotect($standing->team);
+        }
     }
 
     /** @param list<string> $statuses */

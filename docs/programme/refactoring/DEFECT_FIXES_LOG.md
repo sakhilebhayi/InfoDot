@@ -95,3 +95,13 @@ Switching `TrustHosts` on would add a way to break the site (every request refus
 In both review queues (process templates and business packs), publish, publish all and withdraw read the form before checking that the person is a reviewer. Someone who is not a reviewer and sent a bad form got the form's errors, which showed the queue exists; with a good form they got "not found". Save and suggestion already checked the reviewer first.
 
 Decision: the reviewer is checked first in all five actions, so anyone who is not a reviewer gets "not found" whatever they send. Reviewers see no difference. Tests first: `PackReviewGapsTest` (its pin of the old order replaced) and `TemplateReviewUpdateTest` (new) failed on the unchanged code.
+
+## Verification protection decided (owner asked for a decision, 2026-12-12)
+
+A verified business's identity is protected: other businesses are checked against it, and a close match is flagged. Expiry (`sweepExpiry`) and revocation already took protection away, but three routes did not: suspension never did, reinstating a suspended business to expired never did, and a re-confirmation protected the identity even when the result was expired. So a suspended or lapsed business could still flag others.
+
+Decision: an identity is protected only while its business is verified, or verified and being checked again after an identity change (`identityChanged`), so an impersonator cannot slip in during that check. Suspension takes protection away; reinstating or re-confirming protects again only when the result is verified, and an expired result leaves it unprotected.
+
+Tests first: two new tests in `BusinessVerificationTest` failed on the unchanged code (suspended still protected; re-confirmed but expired still protected).
+
+Not changed: businesses already suspended or lapsed this way on the live site keep their active protection until a reviewer next acts on them. Clearing those rows is a change to live data and needs its own approval.
