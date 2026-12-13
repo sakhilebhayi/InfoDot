@@ -46,3 +46,13 @@ The defects found while reading (Phase 4 and Phase 5 close-out reports, section 
 - `ParticipationOutboxPinTest`: the two "no claim" pins now expect the claim; two pins on parked rows expect the claimed next attempt, as Connect's do. One overlap test added.
 
 **Checks:** full suite 5,556 passed; PHPStan clean, baseline 58 of 58; Pint clean.
+
+## Batch 4: process reminders wait for the secret (owner decision 2026-12-12)
+
+| Defect | Found in | Fix |
+|---|---|---|
+| Process reminders already queued were sent to Dot.Notify even when the shared secret was empty, signed with an empty key | 5f | The owner's decision: nothing goes to Dot.Notify until the secret is set. Queued reminders wait untouched and go once it is. New reminders were already not queued without the secret |
+
+**Tests edited, not just added:** `StepNoticesPinTest`: "flush sends even with an empty secret" replaced by "flush sends nothing while the secret is empty and the reminders wait", which failed on the unchanged code.
+
+**Checks:** full suite 5,556 passed; PHPStan clean, baseline 58 of 58; Pint clean.

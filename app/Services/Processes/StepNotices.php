@@ -118,7 +118,9 @@ class StepNotices
     /** Send what is waiting. Returns how many Dot.Notify took. */
     public function flush(int $limit = 50): int
     {
-        if (! (bool) config('connect.process_notices.enabled')) {
+        // Owner decision 2026-12-12: nothing goes to Dot.Notify unsigned. Without the shared secret the reminders wait, untouched, and
+        // go once it is set.
+        if (! (bool) config('connect.process_notices.enabled') || (string) config('connect.process_notices.secret', '') === '') {
             return 0;
         }
 

@@ -185,14 +185,21 @@ class StepNoticesPinTest extends TestCase
         $this->assertSame(now()->addMinutes(5)->toDateTimeString(), $after->next_attempt_at, 'the claim time stays');
     }
 
-    public function test_flush_sends_even_with_an_empty_secret_signing_with_an_empty_key(): void
+    /** Owner decision 2026-12-12: no reminder goes to Dot.Notify until the secret is set. Queued ones wait, untouched, and go once it is. */
+    public function test_flush_sends_nothing_while_the_secret_is_empty_and_the_reminders_wait(): void
     {
         $this->startRun();
+        $before = $this->notice();
         config(['connect.process_notices.secret' => '']);
 
-        $this->assertSame(1, $this->notices()->flush());
+        $this->assertSame(0, $this->notices()->flush());
 
-        Http::assertSent(fn (HttpRequest $r) => $r->header('X-InfoDot-Signature')[0] === 'sha256='.hash_hmac('sha256', $r->header('X-InfoDot-Timestamp')[0].'.'.$r->body(), ''));
+        Http::assertNothingSent();
+        $this->assertEquals($before, $this->notice(), 'The waiting reminder is left exactly as it was.');
+
+        config(['connect.process_notices.secret' => self::SECRET]);
+        $this->assertSame(1, $this->notices()->flush());
+        Http::assertSent(fn (HttpRequest $r) => $r->header('X-InfoDot-Signature')[0] === 'sha256='.hash_hmac('sha256', $r->header('X-InfoDot-Timestamp')[0].'.'.$r->body(), self::SECRET));
     }
 
     public function test_a_finished_step_is_skipped(): void
