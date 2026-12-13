@@ -4,6 +4,8 @@ namespace Tests\Feature\Connect;
 
 use App\Models\Team;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\Feature\Platforms\PlatformTestCase;
 
@@ -174,5 +176,80 @@ class PersonContextEndpointTest extends PlatformTestCase
 
         $this->assertTrue($forHr['access']['allowed']);
         $this->assertFalse($forForms['access']['allowed']);
+    }
+
+    public function test_the_profile_carries_the_description_and_whether_there_is_a_logo(): void
+    {
+        $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
+        $team->profileOrNew()->fill(['description' => '  Freight between Durban and Gauteng.  '])->save();
+
+        $profile = $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team)['profile'];
+        $this->assertSame('Freight between Durban and Gauteng.', $profile['description']);
+        $this->assertNull($profile['logo']);
+
+        $this->uploadLogo($team);
+        $profile = $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team)['profile'];
+        $this->assertIsString($profile['logo']['updated_at']);
+    }
+
+    public function test_the_logo_is_handed_to_a_platform_the_person_may_use_for_the_company(): void
+    {
+        $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
+        $this->uploadLogo($team);
+        $member = $this->memberOf($team);
+
+        $response = $this->logo($member->uuid, $team->uuid)->assertOk();
+        $this->assertContains($response->headers->get('Content-Type'), ['image/png', 'image/jpeg', 'image/webp']);
+        $this->assertSame('nosniff', $response->headers->get('X-Content-Type-Options'));
+        $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+        $this->assertNotSame('', $response->getContent());
+    }
+
+    public function test_the_logo_is_not_found_where_the_person_or_platform_may_not_have_it(): void
+    {
+        $team = $this->company();
+        $this->activatePlatforms($team, 'hr');
+        $this->uploadLogo($team);
+        $outsider = $this->person();
+
+        // The company does not use the calling platform.
+        $this->logo($team->owner->uuid, $team->uuid)->assertNotFound();
+        // The person is not in the company, even where the platform is allowed.
+        $this->logo($outsider->uuid, $team->uuid, 'hr', 'hr-secret')->assertNotFound();
+        $this->logo($team->owner->uuid, $team->uuid, 'hr', 'hr-secret')->assertOk();
+        // Unknown ids and a company without a logo.
+        $this->logo((string) Str::uuid(), $team->uuid, 'hr', 'hr-secret')->assertNotFound();
+        $this->logo($team->owner->uuid, 'not-a-uuid', 'hr', 'hr-secret')->assertNotFound();
+        $bare = $this->company('Bare Ltd');
+        $this->activatePlatforms($bare, 'hr');
+        $this->logo($bare->owner->uuid, $bare->uuid, 'hr', 'hr-secret')->assertNotFound();
+    }
+
+    public function test_the_logo_needs_the_platform_secret_and_connect_switched_on(): void
+    {
+        $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
+        $this->uploadLogo($team);
+
+        $this->logo($team->owner->uuid, $team->uuid, secret: 'wrong')->assertUnauthorized();
+        $this->logo($team->owner->uuid, $team->uuid, platform: null)->assertUnauthorized();
+        config(['connect.enabled' => false]);
+        $this->logo($team->owner->uuid, $team->uuid)->assertNotFound();
+    }
+
+    private function logo(string $person, string $company, ?string $platform = 'forms', ?string $secret = self::FORMS)
+    {
+        return $this->flushHeaders()->withHeaders(($secret === null ? [] : ['Authorization' => 'Bearer '.$secret]) + ($platform === null ? [] : ['X-Dot-Platform' => $platform]))
+            ->get('/api/connect/v1/people/'.$person.'/companies/'.$company.'/logo');
+    }
+
+    private function uploadLogo(Team $team): void
+    {
+        Storage::fake('local');
+        $this->actingAs($team->owner)->post('/business/'.$team->uuid.'/media', ['role' => 'logo', 'file' => UploadedFile::fake()->image('logo.png', 300, 300)])->assertRedirect();
+        $team->unsetRelation('logo');
+        auth()->forgetGuards();
     }
 }
