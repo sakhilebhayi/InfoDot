@@ -35,33 +35,7 @@ class CaptureStoredReport extends Command
         $rows = [];
 
         foreach ($this->fields() as $name => [$model, $column, $kind]) {
-            $row = ['field' => $name, 'checked' => 0, 'standard' => 0, 'tidy' => 0, 'ask' => 0, 'empty' => 0, 'tidy_ids' => [], 'ask_ids' => []];
-
-            $model::query()->orderBy('id')->each(function (Model $record) use (&$row, $column, $kind) {
-                $stored = data_get($record, $column);
-                $row['checked']++;
-
-                if (! is_string($stored) || trim($stored) === '') {
-                    $row['empty']++;
-
-                    return;
-                }
-
-                $read = Capture::resolve($kind instanceof \Closure ? $kind($record) : $kind, $stored);
-
-                if (! $read->ok()) {
-                    $row['ask']++;
-                    $row['ask_ids'][] = $record->getKey();
-                } elseif ($read->value !== $stored) {
-                    $row['tidy']++;
-                    $row['tidy_ids'][] = $record->getKey();
-                } else {
-                    $row['standard']++;
-                }
-            });
-
-            $row['identity'] = in_array($name, self::IDENTITY_FIELDS, true);
-            $rows[] = $row;
+            $rows[] = $this->check($name, $model, $column, $kind);
         }
 
         if ($this->option('json')) {
@@ -85,6 +59,45 @@ class CaptureStoredReport extends Command
         $this->info('Nothing was changed.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Reads every stored value of one field and counts it as empty, already standard, one the standard would tidy, or one
+     * to ask the person about.
+     *
+     * @param  class-string<Model>  $model
+     * @return array<string, mixed>
+     */
+    private function check(string $name, string $model, string $column, string|\Closure $kind): array
+    {
+        $row = ['field' => $name, 'checked' => 0, 'standard' => 0, 'tidy' => 0, 'ask' => 0, 'empty' => 0, 'tidy_ids' => [], 'ask_ids' => []];
+
+        $model::query()->orderBy('id')->each(function (Model $record) use (&$row, $column, $kind) {
+            $stored = data_get($record, $column);
+            $row['checked']++;
+
+            if (! is_string($stored) || trim($stored) === '') {
+                $row['empty']++;
+
+                return;
+            }
+
+            $read = Capture::resolve($kind instanceof \Closure ? $kind($record) : $kind, $stored);
+
+            if (! $read->ok()) {
+                $row['ask']++;
+                $row['ask_ids'][] = $record->getKey();
+            } elseif ($read->value !== $stored) {
+                $row['tidy']++;
+                $row['tidy_ids'][] = $record->getKey();
+            } else {
+                $row['standard']++;
+            }
+        });
+
+        $row['identity'] = in_array($name, self::IDENTITY_FIELDS, true);
+
+        return $row;
     }
 
     /**

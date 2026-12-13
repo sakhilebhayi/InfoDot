@@ -6,6 +6,9 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Lets a person choose whether their achievements and badges show on their public profile.
+ */
 class AchievementsController extends Controller
 {
     /**

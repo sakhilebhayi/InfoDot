@@ -5,6 +5,9 @@ namespace App\Console\Commands;
 use App\Services\Booking\BookingExpiry;
 use Illuminate\Console\Command;
 
+/**
+ * Lets go of appointment requests nobody answered, so they stop holding the time.
+ */
 class ExpirePendingBookings extends Command
 {
     protected $signature = 'booking:expire-pending';
