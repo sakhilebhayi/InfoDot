@@ -30,5 +30,6 @@ return [
         'slow_rate' => 0.20,         // share of page views slower than slow_ms
         'not_found_count' => 10,     // 404s on a route in the window
         'server_error_count' => 3,   // 5xx on a route in the window
+        'expired_form_count' => 5,   // forms on a route sent after their page expired (419) in the window
     ],
 ];

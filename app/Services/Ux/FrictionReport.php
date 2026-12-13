@@ -60,6 +60,12 @@ class FrictionReport
                     'People keep arriving at addresses that do not exist. Find which link or bookmark points here and fix or redirect it.');
             }
 
+            $expired = $this->n($c, 'form.submit:failure:timeout');
+            if ($expired >= ($r['expired_form_count'] ?? 5)) {
+                $findings[] = $this->finding($route, 'expired_forms', $expired, $this->n($c, 'form.submit:success') + $expired, $this->n($p, 'form.submit:failure:timeout'), $this->n($p, 'form.submit:success') + $this->n($p, 'form.submit:failure:timeout'),
+                    'People take so long over this form that the page expires before they send it, so they have to send it again. Shorten the form, split it into steps, or save as they go.');
+            }
+
             $err = $this->n($c, 'request.failed:failure:server');
             if ($err >= $r['server_error_count']) {
                 $findings[] = $this->finding($route, 'server_errors', $err, max($err, $views + $err), $this->n($p, 'request.failed:failure:server'), $prevViews,
