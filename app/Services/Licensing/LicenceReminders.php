@@ -50,11 +50,11 @@ class LicenceReminders
                 return;
             }
 
-            $on = $b->period_end->timezone(config('app.timezone'))->format('j F Y');
+            $on = $b->period_end->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $amount = $b->quantity_next ? null : SeatLedger::formatMoney($b->total_minor, $b->currency);
             $sent += $this->notify($team, 'renewal', "batch{$b->id}:{$b->period_end->format('Ymd')}:{$bucket}", 'Your licences renew soon', [
                 "{$b->quantity} ".($b->quantity === 1 ? 'licence renews' : 'licences renew')." on {$on}".($amount ? " ({$amount} excluding VAT)." : '.'),
-                $b->quantity_next ? "You asked for this purchase to renew with {$b->quantity_next} licences instead." : 'Nothing needs to be done to keep them.',
+                $b->quantity_next ? "You asked for this purchase to renew with {$b->quantity_next} ".($b->quantity_next === 1 ? 'licence' : 'licences').' instead.' : 'Nothing needs to be done to keep them.',
             ], false);
         });
 
@@ -72,7 +72,7 @@ class LicenceReminders
                 return;
             }
 
-            $until = $b->grace_until->timezone(config('app.timezone'))->format('j F Y');
+            $until = $b->grace_until->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $refunded = $b->status === LicenceBatch::REFUNDED;
             $sent += $this->notify($team, 'payment', "batch{$b->id}:{$b->grace_until->format('Ymd')}:{$bucket}", $refunded ? 'A licence purchase was refunded' : 'A licence payment failed', [
                 ($refunded ? 'A payment for ' : 'The payment for ')."{$b->quantity} ".($b->quantity === 1 ? 'licence' : 'licences').($refunded ? ' was refunded.' : ' did not go through.'),
@@ -104,7 +104,7 @@ class LicenceReminders
                 return;
             }
 
-            $until = $l->grace_until->timezone(config('app.timezone'))->format('j F Y');
+            $until = $l->grace_until->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $sent += $this->notify($team, 'shortfall', "grace{$l->grace_until->format('Ymd')}:{$bucket}", 'You have more people than licences', [
                 "{$team->name} has {$over} more ".($over === 1 ? 'person' : 'people').' than licences.',
                 "On {$until}, ".implode(', ', $names).' will lose access to the company on InfoDot and its platforms unless you buy licences or take one back from someone yourself. Their accounts and content stay.',
@@ -134,13 +134,13 @@ class LicenceReminders
                 return;
             }
 
-            $until = $l->grandfathered_until->timezone(config('app.timezone'))->format('j F Y');
+            $until = $l->grandfathered_until->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
             $extras = max(0, $this->ledger->summary($team)['people'] - 1);
             $month = $this->pricing->costOf($extras, 'month');
             $year = $this->pricing->costOf($extras, 'year');
             $cost = $extras > 0 && $month ? ' For your '.($extras === 1 ? 'one extra person' : "{$extras} extra people").', that is '.SeatLedger::formatMoney($month['total_minor'], $month['currency']).' a month'.($year ? ' or '.SeatLedger::formatMoney($year['total_minor'], $year['currency']).' a year' : '').', excluding VAT.' : '';
 
-            $sent += $this->notify($team, 'grandfather', "gf{$l->grandfathered_until->format('Ymd')}:{$chosen}", 'The transition period for your team ends on '.$until, [
+            $sent += $this->notify($team, 'grandfather', "gf{$l->grandfathered_until->format('Ymd')}:{$chosen}", 'The transition period for your company ends on '.$until, [
                 "Every person already in {$team->name} keeps their place without a licence until {$until}. After that each person other than the owner needs a licence.".$cost,
                 'Nobody is removed on that day: anyone left without a licence gets a further 14 days, then loses access to the platforms. The owner and administrators never do, and nothing is deleted.',
             ], true);
@@ -163,6 +163,50 @@ class LicenceReminders
             return 0;
         }
 
+        $to = $this->recipients($team, $toAdmins);
+
+        // R-72 (E-12): each person is sent to on their own. One address that fails no longer makes the whole reminder go again to
+        // everyone who already had it: only when nobody could be reached is the reminder left to be tried on the next run.
+        $sent = 0;
+        foreach ($to as $user) {
+            // C5: until InfoDot takes money, a reminder goes only to a listed test address; everyone else is skipped and the skip logged.
+            if (blank($user->email)) {
+                continue;
+            }
+
+            if (! app(BillingTestRecipients::class)->allows($user, 'reminder_'.$kind)) {
+                continue;
+            }
+
+            try {
+                Mail::to($user->email)->send(new LicenceNotice($heading, $lines, $team, $user));
+                $sent++;
+            } catch (Throwable $e) {
+                // R-72 (E-09): at error level, so the ops alert counts it.
+                Log::error('licence.reminder_failed', ['category' => 'mail', 'team' => $team->getKey(), 'kind' => $kind, 'user_id' => $user->getKey(), 'reason' => class_basename($e)]);
+            }
+        }
+
+        // Nobody was reached (every address failed, every person was held back before live, or nobody had an address): the reminder is
+        // not recorded as sent, so the next run tries again.
+        if ($sent === 0) {
+            $row->delete();
+
+            return 0;
+        }
+
+        $this->ledger->record($team, null, 'reminder_sent', $kind, ['ref' => $ref]);
+
+        return 1;
+    }
+
+    /**
+     * Who a reminder goes to: the owner, and the company's administrators when $toAdmins. Each person once.
+     *
+     * @return array<int, User>
+     */
+    private function recipients(Team $team, bool $toAdmins): array
+    {
         /** @var array<int, User> $to */
         $to = [];
 
@@ -179,43 +223,7 @@ class LicenceReminders
             }
         }
 
-        // R-72 (E-12): each person is sent to on their own. One address that fails no longer makes the whole reminder go again to
-        // everyone who already had it: only when nobody could be reached is the reminder left to be tried on the next run.
-        $sent = 0;
-        $failed = 0;
-        $held = 0;
-        foreach ($to as $user) {
-            // C5: until InfoDot takes money, a reminder goes only to a listed test address; everyone else is skipped and the skip logged.
-            if (blank($user->email)) {
-                continue;
-            }
-
-            if (! app(BillingTestRecipients::class)->allows($user, 'reminder_'.$kind)) {
-                $held++;
-
-                continue;
-            }
-
-            try {
-                Mail::to($user->email)->send(new LicenceNotice($heading, $lines, $team, $user));
-                $sent++;
-            } catch (Throwable $e) {
-                $failed++;
-                // R-72 (E-09): at error level, so the ops alert counts it.
-                Log::error('licence.reminder_failed', ['category' => 'mail', 'team' => $team->getKey(), 'kind' => $kind, 'user_id' => $user->getKey(), 'reason' => class_basename($e)]);
-            }
-        }
-
-        // Nobody was reached (every address failed, or every person was held back before live): the reminder is not recorded as sent.
-        if ($sent === 0 && ($failed > 0 || $held > 0)) {
-            $row->delete();
-
-            return 0;
-        }
-
-        $this->ledger->record($team, null, 'reminder_sent', $kind, ['ref' => $ref]);
-
-        return 1;
+        return $to;
     }
 
     private function daysLeft(Carbon $end): int

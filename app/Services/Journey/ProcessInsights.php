@@ -7,6 +7,7 @@ use App\Models\BusinessProcessEvent;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
+use App\Support\SentenceStart;
 use Illuminate\Support\Collection;
 
 /**
@@ -66,12 +67,55 @@ class ProcessInsights
         $holds = BusinessProcessEvent::whereIn('run_id', $runs->pluck('id'))->whereIn('action', ['step_waiting', 'step_blocked'])->latest('id')->get();
 
         $durations = $runs->map(fn (ProcessRun $r) => $this->days($r->created_at, $r->completed_at))->all();
-        $planned = $runs->map(function (ProcessRun $r) {
+        $planned = $this->plannedDays($runs);
+
+        $steps = $this->tally($runs, $holds);
+
+        $counted = $runs->count();
+        $median = $this->median($durations);
+        $plannedMedian = $this->median($planned);
+        $suggestions = $this->stepSuggestions($steps, $counted);
+
+        if ($median !== null && $plannedMedian !== null && $median >= $plannedMedian * 1.5 && $median - $plannedMedian >= 2) {
+            $suggestions[] = ['text' => 'A run usually takes '.$this->dayWords($median).' against '.$this->dayWords($plannedMedian).' planned in its step dates. Either the dates are too tight or the work waits between steps.', 'runs' => $runs->take(5)->values()->all()];
+        }
+
+        return array_merge($base, [
+            'counted' => $counted,
+            'median_days' => $median,
+            'planned_days' => $plannedMedian,
+            'on_time' => $runs->filter(fn (ProcessRun $r) => $r->steps->every(fn (ProcessRunStep $s) => $s->isNotApplicable() || ! $this->late($s)))->count(),
+            'cancelled' => ProcessRun::where('process_id', $process->id)->where('status', ProcessRun::CANCELLED)->where('created_at', '>=', $since)->count(),
+            'steps' => array_values(array_map(fn (array $s) => array_intersect_key($s, array_flip(['position', 'title', 'late', 'held', 'set_aside', 'reasons'])), $steps)),
+            'suggestions' => array_map(fn (array $s) => ['text' => $s['text'], 'runs' => array_slice($s['runs'], 0, 5)], $suggestions),
+        ]);
+    }
+
+    /**
+     * Each run's planned length, from its start to the end of its last step's due day; runs with no due dates are left out.
+     *
+     * @param  Collection<int, ProcessRun>  $runs
+     * @return list<float>
+     */
+    private function plannedDays(Collection $runs): array
+    {
+        return $runs->map(function (ProcessRun $r) {
             $last = $r->steps->max('due_on');
 
             return $last === null ? null : $this->days($r->created_at->copy()->startOfDay(), $last->copy()->endOfDay());
         })->filter(fn ($d) => $d !== null)->values()->all();
+    }
 
+    /**
+     * Per step position, across the counted runs: how often it was late, set aside or held up, the runs each time, and up to
+     * two reasons given for holding it, newest first. Sorted by position.
+     *
+     * @param  Collection<int, ProcessRun>  $runs
+     * @param  Collection<int, BusinessProcessEvent>  $holds
+     * @return array<int, array<string, mixed>>
+     */
+    private function tally(Collection $runs, Collection $holds): array
+    {
         $steps = [];
         foreach ($runs as $run) {
             foreach ($run->steps as $s) {
@@ -100,13 +144,21 @@ class ProcessInsights
         }
         ksort($steps);
 
-        $counted = $runs->count();
-        $median = $this->median($durations);
-        $plannedMedian = $this->median($planned);
+        return $steps;
+    }
+
+    /**
+     * The suggestions for single steps, in step order: late, then held up, then set aside.
+     *
+     * @param  array<int, array<string, mixed>>  $steps
+     * @return list<array{text: string, runs: list<mixed>}>
+     */
+    private function stepSuggestions(array $steps, int $counted): array
+    {
         $suggestions = [];
 
         foreach ($steps as $s) {
-            $name = 'Step '.$s['position'].', '.mb_strtolower(mb_substr($s['title'], 0, 1)).mb_substr($s['title'], 1);
+            $name = 'Step '.$s['position'].', '.SentenceStart::lower($s['title']);
             if ($s['late'] >= self::MIN_TIMES && $counted <= $s['late'] * 2) {
                 $suggestions[] = ['text' => "{$name}, was late in {$s['late']} of the last {$counted} runs. Check who it is given to, or give it more days.", 'runs' => array_values($s['late_runs'])];
             }
@@ -119,19 +171,7 @@ class ProcessInsights
             }
         }
 
-        if ($median !== null && $plannedMedian !== null && $median >= $plannedMedian * 1.5 && $median - $plannedMedian >= 2) {
-            $suggestions[] = ['text' => 'A run usually takes '.$this->dayWords($median).' against '.$this->dayWords($plannedMedian).' planned in its step dates. Either the dates are too tight or the work waits between steps.', 'runs' => $runs->take(5)->values()->all()];
-        }
-
-        return array_merge($base, [
-            'counted' => $counted,
-            'median_days' => $median,
-            'planned_days' => $plannedMedian,
-            'on_time' => $runs->filter(fn (ProcessRun $r) => $r->steps->every(fn (ProcessRunStep $s) => $s->isNotApplicable() || ! $this->late($s)))->count(),
-            'cancelled' => ProcessRun::where('process_id', $process->id)->where('status', ProcessRun::CANCELLED)->where('created_at', '>=', $since)->count(),
-            'steps' => array_values(array_map(fn (array $s) => array_intersect_key($s, array_flip(['position', 'title', 'late', 'held', 'set_aside', 'reasons'])), $steps)),
-            'suggestions' => array_map(fn (array $s) => ['text' => $s['text'], 'runs' => array_slice($s['runs'], 0, 5)], $suggestions),
-        ]);
+        return $suggestions;
     }
 
     /** Done after the end of its due day. A step with no due day is never late. */

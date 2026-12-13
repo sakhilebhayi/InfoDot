@@ -211,7 +211,7 @@ class DemoRemoverPinTest extends TestCase
         // Same id, different type: not the demonstration question.
         $otherType = $this->commentRow($real, (new Solutions)->getMorphClass(), $question);
 
-        // Mentions carry no user_id, so they are never counted as a real person's: they go silently.
+        // A real person's mentions on demonstration content are theirs (mentions name their author in mentioner_id): counted.
         $mentionByClass = $this->mentionRow($real, Questions::class, $question);
         $mentionByAlias = $this->mentionRow($real, 'questions', $question);
         $realMention = $this->mentionRow($real, 'questions', $realQuestion);
@@ -220,7 +220,7 @@ class DemoRemoverPinTest extends TestCase
         $notice = DB::table('user_notices')->insertGetId(['user_id' => $real->id, 'kind' => 'pin', 'subject_type' => 'questions', 'subject_id' => $question, 'ref' => 'pin-demo', 'created_at' => now()]);
         $realNotice = DB::table('user_notices')->insertGetId(['user_id' => $real->id, 'kind' => 'pin', 'subject_type' => 'questions', 'subject_id' => $realQuestion, 'ref' => 'pin-real', 'created_at' => now()]);
 
-        $this->assertSame(['comments' => 2], $this->remover()->attached());
+        $this->assertSame(['comments' => 2, 'mentions' => 2], $this->remover()->attached());
         $this->assertNotSame($commentByClass, $commentByAlias);
         $this->assertNotSame($mentionByClass, $mentionByAlias);
         $this->assertNotSame($notice, $realNotice);
@@ -268,7 +268,7 @@ class DemoRemoverPinTest extends TestCase
         $this->assertSame([$real->id], DB::table('user_login_days')->pluck('user_id')->map(fn ($id) => (int) $id)->all());
     }
 
-    public function test_the_demo_users_emails_clear_password_reset_tokens_and_nothing_else(): void
+    public function test_the_demo_users_emails_clear_their_password_resets_in_the_app_s_table_and_the_newer_one(): void
     {
         $real = $this->person('real@example.com');
         $demo = $this->person('demo@demo.infodot.test');
@@ -276,8 +276,8 @@ class DemoRemoverPinTest extends TestCase
         $this->register(User::class, $demo->id);
         $this->register(User::class, $other->id);
 
-        // The application's own broker table is password_resets; the remover clears password_reset_tokens only when
-        // that table exists, by the demonstration users' emails.
+        // The application's own broker table is password_resets (config auth.passwords.users.table); the newer Laravel name,
+        // password_reset_tokens, is cleared too when it exists. Only the demonstration users' emails go.
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');
@@ -291,7 +291,7 @@ class DemoRemoverPinTest extends TestCase
         $this->assertSame(['users' => 2], $this->sorted($this->remover()->remove()));
 
         $this->assertSame(['real@example.com'], DB::table('password_reset_tokens')->pluck('email')->all());
-        $this->assertSame(['demo@demo.infodot.test', 'other@demo.infodot.test', 'real@example.com'], DB::table('password_resets')->pluck('email')->sort()->values()->all(), 'password_resets is not touched');
+        $this->assertSame(['real@example.com'], DB::table('password_resets')->pluck('email')->all());
         $this->assertSame([$real->id], $this->ids('users'));
     }
 }

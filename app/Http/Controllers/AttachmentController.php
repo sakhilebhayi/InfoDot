@@ -92,44 +92,15 @@ class AttachmentController extends Controller
         abort_unless($disk->exists($path), 404);
 
         $size = $disk->size($path);
-        $start = 0;
-        $end = $size - 1;
-        $status = 200;
+        $range = $this->byteRange($request, $size);
 
-        $range = (string) $request->header('Range', '');
-        if ($size > 0 && preg_match('/\Abytes=(\d*)-(\d*)\z/', trim($range), $m) && ($m[1] !== '' || $m[2] !== '')) {
-            if ($m[1] === '') { // suffix form: the last N bytes
-                $start = max(0, $size - (int) $m[2]);
-            } else {
-                $start = (int) $m[1];
-                $end = $m[2] === '' ? $end : min($end, (int) $m[2]);
-            }
-
-            if ($start > $end || $start >= $size) {
-                return response('', 416, ['Content-Range' => 'bytes */'.$size]);
-            }
-
-            $status = 206;
+        if ($range === null) {
+            return response('', 416, ['Content-Range' => 'bytes */'.$size]);
         }
 
-        $headers = [
-            'Content-Type' => $mime,
-            'Content-Length' => (string) ($end - $start + 1),
-            'Accept-Ranges' => 'bytes',
-            'Content-Disposition' => ($inline ? 'inline' : 'attachment').'; filename="'.addcslashes($name, '"\\').'"',
-            'X-Content-Type-Options' => 'nosniff',
-            'Cache-Control' => 'private, max-age=3600',
-        ];
+        [$start, $end, $status] = $range;
 
-        // Anything that could act as a document is locked down; the browsers' own PDF viewers refuse to render
-        // under a sandbox directive, so inline PDFs rely on the viewer's sandbox instead.
-        if ($mime !== 'application/pdf' || ! $inline) {
-            $headers['Content-Security-Policy'] = "sandbox; default-src 'none'";
-        }
-
-        if ($status === 206) {
-            $headers['Content-Range'] = 'bytes '.$start.'-'.$end.'/'.$size;
-        }
+        $headers = $this->headers($mime, $name, $inline, $start, $end, $size, $status === 206);
 
         return new StreamedResponse(function () use ($disk, $path, $start, $end) {
             $stream = $disk->readStream($path);
@@ -151,5 +122,65 @@ class AttachmentController extends Controller
 
             fclose($stream);
         }, $status, $headers);
+    }
+
+    /**
+     * The bytes to send for a single-range Range header: [start, end, status]. A header that is not one range of the
+     * form "bytes=a-b", "bytes=a-" or "bytes=-n" asks for the whole file (200); a range that starts past the end
+     * cannot be satisfied (null).
+     *
+     * @return array{0: int, 1: int, 2: int}|null
+     */
+    private function byteRange(Request $request, int $size): ?array
+    {
+        $start = 0;
+        $end = $size - 1;
+        $status = 200;
+
+        $range = (string) $request->header('Range', '');
+        if ($size > 0 && preg_match('/\Abytes=(\d*)-(\d*)\z/', trim($range), $m) && ($m[1] !== '' || $m[2] !== '')) {
+            if ($m[1] === '') { // suffix form: the last N bytes
+                $start = max(0, $size - (int) $m[2]);
+            } else {
+                $start = (int) $m[1];
+                $end = $m[2] === '' ? $end : min($end, (int) $m[2]);
+            }
+
+            if ($start > $end || $start >= $size) {
+                return null;
+            }
+
+            $status = 206;
+        }
+
+        return [$start, $end, $status];
+    }
+
+    /**
+     * The headers every streamed file carries. Anything that could act as a document is locked down; the browsers'
+     * own PDF viewers refuse to render under a sandbox directive, so inline PDFs rely on the viewer's sandbox instead.
+     *
+     * @return array<string, string>
+     */
+    private function headers(string $mime, string $name, bool $inline, int $start, int $end, int $size, bool $partial): array
+    {
+        $headers = [
+            'Content-Type' => $mime,
+            'Content-Length' => (string) ($end - $start + 1),
+            'Accept-Ranges' => 'bytes',
+            'Content-Disposition' => ($inline ? 'inline' : 'attachment').'; filename="'.addcslashes($name, '"\\').'"',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=3600',
+        ];
+
+        if ($mime !== 'application/pdf' || ! $inline) {
+            $headers['Content-Security-Policy'] = "sandbox; default-src 'none'";
+        }
+
+        if ($partial) {
+            $headers['Content-Range'] = 'bytes '.$start.'-'.$end.'/'.$size;
+        }
+
+        return $headers;
     }
 }

@@ -142,7 +142,7 @@ class TeamMediaService
             default => [320, 240],
         };
         if ($info[0] < $minW || $info[1] < $minH) {
-            throw ValidationException::withMessages(['file' => 'This image is too small for a '.$role.' — at least '.$minW.'×'.$minH.' pixels.']);
+            throw ValidationException::withMessages(['file' => 'This image is too small for a '.$role.'. It needs at least '.$minW.'×'.$minH.' pixels.']);
         }
 
         if (! ImageBudget::fits((int) $info[0], (int) $info[1])) {
@@ -347,7 +347,7 @@ class TeamMediaService
         $h = (float) ($crop['h'] ?? 0);
 
         if ($x < 0 || $y < 0 || $w <= 0.01 || $h <= 0.01 || $x + $w > 1.0001 || $y + $h > 1.0001) {
-            throw ValidationException::withMessages(['crop' => 'The crop selection did not make sense — try repositioning again.']);
+            throw ValidationException::withMessages(['crop' => 'The crop selection did not make sense. Try repositioning again.']);
         }
 
         return ['x' => $x, 'y' => $y, 'w' => min($w, 1 - $x), 'h' => min($h, 1 - $y)];

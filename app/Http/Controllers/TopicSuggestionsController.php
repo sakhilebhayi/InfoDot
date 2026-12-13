@@ -6,6 +6,9 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Turns topic suggestions on the points page on or off for the signed-in person.
+ */
 class TopicSuggestionsController extends Controller
 {
     /**

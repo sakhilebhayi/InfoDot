@@ -6,6 +6,7 @@ use App\Models\JourneySetting;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Support\Industry;
+use App\Support\SentenceStart;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -76,13 +77,7 @@ class ProcessRecommendations
             return $none;
         }
 
-        // Every library process this business can see that is still to do, by slug.
-        $todo = [];
-        foreach ($this->desk->levelItems($team) as $n => ['items' => $items]) {
-            foreach ($items->where('state', 'todo') as $item) {
-                $todo[$item['template']->slug] = ['template' => $item['template'], 'level' => (int) $n];
-            }
-        }
+        $todo = $this->todo($team);
 
         if ($todo === []) {
             return $none;
@@ -97,7 +92,8 @@ class ProcessRecommendations
             $slug = (string) ($rule['process'] ?? '');
             $priority = (string) ($rule['priority'] ?? '');
 
-            if (! isset($todo[$slug]) || isset($found[$slug]) || ! isset($priorities[$priority])) {
+            // A rule with no reason to give is not a rule: it neither shows nor takes the process from a later one.
+            if (! isset($todo[$slug]) || isset($found[$slug]) || ! isset($priorities[$priority]) || trim((string) ($rule['reason'] ?? '')) === '') {
                 continue;
             }
 
@@ -124,15 +120,7 @@ class ProcessRecommendations
             ->sortBy(fn (array $r) => [$order[$r['priority']], $r['level']])
             ->take(max(0, (int) config('process_recommendations.limit', 8)))->values()->all();
 
-        // A question is only worth asking for a process not already recommended by another rule.
-        $questions = collect($asks)
-            ->map(fn (array $titles, string $fact) => array_values(array_diff_key($titles, $found)))
-            ->filter(fn (array $titles, string $fact) => $titles !== [] && isset(config('process_recommendations.questions')[$fact]))
-            ->sortByDesc(fn (array $titles) => count($titles))
-            ->take(max(0, (int) config('process_recommendations.question_limit', 3)))
-            ->map(fn (array $titles, string $fact) => ['fact' => $fact, 'ask' => (string) config("process_recommendations.questions.{$fact}.ask"),
-                'where' => (string) config("process_recommendations.questions.{$fact}.where"), 'for' => $titles, 'for_words' => $this->titles($titles)])
-            ->values()->all();
+        $questions = $this->questions($asks, $found);
 
         return ['items' => $items, 'questions' => $questions];
     }
@@ -187,13 +175,50 @@ class ProcessRecommendations
     }
 
     /**
+     * Every library process this business can see that is still to do, by slug, with its level.
+     *
+     * @return array<string, array{template: mixed, level: int}>
+     */
+    private function todo(Team $team): array
+    {
+        $todo = [];
+        foreach ($this->desk->levelItems($team) as $n => ['items' => $items]) {
+            foreach ($items->where('state', 'todo') as $item) {
+                $todo[$item['template']->slug] = ['template' => $item['template'], 'level' => (int) $n];
+            }
+        }
+
+        return $todo;
+    }
+
+    /**
+     * The questions worth asking: only for processes not already recommended by another rule, the ones that decide most
+     * processes first, up to the configured number.
+     *
+     * @param  array<string, array<string, string>>  $asks
+     * @param  array<string, mixed>  $found
+     * @return list<array<string, mixed>>
+     */
+    private function questions(array $asks, array $found): array
+    {
+        return collect($asks)
+            ->map(fn (array $titles, string $fact) => array_values(array_diff_key($titles, $found)))
+            ->filter(fn (array $titles, string $fact) => $titles !== [] && isset(config('process_recommendations.questions')[$fact]))
+            ->sortByDesc(fn (array $titles) => count($titles))
+            ->take(max(0, (int) config('process_recommendations.question_limit', 3)))
+            ->map(fn (array $titles, string $fact) => ['fact' => $fact, 'ask' => (string) config("process_recommendations.questions.{$fact}.ask"),
+                'where' => (string) config("process_recommendations.questions.{$fact}.where"), 'for' => $titles, 'for_words' => $this->titles($titles)])
+            ->values()->all();
+    }
+
+    /**
      * The processes a question decides, for a sentence: up to three by name, then how many more.
      *
      * @param  list<string>  $titles
      */
     private function titles(array $titles): string
     {
-        $named = array_map(fn (string $t) => mb_strtolower($t), array_slice($titles, 0, 3));
+        $named = array_map(fn (string $t) => SentenceStart::lower($t), array_slice($titles, 0, 3));
         $more = count($titles) - count($named);
 
         return $more > 0 ? implode(', ', $named).' and '.$more.' more' : Arr::join($named, ', ', ' and ');

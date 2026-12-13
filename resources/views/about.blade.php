@@ -16,7 +16,7 @@
         <p>When you know what to do, InfoDot helps you do it. Choose from 112 ready-to-use <a href="{{ route('process-library') }}">business process templates</a>, grouped by where your business is: starting, managing or growing. Adopt one and it becomes your own process, with clear steps and a place to name who is responsible for each.</p>
 
         <h2>The work happens where it belongs</h2>
-        <p>Those steps connect to the <a href="{{ route('business-tools') }}">Dot platforms</a>. A step can become a task for your team in Dot.Tasks, an onboarding checklist in Dot.HR, or an invoice, expense claim or supplier bill in Dot.Finance. A completed form in Dot.Forms can start a process for you. You move between the platforms without signing in again, and every finished step is recorded against your process.</p>
+        <p>Those steps connect to the <a href="{{ route('business-tools') }}">Dot platforms</a>. A step can become a task for someone in your business in Dot.Tasks, an onboarding checklist in Dot.HR, or an invoice, expense claim or supplier bill in Dot.Finance. A completed form in Dot.Forms can start a process for you. You move between the platforms without signing in again, and every finished step is recorded against your process.</p>
         <p>Which platforms your business can open depends on your business and how access is arranged. To ask what yours can open, <a href="{{ route('contact') }}">use the contact form</a>.</p>
 
         <h2>Customers can find you</h2>

@@ -40,7 +40,7 @@
                                 @include('moderation._trust-open', ['team' => $team, 'reportIds' => [$report->id], 'concern' => in_array($report->category, ['impersonation', 'stolen_branding'], true) ? 'potential_impersonation' : 'reported_concern'])
                             </details>
                         @endif
-                        <details><summary class="ix-btn">Handled — action taken</summary>
+                        <details><summary class="ix-btn">Handled: action taken</summary>
                             <form method="post" action="{{ route('moderation.trust.report.resolve', [$report, 'action']) }}" class="ix-form ix-vgap">@csrf
                                 <div class="ix-field"><label class="ix-label" for="n-act">What was done (reviewers only)</label><textarea id="n-act" name="note" class="ix-textarea" rows="2" minlength="10" maxlength="2000" required></textarea></div>
                                 <div><button class="ix-btn">Close as actioned</button></div>

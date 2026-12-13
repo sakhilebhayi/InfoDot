@@ -49,6 +49,6 @@ class BusinessFirstRegistrationTest extends TestCase
 
     public function test_the_login_page_says_the_business_starts_here(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Sign in to pick up where you left off: your questions, your team and your tools.');
+        $this->get('/login')->assertOk()->assertSee('Sign in to pick up where you left off: your questions, your company and your tools.');
     }
 }

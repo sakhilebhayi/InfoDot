@@ -111,6 +111,14 @@ class MentionService
             throw ValidationException::withMessages(['mentions' => 'Mention at most '.self::MAX_PER_ITEM.' people or businesses on one item.']);
         }
 
+        // Every mention is read before any is stored or told, so a bad one refuses the lot
+        // and does not count against the hourly limit.
+        foreach ($items as $item) {
+            if (! in_array($item['type'] ?? null, ['user', 'business'], true)) {
+                throw ValidationException::withMessages(['mentions' => 'A mention could not be read. Remove it and pick the person again.']);
+            }
+        }
+
         if (! RateLimiter::attempt('mentions:'.$mentioner->id, self::PER_HOUR, fn () => true, 3600)) {
             throw ValidationException::withMessages(['mentions' => 'You are mentioning a lot of people in a short time. Try again later.']);
         }
@@ -118,7 +126,7 @@ class MentionService
         $subject = $this->subjectOf($mentionable);
 
         foreach ($items as $item) {
-            $type = (string) ($item['type'] ?? '');
+            $type = $item['type'];
             $id = (int) ($item['id'] ?? 0);
 
             if ($type === 'user') {

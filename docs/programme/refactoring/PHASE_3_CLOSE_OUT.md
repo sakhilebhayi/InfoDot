@@ -163,7 +163,7 @@ The 230 extra tests are all Phase 3's: 3a 26, 3b 59, 3c 98, 3d 3, 3e 44. Each se
 
 **Coverage** (CI, pcov):
 - End of Phase 2: lines 94.56%, methods 83.10%, classes 52.87%.
-- End of Phase 3: COVERAGE_AFTER
+- End of Phase 3: lines 94.81% (24,893 of 26,254), methods 83.83%, classes 53.58%. Read from the coverage report of #548's CI run (48966008761), the close-out as it merged onto main; that run also counts what main gained meanwhile (the wording changes), so it is a little wider than Phase 3 alone.
 
 **Checks on every Phase 3 PR:**
 - the full suite;
@@ -275,6 +275,6 @@ Each verdict says what the evidence shows and where it stops. No scores are give
 | **Security** | Not weakened | Audits clean; PHPStan accepted errors still 58; no access rule changed; security paths pinned before each change | `TrustHosts` undecided; verification protection outlives verification; no penetration test (out of scope) |
 | **Performance** | No measured regression | No query, view, CSS or JS changed in Phase 3 | Query counts and response times not measured |
 | **Reliability** | Holding, with one real risk found | 0 failures; 0 regressions found | Process steps can stop sending (P1); one flaky test; outside services tested with fakes |
-| **Testability** | Better in the changed areas | 230 new tests, each written against the unchanged code; wording and documents pinned by snapshots | End-of-Phase-3 coverage still to be read from CI; test count is not quality |
+| **Testability** | Better in the changed areas | 230 new tests, each written against the unchanged code; wording and documents pinned by snapshots | Lines 94.56% → 94.81%, methods 83.10% → 83.83% (CI); test count is not quality |
 | **Architecture** | Same shape, clearer methods | Named steps inside existing classes; no new class, layer or framework in Phase 3 | Long files remain (`StepWork` 547 lines, `VerificationService` 543), though each method is now clear |
 | **Scalability readiness** | Not assessed | | Needs load figures and query profiling, not refactoring |

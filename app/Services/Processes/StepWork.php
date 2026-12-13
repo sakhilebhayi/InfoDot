@@ -259,7 +259,14 @@ class StepWork
         $sent = 0;
         $unreachable = 0;
 
-        $waiting = ProcessRunStep::where('platform_status', self::SENDING)->whereNull('done_at')
+        // Only steps for a platform switched on for process steps are picked up. A switched-off platform's steps keep waiting
+        // for it to come back, and neither fill the round nor count as unreachable, so they cannot hold up the others.
+        $on = array_values(array_filter((array) config('connect.work_platforms', []), fn ($platform) => is_string($platform) && $this->isOn($platform)));
+        if ($on === []) {
+            return 0;
+        }
+
+        $waiting = ProcessRunStep::where('platform_status', self::SENDING)->whereIn('platform', $on)->whereNull('done_at')
             ->whereHas('run', fn ($q) => $q->where('status', ProcessRun::OPEN))
             ->orderBy('id')->limit($limit)->get();
 

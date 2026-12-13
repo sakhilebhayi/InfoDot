@@ -14,6 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -181,5 +182,33 @@ class StepSendAnswersTest extends TestCase
 
         Http::assertNothingSent();
         $this->assertRetried($step);
+    }
+
+    public function test_steps_for_a_switched_off_platform_wait_without_holding_up_the_others(): void
+    {
+        // Phase 3 P1: steps for a platform switched off for process steps stayed "sending", each counted as unreachable, and
+        // three of them at the lowest ids ended every round before any other platform's steps were sent.
+        $first = $this->waitingStep();
+        $stuck = [];
+        foreach (range(1, 3) as $n) {
+            $copy = $first->replicate();
+            $copy->forceFill(['uuid' => (string) Str::uuid(), 'platform' => 'hr', 'position' => $first->position + $n, 'platform_synced_at' => null])->save();
+            $stuck[] = $copy->id;
+        }
+        $first->forceFill(['platform' => 'hr', 'platform_synced_at' => null])->save();
+        $stuck[] = $first->id;
+        $ready = $first->replicate();
+        $ready->forceFill(['uuid' => (string) Str::uuid(), 'platform' => 'tasks', 'position' => $first->position + 9, 'platform_synced_at' => null])->save();
+
+        Http::swap(new Factory);
+        Http::fake(['tasks.example.test/*' => Http::response(null, 503)]);
+
+        app(StepWork::class)->sendWaiting();
+
+        Http::assertSentCount(1);
+        $this->assertNotNull($ready->fresh()->platform_synced_at, 'the switched-on platform\'s step was claimed and sent');
+        foreach ($stuck as $id) {
+            $this->assertSame('sending', ProcessRunStep::find($id)->platform_status, 'a switched-off platform\'s step keeps waiting for it to come back');
+        }
     }
 }

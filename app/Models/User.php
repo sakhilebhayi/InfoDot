@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Laravel\Cashier\Billable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Jetstream\HasTeams;
@@ -19,9 +18,12 @@ use Laravel\Sanctum\HasApiTokens;
 use Laravel\Scout\Searchable;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
+/**
+ * A person with an InfoDot account: their companies, sign-in, two-factor, roles on InfoDot itself (moderator, platform
+ * administrator), suspension, and the uuid every Dot platform knows them by.
+ */
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use Billable;
     use HasApiTokens;
     use HasFactory;
     use HasProfilePhoto;

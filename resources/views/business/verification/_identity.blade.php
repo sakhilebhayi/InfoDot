@@ -1,6 +1,6 @@
                 <section id="identity" class="ix-settings__sec">
                     <h2>Identity alerts</h2>
-                    <p class="ix-hint">Because {{ $team->name }} is verified, InfoDot compares every new or changed business account with it — names, registration number, website and branding. When an account matches closely, a reviewer looks at it, and you hear about it here. A match is not proof of anything: it is often a branch or a business with a similar name.</p>
+                    <p class="ix-hint">Because {{ $team->name }} is verified, InfoDot compares every new or changed business account with it: names, registration number, website and branding. When an account matches closely, a reviewer looks at it, and you hear about it here. A match is not proof of anything: it is often a branch or a business with a similar name.</p>
                     @forelse ($alerts as $alert)
                         <div class="ix-vstate ix-vgap">
                             <span class="ix-vstate__mark {{ in_array($alert->level, ['high', 'critical'], true) ? 'ix-vstate__mark--stop' : 'ix-vstate__mark--wait' }}" aria-hidden="true">{{ $alert->level }}</span>

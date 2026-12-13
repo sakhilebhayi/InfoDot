@@ -46,7 +46,7 @@ class EnquiryController extends Controller
             'files' => ['nullable', 'array', 'max:'.config('enquiries.max_files')],
             'files.*' => ['file'],
             ActingCompany::FIELD => ['nullable', 'string', 'max:20'],
-        ], ['body.min' => 'Say a little more — at least :min characters — so the business can help.']);
+        ], ['body.min' => 'Say a little more, at least :min characters, so the business can help.']);
 
         $data['company_team'] = ActingCompany::resolve($request->user(), $team, $data[ActingCompany::FIELD] ?? null);
         $enquiry = $this->enquiries->start($request->user(), $team, $data, $request->file('files', []));

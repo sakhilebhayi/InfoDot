@@ -18,6 +18,9 @@ use App\Support\Related;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * The questions pages: the list, the form to ask one, saving it with its topics, attachments and mentions, and a single question with its answers.
+ */
 class QuestionsController extends Controller
 {
     /** The list pages show the latest this many and say so; narrowing by topic reaches the rest. Unbounded, they grew with the table. */

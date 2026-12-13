@@ -16,6 +16,11 @@ use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 use Laravel\Jetstream\Jetstream;
 
+/**
+ * Creates an account from the sign-up form: the name from its two parts, the person's own workspace, where they came
+ * from and who referred them. The same sign-up sent twice within two minutes, with the same password, returns the
+ * account it already made.
+ */
 class CreateNewUser implements CreatesNewUsers
 {
     /** R-73: the homepage buttons that lead to sign-up, recorded with the "account created" step (hero: the top; close: the final call). */

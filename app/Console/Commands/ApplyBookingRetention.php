@@ -5,6 +5,9 @@ namespace App\Console\Commands;
 use App\Services\Booking\BookingRetention;
 use Illuminate\Console\Command;
 
+/**
+ * Removes the personal details from appointments that ended long ago.
+ */
 class ApplyBookingRetention extends Command
 {
     protected $signature = 'booking:retention';

@@ -25,6 +25,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
+/**
+ * The signed-in home page: the business workspace when the workspace is on and the person acts for a company they belong to, otherwise the home page with open questions, recent solutions, the journey and getting started; also puts the getting-started list away.
+ */
 class HomeController extends Controller
 {
     public function __construct()

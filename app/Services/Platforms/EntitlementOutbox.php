@@ -8,6 +8,7 @@ use App\Services\Demo\DemoRegistry;
 use App\Support\EcosystemHandoff;
 use App\Support\MembershipWebhook;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -79,6 +80,7 @@ class EntitlementOutbox
     {
         $sent = 0;
         $unreachable = 0;
+        $notReady = [];
 
         $due = DB::table('entitlement_outbox')->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
             ->orderBy('id')->limit($limit)->get();
@@ -88,12 +90,7 @@ class EntitlementOutbox
                 continue;
             }
 
-            // Claim the row before sending, as the points outbox does: overlapping flushes must not both send it, and a
-            // process that dies mid-send gives the row back after five minutes (at least once).
-            $claimed = DB::table('entitlement_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
-                ->update(['next_attempt_at' => now()->addMinutes(5)]);
-
-            if ($claimed === 0) {
+            if (! $this->claim($row)) {
                 continue;
             }
 
@@ -101,19 +98,17 @@ class EntitlementOutbox
             $url = EcosystemHandoff::apiUrlFor((string) $row->platform_key, '/api/ecosystem/entitlement');
 
             if ($secret === '' || $url === null) {
+                if (! isset($notReady[$row->platform_key])) {
+                    $notReady[$row->platform_key] = true;
+                    Log::warning('Entitlement events for a platform are waiting: it has no service secret or no trusted address here.', ['platform' => $row->platform_key]);
+                }
                 $this->retryLater($row, 'no service secret or trusted address for this platform', 3600);
 
                 continue;
             }
 
-            $body = (string) $row->payload;
-            $timestamp = time();
-
             try {
-                $response = Http::withHeaders([
-                    MembershipWebhook::HEADER_TIMESTAMP => (string) $timestamp,
-                    MembershipWebhook::HEADER_SIGNATURE => MembershipWebhook::sign($secret, $timestamp, $body),
-                ])->acceptJson()->timeout(4)->withBody($body, 'application/json')->post($url);
+                $response = $this->send($row, $secret, $url);
             } catch (ConnectionException $e) {
                 $this->retryLater($row, 'unreachable');
                 if (++$unreachable >= 3) {
@@ -123,24 +118,8 @@ class EntitlementOutbox
                 continue;
             }
 
-            if ($response->successful()) {
-                DB::table('entitlement_outbox')->where('id', $row->id)->update(['sent_at' => now(), 'last_error' => null, 'updated_at' => now()]);
+            if ($this->settle($row, $response)) {
                 $sent++;
-            } elseif ($response->status() === 404) {
-                // The platform has no receiver yet. Three tries, then it is written down as delivered-not-implemented.
-                if ($row->attempts + 1 >= self::NOT_IMPLEMENTED_AFTER) {
-                    DB::table('entitlement_outbox')->where('id', $row->id)->update(['attempts' => $row->attempts + 1, 'sent_at' => now(), 'last_error' => self::NOT_IMPLEMENTED, 'updated_at' => now()]);
-                } else {
-                    $this->retryLater($row, 'HTTP 404');
-                }
-            } elseif ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
-                $this->retryLater($row, 'HTTP '.$response->status());
-            } elseif (in_array($response->status(), [401, 403], true)) {
-                Log::error('A platform refused our entitlement signature: the shared secret is wrong or missing on one side.', ['platform' => $row->platform_key, 'status' => $response->status()]);
-                $this->retryLater($row, 'HTTP '.$response->status().' (check the shared secret)', 3600);
-            } else {
-                DB::table('entitlement_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
-                Log::warning('An entitlement event was refused by its platform and parked.', ['platform' => $row->platform_key, 'status' => $response->status()]);
             }
         }
 
@@ -155,6 +134,61 @@ class EntitlementOutbox
     {
         return DB::table('entitlement_outbox')->where('id', $id)->whereNull('sent_at')
             ->update(['failed_at' => null, 'attempts' => 0, 'next_attempt_at' => now(), 'updated_at' => now()]) === 1;
+    }
+
+    /**
+     * Claims the row before sending, as the points outbox does: overlapping flushes must not both send it, and a process
+     * that dies mid-send gives the row back after five minutes (at least once).
+     */
+    private function claim(object $row): bool
+    {
+        return DB::table('entitlement_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
+            ->update(['next_attempt_at' => now()->addMinutes(5)]) > 0;
+    }
+
+    /** Posts the stored event, byte for byte, signed with the platform's own secret. */
+    private function send(object $row, string $secret, string $url): Response
+    {
+        $body = (string) $row->payload;
+        $timestamp = time();
+
+        return Http::withHeaders([
+            MembershipWebhook::HEADER_TIMESTAMP => (string) $timestamp,
+            MembershipWebhook::HEADER_SIGNATURE => MembershipWebhook::sign($secret, $timestamp, $body),
+        ])->acceptJson()->timeout(4)->withBody($body, 'application/json')->post($url);
+    }
+
+    /**
+     * Records the platform's answer: delivered (true); a missing receiver tried three times, then written down as not
+     * implemented; tried again later on a server error, a conflict or a rate limit; tried again in an hour, loudly, when
+     * the signature is refused; parked for good on any other refusal.
+     */
+    private function settle(object $row, Response $response): bool
+    {
+        if ($response->successful()) {
+            DB::table('entitlement_outbox')->where('id', $row->id)->update(['sent_at' => now(), 'last_error' => null, 'updated_at' => now()]);
+
+            return true;
+        }
+
+        if ($response->status() === 404) {
+            // The platform has no receiver yet. Three tries, then it is written down as delivered-not-implemented.
+            if ($row->attempts + 1 >= self::NOT_IMPLEMENTED_AFTER) {
+                DB::table('entitlement_outbox')->where('id', $row->id)->update(['attempts' => $row->attempts + 1, 'sent_at' => now(), 'last_error' => self::NOT_IMPLEMENTED, 'updated_at' => now()]);
+            } else {
+                $this->retryLater($row, 'HTTP 404');
+            }
+        } elseif ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
+            $this->retryLater($row, 'HTTP '.$response->status());
+        } elseif (in_array($response->status(), [401, 403], true)) {
+            Log::error('A platform refused our entitlement signature: the shared secret is wrong or missing on one side.', ['platform' => $row->platform_key, 'status' => $response->status()]);
+            $this->retryLater($row, 'HTTP '.$response->status().' (check the shared secret)', 3600);
+        } else {
+            DB::table('entitlement_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
+            Log::warning('An entitlement event was refused by its platform and parked.', ['platform' => $row->platform_key, 'status' => $response->status()]);
+        }
+
+        return false;
     }
 
     /** True while an earlier event about the same company and platform has neither been delivered nor been parked. */

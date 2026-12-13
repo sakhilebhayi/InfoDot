@@ -18,6 +18,10 @@ use Laravel\Jetstream\Contracts\CreatesTeams;
 use Laravel\Jetstream\Events\AddingTeam;
 use Laravel\Jetstream\Jetstream;
 
+/**
+ * Creates a business with its listing visibility and profile in one piece, makes it the person's current company and
+ * records the onboarding steps.
+ */
 class CreateTeam implements CreatesTeams
 {
     /** The business this action just created, for redirectTo(). */

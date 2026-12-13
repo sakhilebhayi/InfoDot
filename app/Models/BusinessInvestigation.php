@@ -49,7 +49,7 @@ class BusinessInvestigation extends Model
         self::CLEARED => 'Cleared after review',
         self::CONFIRMED_IMPERSONATION => 'Confirmed impersonation',
         self::CONFIRMED_MISCONDUCT => 'Confirmed misleading or fraudulent conduct',
-        self::CORRECTED => 'Resolved — the business corrected it',
+        self::CORRECTED => 'Resolved: the business corrected it',
     ];
 
     /** Outcomes that keep the business out of discovery until an appeal says otherwise. */

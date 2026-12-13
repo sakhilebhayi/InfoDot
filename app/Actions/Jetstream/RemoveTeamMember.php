@@ -9,6 +9,10 @@ use Illuminate\Validation\ValidationException;
 use Laravel\Jetstream\Contracts\RemovesTeamMembers;
 use Laravel\Jetstream\Events\TeamMemberRemoved;
 
+/**
+ * Takes a person out of a company, or lets them leave it. The owner cannot leave, and only someone who may change
+ * that person's role can remove them.
+ */
 class RemoveTeamMember implements RemovesTeamMembers
 {
     /**

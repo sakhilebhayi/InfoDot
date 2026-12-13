@@ -140,7 +140,7 @@ final class GettingStarted
     /** @return array{key: string, title: string, note: string, done: bool, url: string, action: string} */
     private static function inviteStep(?Team $business): array
     {
-        $step = ['key' => 'invite', 'title' => 'Invite your team'];
+        $step = ['key' => 'invite', 'title' => 'Invite your colleagues'];
 
         if ($business === null) {
             return $step + ['note' => self::NEEDS_COMPANY, 'done' => false, 'url' => route('onboarding.business'), 'action' => 'Create your company'];

@@ -94,7 +94,7 @@ class SsoPlatform extends Command
 
         $this->info("Registered {$platform->name} ({$platform->slug}).");
         $this->newLine();
-        $this->line('Add this to the PLATFORM host\'s .env (the secret is shown ONCE — it is not stored in plain text anywhere else):');
+        $this->line('Add this to the PLATFORM host\'s .env (the secret is shown ONCE and is not stored in plain text anywhere else):');
         $this->newLine();
         $this->line('DOTSSO_ENABLED=true');
         $this->line('DOTSSO_ISSUER='.rtrim(config('app.url'), '/'));

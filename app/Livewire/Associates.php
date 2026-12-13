@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Livewire\Component;
 
+/**
+ * The follow button on a person's profile: follows them, or stops following them if already following, and says so.
+ */
 class Associates extends Component
 {
     public mixed $user;

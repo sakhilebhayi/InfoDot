@@ -287,7 +287,7 @@ class BusinessAppointmentsController extends Controller
         $this->mine($team, $booking);
         $data = $request->validate(['internal_notes' => ['nullable', 'string', 'max:2000']]);
 
-        return $this->run($team, $booking, 'Note saved. Only your team can see it.', fn ($b, $u) => $this->actions->note($b, $u, $data['internal_notes'] ?? null));
+        return $this->run($team, $booking, 'Note saved. Only your colleagues can see it.', fn ($b, $u) => $this->actions->note($b, $u, $data['internal_notes'] ?? null));
     }
 
     public function declineReschedule(Request $request, Team $team, Booking $booking): RedirectResponse

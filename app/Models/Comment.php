@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
 
+/**
+ * A comment on another item (a question, an answer or a solution), with its author and its replies; searchable by its text.
+ */
 class Comment extends Model
 {
     use HasAttachments;

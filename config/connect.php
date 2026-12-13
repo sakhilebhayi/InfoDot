@@ -189,12 +189,14 @@ return [
         'finance' => ['expense_claim', 'invoice', 'bill'],
         // Dot.docs: a blank document, or one of its built-in templates named as Dot.docs names them (the template links use
         // the same names).
-        'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal'],
+        'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal',
+            'one-page-business-plan', 'standard-operating-procedure', 'company-policy-pack', 'job-description', 'customer-service-procedure', 'business-continuity-plan', 'company-profile', 'sales-proposal', 'business-letter', 'customer-terms-and-conditions'],
         // Dot.Sheet: a workbook made from the step, or one of its business blueprints named by key (the template links use
         // the same names). The household budget is left out (it is for a person) and so is the task tracker (Dot.Tasks does that).
         'sheet' => ['workbook', 'cash-flow', 'expense-tracker', 'sales-tracker', 'invoice-register', 'financial-summary', 'project-budget',
             'leave-tracker', 'attendance-register', 'incident-register', 'maintenance-schedule', 'stock-register',
-            'production-log', 'equipment-hours'],
+            'production-log', 'equipment-hours',
+            'customer-register', 'supplier-register', 'procurement-tracker', 'performance-dashboard', 'risk-register', 'fixed-asset-register', 'start-up-costs', 'monthly-budget', 'employee-register'],
         // Dot.Forms: an empty form, or one of its built-in templates named by slug (the template links use the same names).
         'forms' => ['form', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
             'job-application', 'employee-onboarding', 'leave-application', 'exit-interview', 'training-evaluation', 'expense-claim',
@@ -220,6 +222,16 @@ return [
         'board-memorandum' => ['record' => 'a board memorandum', 'noun' => 'document', 'who' => 'the person who writes it', 'needs_person' => false],
         'safety-incident-report' => ['record' => 'a safety incident report', 'noun' => 'report', 'who' => 'the person who writes it', 'needs_person' => false],
         'project-proposal' => ['record' => 'a project proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
+        'one-page-business-plan' => ['record' => 'a one-page business plan', 'noun' => 'plan', 'who' => 'the person who writes it', 'needs_person' => false],
+        'standard-operating-procedure' => ['record' => 'a standard operating procedure', 'noun' => 'procedure', 'who' => 'the person who writes it', 'needs_person' => false],
+        'company-policy-pack' => ['record' => 'a company policy pack', 'noun' => 'policy pack', 'who' => 'the person who writes it', 'needs_person' => false],
+        'job-description' => ['record' => 'a job description', 'noun' => 'job description', 'who' => 'the person who writes it', 'needs_person' => false],
+        'customer-service-procedure' => ['record' => 'a customer service procedure', 'noun' => 'procedure', 'who' => 'the person who writes it', 'needs_person' => false],
+        'business-continuity-plan' => ['record' => 'a business continuity plan', 'noun' => 'plan', 'who' => 'the person who writes it', 'needs_person' => false],
+        'company-profile' => ['record' => 'a company profile', 'noun' => 'profile', 'who' => 'the person who writes it', 'needs_person' => false],
+        'sales-proposal' => ['record' => 'a sales proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
+        'business-letter' => ['record' => 'a business letter', 'noun' => 'letter', 'who' => 'the person who writes it', 'needs_person' => false],
+        'customer-terms-and-conditions' => ['record' => 'customer terms and conditions', 'noun' => 'terms', 'who' => 'the person who writes it', 'needs_person' => false],
         // Dot.Sheet workbooks, like documents, need not be given to anyone.
         'workbook' => ['record' => 'a workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
         'cash-flow' => ['record' => 'a cash flow workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
@@ -235,6 +247,15 @@ return [
         'stock-register' => ['record' => 'a stock register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
         'production-log' => ['record' => 'a production log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
         'equipment-hours' => ['record' => 'an equipment hours log', 'noun' => 'log', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'customer-register' => ['record' => 'a customer register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'supplier-register' => ['record' => 'a supplier register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'procurement-tracker' => ['record' => 'a procurement tracker', 'noun' => 'tracker', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'performance-dashboard' => ['record' => 'a monthly performance dashboard', 'noun' => 'dashboard', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'risk-register' => ['record' => 'a risk register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'fixed-asset-register' => ['record' => 'a fixed asset register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'start-up-costs' => ['record' => 'a start-up costs and first budget workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'monthly-budget' => ['record' => 'a monthly business budget', 'noun' => 'budget', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'employee-register' => ['record' => 'an employee register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
         // Dot.Forms forms, like documents and workbooks, need not be given to anyone.
         'form' => ['record' => 'a form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'customer-enquiry' => ['record' => 'a customer enquiry form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],

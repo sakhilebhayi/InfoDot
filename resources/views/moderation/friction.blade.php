@@ -5,6 +5,7 @@
         'slow_pages' => 'Slow page',
         'not_found' => 'Address does not exist',
         'server_errors' => 'Server error',
+        'expired_forms' => 'Form had expired when sent',
     ])
 
     @include('livewire.moderation._tabs', ['current' => 'friction'])

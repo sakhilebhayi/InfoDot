@@ -267,7 +267,7 @@ class VerificationService
             'decided_by' => $reviewer->id,
             'decided_at' => now(),
         ]);
-        $this->identity->protect($standing->fresh());
+        $this->protectWhileVerified($standing);
         $this->tellBusiness($standing);
     }
 
@@ -276,6 +276,7 @@ class VerificationService
         $this->assertReviewer($reviewer, $standing);
         $this->assertStanding($standing);
         $this->move($standing, [BusinessVerification::VERIFIED, BusinessVerification::UNDER_REVIEW], BusinessVerification::SUSPENDED, 'suspended', $reviewer, $note, ['message_to_applicant' => $message]);
+        $this->identity->unprotect($standing->team);
         $this->tellBusiness($standing);
     }
 
@@ -285,6 +286,7 @@ class VerificationService
         $this->assertStanding($standing);
         $to = $standing->expires_at?->isFuture() ? BusinessVerification::VERIFIED : BusinessVerification::EXPIRED;
         $this->move($standing, [BusinessVerification::SUSPENDED], $to, 'reinstated', $reviewer, $note, ['message_to_applicant' => null]);
+        $this->protectWhileVerified($standing);
         $this->tellBusiness($standing);
     }
 
@@ -398,6 +400,21 @@ class VerificationService
         });
     }
 
+    /**
+     * Owner decision 2026-12-12: an identity is protected only while its business is verified (a verified business being checked
+     * again keeps it, see identityChanged). An outcome of expired leaves it unprotected, as expiry and revocation already did.
+     */
+    private function protectWhileVerified(BusinessVerification $standing): void
+    {
+        $standing = $standing->fresh() ?? $standing;
+
+        if ($standing->status === BusinessVerification::VERIFIED) {
+            $this->identity->protect($standing);
+        } else {
+            $this->identity->unprotect($standing->team);
+        }
+    }
+
     /** @param list<string> $statuses */
     private function expect(BusinessVerification $v, array $statuses): void
     {
@@ -437,7 +454,7 @@ class VerificationService
         }
 
         if (count($checks) < (int) config('verification.minimum_checks')) {
-            throw ValidationException::withMessages(['checks' => 'Approval needs at least '.config('verification.minimum_checks').' confirmed checks — one signal on its own is not enough.']);
+            throw ValidationException::withMessages(['checks' => 'Approval needs at least '.config('verification.minimum_checks').' confirmed checks. One signal on its own is not enough.']);
         }
 
         return $checks;
@@ -448,7 +465,7 @@ class VerificationService
         $max = (int) config('verification.max_evidence_files');
 
         if ($have + $adding === 0) {
-            throw ValidationException::withMessages(['evidence' => 'Attach at least one document — for example the registration certificate.']);
+            throw ValidationException::withMessages(['evidence' => 'Attach at least one document, for example the registration certificate.']);
         }
 
         if ($have + $adding > $max) {

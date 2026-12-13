@@ -14,6 +14,14 @@ use Illuminate\Support\Str;
  */
 class AdminInfrastructureTest extends AdminCentreTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // The tests save a time and then format now() again for the expected text; a minute (or midnight) passing in between
+        // made them fail now and then. A frozen clock keeps both reads the same.
+        $this->freezeTime();
+    }
+
     private function page(): string
     {
         return (string) $this->actingAs($this->administrator())->get('/admin/platforms/infrastructure')->assertOk()->getContent();

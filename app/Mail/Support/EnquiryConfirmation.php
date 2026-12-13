@@ -29,7 +29,7 @@ class EnquiryConfirmation extends SupportMail
 
         return [
             'name' => MailText::safe($e->name, '', 80),
-            'team' => MailText::safe($e->teamLabel(), 'our team', 60),
+            'team' => MailText::safe($e->teamLabel(), 'InfoDot Support', 60),
             'department' => MailText::safe($e->departmentLabel(), '', 60),
             'platform' => MailText::safe((string) $e->platformLabel(), '', 60),
             'subject' => MailText::safe($e->title(), '', 150),

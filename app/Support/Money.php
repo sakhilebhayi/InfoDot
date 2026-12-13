@@ -14,8 +14,10 @@ final class Money
             return 'No price set';
         }
 
+        $currency = strtoupper(trim($currency));
         $whole = in_array($currency, self::NO_DECIMALS, true);
+        $amount = number_format($whole ? $minor : $minor / 100, $whole ? 0 : 2, '.', ' ');
 
-        return $currency.' '.number_format($whole ? $minor : $minor / 100, $whole ? 0 : 2, '.', ' ');
+        return $currency === '' ? $amount : $currency.' '.$amount;
     }
 }

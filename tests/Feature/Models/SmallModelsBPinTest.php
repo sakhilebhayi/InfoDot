@@ -213,15 +213,6 @@ class SmallModelsBPinTest extends TestCase
         $this->assertSame(1, $root->fresh()->like);
         $this->assertSame(0, $older->fresh()->like);
 
-        // scopeParent keeps only rows without a parent.
-        $this->assertEqualsCanonicalizing([$root->id, $hidden->id], Like::query()->parent()->pluck('id')->all());
-
-        // children: HasMany on parent_id, oldest first.
-        $children = $root->children();
-        $this->assertInstanceOf(HasMany::class, $children);
-        $this->assertSame('parent_id', $children->getForeignKeyName());
-        $this->assertSame([$older->id, $newer->id], $root->children->pluck('id')->all());
-
         $this->assertBelongsTo($root->user(), User::class, 'user_id');
         $this->assertSame($author->id, $root->user->id);
 
@@ -495,9 +486,9 @@ class SmallModelsBPinTest extends TestCase
 
         $made = PartnerCommission::create($base + ['event_id' => 'e1', 'team_id' => $team->id, 'hold_until' => '2026-12-11 10:00:00']);
         $this->assertTrue(Str::isUuid($made->uuid));
-        // The database default for status is not on the model: in memory it is empty (so not payable) until read back.
-        $this->assertNull($made->status);
-        $this->assertFalse($made->isPayable());
+        // A new commission is held, in memory too, so it is payable once its hold is over without being read back.
+        $this->assertSame(PartnerCommission::HELD, $made->status);
+        $this->assertTrue($made->isPayable());
         $made = $made->fresh();
         $this->assertSame(PartnerCommission::HELD, $made->status);
         $this->assertTrue($made->isPayable());

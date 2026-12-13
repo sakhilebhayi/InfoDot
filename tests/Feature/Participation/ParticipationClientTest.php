@@ -291,6 +291,18 @@ class ParticipationClientTest extends TestCase
         $this->assertSame([], $this->memoryRequests);
     }
 
+    public function test_the_switch_reads_one_and_true_as_on(): void
+    {
+        foreach ([1, '1', 'true', true] as $on) {
+            config(['participation.enabled' => $on]);
+            $this->assertTrue($this->client()->enabled(), var_export($on, true).' is on');
+        }
+        foreach ([0, '0', 'false', '', null, false] as $off) {
+            config(['participation.enabled' => $off]);
+            $this->assertFalse($this->client()->enabled(), var_export($off, true).' is off');
+        }
+    }
+
     public function test_after_one_unreachable_call_the_rest_fails_fast(): void
     {
         $user = User::factory()->create();

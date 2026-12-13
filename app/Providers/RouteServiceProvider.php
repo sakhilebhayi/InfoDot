@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
+/**
+ * Loads the route files (API, web, Jetstream, the platform admin centre and the OAuth sign-in routes) and sets the API rate limit.
+ */
 class RouteServiceProvider extends ServiceProvider
 {
     /**

@@ -49,7 +49,7 @@ class VerificationDeskController extends Controller
             'note' => ['nullable', 'string', 'max:2000'],
             'checks' => ['nullable', 'array'],
             'checks.*' => [Rule::in(array_keys(BusinessVerification::CHECKS))],
-        ], ['message.required' => 'Write what the business needs to know — it is shown to them.']);
+        ], ['message.required' => 'Write what the business needs to know. It is shown to them.']);
 
         $user = $request->user();
         $message = (string) ($data['message'] ?? '');

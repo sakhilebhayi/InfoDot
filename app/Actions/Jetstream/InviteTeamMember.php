@@ -22,6 +22,10 @@ use Laravel\Jetstream\Mail\TeamInvitation;
 use Laravel\Jetstream\Rules\Role;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
+/**
+ * Invites someone to a company by email, within the seats the company has, and emails the invitation; also sends one
+ * again. An invitation whose email could not be sent does not keep a seat.
+ */
 class InviteTeamMember implements InvitesTeamMembers
 {
     /**
@@ -56,8 +60,6 @@ class InviteTeamMember implements InvitesTeamMembers
             'role' => $role,
         ]), null, $user, 'invited', $email);
 
-        app(OnboardingEvents::class)->record($user, 'team_invited', $team);
-
         // Mail goes out inside the request. A refused send must not leave an invitation nobody received holding a seat.
         try {
             Mail::to($email)->send(new TeamInvitation($invitation));
@@ -76,7 +78,9 @@ class InviteTeamMember implements InvitesTeamMembers
             ])->errorBag('addTeamMember');
         }
 
-        // Only once the invitation really went out: a refused send deletes it, and nobody should be told about an invitation that is gone.
+        // Only once the invitation really went out: a refused send deletes it, and nobody should be told about an invitation that is gone,
+        // nor should the onboarding step "invited someone" be ticked.
+        app(OnboardingEvents::class)->record($user, 'team_invited', $team);
         $this->tellInvitee($user, $invitation, $email);
     }
 
@@ -173,8 +177,9 @@ class InviteTeamMember implements InvitesTeamMembers
     protected function ensureUserIsNotAlreadyOnTeam($team, string $email)
     {
         return function ($validator) use ($team, $email) {
+            // Addresses are compared without regard to capitals, as the in-app invitation lookup below does.
             $validator->errors()->addIf(
-                $team->hasUserWithEmail($email),
+                $team->allUsers()->contains(fn ($user) => mb_strtolower((string) $user->email) === mb_strtolower($email)),
                 'email',
                 __('This person is already in the company.')
             );
