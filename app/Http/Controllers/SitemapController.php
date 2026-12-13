@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Answer;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
@@ -50,15 +51,20 @@ class SitemapController extends Controller
                     $lines[] = '  <url><loc>'.e(route('business.show', $team)).'</loc>'.($modified ? '<lastmod>'.date('Y-m-d', $modified).'</lastmod>' : '').'<changefreq>weekly</changefreq></url>';
                 });
 
-            // Questions and solutions shared with everyone have a preview a visitor or crawler can open (reading in full needs an account).
-            // The rule is written out here, not left to the visibility scopes, which also let a signed-in person see their own:
-            // this list is cached and served to everybody.
+            // Questions and solutions shared with everyone have a page a visitor or crawler can open (a question in full, a solution in
+            // full when it is the official library's, otherwise a preview). The rule is written out here, not left to the visibility
+            // scopes, which also let a signed-in person see their own: this list is cached and served to everybody. A question's date
+            // is its newest published answer's when that is later: a new answer is a change worth crawling again.
             foreach ([[Solutions::class, fn ($id) => route('solutions.view', ['id' => $id])], [Questions::class, fn ($id) => route('questions.view', ['qid' => $id])]] as [$model, $address]) {
-                $model::withoutGlobalScopes()->where('visibility', $model::VISIBILITY_PUBLIC)->whereNull('hidden_at')->whereNull('withdrawn_at')
-                    ->whereNotIn('id', app(DemoRegistry::class)->ids($model))->select(['id', 'updated_at'])
-                    ->orderBy('id')->limit(5000)->get()
+                $query = $model::withoutGlobalScopes()->where('visibility', $model::VISIBILITY_PUBLIC)->whereNull('hidden_at')->whereNull('withdrawn_at')
+                    ->whereNotIn('id', app(DemoRegistry::class)->ids($model))->select(['id', 'updated_at']);
+                if ($model === Questions::class) {
+                    $query->withMax(['answers as last_answer_at' => fn ($answers) => $answers->where('status', Answer::PUBLISHED)], 'updated_at');
+                }
+                $query->orderBy('id')->limit(5000)->get()
                     ->each(function ($item) use (&$lines, $address) {
-                        $lines[] = '  <url><loc>'.e($address($item->id)).'</loc>'.($item->updated_at ? '<lastmod>'.$item->updated_at->format('Y-m-d').'</lastmod>' : '').'<changefreq>monthly</changefreq></url>';
+                        $modified = max($item->updated_at?->getTimestamp() ?? 0, isset($item->last_answer_at) ? (int) strtotime((string) $item->last_answer_at) : 0);
+                        $lines[] = '  <url><loc>'.e($address($item->id)).'</loc>'.($modified ? '<lastmod>'.date('Y-m-d', $modified).'</lastmod>' : '').'<changefreq>monthly</changefreq></url>';
                     });
             }
 

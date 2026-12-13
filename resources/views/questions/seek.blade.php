@@ -55,9 +55,9 @@
 
         <div class="ix-field">
             @if ($stuckStep)
-                <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) $publishDefault" hint="On for a question from a process step, so other businesses can see it and answer. Turn it off to keep it to your company. Do not publish anything confidential." />
+                <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) $publishDefault" hint="On for a question from a process step, so other businesses can see it and answer. A published question and its answers can be read by anyone, including through search engines such as Google. Turn it off to keep it to your company. Do not publish anything confidential." />
             @else
-                <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) old('publish')" hint="Off by default: only your company can see this. Turn it on to let every signed-in person, and signed-out visitors through search, read it. Do not publish anything confidential." />
+                <x-form.checkbox name="publish" label="Publish to the public community" :checked="(bool) old('publish')" hint="Off by default: only your company can see this. Turn it on and anyone can read the question and its answers, including through search engines such as Google. Do not publish anything confidential." />
             @endif
         </div>
 
