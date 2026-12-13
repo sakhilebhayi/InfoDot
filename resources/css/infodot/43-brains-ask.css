@@ -1,0 +1,91 @@
+/* Dot.Brains: "Ask about your business". One question box, then each answer as a ledger: the heading in the margin column beside
+   its content under one rule, like the reading pages. Claims carry a plate saying what kind of statement they are; nothing is
+   decorated, the labels carry the trust. */
+
+.ix-ask { max-width: 1120px; }
+
+.ix-ask__form { display: grid; gap: 8px; padding: 20px; background: var(--ix-panel); border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: 0 0 var(--ix-radius) var(--ix-radius); }
+.ix-ask__box { min-height: 96px; resize: vertical; font-size: var(--dot-text-body-lg-size); }
+.ix-ask__formfoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ix-ask__formfoot .ix-hint { margin: 0; }
+.ix-ask kbd { display: inline-block; padding: 0 5px; border: 1px solid var(--ix-rule-strong); border-bottom-width: 2px; border-radius: var(--ix-radius-sm); font: inherit; font-size: var(--dot-text-caption-size); font-weight: 700; color: var(--ix-text-2); background: var(--ix-bg); }
+.ix-ask__error { margin: 0; color: var(--ix-danger); font-weight: 500; }
+
+.ix-ask__starters { margin-top: 32px; }
+.ix-ask__starters ul,
+.ix-ask__next { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-ask__starter { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 10px 4px; text-align: left; color: var(--ix-text); background: none; border: 0; border-bottom: 1px solid var(--ix-rule); cursor: pointer; transition: background var(--ix-dur-fast) var(--ix-ease-out); }
+.ix-ask__starter .material-symbols-rounded { color: var(--ix-text-3); transition: transform var(--ix-dur-base) var(--ix-ease-out); }
+.ix-ask__starter:hover:not(:disabled) { background: var(--ix-hover); }
+.ix-ask__starter:hover:not(:disabled) .material-symbols-rounded { transform: translateX(3px); }
+.ix-ask__starter:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: -2px; }
+.ix-ask__starter:disabled { color: var(--ix-text-3); cursor: default; }
+
+.ix-ask__thread { scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-ask__turn { margin-top: 40px; padding-top: 20px; border-top: 3px solid var(--area); }
+.ix-ask__q { margin: 0 0 20px; max-width: 68ch; font-size: var(--dot-text-h2-size); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+
+.ix-ask__working { display: grid; gap: 10px; color: var(--ix-text-2); }
+.ix-ask__rule { display: block; height: 3px; background: var(--ix-sunken); position: relative; overflow: hidden; }
+.ix-ask__rule::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 30%; background: var(--area); animation: ix-ask-run 1.6s var(--ix-ease-in-out) infinite; }
+@keyframes ix-ask-run { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .ix-ask__rule::after { animation: none; width: 100%; opacity: 0.4; } }
+
+.ix-ask__ledger > h3 { margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); font-size: var(--dot-text-body-lg-size); font-weight: 600; line-height: 1.3; color: var(--ix-text); text-wrap: balance; }
+.ix-ask__ledger > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.ix-ask__ledger p { max-width: 68ch; }
+.ix-ask__summary { margin: 0; font-size: var(--dot-text-body-lg-size); line-height: 1.6; }
+.ix-ask__ledger .ix-alert { margin: 0 0 12px; }
+
+@media (min-width: 1024px) {
+    .ix-ask__ledger > h3:first-child { padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); }
+    .ix-ask__ledger { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; }
+    .ix-ask__ledger > h3 { grid-column: 1; margin: 0; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); }
+    .ix-ask__ledger > :not(h3) { grid-column: 2; margin: 0; padding-top: 14px; padding-bottom: 22px; border-top: 1px solid var(--ix-rule-strong); }
+}
+
+.ix-ask__claims { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ix-ask__claims > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: baseline; }
+.ix-ask__claim { max-width: 68ch; }
+.ix-ask__refs { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.ix-ask__refs .ix-ref { color: var(--ix-text-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ix-rule-strong); }
+.ix-ask__refs .ix-ref:hover { color: var(--ix-text); text-decoration-color: currentColor; }
+.ix-ask__claims > li.is-unsupported .ix-ask__claim { color: var(--ix-text-2); }
+
+/* The kind of statement, as a plate: what the reader may do with it. */
+.ix-ask__kind { justify-self: start; padding: 2px 7px; font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid currentColor; border-radius: var(--ix-radius-sm); }
+.ix-ask__kind[data-kind='fact'] { color: var(--ix-ok); background: var(--ix-ok-wash); }
+.ix-ask__kind[data-kind='calculation'] { color: var(--ix-text); background: var(--ix-signal-wash); }
+.ix-ask__kind[data-kind='estimate'] { color: var(--ix-warn); background: var(--ix-warn-wash); }
+.ix-ask__kind[data-kind='assumption'] { color: var(--ix-text-2); border-style: dashed; }
+
+.ix-ask__recs { display: grid; gap: 18px; }
+.ix-ask__recs h4 { margin: 0 0 4px; font-size: var(--dot-text-h3-size); font-weight: 700; }
+.ix-ask__recs p { margin: 0 0 6px; }
+.ix-ask__recs ol, .ix-ask__items, .ix-ask__plain { margin: 6px 0; padding-left: 20px; }
+.ix-ask__recs li, .ix-ask__items li, .ix-ask__plain li { margin: 2px 0; max-width: 68ch; }
+
+.ix-ask__actions { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ix-ask__actions > li { padding: 14px 16px; background: var(--ix-panel); border: 1px solid var(--ix-rule); border-top: 2px solid var(--area); border-radius: 0 0 var(--ix-radius) var(--ix-radius); }
+.ix-ask__acthead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ix-ask__actions p { margin: 6px 0; }
+.ix-ask__actions .ix-actions { margin-top: 10px; }
+
+.ix-ask__sources { display: grid; gap: 8px; margin: 0; }
+.ix-ask__sources > div { scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-ask__sources > div:target { background: var(--ix-signal-wash); outline: 6px solid var(--ix-signal-wash); }
+.ix-ask__sources dt { font-weight: 600; }
+.ix-ask__sources dd { margin: 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
+
+@media (max-width: 640px) {
+    .ix-ask__form { padding: 14px; }
+    .ix-ask__claims > li { grid-template-columns: 1fr; }
+    .ix-ask__refs { grid-column: 1; }
+}
+
+.ix-ask__items, .ix-ask__plain { list-style: disc; }
+.ix-ask__recs ol { list-style: decimal; }
+.ix-ask__items li::marker, .ix-ask__plain li::marker, .ix-ask__recs li::marker { color: var(--ix-text-3); }
+@media (hover: none) { .ix-ask__keys { display: none; } }
+
+.ix-ask__open { display: inline-flex; align-items: center; gap: 4px; }

@@ -73,7 +73,7 @@ class LicenceBatches
         }
 
         if (! app(CommercialMode::class)->isLive()) {
-            throw new LicenceRefused('Paid licences are not on sale yet. Nothing has been charged, and the free places stay as they are.');
+            throw new LicenceRefused('Paid licences are not on sale yet. Nothing has been charged, and the included places stay as they are.');
         }
 
         $quote = $this->pricing->quote($team, $quantity, $interval);   // refuses with no price, or above the online limit

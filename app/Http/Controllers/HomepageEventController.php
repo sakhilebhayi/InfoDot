@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 class HomepageEventController extends Controller
 {
     /** The parts of the story, in page order. Reaching each one is an event of its own. */
-    public const SECTIONS = ['how', 'day', 'try', 'who', 'steps', 'trust', 'close'];
+    public const SECTIONS = ['day', 'how', 'who', 'try', 'steps', 'trust', 'close'];
 
     private const BOTS = '/bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|python|headless|lighthouse/i';
 

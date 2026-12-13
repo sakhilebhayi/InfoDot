@@ -1,33 +1,26 @@
-<x-public-layout title="About" reveal band="ABOUT" crumb="About" description="Most businesses are figuring it out as they go. InfoDot brings business knowledge, connected tools and other businesses together. Everything is free for now, and paid plans are on the way.">
+<x-public-layout title="About" reveal band="ABOUT" crumb="About" description="InfoDot helps business owners start, run and grow their businesses: answers from other owners, 112 ready-to-use business processes, and the Dot platforms to do the work.">
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>Who we are</span>
         <h1 class="ix-h1 pg-title" data-pg-in>About InfoDot</h1>
-        <p class="ix-lede" data-pg-in>Most businesses are figuring it out as they go. InfoDot brings business knowledge, connected tools and other businesses together in one account, so nobody has to build a business alone. It is free to join.</p>
+        <p class="ix-lede" data-pg-in>InfoDot helps business owners start, run and grow their businesses. Business is hard enough. Getting the support you need shouldn't be.</p>
 
         <figure class="pg-strip" data-pg-photo>
             <img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/landing/market.jpg') }}" alt="Colourful shirts and dresses hanging at a market stall in Cape Town" width="1400" height="1050" loading="eager" decoding="async">
         </figure>
 
-        <h2>Why it exists</h2>
-        <p class="pg-promise"><strong>Business is hard enough. Getting the support you need shouldn't be.</strong> We can't make running a business easy. We can make the help easier to reach.</p>
-        <p>A growing business has a sales system, an accounting package, a stock sheet, a job board and a few WhatsApp groups. Each holds a slice of the truth, and what the business has learned lives in people's heads. The people who have to decide are never quite sure the figure is current, or that anyone has solved the same problem before. InfoDot is where a business, and the businesses around it, write down what they know so the next person does not start from nothing.</p>
-        <p>None of this is a lack of ambition. It is a lack of access: to knowledge, to the right tools and to the people who could help. InfoDot exists to close that gap, and to put what you learn and what you do within reach of the same account.</p>
+        <h2>Answers from people who have dealt with it</h2>
+        <p class="pg-promise"><strong>Every business owner has questions the books don't answer:</strong> how to register, how to hire your first employee, how to get paid on time.</p>
+        <p>On InfoDot you ask those questions and get answers from other business owners who have dealt with the same thing. Our <a href="{{ route('solution_search_results') }}">library</a> holds practical solutions, each checked against its source.</p>
 
-        <h2>What you can do here</h2>
-        <ul>
-            <li><strong>Knowledge.</strong> Stop figuring it out alone. Ask questions, learn from other businesses and follow researched solutions with their sources named.</li>
-            <li><strong>Tools.</strong> Stop juggling disconnected apps. Open the Dot tools that help you run your business, such as finance, people, projects, documents and files, with one account.</li>
-            <li><strong>Connections.</strong> Stop missing what you can't see. Give your business a page, find other businesses in the directory, message them and ask for appointments.</li>
-            <li><strong>Progress.</strong> Turn what you learn into what you do. Keep what your business learns, improve it over time, and add people and tools as you grow.</li>
-        </ul>
-        <p><a href="{{ route('welcome') }}#how-it-works">See what a week with InfoDot can look like</a>.</p>
+        <h2>Ready-to-use business processes</h2>
+        <p>When you know what to do, InfoDot helps you do it. Choose from 112 ready-to-use <a href="{{ route('process-library') }}">business process templates</a>, grouped by where your business is: starting, managing or growing. Adopt one and it becomes your own process, with clear steps and a place to name who is responsible for each.</p>
 
-        <h2>Who it is for</h2>
-        <p>People with a business idea and no plan, people starting their first business, small businesses, growing businesses and established organisations. You do not need a company, a plan or any experience to join.</p>
-        <p>What members have in common is that they would rather not work it all out alone. They share what they learn, keep their tools connected and reach out to other businesses, so the business keeps moving even when one person is away.</p>
+        <h2>The work happens where it belongs</h2>
+        <p>Those steps connect to the <a href="{{ route('business-tools') }}">Dot platforms</a>. A step can become a task for your team in Dot.Tasks, an onboarding checklist in Dot.HR, or an invoice, expense claim or supplier bill in Dot.Finance. A completed form in Dot.Forms can start a process for you. You move between the platforms without signing in again, and every finished step is recorded against your process.</p>
+        <p>Which platforms your business can open depends on your business and how access is arranged. To ask what yours can open, <a href="{{ route('contact') }}">use the contact form</a>.</p>
 
-        <h2>Where things stand</h2>
-        <p>Today you can ask a question, answer one, write a solution as steps, have a moderator verify it, and find it again by topic or reference. A business can have a page in the directory, receive messages in its inbox, and take appointment bookings or requests. One account opens the Dot platforms your business can use, grouped by what you want to get done. Which ones you can open depends on your business and how access is arranged; to ask what yours can open, <a href="{{ route('contact') }}">use the contact form</a>. We describe what is there now, not what is planned.</p>
+        <h2>Customers can find you</h2>
+        <p>Your business can also have a profile in the InfoDot <a href="{{ route('businesses.index') }}">Business Network</a>, so customers can find you and book you online.</p>
 
         <h2>How it is run</h2>
         <ul>
@@ -66,11 +59,10 @@
         <h2>Get in touch</h2>
         <p>Questions, ideas or concerns: use the <a href="{{ route('contact') }}">contact form</a>. For anything about your personal information, write to <a href="mailto:privacy@infodot.co.za">privacy@infodot.co.za</a>. If something on InfoDot is wrong, see <a href="{{ route('complains') }}">how to complain</a>.</p>
 
-
         @guest
-            <h2>Start here</h2>
-            <p>Joining is free, and you can look around before you decide.</p>
-            <p><a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Join InfoDot</a> <a class="ix-btn" href="{{ route('business-tools') }}">See the business tools</a></p>
+            <h2>There's a place for your business here</h2>
+            <p>Bring your questions, set up your first process, and run your business with clearer steps.</p>
+            <p><a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Join InfoDot</a> <a class="ix-btn" href="{{ route('process-library') }}">See the process templates</a></p>
         @endguest
     </article>
 </x-public-layout>
