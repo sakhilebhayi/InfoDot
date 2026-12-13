@@ -76,3 +76,10 @@ Kept, with the reason:
 - Relations that are correct but have no caller yet (for example `SolutionRecommendation::recommender()`, `Like::likable()`, `UserAchievement::isActive()`). Re-checking the Phase 4 list also showed several are in use after all: `Referral::referred` (`Referrals`, `ReferralsAdvance`) and `JourneyAnswer::answerer` (`JourneySetup`). Relations named `user`, `team`, `answer` or `solution` cannot be proved unused by a search, so they stay.
 
 Test first: `UnusedCodeRemovedTest`, committed alone, failed on the unchanged code. Pins for the removed methods were dropped from `SmallModelsAPinTest` and `SmallModelsBPinTest`.
+
+## The two flaky tests (owner request, 2026-12-12)
+
+- **`SeminarVideoTest`, "never prints a token":** it failed if the room page contained the three letters `eyJ` anywhere, and random strings on the page (the CSRF token, nonces) can. It now looks for the shape of a JWT (three base64url parts, the first two starting `eyJ`), and the same test proves that pattern matches a real token the room issues, so a real leak is still caught.
+- **`AdminInfrastructureTest`:** the tests saved a time, then formatted `now()` again for the expected text, so a minute passing in between (or midnight, for the date) failed them. The clock is now frozen for the whole class.
+
+Both files passed 10 runs in a row. Only test files changed.
