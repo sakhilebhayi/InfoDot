@@ -3,7 +3,7 @@
                     @if ($open->official_email_confirmed_at)
                         <p><span class="ix-chip ix-chip--done">Confirmed</span> The business controls <b>{{ $open->official_email }}</b> (confirmed {{ $open->official_email_confirmed_at->format('j M Y') }}).</p>
                     @else
-                        <p class="ix-hint">Optional, and one of the checks a reviewer can count. We send a code to an address at the business’s own website domain{{ $open->websiteHost() ? ' ('.$open->websiteHost().')' : '' }}. Gmail, Outlook and other free mailboxes cannot show that.</p>
+                        <p class="ix-hint">Optional, and one of the checks a reviewer can count. We send a code to an address at the business’s own website domain{{ $open->websiteHost() ? ' ('.$open->websiteHost().')' : '' }}. Gmail, Outlook and other public mailboxes cannot show that.</p>
                         <form method="post" action="{{ route('business.verification.code', $team) }}" class="ix-vcode">
                             @csrf
                             <div class="ix-field">
