@@ -5,7 +5,7 @@ topics: Money and cash flow | Legal and compliance
 tags: SARS, tax, VAT, provisional tax, turnover tax, PAYE, UIF, SDL, eFiling, penalties
 duration: 1
 duration_type: weeks
-evidence: Read directly from SARS's own pages and its Tax Guide for Small Businesses 2025/26 on 31 October 2026, with the 2026 VAT-threshold change reported exactly as SARS states it (applied administratively from 1 April 2026, promulgation pending) — thresholds here are date-sensitive.
+evidence: Read directly from SARS's own pages and its Tax Guide for Small Businesses 2025/26 on 31 October 2026, with the 2026 VAT-threshold change reported exactly as SARS states it (applied administratively from 1 April 2026, promulgation pending), thresholds here are date-sensitive. The list of taxes turnover tax replaces was rechecked on SARS's turnover tax page on 13 December 2026.
 ---
 Tax compliance for a small South African business is a handful of registrations, a calendar of deadlines, and one genuinely valuable choice: which tax regime fits your size. Getting it right is mostly administrative; getting it wrong compounds monthly, because SARS's administrative penalties recur every month until you fix the gap. This entry maps the registrations, the 2026 thresholds (which changed — most online guides are outdated), the regimes, the deadlines, and the penalty mechanics. Thresholds and dates below were read from SARS pages on 31 October 2026 and can change; the SARS website is the only safe reference.
 
@@ -19,7 +19,7 @@ Anyone starting or running a sole proprietorship, company or close corporation i
 A company registers with CIPC first; SARS then generates its income-tax reference number automatically, and you activate it on eFiling (secure.sarsefiling.co.za). A sole proprietor or partner registers directly with SARS within 21 business days of becoming liable. Keep your registered details current — address changes must reach SARS within 21 business days.
 
 ## Step 2 — Choose your regime deliberately
-- **Turnover tax (micro businesses)**: elective, for annual turnover up to R2.3 million (raised from R1m, effective 1 April 2026), not available to personal-service providers or labour brokers. It replaces income tax, provisional tax, CGT and dividends tax with a tax on turnover at startlingly low rates: 0% on the first R600,000 of turnover, 1% of the amount above R600,000 up to R950,000, then R3,500 + 2% up to R1.4m, then R12,500 + 3% above that — a maximum of R39,500 of tax at R2.3m of turnover. Register through the SARS Online Query System; pay twice a year (end August and end February) with a final TT03 return.
+- **Turnover tax (micro businesses)**: elective, for annual turnover up to R2.3 million (raised from R1m, effective 1 April 2026), not available to personal-service providers or labour brokers. It replaces income tax, provisional tax, CGT, dividends tax and VAT (though a micro business may choose to stay registered for VAT) with a tax on turnover at startlingly low rates: 0% on the first R600,000 of turnover, 1% of the amount above R600,000 up to R950,000, then R3,500 + 2% up to R1.4m, then R12,500 + 3% above that, a maximum of R39,500 of tax at R2.3m of turnover. Register through the SARS Online Query System; pay twice a year (end August and end February) with a final TT03 return.
 - **Small business corporation (SBC) rates**: a company qualifying under section 12E (all shareholders natural persons, gross income ≤ R20m, no more than 20% of receipts from investment income and personal services, not a personal service provider) pays graduated rates instead of flat 27% — for years ending 1 April 2026–31 March 2027: 0% up to R99,000 of taxable income, 7% to R365,000, 21% to R550,000, 27% above.
 - **Standard company tax**: 27%, plus the full provisional-tax cycle.
 A business that qualifies for turnover tax or SBC rates and doesn't use them is donating money; a session with an accountant to confirm eligibility typically pays for itself immediately.
@@ -59,4 +59,4 @@ Small Businesses hub (company registration via CIPC; SOQS) — SARS — https://
 Tax Guide for Small Businesses 2025/2026 — SARS — https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-Gen09-Tax-Guide-for-Small-Businesses.pdf — 2025/26 edition.
 Administrative penalties FAQ — SARS — https://www.sars.gov.za/faq/why-have-i-been-charged-an-administrative-penalty/ — updated 6 November 2023.
 SMME Connect Issues 14 and 15 (thresholds, record keeping, phishing) — SARS — https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/smme-connect-issue-14-april-2026/ (24 April 2026) and /smme-connect-issue-15-august-2026/ (August 2026).
-Last reviewed: 2026-10-31.
+Last reviewed: 2026-12-13.
