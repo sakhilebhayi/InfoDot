@@ -48,7 +48,7 @@ class PlatformServicesPinTest extends PlatformTestCase
         $this->assertSame('A bundle holds at least two platforms.', $this->refusalOf(fn () => $admin->createBundle(['name' => 'Office'], ['hr', 'hr'], $actor, self::WHY)));
         foreach ([['hr', 'files'], ['hr', 'charts'], ['hr', 'nonsense']] as $keys) {
             $this->assertSame(
-                'A bundle holds platforms a company switches on here: not the free core, and not a platform with its own sign-in.',
+                'A bundle holds platforms a company switches on here: not the core platforms, and not a platform with its own sign-in.',
                 $this->refusalOf(fn () => $admin->createBundle(['name' => 'Office'], $keys, $actor, self::WHY)),
                 implode('+', $keys),
             );
