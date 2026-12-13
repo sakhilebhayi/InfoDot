@@ -182,7 +182,7 @@ class ParticipationOutboxPinTest extends TestCase
         $this->answerStatus(201);
         $id = $this->queueRow();
 
-        foreach ([['participation.enabled' => false], ['participation.enabled' => 1], ['participation.url' => ''], ['participation.secret' => null]] as $off) {
+        foreach ([['participation.enabled' => false], ['participation.enabled' => 'no'], ['participation.url' => ''], ['participation.secret' => null]] as $off) {
             config(array_merge(['participation.enabled' => true, 'participation.url' => 'https://memory.test', 'participation.secret' => self::SECRET], $off));
 
             $this->assertSame(0, $this->outbox()->flush());
@@ -347,6 +347,7 @@ class ParticipationOutboxPinTest extends TestCase
 
     public function test_other_2xx_or_a_body_that_is_not_json_is_retried_as_malformed(): void
     {
+        // Dot.Memory's events endpoint answers 200 or 201 with JSON and nothing else, so any other answer is not a recording.
         foreach ([[202, ['ok' => true]], [204, ''], [200, 'not json']] as [$status, $body]) {
             DB::table('participation_outbox')->delete();
             Log::spy();

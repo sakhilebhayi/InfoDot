@@ -20,7 +20,8 @@ class AccountClosed extends Mailable implements ShouldQueue
 
     public int $tries = 3;
 
-    public function __construct(public readonly string $name, public readonly string $at) {}
+    /** Kept private so Laravel does not hand the raw name to the view over the cleaned one. */
+    public function __construct(private readonly string $name, private readonly string $at) {}
 
     /** @return list<int> */
     public function backoff(): array

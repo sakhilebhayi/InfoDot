@@ -25,7 +25,7 @@ class ParticipationClient
 
     public function enabled(): bool
     {
-        return config('participation.enabled') === true && filled(config('participation.url')) && filled(config('participation.secret'));
+        return filter_var(config('participation.enabled'), FILTER_VALIDATE_BOOLEAN) && filled(config('participation.url')) && filled(config('participation.secret'));
     }
 
     /**

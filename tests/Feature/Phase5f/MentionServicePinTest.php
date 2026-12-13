@@ -235,7 +235,7 @@ class MentionServicePinTest extends TestCase
         $this->assertSame(1, Mention::count(), 'a repeated person on the same item is one mention');
     }
 
-    public function test_an_unknown_type_is_refused_after_the_items_before_it_were_kept(): void
+    public function test_an_unknown_type_is_refused_before_anyone_is_stored_or_told(): void
     {
         $me = $this->person();
         $other = $this->person('Other');
@@ -244,8 +244,8 @@ class MentionServicePinTest extends TestCase
         $refusal = $this->refusal(fn () => $this->mentions()->record($question, $me, [['type' => 'user', 'id' => $other->id], ['type' => 'group', 'id' => 1], ['id' => 2]]));
 
         $this->assertSame('A mention could not be read. Remove it and pick the person again.|mentions', $refusal);
-        $this->assertSame([$other->id], Mention::pluck('mentioned_user_id')->all());
-        $this->assertNotNull($this->noticeFor($other));
+        $this->assertSame(0, Mention::count());
+        $this->assertNull($this->noticeFor($other));
     }
 
     public function test_a_missing_type_is_refused_like_an_unknown_one(): void

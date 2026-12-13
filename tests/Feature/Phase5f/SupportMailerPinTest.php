@@ -351,4 +351,22 @@ class SupportMailerPinTest extends TestCase
 
         $this->assertFailureLogged(RuntimeException::class);
     }
+
+    public function test_an_enquiry_left_without_a_mailbox_goes_once_a_mailbox_is_set(): void
+    {
+        config(['support.general_to' => '']);
+        $enquiry = $this->enquiry(['department' => 'other', 'routed_to' => 'other']);
+        $this->mailer()->deliver($enquiry);
+        $this->assertSame('unrouted', $enquiry->fresh()->department_mail);
+
+        $this->artisan('support:retry-mail')->assertSuccessful();
+        Mail::assertNotSent(EnquiryReceived::class);
+
+        config(['support.general_to' => 'general@desk.example.org']);
+        $this->artisan('support:retry-mail')->assertSuccessful();
+
+        Mail::assertSent(EnquiryReceived::class, fn ($m) => $m->hasTo('general@desk.example.org'));
+        Mail::assertSent(EnquiryConfirmation::class, 1);
+        $this->assertSame('sent', $enquiry->fresh()->department_mail);
+    }
 }

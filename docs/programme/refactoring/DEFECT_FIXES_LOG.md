@@ -125,3 +125,26 @@ Removed: `laravel/cashier` and the three packages only it needed (`stripe/stripe
 Before #594, a suspension, a reinstatement to expired or a re-confirmation after expiry left a business's name protected. The migration `2026_12_17_100000_end_protection_for_businesses_no_longer_verified` ends that protection on the live site: every active protected identity whose verification is not verified (or verified and being checked again) is switched off. Each one gets a "Name protection ended" line in that business's verification history, with no actor, because no person acted. The verification itself is not changed. A reviewer reinstating or re-confirming the business protects it again.
 
 It runs inside the normal deploy, after the database backup the deploy takes first. Running it again finds nothing. `EndStaleProtectionMigrationTest` was written first and failed before the migration existed. How many businesses it touches is not known here: the live database is not read from this side.
+
+## Batch 5: the rest of the quiet failures (owner request, 2026-12-12)
+
+| Defect | Found in | Fix |
+|---|---|---|
+| The account-closed email showed the name without its clean-up, because Laravel hands public properties to the view over the cleaned value | 5e | The name and date are private, so the view gets only the cleaned name |
+| A platform sign-in was recorded for a person id with no account | 5e | It is not recorded |
+| A mention of an unknown kind was refused only after the mentions before it were stored and told, and the refused call still counted against the hourly limit | 5f | Every mention is read first; a bad one refuses the lot before anything is stored, told or counted |
+| The participation switch had to be exactly `true`, so `1` left it off | 5h | Read as a yes or no, so `1` and "true" are on |
+
+**Tests edited, not just added:** `AccountMailsPinTest` (one, now expects the cleaned name), `RecordPlatformSessionPinTest` (one replaced by two: no record for a missing account; a switched-off platform still recorded, and why), `MentionServicePinTest` (one, now expects nothing stored or told), `ParticipationOutboxPinTest` (one: the switch now reads `1` as on). Added: one in `ParticipationClientTest`, one in `SupportMailerPinTest`.
+
+**Checked and not a defect:**
+- "An enquiry with no mailbox is never retried once a mailbox is set" (5f). The retry command already picks it up. The new `SupportMailerPinTest` test passed on the unchanged code and stays as a guard.
+- "The participation outbox treats 202 and 204 as malformed" (5h). Dot.Memory's events endpoint answers 200 or 201 with JSON and nothing else (read in Memory's `ParticipationController`), so any other answer is rightly not taken as a recording. A first version of this batch counted them as recorded; that was taken out, because a 204 would have skipped the check against a proxy's page.
+- "A 403 with an unknown reason is logged as a secret problem" (5h). On the participation routes Memory sends 401 for a signature it refuses and 403 only for missing consent (read in Memory's `VerifyParticipationSignature` and `ParticipationController`), so no other 403 reaches this code today.
+- "Process reminders refuse a 409 or 425 for good, though the entitlement outbox retries them" (5f). Dot.Notify sends neither answer (none in its `app/Http` on main), and the entitlement outbox talks to other platforms, so the two need not match.
+- "A sign-in is recorded for a switched-off platform" (5e). That is right: the token was issued, and signing out everywhere (`BackchannelLogoutService`) must reach the platform if it is switched on again. A first version of this batch stopped recording it; that was taken out. The pin now says why.
+
+**Left, with reasons:**
+- A step due today gets no reminder (5f). Dot.Notify's "due soon" email says "due tomorrow", so sending it on the day would be wrong. This needs a "due today" wording in Dot.Notify first. The step still gets the overdue reminder the day after.
+- Three busy answers from Dot.Memory stop the run (5h). This is intended: when Memory is under load the run backs off and tries again later. Nothing is lost.
+- When both support emails fail, only one reason is kept (5f). The desk shows that the enquiry needs sending again either way, and each failure is logged on its own.
