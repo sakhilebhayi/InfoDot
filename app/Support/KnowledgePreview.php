@@ -20,8 +20,23 @@ use Illuminate\Support\Str;
  */
 final class KnowledgePreview
 {
-    /** How much of the text a preview shows: the same as a search result. */
+    /** The most of the text a preview shows: the same as a search result. */
     public const EXCERPT = 150;
+
+    /** A piece shorter than this says nothing, so text too short to give one gets no excerpt: the title stands alone. */
+    public const SHORTEST = 20;
+
+    /**
+     * The words a preview shows: never more than half of the text, so there is always something left to sign in for,
+     * and never more than a search result shows.
+     */
+    public static function excerpt(string $text): string
+    {
+        $text = trim((string) preg_replace('/\s+/', ' ', $text));
+        $share = min(self::EXCERPT, intdiv(mb_strlen($text), 2));
+
+        return $share < self::SHORTEST ? '' : Str::limit($text, $share);
+    }
 
     /**
      * What to answer before the page itself is built, or null when the signed-in reader goes on to the full page.
@@ -48,8 +63,6 @@ final class KnowledgePreview
     private static function describe(Questions|Solutions $item): array
     {
         $isSolution = $item instanceof Solutions;
-        $text = trim((string) preg_replace('/\s+/', ' ', (string) ($isSolution ? $item->solution_description : $item->description)));
-
         if ($isSolution) {
             $steps = Steps::where('solution_id', $item->id)->count();
             $holds = $steps > 0 ? 'This solution has '.$steps.' '.Str::plural('step', $steps).'.' : null;
@@ -62,12 +75,12 @@ final class KnowledgePreview
             'item' => $item,
             'kind' => $isSolution ? 'solution' : 'question',
             'title' => $isSolution ? $item->solution_title : $item->question,
-            'excerpt' => Str::limit($text, self::EXCERPT),
+            'excerpt' => self::excerpt((string) ($isSolution ? $item->solution_description : $item->description)),
             'holds' => $holds,
             'solved' => ! $isSolution && (int) $item->status === 1,
             'verified' => $isSolution && $item->isVerified(),
             'url' => $isSolution ? route('solutions.view', ['id' => $item->id]) : route('questions.view', ['qid' => $item->id]),
-            // A demonstration item (R-49) is shown to people, never offered to a search engine or passed on.
+            // A demonstration item (R-49) can be found like any other; it is passed on only between people signed in to InfoDot.
             'demo' => app(DemoRegistry::class)->has($item),
         ];
     }

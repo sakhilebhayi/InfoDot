@@ -7,18 +7,14 @@
     @endphp
 
     @push('meta')
-        @if ($demo)
-            <meta name="robots" content="noindex">
-        @else
-            <meta name="description" content="{{ $excerpt !== '' ? $excerpt : $title }}">
-            <link rel="canonical" href="{{ $url }}">
-            <meta property="og:site_name" content="InfoDot">
-            <meta property="og:type" content="article">
-            <meta property="og:title" content="{{ $title }}">
-            <meta property="og:description" content="{{ $excerpt !== '' ? $excerpt : $title }}">
-            <meta property="og:url" content="{{ $url }}">
-            <meta name="twitter:card" content="summary">
-        @endif
+        <meta name="description" content="{{ $excerpt !== '' ? $excerpt : $title }}">
+        <link rel="canonical" href="{{ $url }}">
+        <meta property="og:site_name" content="InfoDot">
+        <meta property="og:type" content="article">
+        <meta property="og:title" content="{{ $title }}">
+        <meta property="og:description" content="{{ $excerpt !== '' ? $excerpt : $title }}">
+        <meta property="og:url" content="{{ $url }}">
+        <meta name="twitter:card" content="summary">
     @endpush
 
     <article class="ix-preview">
@@ -52,6 +48,7 @@
             </p>
         </section>
 
+        {{-- A demonstration item is passed on only between people signed in to InfoDot, so its preview offers nothing to send. --}}
         @unless ($demo)
             <section class="ix-preview__share" aria-labelledby="share-h">
                 <h2 id="share-h">Pass it on</h2>
