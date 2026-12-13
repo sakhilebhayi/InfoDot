@@ -52,7 +52,7 @@ class IdentityDeskController extends Controller
         $data = $request->validate([
             'note' => ['required', 'string', 'min:10', 'max:2000'],
             'kind' => [$action === 'relate' ? 'required' : 'nullable', Rule::in(array_keys(BusinessRelationship::KINDS))],
-        ], ['note.required' => 'Write down why — the next reviewer reads it.']);
+        ], ['note.required' => 'Write down why. The next reviewer reads it.']);
 
         $this->identity->resolve($request->user(), $conflict, $action, $data['note'], $data['kind'] ?? null);
 

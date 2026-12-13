@@ -167,7 +167,7 @@ class PlanPurchasesTest extends AdminCentreTestCase
         $this->deliver($this->paymentEvent($team, 'paid', ['plan' => 'team']), $this->financeKey())->assertOk();
 
         $this->actingAs($team->owner)->post(route('platforms.stop', ['platform' => 'hr']), ['company' => $team->uuid])
-            ->assertSessionHas('status', fn ($s) => str_contains($s, 'Nothing has been charged') || str_contains($s, 'could not start this just now'));
+            ->assertSessionHas('status', fn ($s) => str_contains($s, 'Nothing has been changed'));
         $this->assertSame(PlatformEntitlement::ACTIVE, $this->entitlement($team)->status);
     }
 }

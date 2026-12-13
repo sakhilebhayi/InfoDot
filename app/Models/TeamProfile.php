@@ -66,9 +66,9 @@ class TeamProfile extends Model
     public const PRIVATE = 'private';
 
     public const VISIBILITY = [
-        self::PUBLIC => 'Anyone — listed in the directory, and the page opens without signing in',
-        self::MEMBERS => 'InfoDot users — listed for people signed in to InfoDot',
-        self::PRIVATE => 'Only this business — not listed; the page is for people in your company',
+        self::PUBLIC => 'Anyone: listed in the directory, and the page opens without signing in',
+        self::MEMBERS => 'InfoDot users: listed for people signed in to InfoDot',
+        self::PRIVATE => 'Only this business: not listed, and the page is for people in your company',
     ];
 
     public const BUSINESS_TYPES = [

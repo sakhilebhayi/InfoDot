@@ -454,7 +454,7 @@ class VerificationService
         }
 
         if (count($checks) < (int) config('verification.minimum_checks')) {
-            throw ValidationException::withMessages(['checks' => 'Approval needs at least '.config('verification.minimum_checks').' confirmed checks — one signal on its own is not enough.']);
+            throw ValidationException::withMessages(['checks' => 'Approval needs at least '.config('verification.minimum_checks').' confirmed checks. One signal on its own is not enough.']);
         }
 
         return $checks;
@@ -465,7 +465,7 @@ class VerificationService
         $max = (int) config('verification.max_evidence_files');
 
         if ($have + $adding === 0) {
-            throw ValidationException::withMessages(['evidence' => 'Attach at least one document — for example the registration certificate.']);
+            throw ValidationException::withMessages(['evidence' => 'Attach at least one document, for example the registration certificate.']);
         }
 
         if ($have + $adding > $max) {

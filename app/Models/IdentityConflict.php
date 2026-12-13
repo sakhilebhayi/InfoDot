@@ -41,7 +41,7 @@ class IdentityConflict extends Model
         'critical' => 'Investigate. Verification is withheld and the verified business is told.',
     ];
 
-    public const STATUSES = ['open' => 'Open', 'dismissed' => 'Dismissed — different businesses', 'related' => 'Related businesses', 'escalated' => 'Escalated for investigation'];
+    public const STATUSES = ['open' => 'Open', 'dismissed' => 'Dismissed: different businesses', 'related' => 'Related businesses', 'escalated' => 'Escalated for investigation'];
 
     protected $guarded = ['id'];
 

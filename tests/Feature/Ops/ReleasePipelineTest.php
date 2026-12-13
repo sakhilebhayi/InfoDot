@@ -80,4 +80,13 @@ class ReleasePipelineTest extends TestCase
         $this->assertStringContainsString('--warning=no-file-changed', $line);
         $this->assertMatchesRegularExpression('/\|\| \{ rc=\$\?; \[ "\$rc" -eq 1 \] \|\|/', $line, 'exit 1 (a file changed) is tolerated, anything else stops');
     }
+
+    public function test_ci_runs_the_javascript_unit_tests_after_installing_from_the_lockfile(): void
+    {
+        $ci = (string) file_get_contents(base_path('.github/workflows/ci.yml'));
+
+        $this->assertStringContainsString('run: node --test tests/Js/*.test.mjs', $ci);
+        $this->assertGreaterThan($this->at($ci, 'run: npm ci --no-audit'), $this->at($ci, 'run: node --test tests/Js/*.test.mjs'));
+        $this->assertNotEmpty(glob(base_path('tests/Js/*.test.mjs')), 'there are tests for the step to run');
+    }
 }

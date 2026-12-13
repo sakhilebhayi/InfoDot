@@ -122,7 +122,7 @@ class SolutionConfirmations extends Component
         ]);
 
         $this->showFeedback = false;
-        session()->flash('confirmation-status', 'Thanks — your experience is recorded with your confirmation.');
+        session()->flash('confirmation-status', 'Thanks. Your experience is recorded with your confirmation.');
     }
 
     public function render(): View

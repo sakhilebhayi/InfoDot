@@ -127,6 +127,7 @@ class RedemptionRefusedExceptionPinTest extends TestCase
 
     public function test_a_body_wait_of_zero_hides_the_header_and_says_try_again_later(): void
     {
+        // Not reachable today: Dot.Dopemine sends the same wait in the body and in Retry-After, so a body of 0 means a header of 0.
         $e = RedemptionRefusedException::fromCode('rate_limited', ['retry_after' => 0], 900);
 
         $this->assertSame(0, $e->retryAfter, 'Zero is a value, so the header is not consulted.');

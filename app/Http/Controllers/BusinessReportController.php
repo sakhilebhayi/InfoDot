@@ -35,7 +35,7 @@ class BusinessReportController extends Controller
             'detail' => ['required', 'string', 'min:20', 'max:2000'],
             'files' => ['nullable', 'array', 'max:'.BusinessTrustService::MAX_FILES],
             'files.*' => ['file'],
-        ], ['detail.min' => 'Tell the reviewers a little more — at least :min characters — so they know where to look.']);
+        ], ['detail.min' => 'Tell the reviewers a little more, at least :min characters, so they know where to look.']);
 
         $this->trust->report($request->user(), $team, $data, $request->file('files', []));
 

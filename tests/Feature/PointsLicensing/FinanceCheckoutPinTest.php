@@ -41,6 +41,12 @@ class FinanceCheckoutPinTest extends TestCase
 
     private const NOT_STARTED = 'The payment service could not start this just now. Nothing has been charged. Please try again in a few minutes.';
 
+    private const CHANGE_NOT_ANSWERED = 'The payment service did not answer in time. Please try again in a few minutes.';
+
+    private const CHANGE_NOT_REACHED = 'The payment service could not be reached. Please try again in a few minutes.';
+
+    private const CHANGE_NOT_READY = 'The payment service is not ready to make this change yet. Nothing has been changed. Please try again in a few minutes.';
+
     private const NO_ADDRESS = 'The payment service did not give a checkout address. Nothing has been charged. Please try again in a few minutes.';
 
     protected function setUp(): void
@@ -270,9 +276,32 @@ class FinanceCheckoutPinTest extends TestCase
         $batch = $this->batch($team);
 
         $message = $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, null));
-        $this->assertSame(self::NOT_REACHED, $message);
+        // A change may have reached Finance before it failed, so it does not claim nothing changed. Trying again is safe: Finance
+        // answers a repeated cancel as "replayed".
+        $this->assertSame(self::CHANGE_NOT_REACHED, $message);
         $this->assertStringNotContainsString('secret detail', $message);
         Log::shouldHaveReceived('warning')->with('licence.finance_failed', ['what' => 'change', 'batch' => $batch->uuid, 'reason' => 'RuntimeException'])->once();
+    }
+
+    public function test_a_change_that_times_out_asks_to_try_again_without_the_checkout_wording(): void
+    {
+        $team = $this->team();
+        $batch = $this->batch($team);
+
+        Http::fake(['https://finance.test/*' => Http::failedConnection()]);
+        $this->assertSame(self::CHANGE_NOT_ANSWERED, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
+        $this->assertSame(self::CHANGE_NOT_ANSWERED, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
+    }
+
+    public function test_a_change_that_meets_finance_s_409_is_told_to_try_again(): void
+    {
+        $team = $this->team();
+        $batch = $this->batch($team);
+
+        // Finance's cancel answers 409 when the subscription is not ready to change yet (try again), not a reference conflict.
+        Http::fake(['https://finance.test/*' => Http::response(['error' => 'subscription_not_ready'], 409)]);
+        $this->assertSame(self::CHANGE_NOT_READY, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
+        $this->assertSame(self::CHANGE_NOT_READY, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
     }
 
     public function test_a_409_is_a_reference_conflict_and_is_not_logged(): void
@@ -298,15 +327,16 @@ class FinanceCheckoutPinTest extends TestCase
         }
     }
 
-    public function test_the_change_and_plan_change_calls_reuse_the_charged_wording_and_name_their_own_operation_in_the_log(): void
+    public function test_the_change_and_plan_change_calls_say_nothing_was_changed_and_name_their_own_operation_in_the_log(): void
     {
         Log::spy();
         $this->answer([], 500);
         $team = $this->team();
         $batch = $this->batch($team);
+        $notChanged = 'The payment service could not make this change just now. Nothing has been changed. Please try again in a few minutes.';
 
-        $this->assertSame(self::NOT_STARTED, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
-        $this->assertSame(self::NOT_STARTED, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
+        $this->assertSame($notChanged, $this->refusal(fn () => $this->checkout()->requestChange($batch, $team, 1)));
+        $this->assertSame($notChanged, $this->refusal(fn () => $this->checkout()->cancelPlan($this->order(), $team, null)));
         Log::shouldHaveReceived('warning')->with('licence.finance_refused', ['what' => 'change', 'batch' => $batch->uuid, 'status' => 500])->once();
         Log::shouldHaveReceived('warning')->with('licence.finance_refused', ['what' => 'plan_change', 'batch' => '6a1f9a3c-1111-4222-8333-944455556666', 'status' => 500])->once();
     }

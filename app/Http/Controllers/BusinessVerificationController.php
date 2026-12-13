@@ -95,7 +95,7 @@ class BusinessVerificationController extends Controller
         ], [
             'registration_number.required_if' => 'A registered company needs its registration number.',
             'declaration.accepted' => 'Confirm you are authorised to act for this business.',
-            'evidence.required' => 'Attach at least one document — for example the registration certificate.',
+            'evidence.required' => 'Attach at least one document, for example the registration certificate.',
         ]);
 
         $this->verification->apply($request->user(), $team, collect($data)->except(['declaration', 'evidence'])->all(), $this->evidence($data['evidence']));

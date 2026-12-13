@@ -258,7 +258,7 @@ class BrainsKnowledge
 
         $steps = [];
         foreach ($version->stepsForLevel() as $i => $step) {
-            $steps[] = ($i + 1).'. '.$step['title'].(filled($step['instructions'] ?? null) ? ' — '.trim((string) $step['instructions']) : '').(filled($step['role'] ?? null) ? ' (by '.$step['role'].')' : '');
+            $steps[] = ($i + 1).'. '.$step['title'].(filled($step['instructions'] ?? null) ? ': '.trim((string) $step['instructions']) : '').(filled($step['role'] ?? null) ? ' (by '.$step['role'].')' : '');
         }
 
         if ($steps !== []) {
