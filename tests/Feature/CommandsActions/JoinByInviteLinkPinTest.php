@@ -153,8 +153,8 @@ class JoinByInviteLinkPinTest extends TestCase
         $this->assertSame([0, 0, 1], [$revoked->fresh()->uses, $expired->fresh()->uses, $usedUp->fresh()->uses]);
         $this->assertSame(0, LicenceAssignment::count());
         $this->assertSame(0, TeamLicenceEvent::count());
-        // The "adding" event goes out before the link is re-read, so a refused join still raises it; the "added" event does not.
-        Event::assertDispatchedTimes(AddingTeamMember::class, 3);
+        // Defect fix: "adding a member" is announced only once the link has been read again and accepted.
+        Event::assertNotDispatched(AddingTeamMember::class);
         Event::assertNotDispatched(TeamMemberAdded::class);
     }
 
@@ -179,6 +179,7 @@ class JoinByInviteLinkPinTest extends TestCase
 
     public function test_a_full_company_refuses_on_the_email_key_and_records_the_block(): void
     {
+        Event::fake([AddingTeamMember::class]);
         TeamLicence::where('team_id', $this->company->id)->update(['purchased_seats' => 0]);
         [$link] = $this->link();
         $person = User::factory()->create();
@@ -193,6 +194,7 @@ class JoinByInviteLinkPinTest extends TestCase
         $this->assertFalse($this->company->fresh()->hasUser($person));
         $blocked = TeamLicenceEvent::sole();
         $this->assertSame(['blocked', 'via invitation link', $person->id, ['capacity' => 1, 'people' => 1, 'reserved' => 0]], [$blocked->type, $blocked->subject, (int) $blocked->actor_id, $blocked->details]);
+        Event::assertNotDispatched(AddingTeamMember::class);
     }
 
     public function test_the_join_page_switches_the_person_into_the_company_with_a_banner(): void

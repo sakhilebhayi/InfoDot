@@ -279,7 +279,7 @@ class InviteTeamMemberPinTest extends TestCase
         $this->assertSame(['invited', 'invitation_cancelled'], TeamLicenceEvent::orderBy('id')->pluck('type')->all());
         $this->assertSame(['reason' => 'email_not_sent'], TeamLicenceEvent::where('type', 'invitation_cancelled')->sole()->details);
         $this->assertSame(0, UserNotice::where('user_id', $invitee->id)->count(), 'Nobody is told about an invitation that is gone.');
-        $this->assertTrue(OnboardingEvent::where('step', 'team_invited')->exists(), 'The onboarding step was recorded before the mail and is kept.');
+        $this->assertFalse(OnboardingEvent::where('step', 'team_invited')->exists(), 'Defect fix: nobody was invited, so the onboarding step is not recorded.');
         Log::shouldHaveReceived('error')->with('team.invitation_mail_failed', ['category' => 'mail', 'team_id' => $this->company->id, 'exception' => TransportException::class])->once();
     }
 

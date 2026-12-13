@@ -60,8 +60,6 @@ class InviteTeamMember implements InvitesTeamMembers
             'role' => $role,
         ]), null, $user, 'invited', $email);
 
-        app(OnboardingEvents::class)->record($user, 'team_invited', $team);
-
         // Mail goes out inside the request. A refused send must not leave an invitation nobody received holding a seat.
         try {
             Mail::to($email)->send(new TeamInvitation($invitation));
@@ -80,7 +78,9 @@ class InviteTeamMember implements InvitesTeamMembers
             ])->errorBag('addTeamMember');
         }
 
-        // Only once the invitation really went out: a refused send deletes it, and nobody should be told about an invitation that is gone.
+        // Only once the invitation really went out: a refused send deletes it, and nobody should be told about an invitation that is gone,
+        // nor should the onboarding step "invited someone" be ticked.
+        app(OnboardingEvents::class)->record($user, 'team_invited', $team);
         $this->tellInvitee($user, $invitation, $email);
     }
 

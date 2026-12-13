@@ -16,3 +16,18 @@ The defects found while reading (Phase 4 and Phase 5 close-out reports, section 
 **Left alone, related:** the invitation's "already invited" rule and the clean-up of expired invitations still compare addresses as the database does (exact capitals on PostgreSQL). Changing them widens the fix; reported for a later batch.
 
 **Checks:** full suite 5,551 passed; PHPStan clean, baseline 58 of 58; Pint clean on the changed files.
+
+## Batch 2
+
+| Defect | Found in | Fix |
+|---|---|---|
+| Ending a business link did not check its status: an ended link or a declined request was "ended" again, and who decided it and when were overwritten | 5b | An ended link and a declined request are refused with a message and kept as they were. A waiting request can still be withdrawn by ending it, as before |
+| Joining by link announced "adding a member" before the link was read again, so a dead link or a full company still raised it | 5d | Announced inside the seat lock, after the link is read again and accepted |
+| When an invitation email could not be sent, the invitation was removed but the onboarding step "invited someone" stayed | 5d | The step is recorded only once the email went out |
+| `licence:report` said it changes nothing but created a missing licence row | 5d | It reads inside a transaction that is always rolled back; the rows it prints are the same |
+
+**Tests edited, not just added:** `LicenceReportPinTest` (one, replaced), `JoinByInviteLinkPinTest` (two), `InviteTeamMemberPinTest` (one line), `BusinessRelationshipControllerPinTest` (two added; one of them, withdrawing a waiting request, passes on the unchanged code and guards behaviour kept on purpose).
+
+**New wording:** two refusals on the business links page: "That link has already ended." and "That request was declined, so there is no link to end."
+
+**Checks:** full suite 5,553 passed; PHPStan clean, baseline 58 of 58; Pint clean.

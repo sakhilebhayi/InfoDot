@@ -219,6 +219,29 @@ class BusinessRelationshipControllerPinTest extends TestCase
         $this->assertSame('ended', $second->fresh()->status);
     }
 
+    /** Defect fix: a link that already ended, or a request that was declined, cannot be ended again; who decided it and when are kept. */
+    public function test_ending_a_link_that_already_ended_or_was_declined_is_refused_and_changes_nothing(): void
+    {
+        foreach (['ended', 'rejected'] as $status) {
+            $link = $this->link($status);
+            $link->forceFill(['decided_by' => $this->parentOwner->id, 'decided_at' => now()->subDays(3)->startOfSecond()])->save();
+            $before = $link->fresh()->only(['status', 'decided_by', 'decided_at']);
+
+            $this->actingAs($this->childOwner)->delete('/business/'.$this->child->uuid.'/relationships/'.$link->id)
+                ->assertSessionHasErrors(['status' => $status === 'ended' ? 'That link has already ended.' : 'That request was declined, so there is no link to end.']);
+            $this->assertEquals($before, $link->fresh()->only(['status', 'decided_by', 'decided_at']), $status);
+        }
+    }
+
+    public function test_a_waiting_request_can_still_be_withdrawn_by_ending_it(): void
+    {
+        $link = $this->link('pending');
+
+        $this->actingAs($this->childOwner)->delete('/business/'.$this->child->uuid.'/relationships/'.$link->id)
+            ->assertSessionHas('status', 'The link was ended.');
+        $this->assertSame('ended', $link->fresh()->status);
+    }
+
     public function test_end_through_an_unrelated_business_is_not_found(): void
     {
         $link = $this->link('confirmed');
