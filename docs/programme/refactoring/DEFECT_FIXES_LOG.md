@@ -89,3 +89,9 @@ Both files passed 10 runs in a row. Only test files changed.
 `TrustHosts` was written but commented out in the HTTP kernel, so the app has never refused a request for its Host header. The danger it would guard against, a password-reset or invitation link built on an attacker's host, is already handled by `CanonicalUrl`: on the live site a request on any host other than the site's own (or its www form) gets every generated link fixed to `APP_URL`. `SecurityFixesTest` pins this. `TrustProxies` trusts no proxies, so a forwarded host header is ignored too.
 
 Switching `TrustHosts` on would add a way to break the site (every request refused if `APP_URL` on the host, or an address the host uses for checks, did not match) without closing anything still open. So the file and its commented-out line were removed. `UnusedCodeRemovedTest` was written first and failed before the removal. The register rows for `TrustHosts` and the two files #589 removed are now Complete.
+
+## Review-queue order decided (owner asked for a decision, 2026-12-12)
+
+In both review queues (process templates and business packs), publish, publish all and withdraw read the form before checking that the person is a reviewer. Someone who is not a reviewer and sent a bad form got the form's errors, which showed the queue exists; with a good form they got "not found". Save and suggestion already checked the reviewer first.
+
+Decision: the reviewer is checked first in all five actions, so anyone who is not a reviewer gets "not found" whatever they send. Reviewers see no difference. Tests first: `PackReviewGapsTest` (its pin of the old order replaced) and `TemplateReviewUpdateTest` (new) failed on the unchanged code.

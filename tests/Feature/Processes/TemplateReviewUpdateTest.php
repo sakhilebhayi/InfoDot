@@ -153,4 +153,15 @@ class TemplateReviewUpdateTest extends TestCase
     {
         $this->actingAs(User::factory()->create())->post(route('process-templates.review.update', $this->template), ['steps' => []])->assertNotFound();
     }
+
+    /** Owner decision 2026-12-12: publish, publish all and withdraw answer a non-reviewer with "not found" before reading the form. */
+    public function test_publish_publish_all_and_withdraw_check_the_reviewer_before_the_form(): void
+    {
+        $plain = User::factory()->create();
+
+        $this->actingAs($plain)->post(route('process-templates.review.publish', $this->template), ['note' => str_repeat('a', 1001)])->assertNotFound();
+        $this->actingAs($plain)->post(route('process-templates.review.withdraw', $this->template), ['note' => 'ab'])->assertNotFound();
+        $this->actingAs($plain)->post(route('process-templates.review.publish-all'), [])->assertNotFound();
+        $this->assertSame(ProcessTemplate::IN_REVIEW, $this->template->fresh()->status);
+    }
 }
