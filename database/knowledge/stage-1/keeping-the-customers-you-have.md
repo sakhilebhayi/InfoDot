@@ -51,7 +51,7 @@ Two numbers monthly. Customer retention rate: customers at the end of the period
 ## Common mistakes and when to get help
 Quoting the retention statistics as guarantees (publish-worthy ranges are cited above — the flat "5x cheaper" line alone is not); pouring everything into acquisition while existing customers churn silently; ignoring complaints, which is churn's fastest lane; and loyalty rewards priced without checking the margin.
 
-Free advisers (SEDA, Business Partners, SCORE) can help diagnose where customers leak. Bring in a professional when the churn traces to product quality, pricing or finances rather than communication — a retention routine cannot fix a product problem. InfoDot shares experience; it does not replace an adviser.
+Business advisers (SEDFA, Business Partners, SCORE) can help diagnose where customers leak. Bring in a professional when the churn traces to product quality, pricing or finances rather than communication — a retention routine cannot fix a product problem. InfoDot shares experience; it does not replace an adviser.
 
 ## Sources and further reading
 The Value of Keeping the Right Customers — Amy Gallo, Harvard Business Review — https://hbr.org/2014/10/the-value-of-keeping-the-right-customers — 29 October 2014.
@@ -61,4 +61,4 @@ Five steps SMEs can take to retain customers (Lulalend) — Business Report — 
 Ecommerce Customer Retention Strategies — Shopify — https://www.shopify.com/enterprise/blog/ecommerce-customer-retention — updated 23 September 2026.
 Shattering the Myths of Customer Loyalty — Ipsos — https://www.ipsos.com/en-us/shattering-myths-customer-loyalty — undated.
 Customer Retention resources — SCORE — https://www.score.org/customer-retention/ — undated.
-Last reviewed: 2026-10-30.
+Last reviewed: 2026-12-13.
