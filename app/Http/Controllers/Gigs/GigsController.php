@@ -191,6 +191,8 @@ class GigsController extends Controller
 
     public function apply(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['pitch' => ['required', 'string', 'min:20', 'max:600']], ['pitch.min' => 'Tell the business in a sentence or two why you can do this, at least 20 characters.']);
 
         return $this->act($request, $gig, fn (User $u) => $this->board->apply($u, $gig, $data['pitch']), 'Your application was sent.');
@@ -239,6 +241,8 @@ class GigsController extends Controller
 
     public function deliver(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate([
             'note' => ['required', 'string', 'min:10', 'max:3000'],
             'link' => ['nullable', 'url:https', 'max:500'],
@@ -254,6 +258,8 @@ class GigsController extends Controller
 
     public function changes(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['note' => ['required', 'string', 'min:10', 'max:2000']]);
 
         return $this->act($request, $gig, fn (User $u) => $this->board->requestChanges($u, $gig, $data['note']), 'The earner was asked for changes.');
@@ -261,6 +267,8 @@ class GigsController extends Controller
 
     public function dispute(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['reason' => ['required', 'string', 'min:20', 'max:3000']]);
 
         return $this->act($request, $gig, fn (User $u) => $this->board->openDispute($u, $gig, $data['reason']), 'A moderator will review this gig. The payment stays held until then.');
@@ -268,6 +276,8 @@ class GigsController extends Controller
 
     public function disputeReply(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['reply' => ['required', 'string', 'min:10', 'max:3000']]);
 
         return $this->act($request, $gig, fn (User $u) => $this->board->replyToDispute($u, $gig, $data['reply']), 'Your side was added to the review.');
@@ -275,6 +285,8 @@ class GigsController extends Controller
 
     public function rate(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['score' => ['required', 'integer', 'between:1,5'], 'comment' => ['nullable', 'string', 'max:500']]);
 
         return $this->act($request, $gig, fn (User $u) => $this->board->rate($u, $gig, (int) $data['score'], $data['comment'] ?? null), 'Thank you for rating.');
@@ -282,6 +294,8 @@ class GigsController extends Controller
 
     public function report(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['about' => ['required', Rule::in(array_keys(GigReport::ABOUT))], 'reason' => ['required', 'string', 'min:10', 'max:2000']]);
 
         return $this->act($request, $gig, fn (User $u) => $this->board->report($u, $gig, $data['about'], $data['reason']), 'Thank you. A moderator will look at it.');
@@ -289,6 +303,8 @@ class GigsController extends Controller
 
     public function block(Request $request, Gig $gig): RedirectResponse
     {
+        $this->reachable($request, $gig);
+
         $data = $request->validate(['user' => ['nullable', 'integer']]);
 
         $done = $this->act($request, $gig, function (User $u) use ($gig, $data) {
@@ -313,9 +329,7 @@ class GigsController extends Controller
 
     private function act(Request $request, Gig $gig, \Closure $action, string $done): RedirectResponse
     {
-        $this->open();
-        $user = $this->user($request);
-        abort_unless($this->board->visibleTo($gig, $user) || $gig->applications()->where('user_id', $user->getKey())->exists(), 404);
+        $user = $this->reachable($request, $gig);
 
         try {
             $action($user);
@@ -324,6 +338,19 @@ class GigsController extends Controller
         }
 
         return redirect()->route('gigs.show', $gig)->with('status', $done);
+    }
+
+    /**
+     * The board is open and the person may act on this gig: they can see it, or they applied for it. Checked before any input is
+     * validated, so a closed board or a hidden gig answers "not found" whatever was sent.
+     */
+    private function reachable(Request $request, Gig $gig): User
+    {
+        $this->open();
+        $user = $this->user($request);
+        abort_unless($this->board->visibleTo($gig, $user) || $gig->applications()->where('user_id', $user->getKey())->exists(), 404);
+
+        return $user;
     }
 
     private function open(): void
