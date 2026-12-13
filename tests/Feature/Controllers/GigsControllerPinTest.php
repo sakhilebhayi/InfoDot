@@ -12,6 +12,13 @@ use App\Models\GigReport;
 use App\Models\PlatformFeature;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Gigs\GigBoard;
+use App\Services\Gigs\GigDisputes;
+use App\Services\Gigs\GigMoney;
+use App\Services\Gigs\GigNotifier;
+use App\Services\Gigs\GigPayments;
+use App\Services\Gigs\GigRefused;
+use App\Services\Gigs\GigRules;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -435,10 +442,10 @@ class GigsControllerPinTest extends TestCase
     {
         $gig = $this->postGig();
         // Nothing refuses an earner's block today; this keeps a future refusal from being swallowed by "Blocked".
-        $deps = array_map(fn (string $class) => app($class), [\App\Services\Gigs\GigPayments::class, \App\Services\Gigs\GigNotifier::class, \App\Services\Gigs\GigRules::class, \App\Services\Gigs\GigMoney::class, \App\Services\Gigs\GigDisputes::class]);
-        $board = \Mockery::mock(\App\Services\Gigs\GigBoard::class.'[blockBusiness]', $deps);
-        $board->shouldReceive('blockBusiness')->andThrow(new \App\Services\Gigs\GigRefused('This business cannot be blocked just now.'));
-        $this->app->instance(\App\Services\Gigs\GigBoard::class, $board);
+        $deps = array_map(fn (string $class) => app($class), [GigPayments::class, GigNotifier::class, GigRules::class, GigMoney::class, GigDisputes::class]);
+        $board = \Mockery::mock(GigBoard::class.'[blockBusiness]', $deps);
+        $board->shouldReceive('blockBusiness')->andThrow(new GigRefused('This business cannot be blocked just now.'));
+        $this->app->instance(GigBoard::class, $board);
 
         $this->actingAs($this->earner)->post(route('gigs.block', $gig), ['user' => $this->owner->id])
             ->assertRedirect(route('gigs.show', $gig))

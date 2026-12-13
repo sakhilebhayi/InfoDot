@@ -6,6 +6,7 @@ use App\Models\Associates;
 use App\Models\File;
 use App\Models\Like;
 use App\Models\Obj;
+use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
 
@@ -57,7 +58,7 @@ class UnusedCodeRemovedTest extends TestCase
         $composer = json_decode((string) file_get_contents(base_path('composer.json')), true);
 
         $this->assertArrayNotHasKey('laravel/cashier', $composer['require']);
-        $this->assertNotContains('Laravel\\Cashier\\Billable', class_uses(\App\Models\User::class));
+        $this->assertNotContains('Laravel\\Cashier\\Billable', class_uses(User::class));
         $this->assertStringNotContainsString('Cashier', (string) file_get_contents(app_path('Providers/AppServiceProvider.php')));
     }
 }

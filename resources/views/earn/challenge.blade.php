@@ -32,7 +32,7 @@
                 @endif
             @else
                 <h1 class="ix-yard__h">30 small tasks, one a day, towards your first paid work</h1>
-                <p class="ix-lede">You start by choosing one idea and work up to sending an invoice. It is free, you go at your own pace, and you can leave whenever you like.</p>
+                <p class="ix-lede">You start by choosing one idea and work up to sending an invoice. You go at your own pace, and you can leave whenever you like.</p>
             @endif
         </div>
         <div class="ix-yard__go">
@@ -64,7 +64,6 @@
         <dl class="ix-packfacts">
             <div><dt>Length</dt><dd><b>30</b> days</dd></div>
             <div><dt>Each day</dt><dd><b>1</b> small task</dd></div>
-            <div class="is-free"><dt>Cost</dt><dd>Free to join</dd></div>
             <div><dt>Missed a day?</dt><dd>It stays open</dd></div>
         </dl>
     @endif

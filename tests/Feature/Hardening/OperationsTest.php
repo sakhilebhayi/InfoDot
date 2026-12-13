@@ -13,6 +13,7 @@ use App\Services\Seminars\SeminarService;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -211,8 +212,8 @@ class OperationsTest extends TestCase
 
     public function test_ops_check_keeps_every_name_apart_from_its_count(): void
     {
-        \Illuminate\Support\Facades\Artisan::call('ops:check');
-        $lines = array_filter(explode("\n", trim(\Illuminate\Support\Facades\Artisan::output())));
+        Artisan::call('ops:check');
+        $lines = array_filter(explode("\n", trim(Artisan::output())));
 
         $this->assertNotEmpty($lines);
         foreach ($lines as $line) {
