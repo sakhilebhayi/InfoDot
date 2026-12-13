@@ -34,7 +34,7 @@ return [
     'selling-or-buying-a-business' => [[8, 'Write a 100-day handover plan', 'docs.new_document']],
     'keeping-the-business-running-through-a-power-cut-or-outage' => [[7, 'Write the one-page plan and store a copy off-site', 'docs.business_continuity_plan', 'docs.new_document']],
     'writing-a-privacy-notice-and-meeting-popia-basics' => [[7, 'Prepare a PAIA manual', 'docs.new_document']],
-    'setting-up-business-records-and-a-filing-system' => [[3, 'Set up folders and a naming rule', 'files.upload']],
+    'setting-up-business-records-and-a-filing-system' => [[3, 'Set up folders and a naming rule', 'files.business_records', 'files.upload']],
     'taking-on-a-new-customer' => [[4, 'Set the customer up in your records', 'sheet.customer_register'], [7, 'Keep a customer file and a credit register', 'files.upload']],
     'registering-for-income-tax-and-provisional-tax' => [
         [3, 'Put the provisional tax dates on a tax calendar', 'tasks.add_task'],

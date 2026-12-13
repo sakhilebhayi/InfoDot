@@ -78,12 +78,12 @@ class PlatformActionsTest extends PlatformTestCase
     public function test_every_template_link_opens_a_platforms_own_template_page_with_one_template_named(): void
     {
         // Each platform offers the named template first and makes nothing until the person presses its button (Docs gallery,
-        // Sheet create page, Forms templates page, Projects create page, Design template browser, Press New sheet); these are the six entry points that take a name.
-        $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:', 'design' => '/design/templates?template=', 'press' => '/dashboard?template='];
+        // Sheet create page, Forms templates page, Projects create page, Design template browser, Press New sheet, Files folder tree panel); these are the seven entry points that take a name.
+        $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:', 'design' => '/design/templates?template=', 'press' => '/dashboard?template=', 'files' => '/files?template='];
         $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
 
-        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, the 2 Forms Priority 1 forms, the Design poster and the Press announcement deck.
-        $this->assertCount(41, $links);
+        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, the 2 Forms Priority 1 forms, the Design poster, the Press announcement deck and the Files records folder tree.
+        $this->assertCount(42, $links);
         foreach ($links as $key => $action) {
             $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
             $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
@@ -245,6 +245,32 @@ class PlatformActionsTest extends PlatformTestCase
         $this->assertSame('hr.new_vacancy', $steps[4]['action']);
         // Dot.Design has no work receiver: the poster is a link, never a work order.
         $this->assertNull(config('connect.work_kinds.design'));
+    }
+
+    public function test_the_files_migration_moves_the_folders_step_from_upload_to_the_folder_tree_and_files_is_not_a_work_kind(): void
+    {
+        $template = ProcessTemplate::where('slug', 'setting-up-business-records-and-a-filing-system')->firstOrFail();
+        $steps = $template->steps;
+        $steps[3]['action'] = 'files.upload';
+        DB::table('process_templates')->where('id', $template->id)->update(['steps' => json_encode($steps)]);
+
+        $migration = require database_path('migrations/2026_12_24_100000_link_the_records_step_to_the_files_folder_tree.php');
+        $migration->up();
+        $migration->up();
+
+        $steps = $template->fresh()->steps;
+        $this->assertSame('Set up folders and a naming rule', $steps[3]['title']);
+        $this->assertSame('files.business_records', $steps[3]['action'], 'plain upload, the page the file gave the step, moves to the folder tree');
+
+        // A moderator's own choice on that step stays.
+        $chosen = [3 => ['title' => 'Set up folders and a naming rule', 'action' => 'docs.new_document']];
+        $this->assertSame('docs.new_document', PlatformActions::applyLibrary('setting-up-business-records-and-a-filing-system', $chosen)[3]['action']);
+
+        // Other steps that file documents keep plain upload.
+        $this->assertSame('files.upload', PlatformActions::applyLibrary('taking-on-a-new-customer', [7 => ['title' => 'Keep a customer file and a credit register', 'action' => null]])[7]['action']);
+
+        // The folder tree is a link, never a work order: Dot.Files makes nothing until the person presses its button.
+        $this->assertNull(config('connect.work_kinds.files'));
     }
 
     public function test_the_press_migration_links_the_appointment_announcement_to_the_deck_and_press_is_not_a_work_kind(): void
