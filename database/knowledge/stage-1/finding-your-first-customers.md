@@ -43,7 +43,7 @@ Over-deliver for the first customers — they are your proof. Then ask each sati
 Review which experiments produced actual paying customers — not likes, customers — and put your hours into those. Run small, cheap experiments before any spend on expensive channels.
 
 ## Tools and resources
-The SBA's free market-research framework (sba.gov, Business Guide); SCORE's free mentoring and first-customers resources (score.org); in South Africa, SEDA's free business-development support (seda.org.za, call centre 0860 103 703); the free WhatsApp Business app; and Paul Graham's essay "Do Things That Don't Scale" (paulgraham.com/ds.html) — twenty minutes of reading that reframes the whole stage.
+The SBA's free market-research framework (sba.gov, Business Guide); SCORE's free mentoring and first-customers resources (score.org); in South Africa, SEDFA's business support, which took over SEDA's work and includes coaching and market access programmes (sedfa.org.za, 086 010 3703); the free WhatsApp Business app; and Paul Graham's essay "Do Things That Don't Scale" (paulgraham.com/ds.html) — twenty minutes of reading that reframes the whole stage.
 
 ## What to expect and how to measure it
 No credible source gives universal first-customer benchmarks, so this entry promises none. Track four numbers weekly: conversations started, demonstrations given, customers won per channel, and referrals asked for versus received. Expect small absolute numbers — Graham's arithmetic is that growing 10% a week from a tiny base compounds to thousands within a year, so early smallness is normal, not failure.
@@ -51,7 +51,7 @@ No credible source gives universal first-customer benchmarks, so this entry prom
 ## Common mistakes and when to get help
 Targeting everyone, or two segments at once; waiting for inbound interest instead of recruiting; spending on radio, print or boosted posts before cheap experiments have found a working channel; over-promising to early customers — poor delivery to your first customers cancels the referral engine and spreads the opposite of word of mouth; and skipping research, which usually surfaces later as mispricing.
 
-Free help exists before you pay anyone: SEDA branches and Business Partners' resources in South Africa, SCORE mentors elsewhere. Pay a marketing agency only once you know, from your own experiments, which channel it should amplify.
+Get help before you pay anyone: SEDFA's business support and Business Partners' resources in South Africa, SCORE mentors elsewhere. Pay a marketing agency only once you know, from your own experiments, which channel it should amplify.
 
 ## Sources and further reading
 Market research and competitive analysis — U.S. Small Business Administration — https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis — fetched 30 October 2026.
@@ -61,4 +61,4 @@ Social media statistics South Africa (Global Digital Report 2024 data) — Meltw
 SA Social Media Landscape Report 2025 — IAB South Africa — https://iabsa.net/members-research/sa-social-media-landscape-report-2025-now-available/ — 3 July 2025.
 Attract Your First Customers — SCORE — https://www.score.org/attract-your-first-customers/ — undated.
 Starting your own business — South African Government — https://www.gov.za/issues/starting-your-own-business — undated.
-Last reviewed: 2026-10-30.
+Last reviewed: 2026-12-13.

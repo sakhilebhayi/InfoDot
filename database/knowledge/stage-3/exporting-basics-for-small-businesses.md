@@ -5,7 +5,7 @@ topics: Customers and sales | Legal and compliance
 tags: export, SARS customs, VAT zero-rating, EMIA, ECIC, exchange control, AfCFTA, ITAC export permit
 duration: 6
 duration_type: weeks
-evidence: Based on SARS customs registration pages, SARS Interpretation Notes 30 (Issue 3, 5 May 2014) and 31 (Issue 5, 17 July 2026), the SARB Currency and Exchanges Manual for Authorised Dealers (version dated 2026-10-08), the dtic EMIA page, ITAC export control page, ECIC trade credit insurance page and a SARS AfCFTA letter to traders (1 February 2024), all read on 2 December 2026. Current EMIA application steps, ECIC premiums and the current AfCFTA partner list could not be verified and must be confirmed with the agencies.
+evidence: Based on SARS customs registration pages, SARS Interpretation Notes 30 (Issue 3, 5 May 2014) and 31 (Issue 5, 17 July 2026), the SARB Currency and Exchanges Manual for Authorised Dealers (version dated 2026-10-08), the dtic EMIA page, ITAC export control page, ECIC trade credit insurance page and a SARS AfCFTA letter to traders (1 February 2024), all read on 2 December 2026, with the AfCFTA partner countries updated from the dtic AfCFTA page on 13 December 2026. Current EMIA application steps and ECIC premiums could not be verified and must be confirmed with the agencies.
 ---
 This entry walks a South African small business through the first steps of selling goods outside the country: getting registered with SARS Customs, handling the paperwork that supports a 0% VAT rate, bringing the money back in line with exchange control rules, and finding the government support that exists. It does not cover services exports or tax treaties in depth.
 
@@ -38,7 +38,7 @@ The dtic's EMIA scheme supports export marketing: its page lists support for exh
 The Export Credit Insurance Corporation (ECIC) offers trade credit insurance covering a foreign buyer's failure to pay, with credit terms of 7 to 180 days, business-to-business trade, an underlying contract, and at least 70% South African content (50% for trade within Africa). It requires audited financial statements and other forms. Premiums depend on the country and the buyer, so ask ECIC on +27 12 471 3800 or info@ecic.co.za for a quote.
 
 ## Step 7: Check the trade agreements for your market
-SARS's letter to traders of 1 February 2024 states that preferential trade under the AfCFTA began on 31 January 2024 with a first group of countries (Algeria, Cameroon, Egypt, Ghana, Kenya, Rwanda and Tunisia), that trading with SADC countries takes place under the SADC Trade Protocol, and that traders must register with SARS as exporters or producers first. The list of partners may have grown, so confirm with afcfta@sars.gov.za. Preferential claims need a certificate of origin with the six-digit HS code and the correct origin criterion code; get this wrong and origin verification follows.
+South Africa began preferential trade under the AfCFTA on 31 January 2024. The dtic's AfCFTA page lists the countries it can now trade with on AfCFTA preferences, including Algeria, Burundi, Cameroon, Egypt, Ghana, The Gambia, Kenya, Morocco, Rwanda, Tunisia and Uganda, and says that as of October 2024, 19 countries including SACU had gazetted their tariff schedules. More are expected, so check the dtic page and the AfCFTA e-Tariff Book (etariff.au-afcfta.org) for your product and destination before you quote. Trade with SADC countries, including SACU, still takes place under the SACU Agreement and the SADC Trade Protocol, not the AfCFTA. SARS's letter to traders of 1 February 2024 says traders must register with SARS as exporters or producers first. Preferential claims need a certificate of origin with the six-digit HS code and the correct origin criterion code; get this wrong and origin verification follows.
 
 ## Common mistakes and when to get help
 Common mistakes: invoicing at 0% without the transport and customs documents; promising delivery before checking for an ITAC permit; letting foreign payment run past six months without telling your bank; assuming a trade agreement applies to your product without checking rules of origin; using a courier but not keeping their proof of export.
@@ -53,6 +53,8 @@ Currency and Exchanges Manual for Authorised Dealers: South African Reserve Bank
 Export Marketing and Investment Assistance (EMIA): the dtic: https://www.thedtic.gov.za/sectors-and-services-2/1-4-2-trade-and-export/export-marketing-and-investment-assistance-emia/ (undated).
 Export Control: ITAC: https://itac.org.za/export-control/ (undated).
 Trade Credit Insurance: ECIC: https://www.ecic.co.za/products/trade-credit-insurance/ (undated).
+African Continental Free Trade Area: the dtic: https://www.thedtic.gov.za/sectors-and-services-2/1-4-2-trade-and-export/afcfta-2/ (read 13 December 2026).
+AfCFTA e-Tariff Book: AfCFTA Secretariat: https://etariff.au-afcfta.org (read 13 December 2026).
 Implementation of the AfCFTA Agreement (letter to traders): SARS: https://www.sars.gov.za/wp-content/uploads/Docs/CandE/Letter-to-Trader-Implementation-of-AfCFTA-Agreement-1-Feb-2024.pdf (1 February 2024).
 Small Businesses, Traders and Travellers: SARS: https://www.sars.gov.za/businesses-and-employers/small-businesses-traders-and-travellers/ (read 2 December 2026).
-Last reviewed: 2026-12-02.
+Last reviewed: 2026-12-13.

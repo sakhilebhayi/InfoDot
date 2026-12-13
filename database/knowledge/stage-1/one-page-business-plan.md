@@ -43,13 +43,13 @@ One to two hours, fixed date, even for a one-person business: compare the plan's
 The traditional format — executive summary, company description, market analysis, organisation, product line, marketing and sales, funding request, financial projections — exists for lenders and formal investors (the SBA documents it fully, with examples). Write it from your living one-pager when asked, not before.
 
 ## Tools and resources
-The SBA's "Write your business plan" page — both formats, with free example plans (sba.gov); Strategyzer's official Business Model Canvas PDF, free (strategyzer.com/library/the-business-model-canvas); Bplans' free lean-planning articles (articles.bplans.com); SCORE's free templates and mentors (score.org). In South Africa, SEDA provides free business-development support including help with business plans, through branches in all nine provinces (0860 103 703, info@seda.org.za — per gov.za; confirm the offer at your branch).
+The SBA's "Write your business plan" page — both formats, with free example plans (sba.gov); Strategyzer's official Business Model Canvas PDF, free (strategyzer.com/library/the-business-model-canvas); Bplans' free lean-planning articles (articles.bplans.com); SCORE's free templates and mentors (score.org). In South Africa, SEDFA, the Small Enterprise Development and Finance Agency that took over SEDA's work, offers business support such as one-on-one coaching with experienced business advisers and entrepreneurship training (sedfa.org.za, 086 010 3703; ask what it offers for your stage).
 
 ## What to expect and how to measure it
 First draft in about an hour; monthly review in one to two. The research supports improved odds — 16% from planning at all, more when timed with customer contact — not guaranteed success, and the gains came from planning at the right time, not from longer documents. Track two things: assumptions tested per month, and the gap between planned and actual revenue and costs shrinking over time.
 
 ## Common mistakes and when to get help
-Writing the plan before talking to a single customer; polishing for months (returns fade past about three); treating the page as a finished artefact instead of a dated, versioned claim; and sending a one-pager to a bank that asked for the traditional format. Use an accountant for the financial projections when funding is on the table; SEDA and SCORE advice is free. InfoDot shares experience; it does not replace an adviser.
+Writing the plan before talking to a single customer; polishing for months (returns fade past about three); treating the page as a finished artefact instead of a dated, versioned claim; and sending a one-pager to a bank that asked for the traditional format. Use an accountant for the financial projections when funding is on the table; SEDFA and SCORE offer business advice. InfoDot shares experience; it does not replace an adviser.
 
 ## Sources and further reading
 Write your business plan — U.S. Small Business Administration — https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan — undated.
@@ -58,4 +58,4 @@ Writing a business plan: timing research (Greene & Hopp, PSED II) — University
 When Should Entrepreneurs Write Their Business Plans? — Greene & Hopp — Harvard Business Review — https://store.hbr.org/product/when-should-entrepreneurs-write-their-business-plans/H04BX8 — May 2018.
 Where do I get assistance to establish a small business? — South African Government — https://www.gov.za/faq/finance-business/where-do-i-get-assistance-establish-small-business — undated.
 Lean planning and the monthly review — Tim Berry, Bplans — https://articles.bplans.com/should-you-stick-to-the-plan-or-change-it — undated.
-Last reviewed: 2026-10-30.
+Last reviewed: 2026-12-13.
