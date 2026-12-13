@@ -165,7 +165,7 @@
         <div class="ix-panel__body">
             <form method="post" action="{{ route('business.appointments.note', [$team, $booking]) }}" class="ix-form">@csrf
                 <div>
-                    <label class="ix-label" for="internal_notes">Only your team sees this. The customer never does.</label>
+                    <label class="ix-label" for="internal_notes">Only your colleagues see this. The customer never does.</label>
                     <textarea class="ix-textarea" id="internal_notes" name="internal_notes" rows="4" maxlength="2000">{{ old('internal_notes', $booking->internal_notes) }}</textarea>
                 </div>
                 <div><button type="submit" class="ix-btn ix-btn--sm">Save the note</button></div>

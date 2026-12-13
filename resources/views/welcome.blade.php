@@ -20,7 +20,7 @@
         ->where('visibility', \App\Models\Solutions::VISIBILITY_PUBLIC)->whereNull('hidden_at')
         ->orderByDesc('id')->limit(3)->get(['id', 'solution_title']);
     $platforms = collect([
-        'tasks' => ['Dot.Tasks', 'A task for your team'],
+        'tasks' => ['Dot.Tasks', 'A task for a colleague'],
         'hr' => ['Dot.HR', 'An onboarding checklist'],
         'finance' => ['Dot.Finance', 'An invoice, expense claim or supplier bill'],
         'forms' => ['Dot.Forms', 'A form that starts a process'],
@@ -118,7 +118,7 @@
             <div class="hs-how__row hs-how__row--work" id="how-work" data-reveal>
                 <div class="hs-how__head"><span class="hs-how__n" aria-hidden="true">03</span><h3>The work happens where it belongs.</h3></div>
                 <div class="hs-how__body">
-                    <p>The steps in your process connect to the Dot ecosystem platforms. A step can become a task for your team, an onboarding checklist in HR, or an invoice, expense claim or supplier bill in Finance. A completed online form can start a process for you. You move between the platforms without signing in again, and every step is recorded.</p>
+                    <p>The steps in your process connect to the Dot ecosystem platforms. A step can become a task for someone in your business, an onboarding checklist in HR, or an invoice, expense claim or supplier bill in Finance. A completed online form can start a process for you. You move between the platforms without signing in again, and every step is recorded.</p>
                     @if ($platforms->isNotEmpty())
                         <div class="hs-how__ex">
                             <p class="hs-how__label">Where the steps go</p>
@@ -178,7 +178,7 @@
         <ul class="hs-who__list" role="list">
             <li data-reveal><a href="{{ $ideaFinder ? route('earn.finder') : route('solution_search_results', ['topic' => 'starting-a-business']) }}"><strong>Still an idea</strong><span class="hs-who__text">Read the first steps.@if ($ideaFinder) If you haven't settled on an idea, try the idea finder.@endif</span><x-ix.arrow /></a></li>
             <li data-reveal><a href="{{ route('solution_search_results') }}"><strong>Just you</strong><span class="hs-who__text">Ask questions and use the tools on your own. A company here can be one person.</span><x-ix.arrow /></a></li>
-            <li data-reveal><a href="{{ $tools }}"><strong>A small team</strong><span class="hs-who__text">Invite the people you work with and keep the work in one place.</span><x-ix.arrow /></a></li>
+            <li data-reveal><a href="{{ $tools }}"><strong>A few people</strong><span class="hs-who__text">Invite the people you work with and keep the work in one place.</span><x-ix.arrow /></a></li>
             <li data-reveal><a href="{{ $tools }}"><strong>Established</strong><span class="hs-who__text">Move the parts still running on spreadsheets, one at a time.</span><x-ix.arrow /></a></li>
         </ul>
 

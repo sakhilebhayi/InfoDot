@@ -47,7 +47,7 @@ class AuthenticationFlowSmokeTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Sign in to pick up where you left off: your questions, your team and your tools.')
+            ->assertSee('Sign in to pick up where you left off: your questions, your company and your tools.')
             ->assertSee('New here? Create an account')
             ->assertSee(route('register'), false);
 

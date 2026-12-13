@@ -8,7 +8,7 @@
     @include('admin.platforms._tabs', ['current' => 'support'])
 
     @if (session('status'))<p class="ix-alert" role="status">{{ session('status') }}</p>@endif
-    @if ($notSent > 0)<p class="ix-alert" role="note">{{ $notSent }} {{ $notSent === 1 ? 'enquiry has' : 'enquiries have' }} not been emailed to a team (the mail failed, or no mailbox is set for that team). {{ $notSent === 1 ? 'It is' : 'They are' }} safe here. Open {{ $notSent === 1 ? 'it' : 'them' }} and press Send again once the mail settings are fixed.</p>@endif
+    @if ($notSent > 0)<p class="ix-alert" role="note">{{ $notSent }} {{ $notSent === 1 ? 'enquiry has' : 'enquiries have' }} not been emailed to a department (the mail failed, or no mailbox is set for that team). {{ $notSent === 1 ? 'It is' : 'They are' }} safe here. Open {{ $notSent === 1 ? 'it' : 'them' }} and press Send again once the mail settings are fixed.</p>@endif
 
     <ul class="ix-chips" aria-label="Status counts">
         @foreach ($statuses as $key => $label)
@@ -18,7 +18,7 @@
 
     <form class="ix-gigs__filter" method="get" action="{{ route('admin.support') }}" role="search">
         <div><label class="ix-label" for="s-q">Reference, name, email or subject</label><input class="ix-input" id="s-q" name="q" type="search" value="{{ $f['q'] ?? '' }}" maxlength="80"></div>
-        <div><label class="ix-label" for="s-d">Team</label>
+        <div><label class="ix-label" for="s-d">Department</label>
             <select class="ix-select" id="s-d" name="department"><option value="">All</option>@foreach ($departments as $k => $d)<option value="{{ $k }}" @selected(($f['department'] ?? '') === $k)>{{ $d['label'] }}</option>@endforeach</select></div>
         <div><label class="ix-label" for="s-p">Platform</label>
             <select class="ix-select" id="s-p" name="platform"><option value="">All</option>@foreach ($platforms as $k => $n)<option value="{{ $k }}" @selected(($f['platform'] ?? '') === $k)>{{ $n }}</option>@endforeach</select></div>
@@ -34,7 +34,7 @@
     @else
         <table class="ix-table">
             <caption class="ix-sr">Enquiries</caption>
-            <thead><tr><th scope="col">Reference</th><th scope="col">From</th><th scope="col">Team</th><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col">Last activity</th></tr></thead>
+            <thead><tr><th scope="col">Reference</th><th scope="col">From</th><th scope="col">Department</th><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col">Last activity</th></tr></thead>
             <tbody>
                 @foreach ($enquiries as $e)
                     <tr>
@@ -42,7 +42,7 @@
                         <td>{{ $e->name }}<br><span class="ix-hint">{{ $e->email }}</span></td>
                         <td>{{ $e->departmentLabel() }}</td>
                         <td>{{ $e->platformLabel() ?? 'None' }}</td>
-                        <td>{{ $e->statusLabel() }}@if (in_array($e->department_mail, ['failed', 'unrouted'], true))<br><span class="ix-hint">not emailed to a team</span>@endif</td>
+                        <td>{{ $e->statusLabel() }}@if (in_array($e->department_mail, ['failed', 'unrouted'], true))<br><span class="ix-hint">not emailed to a department</span>@endif</td>
                         <td>{{ $e->assignee?->name ?? 'Unassigned' }}</td>
                         <td>{{ $e->last_activity_at?->diffForHumans() }}</td>
                     </tr>
