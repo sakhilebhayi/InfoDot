@@ -1,4 +1,4 @@
-# Connected template library: Phase 1 audit and catalogue (proposal)
+# Connected template library: Phase 1 audit and catalogue
 
 Owner brief `DOT_CONNECTED_TEMPLATE_LIBRARY.md`, received 2026-12-11. This is Phase 1 only: what exists, what is missing, a prioritised catalogue and one plan that builds on the actionable workflows roadmap (InfoDot #500) instead of beside it. Nothing here is built. Every finding was read from each platform's default branch on 2026-12-11.
 
@@ -141,15 +141,30 @@ The brief's 7 phases map onto work that is live or queued. The proposal is one s
 
 Order: T1 then T2 with T3 alongside. T4 waits for the owner's field list. T5 after T2, then T6 and T7. One platform at a time inside each step.
 
-## 7. What needs the owner
+## 7. Owner decisions (recorded 2026-12-12 and 2026-12-13)
 
-1. Approve this plan, and fold this brief together with `DOT_BUSINESS_TEMPLATE_LIBRARY.md` into the actionable workflows roadmap as T1 to T7 (W4 becomes T2 and T6).
-2. W3 / T4: which InfoDot profile fields may be shared with each platform's brand kit.
-3. Jurisdictions. Finance has only a South African tax pack and chart; the brief says not to hardcode South Africa. Choose one:
-   - South Africa only for now, labelled as such on every financial template;
-   - or name the next country to configure first.
-4. Legal and HR templates (policies, terms, NDA, employee handbook). Choose who reviews them before they publish, and confirm the wording "a starting point, not legal advice".
-5. Press newsletters. Press makes decks. Agree that newsletters go to Dot.Design and press releases to Dot.docs rather than adding long-form output to Press.
-6. Approval chains in Forms (brief section 1: "approval routing") are a new capability, not a template. Choose:
-   - build it as its own piece;
-   - or leave single approve or reject for now.
+1. **Plan approved.** T1 to T7 is the plan. This brief and `DOT_BUSINESS_TEMPLATE_LIBRARY.md` fold into the actionable workflows roadmap; W4 becomes T2 and T6.
+2. **Business details shared (W3 / T4):** trading name, logo, description, website, contact email and phone, location, registration number, VAT number. They fill only empty fields, after the person reviews them, and never overwrite.
+3. **Jurisdiction:** South Africa only for now, labelled as such on every financial, legal and HR template.
+4. **Legal and HR templates:** built and published, labelled South African and "a starting point, not legal advice".
+5. **Newsletters and press releases:** newsletters go to Dot.Design and press releases to Dot.docs. Press stays slide decks.
+6. **Approval chains in Dot.Forms:** build them as their own piece of work (several approvers in order), after the templates.
+
+## 8. Status on 2026-12-13
+
+Live:
+- **T1 in Docs and Sheet:** the template standard (Dot.docs #265, Dot.Sheet #490).
+- **T2 in Docs and Sheet, 19 of the 24 Priority 1 templates:** 10 in Docs, 9 in Sheet (same PRs).
+- **T3 for those 19:** 22 library steps link to them (InfoDot #611).
+- **T4:** the company card from the InfoDot profile in Docs and Sheet (InfoDot #610 with the same two PRs).
+
+Next, one platform at a time:
+- **The 5 remaining Priority 1 templates and their step links:**
+  - Dot.Forms: customer complaint form, returns and refunds request;
+  - Dot.Design: recruitment poster;
+  - Dot.Press: company announcement deck;
+  - Dot.Files: the records folder tree, which needs "make a folder tree".
+  
+  T1 goes onto Forms, Design and Press as each is reached.
+- **Then:** T5 (discovery), T6 (Priority 2 and 3, including a Docs press release), T7 (QA).
+- **Forms approval chains:** their own piece, after the templates.
