@@ -4,6 +4,7 @@ namespace Tests\Feature\Connect;
 
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\JourneySetup;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -191,6 +192,36 @@ class PersonContextEndpointTest extends PlatformTestCase
         $this->uploadLogo($team);
         $profile = $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team)['profile'];
         $this->assertIsString($profile['logo']['updated_at']);
+    }
+
+    public function test_the_profile_carries_the_journey_stage_and_level_the_business_desk_shows(): void
+    {
+        $team = $this->company();
+        $this->activatePlatforms($team, 'forms');
+
+        // No processes published and no level chosen: the first level, in Start.
+        $journey = $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team)['profile']['journey'];
+        $this->assertSame(['stage' => 'start', 'stage_name' => 'Start', 'level' => 1, 'level_name' => 'Business foundations'], $journey);
+
+        // The owner's chosen level wins, and brings its stage.
+        app(JourneySetup::class)->chooseLevel($team, $team->owner, 5);
+        $journey = $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team)['profile']['journey'];
+        $this->assertSame(['stage' => 'manage', 'stage_name' => 'Manage', 'level' => 5, 'level_name' => 'Improving performance'], $journey);
+
+        app(JourneySetup::class)->chooseLevel($team, $team->owner, 6);
+        $this->assertSame('grow', $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team)['profile']['journey']['stage']);
+    }
+
+    public function test_the_journey_is_not_given_for_a_company_that_may_not_use_the_caller(): void
+    {
+        $team = $this->company();
+        app(JourneySetup::class)->chooseLevel($team, $team->owner, 6);
+
+        $company = $this->companyIn($this->read($team->owner->uuid)->assertOk()->json(), $team);
+
+        $this->assertFalse($company['access']['allowed']);
+        $this->assertArrayNotHasKey('profile', $company);
+        $this->assertStringNotContainsString('journey', json_encode($company));
     }
 
     public function test_the_logo_is_handed_to_a_platform_the_person_may_use_for_the_company(): void
