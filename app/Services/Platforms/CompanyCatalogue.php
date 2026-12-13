@@ -29,6 +29,9 @@ use Illuminate\Support\Str;
 class CompanyCatalogue
 {
     /** The states a business can be shown, in the words used everywhere. */
+    /** States in which nobody can use a platform, so a person left out of it is told that, not that it is used by selected people. */
+    private const UNAVAILABLE_TO_ALL = ['temporarily_unavailable', 'not_launched'];
+
     public const LABELS = [
         'included' => 'Included',
         'active' => 'Active',
@@ -182,7 +185,7 @@ class CompanyCatalogue
         $company = $team->personal_team || ! $team->exists ? 'your company' : (string) $team->name;
         $ask = $this->ask($team, $user);
 
-        if ($notForYou && $state !== 'temporarily_unavailable') {
+        if ($notForYou && ! in_array($state, self::UNAVAILABLE_TO_ALL, true)) {
             return "{$company} uses {$name} with selected people, and you are not one of them yet. {$ask} to add you.";
         }
 
@@ -314,9 +317,9 @@ class CompanyCatalogue
         };
     }
 
-    /** The state in a few words; a person left out of a platform used by selected people is told that, unless it is unavailable to everyone. */
+    /** The state in a few words; a person left out of a platform used by selected people is told that, unless it is unavailable to everyone (under maintenance or being got ready). */
     private static function label(bool $notForYou, string $state): string
     {
-        return $notForYou && $state !== 'temporarily_unavailable' ? 'Active for selected people' : (self::LABELS[$state] ?? Str::headline($state));
+        return $notForYou && ! in_array($state, self::UNAVAILABLE_TO_ALL, true) ? 'Active for selected people' : (self::LABELS[$state] ?? Str::headline($state));
     }
 }

@@ -28,6 +28,9 @@ class PartnerCommission extends Model
 
     protected $guarded = [];
 
+    /** A new commission is held, in memory as in the database, so it reads as such before it is reloaded. */
+    protected $attributes = ['status' => self::HELD];
+
     protected static function booted(): void
     {
         static::creating(fn (self $c) => $c->uuid ??= (string) Str::uuid());

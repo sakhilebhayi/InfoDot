@@ -486,9 +486,9 @@ class SmallModelsBPinTest extends TestCase
 
         $made = PartnerCommission::create($base + ['event_id' => 'e1', 'team_id' => $team->id, 'hold_until' => '2026-12-11 10:00:00']);
         $this->assertTrue(Str::isUuid($made->uuid));
-        // The database default for status is not on the model: in memory it is empty (so not payable) until read back.
-        $this->assertNull($made->status);
-        $this->assertFalse($made->isPayable());
+        // A new commission is held, in memory too, so it is payable once its hold is over without being read back.
+        $this->assertSame(PartnerCommission::HELD, $made->status);
+        $this->assertTrue($made->isPayable());
         $made = $made->fresh();
         $this->assertSame(PartnerCommission::HELD, $made->status);
         $this->assertTrue($made->isPayable());

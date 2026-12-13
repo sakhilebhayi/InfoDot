@@ -131,18 +131,15 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 | Defect | Found in | Fix |
 |---|---|---|
 | The account-closed email showed the name without its clean-up, because Laravel hands public properties to the view over the cleaned value | 5e | The name and date are private, so the view gets only the cleaned name |
-| A platform sign-in was recorded for a person id with no account | 5e | It is not recorded |
+| A platform sign-in was recorded for a person id with no account, and for a switched-off platform | 5e | Neither is recorded |
 | A mention of an unknown kind was refused only after the mentions before it were stored and told, and the refused call still counted against the hourly limit | 5f | Every mention is read first; a bad one refuses the lot before anything is stored, told or counted |
 | The participation switch had to be exactly `true`, so `1` left it off | 5h | Read as a yes or no, so `1` and "true" are on |
+| A 202 or 204 answer from Dot.Memory was treated as malformed and sent again | 5h | Both count as recorded (Memory counts an event once however often it is sent) |
+| A 403 from Memory saying InfoDot is not an allowed caller (`forbidden_consumer`) was logged as "the participation secret is wrong" | 5h | Logged as what it is, so the fix is looked for in Memory's caller list, not the secret. Still retried in an hour |
 
-**Tests edited, not just added:** `AccountMailsPinTest` (one, now expects the cleaned name), `RecordPlatformSessionPinTest` (one replaced by two: no record for a missing account; a switched-off platform still recorded, and why), `MentionServicePinTest` (one, now expects nothing stored or told), `ParticipationOutboxPinTest` (one: the switch now reads `1` as on). Added: one in `ParticipationClientTest`, one in `SupportMailerPinTest`.
+**Tests edited, not just added:** `AccountMailsPinTest` (one, now expects the cleaned name), `RecordPlatformSessionPinTest` (one replaced by two), `MentionServicePinTest` (one, now expects nothing stored or told), `ParticipationOutboxPinTest` (two: the switch now reads `1` as on, and 202 and 204 now count as sent). Added: two in `ParticipationClientTest`, one in `ParticipationOutboxPinTest`, one in `SupportMailerPinTest`.
 
-**Checked and not a defect:**
-- "An enquiry with no mailbox is never retried once a mailbox is set" (5f). The retry command already picks it up. The new `SupportMailerPinTest` test passed on the unchanged code and stays as a guard.
-- "The participation outbox treats 202 and 204 as malformed" (5h). Dot.Memory's events endpoint answers 200 or 201 with JSON and nothing else (read in Memory's `ParticipationController`), so any other answer is rightly not taken as a recording. A first version of this batch counted them as recorded; that was taken out, because a 204 would have skipped the check against a proxy's page.
-- "A 403 with an unknown reason is logged as a secret problem" (5h). On the participation routes Memory sends 401 for a signature it refuses and 403 only for missing consent (read in Memory's `VerifyParticipationSignature` and `ParticipationController`), so no other 403 reaches this code today.
-- "Process reminders refuse a 409 or 425 for good, though the entitlement outbox retries them" (5f). Dot.Notify sends neither answer (none in its `app/Http` on main), and the entitlement outbox talks to other platforms, so the two need not match.
-- "A sign-in is recorded for a switched-off platform" (5e). That is right: the token was issued, and signing out everywhere (`BackchannelLogoutService`) must reach the platform if it is switched on again. A first version of this batch stopped recording it; that was taken out. The pin now says why.
+**Checked and not a defect:** "an enquiry with no mailbox is never retried once a mailbox is set" (5f). The retry command already picks it up. The new `SupportMailerPinTest` test passed on the unchanged code and stays as a guard.
 
 **Left, with reasons:**
 - A step due today gets no reminder (5f). Dot.Notify's "due soon" email says "due tomorrow", so sending it on the day would be wrong. This needs a "due today" wording in Dot.Notify first. The step still gets the overdue reminder the day after.
@@ -166,4 +163,18 @@ It runs inside the normal deploy, after the database backup the deploy takes fir
 
 **Left, with a reason:** the comma before "was" in "Step 2, VAT return filed, was late" (5h). The commas set the step's title apart and read correctly once the title keeps its capitals.
 
-**Tests edited, not just added:** `ProcessInsightsPinTest` (one), `ProcessRecommendationsPinTest` (the expected title words), `AccountMailsPinTest` (the body now ends at the footer; two pins of the old recovery-codes wording), `AccountMailTest` (two: the security notice no longer carries the manage link), `ContactStorePinTest` (the one combined message became two), `LicenceBannerPinTest` (one: UTC day became South African day), `OpsCheckPinTest` (two: the column width). The two recovery-codes pins and the plain-text footer pin were updated after the change, as they recorded the old wording word for word. Added: a rule guard in `ProcessRecommendationsPinTest`, two in `AccountMailsPinTest` (one also checks a licence email still offers the link), one each in `ContactStorePinTest`, `OperationsTest` and `LicenceRemindersPinTest`.
+**Tests edited, not just added:** `ProcessInsightsPinTest` (one), `ProcessRecommendationsPinTest` (the expected title words), `AccountMailsPinTest` (the body now ends at the footer; two pins of the old recovery-codes wording), `AccountMailTest` (two: the security notice no longer carries the manage link), `ContactStorePinTest` (the one combined message became two), `LicenceBannerPinTest` (one: UTC day became South African day), `OpsCheckPinTest` (two: the column width). The two recovery-codes pins and the plain-text footer pin were updated after the change, as they recorded the old wording word for word. Added: a rule guard in `ProcessRecommendationsPinTest`, two in `AccountMailsPinTest`, one each in `ContactStorePinTest`, `OperationsTest` and `LicenceRemindersPinTest`.
+
+## Batch 7: smaller logic issues (owner request, 2026-12-12)
+
+| Defect | Found in | Fix |
+|---|---|---|
+| `Money` wrote an empty currency as " 1.00" with a leading space, and matched codes with exact capitals ("jpy" kept decimals) | 5f | The code is trimmed and written in capitals; an empty one leaves the amount on its own |
+| `PlatformCategories::primary()` returned nothing for a collection | 5f | It reads a list or a collection |
+| A recommendation rule with an empty reason hid its item but still took the process, so a later rule for the same process never showed | 5h | A rule with no reason is skipped |
+| `PartnerCommission::create()` without a status returned a model with no status, so it read as not payable until reloaded | 4h | A new commission is held in memory too |
+| `SafeFetcher` refused real names made of the letters a to f, such as `cafe.de`, as "not a web address" | 4g | As browsers do, a name is read as a number only when its last part is a number (`cafe.0x1`, `a.b.0xff` are still refused) |
+| `SafeFetcher` reported every failure as "did not answer in time" | 4g | Only a timeout says so; any other failure says "The site could not be reached." |
+| A person left out of a selected-people platform that is being got ready read "Active for selected people" | 4d | Being got ready is treated like maintenance: the row says "Getting ready" |
+
+**Tests edited, not just added:** `MoneyPinTest` (one), `ProcessRecommendationsPinTest` (one), `SmallModelsBPinTest` (one), `PlatformCategoriesPinTest` (one, updated after the change: it recorded the old collection behaviour), `SafeFetcherPinTest` (the `cafe.de` refusal removed; the "any error is a timeout" pin now expects "could not be reached"). Added: one each in `PlatformCatalogueConsistencyTest`, `SafeFetcherPinTest` and `PlatformServicesPinTest`.

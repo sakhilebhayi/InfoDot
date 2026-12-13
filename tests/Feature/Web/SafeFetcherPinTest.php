@@ -258,7 +258,6 @@ class SafeFetcherPinTest extends TestCase
             'label over 63' => ['http://'.str_repeat('a', 64).'.co.za/', 'That is not a web address.'],
             'host over 253' => ['http://'.implode('.', array_fill(0, 5, str_repeat('g', 60))).'.za/', 'That is not a web address.'],
             'ipv6 zone id' => ['http://[fe80::1%25eth0]/', 'That is not a web address.'],
-            'letters a to f only' => ['https://cafe.de/', 'That is not a web address.'],
             'bare localhost fails the dotted-name rule first' => ['http://localhost/', 'That is not a web address.'],
             'sub of localhost' => ['http://app.localhost/', 'That address is not on the public internet.'],
             'dot local' => ['http://printer.local/', 'That address is not on the public internet.'],
@@ -479,11 +478,23 @@ class SafeFetcherPinTest extends TestCase
         $this->assertNull($e->status);
     }
 
-    public function test_get_reports_any_other_client_error_as_a_timeout_too(): void
+    public function test_get_reports_any_other_client_error_as_unreachable_not_as_a_timeout(): void
     {
         Http::fake(fn () => throw new \RuntimeException('SSL certificate problem'));
+        $this->assertSame('The site could not be reached.', $this->failure(new SafeFetcher, 'https://pin.co.za/')->getMessage());
 
-        $this->assertSame('The site did not answer in time.', $this->failure(new SafeFetcher, 'https://pin.co.za/')->getMessage());
+        Http::fake(fn () => throw new ConnectionException('cURL error 7: Failed to connect'));
+        $this->assertSame('The site could not be reached.', $this->failure(new SafeFetcher, 'https://pin.co.za/')->getMessage());
+    }
+
+    public function test_a_real_name_made_of_the_letters_a_to_f_is_a_web_address(): void
+    {
+        foreach (['https://cafe.de/', 'https://bad.cafe/', 'https://face.be/', 'https://1.2.3.cafe/'] as $url) {
+            $this->assertSame($url, (new SafeFetcher)->vet($url)['url'], $url);
+        }
+        foreach (['http://cafe.0x1/', 'http://a.b.0xff/', 'http://cafe.de.1/'] as $url) {
+            $this->assertSame('That is not a web address.', $this->refusal($url), 'a name ending in a number is read as an IP address by browsers: '.$url);
+        }
     }
 
     public function test_every_redirect_hop_is_vetted_again_with_a_fresh_look_up(): void

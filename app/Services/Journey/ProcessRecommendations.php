@@ -92,7 +92,8 @@ class ProcessRecommendations
             $slug = (string) ($rule['process'] ?? '');
             $priority = (string) ($rule['priority'] ?? '');
 
-            if (! isset($todo[$slug]) || isset($found[$slug]) || ! isset($priorities[$priority])) {
+            // A rule with no reason to give is not a rule: it neither shows nor takes the process from a later one.
+            if (! isset($todo[$slug]) || isset($found[$slug]) || ! isset($priorities[$priority]) || trim((string) ($rule['reason'] ?? '')) === '') {
                 continue;
             }
 

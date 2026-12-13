@@ -72,8 +72,8 @@ class PlatformCategoriesPinTest extends TestCase
         $this->assertSame('automation_ai', PlatformCategories::primary([0, 1.5, true, null, ['sales_commerce'], 'automation_ai']));
     }
 
-    public function test_primary_does_not_read_the_items_of_a_collection(): void
+    public function test_primary_reads_the_items_of_a_collection(): void
     {
-        $this->assertNull(PlatformCategories::primary(collect(['sales_commerce'])));
+        $this->assertSame('sales_commerce', PlatformCategories::primary(collect(['sales_commerce'])));
     }
 }
