@@ -120,8 +120,8 @@ class KnowledgePreviewTest extends TestCase
             ->assertSee('Written by Nomsa Khumalo')
             ->assertSee('Sign in to read the full solution')
             ->assertSee('This solution has 2 steps.')
-            // Owner, 2026-12-11: the cost is said as on the homepage.
-            ->assertSee('Everything is free for now, and paid plans are on the way.')
+            // Owner, 2026-12-12: the preview does not talk about price.
+            ->assertDontSee('free for now')
             ->assertDontSee('Creating an account is free.')
             ->assertSee('href="'.route('register').'"', false)
             ->assertSee('href="'.route('login').'"', false)
