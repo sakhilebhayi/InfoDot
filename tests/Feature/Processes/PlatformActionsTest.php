@@ -78,12 +78,12 @@ class PlatformActionsTest extends PlatformTestCase
     public function test_every_template_link_opens_a_platforms_own_template_page_with_one_template_named(): void
     {
         // Each platform offers the named template first and makes nothing until the person presses its button (Docs gallery,
-        // Sheet create page, Forms templates page, Projects create page); these are the four entry points that take a name.
-        $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:'];
+        // Sheet create page, Forms templates page, Projects create page, Design template browser); these are the five entry points that take a name.
+        $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:', 'design' => '/design/templates?template='];
         $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
 
-        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, and the 2 Forms Priority 1 forms.
-        $this->assertCount(39, $links);
+        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, the 2 Forms Priority 1 forms and the Design poster.
+        $this->assertCount(40, $links);
         foreach ($links as $key => $action) {
             $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
             $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
@@ -226,6 +226,25 @@ class PlatformActionsTest extends PlatformTestCase
         $this->assertSame('forms.customer_complaint', $complaint->fresh()->steps[0]['action']);
         $this->assertSame('sheet.new_spreadsheet', $returns->fresh()->steps[1]['action']);
         $this->assertSame('docs.new_document', $returns->fresh()->steps[0]['action']);
+    }
+
+    public function test_the_design_migration_links_the_advert_step_to_the_poster_and_design_is_not_a_work_kind(): void
+    {
+        $template = ProcessTemplate::where('slug', 'writing-a-job-description-and-advert')->firstOrFail();
+        $steps = $template->steps;
+        $steps[3]['action'] = null;
+        DB::table('process_templates')->where('id', $template->id)->update(['steps' => json_encode($steps)]);
+
+        $migration = require database_path('migrations/2026_12_22_100000_link_the_advert_step_to_the_design_poster.php');
+        $migration->up();
+        $migration->up();
+
+        $steps = $template->fresh()->steps;
+        $this->assertSame('design.recruitment_poster', $steps[3]['action']);
+        $this->assertSame('docs.job_description', $steps[1]['action']);
+        $this->assertSame('hr.new_vacancy', $steps[4]['action']);
+        // Dot.Design has no work receiver: the poster is a link, never a work order.
+        $this->assertNull(config('connect.work_kinds.design'));
     }
 
     public function test_the_new_forms_are_work_kinds_with_their_own_words(): void
