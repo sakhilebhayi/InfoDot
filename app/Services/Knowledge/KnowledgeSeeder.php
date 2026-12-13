@@ -133,7 +133,7 @@ class KnowledgeSeeder
      * @param  list<string>  $errors
      * @return array{0: array<string, string>, 1: string}|null
      */
-    private function frontMatter(string $name, string $raw, array &$errors): ?array
+    public function frontMatter(string $name, string $raw, array &$errors): ?array
     {
         if (! preg_match('/\A---\n(.*?)\n---\n(.*)\z/s', $raw, $m)) {
             $errors[] = $name.': no front matter (the file must start with --- ... --- lines).';
@@ -366,7 +366,7 @@ class KnowledgeSeeder
      * @param  list<string>  $names
      * @return list<int>
      */
-    private function topicIds(array $names, User $official): array
+    public function topicIds(array $names, User $official): array
     {
         $ids = [];
 
