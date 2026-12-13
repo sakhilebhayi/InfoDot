@@ -50,11 +50,31 @@ final class PlatformActions
         'forms.training_evaluation' => ['platform' => 'forms', 'label' => 'Start from the training evaluation form', 'path' => '/templates?template=training-evaluation'],
         'projects.marketing_campaign' => ['platform' => 'projects', 'label' => 'Start from the marketing campaign plan', 'path' => '/projects/create?template=starter:marketing-campaign'],
         'projects.product_launch' => ['platform' => 'projects', 'label' => 'Start from the product launch plan', 'path' => '/projects/create?template=starter:product-launch'],
+        // Actionable workflows T3: the templates added in Dot.docs #265 and Dot.Sheet #490 (December 2026).
+        'docs.one_page_business_plan' => ['platform' => 'docs', 'label' => 'Start from the one-page business plan template', 'path' => '/documents?gallery=1&template=one-page-business-plan'],
+        'docs.standard_operating_procedure' => ['platform' => 'docs', 'label' => 'Start from the standard operating procedure template', 'path' => '/documents?gallery=1&template=standard-operating-procedure'],
+        'docs.company_policy_pack' => ['platform' => 'docs', 'label' => 'Start from the company policy pack template', 'path' => '/documents?gallery=1&template=company-policy-pack'],
+        'docs.job_description' => ['platform' => 'docs', 'label' => 'Start from the job description template', 'path' => '/documents?gallery=1&template=job-description'],
+        'docs.customer_service_procedure' => ['platform' => 'docs', 'label' => 'Start from the customer service procedure template', 'path' => '/documents?gallery=1&template=customer-service-procedure'],
+        'docs.business_continuity_plan' => ['platform' => 'docs', 'label' => 'Start from the business continuity plan template', 'path' => '/documents?gallery=1&template=business-continuity-plan'],
+        'docs.company_profile' => ['platform' => 'docs', 'label' => 'Start from the company profile template', 'path' => '/documents?gallery=1&template=company-profile'],
+        'docs.sales_proposal' => ['platform' => 'docs', 'label' => 'Start from the sales proposal template', 'path' => '/documents?gallery=1&template=sales-proposal'],
+        'docs.business_letter' => ['platform' => 'docs', 'label' => 'Start from the business letter template', 'path' => '/documents?gallery=1&template=business-letter'],
+        'docs.customer_terms_and_conditions' => ['platform' => 'docs', 'label' => 'Start from the customer terms and conditions template', 'path' => '/documents?gallery=1&template=customer-terms-and-conditions'],
+        'sheet.customer_register' => ['platform' => 'sheet', 'label' => 'Start from the customer register template', 'path' => '/spreadsheets/create?template=customer-register'],
+        'sheet.supplier_register' => ['platform' => 'sheet', 'label' => 'Start from the supplier register template', 'path' => '/spreadsheets/create?template=supplier-register'],
+        'sheet.procurement_tracker' => ['platform' => 'sheet', 'label' => 'Start from the procurement tracker template', 'path' => '/spreadsheets/create?template=procurement-tracker'],
+        'sheet.performance_dashboard' => ['platform' => 'sheet', 'label' => 'Start from the monthly performance dashboard template', 'path' => '/spreadsheets/create?template=performance-dashboard'],
+        'sheet.risk_register' => ['platform' => 'sheet', 'label' => 'Start from the risk register template', 'path' => '/spreadsheets/create?template=risk-register'],
+        'sheet.fixed_asset_register' => ['platform' => 'sheet', 'label' => 'Start from the fixed asset register template', 'path' => '/spreadsheets/create?template=fixed-asset-register'],
+        'sheet.start_up_costs' => ['platform' => 'sheet', 'label' => 'Start from the start-up costs and first budget template', 'path' => '/spreadsheets/create?template=start-up-costs'],
+        'sheet.monthly_budget' => ['platform' => 'sheet', 'label' => 'Start from the monthly business budget template', 'path' => '/spreadsheets/create?template=monthly-budget'],
+        'sheet.employee_register' => ['platform' => 'sheet', 'label' => 'Start from the employee register template', 'path' => '/spreadsheets/create?template=employee-register'],
     ];
 
     /**
      * The library steps' pages from the actions file, applied to one template's steps: a step gets its page only while its title still
-     * matches the file and it names none yet.
+     * matches the file and it names none yet, or (T3) still names the blank page the entry says it upgrades.
      *
      * @param  list<array<string, mixed>>  $steps
      * @return list<array<string, mixed>>
@@ -64,8 +84,15 @@ final class PlatformActions
         static $file = null;
         $file ??= (array) require database_path('processes/journey_actions.php');
 
-        foreach ($file[$slug] ?? [] as [$position, $title, $key]) {
-            if (isset($steps[$position]) && ($steps[$position]['title'] ?? null) === $title && ! isset($steps[$position]['action']) && self::key($key) !== null) {
+        foreach ($file[$slug] ?? [] as $entry) {
+            [$position, $title, $key] = $entry;
+            // T3: an entry may name the page it upgrades (a blank document or spreadsheet the file gave the step before). The step moves
+            // to the template only while it still shows exactly that page; any other page is a moderator's choice and stays.
+            $replaces = $entry[3] ?? null;
+            $current = $steps[$position]['action'] ?? null;
+
+            if (isset($steps[$position]) && ($steps[$position]['title'] ?? null) === $title && ($current === null || ($replaces !== null && $current === $replaces))
+                && self::key($key) !== null) {
                 $steps[$position]['action'] = $key;
             }
         }

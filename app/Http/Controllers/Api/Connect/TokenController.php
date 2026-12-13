@@ -8,8 +8,10 @@ use App\Models\ConnectCompanyLink;
 use App\Models\SsoPlatformSession;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Brains\Brains;
 use App\Services\Connect\Connections;
 use App\Services\Connect\TokenIssuer;
+use App\Services\Connect\TokenVerifier;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\Input;
 use App\Support\PlatformSecret;
@@ -32,6 +34,10 @@ use Illuminate\Support\Str;
  * For a person, InfoDot checks that they are active, are in that company, may use BOTH platforms for it, and have
  * signed in to the calling platform (a "sign out everywhere" clears that, so nothing can be done in their name
  * afterwards). The token then carries their role, and the receiver applies their own permissions.
+ *
+ * A companion service (Dot.Brains, config/connect.php `companions`) has no sign-in and acts only while the person is
+ * using it: it may only exchange, must show the token InfoDot gave it for that same person and company as
+ * `subject_token` (still unexpired), and only for a company in its pilot. It never gets a token as itself.
  *
  * Refusals use the OAuth error names; the reason goes to the log and the Connections counts, never to the caller.
  */
@@ -76,6 +82,10 @@ class TokenController extends Controller
 
         if (array_diff($scopes, $permitted) !== []) {
             return $this->refuse($caller, $receiver, $kind, 'invalid_scope', 'scope not permitted for pair');
+        }
+
+        if ($grant === self::SERVICE && is_array(config('connect.companions.'.$caller))) {
+            return $this->refuse($caller, $receiver, $kind, 'unauthorized_client', 'a companion acts only for a person');
         }
 
         if ($grant === self::SERVICE) {
@@ -149,6 +159,21 @@ class TokenController extends Controller
 
         if (ConnectCompanyLink::isStopped($company, $caller, $receiver)) {
             return [null, null, 'company stopped this pair'];
+        }
+
+        if (is_array(config('connect.companions.'.$caller))) {
+            // No sign-in to check: the proof is the token InfoDot gave the companion for this person and company, minutes ago.
+            $proof = app(TokenVerifier::class)->onBehalf(Input::text($request->input('subject_token')), $caller, 'infodot');
+
+            if ($proof === null || $proof['sub'] !== $personUuid || $proof['company'] !== $companyUuid) {
+                return [null, null, 'companion did not show a current token for this person and company'];
+            }
+
+            if ($caller !== Brains::KEY || ! Brains::servesCompany($company)) {
+                return [null, null, 'company is not in the companion pilot'];
+            }
+
+            return [$person, $company, null];
         }
 
         if ((bool) config('connect.on_behalf_requires_sign_in', true) && ! SsoPlatformSession::signedInRecently($person, $caller)) {
