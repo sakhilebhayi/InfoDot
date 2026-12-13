@@ -215,7 +215,7 @@
 .ho-close__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .ho-close .ix-btn:focus-visible { outline: 3px solid #14181a; outline-offset: 3px; }
 .ho-close__support { margin: 14px 0 0; color: #2b3439; font-size: var(--dot-text-body-sm-size); }
-.ho-close__support a, .ho-close a:not(.ix-btn) { color: #14181a; }
+.ho-close__support a, .ho-close a:not(.ix-btn) { color: #14181a; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
 .ho-doubts { margin: 28px 0 0; }
 .ho-doubts div { padding: 10px 0; border-top: 1px solid rgb(20 24 26 / 0.18); }
 .ho-doubts dt { font-weight: 700; }
