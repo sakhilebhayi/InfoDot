@@ -105,3 +105,9 @@ Decision: an identity is protected only while its business is verified, or verif
 Tests first: two new tests in `BusinessVerificationTest` failed on the unchanged code (suspended still protected; re-confirmed but expired still protected).
 
 Not changed: businesses already suspended or lapsed this way on the live site keep their active protection until a reviewer next acts on them. Clearing those rows is a change to live data and needs its own approval.
+
+## Dot.Forms ids decided (owner asked for a decision, 2026-12-12)
+
+The Phase 5 finding: InfoDot's form list takes each form's id from a field called `uuid`, but linking refuses any id that is not digits, so real uuids could never be linked. Dot.Forms' own code (main) settles it: its forms have number ids (`$table->id()`), its record list sends `(string) $form->id` in the `uuid` field, and its link endpoint (`InfoDotProcessStartController`) also accepts digits only. Both sides agree, so nothing is broken. The digits check stays and the contract is now written next to it; if Dot.Forms ever moves to real uuids, both of its endpoints and this check change together.
+
+The other half of the finding was a real defect: with no trusted Dot.Forms address, linking said "Choose it again from the list", which cannot help. It now says "Dot.Forms is not connected here yet, so no form can be linked. Try again later." Test first: `ProcessFormStartsPinTest` changed and failed on the unchanged code.

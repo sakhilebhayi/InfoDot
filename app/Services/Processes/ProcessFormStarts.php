@@ -91,7 +91,13 @@ class ProcessFormStarts
         $team = $process->team;
         $url = EcosystemHandoff::apiUrlFor(self::PLATFORM, '/api/connect/v1/process-start/forms/'.rawurlencode($formId));
 
-        if ($url === null || ! ctype_digit($formId)) {
+        if ($url === null) {
+            return 'Dot.Forms is not connected here yet, so no form can be linked. Try again later.';
+        }
+
+        // Dot.Forms forms have number ids: its record list sends the number as text in the field called "uuid", and its link
+        // endpoint accepts digits only. Anything else did not come from that list (decided 2026-12-12).
+        if (! ctype_digit($formId)) {
             return 'That form could not be linked. Choose it again from the list.';
         }
 
