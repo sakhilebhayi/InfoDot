@@ -43,7 +43,7 @@ final class PlatformActions
         'sheet.project_budget' => ['platform' => 'sheet', 'label' => 'Start from the project budget template', 'path' => '/spreadsheets/create?template=project-budget'],
         'sheet.sales_tracker' => ['platform' => 'sheet', 'label' => 'Start from the sales tracker template', 'path' => '/spreadsheets/create?template=sales-tracker'],
         'forms.customer_enquiry' => ['platform' => 'forms', 'label' => 'Start from the customer enquiry form', 'path' => '/templates?template=customer-enquiry'],
-        'forms.client_satisfaction_survey' => ['platform' => 'forms', 'label' => 'Start from the customer satisfaction survey', 'path' => '/templates?template=client-satisfaction-survey'],
+        'forms.client_satisfaction_survey' => ['platform' => 'forms', 'label' => 'Start from the customer satisfaction survey', 'path' => '/templates?template=client-satisfaction'],
         'forms.exit_interview' => ['platform' => 'forms', 'label' => 'Start from the exit interview form', 'path' => '/templates?template=exit-interview'],
         'forms.expense_claim' => ['platform' => 'forms', 'label' => 'Start from the expense claim form', 'path' => '/templates?template=expense-claim'],
         'forms.job_application' => ['platform' => 'forms', 'label' => 'Start from the job application form', 'path' => '/templates?template=job-application'],

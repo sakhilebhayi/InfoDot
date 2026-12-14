@@ -91,6 +91,24 @@ class PlatformActionsTest extends PlatformTestCase
         }
     }
 
+    /**
+     * T7: every template a step links to is one the platform's own lookup accepts. A wrong key fails quietly on the
+     * platform (the page opens with nothing suggested), so it is caught here, against the keys each platform's main
+     * branch held when the fixture was last read.
+     */
+    public function test_every_template_link_names_a_template_the_platform_offers(): void
+    {
+        $offered = json_decode((string) file_get_contents(base_path('tests/Fixtures/platform-template-keys.json')), true, flags: JSON_THROW_ON_ERROR);
+
+        foreach (PlatformActions::ACTIONS as $key => $action) {
+            if (! preg_match('/template=(?:starter:)?([a-z]+(?:-[a-z]+)*)$/', $action['path'], $named)) {
+                continue;
+            }
+            $this->assertArrayHasKey($action['platform'], $offered, "$key: no template keys recorded for {$action['platform']}");
+            $this->assertContains($named[1], $offered[$action['platform']], "$key: {$action['platform']} offers no template called {$named[1]}");
+        }
+    }
+
     public function test_the_run_step_carries_the_action_and_links_through_the_launch_page_for_the_company(): void
     {
         $this->activatePlatforms($this->team, 'sheet');
