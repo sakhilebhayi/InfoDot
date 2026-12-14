@@ -25,7 +25,7 @@ For recordings, section 9A of the Copyright Act says that, unless agreed otherwi
 
 Earnings from streaming services and online stores usually reach you through the distributor or label that delivered your music to them, under that contract. Read it carefully for the share you keep and who owns the recordings.
 
-The law is under review. The Copyright Amendment Bill and the Performers' Protection Amendment Bill were referred by the President to the Constitutional Court in October 2024. The Court ruled on them in mid-2026 and the bills went back to Parliament. At the time of writing they are not law, so the current Acts still apply.
+The law is under review. The Copyright Amendment Bill and the Performers' Protection Amendment Bill were referred by the President to the Constitutional Court in October 2024. On 26 June 2026 the Court found the educational exceptions in section 12D(1) to (5) unconstitutional, upheld several other referred sections and did not decide the rest. At the time of writing no later step had been recorded and the bills are not law, so the current Acts still apply.
 
 What to do
 1. List every song and recording you have released, with the writers, performers, producer and who paid for the recording.

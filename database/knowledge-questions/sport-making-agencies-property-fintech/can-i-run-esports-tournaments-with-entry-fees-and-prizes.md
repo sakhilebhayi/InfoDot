@@ -49,11 +49,9 @@ Write a one-page description of your tournament format and send it to your provi
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Acts Online, National Gambling Act 7 of 2004, section 1 (definitions): https://www.acts.co.za/national-gambling-act-2004/1__definitions.php
+National Gambling Act 7 of 2004 (original text, hosted by the Western Cape Gambling and Racing Board), sections 1 (definitions), 4 (bets and wagers) and 12 (protection of minors): https://www.wcgrb.co.za/wp-content/uploads/2019/08/National-Gambling-Act-7-of-2004.pdf
 Acts Online, National Gambling Act 7 of 2004, section 5 (gambling games): https://www.acts.co.za/national-gambling-act-2004/5__gambling_games.php
 Acts Online, National Gambling Act 7 of 2004, section 6 (pay-out): https://www.acts.co.za/national-gambling-act-2004/6__pay_out_and_opportunity_to_play_further_game.php
 Acts Online, National Gambling Act 7 of 2004, section 8 (unlicensed gambling activities unlawful): https://www.acts.co.za/national-gambling-act-2004/8__unlicensed_gambling_activities_unlawful.php
-Acts Online, National Gambling Act 7 of 2004, section 4 (bets and wagers): https://www.acts.co.za/national-gambling-act-2004/4__bets_and_wagers.php
-Acts Online, National Gambling Act 7 of 2004, section 12 (protection of minors): https://www.acts.co.za/national-gambling-act-2004/12__protection_of_minors.php
 Acts Online, Lotteries Act 57 of 1997, section 56 (unlawful lotteries and competitions): https://www.acts.co.za/lotteries-act-1997/56__unlawful_lotteries_and_competitions.php
 Last reviewed: 2026-12-13
