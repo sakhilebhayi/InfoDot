@@ -12,7 +12,7 @@ Brief: `~/Dot/briefs/INFODOT_PUBLIC_QA_LIBRARY.md`. Batch 10, researched on 2026
 - Extended producer responsibility: draft replacement regulations for comment (November 2026).
 - B-BBEE targets from the 2013 amended Codes; the 2019 changes could not be read on an official page.
 - Restraint of trade cited through a law journal note on Magna Alloys; court databases refuse automated access.
-- Solar NERSA registration size: Cape Town page says 100 MVA, the live solar solution says 100 kW.
+- Solar NERSA registration size: settled by Schedule 2 of the Electricity Regulation Act (up to 100 kW with a grid connection registers with the distributor; above 100 kW registers with NERSA; no grid connection is exempt), as NERSA restated on 3 February 2026. The City of Cape Town page's 100 MVA is its own authorisation category. The solar permission answer now says so; the live solar solution was already right.
 - Question 9 of the big customers area (depending on one big customer) was not written because batch 2 covers it; replaced with exclusivity and NDAs.
 
 
