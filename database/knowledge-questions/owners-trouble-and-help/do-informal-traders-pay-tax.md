@@ -20,7 +20,7 @@ SARS's Small Business Essential Tax Guide puts informal businesses in the same g
 
 You are taxed on profit: what you sell, less what you spent to earn it, such as stock, stall rent and transport to the market. That profit is added to any other income you have, such as a salary. At the time of writing, SARS's rates page gives the tax threshold for the 2027 tax year (1 March 2026 to 28 February 2027) as R99 000 for people under 65, R153 250 for people aged 65 and older and R171 300 for those aged 75 and older. Below that level of taxable income, no income tax is payable, but you may still have to file a return.
 
-Two other taxes can apply. Turnover tax is an optional, simpler tax on sales for businesses with turnover of up to R2.3 million a year; at the time of writing SARS's page shows a 0% rate on the first R600 000 of turnover. VAT registration becomes compulsory only when taxable sales pass R2.3 million in 12 months, so most small traders are not affected.
+Two other taxes can apply. Turnover tax is an optional, simpler tax on sales for businesses with turnover of up to R2.3 million a year; at the time of writing SARS's page shows a 0% rate on the first R600 000 of turnover. VAT registration becomes compulsory only when taxable sales pass R2.3 million in 12 months, so most small traders are not affected. SARS has applied that figure since 1 April 2026, although its Budget 2026 FAQ says the law making the change had not yet been promulgated.
 
 Registered traders also gain something: a tax number is asked for by many funders and government programmes, and records help you see whether the business is making money.
 
@@ -49,4 +49,5 @@ SARS, Rates of Tax for Individuals: https://www.sars.gov.za/tax-rates/income-tax
 SARS, Turnover Tax: https://www.sars.gov.za/types-of-tax/turnover-tax/
 SARS, Auto-registration for Personal Income Tax (29 September 2022): https://www.sars.gov.za/latest-news/auto-registration-for-personal-income-tax/
 SARS, Register for VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/register-for-vat/
-Last reviewed: 2026-12-13
+SARS, Budget 2026 Frequently Asked Questions (updated 12 August 2026): https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/
+Last reviewed: 2026-12-14

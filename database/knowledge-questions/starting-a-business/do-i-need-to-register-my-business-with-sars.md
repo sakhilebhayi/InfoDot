@@ -21,7 +21,7 @@ How you register depends on your structure. When CIPC registers a company, SARS 
 
 Most people with business income also become provisional taxpayers. Provisional tax means paying tax in advance on an estimate of the year's profit, usually twice a year, using a form called the IRP6. SARS states that all companies are registered for provisional tax automatically, and that individuals who earn business income other than a salary must register for it. Businesses on turnover tax, a simplified option for very small businesses, do not file the IRP6.
 
-Two other registrations depend on how the business grows. VAT becomes compulsory when your taxable sales in any 12-month period exceed, or are likely to exceed, a threshold set by law. At the time of writing, SARS's "Register for VAT" page gives that threshold as R2.3 million, with an application due within 21 business days of crossing it. Voluntary registration is possible below that level in certain circumstances. If you employ people, SARS says you must register as an employer within 21 business days of becoming one, unless none of your employees is liable for income tax.
+Two other registrations depend on how the business grows. VAT becomes compulsory when your taxable sales in any 12-month period exceed, or are likely to exceed, a threshold set by law. At the time of writing, SARS's "Register for VAT" page gives that threshold as R2.3 million, with an application due within 21 business days of crossing it. SARS has applied this figure since 1 April 2026, although its Budget 2026 FAQ says the law making the change had not yet been promulgated. Voluntary registration is possible below that level in certain circumstances. If you employ people, SARS says you must register as an employer within 21 business days of becoming one, unless none of your employees is liable for income tax.
 
 What to do
 1. Work out your structure: sole proprietor, partnership or company.
@@ -52,4 +52,5 @@ SARS, Starting a business and tax: Registering: https://www.sars.gov.za/business
 SARS, Register for VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/register-for-vat/
 SARS, Turnover tax: https://www.sars.gov.za/types-of-tax/turnover-tax/
 SARS, Registering as an employer: https://www.sars.gov.za/types-of-tax/pay-as-you-earn/registering/
-Last reviewed: 2026-12-13
+SARS, Budget 2026 Frequently Asked Questions (updated 12 August 2026): https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/
+Last reviewed: 2026-12-14
