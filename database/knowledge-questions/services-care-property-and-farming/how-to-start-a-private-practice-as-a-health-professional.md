@@ -26,7 +26,7 @@ The HPCSA's Ethical Rules of Conduct (Government Notice R717 of 2006, as amended
 - letterheads and accounts may show only listed details, including your registration number and practice code number;
 - advertising is allowed if it is not untruthful, misleading or likely to cause patients needless anxiety, and touting for patients is not;
 - you may not pay commission for referrals, accept commission on products you use, or share fees with someone who did not take part in the service;
-- partnerships and employment are limited to registered practitioners, with amendments in 2023 allowing room sharing and some arrangements with professionals registered under other health laws.
+- you may partner with or employ only registered practitioners (2023 amendments allow room sharing and some joint arrangements with other registered health professionals), and since November 2025 you may take employment only from employers the council has approved.
 
 The HPCSA also publishes a business practices policy and billing guidance; read the current versions on its website.
 
@@ -56,4 +56,5 @@ Board of Healthcare Funders, PCNS application forms: https://www.pcns.co.za/Appl
 Board of Healthcare Funders, PCNS notice on annual renewal (Medical Schemes Act regulations 1 and 5): https://www.pcns.co.za/documents/PCN_2023_ANNUAL_RENEWAL_REGISTRATION.pdf
 Department of Health, Ethical Rules of Conduct for Practitioners Registered under the Health Professions Act, GN R717, Government Gazette 29079 (4 August 2006): https://www.gov.za/sites/default/files/gcis_document/201409/29079b.pdf
 HPCSA, amendments to the Ethical Rules of Conduct, Board Notice 510 of 2023, Government Gazette 49720 (17 November 2023): https://www.gov.za/sites/default/files/gcis_document/202311/49720bn510.pdf
+HPCSA, amendment to the Ethical Rules of Conduct, Board Notice 856 of 2025, Government Gazette 53708 (21 November 2025): https://www.gov.za/sites/default/files/gcis_document/202511/53708bn856.pdf
 Last reviewed: 2026-12-13
