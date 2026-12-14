@@ -21,7 +21,7 @@ Section 12B is covered step by step in InfoDot's solution on power resilience an
 
 Renting your premises matters. SARS's guide gives an example in which a tenant fixed a system to the landlord's property so that it could not be moved and became the landlord's property; the tenant could not claim the deduction. A leased solar system is usually the owner's asset, not yours.
 
-Section 12L is different. It allows a deduction of 95 cents for every kilowatt hour of energy saved in your trade, measured against a starting baseline. You need a certificate from the South African National Energy Development Institute (SANEDI), based on a measurement and verification report. SARS's Interpretation Note 95 (Issue 3, 4 July 2024) says energy generated from renewable sources such as solar generally does not qualify, and that no deduction is allowed if you get another government benefit for the same savings. That note says the deduction applies to years of assessment ending before 1 January 2026. The consolidated Act on Acts Online, read on 13 December 2026, shows section 12L amended in 2026 to cover years of assessment ending before 1 January 2031. Because the two disagree on the date, confirm the current position before you plan around it.
+Section 12L is different. It allows a deduction of 95 cents for every kilowatt hour of energy saved in your trade, measured against a starting baseline. You need a certificate from the South African National Energy Development Institute (SANEDI), based on a measurement and verification report. SARS's Interpretation Note 95 (Issue 3, 4 July 2024) says energy generated from renewable sources such as solar generally does not qualify, and that no deduction is allowed if you get another government benefit for the same savings. The section was amended in 2026: SARS's guide Taxation in South Africa 2026 says it now applies to years of assessment ending before 1 January 2031, so the earlier end date in Interpretation Note 95 is out of date.
 
 Equipment that saves energy without generating it, such as efficient lighting or a heat pump, does not fall under section 12B. Its cost is generally claimed through the ordinary allowances for business assets.
 
@@ -49,4 +49,5 @@ SARS, Guide on the Allowances and Deductions Relating to Assets Used in the Gene
 SARS, Interpretation Note 95 (Issue 3), Deduction for energy efficiency savings (4 July 2024): https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IntR-IN-95-Deduction-for-energy-efficiency-savings.pdf
 Income Tax Act, section 12B, Acts Online: https://www.acts.co.za/income-tax/12b__deduction_in_respect_of_certain_machinery_plant_implements_utensils_and_articles_
 Income Tax Act, section 12L, Acts Online: https://www.acts.co.za/income-tax/12l__deduction_in_respect_of_e
-Last reviewed: 2026-12-13
+SARS, Taxation in South Africa 2026, section 2.6.30: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-Gen01-Taxation-in-South-Africa.pdf
+Last reviewed: 2026-12-15
