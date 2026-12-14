@@ -5,7 +5,7 @@ topics: Money and cash flow | People and teams
 tags: employment tax incentive, ETI, YES programme, SETA, skills development levy, learnership allowance, section 12H, dtic incentives, hiring subsidy
 duration: 2
 duration_type: weeks
-evidence: Based on the SARS employer guide PAYE-GEN-01-G05 (revision 17), SARS Interpretation Note 20 (Issue 9), the SARS Skills Development Levy page, the YES B-BBEE FAQs 2025 and the dtic incentives page, all read on 2 December 2026. The exact YES level uplift percentages and current SETA grant windows could not be confirmed on an official page and are flagged for checking.
+evidence: Based on the SARS employer guide PAYE-GEN-01-G05 (revision 17), the SARS Guide to the Employment Tax Incentive (Issue 5, section 4.1, read on 14 December 2026, for the minimum wage rule per employee), SARS Interpretation Note 20 (Issue 9), the SARS Skills Development Levy page, the YES B-BBEE FAQs 2025 and the dtic incentives page, all read on 2 December 2026. The exact YES level uplift percentages and current SETA grant windows could not be confirmed on an official page and are flagged for checking.
 ---
 Several government schemes can lower what it costs a South African small business to employ and train people. The best known are the Employment Tax Incentive (ETI), which lets you pay less PAYE to SARS for young, lower-paid employees, the Youth Employment Service (YES), which rewards 12-month youth jobs with B-BBEE recognition, SETA grants for training, and the learnership tax deduction. The dtic also runs incentive schemes, but most are aimed at manufacturers, exporters and larger projects.
 
@@ -21,7 +21,7 @@ Owners of registered South African businesses that already pay, or plan to pay, 
 Before chasing any incentive, confirm three things.
 1. You are registered for employees' tax (PAYE) with SARS. The SARS ETI guide says employers not registered for PAYE are not eligible to claim.
 2. Your tax affairs are in order. For ETI, SARS says an employer cannot reduce its PAYE if, on the last day of the month, it has failed to submit any return or has tax debt outstanding. The exceptions are a deferral or compromise agreement, a debt suspended pending an objection or appeal, or total debt under R100.
-3. You pay at least the legal minimum. SARS says that if any employee is paid below the National Minimum Wage, the whole ETI claim for that month is disqualified. The National Minimum Wage has been R30.23 an hour since 1 March 2026 (check the Department of Employment and Labour for any change).
+3. You pay each employee you claim for at least the legal minimum. SARS's guides say you cannot claim the ETI for an employee in a month where that employee's wage is below the applicable minimum: the higher of the National Minimum Wage and any sectoral determination or bargaining council rate, or R2 500 for a full month where no minimum applies. You lose the claim for that employee for that month, not for your other qualifying employees. A month with unpaid leave can push a wage below the minimum. The National Minimum Wage has been R30.23 an hour since 1 March 2026 (check the Department of Employment and Labour for any change).
 
 ## Step 2: Work out whether the Employment Tax Incentive applies
 ETI is claimed through your monthly PAYE return. An employee qualifies if, according to SARS guide PAYE-GEN-01-G05 (revision 17):
@@ -74,7 +74,7 @@ The dtic lists many schemes on its incentives page, such as the Export Marketing
 
 ## Common mistakes and when to get help
 - Claiming ETI for someone over 29, earning R7 500 or more, or who is a relative.
-- Paying one employee below minimum wage and losing the entire month's claim.
+- Paying an employee below the minimum wage in a month, including through unpaid leave, and losing that employee's claim for the month.
 - Not claiming within the reconciliation period and forfeiting the amount.
 - Claiming while tax returns are outstanding.
 - Signing a "learnership" that is not registered with a SETA.
@@ -87,9 +87,10 @@ Employment Tax Incentive: SARS: https://www.sars.gov.za/businesses-and-employers
 Interpretation Note 20 (Issue 9), Additional deduction for learnership agreements: SARS: https://www.sars.gov.za/legal-intr-in-20-additional-deduction-for-learnership-agreements (10 April 2025).
 Skills Development Levy: SARS: https://www.sars.gov.za/businesses-and-employers/skills-development-levy/ (undated).
 Budget 2026 Frequently Asked Questions: SARS: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ (2026).
+Guide to the Employment Tax Incentive (Issue 5), section 4.1: SARS: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-ETI01-Guide-to-the-Employment-Tax-Incentive.pdf (27 July 2026).
 B-BBEE FAQs 2025: Youth Employment Service: https://blog.yes4youth.co.za/hubfs/B-BBEE-FAQs-2025.pdf (2025).
 B-BBEE Gazette and Practice Note: Youth Employment Service: https://www.yes4youth.co.za/bbee-gazette-and-practice (undated).
 Breakdown of 1% Skills Development Levy (SETA Grant Regulations 2022 infographic, published by MerSETA): https://www.merseta.org.za/wp-content/uploads/2023/02/SETA-Grant-Regulations-2022_Infographic.pdf (February 2023).
 Incentives: the dtic: https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/ (undated).
 Export Marketing and Investment Assistance: gov.za: https://www.gov.za/services/services-organisations/business-incentives/export-marketing-and-investment-assistance (undated).
-Last reviewed: 2026-12-02.
+Last reviewed: 2026-12-14.
