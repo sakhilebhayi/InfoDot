@@ -17,12 +17,12 @@ You bake dog biscuits or cook meals for pets at home, friends ask to buy them, a
 In short
 Yes, but pet food, including treats, is a regulated product in South Africa. Before you sell it, each product must be registered with the Registrar of the Fertilizers, Farm Feeds, Agricultural Remedies and Stock Remedies Act (Act 36 of 1947) at the national Department of Agriculture. Registration needs a laboratory analysis and an approved label, and can take months, so plan it before you launch.
 
-The government's service page says that to manufacture, import or sell farm feed or pet food you must be registered under Act 36, and it describes the application as registering a product. There is a specific application form for pet food, including complementary pet food and treats. A complementary food is one that is not meant to be the animal's whole diet, such as a biscuit or chew.
+The government's service page says that to manufacture, import or sell farm feed or pet food you must be registered under Act 36, and it describes the application as registering a product. There is a specific application form for pet food, including complementary pet food and treats. A complementary food is one that is not meant to be the animal's whole diet, such as a biscuit or chew. The Registrar's 2015 guideline on registering farm feeds exempts chews, toys and exercisers made of raw hide, hooves, ears, bones or ligaments from registration, unless the label claims a nutritional value or benefit for the animal, such as digestibility or tartar control.
 
 The process on the official page is:
 First, send a sample of the product to an accredited laboratory for analysis and get a certificate.
 Second, prepare your proposed label or packaging, a covering letter explaining the application, and proof that you have paid the prescribed fee.
-Third, complete the pet food application form, sign it before a commissioner of oaths, and send one original and one copy to the Registrar of Act 36 in Pretoria, by post or by hand.
+Third, complete the pet food application form, sign it before a commissioner of oaths, and send one original and one copy to the Registrar of Act 36 in Pretoria, by post or by hand. The 2015 form says it must only be signed by a person registered under section 20(3) of the Natural Scientific Professions Act, 2003, and asks for proof of that registration, so if you are not registered yourself, a registered professional must sign it.
 
 The page says processing can take up to four months and that a registration lasts three years before it must be renewed. The fees are set in a tariff notice linked from that page and change each year, so check the current figure there instead of relying on an older one.
 
@@ -52,4 +52,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 
 ## Sources
 South African Government, Register farm feeds and pet food (Act 36 of 1947): https://www.gov.za/services/fertilizers-farm-feeds-agricultural-remedies/register-farm-feeds-and-pet-food
+Registrar: Act No. 36 of 1947, Guidelines on the data and documents required for registration of farm feeds in South Africa, 2015 (section 1.4.3, exempt pet chews): https://www.gov.za/sites/default/files/gcis_documents/farm-feed-guidelines-2015.pdf
+Registrar: Act No. 36 of 1947, Application form for the registration of pet food (including complementary pet food or treat), FF/PF_01, 2015: https://www.gov.za/sites/default/files/gcis_documents/Pet%20Food.2015.pdf
 Last reviewed: 2026-12-13
