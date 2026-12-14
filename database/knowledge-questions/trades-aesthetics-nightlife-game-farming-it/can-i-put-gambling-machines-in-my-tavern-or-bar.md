@@ -48,7 +48,7 @@ This is general information, not legal, tax or accounting advice. For your own s
 ## Sources
 Acts Online, National Gambling Act 7 of 2004, section 9 (unlicensed dealing in machines unlawful): https://www.acts.co.za/national-gambling-act-2004/9__unlicensed_dealing_in_machines_and_devices_unlawful
 Acts Online, National Gambling Act 7 of 2004, section 26 (limited pay-out machines): https://www.acts.co.za/national-gambling-act-2004/26__limited_pay_out_machines
-Acts Online, National Gambling Act 7 of 2004, section 12 (protection of minors): https://www.acts.co.za/national-gambling-act-2004/12__protection_of_minors
+National Gambling Act 7 of 2004 (original text, hosted by the Western Cape Gambling and Racing Board), section 12 (protection of minors): https://www.wcgrb.co.za/wp-content/uploads/2019/08/National-Gambling-Act-7-of-2004.pdf
 Acts Online, Limited payout machine regulations 2000, regulation 1 (definitions of route operator, site operator, independent site operator): https://www.acts.co.za/national-gambling-act-2004/r1425_1__definitions
 Acts Online, Limited payout machine regulations 2000, regulation 3 (number of machines per site): https://www.acts.co.za/national-gambling-act-2004/r1425_3__number_of_limited_pay
 Acts Online, Limited payout machine regulations 2000, regulation 39 (unsuitable locations): https://www.acts.co.za/national-gambling-act-2004/r1425_39__unsuitable_locations

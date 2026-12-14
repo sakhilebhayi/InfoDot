@@ -21,7 +21,7 @@ Location matters most. People come because they need a document now, so being on
 
 Your customers bring identity documents, payslips, CVs and passwords for job sites and government portals. That is personal information under POPIA, so delete scans and files after each session, log customers out of their accounts, and do not keep copies you do not need. Set up the computers so that each user starts with a clean session and cannot install software.
 
-A few licensing rules may apply. The Businesses Act lists businesses that need a municipal business licence, including keeping three or more machines or devices that people pay to use for games or amusement, and selling meals or perishable food. If you plan paid gaming on several computers or consoles, or you sell food, ask your municipality which licence you need and check zoning for the premises. Under the National Gambling Act no one may make an interactive game, meaning online gambling, available unless it is licensed, or allow premises they control to be used for unlicensed gambling. Do not let your computers be used for online betting or similar games.
+A few licensing rules may apply. The Businesses Act lists businesses that need a municipal business licence, including keeping three or more machines or devices that people pay to use for games or amusement, and selling meals or perishable food. If you plan paid gaming on several computers or consoles, or you sell food, ask your municipality which licence you need and check zoning for the premises. Under the National Gambling Act no one may make an interactive game, meaning online gambling, available unless it is authorised under that Act or another national law, or allow premises they control to be used for unlicensed gambling. Do not let your computers be used for online betting or similar games.
 
 Selling internet access to people on their own phones and laptops is different from letting them use your computers. If you want to sell wifi vouchers as well, the licence exemption rules of the Independent Communications Authority of South Africa (ICASA) for resellers apply, and your internet package must allow resale. If customers play games or watch films on your machines for payment, ask the Film and Publication Board whether you count as an exhibitor.
 
@@ -48,7 +48,7 @@ This is general information, not legal, tax or accounting advice. For your own s
 ## Sources
 Businesses Act 71 of 1991, Schedule 1 (businesses that need a licence), Acts Online: https://www.acts.co.za/businesses-act-1991/schedule_1_businesses_in_respect_of_which_a_licence_is_required.php
 National Gambling Act 7 of 2004, section 10 (unlicensed use of premises), Acts Online: https://www.acts.co.za/national-gambling-act-2004/10__unlicensed_use_of_premises_unlawful.php
-National Gambling Act 7 of 2004, section 11 (unauthorised interactive gaming), Acts Online: https://www.acts.co.za/national-gambling-act-2004/11__unauthorised_interactive_gaming_unlawful.php
+National Gambling Act 7 of 2004 (original text, hosted by the Western Cape Gambling and Racing Board), section 11 (unauthorised interactive gaming): https://www.wcgrb.co.za/wp-content/uploads/2019/08/National-Gambling-Act-7-of-2004.pdf
 ICASA, Services Licensing (licence exemptions for resellers): https://www.icasa.org.za/pages/services-licencing
 Films and Publications Act 65 of 1996, section 18 (distributors and exhibitors of films and games), Acts Online: https://www.acts.co.za/films-and-publications-act-1996/18__classification_of_films_and_games.php
 Last reviewed: 2026-12-13
