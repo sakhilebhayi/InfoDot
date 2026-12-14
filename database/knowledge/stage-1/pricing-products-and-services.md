@@ -37,7 +37,7 @@ Break-even units = fixed costs ÷ (price − variable cost per unit). Corporate 
 Cost-plus (price = total cost × (1 + markup)) is simple and guarantees the floor but ignores what customers would pay. Competitive pricing is only safe when your costs are genuinely comparable to the competitor you are copying. Value-based pricing — pricing on what the product is worth to a specific segment against their next-best alternative — earns the most, but per Dholakia it needs a defined segment and sensibly-priced competition, and it cannot rescue a structurally low price. Many businesses run cost-plus as the floor and value-based on their top products.
 
 ## Step 7 — South African VAT on displayed prices
-The standard VAT rate is 15% (the announced 2025 increase was reversed; rate maintained at 15% — as at October 2026 on sars.gov.za). Section 65 of the VAT Act requires a vendor's advertised or quoted prices to include VAT, or to show the inclusive and exclusive price with equal prominence. Inclusive price = exclusive price × 1.15. VAT registration is compulsory from R2.3 million of taxable supplies in 12 months (as at October 2026); if you are not registered, you charge no VAT.
+The standard VAT rate is 15% (the announced 2025 increase was reversed; rate maintained at 15%, as at October 2026 on sars.gov.za). Section 65 of the VAT Act requires a vendor's advertised or quoted prices to include VAT, or to show the inclusive and exclusive price with equal prominence. Inclusive price = exclusive price × 1.15. VAT registration is compulsory from R2.3 million of taxable supplies in 12 months (applied by SARS since 1 April 2026, although the amending law had not yet been promulgated at the time of writing); if you are not registered, you charge no VAT.
 
 ## Step 8 — Raise prices without losing the room
 Announce in advance (established practice runs to 90 days' notice for business customers); call it a price increase, not an "adjustment" — euphemisms erode trust; give a short honest reason and the effective date; do not apologise or sound tentative; treat all customers consistently. Softeners that work: grandfather loyal clients for a defined period, or introduce a good/better/best tier so customers choose their price point.
@@ -62,4 +62,5 @@ How to Raise Prices Without Losing Customers — SCORE — https://www.score.org
 Value-Added Tax — SARS — https://www.sars.gov.za/types-of-tax/value-added-tax/ — checked 30 October 2026.
 Prices advertised or quoted to include tax (VAT Act 89 of 1991, s65) — Acts Online — https://www.acts.co.za/value-added-tax-act-1991/65__prices_advertised_or_quoted_to_include_tax — undated.
 How Much Should I Charge As a Consultant? — MBO Partners — https://www.mbopartners.com/blog/guide/how-much-should-i-charge-as-a-consultant-guide/ — 4 November 2024.
-Last reviewed: 2026-10-30.
+Budget 2026 Frequently Asked Questions: SARS: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ (updated 12 August 2026).
+Last reviewed: 2026-12-14.

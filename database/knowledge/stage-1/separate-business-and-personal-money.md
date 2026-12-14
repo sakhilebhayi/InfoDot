@@ -31,7 +31,7 @@ Once a month, record every transaction in your ledger, spreadsheet or accounting
 Tick every book entry against the bank statement, line by line. Investigate anything unmatched. Log the exceptions — the cash sale, the business cost that hit a personal card — and bring them into the books explicitly. A reconciled month is closed; you never have to think about it again.
 
 ## Step 6 — Monthly: review
-Read three numbers: income versus expenses for the month; the rolling 12-month turnover (watching the R2.3 million compulsory VAT threshold, as at October 2026); and what the business owes and is owed. Then check the tax money — provisional tax, VAT if registered, PAYE if you employ — is actually set aside, not resting in the spending balance.
+Read three numbers: income versus expenses for the month; the rolling 12-month turnover (watching the R2.3 million compulsory VAT threshold that SARS has applied since 1 April 2026, while the amending law awaits promulgation); and what the business owes and is owed. Then check the tax money (provisional tax, VAT if registered, PAYE if you employ) is actually set aside, not resting in the spending balance.
 
 ## Step 7 — Keep the archive five years
 SARS requires records kept for five years from the date the return was submitted; where a required return was never filed, the duty runs indefinitely until it is; and records must be kept longer while an audit, objection or appeal is running. Employers keep Compensation Fund records four years. Design the archive once — year, then month, then document — and the five-year rule costs nothing.
@@ -58,4 +58,5 @@ Corporate Income Tax — SARS — https://www.sars.gov.za/types-of-tax/corporate
 Tax Practitioners — SARS — https://www.sars.gov.za/client-segments/tax-practitioners/ — updated 27/10/2026.
 Annual returns — CIPC — https://annualreturns.cipc.co.za/ — seen 30/10/2026.
 Compensation Fund: obligations of the employer — Department of Employment and Labour — https://www.labour.gov.za/compensation-fund-obligations-of-the-employer — 2019.
-Last reviewed: 2026-10-30.
+Budget 2026 Frequently Asked Questions: SARS: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ (updated 12 August 2026).
+Last reviewed: 2026-12-14.

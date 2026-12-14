@@ -27,7 +27,7 @@ With the CIPC documents, if you did not do it through BizPortal. Route every bus
 ## Step 4 — Set up with SARS
 A new company is registered for income tax automatically through SARS's direct interface with CIPC; your job is to set up the eFiling profile and run provisional tax (IRP6 instalments). A sole proprietor declares business profits in their personal return and usually becomes a provisional taxpayer.
 
-VAT is separate and turnover-driven: registration is compulsory once taxable supplies in any consecutive 12 months exceed — or will exceed — R2.3 million (the threshold rose from R1 million on 1 April 2026; as at October 2026 on sars.gov.za). Apply within 21 business days of becoming liable, on eFiling. Voluntary registration is possible from R120,000 of taxable supplies in the past 12 months, in defined circumstances. Watch your rolling 12-month turnover so the threshold never surprises you.
+VAT is separate and turnover-driven: registration is compulsory once taxable supplies in any consecutive 12 months exceed, or will exceed, R2.3 million (SARS has applied this figure, up from R1 million, since 1 April 2026, although the amending law had not yet been promulgated at the time of writing). Apply within 21 business days of becoming liable, on eFiling. Voluntary registration is possible from R120,000 of taxable supplies in the past 12 months, in defined circumstances. Watch your rolling 12-month turnover so the threshold never surprises you.
 
 ## Step 5 — The day you hire your first employee
 Two sides, both compulsory. SARS side: register as an employer within 21 business days (eFiling, or form EMP101e). The PAYE registration includes UIF collection; SDL is 1% of payroll but you are exempt while expected salaries for the next 12 months stay under R500,000. UIF contributions are 1% from you plus 1% from the employee, on pay up to a ceiling of R17,712 per month (figures as at October 2026). The monthly EMP201 return and payment are due within seven days after month-end.
@@ -66,4 +66,5 @@ How to register with the UIF — Department of Employment and Labour — https:/
 Beneficial ownership and annual returns — CIPC — https://www.cipc.co.za/?page_id=16055 and https://annualreturns.cipc.co.za/ — seen 30/10/2026.
 FAQ (Information Officer registration) — Information Regulator — https://inforegulator.org.za/faq/ — seen 30/10/2026.
 BizPortal — CIPC — https://www.bizportal.gov.za/ — seen 30/10/2026.
-Last reviewed: 2026-10-30.
+Budget 2026 Frequently Asked Questions: SARS: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ (updated 12 August 2026).
+Last reviewed: 2026-12-14.

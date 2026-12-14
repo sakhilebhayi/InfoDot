@@ -19,7 +19,7 @@ You must register for VAT once the value of your taxable sales in any 12 months 
 
 VAT, value-added tax, is a tax that registered businesses (called vendors) add to most of their prices and pay over to SARS, after subtracting the VAT they paid on their own business purchases. Only taxable sales count towards the threshold. Taxable sales are those charged at the standard rate, currently 15%, or at the zero rate, such as certain basic foods and exports. Exempt sales, such as residential rent and financial services, do not count, and a business that makes only exempt sales cannot register at all.
 
-The threshold rose on 1 April 2026. SARS's own VAT pages say the compulsory threshold went from R1 million to R2.3 million and the voluntary threshold from R50 000 to R120 000, and that SARS is administering new registrations on the higher figures. Many older websites still quote R1 million, so check the SARS page before you decide.
+The threshold rose on 1 April 2026. SARS's own VAT pages say the compulsory threshold went from R1 million to R2.3 million and the voluntary threshold from R50 000 to R120 000, and that SARS is administering new registrations on the higher figures. SARS's Budget 2026 FAQ adds that the law making the change had not yet been promulgated at the time of writing. Many older websites still quote R1 million, so check the SARS page before you decide.
 
 The test is a rolling one. It looks at any 12 consecutive months, whatever your financial year, so a strong few months can push you over in the middle of the year. A business may also choose to register voluntarily once its taxable sales over the past 12 months exceed R120 000, subject to conditions on SARS's page. Voluntary registration can suit a business that sells mainly to other VAT vendors, who can claim back the VAT you charge them. It means charging VAT to every customer and filing returns, usually every two months.
 
@@ -51,4 +51,4 @@ SARS, Register for VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/reg
 SARS, Value-Added Tax: https://www.sars.gov.za/types-of-tax/value-added-tax/
 SARS, Budget 2026 Frequently Asked Questions: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/
 SARS, Tax Guide for Small Businesses 2025/2026: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-Gen09-Tax-Guide-for-Small-Businesses.pdf
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14

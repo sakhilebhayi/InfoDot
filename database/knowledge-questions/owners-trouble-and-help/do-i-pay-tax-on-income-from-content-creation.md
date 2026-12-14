@@ -25,7 +25,7 @@ Money from platforms and brands outside South Africa is not exempt. South Africa
 
 Because no employer deducts tax from this income, you will probably need to register for provisional tax, which means paying tax on the expected income in two instalments during the year. You may deduct costs that you spend to earn the income, but private costs are not deductible, and items used both privately and for the business, such as a phone, clothing or travel, must be split.
 
-At the time of writing, SARS's guide says VAT registration becomes compulsory once your taxable supplies pass R2.3 million in any 12 months, and voluntary registration is possible above R120 000. Taxable supplies here means your total sales and fees before costs, not your profit. Turnover tax, a simplified tax for small businesses, is an option for some creators, but SARS warns it is not the right choice for everyone.
+At the time of writing, SARS's guide says VAT registration becomes compulsory once your taxable supplies pass R2.3 million in any 12 months, and voluntary registration is possible above R120 000. SARS has applied these figures since 1 April 2026, although its Budget 2026 FAQ says the law making the change had not yet been promulgated. Taxable supplies here means your total sales and fees before costs, not your profit. Turnover tax, a simplified tax for small businesses, is an option for some creators, but SARS warns it is not the right choice for everyone.
 
 What to do
 1. Register with SARS for income tax if you are not already registered, and ask whether you must register for provisional tax.
@@ -52,4 +52,5 @@ This is general information, not legal, tax or accounting advice. For your own s
 SARS, Social media influencers and content creators: https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/social-media-influencers-and-content-creators/
 SARS, Guide to Taxation of Income Received by Social Media Influencers and Content Creators: https://www.sars.gov.za/guide-to-taxation-of-income-received-by-social-media-influencers-and-content-creators/
 SARS, GEN-REG-01-G06 Taxation of Income Received by Social Media Influencers and Content Creators, External Guide: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf
-Last reviewed: 2026-12-13
+SARS, Budget 2026 Frequently Asked Questions (updated 12 August 2026): https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/
+Last reviewed: 2026-12-14
