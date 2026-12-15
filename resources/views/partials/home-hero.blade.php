@@ -80,7 +80,7 @@
                                 <p class="ho-office__count"><strong>{{ $lib['count'] }}</strong><span class="ho-small">processes in {{ count($lib['areas']) }} areas</span></p>
                                 {{-- Searches the titles listed in the library further down. Without the script it stays hidden. --}}
                                 <div class="ho-find ho-find--office" data-ho-find hidden>
-                                    <form class="lp-search ho-find__box" action="{{ route('process-library') }}" method="GET" role="search"><label for="ho-find-office" class="ix-sr">Find a process</label><span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span><input id="ho-find-office" type="search" class="lp-search__input" placeholder="Find a process" autocomplete="off" data-ho-find-input><button type="submit" class="lp-search__go" aria-label="See every process"><x-ix.arrow /></button></form>
+                                    <x-dot.search :page="true" id="ho-find-office" name="find" :action="route('process-library')" label="Find a process" placeholder="Find a process" data-ho-find-input="" />
                                     <ul class="ho-find__hits" role="list" aria-live="polite" data-ho-find-hits></ul>
                                 </div>
                                 <a class="ho-office__browse" href="#library">Browse the library</a>

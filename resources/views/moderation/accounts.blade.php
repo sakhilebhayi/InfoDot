@@ -10,7 +10,7 @@
 
     <form method="get" action="{{ route('moderation.accounts') }}" class="ix-dir__filters" role="search" aria-label="Find an account">
         {{-- On a phone the filter bar is a two-column grid; one field alone takes the whole row. --}}
-        <label class="ix-dir__filter" style="grid-column: 1 / -1"><span>Name or email</span><input class="ix-input" type="search" name="q" maxlength="120" value="{{ $q }}" autocomplete="off"></label>
+        <label class="ix-dir__filter" style="grid-column: 1 / -1"><span>Name or email</span><input class="dsr-filter" type="search" name="q" maxlength="120" value="{{ $q }}" autocomplete="off"></label>
         <button type="submit" class="ix-btn">Find</button>
         @if ($q !== '')<a class="ix-btn ix-btn--ghost" href="{{ route('moderation.accounts') }}">Clear</a>@endif
     </form>

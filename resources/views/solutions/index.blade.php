@@ -24,8 +24,7 @@
             <div class="ix-board__bar" style="margin-bottom:16px">
                 <label class="ix-board__find" style="max-width:420px">
                     <span class="ix-sr">Filter solutions</span>
-                    <span class="material-symbols-rounded" aria-hidden="true">filter_list</span>
-                    <input type="search" x-model="q" placeholder="Filter by title, tag or words" aria-label="Filter solutions by title, tag or words" autocomplete="off">
+                    <input class="dsr-filter" type="search" x-model="q" placeholder="Filter by title, tag or words" aria-label="Filter solutions by title, tag or words" autocomplete="off">
                 </label>
                 <label class="ix-sortby">
                     <span>Sort</span>

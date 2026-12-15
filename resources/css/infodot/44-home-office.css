@@ -111,8 +111,8 @@
 .ho-lib { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .ho-lib .hp-textlink { margin-top: 18px; }
 .ho-find { margin-top: 24px; }
-/* The process finders wear the same search box as "Stuck on something?" (.lp-search); only the width is set here. */
-.ho-find .lp-search { max-width: 620px; margin: 0; }
+/* The process finders are the top bar's search pill, like every search box (owner, 2026-12-15); only the width is set here. */
+.ho-find .dsr.dsr--page { --dsr-page-w: 620px; }
 .ho-find__hits { margin: 6px 0 0; padding: 0; list-style: none; }
 .ho-find__hits li { display: flex; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); }
 .ho-find__hits li span { margin-left: auto; color: var(--ix-text-3); font-size: var(--dot-text-small-size); text-align: right; }
@@ -138,7 +138,7 @@
 .ho-bars__n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ho-ask__list { margin: 6px 0 0; padding: 0; list-style: none; }
 .ho-ask__list li { padding: 6px 0; }
-.ho-ask .lp-search { width: 100%; max-width: 620px; margin: 0 0 12px; }
+.ho-ask .dsr.dsr--page { --dsr-page-w: 620px; margin: 0 0 12px; }
 
 /* One process opened */
 .ho-doc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); margin-top: 36px; }

@@ -17,7 +17,7 @@
 .ix-inbox__count { font-size: var(--dot-text-body-sm-size); color: var(--ix-text-3); font-variant-numeric: tabular-nums; }
 .ix-inbox__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; margin: 0; }
 .ix-inbox__filters .ix-btn { height: 36px; }
-.ix-inbox__search .ix-input { min-width: 200px; }
+.ix-inbox__search .dsr-filter { min-width: 200px; }
 .ix-inbox__rows { margin: 0; padding: 0; list-style: none; }
 
 .ix-inrow { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 16px; align-items: start; padding: 16px 20px; border-top: 1px solid var(--ix-rule); transition: background-color var(--ix-dur-fast) var(--ix-ease-out); }

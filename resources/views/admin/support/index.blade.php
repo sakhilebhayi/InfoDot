@@ -17,7 +17,7 @@
     </ul>
 
     <form class="ix-gigs__filter" method="get" action="{{ route('admin.support') }}" role="search">
-        <div><label class="ix-label" for="s-q">Reference, name, email or subject</label><input class="ix-input" id="s-q" name="q" type="search" value="{{ $f['q'] ?? '' }}" maxlength="80"></div>
+        <div><label class="ix-label" for="s-q">Reference, name, email or subject</label><input class="dsr-filter" id="s-q" name="q" type="search" value="{{ $f['q'] ?? '' }}" maxlength="80"></div>
         <div><label class="ix-label" for="s-d">Department</label>
             <select class="ix-select" id="s-d" name="department"><option value="">All</option>@foreach ($departments as $k => $d)<option value="{{ $k }}" @selected(($f['department'] ?? '') === $k)>{{ $d['label'] }}</option>@endforeach</select></div>
         <div><label class="ix-label" for="s-p">Platform</label>

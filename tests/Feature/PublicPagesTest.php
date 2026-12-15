@@ -307,7 +307,8 @@ class PublicPagesTest extends TestCase
     public function test_every_search_button_is_the_arrow_from_the_infodot_logo(): void
     {
         $landing = $this->get('/')->assertOk()->getContent();
-        $this->assertMatchesRegularExpression('/class="lp-search__go"[^>]*aria-label="Search"[^>]*><span class="ix-arrow"/', $landing);
+        // Owner, 2026-12-15: every search box is the top bar's pill, the gold arrow from the logo in a dark circle.
+        $this->assertMatchesRegularExpression('/class="dsr-go" aria-label="Search practical business solutions"><span class="dsr-arrow"/', $landing);
 
         $results = $this->get('/solution-results?search=register')->assertOk()->getContent();
         $this->assertMatchesRegularExpression('/class="ix-btn ix-btn--arrow"[^>]*aria-label="Search"[^>]*><span class="ix-arrow"/', $results);
