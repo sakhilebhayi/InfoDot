@@ -74,17 +74,26 @@
 
 .ix-kc__field > .material-symbols-rounded { color: var(--ix-text-3); }
 
+/* The field wears the shared .ix-input class; inside the bar it gives up its own box, and the bar shows focus (:focus-within). */
+.ix-kc__field .ix-kc__input,
+.ix-kc__field .ix-kc__input:hover,
+.ix-kc__field .ix-kc__input:focus {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
 .ix-kc__input {
     min-width: 0;
     height: 46px;
-    border: 0;
-    background: transparent;
     color: var(--ix-text);
     font: 400 var(--dot-text-body-lg-size)/1.3 var(--ix-font);
     caret-color: var(--ix-knowledge);
 }
 
-.ix-kc__input:focus { outline: none; }
+.ix-kc__field .ix-kc__input:focus,
+.ix-kc__field .ix-kc__input:focus-visible { outline: none; }
 .ix-kc__input::placeholder { color: var(--ix-text-3); }
 .ix-kc__go { height: 46px; padding-inline: 22px; }
 

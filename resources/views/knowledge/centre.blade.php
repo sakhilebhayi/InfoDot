@@ -23,7 +23,7 @@
             <div class="ix-kc__field">
                 <span class="material-symbols-rounded" aria-hidden="true">search</span>
                 <input id="kc-search" type="search" name="search" maxlength="200" autocomplete="off" required
-                       placeholder="For example: registering for VAT" class="ix-kc__input">
+                       placeholder="For example: registering for VAT" class="ix-input ix-kc__input">
                 <button type="submit" class="ix-btn ix-btn--primary ix-kc__go">Search</button>
             </div>
         </form>
