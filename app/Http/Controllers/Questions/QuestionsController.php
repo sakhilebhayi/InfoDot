@@ -14,6 +14,7 @@ use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
 use App\Support\Input;
 use App\Support\KnowledgePreview;
+use App\Support\QuestionViews;
 use App\Support\Related;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -76,6 +77,9 @@ class QuestionsController extends Controller
     {
         $reader = auth()->user();
         $question = Questions::where('id', $qid)->with(['topics', 'attachments', 'mentions.mentionedUser', 'mentions.mentionedTeam'])->first();
+
+        // The knowledge centre's "Most read" rests on this count: public questions only, no reader details kept.
+        app(QuestionViews::class)->count($question, request());
 
         // A signed-out visitor is given the preview and the way in; reading needs an account.
         if ($door = KnowledgePreview::door($reader, $question)) {
