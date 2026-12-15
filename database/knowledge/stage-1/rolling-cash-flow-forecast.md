@@ -24,23 +24,23 @@ Keep a direct cash forecast with one column per week for the next 13 weeks (one 
 
 Thirteen weeks is the standard horizon because it is long enough to see a problem coming and short enough to stay accurate week by week. This exact model is what lenders, acquirers and turnaround practitioners ask for when a company's cash is under pressure — it is the standard liquidity tool of corporate restructuring — and professional bodies such as ACCA recommend the same discipline for small businesses: forecast ahead, then compare what actually happened against the forecast at least monthly, ideally weekly. The weekly comparison is what makes your numbers honest over time.
 
-## Step 1 — Set up the sheet and the true opening balance
+## Step 1: Set up the sheet and the true opening balance
 Open a spreadsheet. Columns: the next 13 weeks, with the current week as week 1. Rows in three blocks: cash coming in, cash going out, and balances (opening balance, net movement, closing balance).
 
 Then enter the true opening cash position: the reconciled bank balance — today's bank statement balance, plus deposits already on their way in, minus payments you have released that have not yet cleared. If this first number is wrong, every week after it is wrong.
 
-## Step 2 — Map the cash coming in
+## Step 2: Map the cash coming in
 Work through your list of unpaid invoices (the debtors book) and place each one in the week you realistically expect the money — based on how that customer has actually paid before, not on the due date printed on the invoice. A customer who always pays at 45 days goes in at 45 days. Add cash sales as a weekly average from recent history. Be pessimistic about new customers until they have a payment record.
 
-## Step 3 — Map the cash going out
+## Step 3: Map the cash going out
 List payments week by week from the creditors book plus the fixed diary: wages and the PAYE/UIF payment date, rent, insurance, loan instalments, and tax on its statutory due dates — VAT and provisional tax are the most commonly forgotten lines and among the largest. Include the owner's drawings as a planned line, not a surprise.
 
-## Step 4 — Read the closing-balance line and act on gaps
+## Step 4: Read the closing-balance line and act on gaps
 For each week: net movement = cash in minus cash out; closing balance = opening balance plus net movement; each closing balance becomes the next week's opening. The result is a line of 13 bank balances.
 
 Any week where that line goes below zero — or below your own minimum, such as one payroll — is the problem to work on now, while there is still time. The levers, in order: chase specific debtors whose money would land before the gap; move a discretionary payment later; agree a payment arrangement with a supplier; arrange an overdraft or facility before you need it. Banks respond far better to an owner who arrives weeks early with a forecast than to one who calls on the day.
 
-## Step 5 — Make it a weekly routine and keep it rolling
+## Step 5: Make it a weekly routine and keep it rolling
 Fix a weekly slot — for example Monday morning. Enter last week's actual receipts and payments next to what you forecast, look at the differences, and correct your assumptions (that customer really pays at 60 days; electricity is higher in winter). Then delete the finished week, add a new week 13, and update the lot. A forecast built once and left to age is decoration; the weekly roll is the whole method.
 
 ## Tools and resources
@@ -55,9 +55,9 @@ The usual failures: starting from an unreconciled bank figure; placing receipts 
 Bring in an accountant when the forecast shows a gap you cannot close by shifting debtors and creditors, when you need to apply for a facility, or when tax arrears are building — in that case talk to SARS early through a tax practitioner rather than letting the debt age. InfoDot shares experience; it does not replace an accountant.
 
 ## Sources and further reading
-Cash is King: Flows, Balances, and Buffer Days — JPMorgan Chase Institute — https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/report-cash-flows-balances-and-buffer-days — 1 September 2016.
-13-Week Cash Flow Model (TWCF) — Financial Edge Training — https://fe.training/free-resources/restructuring/13-week-cash-flow-model-twcf/ — 27 September 2024.
-Managing your cashflow (small-business factsheet; practice guidance — its legal points are UK law and do not apply in South Africa) — ACCA — https://www.accaglobal.com/content/dam/ACCA_Global/Technical/cf/Guide-managing-cashflow-2011.doc — 2012.
-Small business templates — SCORE — https://www.score.org/resource/templates — undated library page.
-Small businesses bear the cost of South Africa's late payment negligence — Business Partners Ltd via Bizcommunity — https://www.bizcommunity.com/article/small-businesses-bear-the-cost-of-south-africas-late-payment-negligence-066955a — 16 March 2026.
+Cash is King: Flows, Balances, and Buffer Days: JPMorgan Chase Institute: https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/report-cash-flows-balances-and-buffer-days (1 September 2016).
+13-Week Cash Flow Model (TWCF): Financial Edge Training: https://fe.training/free-resources/restructuring/13-week-cash-flow-model-twcf/ (27 September 2024).
+Managing your cashflow (small-business factsheet; practice guidance: its legal points are UK law and do not apply in South Africa): ACCA: https://www.accaglobal.com/content/dam/ACCA_Global/Technical/cf/Guide-managing-cashflow-2011.doc (2012).
+Small business templates: SCORE: https://www.score.org/resource/templates (undated library page).
+Small businesses bear the cost of South Africa's late payment negligence: Business Partners Ltd via Bizcommunity: https://www.bizcommunity.com/article/small-businesses-bear-the-cost-of-south-africas-late-payment-negligence-066955a (16 March 2026).
 Last reviewed: 2026-10-30.
