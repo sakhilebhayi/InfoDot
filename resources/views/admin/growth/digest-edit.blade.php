@@ -60,7 +60,7 @@
                 </div>
                 <div class="ix-field">
                     <label for="dg-opening">Opening</label>
-                    <textarea id="dg-opening" class="ix-input" name="opening" rows="3" maxlength="1200" aria-describedby="dg-opening-h">{{ old('opening', $edition->opening) }}</textarea>
+                    <textarea id="dg-opening" class="ix-textarea" name="opening" rows="3" maxlength="1200" aria-describedby="dg-opening-h">{{ old('opening', $edition->opening) }}</textarea>
                     <p class="ix-hint" id="dg-opening-h">A question, challenge or opportunity the reader recognises. One or two sentences.</p>
                 </div>
                 <div class="ix-field">
@@ -84,7 +84,7 @@
                     </div>
                     <div class="ix-field">
                         <label for="dg-{{ $kind }}-body">Text</label>
-                        <textarea id="dg-{{ $kind }}-body" class="ix-input" name="sections[{{ $kind }}][body]" rows="{{ $kind === 'main' ? 8 : 4 }}" maxlength="4000" aria-describedby="dg-{{ $kind }}-body-h">{{ old("sections.$kind.body", $section?->body) }}</textarea>
+                        <textarea id="dg-{{ $kind }}-body" class="ix-textarea" name="sections[{{ $kind }}][body]" rows="{{ $kind === 'main' ? 8 : 4 }}" maxlength="4000" aria-describedby="dg-{{ $kind }}-body-h">{{ old("sections.$kind.body", $section?->body) }}</textarea>
                         <p class="ix-hint" id="dg-{{ $kind }}-body-h">Plain text. Leave a blank line between paragraphs.</p>
                     </div>
                     <div class="dg-when">
