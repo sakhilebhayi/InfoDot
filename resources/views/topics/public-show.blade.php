@@ -48,8 +48,13 @@
                         @if ($page > 1)
                             <a class="ix-btn" href="{{ $pageUrl($page - 1) }}" rel="prev"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>Previous</a>
                         @endif
+                        {{-- The first and last page and two either side of this one; a gap stands for the pages between. --}}
+                        @php($shown = collect([1, $questions->lastPage()])->concat(range(max(1, $page - 2), min($questions->lastPage(), $page + 2)))->unique()->sort()->values())
                         <ul class="tp-pages__list" role="list">
-                            @for ($n = 1; $n <= $questions->lastPage(); $n++)
+                            @foreach ($shown as $i => $n)
+                                @if ($i > 0 && $n - $shown[$i - 1] > 1)
+                                    <li class="tp-pages__gap" aria-hidden="true">…</li>
+                                @endif
                                 <li>
                                     @if ($n === $page)
                                         <span class="tp-pages__here" aria-current="page">{{ $n }}</span>
@@ -57,7 +62,7 @@
                                         <a href="{{ $pageUrl($n) }}" aria-label="Page {{ $n }}">{{ $n }}</a>
                                     @endif
                                 </li>
-                            @endfor
+                            @endforeach
                         </ul>
                         @if ($questions->hasMorePages())
                             <a class="ix-btn" href="{{ $pageUrl($page + 1) }}" rel="next">Next<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></a>

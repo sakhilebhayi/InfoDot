@@ -110,6 +110,25 @@ class PublicTopicPagesTest extends TestCase
         $this->get('/topics/pricing?page=3')->assertNotFound();
     }
 
+    public function test_a_long_topic_shows_the_first_last_and_nearby_page_numbers_only(): void
+    {
+        $asker = $this->person();
+        $this->library('pricing', 'Pricing');
+        for ($i = 1; $i <= TopicsController::PUBLIC_PAGE_SIZE * 9; $i++) {
+            $this->file($this->question($asker, 'public', sprintf('Pricing question %03d', $i)), 'pricing');
+        }
+
+        $html = $this->get('/topics/pricing?page=5')->assertOk()->getContent();
+
+        foreach ([1, 3, 4, 6, 7, 9] as $n) {
+            $this->assertStringContainsString('aria-label="Page '.$n.'"', $html);
+        }
+        $this->assertStringContainsString('<span class="tp-pages__here" aria-current="page">5</span>', $html);
+        $this->assertStringNotContainsString('aria-label="Page 2"', $html);
+        $this->assertStringNotContainsString('aria-label="Page 8"', $html);
+        $this->assertSame(2, substr_count($html, 'tp-pages__gap'));
+    }
+
     public function test_a_signed_in_member_keeps_the_member_pages_and_an_unconfirmed_person_sees_the_public_ones(): void
     {
         $this->library('pricing', 'Pricing');
