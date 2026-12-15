@@ -31,6 +31,8 @@ use Laravel\Scout\Searchable;
  * @property Carbon|null $edited_at
  * @property int|null $hidden_by
  * @property string|null $hidden_reason
+ * @property string|null $seed_key the library file it was published from (QuestionLibrary)
+ * @property array<string, mixed>|null $library
  * @property-read User $user
  * @property-read Team|null $team
  */
