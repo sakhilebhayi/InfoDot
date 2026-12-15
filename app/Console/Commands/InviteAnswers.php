@@ -58,13 +58,16 @@ class InviteAnswers extends Command
             }
 
             $field = $questions->field($team);
+            $name = trim((string) $team->name);
             $copy = [
-                'subject' => 'Business owners are asking questions '.$team->name.' could answer',
+                'subject' => 'Your experience could help other business owners on InfoDot',
                 'heading' => 'Your experience could answer these',
                 'lines' => [
-                    'These questions on InfoDot are in '.($field !== null ? 'your field, '.mb_strtolower($field) : 'your field').', and no business has shared its own experience on them yet:',
+                    $field !== null
+                        ? 'These questions on InfoDot are close to your work in '.mb_strtolower($field).', and no business has shared its own experience on them yet:'
+                        : 'These questions come up for many businesses on InfoDot, and no business has shared its own experience on them yet:',
                     ...$list->map(fn ($q) => $q->question)->all(),
-                    'A few lines about what worked for '.$team->name.' is enough. You will find these questions on your business home whenever you sign in.',
+                    'A few lines about what worked for '.$name.' is enough. You will find these questions on your business home whenever you sign in.',
                 ],
                 'action' => 'Answer a question',
             ];
