@@ -18,7 +18,6 @@ use App\Http\Controllers\SeminarRoomController;
 use App\Http\Controllers\SeminarsController;
 use App\Http\Controllers\SupportEnquiriesController;
 use App\Http\Controllers\TopicAssignmentController;
-use App\Http\Controllers\TopicsController;
 use App\Http\Middleware\ExplainFailedUpload;
 use Illuminate\Support\Facades\Route;
 
@@ -62,12 +61,6 @@ Route::prefix('/content/{kind}/{id}')->whereIn('kind', ['question', 'answer', 's
 });
 Route::post('/question/{qid}/topics', [TopicAssignmentController::class, 'question'])->whereNumber('qid')->middleware(['moderator', 'throttle:30,1,questions.topics'])->name('questions.topics');
 Route::post('/solution/{id}/topics', [TopicAssignmentController::class, 'solution'])->whereNumber('id')->middleware(['moderator', 'throttle:30,1,solutions.topics'])->name('solutions.topics');
-
-// -------------------------------------------------------
-// Topics: browse questions and solutions by subject
-// -------------------------------------------------------
-Route::get('/topics', [TopicsController::class, 'index'])->name('topics');
-Route::get('/topics/{topic}', [TopicsController::class, 'show'])->name('topics.show');
 
 // -------------------------------------------------------
 // Verified library: answers and solutions moderators have adopted. Read live from the source.

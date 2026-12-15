@@ -1,0 +1,51 @@
+/* Public topic pages (owner, 2026-12-15): the library by subject for visitors who are not signed in. A ledger, not cards:
+   one ruled list per page, the Knowledge blue only on links and the current page number. */
+.tp-page { max-width: 880px; }
+.tp-head { margin-bottom: 40px; }
+.tp-head .ix-lede { max-width: 68ch; }
+.tp-head__count { margin-top: 12px; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.tp-h2 { margin: 48px 0 0; font-size: var(--dot-text-h3-size); }
+.tp-empty { color: var(--ix-text-2); }
+
+.tp-topics,
+.tp-list { margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ix-text); }
+.tp-topics li,
+.tp-list li { padding: 16px 0; border-bottom: 1px solid var(--ix-rule); }
+.tp-topics li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; }
+.tp-topics__name,
+.tp-list__title { font-weight: 600; color: var(--ix-text); text-decoration: none; text-wrap: balance; }
+.tp-topics__name { font-size: var(--dot-text-body-lg-size); }
+.tp-topics__name:hover,
+.tp-list__title:hover { text-decoration: underline; text-decoration-color: var(--ix-knowledge); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tp-topics__about { grid-column: 1; margin: 0; color: var(--ix-text-2); max-width: 68ch; }
+.tp-topics__count { grid-column: 2; grid-row: 1; margin: 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.tp-list__about { margin: 4px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); max-width: 72ch; }
+.tp-list__steps { font-weight: 600; color: var(--ix-text); margin-right: 6px; }
+
+.tp-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+.tp-pages__list { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.tp-pages__list a,
+.tp-pages__here { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; padding: 0 8px; border-radius: 6px; font-variant-numeric: tabular-nums; text-decoration: none; }
+.tp-pages__list a { color: var(--ix-text); border: 1px solid var(--ix-rule); }
+.tp-pages__list a:hover { border-color: var(--ix-knowledge); }
+.tp-pages__gap { display: inline-grid; place-items: center; min-width: 24px; min-height: 40px; color: var(--ix-text-3); }
+.tp-pages__here { background: var(--ix-knowledge); color: #fff; font-weight: 600; }
+
+.tp-more__list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tp-more__list a { color: var(--ix-text); text-decoration: underline; text-decoration-color: var(--ix-knowledge); text-underline-offset: 4px; }
+.tp-more__list a:hover { text-decoration-thickness: 2px; }
+
+.tp-join { margin-top: 56px; padding-top: 24px; border-top: 3px solid var(--ix-knowledge); }
+.tp-join h2 { margin: 0; font-size: var(--dot-text-h3-size); }
+.tp-join p { max-width: 68ch; }
+
+/* Where a public question sits and what sits beside it (knowledge/preview). */
+.ix-preview__trail { margin-bottom: 12px; }
+.ix-preview__topics { margin-top: 20px; }
+.ix-besides { margin-top: 40px; }
+.ix-besides h2 { font-size: var(--dot-text-h4-size); margin: 0; }
+
+@media (max-width: 640px) {
+    .tp-topics li { grid-template-columns: minmax(0, 1fr); }
+    .tp-topics__count { grid-column: 1; grid-row: auto; text-align: left; }
+}

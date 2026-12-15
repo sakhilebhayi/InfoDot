@@ -5,11 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\HomepageEventController;
 use App\Models\GrowthTarget;
+use App\Models\PilotBusiness;
+use App\Models\ProcessTemplate;
 use App\Models\ReferralEvent;
 use App\Models\ReferralTier;
+use App\Models\Team;
 use App\Services\Growth\GrowthMetrics;
 use App\Services\Growth\OnboardingFunnel;
 use App\Services\Growth\OnboardingInsights;
+use App\Services\Growth\PilotProgress;
 use App\Services\Growth\WeeklyNumbers;
 use App\Services\Journey\JourneyMailReport;
 use App\Services\Journey\JourneyMailSettings;
@@ -22,7 +26,7 @@ use Illuminate\View\View;
 /** R-59 Phase 1D: the Growth Centre. Platform administrators only; every figure is counted from real records. */
 class GrowthCentreController extends Controller
 {
-    private const TABS = ['overview' => 'Overview', 'funnel' => 'Funnel', 'channels' => 'Channels', 'geography' => 'Geography', 'platforms' => 'Platforms', 'referrals' => 'Referrals', 'emails' => 'Journey emails', 'targets' => 'Targets'];
+    private const TABS = ['overview' => 'Overview', 'funnel' => 'Funnel', 'channels' => 'Channels', 'geography' => 'Geography', 'platforms' => 'Platforms', 'referrals' => 'Referrals', 'emails' => 'Journey emails', 'targets' => 'Targets', 'pilot' => 'Pilot'];
 
     public function show(Request $request, GrowthMetrics $metrics, OnboardingInsights $insights, string $tab = 'overview'): View
     {
@@ -58,6 +62,8 @@ class GrowthCentreController extends Controller
             'journeyMail' => $tab === 'emails' ? JourneyMailReport::summary($from, $to) : null,
             'mailForms' => $tab === 'emails' ? $this->mailForms() : null,
             'targets' => $tab === 'targets' ? $metrics->targets() : null,
+            'pilot' => $tab === 'pilot' ? app(PilotProgress::class)->rows() : null,
+            'pilotTemplates' => $tab === 'pilot' ? ProcessTemplate::published()->orderBy('title')->pluck('title', 'slug') : null,
         ]);
     }
 
@@ -114,6 +120,36 @@ class GrowthCentreController extends Controller
         JourneyMailSettings::flush();
 
         return redirect()->route('admin.growth', ['tab' => 'emails'])->with('status', 'Journey email settings saved.');
+    }
+
+    /** Adds a business to the pilot by its owner code (for example PURA), with the process chosen for it or the one its stage suggests. */
+    public function addPilot(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'code' => ['required', 'string', 'max:12'],
+            'template' => ['nullable', 'string', 'exists:process_templates,slug'],
+            'note' => ['nullable', 'string', 'max:500'],
+        ], ['template.exists' => 'Choose a process from the list.']);
+
+        $team = Team::query()->where('personal_team', false)->where('code', strtoupper(trim($data['code'])))->first();
+        if ($team === null) {
+            return back()->withInput()->withErrors(['code' => 'No business has the code '.strtoupper(trim($data['code'])).'. The code is on the business page, beside its name.']);
+        }
+        if (PilotBusiness::query()->where('team_id', $team->id)->exists()) {
+            return back()->withInput()->withErrors(['code' => $team->name.' is already in the pilot.']);
+        }
+
+        PilotBusiness::query()->create(['team_id' => $team->id, 'template_slug' => $data['template'] ?? null, 'note' => $data['note'] ?? null, 'added_by' => $request->user()->id]);
+
+        return redirect()->route('admin.growth', ['tab' => 'pilot'])->with('status', $team->name.' is in the pilot.');
+    }
+
+    public function removePilot(PilotBusiness $pilot): RedirectResponse
+    {
+        $name = $pilot->team?->name;
+        $pilot->delete();
+
+        return redirect()->route('admin.growth', ['tab' => 'pilot'])->with('status', ($name ?? 'The business').' is no longer in the pilot. Its own processes are unchanged.');
     }
 
     public function updateTargets(Request $request): RedirectResponse

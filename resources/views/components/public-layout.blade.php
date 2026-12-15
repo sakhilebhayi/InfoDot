@@ -1,4 +1,4 @@
-@props(['title' => 'InfoDot', 'band' => null, 'crumb' => null, 'description' => null, 'landing' => false, 'motion' => null, 'reveal' => false, 'bleed' => false, 'toasts' => false])
+@props(['title' => 'InfoDot', 'band' => null, 'crumb' => null, 'trail' => [], 'canonical' => null, 'description' => null, 'landing' => false, 'motion' => null, 'reveal' => false, 'bleed' => false, 'toasts' => false])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dot-roboto">
 <head>
@@ -10,14 +10,17 @@
     @php($metaDescription = $description ?? 'InfoDot brings together practical business knowledge, people who share what works, and digital tools that help you start, manage and grow your business.')
     <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
-    {{-- One address per page (R-17 §13): the canonical strips query strings so filters and trackers never split the page's identity. --}}
-    <link rel="canonical" href="{{ url()->current() }}">
+    {{-- One address per page (R-17 §13): the canonical strips query strings so filters and trackers never split the page's identity.
+         A page that is one of a numbered series (page 2 of a topic) names its own address instead ($canonical). --}}
+    @php($canonicalUrl = $canonical ?? url()->current())
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="InfoDot">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta name="twitter:card" content="summary">
+    @stack('meta')
     @include('partials.head-icons')
     @include('partials.head-dot-ui', ['part' => 'css', 'preload' => ! $landing])
     @include('partials.head-fonts', ['fonts' => ['icons']])
@@ -47,6 +50,11 @@
                     <nav class="ix-crumbs" aria-label="Breadcrumb">
                         <a href="{{ url('/') }}">InfoDot</a>
                         <span class="material-symbols-rounded sep" aria-hidden="true">chevron_right</span>
+                        {{-- The steps between home and this page, each [label, address] ($trail). --}}
+                        @foreach ($trail as [$trailLabel, $trailUrl])
+                            <a href="{{ $trailUrl }}">{{ $trailLabel }}</a>
+                            <span class="material-symbols-rounded sep" aria-hidden="true">chevron_right</span>
+                        @endforeach
                         <span class="here" aria-current="page">{{ $crumb ?? $title }}</span>
                     </nav>
                 </div>
