@@ -7,7 +7,7 @@
 
     <div class="ix-readbar" aria-hidden="true"></div>
 
-    <div class="ix-detail">
+    <div class="ix-detail ix-detail--full">
         <article class="ix-detail__main" x-data="{ copied: false }">
             <div class="ix-itemhead">
                 <span class="ix-ref ix-ref--lg" aria-label="Reference {{ $ref }}">{{ $ref }}</span>

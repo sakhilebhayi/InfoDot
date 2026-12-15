@@ -2325,3 +2325,23 @@ a.ix-notices__text:hover {
     }
 }
 
+
+/* Full page (owner 2026-12-15): a question or a solution uses the whole width of the window, not a 1280px column with
+   its text held to 68ch. The area band, the Knowledge tabs, the page and the footer drop their cap together, so every
+   row keeps one left edge; the side gutter grows with the window. The rail keeps its width beside the text. */
+body:has(.ix-detail--full) :is(.ix-band__inner, .ix-subnav__inner, .ix-page, .ix-foot) {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: clamp(24px, 3vw, 56px);
+}
+
+.ix-detail--full :is(.ix-prose, .ix-answerform, .ix-thread) {
+    max-width: none;
+}
+
+@media (min-width: 1440px) {
+    .ix-detail--full {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 48px;
+    }
+}
