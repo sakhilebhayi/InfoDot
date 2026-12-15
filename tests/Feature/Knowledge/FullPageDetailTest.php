@@ -48,11 +48,30 @@ class FullPageDetailTest extends TestCase
             ->assertSee('class="ix-detail ix-detail--full"', false);
     }
 
+    public function test_a_signed_out_visitor_reads_a_question_across_the_full_page(): void
+    {
+        $author = $this->author();
+        $question = new Questions;
+        $question->forceFill([
+            'user_id' => $author->id, 'team_id' => $author->current_team_id, 'visibility' => Questions::VISIBILITY_PUBLIC,
+            'question' => 'How do I register for VAT?', 'description' => 'Turnover passed the threshold this year.',
+        ])->save();
+
+        $this->get(route('questions.view', $question->id))
+            ->assertOk()
+            ->assertSee('class="ix-preview ix-preview--full"', false);
+
+        $css = (string) file_get_contents(resource_path('css/infodot/13-detail-pages.css'));
+        $this->assertStringContainsString('body:has(:is(.ix-detail--full, .ix-preview--full))', $css);
+        // Two classes, so it outranks the later one-class .ix-preview { max-width: 72ch }.
+        $this->assertMatchesRegularExpression('/\.ix-preview\.ix-preview--full,\s*\.ix-preview--full \.ix-prose \{\s*max-width: none;/', $css);
+    }
+
     public function test_the_full_page_layout_lifts_the_page_and_text_caps(): void
     {
         $css = (string) file_get_contents(resource_path('css/infodot/13-detail-pages.css'));
 
-        $this->assertStringContainsString('body:has(.ix-detail--full) :is(.ix-band__inner, .ix-subnav__inner, .ix-page, .ix-foot)', $css);
+        $this->assertStringContainsString('body:has(:is(.ix-detail--full, .ix-preview--full)) :is(.ix-band__inner, .ix-subnav__inner, .ix-page, .ix-foot)', $css);
         $this->assertMatchesRegularExpression('/\.ix-detail--full :is\(\.ix-prose, \.ix-answerform, \.ix-thread\) \{\s*max-width: none;/', $css);
     }
 }
