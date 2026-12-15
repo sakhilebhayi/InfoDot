@@ -9,7 +9,7 @@ specialist_review: yes
 processes: testing-a-business-idea | choosing-a-legal-structure | agreeing-ownership-and-roles-between-founders
 platforms: Dot.Sheet | Dot.docs
 solutions: register-your-business-properly | popia-for-small-businesses
-related: how-to-get-my-first-customers-for-a-tech-product | how-to-price-software-or-a-saas-product | how-to-register-a-company-in-south-africa | how-to-find-a-co-founder
+related: how-to-get-my-first-customers-for-a-tech-product | how-to-price-software-or-a-saas-product | how-to-register-a-company-in-south-africa | how-to-find-a-co-founder | can-i-patent-software-in-south-africa
 ---
 You can write code, or know someone who can, and you want to build an app or software product and turn it into a business that earns money.
 

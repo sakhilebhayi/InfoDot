@@ -9,7 +9,7 @@ specialist_review: yes
 processes: registering-for-income-tax-and-provisional-tax | paying-provisional-tax | tracking-expenses-and-receipts
 platforms: Dot.Finance
 solutions: sars-compliance-for-small-businesses | business-tax-deductions-and-record-keeping
-related: do-i-have-to-register-for-vat | what-is-turnover-tax-and-should-i-use-it | can-i-claim-my-home-office-as-a-business-expense | how-to-claim-business-use-of-a-car
+related: do-i-have-to-register-for-vat | what-is-turnover-tax-and-should-i-use-it | can-i-claim-my-home-office-as-a-business-expense | how-to-claim-business-use-of-a-car | how-to-move-a-sole-proprietor-business-into-a-company | sole-proprietor-or-private-company
 ---
 You trade in your own name, without a company, and your business is now making money. You want to understand how SARS taxes that income and what you have to file.
 

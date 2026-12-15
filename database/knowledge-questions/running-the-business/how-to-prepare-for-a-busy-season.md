@@ -9,7 +9,7 @@ specialist_review: no
 processes: reordering-stock-before-it-runs-out | forecasting-cash-flow-each-month | hiring-and-onboarding-an-employee
 platforms: Dot.Sheet
 solutions: rolling-cash-flow-forecast | inventory-control-for-small-retail
-related: how-to-keep-quality-the-same-on-every-job | how-to-get-a-business-through-a-slow-season | how-to-pay-part-time-and-casual-staff
+related: how-to-keep-quality-the-same-on-every-job | how-to-get-a-business-through-a-slow-season | how-to-pay-part-time-and-casual-staff | how-to-prepare-my-business-for-the-festive-season
 ---
 Your busiest weeks are coming, for example the festive season, back to school, the wedding season or summer, and last year you ran out of stock, worked until midnight and still turned customers away.
 

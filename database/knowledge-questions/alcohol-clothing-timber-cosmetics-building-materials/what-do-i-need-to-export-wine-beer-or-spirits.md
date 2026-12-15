@@ -9,7 +9,7 @@ specialist_review: yes
 processes: exporting-for-the-first-time | entering-a-new-market-or-area
 platforms: Dot.Tasks
 solutions: exporting-basics-for-small-businesses
-related: what-must-the-label-on-my-beer-wine-or-spirits-show | what-excise-duty-and-customs-registration-apply-to-beer-wine-or-spirits-i-make | how-to-register-as-an-importer-or-exporter-with-sars | how-to-export-fresh-produce-or-food
+related: what-must-the-label-on-my-beer-wine-or-spirits-show | what-excise-duty-and-customs-registration-apply-to-beer-wine-or-spirits-i-make | how-to-register-as-an-importer-or-exporter-with-sars | how-to-export-fresh-produce-or-food | can-i-brew-beer-or-make-spirits-to-sell
 ---
 A buyer in another country wants your wine, craft beer or gin, and you want to know which South African approvals the shipment needs and how excise duty is handled when the goods leave.
 

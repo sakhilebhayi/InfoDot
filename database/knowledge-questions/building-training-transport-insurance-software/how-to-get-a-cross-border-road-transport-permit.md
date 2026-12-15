@@ -9,7 +9,7 @@ specialist_review: yes
 processes: exporting-for-the-first-time | running-the-yearly-compliance-calendar
 platforms: Dot.Files
 solutions: exporting-basics-for-small-businesses
-related: how-to-start-a-trucking-or-freight-business | operating-licence-for-deliveries-or-carrying-passengers
+related: how-to-start-a-trucking-or-freight-business | operating-licence-for-deliveries-or-carrying-passengers | what-documents-do-i-need-to-send-goods-across-the-border-by-road
 ---
 You run trucks, a bus or a taxi in South Africa and a customer wants you to carry goods or people into a neighbouring country. You want to know which permit you need, where to apply and what to prepare.
 

@@ -9,7 +9,7 @@ specialist_review: yes
 processes: researching-customers-and-the-market | writing-a-privacy-notice-and-meeting-popia-basics
 platforms: Dot.Forms
 solutions: popia-for-small-businesses
-related: does-my-research-need-ethics-committee-approval | what-rules-apply-to-collecting-childrens-personal-information
+related: does-my-research-need-ethics-committee-approval | what-rules-apply-to-collecting-childrens-personal-information | what-consent-do-i-need-from-people-i-survey-or-interview
 ---
 A client wants to hear from children or teenagers, for example about a snack, an app, a school programme or a health habit, and you want to know whether you may ask them and whose permission you need.
 

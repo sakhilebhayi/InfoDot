@@ -9,7 +9,7 @@ specialist_review: yes
 processes: invoicing-and-following-up | opening-the-business-bank-account
 platforms: Dot.Finance
 solutions: selling-in-foreign-currency-and-fx-risk | exporting-basics-for-small-businesses
-related: how-to-sell-digital-products-or-online-courses | do-i-pay-tax-on-income-from-content-creation | how-to-open-a-business-bank-account | how-is-a-sole-proprietor-taxed
+related: how-to-sell-digital-products-or-online-courses | do-i-pay-tax-on-income-from-content-creation | how-to-open-a-business-bank-account | how-is-a-sole-proprietor-taxed | is-work-for-overseas-clients-taxed-in-south-africa
 ---
 You do work for clients outside South Africa, such as design, writing, software or consulting, from here, and you want to know how to receive the money properly and what SARS and the exchange control rules expect.
 

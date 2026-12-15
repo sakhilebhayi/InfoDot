@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: filing-the-company-income-tax-return | registering-for-income-tax-and-provisional-tax
 solutions: sars-compliance-for-small-businesses | charging-to-help-with-tax-returns
-related: how-to-choose-an-accountant | do-i-need-an-accountant-or-a-bookkeeper
+related: how-to-choose-an-accountant | do-i-need-an-accountant-or-a-bookkeeper | how-to-register-as-a-tax-practitioner
 ---
 Someone has offered to do your business's tax returns or sort out a problem with SARS, and you want to be sure they are allowed to do it before you give them your information.
 

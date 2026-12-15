@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: getting-a-trading-licence-and-zoning-approval | testing-a-business-idea
 platforms: Dot.Tasks
-related: how-to-start-a-bottled-water-or-ice-business | how-to-start-a-small-factory-or-workshop | do-i-need-a-liquor-licence-and-how-do-i-get-one
+related: how-to-start-a-bottled-water-or-ice-business | how-to-start-a-small-factory-or-workshop | do-i-need-a-liquor-licence-and-how-do-i-get-one | what-do-i-need-to-export-wine-beer-or-spirits
 ---
 You brew beer, cider or gin as a hobby, or want to start a small brewery or distillery, and you want to know what it takes to sell what you make legally.
 

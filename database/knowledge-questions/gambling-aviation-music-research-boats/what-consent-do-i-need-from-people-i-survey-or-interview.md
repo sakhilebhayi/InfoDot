@@ -9,7 +9,7 @@ specialist_review: yes
 processes: researching-customers-and-the-market | writing-a-privacy-notice-and-meeting-popia-basics
 platforms: Dot.Forms
 solutions: popia-for-small-businesses
-related: how-to-start-a-market-research-or-survey-business | can-i-record-focus-groups-or-research-interviews | how-to-ask-customers-for-feedback | how-to-handle-patient-or-client-health-information
+related: how-to-start-a-market-research-or-survey-business | can-i-record-focus-groups-or-research-interviews | how-to-ask-customers-for-feedback | how-to-handle-patient-or-client-health-information | can-i-survey-or-interview-children-for-research
 ---
 Your business runs surveys, interviews or focus groups, for clients or for your own research, and you want the consent wording and the information you give people to meet South African law.
 

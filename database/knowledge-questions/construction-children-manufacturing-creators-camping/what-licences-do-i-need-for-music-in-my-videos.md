@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: posting-on-social-media-every-week
 platforms: Dot.Files
-related: can-i-film-people-in-public-or-in-shops-for-my-content | who-owns-content-i-make-for-a-brand-or-client | can-i-use-photos-music-or-fonts-i-found-online | how-to-make-money-from-my-music
+related: can-i-film-people-in-public-or-in-shops-for-my-content | who-owns-content-i-make-for-a-brand-or-client | can-i-use-photos-music-or-fonts-i-found-online | how-to-make-money-from-my-music | what-music-licences-does-my-business-need-to-play-music
 ---
 You make videos for your own channel or for brands, and you want to add a popular song, a background track or a sound you heard online without getting the video blocked or receiving a demand letter.
 

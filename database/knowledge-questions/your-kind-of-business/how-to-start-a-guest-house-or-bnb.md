@@ -9,7 +9,7 @@ specialist_review: yes
 processes: getting-a-trading-licence-and-zoning-approval | getting-business-insurance | working-out-start-up-costs-and-a-first-budget
 platforms: Dot.Sheet | Dot.Files
 solutions: guesthouse-and-tourism-business-compliance
-related: do-i-need-to-register-as-a-tour-guide | can-i-run-a-business-from-home | how-to-get-zoning-approval-or-consent-use-for-business-premises
+related: do-i-need-to-register-as-a-tour-guide | can-i-run-a-business-from-home | how-to-get-zoning-approval-or-consent-use-for-business-premises | how-to-get-my-guest-house-star-graded
 ---
 You have spare rooms, a cottage or a house you want to let to paying guests by the night. You want to know which approvals you need, whether you must be star graded, and what to sort out before your first booking.
 

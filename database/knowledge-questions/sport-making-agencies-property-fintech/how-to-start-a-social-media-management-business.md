@@ -9,7 +9,7 @@ specialist_review: no
 processes: defining-what-you-sell-and-to-whom | writing-and-sending-a-quote | posting-on-social-media-every-week
 platforms: Dot.Design | Dot.Tasks
 solutions: pricing-products-and-services | finding-your-first-customers
-related: how-to-start-a-marketing-or-digital-agency | how-to-start-a-copywriting-or-content-writing-business | how-to-set-a-monthly-retainer-or-subscription-price | what-should-my-business-post-on-social-media
+related: how-to-start-a-marketing-or-digital-agency | how-to-start-a-copywriting-or-content-writing-business | how-to-set-a-monthly-retainer-or-subscription-price | what-should-my-business-post-on-social-media | how-to-use-social-media-to-get-first-customers
 ---
 You are good at running social media pages and want to earn by managing the accounts of small businesses: planning posts, creating content, replying to messages and reporting results each month.
 

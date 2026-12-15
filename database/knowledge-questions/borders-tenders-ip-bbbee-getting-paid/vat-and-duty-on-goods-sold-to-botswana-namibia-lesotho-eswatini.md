@@ -9,7 +9,7 @@ specialist_review: yes
 processes: exporting-for-the-first-time | taking-and-fulfilling-a-customer-order | submitting-the-vat-return
 platforms: Dot.Finance | Dot.Files
 solutions: exporting-basics-for-small-businesses | vat-for-small-businesses-in-practice
-related: what-documents-do-i-need-to-send-goods-across-the-border-by-road | how-to-get-a-sadc-certificate-of-origin | how-to-sell-into-other-african-countries | how-to-register-as-an-importer-or-exporter-with-sars
+related: what-documents-do-i-need-to-send-goods-across-the-border-by-road | how-to-get-a-sadc-certificate-of-origin | how-to-sell-into-other-african-countries | how-to-register-as-an-importer-or-exporter-with-sars | can-a-customer-in-namibia-lesotho-or-eswatini-pay-me-in-rand
 ---
 You have a customer in Botswana, Namibia, Lesotho or Eswatini who wants to buy your goods, and you are not sure whether customs duty applies inside the customs union, or whether you must charge South African VAT on the sale.
 

@@ -9,7 +9,7 @@ specialist_review: yes
 processes: opening-an-account-with-a-supplier | taking-on-a-new-customer | preventing-fraud-and-checking-payment-details
 platforms: Dot.Files
 solutions: managing-suppliers-and-purchasing
-related: what-is-fica-and-does-it-apply-to-my-business | what-to-check-before-signing-a-contract | how-to-register-on-the-central-supplier-database | how-to-protect-my-business-from-payment-fraud
+related: what-is-fica-and-does-it-apply-to-my-business | what-to-check-before-signing-a-contract | how-to-register-on-the-central-supplier-database | how-to-protect-my-business-from-payment-fraud | how-to-check-a-new-supplier-is-real
 ---
 A new supplier wants a deposit, or a new customer wants goods on credit, and you want to be sure the business behind the name actually exists and is who it says it is before you hand over money or stock.
 

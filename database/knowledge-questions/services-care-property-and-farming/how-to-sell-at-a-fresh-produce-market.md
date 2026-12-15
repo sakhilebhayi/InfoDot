@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: finding-your-first-customers | checking-quality-before-work-goes-out
 platforms: Dot.Sheet | Dot.Files
-related: how-to-get-gap-certification-to-sell-to-supermarkets | how-to-sell-my-farm-produce
+related: how-to-get-gap-certification-to-sell-to-supermarkets | how-to-sell-my-farm-produce | how-to-export-fresh-produce-or-food
 ---
 You grow vegetables or fruit and want to send them to a municipal fresh produce market, where a market agent sells them for you. You want to know what the law requires of the agent and how to protect your money.
 

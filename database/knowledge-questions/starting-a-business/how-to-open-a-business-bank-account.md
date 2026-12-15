@@ -9,7 +9,7 @@ specialist_review: no
 processes: opening-the-business-bank-account
 platforms: Dot.Files | Dot.Finance
 solutions: separate-business-and-personal-money
-related: records-a-new-business-should-keep-from-day-one | how-do-i-keep-my-personal-and-business-money-apart
+related: records-a-new-business-should-keep-from-day-one | how-do-i-keep-my-personal-and-business-money-apart | how-does-a-foreign-owner-open-a-business-bank-account
 ---
 You have started, or are about to start, a business and want a separate bank account for it, but you are not sure what the bank will ask for or which account to choose.
 

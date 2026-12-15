@@ -9,7 +9,7 @@ specialist_review: yes
 processes: workplace-health-and-safety-basics
 platforms: Dot.Tasks | Dot.Files
 solutions: small-contractor-cidb-and-safety
-related: do-building-plans-need-approval-before-i-build | what-safety-rules-apply-on-a-building-site | do-i-need-to-register-with-the-cidb
+related: do-building-plans-need-approval-before-i-build | what-safety-rules-apply-on-a-building-site | do-i-need-to-register-with-the-cidb | how-to-start-a-building-or-construction-business
 ---
 You are pricing a bigger building project than usual, and the client's agent has mentioned a "construction work permit" from the Department of Employment and Labour. You want to know when a permit is needed, who applies, and how it differs from the 7-day notification you already know.
 

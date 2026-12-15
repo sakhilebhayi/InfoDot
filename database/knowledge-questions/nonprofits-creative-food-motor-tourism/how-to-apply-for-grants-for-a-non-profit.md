@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: no
 processes: applying-for-a-government-grant-or-incentive | setting-the-yearly-budget
 platforms: Dot.Sheet | Dot.docs | Dot.Files
-related: how-can-companies-support-my-non-profit-through-b-bbee | what-rules-apply-to-fundraising-and-raffles-for-a-non-profit | how-to-avoid-business-funding-scams | how-to-get-a-sponsor-for-my-event-or-business
+related: how-can-companies-support-my-non-profit-through-b-bbee | what-rules-apply-to-fundraising-and-raffles-for-a-non-profit | how-to-avoid-business-funding-scams | how-to-get-a-sponsor-for-my-event-or-business | business-or-non-profit-which-should-i-start
 ---
 Your non-profit does good work but lives month to month on small donations. You want to apply for grants from public funders and do not know where to look or what they will ask for.
 

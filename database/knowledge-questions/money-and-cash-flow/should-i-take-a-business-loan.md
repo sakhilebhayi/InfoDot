@@ -9,7 +9,7 @@ specialist_review: yes
 processes: getting-ready-for-investors-or-a-loan | forecasting-cash-flow-each-month
 platforms: Dot.Sheet
 solutions: funding-for-south-african-small-businesses | business-credit-and-debt-options
-related: should-i-lease-or-buy-equipment | how-to-use-an-overdraft-or-business-credit-card-safely
+related: should-i-lease-or-buy-equipment | how-to-use-an-overdraft-or-business-credit-card-safely | should-i-take-an-investor-or-a-loan
 ---
 Your business is trading and you are thinking about borrowing money, for equipment, stock, a bigger order or to get through a slow patch, and you want to know whether a loan is a sensible step.
 

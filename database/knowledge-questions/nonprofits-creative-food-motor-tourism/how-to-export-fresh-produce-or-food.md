@@ -9,7 +9,7 @@ specialist_review: yes
 processes: exporting-for-the-first-time | entering-a-new-market-or-area | checking-quality-before-work-goes-out
 platforms: Dot.Tasks | Dot.Files
 solutions: exporting-basics-for-small-businesses
-related: how-to-sell-organic-produce | how-to-add-value-to-farm-produce | do-i-need-an-import-or-export-permit | how-to-get-gap-certification-to-sell-to-supermarkets
+related: how-to-sell-organic-produce | how-to-add-value-to-farm-produce | do-i-need-an-import-or-export-permit | how-to-get-gap-certification-to-sell-to-supermarkets | how-to-sell-at-a-fresh-produce-market
 ---
 You grow fruit or vegetables, or make a food product, and a buyer in another country is interested. You already know the general export steps, such as registering with SARS, and want to know what is different for food and farm products.
 

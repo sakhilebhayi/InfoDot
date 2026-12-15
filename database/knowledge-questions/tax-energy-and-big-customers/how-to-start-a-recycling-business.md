@@ -9,7 +9,7 @@ specialist_review: yes
 processes: testing-a-business-idea | registering-the-business | getting-a-trading-licence-and-zoning-approval
 platforms: Dot.Sheet
 solutions: register-your-business-properly
-related: what-rules-apply-to-business-waste | do-i-need-a-licence-to-sell-second-hand-goods | how-to-get-zoning-approval-or-consent-use-for-business-premises
+related: what-rules-apply-to-business-waste | do-i-need-a-licence-to-sell-second-hand-goods | how-to-get-zoning-approval-or-consent-use-for-business-premises | can-i-start-a-waste-tyre-recycling-or-processing-business
 ---
 You want to collect, sort and sell recyclables such as cardboard, plastic, glass or metal, or offer waste collection to businesses. You want to know what permissions you need and how to build a business that pays.
 
