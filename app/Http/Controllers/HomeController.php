@@ -10,6 +10,7 @@ use App\Services\Journey\Journey;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\NextSteps;
+use App\Services\Knowledge\FieldQuestions;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\CompanyActivity;
@@ -129,6 +130,9 @@ class HomeController extends Controller
             'staff' => $manages ? $yard->people($team, $people->take(12)->values()) : [],
             'freshness' => app(PlatformActivityFeed::class)->freshness($team),
             'suggestions' => $company['can_manage'] ? $yard->suggestions($company['rows']) : [],
+            // Market brief (owner 2026-12-15): questions in the business's field that no business has shared its experience on yet.
+            'fieldQuestions' => app(FieldQuestions::class)->for($team),
+            'field' => app(FieldQuestions::class)->field($team),
         ]);
     }
 

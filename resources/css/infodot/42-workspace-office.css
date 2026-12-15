@@ -206,6 +206,11 @@
 .ix-yd-box__head h2 { margin: 0; font-size: var(--dot-text-h4-size); }
 .ix-yd-box__head span, .ix-yd-box__note { margin: 0; font-size: var(--dot-text-caption-size); color: var(--ix-text-3); }
 .ix-yd-box__more { font-size: var(--dot-text-body-sm-size); color: var(--ix-text); text-underline-offset: 3px; }
+.ix-yd-field { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); }
+.ix-yd-field li { padding: 9px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-yd-field a { color: var(--ix-text); font-weight: 500; text-decoration: none; overflow-wrap: break-word; }
+.ix-yd-field a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ix-yd-field a:focus-visible { outline: 2px solid var(--ix-text); outline-offset: 2px; }
 .ix-yd-who, .ix-yd-log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ix-rule); font-size: var(--dot-text-body-sm-size); }
 .ix-yd-who li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--ix-rule); }
 .ix-yd-who a { color: var(--ix-text); font-weight: 500; text-decoration: none; overflow-wrap: break-word; min-width: 0; }
