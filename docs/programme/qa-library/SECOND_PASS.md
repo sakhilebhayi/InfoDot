@@ -26,7 +26,7 @@ The brief asks for official sources first, not only. They fall into these groups
 
 - Banks on their own accounts, and Shoprite on its own supplier rules: these are the primary source for those facts. Kept.
 - US Chamber, OpenStax, LibreTexts, HBS Online, Enterprise Nation, SBDCnet on marketing, accounting and management practice: these are not legal claims. Kept.
-- News sites and law-firm articles: 35 answers. Every one also cites the law itself (Act, regulation, code or court), and the news or law-firm piece adds context or a recent event.
+- News sites and law-firm articles: 36 answers. Every one also cites the law itself (Act, regulation, code or court), and the news or law-firm piece adds context or a recent event.
 - One change: the WhatsApp contract answer now cites the Supreme Court of Appeal judgment (Kgopana v Matlala [2019] ZASCA 174) beside the newspaper report. It also describes the facts more exactly: the man had already won and wrote "if I get 20m".
 
 ## 4. Draft and proposed rules: 312 mentions in 227 answers
