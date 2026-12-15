@@ -10,6 +10,7 @@ use App\Models\ReferralTier;
 use App\Services\Growth\GrowthMetrics;
 use App\Services\Growth\OnboardingFunnel;
 use App\Services\Growth\OnboardingInsights;
+use App\Services\Growth\WeeklyNumbers;
 use App\Services\Journey\JourneyMailReport;
 use App\Services\Journey\JourneyMailSettings;
 use Illuminate\Http\RedirectResponse;
@@ -37,6 +38,7 @@ class GrowthCentreController extends Controller
             'from' => $data['from'] ?? null,
             'to' => $data['to'] ?? null,
             'overview' => $tab === 'overview' ? $metrics->overview($from, $to) : null,
+            'weekly' => $tab === 'overview' ? app(WeeklyNumbers::class)->report() : null,
             'unmeasured' => $metrics->unmeasured(),
             'funnel' => $tab === 'funnel' ? $metrics->funnel($from, $to) : null,
             'dropOffs' => $tab === 'funnel' ? app(OnboardingFunnel::class)->biggestDropOffs($metrics->funnel($from, $to)) : null,
