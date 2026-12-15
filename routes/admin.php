@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DigestController;
 use App\Http\Controllers\Admin\GrowthCentreController;
 use App\Http\Controllers\Admin\Platforms\BrandingController;
 use App\Http\Controllers\Admin\Platforms\BundlesController;
@@ -81,12 +82,21 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
 
 // R-59 Phase 1D: the Growth Centre (platform administrators only).
 Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix('/admin/growth')->group(function () {
-    Route::get('/{tab?}', [GrowthCentreController::class, 'show'])->where('tab', 'overview|funnel|channels|geography|platforms|referrals|emails|targets|pilot')->middleware('throttle:60,1,admin.growth')->name('admin.growth');
+    Route::get('/{tab?}', [GrowthCentreController::class, 'show'])->where('tab', 'overview|funnel|channels|geography|platforms|referrals|emails|targets|pilot|digest')->middleware('throttle:60,1,admin.growth')->name('admin.growth');
     Route::post('/emails', [GrowthCentreController::class, 'updateEmails'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.emails');
     Route::post('/targets', [GrowthCentreController::class, 'updateTargets'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.targets');
     // Market brief (owner 2026-12-15): the businesses in the first pilot.
     Route::post('/pilot', [GrowthCentreController::class, 'addPilot'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.pilot');
     Route::post('/pilot/{pilot}/remove', [GrowthCentreController::class, 'removePilot'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.pilot.remove');
+    // The Business Growth Digest editor (owner brief 2026-12-15). Any platform administrator may approve (owner, 2026-12-15).
+    Route::post('/digest', [DigestController::class, 'store'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.digest.store');
+    Route::get('/digest/{edition}/edit', [DigestController::class, 'edit'])->middleware('throttle:60,1,admin.growth')->name('admin.growth.digest.edit');
+    Route::get('/digest/{edition}/preview', [DigestController::class, 'preview'])->middleware('throttle:60,1,admin.growth')->name('admin.growth.digest.preview');
+    Route::post('/digest/{edition}', [DigestController::class, 'update'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.digest.update');
+    Route::post('/digest/{edition}/approve', [DigestController::class, 'approve'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.digest.approve');
+    Route::post('/digest/{edition}/withdraw', [DigestController::class, 'withdraw'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.digest.withdraw');
+    Route::post('/digest/{edition}/delete', [DigestController::class, 'destroy'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.digest.delete');
+    Route::post('/digest/{edition}/test', [DigestController::class, 'test'])->middleware('throttle:6,1,admin.growth.digest.test')->name('admin.growth.digest.test');
 });
 Route::post('/admin/growth/tiers', [GrowthCentreController::class, 'updateTiers'])->middleware(['web', 'auth:sanctum', 'verified', 'platform.admin', 'throttle:30,1,admin.growth.act'])->name('admin.growth.tiers');
 

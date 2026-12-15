@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\HomepageEventController;
+use App\Models\DigestEdition;
 use App\Models\GrowthTarget;
 use App\Models\PilotBusiness;
 use App\Models\ProcessTemplate;
@@ -26,7 +27,7 @@ use Illuminate\View\View;
 /** R-59 Phase 1D: the Growth Centre. Platform administrators only; every figure is counted from real records. */
 class GrowthCentreController extends Controller
 {
-    private const TABS = ['overview' => 'Overview', 'funnel' => 'Funnel', 'channels' => 'Channels', 'geography' => 'Geography', 'platforms' => 'Platforms', 'referrals' => 'Referrals', 'emails' => 'Journey emails', 'targets' => 'Targets', 'pilot' => 'Pilot'];
+    private const TABS = ['overview' => 'Overview', 'funnel' => 'Funnel', 'channels' => 'Channels', 'geography' => 'Geography', 'platforms' => 'Platforms', 'referrals' => 'Referrals', 'emails' => 'Journey emails', 'targets' => 'Targets', 'pilot' => 'Pilot', 'digest' => 'Digest'];
 
     public function show(Request $request, GrowthMetrics $metrics, OnboardingInsights $insights, string $tab = 'overview'): View
     {
@@ -64,6 +65,8 @@ class GrowthCentreController extends Controller
             'targets' => $tab === 'targets' ? $metrics->targets() : null,
             'pilot' => $tab === 'pilot' ? app(PilotProgress::class)->rows() : null,
             'pilotTemplates' => $tab === 'pilot' ? ProcessTemplate::published()->orderBy('title')->pluck('title', 'slug') : null,
+            'digest' => $tab === 'digest' ? DigestEdition::query()->orderByDesc('send_at')->limit(60)->get() : null,
+            'digestThemes' => $tab === 'digest' ? (array) config('digest.themes') : null,
         ]);
     }
 

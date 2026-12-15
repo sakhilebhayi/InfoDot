@@ -9,6 +9,7 @@ use App\Http\Controllers\BusinessFeatureController;
 use App\Http\Controllers\BusinessInsightsController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\CspReportController;
+use App\Http\Controllers\DigestArchiveController;
 use App\Http\Controllers\Earn\CopyAndChallengeController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PartnerController;
@@ -51,6 +52,12 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // The public list of process templates, titles only (owner, 2026-12-11).
 Route::get('/business-processes', ProcessLibraryController::class)->middleware('throttle:120,1,process-library')->name('process-library');
 Route::get('/business-processes/{template}', [ProcessLibraryController::class, 'show'])->middleware('throttle:120,1,process-library')->name('process-library.show');
+
+// The Business Growth Digest (owner brief 2026-12-15): published editions and their Atom feeds.
+Route::get('/digest', [DigestArchiveController::class, 'index'])->middleware('throttle:120,1,digest')->name('digest.index');
+Route::get('/digest/feed', [DigestArchiveController::class, 'feed'])->middleware('throttle:120,1,digest')->name('digest.feed');
+Route::get('/digest/feed/{theme}', [DigestArchiveController::class, 'feed'])->where('theme', '[a-z_]+')->middleware('throttle:120,1,digest')->name('digest.feed.theme');
+Route::get('/digest/{edition}', [DigestArchiveController::class, 'show'])->middleware('throttle:120,1,digest')->name('digest.show');
 Route::get('/businesses', [BusinessDirectoryController::class, 'index'])->middleware('throttle:120,1,businesses')->name('businesses.index');
 Route::get('/businesses/featured', [BusinessFeatureController::class, 'rules'])->middleware('throttle:60,1,businesses.featured')->name('businesses.featured');
 // Contact actions on a business page, and passing the page on, are counted for the business's insights (R-33 §9): a count, nothing about the visitor.
