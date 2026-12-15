@@ -32,7 +32,7 @@
     @if ($centre['total'] === 0)
         <section class="ix-empty" aria-labelledby="kc-none">
             <h2 id="kc-none">No researched answers are published yet</h2>
-            <p>Search above finds the questions and solutions you may see. If nobody has written it down, ask it: someone who knows can reply.</p>
+            <p>Search above finds the questions and solutions you may see. Or try a word such as register, tax or pricing to search InfoDot's researched solutions. If nobody has written it down, ask it: someone who knows can reply.</p>
             <a href="{{ route('seek') }}" class="ix-btn ix-btn--primary"><span class="material-symbols-rounded" aria-hidden="true">add_comment</span>Ask a question</a>
             @guest <a href="{{ route('login') }}" class="ix-btn">Sign in</a> @endguest
         </section>
