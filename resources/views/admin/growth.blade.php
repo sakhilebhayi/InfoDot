@@ -40,6 +40,8 @@
         @include('admin.growth._referrals')
     @elseif ($tab === 'pilot')
         @include('admin.growth._pilot')
+    @elseif ($tab === 'digest')
+        @include('admin.growth._digest')
     @else
         @include('admin.growth._targets')
     @endif
