@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Answer;
+use App\Models\ProcessTemplate;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
@@ -31,6 +32,7 @@ class SitemapController extends Controller
         'cookies' => 'yearly',
         'security' => 'yearly',
         'businesses.index' => 'daily',
+        'process-library' => 'weekly',
     ];
 
     public function __invoke(): Response
@@ -49,6 +51,12 @@ class SitemapController extends Controller
                 ->each(function (Team $team) use (&$lines) {
                     $modified = max($team->updated_at?->getTimestamp() ?? 0, $team->profile?->updated_at?->getTimestamp() ?? 0);
                     $lines[] = '  <url><loc>'.e(route('business.show', $team)).'</loc>'.($modified ? '<lastmod>'.date('Y-m-d', $modified).'</lastmod>' : '').'<changefreq>weekly</changefreq></url>';
+                });
+
+            // Every published process template has a public page (owner, 2026-12-15).
+            ProcessTemplate::published()->orderBy('title')->get(['slug', 'updated_at'])
+                ->each(function (ProcessTemplate $template) use (&$lines) {
+                    $lines[] = '  <url><loc>'.e(route('process-library.show', $template)).'</loc>'.($template->updated_at ? '<lastmod>'.$template->updated_at->format('Y-m-d').'</lastmod>' : '').'<changefreq>monthly</changefreq></url>';
                 });
 
             // Questions and solutions shared with everyone have a page a visitor or crawler can open (a question in full, a solution in
