@@ -24,6 +24,10 @@ return [
         'mining-and-natural-resources' => ['legal-and-compliance', 'people-and-teams'],
     ],
 
+    // Compliance topics: their library questions are mostly about one industry's rules, so they are offered only to a business whose
+    // own industry lists them (legal services, for example), never through the general topics.
+    'specialist_topics' => ['legal-and-compliance', 'registering-and-complying'],
+
     // Topics any business can speak to from its own experience.
     'every_business' => ['starting-a-business', 'running-the-business'],
 ];
