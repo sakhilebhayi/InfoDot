@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\ProcessTemplate;
 use App\Models\User;
 use App\Support\BusinessTools;
+use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\InfodotCss;
 use Tests\TestCase;
@@ -40,11 +42,37 @@ class BusinessToolsPageTest extends TestCase
 
         $this->assertSame(1, substr_count($html, '<h1'));
         $this->assertStringContainsString('<title>Business tools · InfoDot</title>', $html);
-        $this->assertStringContainsString('<meta name="description" content="Discover the connected business tools', $html);
-        $this->assertStringContainsString('Your business deserves more than disconnected tools.', $html);
+        $this->assertStringContainsString('<meta name="description" content="The Dot platforms behind InfoDot&#039;s step by step business processes', $html);
+        $this->assertStringContainsString('The tools behind every step of your business.', $html);
         $this->assertStringContainsString('"@type":"CollectionPage"', $html);
         $this->assertStringContainsString('has-motion', $html);
         $this->assertStringContainsString('__motionFailsafe', $html, 'the layout shows the page if the motion script is late');
+    }
+
+    public function test_each_platform_names_the_published_processes_that_use_it_and_each_stage_its_count(): void
+    {
+        // Owner, 2026-12-15: the page follows InfoDot's processes. Every count and example is read from the published processes.
+        User::factory()->create(['email' => (string) config('knowledge.official.email')]);
+        foreach ((array) glob(database_path('processes/templates_batch1_*.php')) as $path) {
+            TemplateDrafts::load((string) $path);
+        }
+        ProcessTemplate::query()->update(['platforms' => null]);
+        $invoicing = ProcessTemplate::query()->where('slug', 'invoicing-and-following-up')->firstOrFail();
+        $registering = ProcessTemplate::query()->where('slug', 'registering-the-business')->firstOrFail();
+        $invoicing->forceFill(['status' => ProcessTemplate::PUBLISHED, 'platforms' => ['finance', 'tasks']])->save();
+        $registering->forceFill(['status' => ProcessTemplate::PUBLISHED, 'platforms' => ['tasks']])->save();
+        $draft = ProcessTemplate::query()->where('status', '!=', ProcessTemplate::PUBLISHED)->firstOrFail();
+        $draft->forceFill(['platforms' => ['tasks', 'finance']])->save();
+
+        $html = $this->get(route('business-tools'))->assertOk()->getContent();
+        $text = $this->visibleText($html);
+
+        $this->assertStringContainsString('InfoDot gives your business an office and 2 step by step processes.', $text);
+        $this->assertStringContainsString('Used in 2 business processes, such as', $text, 'Dot.Tasks: both published processes');
+        $this->assertStringContainsString('Used in 1 business process, such as '.$invoicing->title.'.', $text, 'Dot.Finance: the draft is not counted');
+        $this->assertStringContainsString('href="'.route('process-library.show', $registering->slug).'"', $html);
+        $this->assertStringNotContainsString('href="'.route('process-library.show', $draft->slug).'"', $html);
+        $this->assertStringContainsString('href="'.route('process-library').'#stage-'.$invoicing->stageKey().'"', $html);
     }
 
     public function test_the_page_states_infodots_aim_as_an_aim(): void
