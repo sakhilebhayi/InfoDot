@@ -19,7 +19,7 @@ Get the book properly edited and designed, then apply to the National Library of
 
 When you publish your own book, you are the publisher. That means you pay for editing, proofreading, cover design, layout and printing or ebook conversion, and you keep the sales income after the costs of the channels you sell through. Work out these costs and your expected price before you commit to a print run, because unsold stock ties up money.
 
-The NLSA is the official ISBN agency for South Africa. Its ISBN page says it issues ISBNs to South African authors and publishers, that self-publishers apply through its online ISBN portal, that a separate application is needed for each ISBN, and that processing takes 5 to 14 working days. It also says publishers who receive ISBNs are expected to comply with the Legal Deposit Act. Since 19 August 2026, the NLSA has asked that applications be made through the portal rather than by email.
+The NLSA is the official ISBN agency for South Africa. Its ISBN page says it issues ISBNs to South African authors and publishers, that self-publishers apply through its online ISBN portal, that a separate application is needed for each ISBN, and that processing takes 5 to 14 working days. It also says publishers who receive ISBNs are expected to comply with the Legal Deposit Act. Since 19 August 2026, the NLSA has asked that applications be made through the portal rather than by email. If the NLSA website does not load, the government's contact directory lists its Pretoria office at 228 Johannes Ramokhoase Street, phone 012 401 9719, email infodesk@nlsa.ac.za.
 
 Legal deposit means giving copies of what you publish to designated libraries so the country keeps a record of its publications. Section 4 of the Legal Deposit Act 54 of 1997 says the publisher must send the copies and information within 14 days of publication. The NLSA's legal deposit page explains how many copies go where: for a print run over 100 copies, one copy to each legal deposit library, and for fewer than 100, one copy to the NLSA. Ebooks are deposited with the NLSA in Pretoria by email, with the form the NLSA provides.
 
@@ -50,7 +50,8 @@ This is general information, not legal, tax or accounting advice. For your own s
 ## Sources
 National Library of South Africa, ISBN: https://www.nlsa.ac.za/isbn/
 National Library of South Africa, Legal deposit: https://www.nlsa.ac.za/legal-deposit/
+South African Government contact directory, National Library of South Africa (Pretoria): https://www.gov.za/about-government/contact-directory/legal-deposit/national-library-south-africa-pretoria
 Acts Online, Legal Deposit Act 54 of 1997, section 4 (time of deposit): https://www.acts.co.za/legal-deposit-act-1997/4__time_of_deposit.php
 Acts Online, Copyright Act 98 of 1978, section 2 (works eligible for copyright, material form): https://www.acts.co.za/copyright-act-1978/2_works_eligible_for_copyright.php
 University of Cape Town ICTS, Copyright 101 (no registration needed in South Africa): https://icts.uct.ac.za/Copyright_101
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-15
