@@ -81,9 +81,12 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
 
 // R-59 Phase 1D: the Growth Centre (platform administrators only).
 Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix('/admin/growth')->group(function () {
-    Route::get('/{tab?}', [GrowthCentreController::class, 'show'])->where('tab', 'overview|funnel|channels|geography|platforms|referrals|emails|targets')->middleware('throttle:60,1,admin.growth')->name('admin.growth');
+    Route::get('/{tab?}', [GrowthCentreController::class, 'show'])->where('tab', 'overview|funnel|channels|geography|platforms|referrals|emails|targets|pilot')->middleware('throttle:60,1,admin.growth')->name('admin.growth');
     Route::post('/emails', [GrowthCentreController::class, 'updateEmails'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.emails');
     Route::post('/targets', [GrowthCentreController::class, 'updateTargets'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.targets');
+    // Market brief (owner 2026-12-15): the businesses in the first pilot.
+    Route::post('/pilot', [GrowthCentreController::class, 'addPilot'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.pilot');
+    Route::post('/pilot/{pilot}/remove', [GrowthCentreController::class, 'removePilot'])->middleware('throttle:30,1,admin.growth.act')->name('admin.growth.pilot.remove');
 });
 Route::post('/admin/growth/tiers', [GrowthCentreController::class, 'updateTiers'])->middleware(['web', 'auth:sanctum', 'verified', 'platform.admin', 'throttle:30,1,admin.growth.act'])->name('admin.growth.tiers');
 
