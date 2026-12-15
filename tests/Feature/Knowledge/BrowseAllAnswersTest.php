@@ -3,13 +3,15 @@
 namespace Tests\Feature\Knowledge;
 
 use App\Models\Questions;
+use App\Models\Topic;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
- * "Browse public answers" opens /solution-results with no words. It must list everything the visitor may see.
+ * /solution-results with no words but a subject chosen lists everything under it that the visitor may see. (With
+ * nothing chosen at all it is the knowledge centre: KnowledgeCentreTest.)
  * Live runs MySQL, where a word filter for nothing (MATCH ... AGAINST('')) matches no row, so the page said
  * "Nothing has been shared publicly yet" over 1,486 published questions. No words means no word filter, on every driver.
  */
@@ -25,26 +27,35 @@ class BrowseAllAnswersTest extends TestCase
         return $author;
     }
 
-    private function publicQuestion(User $author, string $text): Questions
+    private function subject(): Topic
+    {
+        return Topic::create(['slug' => 'browse-all-test', 'name' => 'Browse all test', 'active' => true, 'sort_order' => 990]);
+    }
+
+    private function publicQuestion(User $author, string $text, ?Topic $topic = null): Questions
     {
         $question = new Questions;
         $question->forceFill([
             'user_id' => $author->id, 'team_id' => $author->current_team_id, 'visibility' => Questions::VISIBILITY_PUBLIC,
             'question' => $text, 'description' => $text.' A longer description of the problem.',
         ])->save();
+        if ($topic) {
+            $question->topics()->attach($topic->id);
+        }
 
         return $question;
     }
 
-    public function test_browsing_with_no_words_lists_public_questions_without_a_word_filter(): void
+    public function test_a_subject_with_no_words_lists_its_public_questions_without_a_word_filter(): void
     {
         $author = $this->author();
-        $this->publicQuestion($author, 'How do I register for VAT?');
-        $this->publicQuestion($author, 'Who approves purchase orders?');
+        $topic = $this->subject();
+        $this->publicQuestion($author, 'How do I register for VAT?', $topic);
+        $this->publicQuestion($author, 'Who approves purchase orders?', $topic);
 
         DB::flushQueryLog();
         DB::enableQueryLog();
-        $response = $this->get(route('solution_search_results'));
+        $response = $this->get(route('solution_search_results', ['topic' => $topic->slug]));
         $log = DB::getQueryLog();
         DB::disableQueryLog();
 
@@ -62,9 +73,10 @@ class BrowseAllAnswersTest extends TestCase
     public function test_blank_words_count_as_no_words(): void
     {
         $author = $this->author();
-        $this->publicQuestion($author, 'How do I register for VAT?');
+        $topic = $this->subject();
+        $this->publicQuestion($author, 'How do I register for VAT?', $topic);
 
-        $response = $this->get(route('solution_search_results', ['search' => '   ']))->assertOk();
+        $response = $this->get(route('solution_search_results', ['search' => '   ', 'topic' => $topic->slug]))->assertOk();
 
         $this->assertSame(1, $response->viewData('results')['questions']->total());
         $response->assertDontSee('Nothing has been shared publicly yet');
