@@ -64,6 +64,8 @@ class Kernel extends ConsoleKernel
         // The support desk: emails that did not go the first time are sent again (this sends mail, so it keeps running), and closed enquiries are removed after the retention period.
         $schedule->command('support:retry-mail')->everyTenMinutes()->withoutOverlapping(30)->onOneServer();
         $schedule->command('support:prune')->dailyAt('03:35')->withoutOverlapping(30)->onOneServer();
+        // Last week's numbers to the platform administrators, Monday 08:00 South African time (market brief, 2026-12-15).
+        $schedule->command('growth:weekly-numbers')->weeklyOn(1, '06:00')->withoutOverlapping(30)->onOneServer();
         $schedule->command('notices:digest')->dailyAt('07:30')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:retention')->dailyAt('03:40')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:expire-pending')->everyFifteenMinutes()->withoutOverlapping(30)->onOneServer();

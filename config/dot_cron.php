@@ -34,5 +34,7 @@ return [
         'connect:flush-events',
         // Knowledge to execution Phase 3, owner order 2026-12-08: process steps reach their Dot platform, and a finished task closes its step.
         'processes:sync-work',
+        // Market brief, owner 2026-12-15: the Monday email of last week's numbers.
+        'growth:weekly-numbers',
     ],
 ];
