@@ -38,6 +38,8 @@
         @include('admin.growth._emails')
     @elseif ($tab === 'referrals')
         @include('admin.growth._referrals')
+    @elseif ($tab === 'pilot')
+        @include('admin.growth._pilot')
     @else
         @include('admin.growth._targets')
     @endif
