@@ -6,13 +6,15 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\Processes\ProcessShape;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
- * The public list of process templates (owner, 2026-12-11): anyone can see the titles, by stage. A template's steps, roles and sources
- * open only inside a business, so the page asks a visitor to create an account.
+ * The public list of process templates (owner, 2026-12-11), by stage, and each published template's own public page (owner, 2026-12-15).
+ * Making one a process of a business still happens inside the business.
  */
 class ProcessLibraryPageTest extends TestCase
 {
@@ -42,10 +44,8 @@ class ProcessLibraryPageTest extends TestCase
         foreach ($published as $template) {
             $this->assertStringContainsString($template->title, $html);
             $this->assertStringContainsString($template->functionName(), $html);
-            // Titles only: no step and no source is shown before signing in.
-            foreach ($template->steps as $step) {
-                $this->assertStringNotContainsString($step['title'], $html);
-            }
+            // The list holds titles; each opens its own page.
+            $this->assertStringContainsString('href="'.route('process-library.show', $template).'"', $html);
         }
         $this->assertStringNotContainsString($inReview->title, $html, 'a template still in review is not listed');
         $this->assertStringContainsString('href="'.route('register', ['from' => 'processes']).'"', $html);
@@ -71,6 +71,75 @@ class ProcessLibraryPageTest extends TestCase
             ->assertSee('href="'.route('business.processes.templates', $team).'"', false)
             ->assertSee('Open the templates for Acme Bakery')
             ->assertDontSee(route('register', ['from' => 'processes']), false);
+    }
+
+    public function test_a_visitor_reads_a_published_template_in_full(): void
+    {
+        $this->loadAndPublish(['invoicing-and-following-up', 'registering-the-business']);
+        $template = ProcessTemplate::query()->where('slug', 'invoicing-and-following-up')->firstOrFail();
+
+        $response = $this->get(route('process-library.show', $template))->assertOk();
+        $html = html_entity_decode((string) $response->getContent(), ENT_QUOTES | ENT_HTML5);
+
+        $this->assertStringContainsString($template->title, $html);
+        $this->assertStringContainsString('<link rel="canonical" href="'.route('process-library.show', $template).'">', $html);
+        foreach ($template->stepsForLevel('essential') as $step) {
+            $this->assertStringContainsString($step['title'], $html);
+        }
+        foreach ($template->sourceLinks() as $source) {
+            $this->assertStringContainsString($source['name'], $html);
+        }
+        $this->assertStringContainsString('href="'.route('register', ['from' => 'processes']).'"', $html);
+        $this->assertStringContainsString('href="'.route('process-library.show', 'registering-the-business').'"', $html, 'other processes of the same stage are linked');
+        $this->assertStringNotContainsString('name="robots" content="noindex', $html);
+    }
+
+    public function test_each_level_shows_its_own_steps_on_the_same_canonical_address(): void
+    {
+        $this->loadAndPublish(['invoicing-and-following-up']);
+        $template = ProcessTemplate::query()->where('slug', 'invoicing-and-following-up')->firstOrFail();
+
+        foreach (array_keys(ProcessShape::LEVELS) as $level) {
+            $count = count($template->stepsForLevel($level));
+            $this->get(route('process-library.show', [$template, 'level' => $level]))->assertOk()
+                ->assertSee($count.' '.Str::plural('step', $count), false)
+                ->assertSee('<link rel="canonical" href="'.route('process-library.show', $template).'">', false);
+        }
+    }
+
+    public function test_a_template_that_is_not_published_is_not_found(): void
+    {
+        $this->loadAndPublish([]);
+        $inReview = ProcessTemplate::query()->where('status', '!=', ProcessTemplate::PUBLISHED)->firstOrFail();
+
+        $this->get(route('process-library.show', $inReview))->assertNotFound();
+        $this->get('/business-processes/no-such-process')->assertNotFound();
+    }
+
+    public function test_a_member_is_offered_to_use_it_in_their_business(): void
+    {
+        $this->loadAndPublish(['registering-the-business']);
+        $template = ProcessTemplate::query()->where('slug', 'registering-the-business')->firstOrFail();
+        $owner = User::factory()->create(['email_verified_at' => now()]);
+        $team = Team::factory()->create(['user_id' => $owner->id, 'personal_team' => false, 'name' => 'Acme Bakery']);
+        $owner->forceFill(['current_team_id' => $team->id])->save();
+
+        $this->actingAs($owner)->get(route('process-library.show', $template))->assertOk()
+            ->assertSee('Use it in Acme Bakery')
+            ->assertSee('href="'.e(route('business.processes.template', [$team, $template, 'level' => 'essential'])).'"', false)
+            ->assertDontSee(route('register', ['from' => 'processes']), false);
+    }
+
+    public function test_the_sitemap_lists_the_library_and_each_published_template_only(): void
+    {
+        $this->loadAndPublish(['registering-the-business']);
+        $inReview = ProcessTemplate::query()->where('status', '!=', ProcessTemplate::PUBLISHED)->firstOrFail();
+
+        $xml = (string) $this->get(route('sitemap'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('<loc>'.route('process-library').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.route('process-library.show', 'registering-the-business').'</loc>', $xml);
+        $this->assertStringNotContainsString(route('process-library.show', $inReview), $xml);
     }
 
     public function test_a_sign_up_from_the_page_is_counted_with_its_source(): void
