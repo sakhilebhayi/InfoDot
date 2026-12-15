@@ -20,7 +20,7 @@ The opposite mistake also costs money: refunding everything, including goods tha
 Owners of shops, online stores, market stalls, workshops, salons, caterers and any business that supplies goods or services to consumers. The Act applies to every transaction within South Africa unless exempted (section 5). Transactions between a business and another business that is a large juristic person are treated differently, and the Act sets a turnover and asset threshold for juristic person consumers in section 6. Check the current threshold on the NCC site (thencc.org.za) if most of your customers are companies.
 
 ## Step 1: Learn the six-month rule for faulty goods (section 56)
-Section 55 gives every consumer the right to goods that are reasonably suitable for their usual purpose, of good quality, in good working order, free of defects, and useable and durable for a reasonable time.
+Section 55 gives every consumer the right to goods that are reasonably suitable for their usual purpose, of good quality, in good working order, without defects, and useable and durable for a reasonable time.
 
 Section 56(2) says that within six months after delivery, a consumer may return goods that fail those standards, without penalty and at the supplier's risk and expense. The supplier must, at the consumer's direction, either repair or replace the goods, or refund the price paid. Note the words "at the direction of the consumer": the customer chooses between repair/replace and refund, not you.
 

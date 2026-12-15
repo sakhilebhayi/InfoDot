@@ -42,7 +42,7 @@ You are done when you have written down the licence that the person or firm in f
 ## Step 3: Check the person and the firm with the FSCA
 Do this before you pay anything or sign anything.
 1. Ask for the firm's full registered name and its FSP number, in writing.
-2. Check both with the FSCA. Moonstone's report of the FSCA's 25 August 2026 warnings gives the FSCA toll-free line for checking authorisation as 0800 110 443 and says the FSP search is on fsca.co.za. On 6 December 2026 that website was under maintenance, so phone if the search does not load.
+2. Check both with the FSCA. Moonstone's report of the FSCA's 25 August 2026 warnings gives the FSCA helpline for checking authorisation as 0800 110 443 and says the FSP search is on fsca.co.za. On 6 December 2026 that website was under maintenance, so phone if the search does not load.
 3. Confirm that the FSP number belongs to that exact name. The FSCA has warned that impostors use the names and FSP numbers of real firms.
 4. Confirm that the person who approached you is linked to that firm. An authorised firm is not enough if the person contacting you is not authorised.
 5. Ask which products the licence covers. A licence for one product does not cover forex, derivatives or crypto.
@@ -52,7 +52,7 @@ You are done when you have a note of the date, the number you called, the name o
 
 ## Step 4: Test the offer against the scam warning signs
 The warning signs below are those the FSCA lists in its public warnings, as reported by Moonstone and ITWeb:
-- Unrealistic or exaggerated returns. Words such as "guaranteed profit" or "risk free" are warning signs in themselves.
+- Unrealistic or exaggerated returns. Words such as "guaranteed profit" or "no risk" are warning signs in themselves.
 - The offer came through social media or an unsolicited message.
 - You must pay an upfront fee, or a fee for "training", before anything happens.
 - You are told to pay more money before you can withdraw your own money.
