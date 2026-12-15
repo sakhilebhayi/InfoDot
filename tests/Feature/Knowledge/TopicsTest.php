@@ -580,10 +580,12 @@ class TopicsTest extends TestCase
         $this->assertSame(['questions' => 3, 'answered' => 1, 'unanswered' => 2, 'solutions' => 0], $counts);
     }
 
-    public function test_the_topic_pages_need_a_signed_in_person_and_an_unknown_topic_is_not_found(): void
+    public function test_the_topic_pages_are_public_and_an_unknown_or_empty_topic_is_not_found(): void
     {
-        $this->get('/topics')->assertRedirect();
-        $this->get('/topics/finance')->assertRedirect();
+        // Owner, 2026-12-15: open to everyone. A topic with nothing a visitor can open is not a page for them.
+        $this->get('/topics')->assertOk()->assertSee('Business questions by topic');
+        $this->get('/topics/finance')->assertNotFound();
+        $this->get('/topics/not-a-topic')->assertNotFound();
         $this->actingAs($this->person())->get('/topics/not-a-topic')->assertNotFound();
         $this->actingAs($this->person())->get('/topics')->assertOk()->assertSee('Older work stays untagged');
     }

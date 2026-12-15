@@ -6,8 +6,11 @@ use App\Models\Answer;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Steps;
+use App\Models\Topic;
 use App\Models\User;
 use App\Services\Demo\DemoRegistry;
+use App\Support\Knowledge\PublicTopics;
+use App\Support\Knowledge\TopicMarkup;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
@@ -78,6 +81,18 @@ final class KnowledgePreview
         $url = $isSolution ? route('solutions.view', ['id' => $item->id]) : route('questions.view', ['qid' => $item->id]);
         $demo = app(DemoRegistry::class)->has($item);
 
+        // Where it sits (owner, 2026-12-15): home, topics, its first topic, then this page; and, for a question, what the library
+        // names beside it. A demonstration item is never linked into the public library.
+        $topics = $item->topics->sortBy(['sort_order', 'id'])->values();
+        $title = $isSolution ? $item->solution_title : $item->question;
+        $trail = [['InfoDot', url('/')], ['Topics', route('topics')]];
+        $firstTopic = $topics->first();
+        if ($firstTopic instanceof Topic) {
+            $trail[] = [$firstTopic->name, $firstTopic->url()];
+        }
+        $trail[] = [$title, $url];
+        $besides = ! $isSolution && ! $demo ? app(PublicTopics::class)->besides($item) : ['questions' => collect(), 'solutions' => collect()];
+
         return [
             'item' => $item,
             'full' => $full,
@@ -88,7 +103,11 @@ final class KnowledgePreview
                 : collect(),
             'answers' => $answers,
             'kind' => $isSolution ? 'solution' : 'question',
-            'title' => $isSolution ? $item->solution_title : $item->question,
+            'title' => $title,
+            'topics' => $topics,
+            'trail' => $trail,
+            'breadcrumbs' => $demo ? null : TopicMarkup::breadcrumbs($trail),
+            'besides' => $besides,
             // A question with an answer is described by its best answer: that is what a searcher came for.
             'excerpt' => Str::limit($answers->isNotEmpty() ? KnowledgeMarkup::summary((string) $answers->first()->body) : $text, self::EXCERPT),
             // Google's QAPage markup: a question with at least one answer, never a demonstration.

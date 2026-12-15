@@ -8,6 +8,7 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Services\Demo\DemoRegistry;
+use App\Support\Knowledge\PublicTopics;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -43,6 +44,15 @@ class SitemapController extends Controller
             foreach (self::PAGES as $name => $frequency) {
                 $lines[] = '  <url><loc>'.e(route($name)).'</loc><changefreq>'.$frequency.'</changefreq></url>';
             }
+
+            // The public topic pages (owner, 2026-12-15): the index and every numbered page of every topic a visitor can open.
+            $lines[] = '  <url><loc>'.e(route('topics')).'</loc><changefreq>weekly</changefreq></url>';
+            app(PublicTopics::class)->listed()->each(function (array $row) use (&$lines) {
+                $pages = max(1, (int) ceil($row['questions'] / TopicsController::PUBLIC_PAGE_SIZE));
+                for ($page = 1; $page <= $pages; $page++) {
+                    $lines[] = '  <url><loc>'.e($row['topic']->url().($page > 1 ? '?page='.$page : '')).'</loc><changefreq>weekly</changefreq></url>';
+                }
+            });
 
             // Business pages listed for everyone (R-33): the only businesses a visitor or crawler can open.
             // Demonstration businesses (R-49) are listed for people but are not real: a crawler is never pointed at them.

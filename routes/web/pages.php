@@ -5,6 +5,7 @@ use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\HelpController;
 use App\Http\Controllers\PlatformStatusController;
 use App\Http\Controllers\SeminarsController;
+use App\Http\Controllers\TopicsController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,10 @@ Route::get('/solution-results', 'App\Http\Controllers\PagesController@solution_s
 // something shared with everyone gets a preview and the way in; anything else still sends them to sign in (App\Support\KnowledgePreview).
 Route::get('/solution/view/{id}', 'App\Http\Controllers\Solutions\SolutionsController@view_solution')->whereNumber('id')->middleware('throttle:120,1,solutions.view')->name('solutions.view');
 Route::get('/question/view/{qid}', 'App\Http\Controllers\Questions\QuestionsController@view')->whereNumber('qid')->middleware('throttle:120,1,questions.view')->name('questions.view');
+// Topics: browse questions and solutions by subject. Open to everyone (owner, 2026-12-15): a visitor who is not signed in sees only what is
+// shared with everyone, page by page (App\Support\Knowledge\PublicTopics); a signed-in member sees the topic pages as before.
+Route::get('/topics', [TopicsController::class, 'index'])->middleware('throttle:120,1,topics')->name('topics');
+Route::get('/topics/{topic}', [TopicsController::class, 'show'])->middleware('throttle:120,1,topics.show')->name('topics.show');
 
 // ===============================================================
 

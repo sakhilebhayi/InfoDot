@@ -22,10 +22,22 @@
             @if ($markup)
                 <script type="application/ld+json">{!! $markup !!}</script>
             @endif
+            @if ($breadcrumbs)
+                <script type="application/ld+json">{!! $breadcrumbs !!}</script>
+            @endif
         @endif
     @endpush
 
     <article class="ix-preview ix-preview--full">
+        @unless ($demo)
+            {{-- Where it sits in the public library (owner, 2026-12-15): the last step is this page, so it is not a link. --}}
+            <nav class="ix-crumbs ix-preview__trail" aria-label="Filed under">
+                @foreach (array_slice($trail, 1, -1) as [$trailLabel, $trailUrl])
+                    <a href="{{ $trailUrl }}">{{ $trailLabel }}</a>
+                    @unless ($loop->last)<span class="material-symbols-rounded sep" aria-hidden="true">chevron_right</span>@endunless
+                @endforeach
+            </nav>
+        @endunless
         <div class="ix-itemhead">
             <span class="ix-ref ix-ref--lg" aria-label="Reference {{ $ref }}">{{ $ref }}</span>
         </div>
@@ -50,6 +62,10 @@
         @endif
 
         <p class="ix-preview__by">{{ $isSolution ? 'Written by' : 'Asked by' }} {{ $item->user->name ?? 'a former member' }}@if ($official) <span class="ix-q__state is-done">Official</span>@endif, {{ $item->created_at->diffForHumans() }}</p>
+
+        @if ($topics->isNotEmpty() && ! $demo)
+            <div class="ix-preview__topics">@include('topics._chips', ['item' => $item])</div>
+        @endif
 
         @if ($full && $steps->isNotEmpty())
             <section class="ix-proc" aria-labelledby="readsteps-h">
@@ -80,6 +96,23 @@
                 @empty
                     <p class="ix-prose">No one has answered yet. If you have done this before, sign in and tell the next person how.</p>
                 @endforelse
+            </section>
+        @endif
+
+        @if ($besides['questions']->isNotEmpty() || $besides['solutions']->isNotEmpty())
+            <section class="ix-besides" aria-labelledby="besides-h">
+                <h2 id="besides-h">Read next</h2>
+                <ul class="tp-list" role="list">
+                    @foreach ($besides['solutions'] as $nextSolution)
+                        <li>
+                            <a class="tp-list__title" href="{{ route('solutions.view', ['id' => $nextSolution->id]) }}">{{ $nextSolution->solution_title }}</a>
+                            <p class="tp-list__about">Step by step solution</p>
+                        </li>
+                    @endforeach
+                    @foreach ($besides['questions'] as $nextQuestion)
+                        <li><a class="tp-list__title" href="{{ route('questions.view', ['qid' => $nextQuestion->id]) }}">{{ $nextQuestion->question }}</a></li>
+                    @endforeach
+                </ul>
             </section>
         @endif
 
