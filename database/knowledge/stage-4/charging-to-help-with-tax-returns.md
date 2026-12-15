@@ -33,7 +33,7 @@ The SARS guide lists the people who are not required to register. In SARS's word
 4. A person who advises or completes returns for the employer who employs him or her full-time, or for that employer and its connected persons.
 5. A person who does this work under the direct supervision of a registered tax practitioner.
 What an unregistered person may therefore lawfully do, on SARS's summary:
-- Help a relative, friend or neighbour with a return for free.
+- Help a relative, friend or neighbour with a return without payment.
 - Do the tax work of your own full-time employer as part of your job.
 - Work in a registered tax practitioner's practice under that practitioner's direct supervision.
 - Do record-keeping work that is neither advice on a tax Act nor completing a return, such as capturing invoices and bank statements. This follows from the two tests in Step 1, not from a SARS list. If the work comes close to a return, ask an RCB first.
@@ -103,7 +103,7 @@ If SARS refuses or removes your registration, the guide says you may ask SARS to
 Done when: these dates are in your calendar and your RCB shows you as in good standing.
 
 ## Common mistakes and when to get help
-- Charging "just a small fee" before registering. Payment of any size removes the free-help exclusion.
+- Charging "just a small fee" before registering. Payment of any size removes the exclusion for unpaid help.
 - Registering with an RCB and stopping there. Both registrations are required.
 - Using clients' own eFiling passwords.
 - Taking a percentage of refunds, or having refunds paid to you.
