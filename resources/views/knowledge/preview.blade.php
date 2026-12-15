@@ -25,7 +25,7 @@
         @endif
     @endpush
 
-    <article class="ix-preview">
+    <article class="ix-preview ix-preview--full">
         <div class="ix-itemhead">
             <span class="ix-ref ix-ref--lg" aria-label="Reference {{ $ref }}">{{ $ref }}</span>
         </div>
