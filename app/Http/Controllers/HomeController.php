@@ -6,6 +6,7 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Digest\DigestConsent;
 use App\Services\Journey\Journey;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
@@ -133,6 +134,8 @@ class HomeController extends Controller
             // Market brief (owner 2026-12-15): questions in the business's field that no business has shared its experience on yet.
             'fieldQuestions' => app(FieldQuestions::class)->for($team),
             'field' => app(FieldQuestions::class)->field($team),
+            // Business Growth Digest D2 (owner, 2026-12-15): asked once, inside InfoDot, never by email.
+            'digestInvite' => app(DigestConsent::class)->shouldInvite($user),
         ]);
     }
 

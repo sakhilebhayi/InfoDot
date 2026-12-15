@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\Digest\DigestConsent;
 use App\Services\Notifications\NotificationPreferences;
 use App\Support\Toast;
 use Illuminate\Contracts\View\View;
@@ -25,6 +26,7 @@ class NotificationPreferencesController extends Controller
             'categories' => NotificationPreferences::shown(), 'chosen' => $this->preferences->for($user), 'modeWords' => NotificationPreferences::MODE_WORDS,
             'knowledgeInApp' => $user->wantsInAppNotices(),
             'journeyEmails' => $user->journey_emails_off_at === null,
+            'digest' => ['on' => $user->digest_opted_in_at !== null, 'email' => (bool) $user->digest_email, 'in_app' => (bool) $user->digest_in_app],
         ]);
     }
 
@@ -37,6 +39,9 @@ class NotificationPreferencesController extends Controller
             'prefs.*.email' => ['nullable', 'string', 'max:12'],
             'knowledge_in_app' => ['nullable', 'in:0,1'],
             'journey_emails' => ['nullable', 'in:0,1'],
+            'digest' => ['nullable', 'in:0,1'],
+            'digest_email' => ['nullable', 'in:0,1'],
+            'digest_in_app' => ['nullable', 'in:0,1'],
         ]);
 
         $this->preferences->save($request->user(), (array) ($data['prefs'] ?? []) + ['knowledge_in_app' => $data['knowledge_in_app'] ?? '0']);
@@ -44,6 +49,14 @@ class NotificationPreferencesController extends Controller
         // Only when the switch was on the form: it always sends 0 or 1, so a request without it leaves the choice as it was.
         if (isset($data['journey_emails'])) {
             $request->user()->forceFill(['journey_emails_off_at' => $data['journey_emails'] === '1' ? null : ($request->user()->journey_emails_off_at ?? now())])->save();
+        }
+
+        // Business Growth Digest D2: only when its switch was on the form, so an older form leaves the choice as it was.
+        if (isset($data['digest'])) {
+            $consent = app(DigestConsent::class);
+            $data['digest'] === '1'
+                ? $consent->optIn($request->user(), 'settings', ($data['digest_email'] ?? '1') === '1', ($data['digest_in_app'] ?? '1') === '1')
+                : $consent->optOut($request->user(), 'settings');
         }
 
         Toast::flash('Your notification settings are saved.');

@@ -580,3 +580,6 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 @media (max-width: 640px) {
     .dg-when { grid-template-columns: minmax(0, 1fr); }
 }
+.ix-yd-digest { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.dg-ways { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
+.dg-ways legend { padding: 0; margin-bottom: 4px; font-weight: 600; }

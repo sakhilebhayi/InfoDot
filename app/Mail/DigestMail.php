@@ -8,11 +8,13 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
+use Illuminate\Support\Facades\URL;
 
 /**
  * One edition of the Business Growth Digest as email (owner brief 2026-12-15). Sent from the digest's own address, apart from account
- * and security email. In D1 it only goes as a test to the administrator who asks; D2 adds consent and the unsubscribe link before anyone
- * else can receive it.
+ * and security email. Every copy carries a one-click unsubscribe for its recipient, also as the List-Unsubscribe header (D2); a test goes
+ * only to the administrator who asks.
  */
 class DigestMail extends Mailable
 {
@@ -26,6 +28,16 @@ class DigestMail extends Mailable
         );
     }
 
+    public function unsubscribeUrl(): string
+    {
+        return URL::signedRoute('digest.unsubscribe', ['user' => $this->recipient->id]);
+    }
+
+    public function headers(): Headers
+    {
+        return new Headers(text: ['List-Unsubscribe' => '<'.$this->unsubscribeUrl().'>', 'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click']);
+    }
+
     public function content(): Content
     {
         return new Content(markdown: 'emails.digest', with: [
@@ -34,6 +46,8 @@ class DigestMail extends Mailable
             'medium' => 'email',
             'archiveUrl' => route('digest.show', $this->edition),
             'test' => $this->test,
+            'unsubscribeUrl' => $this->unsubscribeUrl(),
+            'settingsUrl' => route('notices.preferences'),
         ]);
     }
 }
