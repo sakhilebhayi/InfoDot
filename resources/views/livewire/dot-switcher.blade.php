@@ -28,8 +28,7 @@
                 </div>
                 <label class="ix-yardmap__filter">
                     <span class="ix-sr">Filter platforms</span>
-                    <span class="material-symbols-rounded" aria-hidden="true">search</span>
-                    <input type="search" x-ref="f" x-model="q" placeholder="Filter platforms" autocomplete="off">
+                    <input class="dsr-filter" type="search" x-ref="f" x-model="q" placeholder="Filter platforms" autocomplete="off">
                 </label>
             </div>
 

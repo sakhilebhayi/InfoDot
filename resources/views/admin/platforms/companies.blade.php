@@ -9,7 +9,7 @@
     </div>
 
     <form method="get" action="{{ route('admin.platforms.companies') }}" class="ix-dir__filters" role="search" aria-label="Find a company">
-        <label class="ix-dir__filter" style="grid-column: 1 / -1"><span>Company name or owner code</span><input class="ix-input" type="search" name="q" maxlength="120" value="{{ $q }}" autocomplete="off"></label>
+        <label class="ix-dir__filter" style="grid-column: 1 / -1"><span>Company name or owner code</span><input class="dsr-filter" type="search" name="q" maxlength="120" value="{{ $q }}" autocomplete="off"></label>
         <button type="submit" class="ix-btn">Find</button>
         @if ($q !== '')<a class="ix-btn ix-btn--ghost" href="{{ route('admin.platforms.companies') }}">Clear</a>@endif
     </form>

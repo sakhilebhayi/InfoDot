@@ -503,7 +503,7 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 @media (prefers-reduced-motion: reduce) {
     .hs-how__biz { transition: none; }
 }
-.hs-how__body > .lp-search { margin: 0 0 18px; max-width: 560px; }
+.hs-how__body > .dsr.dsr--page { margin: 0 0 18px; --dsr-page-w: 560px; }
 .hs-how__note { margin: 10px 0 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
 .hs-how__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 

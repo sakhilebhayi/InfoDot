@@ -485,31 +485,7 @@
     width: min(320px, 100%);
 }
 
-.ix-yardmap__filter .material-symbols-rounded {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    color: #4a555a;
-    pointer-events: none;
-}
-
-.ix-yardmap__filter input {
-    width: 100%;
-    height: 42px;
-    padding: 0 14px 0 40px;
-    border: 2px solid #1b2124;
-    border-radius: 2px;
-    background: #fff;
-    color: #1b2124;
-    font: 500 var(--dot-text-body-size) var(--ix-font);
-}
-
-.ix-yardmap__filter input:focus-visible {
-    outline: 3px solid var(--ix-stencil);
-    outline-offset: 0;
-}
+/* The platform filter is the top bar's search pill (dot-ui .dsr-filter, owner 2026-12-15). */
 
 .ix-yardmap__groups {
     display: grid;
@@ -879,19 +855,6 @@
     position: relative;
 }
 
-.ix-cat__search .material-symbols-rounded {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    color: var(--ix-text-3);
-    pointer-events: none;
-}
-
-.ix-cat__search .ix-input, .ix-cat__search .ix-select {
-    padding-left: 38px;
-}
 
 .ix-cat__tools .ix-select {
     height: 36px;

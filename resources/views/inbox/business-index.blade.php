@@ -49,7 +49,7 @@
                         </select>
                     </label>
                 @endif
-                <label class="ix-dir__filter ix-inbox__search"><span>Subject</span><input class="ix-input" type="search" name="q" maxlength="80" value="{{ $f['q'] ?? '' }}"></label>
+                <label class="ix-dir__filter ix-inbox__search"><span>Subject</span><input class="dsr-filter" type="search" name="q" maxlength="80" value="{{ $f['q'] ?? '' }}"></label>
                 <button type="submit" class="ix-btn">Show</button>
             </form>
         </div>

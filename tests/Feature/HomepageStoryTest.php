@@ -165,7 +165,7 @@ class HomepageStoryTest extends TestCase
         $this->assertStringNotContainsString($process->steps[0]['instructions'], $text);
     }
 
-    /** Owner, 2026-12-13: every search box on the homepage looks like the one under "Stuck on something?". */
+    /** Owner, 2026-12-13: every search box on the homepage is the same box; 2026-12-15: it is the top bar's pill, on every page. */
     public function test_every_search_box_on_the_homepage_is_the_same_search_box(): void
     {
         $this->publishLibrary();
@@ -174,10 +174,12 @@ class HomepageStoryTest extends TestCase
         preg_match_all('/<input[^>]*type="search"[^>]*>/', $html, $inputs);
         $this->assertGreaterThanOrEqual(3, count($inputs[0]), 'the hero finder, the library finder and the question search');
         foreach ($inputs[0] as $input) {
-            $this->assertStringContainsString('class="lp-search__input"', $input);
+            $this->assertStringContainsString('class="dsr-input"', $input);
         }
-        $this->assertSame(count($inputs[0]), substr_count($html, 'class="lp-search'.'"') + substr_count($html, 'class="lp-search ho-find__box"'));
-        $this->assertSame(count($inputs[0]), substr_count($html, 'class="lp-search__go"'), 'each box has the round arrow button');
+        $this->assertSame(count($inputs[0]), substr_count($html, 'class="dsr-go"'), 'each box has the round arrow button');
+        $inTopBar = substr_count($html, 'id="ix-search-input"');
+        $this->assertSame(count($inputs[0]) - $inTopBar, substr_count($html, ' dsr--page"'), 'every box but the top bar sits in the page');
+        $this->assertStringNotContainsString('lp-search', $html);
     }
 
     public function test_the_number_of_processes_is_said_twice_at_most(): void

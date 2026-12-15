@@ -18,15 +18,12 @@
             Each is answered from official sources where they exist, with the sources listed and the date the answer was last checked.
         </p>
 
-        <form class="ix-kc__search" action="{{ route('solution_search_results') }}" method="GET" role="search">
-            <label for="kc-search" class="ix-kc__ask">What would you like to know about your business?</label>
-            <div class="ix-kc__field">
-                <span class="material-symbols-rounded" aria-hidden="true">search</span>
-                <input id="kc-search" type="search" name="search" maxlength="200" autocomplete="off" required
-                       placeholder="For example: registering for VAT" class="ix-kc__input">
-                <button type="submit" class="ix-btn ix-btn--primary ix-kc__go">Search</button>
-            </div>
-        </form>
+        <div class="ix-kc__search">
+            <p class="ix-kc__ask" aria-hidden="true">What would you like to know about your business?</p>
+            <x-dot.search :page="true" id="kc-search" name="search" :action="route('solution_search_results')"
+                          label="What would you like to know about your business?" placeholder="For example: registering for VAT"
+                          maxlength="200" required />
+        </div>
     </header>
 
     @if ($centre['total'] === 0)
