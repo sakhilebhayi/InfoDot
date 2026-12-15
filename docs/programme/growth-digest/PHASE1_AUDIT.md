@@ -78,7 +78,7 @@ Each phase is its own pull request, merged and deployed only with your go.
 | Phase | What | Sends anything? |
 |---|---|---|
 | D1 | Editions, sections, approval and history; Growth Centre Digest tab with preview and test send to yourself; public archive and Atom feeds | Test to you only |
-| D2 | Consent and preferences: an unticked opt-in at sign-up, an opt-in on the preferences page and the business home, email or in-app, themes, frequency (all four, or one weekly pick); one-click unsubscribe; Privacy Policy wording for your approval | No |
+| D2 | Consent and preferences: an unticked opt-in at sign-up, an opt-in on the preferences page and a one-time in-app invitation, email or in-app; one-click unsubscribe; Privacy Policy wording for your approval | No |
 | D3 | Candidate gathering and automatic drafts, no repeats, stage and industry choice | No |
 | D4 | The email template (mobile and desktop), queued delivery, pacing, duplicate prevention, delivery log, suppression, `digest:send` on the essential cron | Only to opted-in people, only approved editions |
 | D5 | In-app notice and the business home box | In-app only |
@@ -94,3 +94,11 @@ Each phase is its own pull request, merged and deployed only with your go.
 4. **Send times.** The defaults in §6.
 5. **External content.** Recommended: I research and draft Sunday's external items with sources for your approval; no automatic external content.
 6. **Cadence while the list is small.** The brief says four a week; recommended: build for four, and let each reader choose all four or one weekly pick.
+
+## 9. Owner decisions, 2026-12-15
+
+1. **Consent:** opt-in only, no email asking for consent: an unticked box at sign-up, a switch on the notification settings page, and a one-time invitation inside InfoDot for existing users.
+2. **Approval:** any platform admin may approve an edition in the Growth Centre. An edition not approved by its send time is skipped.
+3. **Sender:** digest@infodot.co.za, kept apart from account and security email. The mailbox is created by the owner in cPanel.
+4. **Cadence:** all four editions for everyone who opts in; the choice is to stay subscribed or unsubscribe. The theme choice and the one-weekly-pick option are dropped from D2.
+5. **Send times and external content:** not answered, so the recommendations stand: §6 defaults (settings), and external items researched and drafted with sources for approval, never added automatically.
