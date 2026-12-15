@@ -5,6 +5,8 @@ namespace Tests\Feature\Knowledge;
 use App\Http\Controllers\TopicsController;
 use App\Models\Topic;
 use App\Models\User;
+use App\Services\Demo\DemoRegistry;
+use App\Support\Knowledge\PublicTopics;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -33,6 +35,11 @@ class PublicTopicPagesTest extends TestCase
     private function library(string $slug, string $name): Topic
     {
         return Topic::create(['slug' => $slug, 'name' => $name, 'description' => null, 'active' => true, 'sort_order' => 500]);
+    }
+
+    private function main(string $html): string
+    {
+        return (string) strstr($html, '<main');
     }
 
     public function test_a_visitor_sees_only_topics_and_counts_of_work_shared_with_everyone(): void
@@ -135,6 +142,72 @@ class PublicTopicPagesTest extends TestCase
         $this->assertStringContainsString('href="'.route('solutions.view', ['id' => $solution->id]).'"', $html);
         $this->assertStringNotContainsString('Our own margins', $html);
         $this->assertStringContainsString('"@type":"BreadcrumbList"', $html);
+    }
+
+    public function test_demonstration_items_are_never_counted_listed_suggested_or_put_in_the_sitemap(): void
+    {
+        $asker = $this->person();
+        $pricing = $this->library('pricing', 'Pricing');
+        $real = $this->file($this->question($asker, 'public', 'How do I price a lunch plate?'), 'pricing');
+        $demo = app(DemoRegistry::class)->recording(fn () => $this->file($this->question($asker, 'public', 'A demonstration question about pricing'), 'pricing'));
+        $demo->forceFill(['seed_key' => 'demo-pricing'])->save();
+        $real->forceFill(['library' => ['related' => ['demo-pricing']]])->save();
+        $this->library('demo-only', 'Demo only');
+        app(DemoRegistry::class)->recording(fn () => $this->file($this->question($asker, 'public', 'Only demonstration work here'), 'demo-only'));
+        app(DemoRegistry::class)->flush();
+
+        $index = $this->get('/topics')->assertOk()->getContent();
+        $this->assertStringContainsString('1 question<', $index);
+        $this->assertStringNotContainsString('href="'.url('/topics/demo-only').'"', $index);
+
+        // The page's own content only: the header's search box is not part of this change.
+        $this->assertStringNotContainsString('A demonstration question', $this->main($this->get('/topics/pricing')->assertOk()->getContent()));
+        $this->get('/topics/demo-only')->assertNotFound();
+        $this->assertStringNotContainsString('A demonstration question', $this->main($this->get('/question/view/'.$real->id)->assertOk()->getContent()));
+
+        $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+        $this->assertStringContainsString('<loc>'.$pricing->url().'</loc>', $xml);
+        $this->assertStringNotContainsString('demo-only', $xml);
+    }
+
+    public function test_a_retired_topic_is_not_listed_but_its_page_still_opens(): void
+    {
+        $retired = $this->library('pricing', 'Pricing');
+        $retired->forceFill(['active' => false])->save();
+        $this->file($this->question($this->person(), 'public', 'How do I price a lunch plate?'), 'pricing');
+
+        $this->assertStringNotContainsString('href="'.$retired->url().'"', $this->get('/topics')->assertOk()->getContent());
+        $this->assertStringNotContainsString('<loc>'.$retired->url().'</loc>', $this->get('/sitemap.xml')->getContent());
+        // Question chips still link to it, so the page itself keeps working.
+        $this->get('/topics/pricing')->assertOk()->assertSee('How do I price a lunch plate?');
+    }
+
+    public function test_the_library_summary_replaces_a_seeded_label_but_never_a_moderators_description(): void
+    {
+        $seeded = Topic::firstOrCreate(['slug' => 'registering-and-complying'], ['name' => 'Registering and complying', 'active' => true, 'sort_order' => 500]);
+        $seeded->forceFill(['description' => config('journey.knowledge.registering-and-complying.about')])->save();
+        $written = $this->library('pricing', 'Pricing');
+        $written->forceFill(['description' => 'Our moderators wrote this.'])->save();
+
+        $this->assertStringStartsWith('Registering with CIPC, SARS', PublicTopics::summary($seeded));
+        $this->assertSame('Our moderators wrote this.', PublicTopics::summary($written));
+    }
+
+    public function test_every_link_listed_on_a_topic_page_opens_for_a_visitor(): void
+    {
+        $asker = $this->person();
+        $this->library('pricing', 'Pricing');
+        $this->file($this->question($asker, 'public', 'How do I price a lunch plate?'), 'pricing');
+        $this->file($this->solution($asker, 'public', 'Price from a real cost floor'), 'pricing');
+        $this->file($this->question($asker, 'company', 'Our own margins'), 'pricing');
+
+        $html = $this->get('/topics/pricing')->assertOk()->getContent();
+        preg_match_all('#href="(http://localhost/(?:question|solution)/view/\d+)"#', $html, $links);
+
+        $this->assertCount(2, array_unique($links[1]));
+        foreach (array_unique($links[1]) as $link) {
+            $this->get($link)->assertOk();
+        }
     }
 
     public function test_the_sitemap_lists_the_topic_index_and_every_numbered_page(): void

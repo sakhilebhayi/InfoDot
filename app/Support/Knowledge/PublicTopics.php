@@ -46,8 +46,13 @@ final class PublicTopics
 
     public static function summary(Topic $topic): string
     {
-        if (filled($topic->description)) {
-            return (string) $topic->description;
+        $own = trim((string) $topic->description);
+        // The one-line note the journey set seeds (config/journey.php "knowledge") is a label, not a description: the library's
+        // fuller summary replaces it until a moderator writes one of their own.
+        $seeded = (string) config('journey.knowledge.'.$topic->slug.'.about', '');
+
+        if ($own !== '' && ($own !== $seeded || ! isset(self::SUMMARIES[$topic->slug]))) {
+            return $own;
         }
 
         return self::SUMMARIES[$topic->slug] ?? 'Questions and answers about '.mb_strtolower($topic->name).' for South African businesses.';
@@ -66,7 +71,8 @@ final class PublicTopics
     }
 
     /**
-     * Every topic with something a visitor can open, the busiest first, with its counts.
+     * Every active topic with something a visitor can open, the busiest first, with its counts. A retired topic (`active` off: new
+     * content may no longer choose it) keeps its page, as it does for members, so links to it still work; it is only not listed.
      *
      * @return Collection<int, array{topic: Topic, questions: int, solutions: int}>
      */
@@ -75,7 +81,7 @@ final class PublicTopics
         $questions = $this->counts($this->questions(), 'questions', 'question_topic', 'question_id');
         $solutions = $this->counts($this->solutions(), 'solutions', 'solution_topic', 'solution_id');
 
-        return Topic::query()->ordered()->get()
+        return Topic::active()->ordered()->get()
             ->map(fn (Topic $topic) => [
                 'topic' => $topic,
                 'questions' => (int) ($questions[$topic->id] ?? 0),

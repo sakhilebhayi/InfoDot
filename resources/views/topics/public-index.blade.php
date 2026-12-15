@@ -14,7 +14,7 @@
             <h1 class="ix-h1">Business questions by topic</h1>
             <p class="ix-lede">
                 @if ($questionTotal > 0)
-                    {{ number_format($questionTotal) }} questions about starting, running and growing a business in South Africa, each with an answer you can read in full. Pick a subject to see everything filed under it.
+                    {{ number_format($questionTotal) }} questions about starting, running and growing a business in South Africa. Pick a subject to see everything filed under it.
                 @else
                     Questions about starting, running and growing a business in South Africa, filed by subject.
                 @endif
