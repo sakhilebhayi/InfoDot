@@ -99,7 +99,7 @@
             </section>
         @endif
 
-        @if ($besides['questions']->isNotEmpty() || $besides['solutions']->isNotEmpty())
+        @if ($besides['questions']->isNotEmpty() || $besides['solutions']->isNotEmpty() || $besides['processes']->isNotEmpty())
             <section class="ix-besides" aria-labelledby="besides-h">
                 <h2 id="besides-h">Read next</h2>
                 <ul class="tp-list" role="list">
@@ -107,6 +107,12 @@
                         <li>
                             <a class="tp-list__title" href="{{ route('solutions.view', ['id' => $nextSolution->id]) }}">{{ $nextSolution->solution_title }}</a>
                             <p class="tp-list__about">Step by step solution</p>
+                        </li>
+                    @endforeach
+                    @foreach ($besides['processes'] as $nextProcess)
+                        <li>
+                            <a class="tp-list__title" href="{{ route('process-library.show', $nextProcess) }}">{{ $nextProcess->title }}</a>
+                            <p class="tp-list__about">Business process</p>
                         </li>
                     @endforeach
                     @foreach ($besides['questions'] as $nextQuestion)

@@ -3,10 +3,12 @@
 namespace Tests\Feature\Knowledge;
 
 use App\Http\Controllers\TopicsController;
+use App\Models\ProcessTemplate;
 use App\Models\Topic;
 use App\Models\User;
 use App\Services\Demo\DemoRegistry;
 use App\Support\Knowledge\PublicTopics;
+use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -142,6 +144,25 @@ class PublicTopicPagesTest extends TestCase
         $this->assertStringContainsString('href="'.route('solutions.view', ['id' => $solution->id]).'"', $html);
         $this->assertStringNotContainsString('Our own margins', $html);
         $this->assertStringContainsString('"@type":"BreadcrumbList"', $html);
+    }
+
+    public function test_read_next_links_only_the_published_business_processes_the_library_names(): void
+    {
+        User::factory()->create(['email' => (string) config('knowledge.official.email')]);
+        foreach ((array) glob(database_path('processes/templates_batch1_*.php')) as $path) {
+            TemplateDrafts::load((string) $path);
+        }
+        ProcessTemplate::query()->where('slug', 'registering-the-business')->update(['status' => ProcessTemplate::PUBLISHED]);
+        $inReview = ProcessTemplate::query()->where('status', '!=', ProcessTemplate::PUBLISHED)->firstOrFail();
+
+        $this->library('pricing', 'Pricing');
+        $question = $this->file($this->question($this->person(), 'public', 'How do I register my business?'), 'pricing');
+        $question->forceFill(['library' => ['processes' => ['registering-the-business', $inReview->slug]]])->save();
+
+        $html = $this->main($this->get('/question/view/'.$question->id)->assertOk()->getContent());
+
+        $this->assertStringContainsString('href="'.route('process-library.show', 'registering-the-business').'"', $html);
+        $this->assertStringNotContainsString(route('process-library.show', $inReview->slug).'"', $html);
     }
 
     public function test_demonstration_items_are_never_counted_listed_suggested_or_put_in_the_sitemap(): void

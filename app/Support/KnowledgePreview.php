@@ -91,7 +91,7 @@ final class KnowledgePreview
             $trail[] = [$firstTopic->name, $firstTopic->url()];
         }
         $trail[] = [$title, $url];
-        $besides = ! $isSolution && ! $demo ? app(PublicTopics::class)->besides($item) : ['questions' => collect(), 'solutions' => collect()];
+        $besides = ! $isSolution && ! $demo ? app(PublicTopics::class)->besides($item) : ['questions' => collect(), 'solutions' => collect(), 'processes' => collect()];
 
         return [
             'item' => $item,

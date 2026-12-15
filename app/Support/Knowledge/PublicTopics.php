@@ -2,6 +2,7 @@
 
 namespace App\Support\Knowledge;
 
+use App\Models\ProcessTemplate;
 use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Topic;
@@ -93,16 +94,18 @@ final class PublicTopics
     }
 
     /**
-     * The questions and solutions the library names beside a question (its "related" and "solutions" lists), then, to
-     * fill up, other public questions under the same first topic. Only what a visitor can open.
+     * The questions, solutions and business processes the library names beside a question (its "related", "solutions" and
+     * "processes" lists), then, to fill up, other public questions under the same first topic. Only what a visitor can open:
+     * a process only once it is published (its public page, #675).
      *
-     * @return array{questions: Collection<int, Questions>, solutions: Collection<int, Solutions>}
+     * @return array{questions: Collection<int, Questions>, solutions: Collection<int, Solutions>, processes: Collection<int, ProcessTemplate>}
      */
     public function besides(Questions $question, int $limit = 6): array
     {
         $library = is_array($question->library) ? $question->library : [];
         $relatedKeys = array_values(array_filter((array) ($library['related'] ?? []), 'is_string'));
         $solutionKeys = array_values(array_filter((array) ($library['solutions'] ?? []), 'is_string'));
+        $processKeys = array_values(array_filter((array) ($library['processes'] ?? []), 'is_string'));
 
         $questions = $relatedKeys === [] ? collect() : $this->questions()->whereIn('questions.seed_key', $relatedKeys)
             ->where('questions.id', '!=', $question->id)->get(['questions.id', 'questions.question', 'questions.seed_key'])
@@ -121,7 +124,10 @@ final class PublicTopics
             ->get(['solutions.id', 'solutions.solution_title', 'solutions.seed_key'])
             ->sortBy(fn (Solutions $s) => array_search($s->seed_key, $solutionKeys, true))->values();
 
-        return ['questions' => $questions->take($limit)->values(), 'solutions' => $solutions];
+        $processes = $processKeys === [] ? collect() : ProcessTemplate::published()->whereIn('slug', $processKeys)->get(['id', 'slug', 'title'])
+            ->sortBy(fn (ProcessTemplate $p) => array_search($p->slug, $processKeys, true))->values();
+
+        return ['questions' => $questions->take($limit)->values(), 'solutions' => $solutions, 'processes' => $processes];
     }
 
     /**
