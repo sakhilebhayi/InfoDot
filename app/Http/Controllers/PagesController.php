@@ -96,10 +96,12 @@ class PagesController extends Controller
         $driver = \DB::connection()->getDriverName();
         $startedAt = microtime(true);
 
-        // ?topic=slug narrows the results to one topic. With a topic and no words, everything under the topic is listed.
+        // ?topic=slug narrows the results to one topic. With no words, everything the visitor may see is listed (under
+        // the topic, if one is chosen). No words means no word filter on every driver: on MySQL, MATCH ... AGAINST('')
+        // matches no row, which left "Browse public answers" empty over the whole library.
         $topicSlug = trim(Input::text(request()->query('topic', '')));
         $topic = $topicSlug !== '' ? Topic::where('slug', $topicSlug)->first() : null;
-        $textSearch = ! ($topicSlug !== '' && trim($search_term) === '');
+        $textSearch = trim($search_term) !== '';
 
         $solutions = Solutions::query();
         $questions = Questions::query();
