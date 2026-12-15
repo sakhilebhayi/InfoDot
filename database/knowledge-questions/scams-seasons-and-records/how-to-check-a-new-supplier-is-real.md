@@ -9,7 +9,7 @@ specialist_review: no
 processes: opening-an-account-with-a-supplier | buying-from-a-supplier | preventing-fraud-and-checking-payment-details
 platforms: Dot.Files
 solutions: managing-suppliers-and-purchasing
-related: i-paid-a-fraudster-can-i-get-the-money-back | how-to-spot-a-fake-order-or-tender-scam | how-to-find-a-reliable-supplier-when-starting-out | how-to-protect-my-business-from-payment-fraud
+related: i-paid-a-fraudster-can-i-get-the-money-back | how-to-spot-a-fake-order-or-tender-scam | how-to-find-a-reliable-supplier-when-starting-out | how-to-protect-my-business-from-payment-fraud | how-to-check-a-business-is-real-and-registered
 ---
 You have found a new supplier, often online or through a message, with a good price, and they want payment upfront before they deliver.
 

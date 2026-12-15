@@ -9,7 +9,7 @@ specialist_review: yes
 processes: planning-succession-for-key-people | choosing-a-legal-structure
 platforms: Dot.docs | Dot.Files
 solutions: business-continuity-basics
-related: how-to-run-the-business-when-i-am-away-or-sick | sole-proprietor-or-private-company | do-i-need-a-shareholders-agreement
+related: how-to-run-the-business-when-i-am-away-or-sick | sole-proprietor-or-private-company | do-i-need-a-shareholders-agreement | what-happens-to-my-business-if-i-die-without-a-will | what-happens-to-my-business-bank-account-when-i-die
 ---
 You run your business yourself and most of it lives in your head: the bank logins, the suppliers, the customers. You want to know what would happen to it, and to your family, if you died or became too ill to work.
 

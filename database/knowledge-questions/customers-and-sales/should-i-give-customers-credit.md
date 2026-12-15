@@ -9,7 +9,7 @@ specialist_review: yes
 processes: taking-on-a-new-customer | invoicing-and-following-up
 platforms: Dot.Finance
 solutions: getting-paid-on-time | lending-money-as-a-business
-related: what-should-my-terms-and-conditions-of-sale-say | how-to-handle-no-shows-and-late-cancellations | how-to-ask-customers-for-a-deposit | should-i-offer-a-discount-for-early-payment
+related: what-should-my-terms-and-conditions-of-sale-say | how-to-handle-no-shows-and-late-cancellations | how-to-ask-customers-for-a-deposit | should-i-offer-a-discount-for-early-payment | can-i-offer-buy-now-pay-later-to-my-customers | should-i-let-customers-buy-on-credit-in-my-shop
 ---
 Regular customers ask to take goods or services now and pay at the end of the month, and you want to keep them happy without running out of cash or breaking any credit rules.
 

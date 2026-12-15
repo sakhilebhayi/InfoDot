@@ -9,7 +9,7 @@ specialist_review: yes
 processes: writing-customer-terms-and-conditions | setting-up-a-website-and-online-presence
 platforms: Dot.Finance
 solutions: accepting-card-and-online-payments
-related: can-i-start-a-peer-to-peer-lending-platform | should-i-let-customers-buy-on-credit-in-my-shop | how-to-register-as-a-credit-provider-to-lend-money
+related: can-i-start-a-peer-to-peer-lending-platform | should-i-let-customers-buy-on-credit-in-my-shop | how-to-register-as-a-credit-provider-to-lend-money | should-i-give-customers-credit
 ---
 Customers keep asking whether they can split payment over a few weeks or months, and you see other shops offering buy now pay later at checkout. You want to know whether you can run your own scheme or should use an outside provider, and what the National Credit Act requires.
 

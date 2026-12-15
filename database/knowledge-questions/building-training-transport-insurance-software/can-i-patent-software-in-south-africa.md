@@ -9,7 +9,7 @@ specialist_review: yes
 processes: choosing-and-protecting-the-business-name-and-brand | launching-a-new-product-or-service
 platforms: Dot.Files
 solutions: protect-your-brand-trademark-and-domain
-related: who-owns-code-written-by-a-freelance-developer | how-to-stop-someone-copying-my-product-or-design | how-to-register-a-trade-mark-in-south-africa
+related: who-owns-code-written-by-a-freelance-developer | how-to-stop-someone-copying-my-product-or-design | how-to-register-a-trade-mark-in-south-africa | how-to-start-a-software-or-app-business
 ---
 You have built software or an app that does something new, and you want to know whether a patent could stop others from copying it.
 

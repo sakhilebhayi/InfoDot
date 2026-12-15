@@ -9,7 +9,7 @@ specialist_review: yes
 processes: getting-a-b-bbee-affidavit-or-certificate | bidding-for-a-government-tender
 platforms: Dot.Files
 solutions: company-annual-returns-and-beneficial-ownership | selling-to-government
-related: how-to-register-on-the-central-supplier-database | do-i-have-to-comply-with-the-employment-equity-act
+related: how-to-register-on-the-central-supplier-database | do-i-have-to-comply-with-the-employment-equity-act | can-a-client-insist-on-a-b-bbee-verification-certificate
 ---
 A bigger customer or a government buyer has asked for your B-BBEE certificate or affidavit, and you are not sure what it is, whether the law makes you have one, or which document a business your size should use.
 

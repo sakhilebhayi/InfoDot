@@ -9,7 +9,7 @@ specialist_review: yes
 processes: launching-a-new-product-or-service | buying-from-a-supplier | checking-quality-before-work-goes-out
 platforms: Dot.Files
 solutions: food-business-compliance-r638
-related: how-to-apply-for-a-hemp-permit | what-must-a-food-label-show | can-i-start-a-cannabis-or-hemp-business
+related: how-to-apply-for-a-hemp-permit | what-must-a-food-label-show | can-i-start-a-cannabis-or-hemp-business | can-i-import-hemp-seed-or-hemp-products
 ---
 You want to sell hulled hemp seeds, hemp protein, hemp flour or hemp seed oil, or bake and sell snacks that contain hemp, and you want to know whether hemp food is allowed and which rules apply.
 

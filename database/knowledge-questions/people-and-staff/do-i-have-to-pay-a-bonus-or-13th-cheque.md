@@ -9,7 +9,7 @@ specialist_review: yes
 processes: reviewing-pay-once-a-year | monthly-payroll-and-emp201
 platforms: Dot.HR | Dot.docs
 solutions: employer-payroll-taxes-emp201-emp501
-related: what-to-say-when-an-employee-asks-for-an-increase | how-to-keep-good-staff-from-leaving | how-much-cash-reserve-should-a-business-keep
+related: what-to-say-when-an-employee-asks-for-an-increase | how-to-keep-good-staff-from-leaving | how-much-cash-reserve-should-a-business-keep | how-is-a-bonus-taxed
 ---
 The end of the year is coming, your staff are asking about a bonus, and you want to know whether the law requires you to pay one.
 

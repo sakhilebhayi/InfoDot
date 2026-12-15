@@ -9,7 +9,7 @@ specialist_review: yes
 processes: buying-from-a-supplier | keeping-a-risk-register
 platforms: Dot.Files
 solutions: business-insurance-for-small-firms | managing-suppliers-and-purchasing
-related: how-to-protect-my-premises-from-break-ins | someone-is-demanding-protection-money-from-my-business | can-i-put-up-cctv-cameras-at-my-business | what-to-check-before-signing-a-contract
+related: how-to-protect-my-premises-from-break-ins | someone-is-demanding-protection-money-from-my-business | can-i-put-up-cctv-cameras-at-my-business | what-to-check-before-signing-a-contract | how-to-start-an-armed-response-business
 ---
 You want guards, alarm monitoring or armed response for your shop, office or site, and several companies have offered their services. You want to know how to tell a proper company from one that will let you down.
 

@@ -9,7 +9,7 @@ specialist_review: yes
 processes: choosing-a-legal-structure | registering-the-business
 platforms: Dot.Sheet | Dot.Tasks
 solutions: register-your-business-properly
-related: do-i-need-a-shareholders-agreement | how-to-file-a-company-annual-return-with-cipc | sole-proprietor-or-private-company | how-to-register-a-company-in-south-africa
+related: do-i-need-a-shareholders-agreement | how-to-file-a-company-annual-return-with-cipc | sole-proprietor-or-private-company | how-to-register-a-company-in-south-africa | how-is-a-sole-proprietor-taxed
 ---
 You have been trading in your own name as a sole proprietor and the business has grown. You have decided to run it through a private company (Pty) Ltd and want to know how to make the move.
 

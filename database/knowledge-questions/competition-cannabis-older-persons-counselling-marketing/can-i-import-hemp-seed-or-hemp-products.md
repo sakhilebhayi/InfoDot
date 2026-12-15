@@ -9,7 +9,7 @@ specialist_review: yes
 processes: buying-from-a-supplier | receiving-stock-and-checking-deliveries
 platforms:
 solutions: importing-for-resale
-related: how-to-apply-for-a-hemp-permit | do-i-need-an-import-or-export-permit | how-to-register-as-an-importer-or-exporter-with-sars
+related: how-to-apply-for-a-hemp-permit | do-i-need-an-import-or-export-permit | how-to-register-as-an-importer-or-exporter-with-sars | can-i-sell-hemp-seed-hemp-flour-or-hemp-food
 ---
 You have found an overseas supplier of hemp seed, hemp fabric, hemp foods or CBD oil and want to bring a consignment into South Africa. You want to know which permits apply before you pay for anything.
 

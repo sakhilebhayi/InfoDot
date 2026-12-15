@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: choosing-a-legal-structure | registering-the-business
 platforms: Dot.docs
-related: should-i-start-a-co-operative | sole-proprietor-or-private-company | where-can-i-get-money-to-start-a-business-in-south-africa
+related: should-i-start-a-co-operative | sole-proprietor-or-private-company | where-can-i-get-money-to-start-a-business-in-south-africa | can-a-non-profit-run-a-business-to-make-money | npo-npc-or-trust-which-structure-should-my-non-profit-use | how-to-apply-for-grants-for-a-non-profit | what-are-the-duties-of-a-non-profit-board-member
 ---
 You want to do something useful in your community, such as running a creche, a feeding scheme, a youth programme or a recycling project, and you are not sure whether to set it up as a business or as a non-profit organisation.
 

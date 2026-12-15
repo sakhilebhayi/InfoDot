@@ -9,7 +9,7 @@ specialist_review: no
 processes: writing-a-one-page-business-plan
 platforms: Dot.docs
 solutions: one-page-business-plan
-related: how-do-i-set-goals-for-my-first-year-in-business | how-do-i-know-if-my-new-business-is-on-track
+related: how-do-i-set-goals-for-my-first-year-in-business | how-do-i-know-if-my-new-business-is-on-track | how-to-write-a-growth-plan
 ---
 You have a business idea and someone has told you to write a business plan first, but you are not sure what goes into one or how long it should be.
 

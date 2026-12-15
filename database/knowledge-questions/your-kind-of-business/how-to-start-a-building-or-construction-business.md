@@ -9,7 +9,7 @@ specialist_review: yes
 processes: registering-the-business | working-out-start-up-costs-and-a-first-budget | workplace-health-and-safety-basics
 platforms: Dot.Sheet | Dot.Finance
 solutions: small-contractor-cidb-and-safety | register-your-business-properly
-related: do-i-need-to-register-with-the-cidb | do-i-need-to-register-with-the-nhbrc | how-to-register-a-company-in-south-africa | what-insurance-does-a-new-small-business-need-south-africa
+related: do-i-need-to-register-with-the-cidb | do-i-need-to-register-with-the-nhbrc | how-to-register-a-company-in-south-africa | what-insurance-does-a-new-small-business-need-south-africa | when-do-i-need-a-construction-work-permit
 ---
 You can build, renovate or repair, and you want to turn that skill into your own building business. You want to know what to set up first and which registrations apply to the kind of work you plan to do.
 

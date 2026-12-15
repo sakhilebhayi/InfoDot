@@ -9,7 +9,7 @@ specialist_review: yes
 processes: getting-a-trading-licence-and-zoning-approval | working-out-start-up-costs-and-a-first-budget | writing-customer-terms-and-conditions
 platforms: Dot.Sheet | Dot.Tasks
 solutions: guesthouse-and-tourism-business-compliance
-related: can-i-put-up-glamping-tents-or-tiny-cabins-for-guests | can-guests-make-fires-and-braais-at-my-campsite | how-to-start-an-agritourism-business-on-a-farm | how-to-start-a-guest-house-or-bnb
+related: can-i-put-up-glamping-tents-or-tiny-cabins-for-guests | can-guests-make-fires-and-braais-at-my-campsite | how-to-start-an-agritourism-business-on-a-farm | how-to-start-a-guest-house-or-bnb | does-my-campsite-or-backpackers-need-a-guest-register
 ---
 You own a farm, smallholding or large plot and want to let people pitch tents or park caravans and motorhomes for a fee. You want to know which approvals, services and safety rules come with running a campsite or caravan park.
 

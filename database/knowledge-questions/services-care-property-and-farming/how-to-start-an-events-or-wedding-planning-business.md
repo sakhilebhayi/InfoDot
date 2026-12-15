@@ -9,7 +9,7 @@ specialist_review: yes
 processes: writing-customer-terms-and-conditions | running-a-project-from-start-to-finish | buying-from-a-supplier
 platforms: Dot.Projects | Dot.Finance | Dot.docs
 solutions: consumer-protection-act-for-sellers | managing-suppliers-and-purchasing
-related: how-to-start-a-printing-and-branding-business | do-i-need-a-permit-for-a-business-event | how-to-ask-customers-for-a-deposit
+related: how-to-start-a-printing-and-branding-business | do-i-need-a-permit-for-a-business-event | how-to-ask-customers-for-a-deposit | how-to-start-an-events-venue
 ---
 You are good at organising and want to plan weddings, parties or corporate functions for clients, bringing together venues, caterers, decor and entertainment.
 

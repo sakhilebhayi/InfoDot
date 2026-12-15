@@ -9,7 +9,7 @@ specialist_review: no
 processes: posting-on-social-media-every-week | answering-a-customer-enquiry
 platforms: Dot.Design
 solutions: whatsapp-business-for-small-businesses
-related: how-do-i-find-my-first-customers | how-to-market-a-new-business-on-a-small-budget | do-i-need-a-website-for-my-new-business | how-to-build-a-brand-for-a-new-small-business
+related: how-do-i-find-my-first-customers | how-to-market-a-new-business-on-a-small-budget | do-i-need-a-website-for-my-new-business | how-to-build-a-brand-for-a-new-small-business | what-should-my-business-post-on-social-media | how-to-start-a-social-media-management-business
 ---
 You have opened social media pages for your new business, but posts get a few likes from friends and no orders, and you are not sure what to do differently.
 

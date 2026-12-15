@@ -9,7 +9,7 @@ specialist_review: yes
 processes: invoicing-and-following-up | opening-the-business-bank-account
 platforms: Dot.Finance
 solutions: selling-in-foreign-currency-and-fx-risk | getting-paid-on-time
-related: how-to-get-paid-by-a-customer-in-zimbabwe-zambia-or-malawi | how-to-get-paid-by-clients-overseas | how-to-get-paid-safely-when-exporting
+related: how-to-get-paid-by-a-customer-in-zimbabwe-zambia-or-malawi | how-to-get-paid-by-clients-overseas | how-to-get-paid-safely-when-exporting | vat-and-duty-on-goods-sold-to-botswana-namibia-lesotho-eswatini
 ---
 You sell to customers in Namibia, Lesotho or Eswatini and want to invoice them in rand and have them pay into your South African bank account. You want to know whether exchange control allows it and why some payments take longer or cost more than local ones.
 

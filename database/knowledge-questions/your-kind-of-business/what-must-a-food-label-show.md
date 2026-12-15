@@ -9,7 +9,7 @@ specialist_review: yes
 processes: launching-a-new-product-or-service | checking-quality-before-work-goes-out
 platforms:
 solutions: food-business-compliance-r638
-related: can-i-sell-food-i-make-at-home | how-to-sell-my-baked-goods-or-food-to-shops | how-to-get-my-product-into-shops | can-i-sell-food-or-goods-past-their-expiry-date
+related: can-i-sell-food-i-make-at-home | how-to-sell-my-baked-goods-or-food-to-shops | how-to-get-my-product-into-shops | can-i-sell-food-or-goods-past-their-expiry-date | what-must-the-label-on-honey-i-sell-show
 ---
 You make jam, rusks, sauces, snacks or another food product and want to pack it for sale. You need to know what the law says must appear on the label before you print.
 

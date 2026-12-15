@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: choosing-a-legal-structure | agreeing-ownership-and-roles-between-founders | registering-the-business
 platforms: Dot.docs
-related: business-or-non-profit-which-should-i-start | how-to-start-a-social-enterprise | starting-a-business-alone-or-with-a-partner | sole-proprietor-or-private-company
+related: business-or-non-profit-which-should-i-start | how-to-start-a-social-enterprise | starting-a-business-alone-or-with-a-partner | sole-proprietor-or-private-company | how-is-a-co-operative-taxed
 ---
 You and a group of people, such as farmers, sewers, builders or neighbours, want to work together and share the benefits. Someone has suggested a co-operative, and you want to know if it suits you and how to register one.
 

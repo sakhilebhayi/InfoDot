@@ -9,7 +9,7 @@ specialist_review: yes
 processes: testing-a-business-idea | running-the-yearly-compliance-calendar
 platforms: Dot.Files
 solutions:
-related: how-to-add-value-to-farm-produce | do-i-need-a-licence-or-permit-before-trading | how-to-start-a-vegetable-farm
+related: how-to-add-value-to-farm-produce | do-i-need-a-licence-or-permit-before-trading | how-to-start-a-vegetable-farm | can-i-sell-hemp-seed-hemp-flour-or-hemp-food
 ---
 You have heard that cannabis is now legal in South Africa and you want to grow it, sell it or make products from it, or farm hemp. You need to know exactly what the law allows a business to do.
 

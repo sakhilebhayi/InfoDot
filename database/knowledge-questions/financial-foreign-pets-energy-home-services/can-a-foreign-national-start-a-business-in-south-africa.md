@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: registering-the-business | getting-a-trading-licence-and-zoning-approval
 platforms: Dot.Tasks
-related: what-is-a-business-visa-and-who-qualifies | can-an-asylum-seeker-or-refugee-run-a-business | how-to-register-a-company-in-south-africa | do-i-need-a-licence-or-permit-before-trading
+related: what-is-a-business-visa-and-who-qualifies | can-an-asylum-seeker-or-refugee-run-a-business | how-to-register-a-company-in-south-africa | do-i-need-a-licence-or-permit-before-trading | can-my-business-employ-a-foreign-national
 ---
 You are not a South African citizen, you live in South Africa or plan to move here, and you want to start your own business. You want to know whether the law allows it and what you need first.
 

@@ -9,7 +9,7 @@ specialist_review: yes
 processes: getting-a-trading-licence-and-zoning-approval | setting-up-business-records-and-a-filing-system
 platforms: Dot.Files
 solutions: register-your-business-properly
-related: how-to-start-a-clothing-shop-or-boutique | do-i-need-a-licence-or-permit-before-trading | should-i-sell-other-peoples-goods-on-consignment
+related: how-to-start-a-clothing-shop-or-boutique | do-i-need-a-licence-or-permit-before-trading | should-i-sell-other-peoples-goods-on-consignment | can-i-sell-second-hand-clothes-at-a-market
 ---
 You want to open a shop or run a business that buys used phones, furniture, tools, appliances, bicycles, jewellery or similar goods from the public and sells them on, and you want to know whether you need permission first.
 

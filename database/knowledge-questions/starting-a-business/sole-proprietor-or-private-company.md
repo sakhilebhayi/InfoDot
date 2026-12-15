@@ -9,7 +9,7 @@ specialist_review: yes
 processes: choosing-a-legal-structure | agreeing-ownership-and-roles-between-founders
 platforms:
 solutions: register-your-business-properly | sars-compliance-for-small-businesses
-related: how-to-register-a-company-in-south-africa | how-to-choose-and-reserve-a-business-name
+related: how-to-register-a-company-in-south-africa | how-to-choose-and-reserve-a-business-name | how-is-a-sole-proprietor-taxed | how-to-move-a-sole-proprietor-business-into-a-company
 ---
 You are about to start trading and keep hearing that you should "register a Pty", but you are not sure whether you need a company or can simply trade in your own name.
 

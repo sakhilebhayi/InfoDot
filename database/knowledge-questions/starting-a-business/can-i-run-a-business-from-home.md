@@ -9,7 +9,7 @@ specialist_review: yes
 processes: getting-a-trading-licence-and-zoning-approval | getting-business-insurance
 platforms:
 solutions: business-tax-deductions-and-record-keeping | spaza-and-informal-trader-compliance
-related: what-insurance-does-a-new-small-business-need-south-africa | how-to-find-a-reliable-supplier-when-starting-out
+related: what-insurance-does-a-new-small-business-need-south-africa | how-to-find-a-reliable-supplier-when-starting-out | does-my-home-insurance-cover-my-home-business
 ---
 You want to start your business from your house, flat or backyard to keep costs down, and want to know whether that is allowed and what you need to check first.
 

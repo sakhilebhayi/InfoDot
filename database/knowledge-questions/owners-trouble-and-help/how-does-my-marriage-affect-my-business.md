@@ -9,7 +9,7 @@ specialist_review: yes
 processes: choosing-a-legal-structure | keeping-a-risk-register
 platforms: Dot.Files
 solutions: business-credit-and-debt-options
-related: am-i-personally-liable-for-my-companys-debts | how-to-pay-my-spouse-or-family-member-who-works-in-the-business | sole-proprietor-or-private-company | what-are-my-legal-duties-as-a-director-of-a-small-company
+related: am-i-personally-liable-for-my-companys-debts | how-to-pay-my-spouse-or-family-member-who-works-in-the-business | sole-proprietor-or-private-company | what-are-my-legal-duties-as-a-director-of-a-small-company | how-does-a-muslim-marriage-affect-my-business-property | how-does-a-customary-marriage-affect-my-business
 ---
 You are married, or about to marry, and you want to understand whether your spouse has a say in your business, whether your business debts can reach your spouse, and what happens to the business if the marriage ends.
 

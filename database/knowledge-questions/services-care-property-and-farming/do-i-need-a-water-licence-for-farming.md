@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: running-the-yearly-compliance-calendar
 platforms: Dot.Files
-related: how-to-start-a-vegetable-farm | how-to-protect-my-farm-from-drought-and-crop-loss | how-to-cut-water-use-in-my-business
+related: how-to-start-a-vegetable-farm | how-to-protect-my-farm-from-drought-and-crop-loss | how-to-cut-water-use-in-my-business | do-i-need-permission-to-take-borehole-or-river-water-for-my-business
 ---
 You want to irrigate crops or water livestock from a borehole, river or dam on land you own or rent. You want to know whether you may simply start using the water or must register or apply for a licence first.
 

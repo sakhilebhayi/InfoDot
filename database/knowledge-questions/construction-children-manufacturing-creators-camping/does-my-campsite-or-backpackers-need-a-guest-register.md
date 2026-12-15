@@ -9,7 +9,7 @@ specialist_review: yes
 processes: writing-a-privacy-notice-and-meeting-popia-basics | keeping-and-destroying-records-on-time
 platforms: Dot.Forms | Dot.Files
 solutions: popia-for-small-businesses
-related: how-to-start-a-backpackers-or-hostel | must-i-keep-a-register-of-my-guests | how-to-start-a-guest-house-or-bnb
+related: how-to-start-a-backpackers-or-hostel | must-i-keep-a-register-of-my-guests | how-to-start-a-guest-house-or-bnb | how-to-start-a-campsite-or-caravan-park
 ---
 You run a campsite, caravan park or backpackers rather than a hotel or guest house. You know guest houses must keep a register of lodgers, and you want to know whether the same rule applies to you and what to record if it does not.
 

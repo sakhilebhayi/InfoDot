@@ -9,7 +9,7 @@ specialist_review: yes
 processes: hiring-and-onboarding-an-employee
 platforms: Dot.HR | Dot.Files
 solutions: hiring-your-first-employee
-related: how-to-check-a-foreign-workers-visa-allows-them-to-work-for-me | how-to-start-a-domestic-worker-or-nanny-placement-agency | what-should-an-employment-contract-include | how-to-register-as-an-employer-for-uif-and-paye
+related: how-to-check-a-foreign-workers-visa-allows-them-to-work-for-me | how-to-start-a-domestic-worker-or-nanny-placement-agency | what-should-an-employment-contract-include | how-to-register-as-an-employer-for-uif-and-paye | can-a-foreign-national-start-a-business-in-south-africa
 ---
 You run a South African business and the best person for a job is not a South African citizen. You want to know whether you may employ them and what the law expects of you as the employer.
 

@@ -8,7 +8,7 @@ jurisdiction: South Africa
 specialist_review: yes
 processes: defining-what-you-sell-and-to-whom | checking-quality-before-work-goes-out | workplace-health-and-safety-basics
 platforms: Dot.Sheet | Dot.Tasks
-related: what-safety-data-sheets-and-labels-must-my-chemical-products-have | does-my-small-factory-need-an-air-emission-licence | how-to-start-a-small-factory-or-workshop | how-to-start-a-painting-contractor-business
+related: what-safety-data-sheets-and-labels-must-my-chemical-products-have | does-my-small-factory-need-an-air-emission-licence | how-to-start-a-small-factory-or-workshop | how-to-start-a-painting-contractor-business | what-must-i-check-before-importing-or-reselling-paint
 ---
 You want to make and sell your own paint, such as water-based wall paint, primers or roof coatings, starting with a small mixing plant. You want to know which rules apply to the product and to the place where you make it.
 

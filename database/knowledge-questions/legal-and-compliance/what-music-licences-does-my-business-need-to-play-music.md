@@ -9,7 +9,7 @@ specialist_review: yes
 processes: running-the-yearly-compliance-calendar
 platforms: Dot.Tasks
 solutions:
-related: do-i-need-a-liquor-licence-and-how-do-i-get-one | do-i-need-a-licence-or-permit-before-trading
+related: do-i-need-a-liquor-licence-and-how-do-i-get-one | do-i-need-a-licence-or-permit-before-trading | what-licences-do-i-need-for-music-in-my-videos
 ---
 You play the radio, a playlist or a music channel in your shop, salon, gym or restaurant, and you have heard that businesses must pay for this. You want to know which licences apply and how to get them.
 

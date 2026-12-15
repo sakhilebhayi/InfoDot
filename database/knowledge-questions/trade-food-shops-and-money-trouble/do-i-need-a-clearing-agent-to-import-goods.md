@@ -9,7 +9,7 @@ specialist_review: yes
 processes: buying-from-a-supplier | receiving-stock-and-checking-deliveries
 platforms: Dot.Files
 solutions: importing-for-resale
-related: how-to-register-as-an-importer-or-exporter-with-sars | what-import-duties-will-i-pay | how-does-vat-work-on-imported-goods | how-to-open-an-account-with-a-wholesaler
+related: how-to-register-as-an-importer-or-exporter-with-sars | what-import-duties-will-i-pay | how-does-vat-work-on-imported-goods | how-to-open-an-account-with-a-wholesaler | how-to-become-a-licensed-customs-clearing-agent
 ---
 You are about to import your first shipment and you are not sure whether you must pay a clearing agent, sometimes called a customs broker, or whether you can deal with SARS Customs yourself.
 

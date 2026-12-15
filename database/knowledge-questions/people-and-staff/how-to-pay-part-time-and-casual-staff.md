@@ -9,7 +9,7 @@ specialist_review: yes
 processes: keeping-working-time-and-overtime-records | monthly-payroll-and-emp201 | approving-and-recording-leave
 platforms: Dot.Sheet | Dot.HR
 solutions: leave-and-working-hours-bcea | employee-or-independent-contractor
-related: what-is-the-national-minimum-wage-south-africa | how-to-work-out-overtime-pay | can-i-use-a-labour-broker-or-temp-agency
+related: what-is-the-national-minimum-wage-south-africa | how-to-work-out-overtime-pay | can-i-use-a-labour-broker-or-temp-agency | do-i-pay-paye-on-casual-or-part-time-workers
 ---
 You bring in people for a few shifts a week or when it gets busy, and you want to know what you must pay them and which employee rights apply.
 

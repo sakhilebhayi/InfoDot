@@ -44,6 +44,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 FSCA, General Notice 1350 of 2022, declaration of a crypto asset as a financial product (Government Gazette 47334): https://www.gov.za/sites/default/files/gcis_document/202210/47334gen1350.pdf
 Acts Online, Financial Advisory and Intermediary Services Act 37 of 2002, section 7 (authorisation of financial services providers): https://www.acts.co.za/financial-advisory-and-intermediary-services-act-2002/7__authorisation_of_financial_services_providers.php
 Acts Online, Financial Intelligence Centre Act 38 of 2001, Schedule 1 (list of accountable institutions): https://www.acts.co.za/financial-intelligence-centre-act-2001/schedule_1_list_of_accountable_institutions.php
-Financial Intelligence Centre, Crypto asset service providers: https://www.fic.gov.za/crypto-asset-service-providers/
+Financial Intelligence Centre, Crypto asset service providers: https://www.fic.gov.za/accountable-institut/crypto-asset-service-providers/
 Financial Intelligence Centre, Directive 9, travel rule relating to crypto asset transfers: https://www.fic.gov.za/wp-content/uploads/2024/11/Directive-9-Travel-rule-relating-to-crypto-asset-transfers.pdf
 Last reviewed: 2026-12-13
