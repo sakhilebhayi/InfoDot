@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use App\Models\Team;
 use App\Models\User;
 use App\Rules\DeliverableEmailDomain;
+use App\Services\Digest\DigestConsent;
 use App\Services\Growth\Acquisition;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Growth\Referrals;
@@ -64,6 +65,10 @@ class CreateNewUser implements CreatesNewUsers
             $from = session()->pull('signup.from');
             app(OnboardingEvents::class)->record($user, 'account_created', null, in_array($from, self::SIGNUP_SOURCES, true) ? ['from' => $from] : []);
             app(Referrals::class)->attribute($user);
+
+            // Business Growth Digest D2: only a ticked box subscribes. Asking at sign-up counts as the one time InfoDot asks.
+            $digest = app(DigestConsent::class);
+            filter_var($input['digest'] ?? false, FILTER_VALIDATE_BOOLEAN) ? $digest->optIn($user, 'signup') : $digest->declined($user, 'signup');
 
             return $user;
         } catch (UniqueConstraintViolationException) {

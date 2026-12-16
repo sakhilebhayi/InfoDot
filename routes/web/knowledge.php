@@ -3,6 +3,7 @@
 use App\Http\Controllers\AchievementsController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\AuthorContentController;
+use App\Http\Controllers\DigestConsentController;
 use App\Http\Controllers\Knowledge\PickerController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\NoticesController;
@@ -152,5 +153,6 @@ Route::post('/support/{enquiry}/reply', [SupportEnquiriesController::class, 'rep
 Route::get('/support/{enquiry}/files/{attachment}', [SupportEnquiriesController::class, 'attachment'])->whereNumber('attachment')->middleware('throttle:30,1,support.file')->name('support.attachment');
 Route::get('/notifications/settings', [NotificationPreferencesController::class, 'show'])->middleware('throttle:60,1,notices.settings')->name('notices.preferences');
 Route::post('/notifications/settings', [NotificationPreferencesController::class, 'update'])->middleware('throttle:20,1,notices.settings.update')->name('notices.preferences.update');
+Route::post('/digest/answer', [DigestConsentController::class, 'answer'])->middleware('throttle:20,1,digest.answer')->name('digest.answer');
 Route::post('/notifications/read-all', [NoticesController::class, 'readAll'])->middleware('throttle:20,1,notices.read-all')->name('notices.read-all');
 Route::post('/notifications/preference', [NoticesController::class, 'preference'])->middleware('throttle:20,1,notices.preference')->name('notices.preference');
