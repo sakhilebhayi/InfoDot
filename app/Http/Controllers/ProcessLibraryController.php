@@ -24,7 +24,7 @@ class ProcessLibraryController extends Controller
                 'key' => $key,
                 'name' => $stage['name'],
                 'about' => $stage['about'],
-                'templates' => $templates->filter(fn (ProcessTemplate $template): bool => $this->stageOf($template) === $key)->values(),
+                'templates' => $templates->filter(fn (ProcessTemplate $template): bool => $template->stageKey() === $key)->values(),
             ])
             ->filter(fn (array $stage): bool => $stage['templates']->isNotEmpty())
             ->values();
@@ -41,10 +41,10 @@ class ProcessLibraryController extends Controller
     {
         abort_unless($template->isPublished(), 404);
         $level = ProcessShape::level($request->query('level'));
-        $stage = $this->stageOf($template);
+        $stage = $template->stageKey();
 
         $related = ProcessTemplate::published()->whereKeyNot($template->getKey())->orderBy('title')->get(['slug', 'title', 'function', 'maturity', 'stage'])
-            ->filter(fn (ProcessTemplate $other): bool => $this->stageOf($other) === $stage)
+            ->filter(fn (ProcessTemplate $other): bool => $other->stageKey() === $stage)
             ->take(6)
             ->values();
 
@@ -65,15 +65,5 @@ class ProcessLibraryController extends Controller
         $team = auth()->user()?->currentTeam;
 
         return $team !== null && ! $team->personal_team ? $team : null;
-    }
-
-    /** The stage a template is filed under: its own, or the one its maturity implies (the same rule ProcessTemplate::stageName() uses). */
-    private function stageOf(ProcessTemplate $template): string
-    {
-        if ($template->stage !== null && isset(ProcessShape::STAGES[$template->stage])) {
-            return $template->stage;
-        }
-
-        return ProcessShape::STAGE_OF_MATURITY[$template->maturity] ?? 'manage';
     }
 }

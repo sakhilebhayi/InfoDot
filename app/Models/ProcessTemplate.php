@@ -118,7 +118,17 @@ class ProcessTemplate extends Model
 
     public function stageName(): string
     {
-        return ProcessShape::STAGES[$this->stage ?? '']['name'] ?? ProcessShape::STAGES[ProcessShape::STAGE_OF_MATURITY[$this->maturity] ?? 'manage']['name'];
+        return ProcessShape::STAGES[$this->stageKey()]['name'];
+    }
+
+    /** The stage it is filed under (start, manage or grow): its own, or the one its maturity implies. */
+    public function stageKey(): string
+    {
+        if ($this->stage !== null && isset(ProcessShape::STAGES[$this->stage])) {
+            return $this->stage;
+        }
+
+        return ProcessShape::STAGE_OF_MATURITY[$this->maturity] ?? 'manage';
     }
 
     /** The journey level's name, or null when the template has none yet. */
