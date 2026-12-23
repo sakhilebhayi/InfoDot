@@ -343,7 +343,6 @@
 body[data-area="home"] .ix-btn--primary,
 .pg-hero__actions .ix-btn--primary,
 .pg-form .ix-btn--primary,
-.ix-dir__bar .ix-btn--primary,
 .pg-route__go-btn {
     background: #eab31f;
     border-color: #eab31f;
@@ -352,8 +351,7 @@ body[data-area="home"] .ix-btn--primary,
 
 body[data-area="home"] .ix-btn--primary:hover,
 .pg-hero__actions .ix-btn--primary:hover,
-.pg-form .ix-btn--primary:hover,
-.ix-dir__bar .ix-btn--primary:hover { filter: brightness(1.08); }
+.pg-form .ix-btn--primary:hover { filter: brightness(1.08); }
 
 /* Contact: the whole card is the link, and the card answers the pointer. */
 .pg-route { position: relative; }
@@ -511,7 +509,7 @@ body[data-area="home"] .ix-btn--primary:hover,
     text-wrap: pretty;
 }
 
-.hx-hero .lp-search { margin: 0 0 20px; max-width: 620px; }
+.hx-hero .dsr.dsr--page { margin: 0 0 20px; --dsr-page-w: 620px; }
 .hx-hero .hp-hero__actions { justify-content: flex-start; }
 
 .hx-art { position: relative; margin: 0; padding-bottom: 56px; }
@@ -678,7 +676,7 @@ body[data-area="home"] .ix-btn--primary:hover,
 .hd .lp-hero__sub { margin: 0 0 28px; max-width: 40ch; color: var(--hd-ink-2); text-wrap: pretty; transition: color var(--ix-dur-scene-slow) var(--ix-ease); }
 /* R-73: the dream line is the sentence the promise is for, so it reads straight after the heading, in the ink colour. */
 .hd .lp-hero__sub.hd__dream { margin: 0 0 28px; max-width: 34ch; color: var(--hd-ink); font-weight: 600; font-size: var(--dot-text-h3-size); line-height: 1.35; text-wrap: balance; }
-.hd .lp-search { margin: 0 0 20px; max-width: 620px; }
+.hd .dsr.dsr--page { margin: 0 0 20px; --dsr-page-w: 620px; }
 .hd .hp-hero__actions { justify-content: flex-start; }
 .hd[data-scene="a"] .hp-hero__actions .ix-btn:not(.ix-btn--primary) { color: #fff; border-color: rgb(255 255 255 / 0.5); background: rgb(10 14 16 / 0.35); }
 

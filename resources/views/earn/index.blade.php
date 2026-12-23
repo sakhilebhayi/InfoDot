@@ -51,13 +51,11 @@
                 </ul>
             </nav>
 
-            <form class="ix-yardsearch" method="get" action="{{ route('earn.packs') }}" role="search">
-                <label class="ix-label" for="q">Or search for a kind of work</label>
-                <div class="ix-yardsearch__row">
-                    <input class="ix-input" id="q" name="q" type="search" maxlength="80" placeholder="tutor, cakes, cleaning, repairs">
-                    <button class="ix-btn" type="submit">Search</button>
-                </div>
-            </form>
+            <div class="ix-yardsearch">
+                <p class="ix-label" aria-hidden="true">Or search for a kind of work</p>
+                <x-dot.search :page="true" id="q" name="q" :action="route('earn.packs')" label="Or search for a kind of work"
+                              placeholder="tutor, cakes, cleaning, repairs" maxlength="80" />
+            </div>
         </section>
     @endif
 

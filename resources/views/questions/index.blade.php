@@ -35,8 +35,7 @@
                     </div>
                     <label class="ix-board__find">
                         <span class="ix-sr">Filter these questions</span>
-                        <span class="material-symbols-rounded" aria-hidden="true">filter_list</span>
-                        <input type="search" x-model="q" placeholder="Filter these questions">
+                        <input class="dsr-filter" type="search" x-model="q" placeholder="Filter these questions">
                     </label>
                 </div>
 

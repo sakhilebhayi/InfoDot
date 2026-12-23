@@ -68,7 +68,7 @@ class FormHygieneTest extends TestCase
             }
             if ($c['tag'] === 'input') {
                 $type = preg_match('/type=["\']([^"\']+)/', $c['attrs'], $t) === 1 ? strtolower($t[1]) : 'text';
-                if (in_array($type, self::INPUT_TYPES, true) && ! str_contains($class, 'ix-input') && ! str_contains($class, 'ix-askbar__input') && ! str_contains($class, 'lp-search__input')) {
+                if (in_array($type, self::INPUT_TYPES, true) && ! str_contains($class, 'ix-input') && ! str_contains($class, 'ix-askbar__input') && ! str_contains($class, 'lp-search__input') && ! str_contains($class, 'dsr-filter')) {
                     $problems[] = "{$c['file']}:{$c['line']} {$type} input without ix-input";
                 }
             }

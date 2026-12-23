@@ -79,8 +79,7 @@
     <form class="ix-cat__tools" method="GET" action="{{ route('ecosystem.widget') }}" role="search" wire:submit="$refresh">
         <label class="ix-cat__search">
             <span class="ix-sr">Search platforms by name or by what you need</span>
-            <span class="material-symbols-rounded" aria-hidden="true">search</span>
-            <input type="search" name="q" class="ix-input" wire:model.live.debounce.250ms="q" placeholder="Search by name or need, such as invoices or leave" autocomplete="off">
+            <input type="search" name="q" class="dsr-filter" wire:model.live.debounce.250ms="q" placeholder="Search by name or need, such as invoices or leave" autocomplete="off">
         </label>
         <label>
             <span class="ix-sr">Category</span>

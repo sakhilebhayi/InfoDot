@@ -113,7 +113,7 @@
                     <p class="ho-sub" data-reveal>Each process tells you what to do, who does it, what you need and how you'll know it worked. Anyone can read the titles.</p>
                     @if ($lib['count'] > 0)
                         <div class="ho-find" data-ho-find hidden>
-                            <form class="lp-search ho-find__box" action="{{ route('process-library') }}" method="GET" role="search"><label for="ho-find-library" class="ix-sr">Find a process</label><span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span><input id="ho-find-library" type="search" class="lp-search__input" placeholder="What do you need to get done?" autocomplete="off" data-ho-find-input><button type="submit" class="lp-search__go" aria-label="See every process"><x-ix.arrow /></button></form>
+                            <x-dot.search :page="true" id="ho-find-library" name="find" :action="route('process-library')" label="Find a process" placeholder="What do you need to get done?" data-ho-find-input="" />
                             <ul class="ho-find__hits" role="list" aria-live="polite" data-ho-find-hits></ul>
                         </div>
                     @endif
@@ -180,12 +180,8 @@
                     @endif
                 </div>
                 <div>
-                    <form class="lp-search" action="{{ route('solution_search_results') }}" method="GET" role="search">
-                        <label for="lp-q" class="ix-sr">Search practical business solutions</label>
-                        <span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span>
-                        <input id="lp-q" class="lp-search__input" type="search" name="search" placeholder="How do I register a business?" autocomplete="off" data-examples="{{ json_encode($examples) }}">
-                        <button type="submit" class="lp-search__go" aria-label="Search"><x-ix.arrow /></button>
-                    </form>
+                    <x-dot.search :page="true" id="lp-q" name="search" :action="route('solution_search_results')" label="Search practical business solutions"
+                                  placeholder="How do I register a business?" :data-examples="json_encode($examples)" />
                     <a class="hp-textlink" href="{{ route('solution_search_results') }}">Browse the questions</a>
                 </div>
             </div>
