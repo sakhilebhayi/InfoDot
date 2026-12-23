@@ -107,4 +107,5 @@ Route::post('/teams/{team:uuid}/licences/{action}', [TeamLicencesController::cla
 Route::get('/people', [PeopleController::class, 'index'])->name('people');
 
 // Business Guide G2: the guide's answers, behind the business_guide switch. Nothing is stored; a POST, so questions stay out of access logs.
+Route::post('/guide/suggestions', [GuideController::class, 'suggestions'])->middleware('throttle:30,1,guide-suggestions')->name('guide.suggestions');
 Route::post('/guide/answer', [GuideController::class, 'answer'])->middleware('throttle:30,1,guide-answer')->name('guide.answer');

@@ -1,10 +1,11 @@
 {{-- Business Guide (G2): a button at the bottom right of every signed-in page and the panel it opens. Answers come from GuideAnswers
      through POST /guide/answer: InfoDot's own pages, help articles, platforms and processes, only what this person may open. Without
      scripting the button is a link to the help centre. Shown only when the business_guide feature is available. Nothing is stored. --}}
-@php($team = auth()->user()->currentTeam)
+{{-- On a business's own pages (business/{team}/…) the guide answers for that business, which need not be the current one. --}}
+@php($routeTeam = request()->route('team'))
+@php($team = $routeTeam instanceof \App\Models\Team && auth()->user()->belongsToTeam($routeTeam) ? $routeTeam : auth()->user()->currentTeam)
 @php($company = $team && ! $team->personal_team ? $team->name : null)
-@php($suggestions = app(\App\Services\Guide\GuideSuggestions::class)->for(request()->route()?->getName()))
-<div class="ix-guide" data-guide x-data="businessGuide(@js(['url' => route('guide.answer')]))" x-on:keydown.escape.window="if (open && ! $event.defaultPrevented) close()">
+<div class="ix-guide" data-guide x-data="businessGuide(@js(['url' => route('guide.answer'), 'suggestionsUrl' => route('guide.suggestions'), 'page' => request()->route()?->getName(), 'team' => $team?->id]))" x-on:keydown.escape.window="if (open && ! $event.defaultPrevented) close()">
     <a href="{{ route('help') }}" class="ix-guide__open" x-ref="opener" x-show="! open" x-bind:role="'button'" x-bind:aria-expanded="open.toString()" aria-controls="ix-guide-panel" x-on:click.prevent="show()" data-guide-open>
         <span class="material-symbols-rounded" aria-hidden="true">travel_explore</span>
         <span>Business Guide</span>
@@ -42,17 +43,17 @@
             <p class="ix-guide__status" role="status" aria-live="polite" x-text="status"></p>
             <span class="ix-guide__working" x-show="busy" aria-hidden="true"></span>
 
-            <div x-show="! asked && ! busy" class="ix-guide__start">
+            <div x-show="! asked && ! busy && suggestions.length" x-cloak class="ix-guide__start">
                 <h3 class="ix-guide__h">Start from one of these</h3>
                 <ul class="ix-guide__suggest">
-                    @foreach ($suggestions as $suggestion)
+                    <template x-for="suggestion in suggestions" x-bind:key="suggestion">
                         <li>
-                            <button type="button" class="ix-guide__suggestion" x-on:click="ask(@js($suggestion))" x-bind:disabled="busy">
-                                <span>{{ $suggestion }}</span>
+                            <button type="button" class="ix-guide__suggestion" x-on:click="ask(suggestion)" x-bind:disabled="busy">
+                                <span x-text="suggestion"></span>
                                 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
                             </button>
                         </li>
-                    @endforeach
+                    </template>
                 </ul>
             </div>
 

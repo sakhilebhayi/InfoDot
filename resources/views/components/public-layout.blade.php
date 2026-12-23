@@ -67,6 +67,12 @@
             <x-ix.toasts :flash="\App\Support\Toast::fromSession()" :url="route('notices.arrivals')" :last="app(\App\Services\Knowledge\InAppNotices::class)->bellSummary(auth()->user())['latest']" />
         @endif
 
+        {{-- A signed-in person reading a public page still has the Business Guide. --}}
+        @auth
+            @if (app(\App\Services\Guide\GuideFeature::class)->available())
+                <x-ix.guide />
+            @endif
+        @endauth
         @include('layouts.app-footer')
     </div>
 

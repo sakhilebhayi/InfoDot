@@ -28,7 +28,7 @@ class GuidePages
     public function __construct(private ProcessAccess $access, private BusinessGoals $goals) {}
 
     /**
-     * @return array<string, array{route: string, business: bool, title: string, purpose: string, menu?: list<string>, menuCan?: Closure(User, ?Team): bool, words: string, can: Closure(User, ?Team): bool}>
+     * @return array<string, array{route: string, params?: array<string, int>, business: bool, title: string, purpose: string, menu?: list<string>, menuCan?: Closure(User, ?Team): bool, words: string, can: Closure(User, ?Team): bool}>
      */
     public function all(): array
     {
@@ -89,7 +89,7 @@ class GuidePages
             'support' => ['route' => 'support.index', 'business' => false, 'title' => 'Your enquiries', 'can' => $anyone,
                 'purpose' => 'The questions you sent to the InfoDot team and their replies.',
                 'words' => 'support help enquiry contact infodot team problem'],
-            'new-business' => ['route' => 'onboarding.business', 'business' => false, 'title' => 'Create a company', 'can' => fn (User $u, ?Team $t): bool => Gate::forUser($u)->allows('create', Team::class),
+            'new-business' => ['route' => 'onboarding.business', 'params' => ['another' => 1], 'business' => false, 'title' => 'Create a company', 'can' => fn (User $u, ?Team $t): bool => Gate::forUser($u)->allows('create', Team::class),
                 'purpose' => 'Add a business to your account, with its name, industry and stage.',
                 'words' => 'create company new business add register start business'],
 
@@ -165,7 +165,7 @@ class GuidePages
                 'title' => $page['title'],
                 'purpose' => $page['purpose'],
                 'menu' => isset($page['menuCan']) && ! ($page['menuCan'])($user, $team) ? [] : ($page['menu'] ?? []),
-                'url' => $page['business'] ? route($page['route'], $team) : route($page['route']),
+                'url' => $page['business'] ? route($page['route'], $team) : route($page['route'], $page['params'] ?? []),
                 'words' => $page['words'],
             ];
         }

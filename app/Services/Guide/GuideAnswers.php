@@ -41,6 +41,9 @@ class GuideAnswers
         'client' => ['customer'],
     ];
 
+    /** Share of the best answer's score another answer needs to be shown beside it. */
+    private const SHARE_OF_BEST = 0.65;
+
     /** Least score for an answer to be offered: one question word in its name or its search words, or two in its description. */
     private const FLOOR = 2;
 
@@ -56,7 +59,8 @@ class GuideAnswers
 
         if ($terms !== []) {
             foreach ($this->pages->for($user, $team) as $page) {
-                $score = $this->score($terms, $page['title'], $page['words'], $page['purpose']);
+                // A page's search words were written for this guide, so they count like its name; the exact-name bonus still reads the name alone.
+                $score = $this->score($terms, $page['title'], $page['words'], $page['purpose'], 3);
                 if ($score >= self::FLOOR) {
                     $here = $currentUrl !== null && rtrim($currentUrl, '/') === rtrim($page['url'], '/');
                     $scored[] = [$score + 1, [
@@ -95,9 +99,15 @@ class GuideAnswers
         }
 
         usort($scored, fn (array $a, array $b): int => $b[0] <=> $a[0]);
+        // An answer far weaker than the best is noise beside it: "Where are my points?" is about the Points page, not a fraud process
+        // that mentions payment points.
+        $cut = $scored === [] ? 0 : (int) ceil($scored[0][0] * self::SHARE_OF_BEST);
         $results = [];
         $seen = [];
-        foreach ($scored as [, $result]) {
+        foreach ($scored as [$score, $result]) {
+            if ($score < $cut) {
+                break;
+            }
             if (isset($seen[$result['url']])) {
                 continue;
             }
@@ -170,14 +180,14 @@ class GuideAnswers
      *
      * @param  list<string>  $terms
      */
-    private function score(array $terms, string $title, string $keywords, string $body): int
+    private function score(array $terms, string $title, string $keywords, string $body, int $keywordWeight = 2): int
     {
         $titleWords = array_flip($this->terms($title));
         $keyWords = array_flip($this->terms($keywords));
         $bodyWords = array_flip($this->terms($body));
         $score = 0;
         foreach ($terms as $term) {
-            $score += isset($titleWords[$term]) ? 3 : (isset($keyWords[$term]) ? 2 : (isset($bodyWords[$term]) ? 1 : 0));
+            $score += isset($titleWords[$term]) ? 3 : (isset($keyWords[$term]) ? $keywordWeight : (isset($bodyWords[$term]) ? 1 : 0));
         }
 
         // Every word of the name is in the question: the person has named this very thing.
