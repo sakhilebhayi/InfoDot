@@ -331,7 +331,7 @@ class MiddlewarePinTest extends TestCase
 
     public function test_framework_stub_properties_are_exactly_as_configured(): void
     {
-        $this->assertSame(['notifications/unsubscribe/*', 'journey/unsubscribe/*', 'csp-report'], $this->defaultOf(VerifyCsrfToken::class, 'except'));
+        $this->assertSame(['notifications/unsubscribe/*', 'journey/unsubscribe/*', 'digest/unsubscribe/*', 'csp-report'], $this->defaultOf(VerifyCsrfToken::class, 'except'));
         $this->assertSame(['current_password', 'password', 'password_confirmation'], $this->defaultOf(TrimStrings::class, 'except'));
         $this->assertNull($this->defaultOf(TrustProxies::class, 'proxies'));
         $this->assertSame(

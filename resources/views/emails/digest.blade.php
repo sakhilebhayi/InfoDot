@@ -47,4 +47,6 @@ Source: [{{ $section->source_name ?: parse_url($section->source_url, PHP_URL_HOS
 @endif
 
 [Read this edition on InfoDot]({{ $archiveUrl }}) or [see earlier editions]({{ route('digest.index') }}).
+
+You get this because you chose the InfoDot Business Growth Digest. [Stop the digest]({{ $unsubscribeUrl }}) or [change how it reaches you]({{ $settingsUrl }}). Account and security emails are not affected.
 @endcomponent

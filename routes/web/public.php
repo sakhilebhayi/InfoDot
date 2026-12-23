@@ -10,6 +10,7 @@ use App\Http\Controllers\BusinessInsightsController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DigestArchiveController;
+use App\Http\Controllers\DigestConsentController;
 use App\Http\Controllers\Earn\CopyAndChallengeController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PartnerController;
@@ -54,6 +55,8 @@ Route::get('/business-processes', ProcessLibraryController::class)->middleware('
 Route::get('/business-processes/{template}', [ProcessLibraryController::class, 'show'])->middleware('throttle:120,1,process-library')->name('process-library.show');
 
 // The Business Growth Digest (owner brief 2026-12-15): published editions and their Atom feeds.
+Route::get('/digest/unsubscribe/{user}', [DigestConsentController::class, 'unsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,digest.unsubscribe'])->name('digest.unsubscribe');
+Route::post('/digest/unsubscribe/{user}', [DigestConsentController::class, 'confirm'])->whereNumber('user')->middleware(['signed', 'throttle:120,1,digest.unsubscribe.confirm']);
 Route::get('/digest', [DigestArchiveController::class, 'index'])->middleware('throttle:120,1,digest')->name('digest.index');
 Route::get('/digest/feed', [DigestArchiveController::class, 'feed'])->middleware('throttle:120,1,digest')->name('digest.feed');
 Route::get('/digest/feed/{theme}', [DigestArchiveController::class, 'feed'])->where('theme', '[a-z_]+')->middleware('throttle:120,1,digest')->name('digest.feed.theme');
