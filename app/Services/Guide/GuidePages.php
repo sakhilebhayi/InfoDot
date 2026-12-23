@@ -82,7 +82,7 @@ class GuidePages
                 'words' => 'collections saved lists bookmarks favourites'],
             'settings' => ['route' => 'profile.edit', 'business' => false, 'title' => 'Settings', 'menu' => ['Settings'], 'can' => $anyone,
                 'purpose' => 'Your name, photo, email address, password and two-step sign-in.',
-                'words' => 'settings my account password email photo name two-factor security sign in details'],
+                'words' => 'settings my account password email photo name two-factor security details'],
             'my-bookings' => ['route' => 'my-bookings', 'business' => false, 'title' => 'My bookings', 'can' => $anyone,
                 'purpose' => 'Appointments you booked with businesses on InfoDot.',
                 'words' => 'my bookings appointments booked reservations'],

@@ -155,17 +155,18 @@ class GuideAnswers
     private function stem(string $word): string
     {
         foreach (['ies' => 'y', 'ing' => '', 'es' => '', 's' => '', 'ed' => ''] as $end => $with) {
-            if (mb_strlen($word) > strlen($end) + 3 && str_ends_with($word, $end)) {
+            if (mb_strlen($word) > strlen($end) + 2 && str_ends_with($word, $end)) {
                 $word = substr($word, 0, -strlen($end)).$with;
                 break;
             }
         }
 
-        return mb_strlen($word) > 4 && str_ends_with($word, 'e') ? substr($word, 0, -1) : $word;
+        return mb_strlen($word) > 3 && str_ends_with($word, 'e') ? substr($word, 0, -1) : $word;
     }
 
     /**
-     * For each question word: three when it is in the name, two in the search words, one in the rest of the text.
+     * For each question word: three when it is in the name, two in the search words, one in the rest of the text; two more when the
+     * question holds every word of the name.
      *
      * @param  list<string>  $terms
      */
@@ -177,6 +178,11 @@ class GuideAnswers
         $score = 0;
         foreach ($terms as $term) {
             $score += isset($titleWords[$term]) ? 3 : (isset($keyWords[$term]) ? 2 : (isset($bodyWords[$term]) ? 1 : 0));
+        }
+
+        // Every word of the name is in the question: the person has named this very thing.
+        if ($score > 0 && $titleWords !== [] && array_diff(array_keys($titleWords), $terms) === []) {
+            $score += 2;
         }
 
         return $score;
@@ -206,7 +212,7 @@ class GuideAnswers
                 'words' => implode(' ', array_filter([$entry['tagline'] ?? '', $entry['description'] ?? '', $tool['problem'] ?? ''])),
                 'result' => [
                     'kind' => 'platform', 'title' => $name,
-                    'text' => trim((string) ($entry['tagline'] ?? '').'. '.($open ? '' : $this->closedReason($decision->reason))),
+                    'text' => trim(rtrim((string) ($entry['tagline'] ?? ''), '. ').'. '.($open ? '' : $this->closedReason($decision->reason))),
                     'url' => $open ? route('platform.launch', ['platform' => $key]) : route('platforms.show', ['platform' => $key]),
                     'action' => $open ? 'Open '.$name : 'See how to get '.$name,
                 ],

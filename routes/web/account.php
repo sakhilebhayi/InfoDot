@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Analytics\AnalyticsController;
 use App\Http\Controllers\ConnectedPlatformsController;
+use App\Http\Controllers\Guide\GuideController;
 use App\Http\Controllers\Onboarding\BusinessController;
 use App\Http\Controllers\Onboarding\DiscoveryController;
 use App\Http\Controllers\Onboarding\GrowthController;
@@ -104,3 +105,6 @@ Route::post('/teams/{team:uuid}/licences/{action}', [TeamLicencesController::cla
 // People: the members of the company the person is acting for
 // -------------------------------------------------------
 Route::get('/people', [PeopleController::class, 'index'])->name('people');
+
+// Business Guide G2: the guide's answers, behind the business_guide switch. Nothing is stored; a POST, so questions stay out of access logs.
+Route::post('/guide/answer', [GuideController::class, 'answer'])->middleware('throttle:30,1,guide-answer')->name('guide.answer');
