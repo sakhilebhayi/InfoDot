@@ -45,7 +45,7 @@ We could not open an FSCA page that deals with referral fees by name, or that sa
 
 ## Step 3: Check the firm you would send people to
 You are putting your name behind this firm, so check it first.
-- Insurance, investment and other financial products: ask for the registered name and FSP number and check both with the FSCA. Moonstone's report of the FSCA's August 2026 warnings gives the toll-free line for checking authorisation as 0800 110 443 and says the search is on fsca.co.za. The FSCA warns that impostors use real firms' names and numbers, so confirm that the number belongs to that name and that the person dealing with you is linked to the firm.
+- Insurance, investment and other financial products: ask for the registered name and FSP number and check both with the FSCA. Moonstone's report of the FSCA's August 2026 warnings gives the helpline for checking authorisation as 0800 110 443 and says the search is on fsca.co.za. The FSCA warns that impostors use real firms' names and numbers, so confirm that the number belongs to that name and that the person dealing with you is linked to the firm.
 - Loans: search the lender on the NCR's register of credit providers. Each entry shows the legal name, trading name, NCR registration number and status.
 - Debt review: search the person on the NCR's register of debt counsellors.
 - The NCR call centre is 0860 627 627.

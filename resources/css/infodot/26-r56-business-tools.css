@@ -782,7 +782,8 @@
 
     .bt-access__steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px 24px;
+        /* Each step's marker sits 46px above it: the row gap leaves the second row's markers clear of the first row's text. */
+        gap: 64px 24px;
     }
 }
 
@@ -975,3 +976,17 @@
     outline-color: var(--ix-top-ink);
 }
 
+
+/* Owner, 2026-12-15: the page follows InfoDot's order of work. The chain names all six steps and marks the two this page is about;
+   each stage says how many processes it holds; each platform says which processes send their steps to it. */
+.bt-chain { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: bt-chain; }
+.bt-chain li { counter-increment: bt-chain; display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border: 1px solid var(--ix-rule); border-radius: 999px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.bt-chain li::before { content: counter(bt-chain); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ix-text-3); }
+.bt-chain li.is-here { border-color: var(--ix-text); color: var(--ix-text); font-weight: 600; }
+.bt-chain li.is-here::before { color: var(--ix-text); }
+.bt-pillar__count { margin: 0 0 10px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.bt-pillar__count a { color: var(--ix-text); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 3px; }
+.bt-tool__used { margin: 0 0 20px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); max-width: 68ch; }
+.bt-tool__used a { color: var(--ix-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bt-tool__used a:hover,
+.bt-pillar__count a:hover { text-decoration-thickness: 2px; }

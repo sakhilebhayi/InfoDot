@@ -94,6 +94,7 @@ class KnowledgeSeeder
             return null;
         }
 
+        $this->checkWording($name, implode("\n", $fields)."\n".$text, $errors);
         $key = $fields['key'];
         $topics = $this->checkFields($name, pathinfo($file, PATHINFO_FILENAME), $fields, $errors);
         $duration = (int) $fields['duration'];
@@ -124,6 +125,27 @@ class KnowledgeSeeder
             'description' => $description,
             'steps' => $steps,
         ];
+    }
+
+    /**
+     * The owner's wording rules, the same as the public questions library (QuestionLibrary::checkWording): no long dash,
+     * no hyphen standing in for one, no "free" (no price talk). Links are left out, since an address may hold any of them.
+     *
+     * @param  list<string>  $errors
+     */
+    private function checkWording(string $name, string $raw, array &$errors): void
+    {
+        $prose = (string) preg_replace('#https?://\S+#', '', $raw);
+
+        if (preg_match('/[\x{2013}\x{2014}]/u', $prose)) {
+            $errors[] = $name.': has a long dash (use a comma, a colon or a full stop).';
+        }
+        if (preg_match('/\S - \S/', $prose)) {
+            $errors[] = $name.': has a hyphen used as a dash (use a comma, a colon or a full stop).';
+        }
+        if (preg_match('/\bfree\b/i', $prose)) {
+            $errors[] = $name.': uses the word "free" (owner rule: no price talk).';
+        }
     }
 
     /**

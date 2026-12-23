@@ -66,7 +66,7 @@ If you will be the builder, the NHBRC's registration page lists:
 - An application fee of R745.61, once-off and not refundable, and an annual membership fee of R526.32. A builders' manual is sold separately.
 - A technical assessment at an NHBRC office, with two attempts allowed within 30 days of paying the application fee, and a builders' induction workshop.
 If you will appoint a builder, check the builder's registration yourself.
-Where: the NHBRC e-Services portal, the NHBRC toll-free line 0800 200 824, or an NHBRC customer care office. The NHBRC site links to an online certificate verification service.
+Where: the NHBRC e-Services portal, the NHBRC helpline (0800 200 824), or an NHBRC customer care office. The NHBRC site links to an online certificate verification service.
 We could not confirm the rules for a person building one home for their own use (an "owner builder"). Ask the NHBRC before relying on any exemption. gov.za also shows that the 1998 Act is to be repealed by the Housing Consumer Protection Act 25 of 2024, with no date given, so ask the NHBRC which rules apply when you start.
 Done when: you hold a current NHBRC registration certificate for the builder and have verified it with the NHBRC.
 
