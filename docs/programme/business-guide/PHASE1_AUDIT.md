@@ -52,3 +52,8 @@ With A, Brains becomes the engine in Phase 4 behind the same window: the guide a
 1. **Engine for the first version:** A, a grounded guide without a language model, Brains later (recommended); B, wait for Brains; or C, an outside model now.
 2. **Keeping questions:** keep each question with the page it was asked on, and remove the link to the person after 30 days, for the friction report (recommended); or keep nothing.
 3. **Start:** G1 and G2 together as the first build.
+
+## 6. Owner decisions (2026-12-23)
+
+1. Engine: **A**, a grounded guide that answers from InfoDot's own knowledge, with Dot.Brains taking over in G5.
+2. Questions: **kept** with the page they were asked on; the link to the person removed after 30 days; Privacy Policy line for the owner's approval.
