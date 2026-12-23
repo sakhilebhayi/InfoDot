@@ -54,7 +54,7 @@ An owner pays supplier invoices from a personal card and groceries from the busi
 Take your registration documents to the bank and open an account used for nothing else.
 
 ## Sources and further reading
-Record keeping - SARS - https://www.sars.gov.za/businesses-and-employers/ - seen 2026-10-30.
+Record keeping, SARS: https://www.sars.gov.za/businesses-and-employers/ (seen 2026-10-30).
 Last reviewed: 2026-10-30.
 MD;
 
@@ -153,11 +153,11 @@ MD;
 
         $cases = [
             'no front matter' => "Just text.\n",
-            'key mismatch' => "---\nkey: other-key\ntitle: T itle\ntopics: Money\ntags: a, b, c\nduration: 1\nduration_type: hours\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com - Last reviewed: 2026-10-30.\n",
-            'bad duration type' => "---\nkey: bad-entry\ntitle: T itle\ntopics: Money\ntags: a, b, c\nduration: 1\nduration_type: aeons\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com - Last reviewed: 2026-10-30.\n",
+            'key mismatch' => "---\nkey: other-key\ntitle: T itle\ntopics: Money\ntags: a, b, c\nduration: 1\nduration_type: hours\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com Last reviewed: 2026-10-30.\n",
+            'bad duration type' => "---\nkey: bad-entry\ntitle: T itle\ntopics: Money\ntags: a, b, c\nduration: 1\nduration_type: aeons\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com Last reviewed: 2026-10-30.\n",
             'no link in sources' => "---\nkey: bad-entry\ntitle: T itle\ntopics: Money\ntags: a, b, c\nduration: 1\nduration_type: hours\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nNone. Last reviewed: 2026-10-30.\n",
             'no review date' => "---\nkey: bad-entry\ntitle: T itle\ntopics: Money\ntags: a, b, c\nduration: 1\nduration_type: hours\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com\n",
-            'too many topics' => "---\nkey: bad-entry\ntitle: T itle\ntopics: One | Two | Three | Four\ntags: a, b, c\nduration: 1\nduration_type: hours\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com - Last reviewed: 2026-10-30.\n",
+            'too many topics' => "---\nkey: bad-entry\ntitle: T itle\ntopics: One | Two | Three | Four\ntags: a, b, c\nduration: 1\nduration_type: hours\nevidence: Best practice.\n---\nSummary.\n\n## A\nBody.\n\n## Sources\nhttp://example.com Last reviewed: 2026-10-30.\n",
         ];
 
         foreach ($cases as $label => $text) {

@@ -53,7 +53,7 @@ Currency and Exchanges Manual for Authorised Dealers: South African Reserve Bank
 Export Marketing and Investment Assistance (EMIA): the dtic: https://www.thedtic.gov.za/sectors-and-services-2/1-4-2-trade-and-export/export-marketing-and-investment-assistance-emia/ (undated).
 Export Control: ITAC: https://itac.org.za/export-control/ (undated).
 Trade Credit Insurance: ECIC: https://www.ecic.co.za/products/trade-credit-insurance/ (undated).
-African Continental Free Trade Area: the dtic: https://www.thedtic.gov.za/sectors-and-services-2/1-4-2-trade-and-export/afcfta-2/ (read 13 December 2026).
+The dtic page on the AfCFTA: the dtic: https://www.thedtic.gov.za/sectors-and-services-2/1-4-2-trade-and-export/afcfta-2/ (read 13 December 2026).
 AfCFTA e-Tariff Book: AfCFTA Secretariat: https://etariff.au-afcfta.org (read 13 December 2026).
 Implementation of the AfCFTA Agreement (letter to traders): SARS: https://www.sars.gov.za/wp-content/uploads/Docs/CandE/Letter-to-Trader-Implementation-of-AfCFTA-Agreement-1-Feb-2024.pdf (1 February 2024).
 Small Businesses, Traders and Travellers: SARS: https://www.sars.gov.za/businesses-and-employers/small-businesses-traders-and-travellers/ (read 2 December 2026).
