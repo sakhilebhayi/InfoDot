@@ -1,0 +1,234 @@
+/* Business Guide (G2). A graphite plate at the bottom right of every signed-in page, like the owner-code plates of the top bar, opening a
+   side panel: a graphite head with a stencil GUIDE plate, the area colour under it, then the question box and the answers as a
+   ledger. Each answer wears a plate saying what it is (PAGE, PLTF, PROC, HELP) in the colour of the area it belongs to. On a phone the
+   panel takes the whole screen. Toasts sit top right, so nothing here meets them; bars fixed to the bottom of a page lift the button. */
+
+.ix-guide { --guide-gap: 16px; --guide-lift: 0px; }
+
+/* A page with its own bar along the bottom: the button rises above it. */
+body:has(.ix-finderbar, .hs-bar:not([hidden]), .ix-settings__up) .ix-guide { --guide-lift: 72px; }
+
+/* The footer keeps room for the button, so its last links are never under it. */
+body:has(.ix-guide) .ix-foot { padding-bottom: 72px; }
+
+.ix-guide__open {
+    position: fixed;
+    right: var(--guide-gap);
+    bottom: calc(var(--guide-gap) + var(--guide-lift) + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px 0 12px;
+    color: var(--ix-top-ink);
+    background: var(--ix-top);
+    border: 1px solid var(--ix-top);
+    border-radius: var(--ix-radius);
+    box-shadow: 0 6px 18px rgba(11, 14, 15, 0.22), 0 1px 3px rgba(11, 14, 15, 0.2);
+    font: 600 var(--dot-text-body-sm-size)/1 var(--ix-font);
+    text-decoration: none;
+    transition: transform var(--ix-dur-base) var(--ix-ease-out), box-shadow var(--ix-dur-base) var(--ix-ease-out);
+}
+.ix-guide__open .material-symbols-rounded { color: var(--ix-stencil); font-size: 22px; }
+.ix-guide__open:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11, 14, 15, 0.26), 0 2px 4px rgba(11, 14, 15, 0.2); }
+.ix-guide__open:active { transform: translateY(0); }
+.ix-guide__open:focus-visible { outline: 3px solid var(--ix-ring); outline-offset: 2px; }
+
+.ix-guide__panel {
+    position: fixed;
+    right: var(--guide-gap);
+    bottom: calc(var(--guide-gap) + var(--guide-lift) + env(safe-area-inset-bottom, 0px));
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, calc(100vw - 2 * var(--guide-gap)));
+    max-height: min(680px, calc(100dvh - var(--ix-top-h) - 2 * var(--guide-gap) - var(--guide-lift)));
+    color: var(--ix-text);
+    background: var(--ix-panel);
+    border: 1px solid var(--ix-rule-strong);
+    border-radius: var(--ix-radius);
+    box-shadow: 0 18px 48px rgba(11, 14, 15, 0.28), 0 2px 6px rgba(11, 14, 15, 0.16);
+    overflow: hidden;
+}
+
+.ix-guide-anim { transition: opacity var(--ix-dur-base) var(--ix-ease-out), transform var(--ix-dur-base) var(--ix-ease-out); }
+.ix-guide-from { opacity: 0; transform: translateY(var(--ix-rise-sm)); }
+.ix-guide-to { opacity: 1; transform: translateY(0); }
+
+.ix-guide__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px 10px 14px;
+    color: var(--ix-top-ink);
+    background: var(--ix-top);
+    border-bottom: 3px solid var(--area);
+}
+.ix-guide__plate {
+    padding: 4px 7px 3px;
+    color: var(--ix-top);
+    background: var(--ix-stencil);
+    border-radius: var(--ix-radius-sm);
+    font: 700 var(--dot-text-caption-size)/1 var(--ix-stencil-font);
+    letter-spacing: 0.08em;
+}
+.ix-guide__title { flex: 1; margin: 0; font-size: var(--dot-text-body-size); font-weight: 700; line-height: 1.2; }
+.ix-guide__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--ix-top-ink);
+    background: none;
+    border: 0;
+    border-radius: var(--ix-radius-sm);
+    cursor: pointer;
+    transition: background-color var(--ix-dur-fast) var(--ix-ease);
+}
+.ix-guide__close:hover { background: rgba(241, 243, 243, 0.12); }
+.ix-guide__close:focus-visible { outline: 2px solid var(--ix-ring); outline-offset: -2px; }
+
+.ix-guide__body {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ix-rule-strong) transparent;
+}
+
+.ix-guide__scope { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.ix-guide__scope strong { color: var(--ix-text); font-weight: 600; }
+
+.ix-guide__form { display: grid; gap: 6px; }
+.ix-guide__label { font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-guide__ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+
+.ix-guide__status { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-guide__status:empty { display: none; }
+
+.ix-guide__working { position: relative; display: block; height: 3px; overflow: hidden; background: var(--ix-sunken); }
+.ix-guide__working::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 30%; background: var(--area); animation: ix-guide-run 1.4s var(--ix-ease-in-out) infinite; }
+@keyframes ix-guide-run { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+
+.ix-guide__h { margin: 4px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-guide__suggest { margin: 6px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-guide__suggestion {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 4px;
+    color: var(--ix-text);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ix-rule);
+    font: 500 var(--dot-text-body-sm-size)/1.35 var(--ix-font);
+    cursor: pointer;
+    transition: background-color var(--ix-dur-fast) var(--ix-ease-out);
+}
+.ix-guide__suggestion .material-symbols-rounded { flex: none; color: var(--ix-text-3); font-size: 20px; transition: transform var(--ix-dur-base) var(--ix-ease-out); }
+.ix-guide__suggestion:hover:not(:disabled) { background: var(--ix-hover); }
+.ix-guide__suggestion:hover:not(:disabled) .material-symbols-rounded { transform: translateX(3px); }
+.ix-guide__suggestion:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: -2px; }
+.ix-guide__suggestion:disabled { color: var(--ix-text-3); cursor: default; }
+
+.ix-guide__results { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-guide__result { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ix-rule); }
+
+.ix-guide__kind {
+    align-self: start;
+    padding: 5px 0 4px;
+    color: var(--ix-top-ink);
+    background: var(--ix-analytics);
+    border-radius: var(--ix-radius-sm);
+    font: 700 var(--dot-text-caption-size)/1 var(--ix-stencil-font);
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+.ix-guide__kind[data-kind='platform'] { color: var(--ix-top); background: var(--ix-platforms); }
+.ix-guide__kind[data-kind='process'] { background: var(--ix-documents); }
+.ix-guide__kind[data-kind='help'] { background: var(--ix-knowledge); }
+
+.ix-guide__what { display: grid; gap: 4px; min-width: 0; }
+.ix-guide__name { margin: 0; font-weight: 700; line-height: 1.3; overflow-wrap: break-word; }
+.ix-guide__text { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.45; overflow-wrap: break-word; }
+.ix-guide__go {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    margin-top: 2px;
+    color: var(--ix-text);
+    font-size: var(--dot-text-body-sm-size);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.ix-guide__go .material-symbols-rounded { font-size: 18px; transition: transform var(--ix-dur-base) var(--ix-ease-out); }
+.ix-guide__go:hover { text-decoration-thickness: 2px; }
+.ix-guide__go:hover .material-symbols-rounded { transform: translateX(3px); }
+.ix-guide__go:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-guide__here {
+    justify-self: start;
+    margin-top: 4px;
+    padding: 3px 8px;
+    color: var(--ix-ok);
+    background: var(--ix-ok-wash);
+    border-radius: var(--ix-radius-sm);
+    font-size: var(--dot-text-caption-size);
+    font-weight: 600;
+}
+
+.ix-guide__none,
+.ix-guide__error { display: grid; gap: 10px; padding: 14px; background: var(--ix-sunken); border-radius: var(--ix-radius-sm); }
+.ix-guide__none p,
+.ix-guide__error p { margin: 0; }
+.ix-guide__error p { color: var(--ix-danger); font-weight: 500; }
+.ix-guide__error .ix-btn { justify-self: start; }
+.ix-guide__none ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ix-guide__none a { color: var(--ix-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ix-guide__none a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+
+.ix-guide__again {
+    justify-self: start;
+    min-height: 36px;
+    padding: 0;
+    color: var(--ix-text-2);
+    background: none;
+    border: 0;
+    font: 500 var(--dot-text-body-sm-size)/1 var(--ix-font);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.ix-guide__again:hover { color: var(--ix-text); }
+.ix-guide__again:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+
+/* A phone: the panel is the whole screen, the button a compact plate. */
+@media (max-width: 640px) {
+    .ix-guide { --guide-gap: 12px; }
+    .ix-guide__panel { inset: 0; width: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .ix-guide__body { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ix-guide-anim,
+    .ix-guide__open,
+    .ix-guide__suggestion .material-symbols-rounded,
+    .ix-guide__go .material-symbols-rounded { transition: none; }
+    .ix-guide__open:hover { transform: none; }
+    .ix-guide__working::after { animation: none; width: 100%; opacity: 0.5; }
+}
+
+@media print {
+    .ix-guide { display: none; }
+}
