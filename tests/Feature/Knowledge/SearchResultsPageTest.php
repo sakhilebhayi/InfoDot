@@ -111,12 +111,13 @@ class SearchResultsPageTest extends TestCase
 
     public function test_the_page_never_ends_blank_when_there_is_nothing_to_list(): void
     {
+        // With nothing typed the page is the knowledge centre; an empty library says so and offers the way on.
         $guest = $this->get('/solution-results')->assertOk()->getContent();
-        $this->assertStringContainsString('Nothing has been shared publicly yet', $guest);
+        $this->assertStringContainsString('No researched answers are published yet', $guest);
         $this->assertStringContainsString(route('login'), $guest);
 
         $signedIn = $this->actingAs($this->person())->get('/solution-results')->assertOk()->getContent();
-        $this->assertStringContainsString('Nothing has been shared publicly yet', $signedIn);
+        $this->assertStringContainsString('No researched answers are published yet', $signedIn);
         $this->assertStringContainsString(route('seek'), $signedIn);
     }
 

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\Knowledge\QuestionLibrary;
+use App\Support\KnowledgeCentre;
 use Illuminate\Console\Command;
 
 /**
@@ -59,6 +60,9 @@ class SeedLibraryQuestions extends Command
             $skipped += str_starts_with($outcome, 'skipped') ? 1 : 0;
             $this->line(sprintf('%-50s %s', $entry['key'], $outcome));
         }
+
+        // The knowledge centre lists the library; it is rebuilt from what was just published.
+        KnowledgeCentre::forget();
 
         $this->info(sprintf('%d questions processed as %s (#%d), %d skipped.', count($entries), $official->name, $official->id, $skipped));
 
