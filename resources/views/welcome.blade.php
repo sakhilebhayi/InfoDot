@@ -56,6 +56,13 @@
         </ol>
     </nav>
 
+    {{-- The owner's line (2026-12-24): said once, right under the page's index, in the owner's own words. --}}
+    <section class="ho-promise" aria-label="What InfoDot is for">
+        <div class="ho-wrap">
+            <p class="ho-promise__line" data-reveal>A better, more connected way to build business.</p>
+        </div>
+    </section>
+
     {{-- Know what to do: where the business is today, with the real processes at that level. Without the script every level is shown. --}}
     <section class="ho-sec" id="where" aria-labelledby="where-title" data-hp-reach="where">
         <div class="ho-wrap">

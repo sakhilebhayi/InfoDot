@@ -27,6 +27,13 @@ class HomepageAddOnMessagesTest extends TestCase
         $this->assertStringNotContainsString("It's one account", $html);
     }
 
+    public function test_the_owners_line_is_said_once(): void
+    {
+        $html = $this->html();
+
+        $this->assertSame(1, substr_count(strip_tags($html), 'A better, more connected way to build business.'));
+    }
+
     public function test_someone_who_does_not_know_where_to_start_has_a_path(): void
     {
         $html = $this->html();
