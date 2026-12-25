@@ -20,11 +20,11 @@ STATUS_TABLE
 |---|---|
 | Film, television and video | Casting agency, location services, independent cinema, subtitling and dubbing |
 | Music | Music school, music publishing and licensing |
-| Advertising, design and photography | Social media and influencer agency, public relations agency, commercial photography |
+| Advertising and design | Social media and influencer agency, public relations agency, commercial photography |
 | Events and live shows | Ticketing, entertainment venue or nightclub, sports entertainment, fashion show production |
 | Talent and performing arts | Talent and modelling agency, dance and performing arts studio, comedy |
 | Content creators and digital media | Creator management, digital publication, online courses |
 | Games and interactive entertainment | Esports events, gaming lounge or VR arcade, virtual and augmented reality studio |
-| Fashion, costume and beauty | Makeup and special effects, costume and wardrobe |
-| Books, language and culture | Audiobooks, visual arts and craft, heritage experiences |
+| Fashion | Makeup and special effects, costume and wardrobe |
+| Books and publishing | Audiobooks, visual arts and craft, heritage experiences |
 | Across industries | Merchandise, intellectual property licensing |

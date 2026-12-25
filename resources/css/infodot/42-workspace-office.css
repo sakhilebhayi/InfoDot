@@ -482,7 +482,7 @@
 .pl-list__title { font-weight: 600; }
 .pl-list__area { color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); text-align: right; }
 .pl-stage[id] { scroll-margin-top: 96px; }
-.pl-industry { margin: 32px 0 0; font-size: var(--dot-text-body-lg-size); }
+.pl-stage .pl-industry { margin: 32px 0 0; font-size: var(--dot-text-body-size); line-height: 1.4; }
 .pl-industry + .pl-list { margin-top: 8px; border-top-width: 1px; }
 a.pl-list__title { color: var(--ix-text); text-decoration: none; }
 a.pl-list__title:hover { text-decoration: underline; text-underline-offset: 3px; }

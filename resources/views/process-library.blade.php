@@ -4,10 +4,7 @@
         <span class="pg-plate" data-pg-plate>Process templates</span>
         <h1 class="ix-h1 pg-title" data-pg-in>Business process templates</h1>
         @if ($total > 0)
-            <p class="ix-lede" data-pg-in>{{ $total }} ready-made processes, grouped by where your business is. Adopt one and it becomes your own process, with clear steps and someone responsible for each.</p>
-            @if ($industries->isNotEmpty())
-                <p data-pg-in>Building a business in film, music, events, design or games? <a href="#creative">Go to the entertainment and creative industries</a>.</p>
-            @endif
+            <p class="ix-lede" data-pg-in>{{ $total }} ready-made processes, grouped by where your business is. Adopt one and it becomes your own process, with clear steps and someone responsible for each.@if ($industries->isNotEmpty()) Building a business in film, music, events, design or games? <a href="#creative">Go to the creative industries</a>.@endif</p>
         @else
             <p class="ix-lede" data-pg-in>Ready-made processes, grouped by where your business is. The first ones are being checked before they are published.</p>
         @endif
