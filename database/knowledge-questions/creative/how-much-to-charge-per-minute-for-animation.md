@@ -15,15 +15,15 @@ A company has asked for a one-minute animation and wants a price today, but you 
 
 ## Answer
 In short
-Published South African guides in 2026 put simple 2D at about R8,000 to R25,000 a finished minute, and custom character work at R30,000 to R120,000. Do not copy a number from that range. Count your hours, multiply by your hourly rate, add outside costs and a buffer, then use the range to see whether your quote looks sensible.
+One South African studio's 2026 guide puts simple 2D at about R8,000 to R25,000 a finished minute, and custom character work at R30,000 to R120,000. Do not copy a number from that range. Count your hours, multiply by your hourly rate, add outside costs and a buffer, then use the range to see whether your quote looks sensible.
 
-What companies publish
+What one studio publishes
 Astral Studios gives these ranges:
 - 2D explainers of 60 to 90 seconds: R20,000 to R55,000.
 - 3D product clips of 15 to 30 seconds: R8,000 to R35,000.
 - 3D explainers of 60 to 90 seconds: R35,000 to R90,000.
 - 3D training simulations of 2 to 5 minutes: R70,000 to R250,000.
-Growth Pulse Media gives about R34,668 for 60 seconds of 2D and R30,180 for 60 seconds of motion graphics, meaning moving text and shapes. Its prices exclude VAT. Astral also says freelancers often charge 30 to 50 per cent less than a studio. These are two companies' own figures. We found no official tariff.
+Growth Pulse Media, a marketing company, quotes Astral's rate sheet at R34,668 for 60 seconds of 2D and R30,180 for 60 seconds of motion graphics, meaning moving text and shapes. Those prices exclude VAT. Astral also says freelancers often charge 30 to 50 per cent less than a studio. These are one studio's own figures, so ask for other quotes. We found no official tariff.
 
 Why a minute is a poor measure on its own
 One minute can hold a single logo turning, or four characters walking through a market. The price moves with:

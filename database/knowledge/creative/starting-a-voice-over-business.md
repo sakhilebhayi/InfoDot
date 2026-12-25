@@ -89,7 +89,7 @@ Done when: you know how many jobs a month cover your costs and how many people y
 
 ## Step 6: Set up the business, tax and insurance
 - Form: many voice artists start as sole proprietors, trading in their own name with no registration at CIPC. A private company costs R125, or R175 with a name reservation, on BizPortal. Consider one when large clients ask for company papers.
-- Tax: declare everything you earn, including foreign income. If no employer deducts tax, you will probably need to register for provisional tax, which is income tax paid during the year. A client may still deduct tax in some cases, so keep every certificate.
+- Tax: declare everything you earn, including foreign income. If no employer deducts tax, you will probably be a provisional taxpayer, which means sending SARS an IRP6 return and paying income tax during the year. A client may still deduct tax in some cases, so keep every certificate.
 - VAT: compulsory only once taxable supplies pass R2.3 million in 12 months.
 - Licences: we found no licence needed to work as a voice artist, narrator or MC. If you work from home with clients visiting, ask your municipality about its home business rules.
 - Insurance (recommended, not required by law): your equipment, and public liability for MC work. Some venues and companies ask for proof of it.

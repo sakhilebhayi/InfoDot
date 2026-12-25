@@ -15,7 +15,7 @@ You own speakers and perhaps a few lights, people ask to hire them, and you do n
 
 ## Answer
 In short
-Work out the lowest price that pays for the equipment, the people, the transport and the risk. Then compare it with the market. One South African guide for 2026 gives R1,500 to R3,500 a day for a small system with two speakers and a microphone, and R4,500 to R10,000 for 150 to 300 people with a technician. Another company lists small packages of up to R1,845 a day. We found no reliable published price for lighting rigs or large screens, so get three local quotes for those.
+Work out the lowest price that pays for the equipment, the people, the transport and the risk. Then compare it with the market. One South African guide for 2026 gives R1,500 to R3,500 a day for a small system with two speakers and a microphone, and R4,500 to R10,000 for 150 to 300 people with a technician. Another company's prices start from R1,845 a day. We found no reliable published price for lighting rigs or large screens, so get three local quotes for those.
 
 Four parts of the price
 1. Equipment. Divide what you paid by the number of hires in which you want it back. Small systems wear out, so 50 to 80 hires is a reasonable starting guess that you can correct with your own records.

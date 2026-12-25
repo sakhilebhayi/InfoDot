@@ -15,10 +15,11 @@ You supply or hire a stage, a roof, a tent or generator power for an event, and 
 
 ## Answer
 In short
-Plan for two separate papers. The structure needs the approval your municipality asks for, usually with a competent person who signs that it was put up correctly. The electrical installation needs a valid certificate of compliance from a registered person. We found no single national rule written only for event stages or event power, so ask your municipality what it accepts.
+Plan for two separate papers. The structure needs the approval your municipality asks for, usually with a competent person who signs that it was put up correctly. The electrical installation needs a valid certificate of compliance from a registered person. At a venue certified for 2,000 or more people, national safety regulations also apply. For other places we found no single national rule written only for event stages or event power, so ask your municipality what it accepts.
 
 The structure
 Cape Town is a clear example. A tent, stand or stage for an event needs permission as part of the event permit. The City uses three forms: the application for a temporary structure, the appointment of a competent person, and a completion certificate filled in by that same person. A competent person is someone with the qualifications and experience to judge the structure. For a large stage, a roof, a tower or seating, that is normally a professional engineer. Hire companies' guides also say that large stages often need an engineer's certificate.
+At a stadium or venue certified for 2,000 or more people, the 2017 regulations under the Safety at Sports and Recreational Events Act say that the venue owner, event organiser or controlling body must apply to the municipality in writing at least 14 days before a temporary structure goes up. The form asks for a structural safety certificate and an electrical certificate for that structure, each from a registered person. Ask the venue who will apply.
 For a very low platform indoors, the municipality or venue may not ask for this. Get the answer by email. Do not guess.
 
 What the person needs from you
@@ -65,6 +66,7 @@ Electrical Installation Regulations, 2009, regulation 1 (definitions), Acts Onli
 Regulation 6 (electrical contractor): https://www.acts.co.za/occupational-health-/ei2009_nr242_6__electrical_contractor.php
 Regulation 7 (certificate of compliance): https://www.acts.co.za/occupational-health-/ei2009_nr242_7__certificate_of_compliance.php
 Occupational Health and Safety Act 85 of 1993, section 10 (supplying and erecting articles): https://www.acts.co.za/occupational-health-/10__general_duties_of_manufacturers_and_others_regarding_articles_and_substances_for_use_at_work.php
+Safety at Sports and Recreational Events Regulations, 2017, regulation 7 and Annexure 7 (Government Notice R200 of 3 March 2017): https://www.gov.za/sites/default/files/gcis_document/201703/40661rg10696gon200.pdf
 PLSN, magistrate's ruling on the 2012 structure collapse, 29 July 2017: https://plsn.com/?p=278308
 Event Managers, stage hire guide: https://eventmanagers.co.za/stage-hire/
 Last reviewed: 2026-12-25

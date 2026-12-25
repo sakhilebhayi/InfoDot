@@ -5,7 +5,7 @@ topics: Entertainment and creative industries | Starting a business | Revenue ge
 tags: sound hire, PA hire, lighting hire, stage hire, LED screen, generator, sound engineer, rigging, technical production, certificate of compliance, SANS 10366, TPSA, events, entertainment
 duration: 4
 duration_type: months
-evidence: Based on the Electrical Installation Regulations, the General Safety Regulations, the Occupational Health and Safety Act and the Basic Conditions of Employment Act on Acts Online, the City of Cape Town's temporary structure forms, SACIA's pages on the TPSA council, event safety standards and designation costs, a 2017 trade report on a magistrate's ruling and hire prices published for 2026, read on 25 December 2026. Hire prices come from one online guide and are rough. We found no published day rates for live event crew and no published hire price for lighting rigs or LED screens, and no rule written only for event stages or event power, so the entry says who to ask.
+evidence: Based on the Electrical Installation Regulations, the General Safety Regulations, the Occupational Health and Safety Act and the Basic Conditions of Employment Act on Acts Online, the City of Cape Town's temporary structure forms, SACIA's pages on the TPSA council, event safety standards and designation costs, a 2017 trade report on a magistrate's ruling and hire prices published for 2026, read on 25 December 2026. Hire prices come from one online guide and are rough. We found no published day rates for live event crew and no published hire price for lighting rigs or LED screens, and, apart from the 2017 regulations for venues certified for 2,000 or more people, no national rule written only for event stages or event power, so the entry says who to ask.
 ---
 A technical supplier brings the sound, light, stage, screens and power that make an event work, and the people who run them. Clients see the band. They notice you only when something fails. This business rewards careful people who arrive early, test everything and keep their cables tidy. It punishes those who buy too much equipment too soon.
 
@@ -86,7 +86,7 @@ Stages, roofs, towers and stands can kill people when wind catches them. In 2012
 What to do:
 1. Buy or hire only systems with the maker's load tables.
 2. Ask what will hang from the roof. Add up every speaker, light, screen and banner.
-3. For Cape Town events, the City uses three forms: the application for a temporary structure, the appointment of a competent person, and that person's completion certificate. Other municipalities have their own, so ask before you quote.
+3. For Cape Town events, the City uses three forms: the application for a temporary structure, the appointment of a competent person, and that person's completion certificate. Other municipalities have their own, so ask before you quote. At a venue certified for 2,000 or more people, national regulations of 2017 also require a written application to the municipality at least 14 days before a temporary structure goes up, with structural and electrical certificates from registered persons.
 4. For roofs, towers and seating, have a professional engineer or other person the municipality accepts inspect the finished structure and sign.
 5. Agree a wind speed at which you lower the roof and clear the stage. Bring a wind meter.
 6. Banners act like sails. Do not add one after sign-off.
@@ -187,6 +187,7 @@ General Safety Regulations, regulation 6 (elevated positions): https://www.acts.
 Occupational Health and Safety Act 85 of 1993, section 10 (supplying and erecting articles): https://www.acts.co.za/occupational-health-/10__general_duties_of_manufacturers_and_others_regarding_articles_and_substances_for_use_at_work.php
 Basic Conditions of Employment Act 75 of 1997, section 10 (overtime): https://www.acts.co.za/basic-conditions-of-employment-act-1997/bcoe97_10__overtime.php
 The same Act, section 15 (rest periods): https://www.acts.co.za/basic-conditions-of-employment-act-1997/bcoe97_15__daily_and_weekly_rest_period.php
+Safety at Sports and Recreational Events Regulations, 2017, regulation 7 and Annexure 7 (Government Notice R200 of 3 March 2017): https://www.gov.za/sites/default/files/gcis_document/201703/40661rg10696gon200.pdf
 City of Cape Town, apply for a temporary structure: https://www.capetown.gov.za/City-Connect/Apply/Planning-building-and-development/Building-plan-applications/Apply-for-a-temporary-structure
 SACIA, Technical Production Services Association council: https://sacia.org.za/page-18160
 SACIA, event safety standards: https://sacia.org.za/page-18240

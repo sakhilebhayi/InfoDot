@@ -38,10 +38,10 @@ Other work
 - Animation: R300 to R500 a minute, based on a 30-minute episode.
 - A pitch document for a short series: R8,000 to R15,000.
 - A series bible, which describes the world, characters and future episodes: R15,000 to R25,000 for fewer than 26 episodes.
-- A day in a workshop: R1,500 to R3,500.
+- Attending a workshop for a day: R1,500 to R3,500.
 
 How and when it is paid
-The card divides a fee into 30 per cent on signature, 20 per cent on the treatment, 30 per cent on the first draft and 20 per cent on the final draft. The treatment is the story told in prose. On an episode fee of R10,000, that is R3,000, R2,000, R3,000 and R2,000. Payment on signature matters most, because it shows that the producer has money.
+For films, the card divides a fee into 30 per cent on signature, 20 per cent on the treatment, 30 per cent on the first draft and 20 per cent on the final draft. The treatment is the story told in prose. On a fee of R10,000, that is R3,000, R2,000, R3,000 and R2,000. For television it leaves the stages to you and the producer, with at least 20 per cent in advance on a telenovela. Payment on signature matters most, because it shows that the producer has money.
 
 What the fee should include
 Write down the number of drafts. Two drafts and a polish is a clear offer. Ask who owns the script, what credit you get, and whether you are paid again for repeats, foreign sales or a second season. Broadcasters often take all the rights when they pay for the whole show. If you will not be paid again later, ask for a higher fee now.

@@ -21,7 +21,7 @@ What rental houses publish
 These are each company's own terms, read in December 2026.
 - Media Film Service: a waiver of 10 per cent on each line of the hire. The customer still pays up to R25,000 before VAT, or the actual cost if lower, for each incident. The waiver is only for gear with a total value below R600,000. Theft, loss and negligence are left out.
 - Puma Video: a 10 per cent insurance charge plus VAT. The customer's share of a claim is R15,000 on claims up to R150,000, and 10 per cent above that. A first-time customer may pay a deposit of up to 10 per cent of the equipment's value.
-- ShutterHub: cover is inside the fee. The customer's share is 20 per cent of replacement value, with a minimum of R10,000 for each item.
+- ShutterHub: cover is inside the fee. The customer's share is 20 per cent of replacement value, with a minimum of R10,000 for each item. Items worth less than R15,000 are not covered, so the customer pays their full value.
 The customer's share is called the excess.
 
 Three layers, each with its own job

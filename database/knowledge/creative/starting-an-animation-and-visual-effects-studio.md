@@ -5,7 +5,7 @@ topics: Entertainment and creative industries | Starting a business | Revenue ge
 tags: animation, 2D animation, 3D animation, motion graphics, visual effects, VFX, special effects, explainer video, cartoon, storyboard, showreel, Animation South Africa, creative industries, entertainment
 duration: 3
 duration_type: months
-evidence: Based on the Copyright Act on Acts Online, the Cape Town and eThekwini filming by-laws, the Durban Film Office, Animation South Africa's membership page, the NFVF Funding Policy 2026, the Durban FilmMart 2027 calls, bursary pages and price guides published by two South African companies, read on 25 December 2026. The price guides are those companies' own ranges, not an industry tariff. We found no published South African rate per visual effects shot, and we could not confirm which pyrotechnician regulations are in force, so the entry tells you whom to ask.
+evidence: Based on the Copyright Act on Acts Online, the Cape Town and eThekwini filming by-laws, the Durban Film Office, Animation South Africa's membership page, the NFVF Funding Policy 2026, the Durban FilmMart 2027 calls, bursary pages and price guides on two South African company sites, read on 25 December 2026. Both sites give the prices of one studio, not an industry tariff. We found no published South African rate per visual effects shot, and we could not confirm which pyrotechnician regulations are in force, so the entry tells you whom to ask.
 ---
 An animation studio makes pictures move: drawn characters, computer models, moving text and diagrams. A visual effects studio changes filmed pictures on a computer, for example by removing a wire or adding a crowd. Both sell skilled hours, and both can be started by one person with a good computer.
 
@@ -67,10 +67,10 @@ What to do:
 Done when: a stranger can tell in one minute what you sell.
 
 ## Step 4: Price by the minute and by the shot
-Prices published by two South African companies in 2026:
+Prices of one South African studio, published in 2026:
 - Astral Studios, 2D: R8,000 to R25,000 a finished minute for simple work, and R30,000 to R120,000 for custom character animation. Explainers of 60 to 90 seconds, R20,000 to R55,000.
 - Astral Studios, 3D: simple product clips of 15 to 30 seconds, R8,000 to R35,000. Explainers of 60 to 90 seconds, R35,000 to R90,000. Training simulations of 2 to 5 minutes, R70,000 to R250,000.
-- Growth Pulse Media, before VAT: about R34,668 for 60 seconds of 2D, and R30,180 for 60 seconds of motion graphics.
+- Growth Pulse Media, a marketing company, quotes Astral's rate sheet before VAT: R34,668 for 60 seconds of 2D, and R30,180 for 60 seconds of motion graphics.
 Use them to test your price, not to set it. Build the price from hours.
 Example only, a 60-second 2D explainer: script 6 hours, storyboard 10, design 16, animation 40, sound edit 6, changes 10, client meetings 6. That is 94 hours. At R350 an hour it is R32,900. Add a voice artist at R2,500 and a music licence at R800, and you reach R36,200. Add ten per cent for surprises and quote R39,820.
 VFX is priced per shot, a single unbroken piece of film. Ask for the footage first. Sort shots into easy, medium and hard, estimate days for one of each, then multiply. We found no published South African price per shot, so test your day rate with two producers. Give a price only after you have seen the actual frames.
@@ -88,11 +88,12 @@ Insurance: not required by law for desk work. Recommended: cover for computers a
 Done when: you can receive a payment and you know which of these apply.
 
 ## Step 6: Know the special effects line
-Effects made on a computer need no permit. Effects made on set may.
+We found no permit needed to make effects on a computer. Effects made on set may need several.
 - Smoke machines, rain and fake blood: a safety plan and the location's permission.
 - Fire, flammable liquid, guns, blanks, explosives and fireworks: never do this yourself without the papers. In eThekwini, the film by-law requires a letter of permission from the police for guns, ammunition, explosives, flammable liquids and incendiary devices. A police warrant officer, medical rescue and a fire official must be on set. Fireworks need authorisation from the police's Chief Inspector of Explosives.
+- A business that provides real guns for films must be accredited and licensed under the Firearms Control Act.
 - The Durban Film Office says effects applications must come from an approved South African SFX supervisor.
-- Cape Town wants details of effects, stunts, explosives and simulated gunfire in the permit application. It also wants proof of specialised risk insurance. A micro shoot there may not include special effects at all.
+- Cape Town wants details of effects, stunts, explosives and simulated gunfire in the permit application. It also wants proof of specialised risk insurance. A micro or small shoot there may not include special effects at all.
 We could not confirm which national regulations on licensing pyrotechnicians, the people who set off effects with explosives, are in force today. Ask the police's Chief Inspector of Explosives, and ask any supplier for the registration papers and permit for your exact date and place.
 Selling point: a computer-made muzzle flash or explosion is often safer and simpler to approve than a real one.
 Done when: you know which effects you will make on screen and which you will always hand to a licensed specialist.
@@ -127,7 +128,7 @@ Done when: each job shows its stage, its approver and the date.
 ## Step 9: Find work and know what to say
 Where buyers are:
 - Marketing and training managers in your fifteen organisations.
-- Advertising agencies and commercial producers. The Commercial Producers Association lists its member companies.
+- Advertising agencies and commercial producers. Ask the Commercial Producers Association which companies are members.
 - Film and series producers, through post-production houses.
 - Studios that need extra hands. Join Animation South Africa for job notices and a listing. Yearly fees on its site: R150 for a listing, R100 for students, R600 for professionals and R1,800 for a studio.
 - FAME Week Africa in Cape Town, next on 14 to 16 September 2027, and Durban FilmMart, 22 to 26 July 2027.
@@ -158,11 +159,11 @@ Done when: at least one steady client covers your fixed costs and one idea of yo
 ## Funding, training and support
 Checked on 25 December 2026. Confirm on the official site before you prepare anything.
 - Durban FilmMart, Pitch and Finance Forum. Status: open. Animation projects in development, as feature, series or short. Closes 10 January 2027. At least one main creative must be from Africa.
-- NFVF development grants. Status: recurring, first 2026/27 cycle closed 6 July 2026. The 2026 policy caps are R420,000 for an animated feature and R450,000 for an animated series, both for experienced applicants. A short is capped at R300,000, or R250,000 for tier 3, meaning newcomers. Apply on the NFVF portal when a cycle opens.
+- NFVF development grants. Status: recurring, first 2026/27 cycle closed 6 July 2026. The 2026 policy caps are R420,000 for an animated feature and R450,000 for an animated series, both for experienced applicants. A short is capped at R300,000, or R250,000 for tier 3, meaning newcomers. That first call opened development to tiers 1 and 2 only, so check who the next one accepts. Apply on the NFVF portal when a cycle opens.
 - NFVF bursaries for film and television study. Status: recurring. Full tuition here for students who qualify on income and marks. We could not confirm the next dates.
 - The Animation School bursaries. Status: open until 23:59 on 31 December 2026. Three awards that pay tuition for the 2027 intake of its three-year diploma: one each for Cape Town, Johannesburg and online. Chosen on portfolio and interview, not on income. Tick the bursary option in the diploma application.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, no application rules found. R150 million for fashion, music and screen. Phone 086 010 3703.
-- NYDA Grant. Status: continuing. Ages 18 to 35, turnover up to R750,000. Can suit a computer and tablet. Apply through the NYDA, 0800 58 58 58.
+- NYDA Grant. Status: continuing. Ages 18 to 35, turnover up to R750,000. Can suit a new computer and tablet, but not most second-hand equipment. Apply through the NYDA, 0800 58 58 58.
 - Film incentives of the dtic. Status: not a start-up source. Payments have been slow and a backlog was being cleared from August 2026.
 Never borrow against a grant that has not been approved in writing.
 
@@ -187,6 +188,7 @@ Copyright Act 98 of 1978, section 21 (ownership of commissioned films), Acts Onl
 Copyright Act, section 22 (transfers in writing), Acts Online: https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
 City of Cape Town, Filming By-law 2024, Open By-laws: https://openbylaws.org.za/akn/za-cpt/act/by-law/2025/filming/eng@2025-08-29
 eThekwini Municipality, Film By-law 2018, section 9 (special effects), Open By-laws: https://openbylaws.org.za/akn/za-eth/act/by-law/2018/film/eng@2018-09-06
+Firearms Control Act 60 of 2000, section 20 (guns for film productions), Acts Online: https://www.acts.co.za/firearms-control-act-2000/20__licence_to_possess_firearm_for_business_purposes.php
 Durban Film Office, rules for weapons and effects: https://film.durban.gov.za/pages/filming-in-durban/armoury.html
 Animation South Africa, membership: https://animationsa.org/join-us/
 Astral Studios, 2D animation cost guide: https://www.astralstudios.co.za/how-much-does-2d-animation-cost-in-south-africa/

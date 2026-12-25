@@ -102,7 +102,7 @@ A damage waiver is a fee that limits what a customer pays if gear is damaged by 
 What South African houses do, from their published terms:
 - Media Film Service charges a waiver of 10 per cent per line. The customer still pays up to R25,000 before VAT, or the repair cost if lower, for each incident. The waiver is only offered when gear is worth less than R600,000. It excludes theft and negligence. Bigger hires need the customer's own policy.
 - Puma Video adds a 10 per cent insurance charge. Its excess is R15,000 on claims up to R150,000. First-time customers may pay a deposit of up to 10 per cent of the equipment value.
-- ShutterHub includes cover in its fee. The excess is 20 per cent of replacement value, with a minimum of R10,000 an item.
+- ShutterHub includes cover in its fee. The excess is 20 per cent of replacement value, with a minimum of R10,000 an item. Items worth less than R15,000 are not covered at all.
 Your terms should state:
 - What a hire day is, with collection and return times, and the late rate.
 - The replacement value of every item.
@@ -162,14 +162,14 @@ Review every month:
 - Repairs, late returns and losses.
 Sell gear while others still want it. If an item has not been booked in 90 days, change the package, cut the price once, then sell.
 Growth steps, in order: packages, a second copy of your most booked item, delivery, a trained technician, then a larger store.
-Cross-border jobs: an ATA carnet is a customs document for taking goods out and back without paying duty in the other country. The South African Chamber of Commerce and Industry issues it. Its 2020 booklet asks for a deposit of half the value of the goods, or a quarter for Botswana, Lesotho, Namibia and Eswatini. List every serial number, since items cannot be added later. Ask for current costs.
+Cross-border jobs: an ATA carnet is a customs document for taking goods out and back without paying duty in the other country. The South African Chamber of Commerce and Industry issues it. Its 2020 booklet asks for a deposit of half the value of the goods, or a quarter for Botswana, Lesotho, Namibia and Eswatini. For some countries it is the full value. List every serial number, since items cannot be added later. Ask for current costs.
 Rent-to-own, where the customer owns the item at the end, may be a credit agreement in law. Take advice before you offer it.
 Done when: you buy because the figures say so, not because a new model was launched.
 
 ## Funding, training and support
 Checked on 25 December 2026. Confirm on the official site first.
 - SEDFA Asset Finance. Status: continuing. New and used movable assets with serial numbers, up to 60 months. Apply on SEDFA's online portal. The page does not state an amount.
-- NYDA Grant. Status: continuing. Ages 18 to 35, turnover not above R750,000, lifetime limit of R200,000 for most businesses. Can pay for equipment but not vehicles. Phone 0800 58 58 58.
+- NYDA Grant. Status: continuing. Ages 18 to 35, turnover not above R750,000, lifetime limit of R200,000 for most businesses. Can pay for equipment, but not vehicles or most second-hand equipment. Phone 0800 58 58 58.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, no form or criteria found. R150 million for fashion, music and screen. Phone 086 010 3703 and ask whether rental companies qualify.
 - Supplier or bank instalment finance. Status: always available, subject to credit checks. Compare the total repaid, not the instalment.
 - NFVF grants. Status: recurring, but they are for making and developing films, not for buying rental stock. Productions that receive them can become your customers.

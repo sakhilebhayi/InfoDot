@@ -33,7 +33,7 @@ Essential:
 - Scripts to read. Read ten in the form you want to write, with the film or episode playing beside you.
 Low-budget route: write by hand, type at a library, and swap notes with three other writers every second week. Film a two-page scene on a phone with actor friends. You will hear at once which lines fail.
 Outsource: a proofreader for the language you are weakest in, and a lawyer for any contract that takes your rights.
-Training: the NFVF's Sediba programme trains scriptwriters. In 2026 it ran in regions with separate calls. One in Bloemfontein ran from 8 to 14 June.
+Training: the NFVF's Sediba programme trains scriptwriters. In 2026 it ran in regions with separate calls. One in Bloemfontein took applications from 8 to 14 June for a week of training from 22 to 26 June.
 Language is an advantage. A writer who can write natural Sesotho, isiZulu, Xitsonga or Afrikaans dialogue is easier to place than one more writer in English.
 Done when: you have read ten scripts and written one 10-page short in the correct format.
 
@@ -79,7 +79,7 @@ From that card:
 - Television film of 90 minutes: R60,000 to R100,000.
 - Feature film: R16,000 to R40,000 at the smallest budgets above micro level, R60,000 to R80,000 for budgets below R1.2 million, and R200,000 to R300,000 for budgets of R1.2 million to R8 million.
 - Corporate video: R400 to R650 a finished minute.
-- Workshop day: R1,500 to R3,500.
+- Attending a workshop, per day: R1,500 to R3,500.
 Example only: a 6-minute safety video at R650 a minute is R3,900. If research, two drafts and a meeting take 14 hours, that is about R279 an hour. If your hour must earn R350, quote R4,900.
 Done when: you have a one-page price list with what each price includes and how many drafts.
 
@@ -105,14 +105,14 @@ What to ask for in an option:
 - Credit, in named words and position.
 - Rights you keep: book, stage, podcast and any not listed.
 - Reversion: rights return if filming has not begun by a date.
-What to ask for in a commission: how many drafts, how fast notes must come, and payment for each stage even if the project stops. The Guild's card suggests 30 per cent on signature, 20 on treatment, 30 on first draft and 20 on final draft.
+What to ask for in a commission: how many drafts, how fast notes must come, and payment for each stage even if the project stops. For films, the Guild's card suggests 30 per cent on signature, 20 on treatment, 30 on first draft and 20 on final draft.
 The Guild gives members guidance on contracts, but it has no lawyers and does not give legal advice.
 Done when: you have a one-page list of your must-haves beside every offer.
 
 ## Step 7: Reach producers, then broadcasters
 Broadcasters in South Africa mostly deal with production companies, so your first sale is to a producer who will carry the project.
 - MultiChoice, for M-Net and other channels: its December 2025 protocol speaks to independent producers. It takes invited and uninvited proposals through its portal. If there is no invitation within 90 days, treat it as a no. Where it pays the full cost, it normally takes all the copyright.
-- SABC: it publishes calls, and producers must be on the government's Central Supplier Database and the SABC vendor list. When we checked, uninvited proposals were closed. To hear about calls, send your email address and cell number to commissioning@sabc.co.za.
+- SABC: it publishes calls, and producers must be on the government's Central Supplier Database and the SABC vendor list. Its page says uninvited proposals are closed, but the page is old and still mentions Covid, so ask. To hear about calls, send your email address and cell number to commissioning@sabc.co.za.
 - We found no open 2026 drama brief from the SABC, kykNET or e.tv. Ask each one.
 How to approach a producer:
 1. Send a short email with a logline and a one-page synopsis. The Guild advises against sending the full script at first.
@@ -171,7 +171,7 @@ Done when: some income arrives from work you finished earlier, such as an option
 
 ## Funding, training and support
 Checked on 25 December 2026. Read the call itself before you prepare papers.
-- NFVF development grants. Status: recurring, first 2026/27 cycle closed 6 July 2026. For production companies that hold the rights, and for writers attached to a project. The 2026 policy caps are R260,000 for a fiction feature, tiers 1 and 2, and R120,000 for a short, all three tiers. Tier 3 is for newcomers and covers shorts. The budget must include a script editor. Apply on the NFVF portal, 011 483 0880.
+- NFVF development grants. Status: recurring, first 2026/27 cycle closed 6 July 2026. For production companies that hold the rights, and for writers attached to a project. The 2026 policy caps are R260,000 for a fiction feature, tiers 1 and 2, and R120,000 for a short, all three tiers. Tier 3 is for new entrants who have already produced or directed a short film, and covers shorts only. That first call opened development to tiers 1 and 2 only. The budget must include a script editor. Apply on the NFVF portal, 011 483 0880.
 - NFVF Sediba scriptwriting training. Status: recurring, dates by region. Watch the NFVF calls page.
 - Durban FilmMart. Status: open. Live action projects close 31 January 2027, animation 10 January 2027. Talents Durban, for people with at least two professional projects, closes 15 February 2027.
 - National Arts Council project funding. Status: 2026/27 closed 13 March 2026, recurs yearly. Literature is included. Ask whether a script fits before you apply.
