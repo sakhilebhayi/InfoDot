@@ -346,7 +346,7 @@ class QuestionLibrary
         static $slugs = null;
         if ($slugs === null) {
             $slugs = [];
-            foreach ((array) glob(database_path('processes/templates_*.php')) as $path) {
+            foreach ((array) glob(database_path('processes/{templates,industry}_*.php'), GLOB_BRACE) as $path) {
                 foreach (array_keys((array) require (string) $path) as $slug) {
                     $slugs[(string) $slug] = true;
                 }
