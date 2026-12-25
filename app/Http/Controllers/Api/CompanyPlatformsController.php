@@ -86,9 +86,10 @@ class CompanyPlatformsController extends Controller
     }
 
     /**
-     * The person's role in the company, or null when they are not in it (no such person, suspended, or not a member).
+     * The person's role in the company, or null when they are not in it (no such person, suspended, or not a member). `role` is the word
+     * older platforms understand; `infodot_role` tells a manager from a member, as sign-in and the role change event already do.
      *
-     * @return array{role: string}|null
+     * @return array{role: ?string, infodot_role: ?string}|null
      */
     private function membership(Team $team, string $personUuid): ?array
     {
@@ -98,7 +99,7 @@ class CompanyPlatformsController extends Controller
             return null;
         }
 
-        return ['role' => TeamRoles::payload($person->ownsTeam($team) ? 'owner' : ($person->teamRole($team)?->key))['role']];
+        return TeamRoles::payload($person->ownsTeam($team) ? 'owner' : ($person->teamRole($team)?->key));
     }
 
     private function refuse(string $platform, string $reason, int $status = 403): JsonResponse
