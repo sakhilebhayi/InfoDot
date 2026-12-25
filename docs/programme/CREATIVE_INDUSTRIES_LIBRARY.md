@@ -14,8 +14,10 @@ official InfoDot account. The industry of each process is set in `database/proce
 
 ### Wave 1: 25 businesses, 62 questions
 
-Status on 25 December 2026. "Written, fact-checked" means one person wrote it and a second, independent check opened the sources, redid the sums and corrected
+Status on 25 December 2026. "Written, fact-checked" means it was drafted, and then a separate check opened the sources, redid the sums and corrected
 what was wrong. "In the review queue" becomes "Published" when the official account publishes the templates and the guides and questions go live.
+
+Some questions serve more than one process, so the column adds up to more than 62.
 
 | Industry | Business process | Steps | Questions | Status |
 |---|---|---|---|---|
@@ -47,7 +49,7 @@ what was wrong. "In the review queue" becomes "Published" when the official acco
 
 ### Awaiting verification
 
-Each of these is worded as not confirmed in the entry itself. Recheck them at the date given.
+Each entry gives the date of the fact or says it is not confirmed. Recheck them at the date given.
 
 | What | When |
 |---|---|
