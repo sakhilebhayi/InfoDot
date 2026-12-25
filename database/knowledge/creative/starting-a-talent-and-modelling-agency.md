@@ -181,7 +181,7 @@ Done when: talent has been paid on time for six months, and no client is more th
 Checked on 25 December 2026. An agency is a service business, so most arts grants will not pay for its running costs.
 - NYDA Grant Programme. Status: continuing. Ages 18 to 35, yearly turnover not above R750,000. Can suit a laptop, camera and website, but it excludes most second-hand equipment. Phone 0800 58 58 58.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, no application form or criteria found. It names fashion, music and screen. Ask whether an agency qualifies: 086 010 3703.
-- National Arts Council project funding. Status: closed 13 March 2026, recurs yearly. For arts projects such as a theatre production by your actors, not for the agency.
+- National Arts Council project funding. Status: closed 13 March 2026, has run yearly. For arts projects such as a theatre production by your actors, not for the agency. The Minister dissolved its council in May 2026, a court order put it back on 31 July 2026 while the case continues, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - PMA and SAGA. Status: active bodies. Contact them about conduct, contracts and membership. SAGA also has a confidential report line.
 Private money: a small loan can cover the gap before clients pay. Borrow only against signed orders.
 
@@ -218,4 +218,6 @@ South African Guild of Actors: https://saguildofactors.co.za/
 The Witness, warning about a modelling job, 16 September 2026: https://witness.co.za/news/2026/09/16/warning-after-teens-modelling-job-turns-into-alleged-escort-work/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 BizPortal, company registration by CIPC: https://www.bizportal.gov.za/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

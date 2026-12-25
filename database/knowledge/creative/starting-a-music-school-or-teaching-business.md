@@ -161,7 +161,7 @@ Done when: the school makes money at the number of pupils you have today, not th
 Checked on 25 December 2026. Confirm on the official site before you apply.
 - South African Society of Music Teachers. Offers professional, independent, student, supporting and institutional membership, a yearly conference, competitions and bursaries. Professional members need a teaching qualification or at least three years' teaching experience with proof. Status: membership page live. Its page does not state the fee, so ask.
 - Community Music Projects discount, UNISA. A 20% discount on exam fees from 2026 for projects that meet its conditions and sign an agreement. Phone 012 429 2800. Status: described in the 2026 circular.
-- National Arts Council annual project funding. Up to R350,000 for arts projects, including music. The 2026/27 call closed on 13 March 2026. Status: closed, returns yearly.
+- National Arts Council annual project funding. Up to R350,000 for arts projects, including music. The 2026/27 call closed on 13 March 2026. Status: closed, has run yearly. The Minister dissolved its council in May 2026, a court order put it back on 31 July 2026 while the case continues, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - NYDA Grant. For owners of 18 to 35 with turnover not above R750,000. It excludes most second-hand equipment, so price new instruments. Status: continuing.
 - Creative Biz Fund from SEDFA. R150 million announced for fashion, music and screen. We found no form or rules, and cannot say if teaching counts. Phone 086 010 3703. Status: announced, not confirmed open.
 
@@ -206,4 +206,6 @@ Schools Act, section 20 (governing bodies), Acts Online: https://www.acts.co.za/
 National Arts Council, annual project funding: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

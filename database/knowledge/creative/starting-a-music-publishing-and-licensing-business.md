@@ -172,7 +172,7 @@ Checked on 25 December 2026. Confirm on the official site before you apply.
 - CAPASSO social investment grants. Up to R200,000 for members' creative projects, usually two calls a year. The 2027 call closed on 22 December 2026. Members only, and you must have earned at least R350 in CAPASSO royalties and never had this grant before. Status: closed, recurring.
 - Creative Biz Fund, SEDFA. R150 million announced for fashion, music and sound recording, and screen. We found no application form or rules. Phone 086 010 3703. Status: announced, not confirmed open.
 - NYDA Grant. For owners of 18 to 35 with turnover not above R750,000. Status: continuing.
-- National Arts Council annual project funding. Up to R350,000. The 2026/27 call closed on 13 March 2026. It suits a writing camp or project more than office costs. Status: closed, returns yearly.
+- National Arts Council annual project funding. Up to R350,000. The 2026/27 call closed on 13 March 2026. It suits a writing camp or project more than office costs. Status: closed, has run yearly. The Minister dissolved its council in May 2026, a court order put it back on 31 July 2026 while the case continues, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 An advance from a larger publisher is another source of money, but it is paid back from your songs.
 
 ## Your completion checklist
@@ -213,4 +213,6 @@ CAPASSO, 2027 grant call: https://www.capasso.co.za/capasso-opens-2027-csi-fundi
 National Arts Council, annual project funding: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

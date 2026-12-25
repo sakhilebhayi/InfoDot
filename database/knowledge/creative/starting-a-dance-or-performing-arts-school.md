@@ -165,7 +165,7 @@ Done when: the school runs well for two weeks without you.
 
 ## Funding, training and support
 Checked on 25 December 2026. Confirm on the official page before you prepare anything.
-- National Arts Council project funding. Status: 2026/27 call closed 13 March 2026, recurs yearly. Dance and theatre are included, up to R350,000 for a project. A production or community programme fits better than ordinary running costs.
+- National Arts Council project funding. Status: 2026/27 call closed 13 March 2026, has run yearly. Dance and theatre are included, up to R350,000 for a project. A production or community programme fits better than ordinary running costs. The Minister dissolved its council in May 2026, a court order put it back on 31 July 2026 while the case continues, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - Presidential Employment Stimulus Programme 7 through the Council. Status: closed 29 May 2026. Watch for another.
 - Mzansi Golden Economy. Status: 2026/27 call closed 1 February 2026, recurs. For events, touring and similar projects.
 - NYDA Grant Programme. Status: continuing. Ages 18 to 35, turnover not above R750,000. Could suit sound equipment or a mat. It excludes most second-hand goods.
@@ -207,4 +207,6 @@ Children's Act, section 123, Acts Online: https://www.acts.co.za/childrens-act-2
 National Qualifications Framework Act, section 32B (offences), Acts Online: https://www.acts.co.za/national-qualifications-framework-act-2008/32b__offences_and_penalties.php
 VAT Act, section 12 (exempt supplies), Acts Online: https://www.acts.co.za/value-added-tax-act-1991/12__exempt_supplies
 National Arts Council, 2026/27 project funding call: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

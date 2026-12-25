@@ -163,7 +163,7 @@ Done when: everyone is paid, every prize delivered and next year's date is set o
 Checked on 25 December 2026. Confirm on the official page.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, R150 million to start, fashion is named. No criteria or form found. Phone 086 010 3703.
 - Mzansi Golden Economy. Status: 2026/27 call closed 1 February 2026, recurs. It has supported cultural events. Check whether yours fits.
-- National Arts Council project funding. Status: closed 13 March 2026, recurs yearly. A craft or performance project may fit. A pageant probably will not.
+- National Arts Council project funding. Status: closed 13 March 2026, has run yearly. A craft or performance project may fit. A pageant probably will not. The Minister dissolved its council in May 2026, a court order put it back on 31 July 2026 while the case continues, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - NYDA Grant Programme. Status: continuing. Ages 18 to 35, turnover not above R750,000. For equipment and business costs.
 - Municipal events support. Status: differs by city. Ask the events and tourism offices early, before their budget year starts on 1 July.
 Learning: help backstage at a recognised show for one season. It teaches more than most courses.
@@ -205,4 +205,6 @@ City of Cape Town, event application periods: https://www.capetown.gov.za/Media-
 Johannesburg public open spaces by-law, 2026: https://openbylaws.org.za/akn/za-jhb/act/by-law/2026/public-open-spaces/eng@2026-01-07
 SAMPRA, 2027 tariff 23, ticketed events: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-23-FESTIVALS-RELATED-EVENTS-WITH-TICKET-SALES-OR-ADMISSION-FEES.pdf
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.
