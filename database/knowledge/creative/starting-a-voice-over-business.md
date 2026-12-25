@@ -157,7 +157,7 @@ Checked on 25 December 2026. Confirm each on its own site.
 - VoiceMe. Status: running. A South African directory of voice artists with a podcast on voice-over work. Listing costs are on its site: voiceme.co.za.
 - NYDA Grant Programme. Status: continuing. For owners aged 18 to 35 with turnover of R750,000 or less. Ask what it can pay for in your case. Apply through the NYDA: nyda.gov.za.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, application rules not confirmed. For fashion, music and sound recording, and screen. Ask whether voice work qualifies: 086 010 3703.
-- National Arts Council annual project funding. Status: the 2026/27 call closed on 13 March 2026 and recurs yearly. A storytelling project in an African language may fit. Ordinary commercial work will not: nac.org.za.
+- National Arts Council annual project funding. Status: the 2026/27 call closed on 13 March 2026. The call has run yearly. A storytelling project in an African language may fit. Ordinary commercial work will not: nac.org.za. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 Done when: you have written down which one fits, its closing date and the documents it asks for.
 
 ## Your completion checklist
@@ -193,4 +193,6 @@ SARS, Social media influencers and content creators (income and provisional tax)
 BizPortal, company registration by CIPC: https://www.bizportal.gov.za/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

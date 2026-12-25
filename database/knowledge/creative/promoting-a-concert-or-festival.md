@@ -5,7 +5,7 @@ topics: Entertainment and creative industries | Starting a business | Revenue ge
 tags: concert promoter, music festival, live music, ticket sales, artist booking, event liquor licence, SAMRO, SAMPRA, sponsorship, cancellation insurance, refunds, crowd safety, entertainment
 duration: 6
 duration_type: months
-evidence: Based on the Safety at Sports and Recreational Events Act, the Consumer Protection Act and the Electronic Communications and Transactions Act on Acts Online, SAMPRA's 2026 festival tariff, SAMRO's promoter page, the Western Cape Liquor Authority, the City of Cape Town's 2026 permit notice, Howler's published settlement terms, press reports on a cancelled 2025 festival and an event insurer's 2026 article, read on 25 December 2026. SAMRO publishes no concert rate that we could find. The budget is an invented example. The 2017 safety regulations we read set no liability amount, and Gauteng's liquor permit figures come from an undated brochure.
+evidence: Based on the Safety at Sports and Recreational Events Act, the Consumer Protection Act and the Electronic Communications and Transactions Act on Acts Online, SAMPRA's 2027 festival tariff, SAMRO's promoter page, the Western Cape Liquor Authority, the City of Cape Town's 2026 permit notice, Howler's published settlement terms, press reports on a cancelled 2025 festival and an event insurer's 2026 article, read on 25 December 2026. SAMRO publishes no concert rate that we could find. The budget is an invented example. The 2017 safety regulations we read set no liability amount, and Gauteng's liquor permit figures come from an undated brochure.
 ---
 A promoter pays for a show before anyone buys a ticket, and earns only if enough people come. You choose the artists, hire the venue, get the permissions, sell the tickets and carry the loss if it fails. It is one of the riskiest businesses in entertainment. It can also be started small, with 150 people in a hall, and that is how this guide tells you to begin.
 
@@ -91,7 +91,7 @@ Done when: you hold written approval, or a written date for it, before tickets g
 ## Step 6: License the music
 Live songs and recorded music between acts are different rights.
 - SAMRO licenses the performance of songs, including live. It says the promoter's fee depends on the size of the event. We found no published rate, so ask for a quote: licensing@samro.org.za.
-- SAMPRA licenses recordings. Its 2026 tariff 23 covers background recordings at ticketed festivals: 1.5% of gross ticket sales, with a minimum of R992.15 a day, plus VAT. DJ sets and dancing fall under other tariffs, so describe the event accurately. Ask for the 2027 tariff for shows after 31 December 2026.
+- SAMPRA licenses recordings. Its 2027 tariff 23 covers background recordings at ticketed festivals: 1.5% of gross ticket sales, with a minimum of R1,030.85 a day, plus VAT. DJ sets and dancing fall under other tariffs, so describe the event accurately. The tariff runs to 31 December 2027.
 Keep a set list from every act. An artist who sings only their own songs may still have given SAMRO the performing right, so do not assume you are exempt.
 Filming the show needs the artists' written consent and separate music permission.
 Done when: both quotes are in the budget.
@@ -140,7 +140,7 @@ Done when: the site is cleared, everyone is paid and the accounts are closed wit
 ## Funding, training and support
 Checked on 25 December 2026. Confirm on each site.
 - Mzansi Golden Economy, Department of Sport, Arts and Culture. Project and touring grants, for South African applicants. Status: 2026/27 closed, results announced, recurs yearly. Festivals that used to get yearly money now apply in the open call.
-- National Arts Council project funding. Up to R350,000. Status: 2026/27 closed on 13 March 2026, recurs yearly.
+- National Arts Council project funding. Up to R350,000. Status: 2026/27 closed on 13 March 2026, has run yearly. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - Business and Arts South Africa. Grants for arts projects that have a business sponsor. Status: dates not confirmed. basa.co.za.
 - Creative Biz Fund. Names music and sound recording. Status: launched 26 September 2026, rules not published. Ask whether live events qualify: 086 010 3703.
 - NYDA Grant. Owners aged 18 to 35, turnover not above R750,000. Status: continuing.
@@ -178,9 +178,11 @@ City of Cape Town, late event applications, 6 February 2026: https://www.capetow
 Western Cape Liquor Authority, questions and answers: https://www.wcla.gov.za/faqs/
 Gauteng Liquor Licensing Office, information brochure (undated): https://cmbinary.gauteng.gov.za/Media?Item=73&Location=%2Fecodev&Type=Documents&path=ecodev%2FDocuments%2FBooklets+and+Brochures%2FGauteng+Liquor+Board+Information+Brochure.pdf
 SAMRO, licensing for DJs and event promoters: https://www.samro.org.za/news/samro-emphasises-the-importance-of-music-licensing-for-djs-and-event-promoters
-SAMPRA, 2026 tariff 23, festivals with ticket sales: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-23-FESTIVALS-RELATED-EVENTS-WITH-TICKET-SALES-OR-ADMISSION-FEES.pdf
+SAMPRA, 2027 tariff 23, festivals with ticket sales: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-23-FESTIVALS-RELATED-EVENTS-WITH-TICKET-SALES-OR-ADMISSION-FEES.pdf
 Howler, getting paid: https://help.howler.co.za/l/en/article/pv8ejwlnvz-getting-paid-payouts-invoices
 TKKT, comparison of South African ticketing platforms: https://tkkt.co.za/best-ticket-platforms-south-africa
 Sowetan, unpaid festival refunds, 29 April 2026: https://www.sowetan.co.za/news/2026-04-29-hey-neighbour-festival-organisers-in-trouble-over-unpaid-refunds/
 The Big Event, event cancellation insurance, 7 September 2026: https://www.thebigevent.co.za/2026/09/07/event-cancellation-insurance-south-africa/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

@@ -164,7 +164,7 @@ Done when: the first show is fully paid and at least two performances have been 
 
 ## Funding, training and support
 Checked on 25 December 2026. Confirm each on its own site and never pay someone to promise you a grant.
-- National Arts Council annual project funding. Offers up to R350,000 for projects, including theatre. Status: 2026/27 closed on 13 March 2026, recurs yearly. Apply on its online portal: nac.org.za.
+- National Arts Council annual project funding. Offers up to R350,000 for projects, including theatre. Status: 2026/27 closed on 13 March 2026, has run yearly. Apply on its online portal: nac.org.za. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - Mzansi Golden Economy, Department of Sport, Arts and Culture. For events, touring and public art by organisations. Status: the 2026/27 call was listed as closing on 1 February 2026, and calls have come back each year. Confirm the next date. See gov.za.
 - Business and Arts South Africa supporting grants. For arts projects that already have a business sponsor. Status: dates not confirmed. Ask info@basa.co.za.
 - NYDA Grant Programme. For owners aged 18 to 35 with turnover of R750,000 or less. Status: continuing: nyda.gov.za.
@@ -205,4 +205,6 @@ Market Theatre, Steve Biko and Black Consciousness Movement call: https://market
 SAGA collective action site, theatre section: https://collective-action.org.za/docs-category/theatre/
 National Arts Council, 2026/27 annual project funding call: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 Business and Arts South Africa, grants: https://basa.co.za/grants/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

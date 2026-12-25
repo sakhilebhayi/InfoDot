@@ -184,7 +184,7 @@ Done when: the first royalty statement is out, and the second title was chosen f
 Checked on 25 December 2026. Always confirm on the official site before you prepare an application.
 
 - Publishing Hub, from the Department of Sport, Arts and Culture with the authors' association ANFASA. In 2026 it offered R25,000 for a chosen author and R80,000 a manuscript for a publisher, with a focus on South African languages. Status: closed in June 2026. It has run four times, so watch the ANFASA site.
-- National Arts Council annual project funding. Up to R350,000, and literature is one of the art forms. Status: the 2026/27 call closed on 13 March 2026. It returns most years.
+- National Arts Council annual project funding. Up to R350,000, and literature is one of the art forms. Status: the 2026/27 call closed on 13 March 2026. It returns most years. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - NYDA Grant Programme. For businesses owned by people aged 18 to 35 with turnover up to R750,000, up to R200,000 in total. Status: open.
 - Creative Biz Fund. Announced for fashion, music and screen businesses. Books are not on the published list. Status: ask SEDFA on 086 010 3703.
 - Kingsmead Book Fair, Johannesburg, on 29 May 2027, and Open Book Festival, Cape Town, held yearly in September. Ask about stands and author events. We could not confirm the next South African Book Fair.
@@ -237,4 +237,6 @@ Sunday World, the October 2026 textbook call: https://sundayworld.co.za/news/dbe
 DALRO, questions about mandates: https://dalro.co.za/faqs/
 Bizcommunity, Publishing Hub fourth call: https://www.bizcommunity.com/article/applications-open-dsac-anfasa-funding-to-diversify-south-africas-book-market-067145a
 National Arts Council, annual project funding: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

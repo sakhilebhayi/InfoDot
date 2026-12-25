@@ -5,7 +5,7 @@ topics: Entertainment and creative industries | Starting a business | Revenue ge
 tags: dj, mobile dj, wedding dj, corporate dj, club dj, sound hire, pa system, samro, sampra, capasso, music licence, noise permit, booking agreement, creative industries, entertainment
 duration: 3
 duration_type: months
-evidence: Based on SAMPRA's mobile DJ tariff for 2026 and its compliance questions page, SAMRO's music user page, CAPASSO's licensing pages, the Copyright Act and Consumer Protection Act on Acts Online, the City of Cape Town's noise exemption page, and prices published by sound hire companies and two booking guides, read on 25 December 2026. We could not confirm SAMRO's current DJ fee or any CAPASSO fee for DJs, so the entry tells you to ask both for a written quote.
+evidence: Based on SAMPRA's mobile DJ tariff for 2027 and its compliance questions page, SAMRO's music user page, CAPASSO's licensing pages, the Copyright Act and Consumer Protection Act on Acts Online, the City of Cape Town's noise exemption page, and prices published by sound hire companies and two booking guides, read on 25 December 2026. We could not confirm SAMRO's current DJ fee or any CAPASSO fee for DJs, so the entry tells you to ask both for a written quote.
 ---
 A DJ business sells a full dance floor, a function that runs on time, and sound that works. The music is only part of it. A couple pays for the evening to feel right and for nothing to go wrong. A company pays for clear microphones and a DJ who can read a formal room. A club pays for people through the door. These are different jobs with different prices, so choose where you will start.
 
@@ -80,7 +80,7 @@ Done when: the bank account is separate, your first income is recorded and you h
 ## Step 5: Sort out the music licences
 One track holds two works, the song and the recording of it, and three organisations collect for their use.
 - SAMRO: for the song's writers and publishers when it is performed in public. SAMRO lists mobile DJs among those who need its licence. Apply on its music user portal.
-- SAMPRA: for the performers and record companies when the recording is played in public. Its 2026 mobile DJ tariff is R3,100.49 plus VAT for each DJ unit a year. It ends on 31 December 2026, so ask for the 2027 fee. Email licensing@sampra.org.za.
+- SAMPRA: for the performers and record companies when the recording is played in public. Its 2027 mobile DJ tariff is R3,221.41 plus VAT for each DJ unit a year. It runs from 1 January to 31 December 2027. Email licensing@sampra.org.za.
 - CAPASSO: for copying songs. SAMRO's site names DJs among those CAPASSO collects from. We found no published DJ fee, so ask licensing@capasso.co.za whether copying your library to a laptop or drive needs a licence and what it costs.
 Who pays? Both sides. SAMPRA's tariff says the venue or event where a mobile DJ performs must hold its own licence, and SAMPRA's questions page says a DJ's licence does not cover the premises. So you pay for your licence and the venue or organiser pays for theirs. For a function in a hall or a garden, ask who is applying. SAMPRA's events tariff asks organisers for the DJ's name and licence number, so have yours ready.
 Buy or lawfully download your music. A personal streaming account does not cover public use, and most need an internet connection you cannot count on.
@@ -183,8 +183,8 @@ Buying large speakers before the first booking. Relying on streaming at a farm v
 Get a lawyer before you sign an exclusive residency, an agency agreement or a record deal. Get an accountant when company work brings PAYE or VAT questions. This entry is general information, not legal or tax advice.
 
 ## Sources and further reading
-SAMPRA, Tariff 13-01 Mobile DJs, annual fee, 2026: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-13-01-MOBILE-DJS-ANNUAL-FEE.pdf
-SAMPRA, Tariff 19 Events and functions, 2026: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-19-EVENTS-FUNCTIONS-CONFERENCE-FACILITIES.pdf
+SAMPRA, Tariff 13-01 Mobile DJs, annual fee, 2027: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-13-01-MOBILE-DJS-ANNUAL-FEE.pdf
+SAMPRA, Tariff 19 Events and functions, 2027: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-19-EVENTS-FUNCTIONS-CONFERENCE-FACILITIES.pdf
 SAMPRA, Compliance questions (a DJ licence does not cover the premises): https://compliance.sampra.org.za/FAQS
 SAMRO, Music users (mobile DJs and how to apply): https://www.samro.org.za/user
 SAMRO, Creators (what CAPASSO collects and from whom): https://www.samro.org.za/creator

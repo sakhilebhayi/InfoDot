@@ -163,7 +163,7 @@ Done when: the studio earns on a day when you are not there.
 Checked on 25 December 2026. Confirm on the official site before you apply.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, rules not confirmed. Music and sound recording is one of its sectors. No form or criteria found, so ask on 086 010 3703 whether equipment is covered.
 - NYDA Grant, nyda.gov.za. Status: continuing. Ages 18 to 35, turnover not above R750,000, lifetime limit R200,000. A small studio with three equipment quotes and a booking list is easy to explain. It does not pay for vehicles.
-- National Arts Council project funding, nac.org.za. Status: closed 13 March 2026, recurs yearly. Up to R350,000 for music projects. It pays for a project, such as recording elders' songs, more readily than for a shop.
+- National Arts Council project funding, nac.org.za. Status: closed 13 March 2026, has run yearly. Up to R350,000 for music projects. It pays for a project, such as recording elders' songs, more readily than for a shop. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - SAMRO music business bursaries. Status: 2026 places awarded, next call not confirmed. For Full and Associate members. Ask csi@samro.org.za.
 - CAPASSO social investment grants. Status: closed 22 December 2026, two calls a year. Members only, up to R200,000 a project, and workshops are welcome.
 Other money: hire equipment by the day, buy used from a seller who lets you test it, or pre-sell ten session blocks to a church group with fixed dates.
@@ -202,4 +202,6 @@ African Super Studios, room rates (price example): https://superstudios.co.za/st
 Sound Of Ministry, recording bundle price (price example): https://soundofministry.co.za/product/focusrite-scarlett-2i2-studio-4th-gen/
 PRBLMTiC Productions, guide to production costs: https://problematic.co.za/the-complete-guide-to-music-production-costs-in-south-africa/
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

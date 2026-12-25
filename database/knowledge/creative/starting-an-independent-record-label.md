@@ -155,7 +155,7 @@ Checked on 25 December 2026. Confirm on the official site before you apply.
 - SAMPRA Development Fund, music production and touring. Status: closed 16 March 2026, has recurred. For members who have earned at least R3,000 from SAMPRA. Needs ID, company papers, a budget and quotes.
 - CAPASSO social investment grants. Status: closed 22 December 2026, two calls a year. Up to R200,000 a project. For members who write or publish songs, not for a label that only owns masters.
 - NYDA Grant, nyda.gov.za. Status: continuing. Owners aged 18 to 35 with turnover not above R750,000.
-- National Arts Council project funding, nac.org.za. Status: closed 13 March 2026, recurs yearly. Up to R350,000. Music is covered.
+- National Arts Council project funding, nac.org.za. Status: closed 13 March 2026, has run yearly. Up to R350,000. Music is covered. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - AIRCO workshops. Status: provincial visits took place in 2026, next dates not confirmed. Ask at airco.org.za.
 An investor will want the catalogue list, proof that you own it, past statements, the next budget and what they get back.
 Done when: one suitable fund is on your calendar with its papers ready.
@@ -193,4 +193,6 @@ Downtown Music Publishing Africa, South African market figures, April 2026: http
 SARS, guide to withholding tax on royalties: https://www.sars.gov.za/guide-to-withholding-tax-on-royalties-return/
 Music In Africa, SAMPRA Development Fund 2026 call: https://musicinafrica.net/magazine/open-call-sampra-development-fund-2026/
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

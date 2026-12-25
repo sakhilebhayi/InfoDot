@@ -21,7 +21,7 @@ Step one: all the costs
 Venue, artists, their travel and hotel, the technical supplier, power, security, medical cover, toilets, cleaning, permits, liquor licence, SAMRO and SAMPRA, insurance, marketing, crew, and a reserve of about 10%. For a foreign artist, ask whether the fee is before or after the 15% tax you must withhold.
 
 Step two: what you keep from one ticket
-Take off the ticketing company's share and any card cost you carry. If you are registered for VAT, take off 15/115 of the ticket price as well, because that part belongs to SARS. SAMPRA's 2026 tariff for background recordings at ticketed festivals is 1.5% of gross ticket sales plus VAT, with a daily minimum, so put that in as well if it applies.
+Take off the ticketing company's share and any card cost you carry. If you are registered for VAT, take off 15/115 of the ticket price as well, because that part belongs to SARS. SAMPRA's 2027 tariff for background recordings at ticketed festivals is 1.5% of gross ticket sales plus VAT, with a minimum of R1,030.85 a day, so put that in as well if it applies.
 
 Example with invented numbers
 A hall holds 600 people. Costs are R96,000. A phone shop pays R15,000, already in the bank. You need R81,000 from tickets.
@@ -66,7 +66,7 @@ This is general information, not legal, tax or accounting advice. For your own s
 
 ## Sources
 TKKT, comparison of South African ticketing platforms: https://tkkt.co.za/best-ticket-platforms-south-africa
-SAMPRA, 2026 tariff 23, festivals with ticket sales: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-23-FESTIVALS-RELATED-EVENTS-WITH-TICKET-SALES-OR-ADMISSION-FEES.pdf
+SAMPRA, 2027 tariff 23, festivals with ticket sales: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-23-FESTIVALS-RELATED-EVENTS-WITH-TICKET-SALES-OR-ADMISSION-FEES.pdf
 SARS, guide to foreign entertainers and sportspersons: https://www.sars.gov.za/guide-to-foreign-entertainers-and-sportspersons/
 Safety at Sports and Recreational Events Act 2 of 2010, section 19 (tickets and capacity), Acts Online: https://www.acts.co.za/safety-at-sports-and-recreational-events-act-2010/19_event_ticketing.php
 Last reviewed: 2026-12-25

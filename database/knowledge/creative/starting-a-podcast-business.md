@@ -163,7 +163,7 @@ Done when: no single sponsor or client brings in more than about half of your in
 Checked on 25 December 2026. Always confirm on the official site before you prepare an application.
 - Creative Biz Fund, SEDFA and the Department of Small Business Development. Status: launched 26 September 2026, application rules not confirmed. R150 million to start, for fashion, music and screen, which includes digital media. Combines funding with business support. We found no published application form or criteria, so ask SEDFA whether podcasts qualify: 086 010 3703, sedfa.org.za.
 - NYDA Grant Programme. Status: continuing programme. For young owners aged 18 to 35, with training and mentorship. It excludes businesses with turnover above R750,000 and does not pay for vehicles. Apply through the NYDA: 0800 58 58 58, nyda.gov.za.
-- National Arts Council project funding. Status: 2026/27 call closed on 13 March 2026, the call recurs yearly. For arts disciplines such as literature, music and theatre. A storytelling or indigenous-language audio project may fit, an ordinary interview show probably will not.
+- National Arts Council project funding. Status: 2026/27 call closed on 13 March 2026. The call has run yearly. For arts disciplines such as literature, music and theatre. A storytelling or indigenous-language audio project may fit, an ordinary interview show probably will not. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - CAPASSO social investment grants. Status: the 2027 call closed on 22 December 2026, so watch for the next one. Up to R200,000 a project, only for CAPASSO members who meet its rules.
 - MICT SETA. Status: recurring windows. Learnerships and skills programmes for media and ICT.
 Private money: most podcasts start with savings, a first client or a sponsor. An investor will ask for listener figures, income to date, costs, ownership of the show and what the money will buy, so prepare those five pages first.
@@ -206,4 +206,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 National Arts Council, 2026/27 annual project funding call: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 CAPASSO, 2027 social investment call: https://www.capasso.co.za/capasso-opens-2027-csi-funding-call-backing-members-creative-projects-of-up-to-r200000/
 BizPortal, company registration by CIPC: https://www.bizportal.gov.za/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

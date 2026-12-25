@@ -28,7 +28,7 @@ Seven sources of income
 
 How to set a price
 We found no reliable published rate for small online stations, so build your own. Start with your monthly costs, divide by the number of sponsors you can serve, and test that against what one new customer is worth to the client.
-Example only: your costs are R4,500 a month and you can look after five sponsors well. You need R900 from each to break even, so you ask R1,500. For a driving school that earns R1,500 or more from a new pupil, one pupil pays for the month. SAMPRA's 2026 online radio tariff takes 5.5% of net advertising and sponsorship revenue, so include it.
+Example only: your costs are R4,500 a month and you can look after five sponsors well. You need R900 from each to break even, so you ask R1,500. For a driving school that earns R1,500 or more from a new pupil, one pupil pays for the month. SAMPRA's 2027 online radio tariff takes 5.5% of net advertising and sponsorship revenue, so include it.
 
 Proof that a small client understands
 - A WhatsApp word or discount code used only on your station.
@@ -63,7 +63,7 @@ Today, look at last week's figures, pick your best hour and write the name of on
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-SAMPRA, Tariff 35-01 Online radio stations, 2026 (share of revenue): https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
+SAMPRA, Tariff 35-01 Online radio stations, 2027 (share of revenue): https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
 Advertising Regulatory Board: https://www.arb.org.za/
 SARS, Social media influencers and content creators (income from content must be declared): https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/social-media-influencers-and-content-creators/
 Last reviewed: 2026-12-25

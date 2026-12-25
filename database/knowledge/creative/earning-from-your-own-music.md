@@ -151,7 +151,7 @@ Checked on 25 December 2026. Confirm on the official site before you apply.
 - SAMRO Music Creation Support Fund. Status: closed 30 September 2026, has run yearly. Up to R25,000 for 120 Full and Associate members to create new works. Ask csi@samro.org.za.
 - SAMPRA Development Fund. Status: closed 16 March 2026, has recurred. Production and travel support for members who have earned at least R3,000 from SAMPRA. Needs a motivation, ID, budget and quotes.
 - CAPASSO social investment grants. Status: closed 17:00 on 22 December 2026, two calls a year. Up to R200,000 a project for members who have earned at least R350 in royalties.
-- National Arts Council project funding, nac.org.za. Status: closed 13 March 2026, recurs yearly. Individuals may apply. Up to R350,000.
+- National Arts Council project funding, nac.org.za. Status: closed 13 March 2026, has run yearly. Individuals may apply. Up to R350,000. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - Creative Biz Fund, SEDFA, 086 010 3703. Status: launched 26 September 2026, rules not confirmed. Music is included.
 - NYDA Grant, nyda.gov.za. Status: continuing. Ages 18 to 35, turnover not above R750,000.
 - Concerts SA touring support. Status: no open call found. Its earlier subsidy was up to R45,000 a tour.
@@ -192,4 +192,6 @@ Spotify, track monetisation eligibility: https://support.spotify.com/za-en/artis
 Music In Africa, guide to record and publishing deals in South Africa: https://musicinafrica.net/magazine/guide-record-and-publishing-deals-south-africa/
 CAPASSO, 2027 social investment call: https://www.capasso.co.za/capasso-opens-2027-csi-funding-call-backing-members-creative-projects-of-up-to-r200000/
 Music In Africa, SAMPRA Development Fund 2026 call: https://musicinafrica.net/magazine/open-call-sampra-development-fund-2026/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

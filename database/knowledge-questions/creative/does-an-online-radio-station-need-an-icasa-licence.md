@@ -56,5 +56,5 @@ Electronic Communications Act 36 of 2005, section 1 (definitions), Acts Online: 
 ICASA, position paper on IPTV and video on demand, Government Gazette 33436, 3 August 2010: https://www.gov.za/sites/default/files/gcis_document/201409/33436770.pdf
 Department of Communications and Digital Technologies, Draft White Paper on Audio and Audiovisual Media Services and Online Safety, Government Gazette 52972, 11 July 2025: https://www.gov.za/sites/default/files/gcis_document/202507/52972gen3369.pdf
 Broadcasting Complaints Commission of South Africa, Freeman v 5FM, case 35/2012: https://bccsa.co.za/wp-content/uploads/2015/12/case-no-35-2012.pdf
-SAMPRA, Tariff 35-01 Online radio stations, 2026: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
+SAMPRA, Tariff 35-01 Online radio stations, 2027: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
 Last reviewed: 2026-12-25
