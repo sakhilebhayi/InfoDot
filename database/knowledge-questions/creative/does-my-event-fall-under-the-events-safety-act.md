@@ -36,7 +36,7 @@ When to submit
 A yearly schedule is due at least six months before the calendar year or season. If the event could not be foreseen then, submit it as soon as you start planning.
 
 Other duties
-An organiser who is a natural person must be at least 21. Security work may only be done by people registered with PSIRA. Tickets may not exceed the safe capacity. Public liability insurance is required. The 2017 regulations we read give no amount, so ask the police events office in writing.
+An organiser who is a natural person must be at least 21. Security work may only be done by people registered with PSIRA. Tickets may not exceed the safe capacity. Separate medical rules of 2017 apply to any event with more than 1,000 people present at one time, even where this Act does not. You must appoint a licensed event medical provider, who applies to the province's emergency medical services manager at least six weeks before. A smaller high-risk event still needs a risk assessment and suitable care. Public liability insurance is required. The 2017 regulations we read give no amount, so ask the police events office in writing.
 
 If the Act does not apply
 You may still need a municipal permit. In Cape Town the shortest periods published in February 2026 are 15 working days for 200 to 2,000 people, 20 for up to 5,000, 25 for up to 10,000 and 60 for more. Its by-law, changed in May 2026, also says no permit may be issued for more than 2,000 expected people without police approval and a police risk grading. Other municipalities have their own rules.
@@ -69,6 +69,8 @@ The same Act, section 11 (high-risk certificate): https://www.acts.co.za/safety-
 The same Act, section 25 (public liability insurance): https://www.acts.co.za/safety-at-sports-and-recreational-events-act-2010/25_public_liability_insurance.php
 The same Act, section 44 (offences): https://www.acts.co.za/safety-at-sports-and-recreational-events-act-2010/44_offences_and_penalties.php
 Safety at Sports and Recreational Events Regulations, 2017 (Government Notice R200 of 3 March 2017): https://www.gov.za/sites/default/files/gcis_document/201703/40661rg10696gon200.pdf
+Emergency Care at Mass Gathering Events Regulations 2017, scope, Acts Online: https://www.acts.co.za/national-health/n566_2__scope_of_application
+The same regulations, duties of the medical provider: https://www.acts.co.za/national-health/n566_4__responsibilities_of_ev
 City of Cape Town, Events By-law, 2009, as amended on 29 May 2026, section 5 (Open By-laws): https://openbylaws.org.za/akn/za-cpt/act/by-law/2009/events/eng@2026-05-29
 City of Cape Town, late event applications, 6 February 2026: https://www.capetown.gov.za/Media-and-news/Late%20event%20applications%20will%20not%20be%20processed
 Last reviewed: 2026-12-25

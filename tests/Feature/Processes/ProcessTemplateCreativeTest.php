@@ -71,6 +71,12 @@ class ProcessTemplateCreativeTest extends ProcessTemplateBatchTwoTest
         'starting-a-makeup-hair-and-special-effects-business',
         'starting-a-costume-and-wardrobe-hire-business',
         'starting-a-cultural-heritage-and-art-experience-business',
+        'making-documentaries-and-short-films',
+        'starting-a-media-planning-and-buying-business',
+        'starting-a-wedding-and-corporate-entertainment-business',
+        'organising-sports-entertainment-events',
+        'starting-a-game-testing-and-localisation-business',
+        'starting-a-literary-agency',
     ];
 
     public function test_every_creative_process_has_an_industry_and_no_journey_level(): void

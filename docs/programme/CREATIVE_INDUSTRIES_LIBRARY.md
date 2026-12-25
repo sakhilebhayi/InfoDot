@@ -62,17 +62,62 @@ Each entry gives the date of the fact or says it is not confirmed. Recheck them 
 | SAMRO and CAPASSO prices for DJs, online radio and known songs in podcasts | When a quote is received |
 | Creative Biz Fund criteria | When the fund publishes them |
 
-## Wave 2: discovered, not yet researched
+## Wave 2: 34 businesses, 90 questions
 
-| Industry | Businesses |
+Written and fact-checked on 25 December 2026. The last six came from comparing the brief with the library line by line. Some questions serve more than
+one process.
+
+| Industry | Business process | Steps | Questions | Status |
+|---|---|---|---|---|
+| Film, television and video | Starting a casting agency | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting a film location services business | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting an independent cinema or film screening business | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting a subtitling, dubbing and audiobook business | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Making documentaries and short films as a business | 10 | 3 | Written, fact-checked, in the review queue |
+| Music | Starting a music school or teaching business | 10 | 3 | Written, fact-checked, in the review queue |
+| Music | Starting a music publishing and licensing business | 10 | 2 | Written, fact-checked, in the review queue |
+| Music | Starting an entertainment merchandise business | 10 | 2 | Written, fact-checked, in the review queue |
+| Advertising, marketing and photography | Starting a social media management business | 9 | 3 | Written, fact-checked, in the review queue |
+| Advertising, marketing and photography | Starting a public relations agency | 9 | 3 | Written, fact-checked, in the review queue |
+| Advertising, marketing and photography | Starting a commercial photography business | 10 | 3 | Written, fact-checked, in the review queue |
+| Advertising, marketing and photography | Starting a brand activation business | 10 | 3 | Written, fact-checked, in the review queue |
+| Advertising, marketing and photography | Starting a media planning and buying business | 10 | 2 | Written, fact-checked, in the review queue |
+| Events and live shows | Producing an exhibition or trade show | 10 | 3 | Written, fact-checked, in the review queue |
+| Events and live shows | Starting an event ticketing business | 10 | 2 | Written, fact-checked, in the review queue |
+| Events and live shows | Starting a live music venue or nightclub | 10 | 2 | Written, fact-checked, in the review queue |
+| Events and live shows | Starting a wedding and corporate entertainment business | 10 | 2 | Written, fact-checked, in the review queue |
+| Events and live shows | Organising sports entertainment events | 10 | 3 | Written, fact-checked, in the review queue |
+| Talent and performing arts | Starting a stand-up comedy business | 10 | 2 | Written, fact-checked, in the review queue |
+| Talent and performing arts | Starting a talent and modelling agency | 10 | 3 | Written, fact-checked, in the review queue |
+| Talent and performing arts | Starting a dance or performing arts school | 10 | 2 | Written, fact-checked, in the review queue |
+| Content creators and digital media | Starting an influencer marketing and creator management agency | 9 | 3 | Written, fact-checked, in the review queue |
+| Content creators and digital media | Starting an online publication or magazine | 9 | 2 | Written, fact-checked, in the review queue |
+| Content creators and digital media | Starting an online course and workshop business | 9 | 2 | Written, fact-checked, in the review queue |
+| Content creators and digital media | Starting a live streaming production business | 9 | 2 | Written, fact-checked, in the review queue |
+| Games and interactive entertainment | Starting an esports events and player management business | 10 | 3 | Written, fact-checked, in the review queue |
+| Games and interactive entertainment | Starting a gaming lounge or VR arcade | 10 | 3 | Written, fact-checked, in the review queue |
+| Games and interactive entertainment | Starting a virtual and augmented reality studio | 9 | 3 | Written, fact-checked, in the review queue |
+| Games and interactive entertainment | Starting a game testing and localisation business | 10 | 3 | Written, fact-checked, in the review queue |
+| Fashion, makeup and costume | Producing a fashion show or pageant | 10 | 3 | Written, fact-checked, in the review queue |
+| Fashion, makeup and costume | Starting a makeup, hair and special effects business | 10 | 3 | Written, fact-checked, in the review queue |
+| Fashion, makeup and costume | Starting a costume and wardrobe hire business | 10 | 2 | Written, fact-checked, in the review queue |
+| Books and publishing | Starting a literary agency | 10 | 3 | Written, fact-checked, in the review queue |
+| Art, craft and heritage | Starting a cultural heritage and art experience business | 10 | 3 | Written, fact-checked, in the review queue |
+
+### Awaiting verification
+
+| What | When |
 |---|---|
-| Film, television and video | Casting agency, location services, independent cinema, subtitling and dubbing |
-| Music | Music school, music publishing and licensing |
-| Advertising and design | Social media and influencer agency, public relations agency, commercial photography |
-| Events and live shows | Ticketing, entertainment venue or nightclub, sports entertainment, fashion show production |
-| Talent and performing arts | Talent and modelling agency, dance and performing arts studio, comedy |
-| Content creators and digital media | Creator management, digital publication, online courses |
-| Games and interactive entertainment | Esports events, gaming lounge or VR arcade, virtual and augmented reality studio |
-| Fashion | Makeup and special effects, costume and wardrobe |
-| Books and publishing | Audiobooks, visual arts and craft, heritage experiences |
-| Across industries | Merchandise, intellectual property licensing |
+| Whether registration of language practitioners (translators, interpreters, text editors) has opened | Every month |
+| National Arts Council: the court case about its council, and a funding call for 2027/28 | January 2027 |
+| ICASA discussion document of 7 December 2026 on internet services (comments open for 60 working days) | When ICASA reports |
+| Reserve Bank's final rules for third party payment providers (event ticketing) | Every three months |
+| Draft boxing regulations of July 2026, and MMA South Africa and SAFA fees | Every three months |
+| Funding and training calls named in the guides (closing dates are in each guide) | On the day of publishing, then every quarter |
+| Whether paid esports or game testing by children counts as work | When the Department of Employment and Labour answers in writing |
+
+## Covered inside another business
+
+These parts of the brief do not have a process of their own: music video production, corporate podcasts and live podcast events, brand strategy, film
+directing, cinematography, production management, songwriting and beats, presenting and hosting, celebrity management, gaming content, fashion marketing.
+
