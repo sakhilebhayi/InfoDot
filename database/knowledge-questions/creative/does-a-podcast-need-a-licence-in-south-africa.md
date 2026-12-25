@@ -9,7 +9,7 @@ specialist_review: yes
 processes: starting-a-podcast-business
 platforms: Dot.Files
 solutions: starting-a-podcast-business
-related: how-to-start-a-podcast-as-a-business | do-i-need-to-register-with-the-film-and-publication-board | how-to-start-a-community-radio-station
+related: how-to-start-a-podcast-as-a-business | do-i-need-to-register-with-the-film-and-publication-board | does-an-online-radio-station-need-an-icasa-licence
 ---
 You run or plan a podcast and have heard that Parliament wants to regulate podcasters, and you want to know what applies to you now.
 
@@ -29,7 +29,7 @@ What may change
 The committee's May 2026 report asks the department to finish the Draft White Paper on Audio and Audiovisual Media Services and Online Safety, suggests changes to existing communications laws, supports an industry representative body, and proposes widening the work of the Broadcasting Complaints Commission to digital audiovisual platforms. A white paper is a statement of policy. A new duty would need a law or regulation after that, with a chance for the public to comment.
 
 If you stream live radio
-A station that streams on the internet is a different question from a podcast. If you want to broadcast on FM or AM you need a licence from ICASA. For an internet-only station, ask ICASA in writing what applies to your service.
+A station that streams on the internet is a different question from a podcast. If you want to broadcast on FM or AM you need a licence from ICASA. For an internet-only station the best evidence we found is that no licence is needed, but ask ICASA in writing first. The related question on online radio explains why people disagree.
 
 What to do
 1. Check each show for music, guest releases and labelled adverts.
