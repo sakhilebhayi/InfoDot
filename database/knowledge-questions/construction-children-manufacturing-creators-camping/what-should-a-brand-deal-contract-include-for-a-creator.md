@@ -31,7 +31,7 @@ What to do
 5. Exclusivity: any period in which you may not work with competitors, kept narrow in time and product category.
 6. Disclosure and claims: how the post will be labelled as advertising, and a list of claims the brand has approved and can prove.
 7. Ending the deal: notice, what happens to posts already live, and how disputes are handled.
-8. Draft or check the agreement in Dot.docs and sign it through Dot.Engage, then store the signed copy.
+8. Draft or check the agreement in Dot.docs and sign it, for example through Dot.Engage, then store the signed copy. If it transfers copyright or gives the brand an exclusive licence, sign it in ink, or ask a lawyer which electronic signature is safe.
 
 For a business that is already established
 Keep a standard creator agreement with your rate card attached, and send it first so brands start from your terms. Record every deal's usage end dates and exclusivity periods in one list so you can renew usage or take on competing brands at the right time.

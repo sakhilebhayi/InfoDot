@@ -25,7 +25,7 @@ On disclosure, Appendix K of the Advertising Code of Practice says influencers m
 
 What to do
 1. List every affiliate programme you belong to, the currency it pays in and how often.
-2. Register for income tax with SARS if you have not already, and check whether you must register as a provisional taxpayer.
+2. Register for income tax with SARS if you have not already, and check whether you are a provisional taxpayer who must send in the IRP6 return.
 3. Record every payout in rand on the date it accrues, in Dot.Finance or a simple ledger.
 4. Download monthly reports from each programme and keep them with your bank statements.
 5. Track your expenses and the business share of costs you also use privately.
@@ -45,4 +45,5 @@ This is general information, not legal, tax or accounting advice. For your own s
 ## Sources
 SARS, Guide on the taxation of income received by social media influencers and content creators (GEN-REG-01-G06): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf
 Advertising Regulatory Board, Code of Advertising Practice, Appendix K (social media): https://arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
-Last reviewed: 2026-12-13
+SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
+Last reviewed: 2026-12-25

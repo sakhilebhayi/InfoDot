@@ -23,7 +23,7 @@ Even where nothing is written down, employees owe their employer a duty of good 
 
 Keep the business fully separate from your job. Do not work on it during working hours, use your employer's equipment, data or customer lists, or take sick leave to do business work. Also be realistic about your energy: if your job performance drops, that alone can cause problems.
 
-On tax, the profit from your business is added to your salary on your annual income tax return (the ITR12). Because PAYE taken from your salary does not cover the business income, you will usually also need to register for provisional tax, which means paying tax on the business income in two instalments during the year rather than all at the end. SARS expects you to keep your records, such as invoices and bank statements, for at least five years.
+On tax, the profit from your business is added to your salary on your annual income tax return (the ITR12). Because PAYE taken from your salary does not cover the business income, you will usually also be a provisional taxpayer, which means paying tax on the business income in two instalments during the year rather than all at the end. SARS expects you to keep your records, such as invoices and bank statements, for at least five years.
 
 What to do
 1. Read your employment contract and workplace policies for clauses on outside work, conflicts of interest, confidentiality and restraint of trade.
@@ -31,7 +31,7 @@ What to do
 3. Tell your employer in writing about the business before you start, ask for permission, and keep the reply. Your employer decides whether there is a conflict.
 4. Run the business only in your own time, with your own equipment and contacts.
 5. Keep business income and costs separate from your salary, and file every invoice and receipt, for example in Dot.Files.
-6. Declare the business income on your ITR12 and check with SARS or a registered tax practitioner whether you must register for provisional tax.
+6. Declare the business income on your ITR12 and check with SARS or a registered tax practitioner whether you are a provisional taxpayer who must send in the IRP6 return.
 7. Speak to an employment lawyer if your contract has a restraint or a clause you do not understand.
 
 Mistakes to avoid
@@ -52,4 +52,4 @@ BusinessTech, What the law says about moonlighting in South Africa: https://busi
 Werksmans Attorneys, The downside to a side hustle: moonlighting, conflicts of interest and the law: https://werksmans.com/the-downside-to-a-side-hustle-moonlighting-conflicts-of-interest-and-the-law/
 SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
 SARS, Social media influencers and content creators: https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/social-media-influencers-and-content-creators/
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

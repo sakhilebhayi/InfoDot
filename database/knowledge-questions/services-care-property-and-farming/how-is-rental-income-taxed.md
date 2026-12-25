@@ -30,7 +30,7 @@ What to do
 2. Split costs into repairs, improvements and private costs as you go.
 3. If you let part of your home, measure the let area and the total area.
 4. Keep invoices and the lease together for as long as SARS requires, for example in Dot.Files.
-5. Check whether you must register for provisional tax.
+5. Check whether you are a provisional taxpayer. If you are, request the IRP6 return on eFiling: SARS has no separate registration for it.
 6. If your rental makes a loss, ask a registered tax practitioner about ring-fencing before you file.
 
 Mistakes to avoid
@@ -49,4 +49,4 @@ SARS, Tax on rental income: https://www.sars.gov.za/types-of-tax/personal-income
 SARS, Guide on the Ring-Fencing of Assessed Losses Arising from Certain Trades Conducted by Individuals (8 October 2010): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/LAPD-IT-G04-Guide-on-the-Ring-Fencing-of-Assessed-Losses-Arising-from-Certain-Trades-Conducted-by-Individuals.pdf
 SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
 SARS, VAT 409 Guide for Fixed Property and Construction, issue 7 (5 October 2023): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT03-VAT-409-Guide-for-Fixed-Property-and-Construction.pdf
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25
