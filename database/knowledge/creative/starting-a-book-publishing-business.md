@@ -42,6 +42,8 @@ Hire these skills for each book:
 
 Never let the author, the editor and the proofreader be the same person.
 
+A law in force since 29 August 2025, the South African Language Practitioners' Council Act, counts people paid to correct language and style in texts as language practitioners, and makes it an offence for them to work without accreditation or a certificate. We found no notice that registration had opened. Ask an editor what they hold, and ask the Department of Sport, Arts and Culture what is allowed meanwhile.
+
 The low-budget route is one short book that is mostly text, sold first as orders paid in advance, then printed in a run of about 100. Your equipment is a computer, a word processor, design software or a designer, and a dry cupboard for stock.
 
 Two rules save money. Print only what you have a plan to sell. Do not rent an office while you can meet authors in a library or on a call.
@@ -91,7 +93,7 @@ A sole proprietor trades in their own name with no CIPC registration. A company 
 
 We found no licence or permit that you need to publish books, and copyright does not have to be registered. These steps do apply:
 - ISBN. This 13-digit number identifies one edition of a book. The National Library of South Africa issues it. Its page sends commercial publishers to commercialisbn@nlsa.ac.za, and keeps the online form for people who publish themselves. Print and e-book versions need separate numbers. The library says it issues the numbers at no charge and can take up to 14 working days. Ask what it needs for each version.
-- Legal deposit. The law requires publishers to give copies to certain libraries within 14 days of publication, at the publisher's own cost. The National Library says a print run of more than 100 means one copy to each legal deposit library. For fewer, send one copy to the National Library. E-books go by email. The fine for ignoring this can be up to R20,000.
+- Legal deposit. The law requires publishers to give copies to certain libraries within 14 days of publication, at the publisher's own cost. Under the regulations, a standard edition of 100 or more copies means five copies, one for each legal deposit library. A run of 20 to 99 means one copy, and under 20 means none. The National Library asks for that single copy to go to it. E-books go by email. The fine for ignoring this can be up to R20,000.
 - VAT. Books carry the standard 15% rate. Several websites say books are zero-rated, but we found no such item in the VAT Act list, and the paragraph those sites quote has been deleted. You charge VAT only if you are registered. Registration is compulsory above R2.3 million of taxable sales in 12 months.
 
 If a book has explicit sexual content or pictures of children that worry you, get advice on the Films and Publications Act before printing.
@@ -184,7 +186,7 @@ Done when: the first royalty statement is out, and the second title was chosen f
 Checked on 25 December 2026. Always confirm on the official site before you prepare an application.
 
 - Publishing Hub, from the Department of Sport, Arts and Culture with the authors' association ANFASA. In 2026 it offered R25,000 for a chosen author and R80,000 a manuscript for a publisher, with a focus on South African languages. Status: closed in June 2026. It has run four times, so watch the ANFASA site.
-- National Arts Council annual project funding. Up to R350,000, and literature is one of the art forms. Status: the 2026/27 call closed on 13 March 2026. It returns most years.
+- National Arts Council annual project funding. Up to R350,000, and literature is one of the art forms. Status: the 2026/27 call closed on 13 March 2026. It returns most years. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - NYDA Grant Programme. For businesses owned by people aged 18 to 35 with turnover up to R750,000, up to R200,000 in total. Status: open.
 - Creative Biz Fund. Announced for fashion, music and screen businesses. Books are not on the published list. Status: ask SEDFA on 086 010 3703.
 - Kingsmead Book Fair, Johannesburg, on 29 May 2027, and Open Book Festival, Cape Town, held yearly in September. Ask about stands and author events. We could not confirm the next South African Book Fair.
@@ -237,4 +239,8 @@ Sunday World, the October 2026 textbook call: https://sundayworld.co.za/news/dbe
 DALRO, questions about mandates: https://dalro.co.za/faqs/
 Bizcommunity, Publishing Hub fourth call: https://www.bizcommunity.com/article/applications-open-dsac-anfasa-funding-to-diversify-south-africas-book-market-067145a
 National Arts Council, annual project funding: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Acts Online, Legal Deposit Regulations, regulation 8 (number of copies): https://www.acts.co.za/legal-deposit-act-1997/r484_part_iii__deposit_of_docu
+South African Language Practitioners' Council Act 8 of 2014: https://www.gov.za/documents/south-african-language-practitioners-council-act
 Last reviewed: 2026-12-25.

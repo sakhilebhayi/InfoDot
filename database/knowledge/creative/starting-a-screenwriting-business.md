@@ -174,7 +174,7 @@ Checked on 25 December 2026. Read the call itself before you prepare papers.
 - NFVF development grants. Status: recurring, first 2026/27 cycle closed 6 July 2026. For production companies that hold the rights, and for writers attached to a project. The 2026 policy caps are R260,000 for a fiction feature, tiers 1 and 2, and R120,000 for a short, all three tiers. Tier 3 is for new entrants who have already produced or directed a short film, and covers shorts only. That first call opened development to tiers 1 and 2 only. The budget must include a script editor. Apply on the NFVF portal, 011 483 0880.
 - NFVF Sediba scriptwriting training. Status: recurring, dates by region. Watch the NFVF calls page.
 - Durban FilmMart. Status: open. Live action projects close 31 January 2027, animation 10 January 2027. Talents Durban, for people with at least two professional projects, closes 15 February 2027.
-- National Arts Council project funding. Status: 2026/27 closed 13 March 2026, recurs yearly. Literature is included. Ask whether a script fits before you apply.
+- National Arts Council project funding. Status: 2026/27 closed 13 March 2026, has run yearly. Literature is included. Ask whether a script fits before you apply. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, no criteria found. Phone 086 010 3703.
 - Writers' Guild of South Africa. Status: open membership. Yearly fees on its site: R220 for students, R500 for candidates and R700 for full members. It offers the registry, sample agreements and guidance.
 A grant for development pays for writing stages. It does not promise that the film will be made.
@@ -211,4 +211,6 @@ NFVF, 2026/27 production and development call: https://www.nfvf.co.za/nfvf-call-
 NFVF, Sediba scriptwriting training call: https://www.nfvf.co.za/call-for-sediba-scriptwriting-training-programme-bloemfontein-free-state/
 Bizcommunity, Durban FilmMart 2027 calls: https://www.bizcommunity.com/article/durban-filmmart-opens-2027-submissions-for-african-film-projects-851023a
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

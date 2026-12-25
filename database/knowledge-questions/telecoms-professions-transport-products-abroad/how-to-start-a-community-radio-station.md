@@ -29,7 +29,7 @@ What to do
 3. Write a plan covering programming, languages, the people who will run it, equipment, premises and how the station will pay its costs.
 4. Watch ICASA's community broadcasting pages and the Government Gazette for the next invitation, and attend ICASA's workshops when they are announced.
 5. When a round opens, read the invitation in full and submit every document it asks for, keeping copies, for example in Dot.Files.
-6. Look at funding for community media from the Media Development and Diversity Agency and other grant makers.
+6. Once you hold the licence, look at funding for community media from the Media Development and Diversity Agency and other grant makers. The agency says it does not accept applications from broadcasters without a licence. Its 2026/27 call ran from 3 to 31 July 2026, so watch for the next one.
 7. Before going on air, arrange music licences and a way to record and keep every programme.
 
 For a business that is already established
@@ -56,5 +56,5 @@ ICASA, Services Licensing (community sound broadcasting, Forms B and N): https:/
 ICASA, Opening of the licensing process for community sound broadcasting (13 December 2024): https://www.icasa.org.za/news/2024/icasa-announces-the-opening-of-the-licensing-process-to-issue-community-sound-broadcasting-service-licences-and-related-radio-frequency-spectrum-licences
 ICASA, Invitation to Pre-Register for community sound broadcasting and spectrum licences, 2024 process: https://www.icasa.org.za/pages/invitation-to-pre-register-for-csbs-and-rfs-licences-2024-process
 ICASA, ICASA licenses 18 new community radio stations (12 August 2026): https://www.icasa.org.za/news/2026/icasa-licenses-18-new-community-radio-stations
-Media Development and Diversity Agency, home page: https://www.mdda.org.za
-Last reviewed: 2026-12-13
+Media Development and Diversity Agency, funding and questions: https://www.mdda.org.za/funding.html
+Last reviewed: 2026-12-25

@@ -27,7 +27,7 @@ One exemption does not help here. SARS limits the foreign employment income exem
 
 What to do
 1. Read the agreement and check how the work will run in practice against the contractor tests.
-2. Register for income tax if you have not, and tell SARS you will pay provisional tax.
+2. Register for income tax if you have not, and request the provisional tax return (IRP6) on eFiling.
 3. Invoice the company for each period, for example from Dot.Finance, and keep every invoice and payment record.
 4. Put aside a fixed share of each payment for tax in a separate account.
 5. Make the two provisional tax payments on time, based on a realistic estimate of your year.
@@ -51,4 +51,4 @@ SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
 Acts Online, Income Tax Act 58 of 1962, Fourth Schedule, paragraph 1 (definition of provisional taxpayer): https://www.acts.co.za/income-tax-act-1962/sch4_1__sch4_part_i_1__definitions.php
 SARS, Foreign employment income exemption: https://www.sars.gov.za/types-of-tax/foreign-employment-income/
 SARS, Interpretation Note 18 (Issue 5, 9 December 2022), Rebate and deduction for foreign taxes on income: https://www.sars.gov.za/legal-in-18-rebate-and-deduction-for-foreign-taxes-on-income
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

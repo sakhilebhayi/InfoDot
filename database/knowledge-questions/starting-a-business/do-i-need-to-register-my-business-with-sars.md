@@ -19,7 +19,7 @@ Yes. SARS says that whether you trade as a self-employed person or as a business
 
 How you register depends on your structure. When CIPC registers a company, SARS generates its income tax reference number automatically. Someone representing the company then registers on eFiling to update the company's details and deal with SARS online. If you trade as an individual and have no tax number, SARS's small business guide says you register as a taxpayer on eFiling or through the SARS MobiApp, and a tax number is created for you. Sole traders and partners declare business income each year on their personal tax return, the ITR12.
 
-Most people with business income also become provisional taxpayers. Provisional tax means paying tax in advance on an estimate of the year's profit, usually twice a year, using a form called the IRP6. SARS states that all companies are registered for provisional tax automatically, and that individuals who earn business income other than a salary must register for it. Businesses on turnover tax, a simplified option for very small businesses, do not file the IRP6.
+Most people with business income also become provisional taxpayers. Provisional tax means paying tax in advance on an estimate of the year's profit, usually twice a year, using a form called the IRP6. SARS says companies fall into the system automatically, and that a person who earns income other than a salary is a provisional taxpayer. There is no longer a separate registration: it is up to you to request and send in the IRP6 on eFiling. Businesses on turnover tax, a simplified option for very small businesses, do not file the IRP6.
 
 Two other registrations depend on how the business grows. VAT becomes compulsory when your taxable sales in any 12-month period exceed, or are likely to exceed, a threshold set by law. At the time of writing, SARS's "Register for VAT" page gives that threshold as R2.3 million, with an application due within 21 business days of crossing it. SARS has applied this figure since 1 April 2026, although its Budget 2026 FAQ says the law making the change had not yet been promulgated. Voluntary registration is possible below that level in certain circumstances. If you employ people, SARS says you must register as an employer within 21 business days of becoming one, unless none of your employees is liable for income tax.
 
@@ -27,13 +27,13 @@ What to do
 1. Work out your structure: sole proprietor, partnership or company.
 2. If you trade as an individual, register on eFiling or the SARS MobiApp and note your tax number.
 3. If you have a company, register the company on eFiling as soon as CIPC confirms the registration, and update its details and bank account.
-4. Register for provisional tax if you are an individual with business income, and put the two IRP6 dates in your calendar.
+4. If you are an individual with business income, make sure you can request the IRP6 return on eFiling, and put the two IRP6 dates in your calendar.
 5. Keep a running total of your sales over the last 12 months so you see the VAT threshold coming.
 6. Ask a registered tax practitioner whether turnover tax or the small business corporation rates suit you.
 7. The month you employ anyone, register as an employer.
 
 Example
-Kagiso sells cakes from home and has never had a tax number. She registers on the SARS MobiApp, receives her tax reference number, registers for provisional tax and sets two calendar reminders for her IRP6 payments. She keeps a monthly sales total in a notebook to watch the VAT line.
+Kagiso sells cakes from home and has never had a tax number. She registers on the SARS MobiApp, receives her tax reference number, checks on eFiling that she can request the IRP6 return, and sets two calendar reminders for her IRP6 payments. She keeps a monthly sales total in a notebook to watch the VAT line.
 
 Mistakes to avoid
 - Waiting for SARS to contact you before registering.
@@ -53,4 +53,5 @@ SARS, Register for VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/reg
 SARS, Turnover tax: https://www.sars.gov.za/types-of-tax/turnover-tax/
 SARS, Registering as an employer: https://www.sars.gov.za/types-of-tax/pay-as-you-earn/registering/
 SARS, Budget 2026 Frequently Asked Questions (updated 12 August 2026): https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/
-Last reviewed: 2026-12-14
+SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
+Last reviewed: 2026-12-25

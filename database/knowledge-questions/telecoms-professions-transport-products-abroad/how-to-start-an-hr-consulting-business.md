@@ -21,7 +21,7 @@ Voluntary HR professional bodies exist. Some are recognised by the South African
 
 Watch three areas.
 
-Recruitment. The Employment Services Act 4 of 2014 defines a private employment agency as anyone who provides employment services for gain. Section 15 says no one may charge a work seeker a fee for employment services, and an agency may not deduct placement amounts from a worker's pay. The Act also provides for agencies to register with the Department of Employment and Labour, so confirm the current position with the Department before you offer placements.
+Recruitment. The Employment Services Act 4 of 2014 defines a private employment agency as anyone who provides employment services for gain. Section 15 says no one may charge a work seeker a fee for employment services, unless the Minister has allowed a set fee by notice, and an agency may not deduct placement amounts from a worker's pay. The Act also provides for agencies to register with the Department of Employment and Labour, so confirm the current position with the Department before you offer placements.
 
 Testing. Section 8 of the Employment Equity Act 55 of 1998 prohibits psychological testing and similar assessments of employees unless the test has been scientifically shown to be valid and reliable, can be applied fairly to all employees, and is not biased against any employee or group.
 
@@ -55,4 +55,4 @@ South African Government, Employment Services Act 4 of 2014 (commencement 9 Augu
 Employment Equity Act 55 of 1998, section 8 (psychological testing and other similar assessments), Acts Online: https://www.acts.co.za/employment-equity-act-1998/8__psychological_testing_and_other_similar_assessments.php
 CCMA rules, rule 25 (representation before the Commission), Acts Online: https://www.acts.co.za/labour-relations-act-1995/ccma_r223_25_objections_to_a_representative_appearing_before_the_commission_.php
 SAQA, professional bodies and professional designations: https://pbdesig.saqa.org.za/
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

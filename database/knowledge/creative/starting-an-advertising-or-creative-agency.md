@@ -148,7 +148,7 @@ Done when: retainers cover your monthly costs for three months in a row.
 Checked on 25 December 2026. Confirm on the official site before you apply. Never pay anyone who promises to get you a grant.
 - NYDA Grant Programme. Status: continuing. For owners aged 18 to 35 with turnover not above R750,000. Lifetime limit R200,000 for most businesses. Apply through nyda.gov.za.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, rules not confirmed. For fashion, music and screen, which includes digital media. We found no form or criteria, so ask whether an agency qualifies: 086 010 3703.
-- National Arts Council project funding. Status: 2026/27 call closed on 13 March 2026, recurs yearly. For arts projects. Ordinary commercial advertising is unlikely to fit.
+- National Arts Council project funding. Status: 2026/27 call closed on 13 March 2026, has run yearly. For arts projects. Ordinary commercial advertising is unlikely to fit. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - ACA start-up membership. Status: open when checked. Contacts, not money.
 - MICT SETA, for media and advertising training. Status: funding windows not confirmed. Check mict.org.za for learnerships that could support a trainee.
 A bank or investor will ask for signed retainers, a list of who owes you money, and your cash forecast.
@@ -186,4 +186,6 @@ Advertising Regulatory Board: https://www.arb.org.za/
 GCIS, latest tenders: https://www.gcis.gov.za/content/latest-tenders
 Juicy Designs, 2026 guide to agency charges (one firm's figures, not a recommendation): https://www.juicydesigns.co.za/blog/how-much-do-digital-marketing-agencies-charge-in-south-africa/
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

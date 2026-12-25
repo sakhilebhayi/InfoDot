@@ -19,7 +19,7 @@ Plan for two separate papers. The structure needs the approval your municipality
 
 The structure
 Cape Town is a clear example. A tent, stand or stage for an event needs permission as part of the event permit. The City uses three forms: the application for a temporary structure, the appointment of a competent person, and a completion certificate filled in by that same person. A competent person is someone with the qualifications and experience to judge the structure. For a large stage, a roof, a tower or seating, that is normally a professional engineer. Hire companies' guides also say that large stages often need an engineer's certificate.
-At a stadium or venue certified for 2,000 or more people, the 2017 regulations under the Safety at Sports and Recreational Events Act say that the venue owner, event organiser or controlling body must apply to the municipality in writing at least 14 days before a temporary structure goes up. The form asks for a structural safety certificate and an electrical certificate for that structure, each from a registered person. Ask the venue who will apply.
+At a stadium or venue certified for 2,000 or more people, the 2017 regulations under the Safety at Sports and Recreational Events Act say that the venue owner, event organiser or controlling body must apply to the municipality in writing at least 14 days before a temporary structure that alters or extends the venue goes up. The form asks for a structural safety certificate and an electrical certificate for that structure, each from a registered person. Ask the venue who will apply.
 For a very low platform indoors, the municipality or venue may not ask for this. Get the answer by email. Do not guess.
 
 What the person needs from you

@@ -29,7 +29,7 @@ Is there an official rate?
 The South African Guild of Actors and the Personal Managers' Association have a conditional exemption from the Competition Commission that lets them negotiate suggested minimum rates. We could not find a published voice-over figure. Ask the Guild for current guidance, and be careful with old lists that carry its name.
 
 What others advertise
-One South African studio's undated guide, seen in December 2026, gives R1,200 to R2,500 for local radio, R3,000 to R5,000 or more for national radio, R1,500 to R4,000 for a company video of one to two minutes, and R2,500 to R6,000 for a finished audiobook hour. It is one company's opinion, not a standard.
+One South African studio's guide, dated July 2025 and updated in May 2026, gives R1,200 to R2,500 for local radio, R3,000 to R5,000 or more for national radio, R1,500 to R4,000 for a company video of one to two minutes, and R2,500 to R6,000 for a finished audiobook hour. It is one company's opinion, not a standard.
 
 An example
 This is an example, not a rate. A shop wants a 30-second advert for social media in South Africa for three months. Recording R1,500, usage R2,500, delivery the same day R500: total R4,500. If the shop later wants radio as well, you quote for the extra use. If it wants three more months online, you invoice R2,500 again.
@@ -59,5 +59,5 @@ This is general information, not legal, tax or accounting advice. For your own s
 ## Sources
 South African Guild of Actors, about the Competition Commission exemption: https://saguildofactors.co.za/2025/03/12/a-new-dawn-for-south-african-actors-victory-at-the-competition-commission/
 SAGA collective action site, voice-over section: https://collective-action.org.za/docs-category/voice-over/
-PRBLMTiC, voice-over price guide (one studio's undated opinion): https://problematic.co.za/how-much-should-you-charge-for-voice-overs-in-south-africa/
+PRBLMTiC, voice-over price guide (one studio's opinion, July 2025): https://problematic.co.za/how-much-should-you-charge-for-voice-overs-in-south-africa/
 Last reviewed: 2026-12-25

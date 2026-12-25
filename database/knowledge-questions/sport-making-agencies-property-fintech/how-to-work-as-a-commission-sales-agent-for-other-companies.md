@@ -28,7 +28,7 @@ Regulated products. Selling insurance, investments or credit, or acting as a pro
 What to do
 1. Ask the company in writing whether you will be an employee or an independent agent, and compare its answer with how the work will really run.
 2. Get a written agreement covering products, area, exclusivity, commission, payment dates, expenses, authority, notice and post-termination commission, for example drafted in Dot.docs.
-3. If you are independent, register with SARS for income tax and provisional tax, and keep every commission statement.
+3. If you are independent, register with SARS for income tax, send in the provisional tax return (IRP6) on eFiling, and keep every commission statement.
 4. Keep your own record of every lead and sale you bring in, with dates, so you can check commission statements.
 5. Invoice for commission each month if you are independent, for example using Dot.Finance.
 6. Before selling insurance, credit, investments or property, confirm whether you need authorisation or registration.
@@ -48,4 +48,4 @@ This is general information, not legal, tax or accounting advice. For your own s
 Labour Relations Act 66 of 1995, section 200A (presumption as to who is an employee), Acts Online: https://www.acts.co.za/labour-relations-act-1995/200a__presumption_as_to_who_is_employee.php
 SARS, Provisional tax (who is a provisional taxpayer): https://www.sars.gov.za/types-of-tax/provisional-tax/
 SARS, Register for VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/register-for-vat/
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

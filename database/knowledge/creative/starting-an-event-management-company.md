@@ -5,7 +5,7 @@ topics: Entertainment and creative industries | Starting a business | Revenue ge
 tags: event management, conference organiser, PCO, exhibition organiser, corporate events, wedding coordinator, brand activation, event safety, SASREA, event permit, SACIA, entertainment
 duration: 4
 duration_type: months
-evidence: Based on the Safety at Sports and Recreational Events Act and the Consumer Protection Act on Acts Online, the City of Cape Town's event permit pages and its notice of 6 February 2026, SACIA's council and fee pages, the PCO Alliance Network, the South Africa National Convention Bureau, SAMPRA's 2026 tariff for exhibitions and two event companies' published 2026 price guides, read on 25 December 2026. Fee percentages come from companies that sell these services and are a guide only. The 2017 regulations we read set no public liability amount for large events, and we could not confirm Johannesburg's deadlines for events outside its parks and open spaces, so the entry tells you who to ask.
+evidence: Based on the Safety at Sports and Recreational Events Act and the Consumer Protection Act on Acts Online, the City of Cape Town's event permit pages and its notice of 6 February 2026, SACIA's council and fee pages, the PCO Alliance Network, the South Africa National Convention Bureau, SAMPRA's 2027 tariff for exhibitions and two event companies' published 2026 price guides, read on 25 December 2026. Fee percentages come from companies that sell these services and are a guide only. The 2017 regulations we read set no public liability amount for large events, and we could not confirm Johannesburg's deadlines for events outside its parks and open spaces, so the entry tells you who to ask.
 ---
 An event management company plans an event for a client, finds and controls the suppliers, and runs the day. The client pays for two things: the event itself, and your work. New owners often lose money because they mix the two. This guide shows how to keep them apart, what permission an event needs, and how to win clients who come back every year.
 
@@ -96,7 +96,7 @@ Each municipality has its own by-law. Cape Town's notice of 6 February 2026 give
 - 5,001 to 10,000 people: 25 working days.
 - More than 10,000 people: 60 working days, with three to six months preferred.
 Noise exemptions and food approvals need at least 15 working days, and land use approval 60. Late applications are not processed. The form asks for a programme, layout, transport plan, emergency plan and vendor list. Tents, stages and stands need their own approval with a competent person appointed to sign them off.
-Elsewhere, phone the municipality's events or disaster management office. In Johannesburg, a special event in a park or other public open space needs an application at least 21 days before, under its 2026 by-law. We could not confirm the city's deadline for other places, so ask before you set a date. Alcohol sales need a licence from the provincial liquor authority. Music needs SAMRO and SAMPRA licences: SAMPRA's 2026 tariff for background music at exhibitions without ticket sales was R545.68 a day for up to 1,000 square metres, before VAT.
+Elsewhere, phone the municipality's events or disaster management office. In Johannesburg, a special event in a park or other public open space needs an application at least 21 days before, under its 2026 by-law. We could not confirm the city's deadline for other places, so ask before you set a date. Alcohol sales need a licence from the provincial liquor authority. Music needs SAMRO and SAMPRA licences: SAMPRA's 2027 tariff for background music at exhibitions without ticket sales is R566.96 a day for up to 1,000 square metres, before VAT.
 Done when: every permission sits on one calendar with its last safe date.
 
 ## Step 8: Insure the event
@@ -173,7 +173,7 @@ Consumer Protection Act 68 of 2008, section 65 (money held for a consumer): http
 City of Cape Town, late event applications, 6 February 2026: https://www.capetown.gov.za/Media-and-news/Late%20event%20applications%20will%20not%20be%20processed
 City of Cape Town, apply for a temporary structure: https://www.capetown.gov.za/City-Connect/Apply/Planning-building-and-development/Building-plan-applications/Apply-for-a-temporary-structure
 City of Johannesburg, Public Open Spaces By-law, 2026, section 25, Open By-laws: https://openbylaws.org.za/akn/za-jhb/act/by-law/2026/public-open-spaces/eng@2026-01-07
-SAMPRA, 2026 tariff 10, exhibitions and trade fairs: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-10-EXHIBITIONS-TRADE-FAIRS-THEME-AMUSEMENT-PARKS.pdf
+SAMPRA, 2027 tariff 10, exhibitions and trade fairs: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-10-EXHIBITIONS-TRADE-FAIRS-THEME-AMUSEMENT-PARKS.pdf
 SACIA, Council of Event Professionals Africa: https://sacia.org.za/page-18166
 SACIA, professional designation costs: https://sacia.org.za/page-18212
 Event Managers, planner fees guide: https://eventmanagers.co.za/event-planners/

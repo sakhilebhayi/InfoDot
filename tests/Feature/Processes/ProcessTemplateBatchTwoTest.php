@@ -129,7 +129,11 @@ class ProcessTemplateBatchTwoTest extends TestCase
         $owner = User::factory()->create();
         $team = Team::factory()->create(['user_id' => $owner->id, 'personal_team' => false]);
 
-        foreach (ProcessTemplate::all() as $t) {
+        foreach (ProcessTemplate::all() as $i => $t) {
+            if ($i > 0 && $i % 25 === 0) {
+                // Publishing one at a time is limited to 30 a minute; the creative library has more than that.
+                $this->travel(61)->seconds();
+            }
             $this->actingAs($moderator)->get(route('process-templates.review.edit', $t))->assertOk()->assertSee('Common mistakes');
             $this->actingAs($moderator)->post(route('process-templates.review.publish', $t))->assertRedirect(route('process-templates.review'));
 

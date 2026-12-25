@@ -15,7 +15,7 @@ Your stream is ready and the playlist is full of songs people know, but you have
 
 ## Answer
 In short
-Speak to three organisations: SAMPRA for recordings, SAMRO for songs played to the public and CAPASSO for copies of songs. SAMPRA publishes a tariff for online radio: in 2026 it is R4,621.54 a station a year, plus 5.5% of net revenue from adverts, sponsorships and subscriptions, plus VAT. We could not find published online radio fees from SAMRO or CAPASSO, so ask both for a written quote before you launch.
+Speak to three organisations: SAMPRA for recordings, SAMRO for songs played to the public and CAPASSO for copies of songs. SAMPRA publishes a tariff for online radio: in 2027 it is R4,801.78 a station a year, plus 5.5% of net revenue from adverts, sponsorships and subscriptions, plus VAT. We could not find published online radio fees from SAMRO or CAPASSO, so ask both for a written quote before you launch.
 
 Who covers what
 - SAMPRA acts for performers and record companies. Its tariff says a licence is needed before recordings are streamed, and that a surcharge can be added if you start without one. It also has a separate tariff for single online events.
@@ -25,10 +25,10 @@ One licence does not replace another.
 
 What the SAMPRA fee looks like
 Example only: your station earns R60,000 in a year from adverts and sponsors.
-- Fixed fee: R4,621.54
+- Fixed fee: R4,801.78
 - 5.5% of R60,000: R3,300
-- Total: R7,921.54, before VAT
-The tariff defines net revenue as income from advertisements, sponsored promotions and subscriptions. Ask whether income from events, donations or airtime sales counts. The 2026 tariff ends on 31 December 2026, so get the 2027 figure before you budget.
+- Total: R8,101.78, before VAT
+The tariff defines net revenue as income from advertisements, sponsored promotions and subscriptions. Ask whether income from events, donations or airtime sales counts. These are the 2027 figures, which run from 1 January to 31 December 2027.
 
 Questions to ask all three
 1. Which licence fits a station that only streams on the internet?
@@ -61,7 +61,7 @@ Today, write the one-page description and send the same six questions to all thr
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-SAMPRA, Tariff 35-01 Online radio stations, annual fee, 2026: https://www.sampra.org.za/wp-content/uploads/2025/11/SAMPRA-2026-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
+SAMPRA, Tariff 35-01 Online radio stations, annual fee, 2027: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
 SAMPRA, Questions for music users (online radio and streaming): https://sampra.org.za/faqs/for-those-who-want-a-sampra-music-user-licence/
 CAPASSO, Music licensing (ancillary licensing): https://www.capasso.co.za/music-licensing/
 SAMRO, Music users: https://www.samro.org.za/user

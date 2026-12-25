@@ -86,7 +86,7 @@ Stages, roofs, towers and stands can kill people when wind catches them. In 2012
 What to do:
 1. Buy or hire only systems with the maker's load tables.
 2. Ask what will hang from the roof. Add up every speaker, light, screen and banner.
-3. For Cape Town events, the City uses three forms: the application for a temporary structure, the appointment of a competent person, and that person's completion certificate. Other municipalities have their own, so ask before you quote. At a venue certified for 2,000 or more people, national regulations of 2017 also require a written application to the municipality at least 14 days before a temporary structure goes up, with structural and electrical certificates from registered persons.
+3. For Cape Town events, the City uses three forms: the application for a temporary structure, the appointment of a competent person, and that person's completion certificate. Other municipalities have their own, so ask before you quote. At a venue certified for 2,000 or more people, national regulations of 2017 also require a written application to the municipality at least 14 days before a temporary structure that alters or extends the venue goes up, with structural and electrical certificates from registered persons.
 4. For roofs, towers and seating, have a professional engineer or other person the municipality accepts inspect the finished structure and sign.
 5. Agree a wind speed at which you lower the roof and clear the stage. Bring a wind meter.
 6. Banners act like sails. Do not add one after sign-off.

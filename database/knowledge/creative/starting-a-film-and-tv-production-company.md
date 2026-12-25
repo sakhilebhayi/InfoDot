@@ -110,7 +110,7 @@ Nobody works without a signed page.
 - Actors: fee, days, the uses covered and for how long. The actors' guild, SAGA, and the managers' association won an exemption in January 2025 to bargain together on rates. We found no published rate card, so ask SAGA.
 - Performers' status: in January 2026 the Minister of Employment and Labour gave notice of a plan to treat performers as employees under several labour laws. We found no final decision. Check before you budget.
 - Children under 15 need a labour permit before they perform.
-- Places: a signed location agreement for private property, and a municipal permit for public space. Durban asks for at least seven days, or 14 for large shoots, road closures, stunts or special effects. Cape Town wants yearly registration and proof of liability cover. We could not confirm Johannesburg's procedure, so ask the City and the Gauteng Film Commission.
+- Places: a signed location agreement for private property, and a municipal permit for public space. In Cape Town a filming by-law in force since 1 November 2025 covers private property too, so a paid shoot in a private house also needs a permit. Durban asks for at least seven days, or 14 for large shoots, road closures, stunts or special effects. Cape Town wants yearly registration and proof of liability cover. We could not confirm Johannesburg's procedure, so ask the City and the Gauteng Film Commission.
 - Drones: only a certified operator.
 Done when: a signed agreement exists for each person and place on the schedule.
 
@@ -188,4 +188,5 @@ SARS, guide on tax for artists and film crew (2008): https://www.sars.gov.za/lap
 Writers' Guild of South Africa, script registration: https://writersguildsa.org/script-registration/
 Bizcommunity, Durban FilmMart 2027 calls: https://www.bizcommunity.com/article/durban-filmmart-opens-2027-submissions-for-african-film-projects-851023a
 Bizcommunity, Encounters 2027 submissions: https://www.bizcommunity.com/article/encounters-opens-2027-documentary-submissions-across-africa-and-beyond-073035a
+City of Cape Town, Filming By-law: https://capetown.gov.za/media/s5tbezkv/filming-by-law.pdf
 Last reviewed: 2026-12-25.

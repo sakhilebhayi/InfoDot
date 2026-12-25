@@ -25,14 +25,14 @@ Insurance. Section 25 requires public liability insurance for the event, taken f
 
 The municipality. Each municipality sets its own event permit rules in its by-laws, so ask the events office early. The City of Cape Town, for example, requires an event permit, and its application asks for an event layout, a transport management plan, an emergency management plan and other documents. Road closures, traffic officers and parking are arranged through the municipality.
 
-The sport's own body. Road running in the Western Cape gives a picture of what a provincial athletics body expects. Western Province Athletics' race organisers' manual says it must be read with the Athletics South Africa rules, the Act and the City of Cape Town's by-laws. It advises applying to the City at least four months ahead, requires the route to be measured by a qualified measurer and entry forms to be approved before release, and notes that marshals cannot stop traffic, so traffic officers must help. Other sports and provinces have their own rules, so ask the relevant provincial body.
+The sport's own body. Road running in the Western Cape gives a picture of what a provincial athletics body expects. Western Province Athletics' race organisers' manual says it must be read with the Athletics South Africa rules, the Act and the City of Cape Town's by-laws. It advises applying to the City at least four months ahead, requires the route to be measured by a qualified measurer and entry forms to be approved before release, and notes that marshals cannot stop traffic, so traffic officers must help. Other sports and provinces have their own rules, so ask the relevant provincial body. Athletics South Africa's rules approved in 2019 say a fun run is sanctioned only under an affiliated club, may not be longer than 8 km, and may give lucky draw prizes only, with no money or money vouchers.
 
 What to do
 1. Decide the date, distance, route, start and finish venue and expected number of participants.
 2. Contact the provincial body for the sport about sanctioning, route measurement and its calendar deadlines.
 3. Submit the event to the National Commissioner for a risk rating as soon as you begin planning.
 4. Apply to the municipality for the event permit, road closures and traffic officers, with a site plan, route map and emergency plan.
-5. Arrange medical cover, marshals, water points and toilets, and a safety officer to keep the safety file.
+5. Arrange medical cover, marshals, water points and toilets, and a safety officer to keep the safety file. If more than 1,000 runners or spectators will be present at one time, regulations of 2017 require a licensed event medical provider, who applies to the province's emergency medical services manager at least six weeks before.
 6. Take out public liability insurance for the event.
 7. Track every application, deadline and approval in one plan, for example in Dot.Projects or Dot.Tasks.
 
@@ -55,4 +55,7 @@ Acts Online, Safety at Sports and Recreational Events Act 2 of 2010, section 6 (
 Acts Online, Safety at Sports and Recreational Events Act 2 of 2010, section 25 (public liability insurance): https://www.acts.co.za/safety-at-sports-and-recreational-events-act-2010/25_public_liability_insurance.php
 City of Cape Town, Apply for an event permit: https://www.capetown.gov.za/City-Connect/Apply/Licences-and-permits/Filming-and-events/Apply-for-an-event-permit
 Western Province Athletics, Race organisers' manual (November 2025): https://wpa.org.za/wp-content/uploads/2025/11/WPA-RACE-ORGANISERS-MANUAL-.pdf
-Last reviewed: 2026-12-13
+Athletics South Africa, Rules approved in June 2019 (rule 34.12, fun runs): https://athleticssa.org.za/SportsInfo/2020%20-%202021-ASA%20-Technical-ASA-RULES-APPROVED-AT-2019-AGM.pdf
+Acts Online, Emergency Care at Mass Gathering Events Regulations 2017, scope: https://www.acts.co.za/national-health/n566_2__scope_of_application
+Acts Online, the same regulations, duties of the medical provider: https://www.acts.co.za/national-health/n566_4__responsibilities_of_ev
+Last reviewed: 2026-12-25

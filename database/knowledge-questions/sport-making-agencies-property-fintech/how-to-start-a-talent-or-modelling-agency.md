@@ -17,7 +17,7 @@ You want to represent models, actors or other performers, find them paid booking
 In short
 South Africa has no licence written specifically for talent or modelling agencies, but strict rules apply, especially for children. Under the Basic Conditions of Employment Act, no child under 15 may work unless the person engaging the child holds a permit from the Minister of Employment and Labour under Sectoral Determination 10, which also limits hours and controls how the child is paid. Agree your commission in writing, never charge people to join, and check everyone in your business who will work with children.
 
-The Employment Services Act. The Act defines a private employment agency as anyone who provides employment services, such as finding work for people, for gain, and section 15 forbids charging work seekers a fee for those services. It is not settled how far this applies to agencies representing performers on independent bookings, so ask the Department of Employment and Labour in writing before you trade.
+The Employment Services Act. The Act defines a private employment agency as anyone who provides employment services, such as finding work for people, for gain, and section 15 forbids charging work seekers a fee for those services, unless the Minister has allowed a set fee by notice. Transitional rules let agencies charge only what older regulations permitted until then. It is not settled how far this applies to agencies representing performers on independent bookings, so ask the Department of Employment and Labour in writing before you trade.
 
 Children under 15. Section 43 of the Act makes it an offence to require or permit a child under 15 to work, and Sectoral Determination 10 is the exception for advertising, artistic and cultural work. The permit is granted to the employer, meaning whoever engages the child for the work, paid or not and even as an independent contractor. When you only represent the child, the determination calls you the "agent", and the client who books the child is usually the employer who needs the permit. If your agency engages children itself and supplies them to clients, you may be the employer and need the permit yourself.
 
@@ -60,8 +60,8 @@ Sectoral Determination 10, clause 6 (deductions), Acts Online: https://www.acts.
 Sectoral Determination 10, clause 7 (prohibited acts concerning pay), Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/sd10_nr882_7__prohibited_acts_concerning_pay.php
 Sectoral Determination 10, clause 8 (hours of work), Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/sd10_nr882_8__hours_of_work.php
 Sectoral Determination 10, clause 22 (definitions of agent and employment), Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/sd10_nr882_22__definitions.php
-Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clause 14, children): https://arb.org.za/code-file-downloads/Section_II_General_Principles-v2026-04-07.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clause 14, children): https://www.arb.org.za/
 Criminal Law (Sexual Offences and Related Matters) Amendment Act 32 of 2007, section 45 (obligations of employers), Acts Online: https://www.acts.co.za/criminal-law-sexual-offences-and-related-matters-amendment-act-2007/45__obligations_of_employers_i.php
 Employment Services Act 4 of 2014, Government Gazette 37539 (definition of private employment agency, section 15): https://www.gov.za/sites/default/files/gcis_document/201409/37539act4of2014employservices7apr2014.pdf
 Protection of Personal Information Act 4 of 2013, section 35 (general authorisation concerning personal information of children), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/35__general_authorisation_conc.php
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

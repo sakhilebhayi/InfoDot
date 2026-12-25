@@ -162,7 +162,7 @@ Checked on 25 December 2026. Most grants pay for a project or tour and not for a
 - SAMPRA Development Fund, travel and touring. Status: 2026 call closed 16 March 2026, watch for the next. For SAMPRA members who have earned at least R3,000 from SAMPRA and hold an invitation. The artist applies.
 - Concerts SA Mobility Fund. Status: not confirmed for 2027. In 2025 it paid up to R45,000 for tours in South Africa and the region. Watch Music In Africa's opportunities page.
 - Mzansi Golden Economy, Department of Sport, Arts and Culture. Status: 2026/27 call closed 1 February 2026, recurs yearly. Check its rules for touring.
-- National Arts Council project funding. Status: closed 13 March 2026, recurs yearly, up to R350,000 for arts projects, music included.
+- National Arts Council project funding. Status: closed 13 March 2026, has run yearly, up to R350,000 for arts projects, music included. The Minister dissolved its council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 call was listed on 25 December 2026, so check nac.org.za before you plan on it.
 - NYDA Grant Programme. Status: continuing. Ages 18 to 35, turnover not above R750,000. nyda.gov.za, 0800 58 58 58.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, rules not confirmed. Includes music. Ask whether agencies qualify: 086 010 3703.
 Associations: directories list a Music Managers Forum of South Africa, but its site did not open when we checked, so confirm that it is active before you pay a fee. The International Music Managers Forum publishes a model agreement with notes.
@@ -200,4 +200,6 @@ Music In Africa, SAMPRA Development Fund 2026 call: https://musicinafrica.net/ma
 Music In Africa, Concerts SA Mobility Fund call for 2025 tours: https://musicinafrica.net/magazine/open-call-concerts-sa-mobility-fund/
 National Arts Council, 2026/27 annual project funding: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
+National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Last reviewed: 2026-12-25.

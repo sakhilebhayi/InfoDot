@@ -54,6 +54,6 @@ Acts Online, Medicines and Related Substances Act, section 14 (sale of unregiste
 Acts Online, Medicines and Related Substances Act, section 20 (false or misleading advertisements): https://www.acts.co.za/medicines-/20__publication_or_distribution_of_false_.php
 SAHPRA, Guideline for Borderline Products, SAHPGL-CRO-01 v1, 4 August 2022 (sections 1, 3 and 4): https://www.sahpra.org.za/wp-content/uploads/2022/08/SAHPGL-CRO-01_v1-Guideline-for-Borderline-Products-1.pdf
 Department of Health, Regulation: Labelling and advertising, GN R908 of 1977 as amended (subregulation 7): https://www.health.gov.za/wp-content/uploads/2026/07/Cosmetics-n-disinfectants-Regs-GNR-2567-of-Nov-1985.pdf
-Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clause 6.1): https://www.arb.org.za/code-file-downloads/Appendix_Cosmetics%202026.pdf
+Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clause 6.1): https://www.arb.org.za/
 SAHPRA, Consolidated Schedules (July 2026): https://www.sahpra.org.za/document/consolidated-schedules-july-2026/
 Last reviewed: 2026-12-15
