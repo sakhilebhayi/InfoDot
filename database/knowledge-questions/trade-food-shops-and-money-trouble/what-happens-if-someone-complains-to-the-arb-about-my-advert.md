@@ -45,8 +45,8 @@ Today, check that you hold current evidence for every factual claim in the adver
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Procedural Guide (version 2026-09-23): https://arb.org.za/ARB_codes_2026_versioned/Sections_versioned_2026/Procedural_Guide_v2026-09-23.pdf
-Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clause 4.1 substantiation, version 2026-04-07): https://arb.org.za/code-file-downloads/Section_II_General_Principles-v2026-04-07.pdf
-Advertising Regulatory Board, Lodge a complaint: https://www.arb.org.za/Lodge_a_complaint/
-Advertising Regulatory Board, Tutorials and FAQs: https://www.arb.org.za/About-us/Tutorials_FAQs/
+Advertising Regulatory Board, Procedural Guide (version 2026-09-23): https://www.arb.org.za/
+Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clause 4.1 substantiation, version 2026-04-07): https://www.arb.org.za/
+Advertising Regulatory Board, Lodge a complaint: https://www.arb.org.za/
+Advertising Regulatory Board, Tutorials and FAQs: https://www.arb.org.za/
 Last reviewed: 2026-12-13

@@ -48,7 +48,7 @@ Today, take the last brand brief you received and check it against steps 1 to 7,
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Code of Advertising Practice, Appendix K Social Media Code (clause 6): https://www.arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Appendix K Social Media Code (clause 6): https://www.arb.org.za/
 Acts Online, Copyright Act 98 of 1978, section 21 (ownership of copyright): https://www.acts.co.za/copyright-act-1978/21_ownership_of_copyright.php
 Acts Online, Copyright Act 98 of 1978, section 22 (assignment and licences): https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
 SARS, GEN-REG-01-G06 Taxation of Income Received by Social Media Influencers and Content Creators, External Guide (effective 20 October 2026): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf

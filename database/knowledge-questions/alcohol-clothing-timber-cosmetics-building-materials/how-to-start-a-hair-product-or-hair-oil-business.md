@@ -51,5 +51,5 @@ Department of Health, Foodstuffs, Cosmetics and Disinfectants Act 54 of 1972 (de
 Department of Health, Regulation: Labelling and advertising, GN R908 of 1977 as amended (subregulation 27, coal-tar hair dyes): https://www.health.gov.za/wp-content/uploads/2026/07/Cosmetics-n-disinfectants-Regs-GNR-2567-of-Nov-1985.pdf
 SAHPRA, Medicines and Related Substances Act 101 of 1965 as published in Government Gazette 40869 (definition of medicine): https://www.sahpra.org.za/wp-content/uploads/2019/09/Medicines-and-Related-Substances-Act_101-of-1965_Act_GG-40869_2017-05-26.pdf
 SAHPRA, Consolidated Schedules (July 2026): https://www.sahpra.org.za/document/consolidated-schedules-july-2026/
-Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clause 7.1, hair products): https://www.arb.org.za/code-file-downloads/Appendix_Cosmetics%202026.pdf
+Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clause 7.1, hair products): https://www.arb.org.za/
 Last reviewed: 2026-12-15

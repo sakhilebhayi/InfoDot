@@ -48,6 +48,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 Copyright Act 98 of 1978, section 21 (ownership of copyright), Acts Online: https://www.acts.co.za/copyright-act-1978/21_ownership_of_copyright.php
 Copyright Act 98 of 1978, section 22 (assignment and licences), Acts Online: https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
 Consumer Protection Act 68 of 2008, section 41 (false, misleading or deceptive representations), Acts Online: https://www.acts.co.za/consumer-protection-act-2008/41_false_misleading_or_deceptive_representations.php
-Advertising Regulatory Board, The Codes: https://www.arb.org.za/The_Codes/
+Advertising Regulatory Board, The Codes: https://www.arb.org.za/
 SARS, Provisional tax (who is a provisional taxpayer): https://www.sars.gov.za/types-of-tax/provisional-tax/
 Last reviewed: 2026-12-13

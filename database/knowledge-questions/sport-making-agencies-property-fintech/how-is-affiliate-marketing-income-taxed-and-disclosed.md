@@ -44,6 +44,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 
 ## Sources
 SARS, Guide on the taxation of income received by social media influencers and content creators (GEN-REG-01-G06): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf
-Advertising Regulatory Board, Code of Advertising Practice, Appendix K (social media): https://arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Appendix K (social media): https://www.arb.org.za/
 SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
 Last reviewed: 2026-12-25

@@ -47,7 +47,7 @@ This is general information, not legal, tax or accounting advice. For your own s
 Department of Health, Foodstuffs, Cosmetics and Disinfectants Act 54 of 1972 (definition of cosmetic): https://www.health.gov.za/wp-content/uploads/2025/02/FOODSTUFFS-COSMETICS-AND-DISINFECTANTS-ACT-1.pdf
 SAHPRA, Guideline for Borderline Products, SAHPGL-CRO-01 v1, 4 August 2022 (section 1, sunburn protectants): https://www.sahpra.org.za/wp-content/uploads/2022/08/SAHPGL-CRO-01_v1-Guideline-for-Borderline-Products-1.pdf
 Government Gazette 41766, Notice 393 of 2018, Standards matters (scope of SANS 1557, sunscreen products): https://www.gov.za/sites/default/files/gcis_document/201807/41766gen393.pdf
-Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clauses 7.1.5 and 7.3): https://www.arb.org.za/code-file-downloads/Appendix_Cosmetics%202026.pdf
+Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clauses 7.1.5 and 7.3): https://www.arb.org.za/
 Government Gazette 41351, Notice R1469 of 22 December 2017, draft cosmetics regulations (Annex V, UV filters allowed in cosmetics): https://www.gov.za/sites/default/files/gcis_document/201712/41351rg10790gon1469s.pdf
 Acts Online, Consumer Protection Act 68 of 2008, section 61 (liability for damage caused by goods): https://www.acts.co.za/consumer-protection-act-2008/61_liability_for_damage_caused_by_goods
 Last reviewed: 2026-12-15
