@@ -10,6 +10,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\Topic;
 use App\Models\User;
+use App\Services\Departments\DepartmentRecords;
 
 /**
  * Where in the signed-in area the current request is: the page title and the
@@ -190,6 +191,8 @@ class NavSection
             [['businesses.featured'], fn () => [$businesses, ['How featuring works', null]]],
             [['business.processes'], fn () => self::business(['Processes', null])],
             [['business.processes.*'], fn () => self::business(['Processes', route('business.processes', request()->route('team'))], [self::firstMatch(self::PROCESS_PAGES, 'Process'), null])],
+            [['business.departments'], fn () => self::business(['Departments', null])],
+            [['business.departments.*'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), null])],
             [['business.insights'], fn () => self::business(['Insights', null])],
             [['inbox.*'], fn () => [['Inbox', route('inbox')], ['Enquiry', null]]],
             [['business.report*'], fn () => self::business(['Report', null])],
@@ -255,6 +258,14 @@ class NavSection
     private static function business(array ...$rest): array
     {
         return [['Business Network', route('businesses.index')], [self::teamName(), route('business.show', request()->route('team'))], ...$rest];
+    }
+
+    private static function departmentName(): string
+    {
+        $team = request()->route('team');
+        $key = (string) request()->route('key');
+
+        return $team instanceof Team ? app(DepartmentRecords::class)->of($team)->get($key)?->label() ?? 'Department' : 'Department';
     }
 
     private static function teamName(): string

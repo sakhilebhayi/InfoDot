@@ -76,3 +76,17 @@
 .ix-makeproc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
 .ix-makeproc .ix-hint { margin: 0; flex: 1 1 260px; }
 
+
+/* Departments (Business Operating System R1): the register and one department's page. */
+.ix-depts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.ix-depts > * { margin: 0; }
+.ix-depts .ix-hint + form { margin-top: 12px; }
+.ix-depts__do { width: 1%; white-space: nowrap; }
+.ix-depts__do .ix-actions { flex-wrap: nowrap; }
+
+@media (max-width: 767px) {
+    .ix-depts td[data-label]::before { content: attr(data-label) ': '; color: var(--ix-text-2); }
+    .ix-depts td.muted { white-space: normal; }
+    .ix-depts__do { width: auto; }
+    .ix-depts td.ix-depts__do { padding-top: 8px; }
+}

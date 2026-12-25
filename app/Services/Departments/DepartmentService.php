@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Brains\BrainsKnowledge;
 use App\Support\Departments;
+use App\Support\DepartmentSizes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -76,6 +77,24 @@ class DepartmentService
         $this->tellBrains($team, $key);
 
         return $department;
+    }
+
+    /** Switches on what is suggested for a business of this size. Only for a business that has set up no department yet, so nothing is overwritten. */
+    public function start(Team $team, int $employees): bool
+    {
+        return DB::transaction(function () use ($team, $employees): bool {
+            Team::whereKey($team->id)->lockForUpdate()->first();
+
+            if (BusinessDepartment::where('team_id', $team->id)->exists()) {
+                return false;
+            }
+
+            foreach (DepartmentSizes::suggest($employees) as $key => $as) {
+                $this->save($team, $key, ['joined_to' => $as['joined_to'], 'name' => $as['plain'] ? Departments::all()[$key]['plain_name'] : null]);
+            }
+
+            return true;
+        });
     }
 
     /** Puts someone of the business in the department, or changes whether they head it. A new head takes over from the one before. */
