@@ -26,7 +26,7 @@ What to do
 1. Decide the goal, such as visits to your shop, orders or bookings, and how you will count it, for example a unique discount code per influencer.
 2. Make a shortlist of creators your customers already follow, and check their audience, comments and past posts.
 3. Approach them personally, explain the product honestly, and ask what they charge or would accept.
-4. Put the agreement in writing, for example drafted in Dot.docs and signed through Dot.Engage, covering the brief, number and type of posts, dates, payment, disclosure, who owns the content and whether you may reuse it.
+4. Put the agreement in writing, for example drafted in Dot.docs and signed through Dot.Engage, covering the brief, number and type of posts, dates, payment, disclosure, who owns the content and whether you may reuse it. If the influencer is to transfer the copyright to you or give you an exclusive licence, have it signed in ink, or ask a lawyer which electronic signature is safe.
 5. Give the influencer accurate facts about the product and any rules for your industry, and ask to see claims before posting.
 6. Check that each post carries #AD, #Advertisement or #Sponsored and any platform label, and ask for a correction if it does not.
 7. After the campaign, compare the cost with the enquiries and sales from the code or link.
@@ -48,4 +48,4 @@ Advertising Regulatory Board, Appendix K Social Media Code: https://arb.org.za/c
 Advertising Regulatory Board, The Codes: https://www.arb.org.za/The_Codes/
 TikTok Ads Help Center, How to turn on the commercial content disclosure setting: https://ads.tiktok.com/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
 Enterprise Nation, How to find influencers: https://www.enterprisenation.com/learn-something/how-to-find-influencers
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25
