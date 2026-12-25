@@ -9,6 +9,7 @@ use App\Models\BusinessProcessVersion;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Connect\TokenIssuer;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
 use App\Support\Processes\ProcessShape;
@@ -46,7 +47,7 @@ class ProcessDocuments
 
     public const FOLDER = 'Procedures';
 
-    public function __construct(private TokenIssuer $tokens, private PlatformAccess $platforms) {}
+    public function __construct(private TokenIssuer $tokens, private PlatformAccess $platforms, private DepartmentAccess $departments) {}
 
     /** Saving procedures to Dot.Files is switched on here, Connect is on, and InfoDot may write documents there. */
     public function isOn(): bool
@@ -67,7 +68,8 @@ class ProcessDocuments
     {
         $team = $version->process->team;
 
-        if ($version->status !== BusinessProcessVersion::APPROVED || ! $this->isOnFor($team)) {
+        // Dot.Files has its own access, so a private department's procedure stays here.
+        if ($version->status !== BusinessProcessVersion::APPROVED || ! $this->isOnFor($team) || $this->departments->isPrivate($team, $version->process->department)) {
             return false;
         }
 
@@ -121,6 +123,11 @@ class ProcessDocuments
         // A newer version was approved before this one went: the newer one is the procedure now.
         if ((int) $process->current_version_id !== (int) $version->id) {
             return $this->finish($version, self::SKIPPED, 'A later version was approved before this one reached Dot.Files.');
+        }
+
+        // Its department became private while this waited.
+        if ($this->departments->isPrivate($team, $process->department)) {
+            return $this->finish($version, self::SKIPPED, 'This process is in a private department, so its procedure stays in InfoDot.');
         }
 
         $person = $version->files_person_id !== null ? User::find($version->files_person_id) : null;

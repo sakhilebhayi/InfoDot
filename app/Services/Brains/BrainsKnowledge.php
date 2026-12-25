@@ -8,6 +8,7 @@ use App\Models\Solutions;
 use App\Models\Steps;
 use App\Models\Team;
 use App\Services\Connect\TokenIssuer;
+use App\Services\Departments\DepartmentAccess;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -29,7 +30,7 @@ class BrainsKnowledge
 
     private const MAX_ATTEMPTS = 25;
 
-    public function __construct(private TokenIssuer $tokens) {}
+    public function __construct(private TokenIssuer $tokens, private DepartmentAccess $departments) {}
 
     public function process(BusinessProcess $process): void
     {
@@ -46,7 +47,8 @@ class BrainsKnowledge
         $ref = 'process:'.$process->uuid;
         $version = $process->current_version_id ? BusinessProcessVersion::find($process->current_version_id) : null;
 
-        if ($process->status !== BusinessProcess::APPROVED || $version === null) {
+        // The whole business can ask Brains, so a private department's procedures are never given to it.
+        if ($process->status !== BusinessProcess::APPROVED || $version === null || $this->departments->isPrivate($team, $process->department)) {
             $this->forget((string) $team->uuid, $ref);
 
             return;

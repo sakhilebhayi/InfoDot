@@ -631,7 +631,7 @@ class ProcessInsightsPinTest extends TestCase
     {
         $other = Team::factory()->create(['user_id' => $this->owner->id, 'personal_team' => true]);
 
-        $this->assertSame([], app(ProcessInsights::class)->for($other));
+        $this->assertSame([], app(ProcessInsights::class)->for($other, $this->owner));
     }
 
     public function test_for_leaves_out_retired_unapproved_and_other_teams_processes_and_ranks_the_rest(): void
@@ -665,7 +665,7 @@ class ProcessInsightsPinTest extends TestCase
         }
         $this->finished('2026-11-02', process: $alpha);
 
-        $all = app(ProcessInsights::class)->for($this->team->fresh());
+        $all = app(ProcessInsights::class)->for($this->team->fresh(), $this->owner);
 
         $this->assertSame(['Charlie', 'Bravo', 'Taking on a new client', 'Alpha'], array_map(fn (array $i) => $i['process']->name, $all));
         $this->assertSame(array_keys($this->insights()), array_keys($all[0]));
@@ -676,7 +676,7 @@ class ProcessInsightsPinTest extends TestCase
         $this->approvedProcess('Zulu');
         $this->approvedProcess('Alpha');
 
-        $all = app(ProcessInsights::class)->for($this->team->fresh());
+        $all = app(ProcessInsights::class)->for($this->team->fresh(), $this->owner);
 
         $this->assertSame(['Alpha', 'Taking on a new client', 'Zulu'], array_map(fn (array $i) => $i['process']->name, $all));
     }

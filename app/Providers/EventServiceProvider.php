@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Listeners\Connect\RecordConnectEvents;
 use App\Listeners\DeactivateBookingProvider;
+use App\Listeners\LeaveDepartments;
 use App\Listeners\RecordSeatReleased;
 use App\Listeners\SendMembershipChange;
 use App\Listeners\SendVerificationEmailSafely;
@@ -40,7 +41,7 @@ class EventServiceProvider extends ServiceProvider
             SendVerificationEmailSafely::class,
         ],
         // Platforms that copy a company's membership are told at once (see MembershipWebhook).
-        TeamMemberRemoved::class => [[SendMembershipChange::class, 'handleRemoved'], RecordSeatReleased::class, DeactivateBookingProvider::class, [RecordConnectEvents::class, 'memberRemoved']],
+        TeamMemberRemoved::class => [[SendMembershipChange::class, 'handleRemoved'], RecordSeatReleased::class, DeactivateBookingProvider::class, LeaveDepartments::class, [RecordConnectEvents::class, 'memberRemoved']],
         TeamMemberUpdated::class => [[SendMembershipChange::class, 'handleUpdated'], [RecordConnectEvents::class, 'memberUpdated']],
         // R-81 Dot Connect: the same changes, and the ones the webhook never carried, as events for every platform (off until CONNECT_ENABLED).
         TeamMemberAdded::class => [[RecordConnectEvents::class, 'memberAdded']],

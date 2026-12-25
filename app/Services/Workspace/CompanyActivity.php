@@ -10,6 +10,7 @@ use App\Models\BusinessProcessEvent;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Knowledge\InAppNotices;
 use App\Services\Processes\ProcessAccess;
 use Carbon\CarbonInterface;
@@ -51,7 +52,7 @@ class CompanyActivity
     /** Process events that ask someone for something. */
     private const PROCESS_HIGH = ['submitted', 'form_start_refused'];
 
-    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private PlatformActivityFeed $platforms) {}
+    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private PlatformActivityFeed $platforms, private DepartmentAccess $departments) {}
 
     /**
      * @return list<array{key: string, title: string, what: string, who: ?string, at: CarbonInterface, url: ?string, priority: string, more: int}>
@@ -86,23 +87,26 @@ class CompanyActivity
     private function processEvents(Team $team, User $user, Carbon $since): array
     {
         $events = BusinessProcessEvent::where('team_id', $team->id)->where('created_at', '>=', $since)
-            ->with(['user:id,name', 'run:id,uuid,process_id'])->latest('id')->limit(200)->get();
+            ->with(['user:id,name', 'run:id,uuid,process_id,status'])->latest('id')->limit(200)->get();
         $processes = BusinessProcess::whereIn('id', $events->pluck('process_id')->unique())->get()->keyBy('id')
             ->filter(fn (BusinessProcess $p) => $this->access->canView($user, $p->setRelation('team', $team)));
+        // A process someone sees only for a step they were given shows them the events of their own runs.
+        $whole = $processes->filter(fn (BusinessProcess $p) => $this->departments->seesAll($user, $p));
 
-        return $events->filter(fn (BusinessProcessEvent $e) => $processes->has($e->process_id))->map(function (BusinessProcessEvent $e) use ($processes, $team) {
-            $process = $processes->get($e->process_id);
+        return $events->filter(fn (BusinessProcessEvent $e) => $processes->has($e->process_id)
+            && ($whole->has($e->process_id) || ($e->run !== null && $this->departments->seesRun($user, $e->run->setRelation('process', $processes->get($e->process_id))))))->map(function (BusinessProcessEvent $e) use ($processes, $team) {
+                $process = $processes->get($e->process_id);
 
-            return [
-                'key' => 'process:'.$process->id,
-                'title' => (string) $process->name,
-                'what' => $e->label(),
-                'who' => $e->user?->name,
-                'at' => $e->created_at,
-                'url' => $e->run !== null ? route('business.processes.run', [$team, $e->run]) : route('business.processes.show', [$team, $process]),
-                'priority' => in_array($e->action, self::PROCESS_HIGH, true) ? 'high' : 'normal',
-            ];
-        })->values()->all();
+                return [
+                    'key' => 'process:'.$process->id,
+                    'title' => (string) $process->name,
+                    'what' => $e->label(),
+                    'who' => $e->user?->name,
+                    'at' => $e->created_at,
+                    'url' => $e->run !== null ? route('business.processes.run', [$team, $e->run]) : route('business.processes.show', [$team, $process]),
+                    'priority' => in_array($e->action, self::PROCESS_HIGH, true) ? 'high' : 'normal',
+                ];
+            })->values()->all();
     }
 
     /** @return list<Entry> */

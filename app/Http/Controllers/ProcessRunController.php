@@ -54,7 +54,7 @@ class ProcessRunController extends Controller
     public function show(Request $request, Team $team, ProcessRun $run): View
     {
         $user = $request->user();
-        abort_unless((int) $run->team_id === (int) $team->id && $this->access->canView($user, $run->process), 404);
+        abort_unless((int) $run->team_id === (int) $team->id && $this->access->canViewRun($user, $run), 404);
 
         $run->load(['process', 'version:id,number', 'starter:id,name', 'steps.assignee:id,name', 'steps.doer:id,name', 'steps.signOffAsker:id,name', 'steps.holder:id,name']);
 

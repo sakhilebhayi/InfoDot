@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BusinessGoal;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\ProcessRecommendations;
@@ -33,7 +34,7 @@ class JourneyProgressController extends Controller
             'canManage' => $access->approves($user, $team),
             // Phase E, behind its own switch: the business's open goals, with the latest figure entered for each.
             'goals' => app(GoalsFeature::class)->available()
-                ? BusinessGoal::where('team_id', $team->id)->where('status', BusinessGoal::OPEN)->with('entries')->orderBy('due_on')->get()
+                ? app(DepartmentAccess::class)->goals(BusinessGoal::where('team_id', $team->id)->where('status', BusinessGoal::OPEN), $user, $team)->with('entries')->orderBy('due_on')->get()
                 : null,
             // Phase D, behind its own switch: library processes recommended from what the business said about itself.
             'recommended' => app(RecommendationsFeature::class)->available() ? $recommendations->for($team) : null,
