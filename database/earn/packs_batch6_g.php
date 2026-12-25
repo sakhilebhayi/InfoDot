@@ -29,7 +29,7 @@ return [
         'sources' => "Foodstuffs, Cosmetics and Disinfectants Act 54 of 1972, section 1, definitions: Acts Online: https://source.acts.co.za/foodstuffs-cosmetics-and-disinfectants-act-1972/1_definitions.php: undated\n"
             ."Foodstuffs, Cosmetics and Disinfectants Act 54 of 1972, section 2: Acts Online: https://source.acts.co.za/foodstuffs-cosmetics-and-disinfectants-act-1972/2_prohibition_of_sale_manufacture_or_importation_of_certain_articles.php: undated\n"
             ."Regulations: Labelling, advertising and composition of cosmetics: Draft: South African Government: https://www.gov.za/ts/documents/notices/foodstuffs-cosmetics-and-disinfectants-act-regulations-labelling-advertising-and: undated\n"
-            ."Code of Advertising Practice, Appendix: Cosmetics, version 2026-03: Advertising Regulatory Board: http://www.arb.org.za/ARB_codes_2026_versioned/Appendices_versioned_2026/Appendix_Cosmetics_v2026-03.pdf: 2026-03\n"
+            ."Code of Advertising Practice, Appendix: Cosmetics, version 2026-03: Advertising Regulatory Board: https://www.arb.org.za/: 2026-03\n"
             ."Frequently asked questions: Cosmetic, Toiletry and Fragrance Association of South Africa: https://ctfa.co.za/faq: undated\n"
             ."Compulsory specification for chemical disinfectants, VC 8054, Government Gazette 41186, Notice 1119: Department of Trade and Industry: https://www.gov.za/sites/default/files/gcis_document/201710/41186gon1119.pdf: 2017-10-20\n"
             ."Hazardous Substances Act 15 of 1973: South African Government: https://www.gov.za/sites/default/files/gcis_document/201504/act-15-1973.pdf: 1973\n"
