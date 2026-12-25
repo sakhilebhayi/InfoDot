@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\ProcessTemplate;
 use App\Models\Team;
+use App\Support\Processes\CreativeIndustries;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 /**
- * The public process template library. The list (owner, 2026-12-11) shows every published template by stage. Each template also has
+ * The public process template library. The list (owner, 2026-12-11) shows every published template by stage, and the entertainment and
+ * creative ones by industry (owner, 2026-12-25). Each template also has
  * its own public page (owner, 2026-12-15: so the processes can be found in search): its purpose, steps and sources can be read by
  * anyone. Using one, which makes it the business's own process, still happens inside a business. Only published templates are shown.
  */
@@ -19,18 +21,21 @@ class ProcessLibraryController extends Controller
     {
         $templates = ProcessTemplate::published()->orderBy('title')->get(['slug', 'title', 'function', 'maturity', 'stage']);
 
+        [$creative, $general] = $templates->partition(fn (ProcessTemplate $template): bool => CreativeIndustries::covers($template));
+
         $stages = collect(ProcessShape::STAGES)
             ->map(fn (array $stage, string $key): array => [
                 'key' => $key,
                 'name' => $stage['name'],
                 'about' => $stage['about'],
-                'templates' => $templates->filter(fn (ProcessTemplate $template): bool => $template->stageKey() === $key)->values(),
+                'templates' => $general->filter(fn (ProcessTemplate $template): bool => $template->stageKey() === $key)->values(),
             ])
             ->filter(fn (array $stage): bool => $stage['templates']->isNotEmpty())
             ->values();
 
         return view('process-library', [
             'stages' => $stages,
+            'industries' => CreativeIndustries::group($creative),
             'total' => $templates->count(),
             'team' => $this->team(),
         ]);
@@ -42,9 +47,12 @@ class ProcessLibraryController extends Controller
         abort_unless($template->isPublished(), 404);
         $level = ProcessShape::level($request->query('level'));
         $stage = $template->stageKey();
+        $creative = CreativeIndustries::covers($template);
 
         $related = ProcessTemplate::published()->whereKeyNot($template->getKey())->orderBy('title')->get(['slug', 'title', 'function', 'maturity', 'stage'])
-            ->filter(fn (ProcessTemplate $other): bool => $other->stageKey() === $stage)
+            ->filter(fn (ProcessTemplate $other): bool => CreativeIndustries::covers($other) === $creative && ($creative || $other->stageKey() === $stage))
+            // Another business in the same industry is the closest match, so those come first.
+            ->when($creative, fn ($others) => $others->sortByDesc(fn (ProcessTemplate $other): bool => CreativeIndustries::industryOf($other) === CreativeIndustries::industryOf($template)))
             ->take(6)
             ->values();
 

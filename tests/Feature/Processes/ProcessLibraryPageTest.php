@@ -52,6 +52,40 @@ class ProcessLibraryPageTest extends TestCase
         $this->assertStringContainsString('href="'.route('login').'"', $html);
     }
 
+    public function test_the_creative_processes_are_listed_by_industry_and_kept_out_of_the_stages(): void
+    {
+        $this->loadAndPublish(['registering-the-business']);
+        $this->get(route('process-library'))->assertOk()->assertDontSee('Entertainment and creative industries');
+
+        TemplateDrafts::load(database_path('processes/industry_creative_podcasting.php'));
+        $podcast = ProcessTemplate::query()->where('slug', 'starting-a-podcast-business')->firstOrFail();
+        $podcast->update(['status' => ProcessTemplate::PUBLISHED]);
+
+        $html = html_entity_decode((string) $this->get(route('process-library'))->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+        $this->assertStringContainsString('2 ready-made processes', $html);
+        $this->assertStringContainsString('href="#creative"', $html);
+        $this->assertSame(1, substr_count($html, 'href="'.route('process-library.show', $podcast).'"'), 'listed once, by industry');
+        $creative = Str::after($html, 'id="creative"');
+        $this->assertStringContainsString('Podcasting and online radio', $creative);
+        $this->assertStringContainsString($podcast->title, $creative);
+
+        $this->get(route('process-library.show', $podcast))->assertOk()->assertSee('Entertainment and creative industries');
+        $this->get('/about')->assertOk()->assertSee('building a creative business');
+    }
+
+    public function test_the_creative_processes_do_not_lead_a_business_to_start_with_them(): void
+    {
+        $this->loadAndPublish(['registering-the-business']);
+        TemplateDrafts::load(database_path('processes/industry_creative_podcasting.php'));
+        ProcessTemplate::query()->where('function', 'creative')->update(['status' => ProcessTemplate::PUBLISHED]);
+        $owner = User::factory()->create(['email_verified_at' => now()]);
+        $team = Team::factory()->create(['user_id' => $owner->id, 'personal_team' => false]);
+
+        $response = $this->actingAs($owner)->get(route('business.processes.templates', $team))->assertOk();
+        $this->assertSame(['registering-the-business'], $response->viewData('startHere')->pluck('slug')->all());
+        $this->actingAs($owner)->get(route('business.processes.templates', [$team, 'area' => 'creative']))->assertOk()->assertSee('Starting a podcast business');
+    }
+
     public function test_with_nothing_published_the_page_says_so_without_a_count(): void
     {
         $html = (string) $this->get(route('process-library'))->assertOk()->getContent();
