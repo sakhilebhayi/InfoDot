@@ -42,6 +42,8 @@ Hire these skills for each book:
 
 Never let the author, the editor and the proofreader be the same person.
 
+A law in force since 29 August 2025, the South African Language Practitioners' Council Act, counts people paid to correct language and style in texts as language practitioners, and makes it an offence for them to work without accreditation or a certificate. We found no notice that registration had opened. Ask an editor what they hold, and ask the Department of Sport, Arts and Culture what is allowed meanwhile.
+
 The low-budget route is one short book that is mostly text, sold first as orders paid in advance, then printed in a run of about 100. Your equipment is a computer, a word processor, design software or a designer, and a dry cupboard for stock.
 
 Two rules save money. Print only what you have a plan to sell. Do not rent an office while you can meet authors in a library or on a call.
@@ -240,4 +242,5 @@ National Arts Council, annual project funding: https://www.nac.org.za/new-call-f
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 Acts Online, Legal Deposit Regulations, regulation 8 (number of copies): https://www.acts.co.za/legal-deposit-act-1997/r484_part_iii__deposit_of_docu
+South African Language Practitioners' Council Act 8 of 2014: https://www.gov.za/documents/south-african-language-practitioners-council-act
 Last reviewed: 2026-12-25.

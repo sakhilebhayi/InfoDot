@@ -17,7 +17,7 @@ You have written a book, perhaps a novel, a memoir, a children's book or a guide
 In short
 Get the book properly edited and designed, then apply to the National Library of South Africa (NLSA) for an ISBN, the international number that identifies your book, with a separate ISBN for each format such as paperback and ebook. Within 14 days of publishing, deposit copies with the legal deposit libraries, as the Legal Deposit Act requires. Copyright in your text belongs to you automatically, so check any contract with a printer, designer or distributor to see what rights it asks for.
 
-When you publish your own book, you are the publisher. That means you pay for editing, proofreading, cover design, layout and printing or ebook conversion, and you keep the sales income after the costs of the channels you sell through. Work out these costs and your expected price before you commit to a print run, because unsold stock ties up money.
+When you publish your own book, you are the publisher. That means you pay for editing, proofreading, cover design, layout and printing or ebook conversion, and you keep the sales income after the costs of the channels you sell through. Work out these costs and your expected price before you commit to a print run, because unsold stock ties up money. Ask a paid editor or proofreader what accreditation they hold: the South African Language Practitioners' Council Act, in force since 29 August 2025, makes it an offence to do that work without it. We found no notice that registration had opened, so ask the Department of Sport, Arts and Culture what is allowed meanwhile.
 
 The NLSA is the official ISBN agency for South Africa. Its ISBN page says it issues ISBNs to South African authors and publishers, that self-publishers apply through its online ISBN portal, that a separate application is needed for each ISBN, and that processing takes 5 to 14 working days. It also says publishers who receive ISBNs are expected to comply with the Legal Deposit Act. Since 19 August 2026, the NLSA has asked that applications be made through the portal rather than by email.
 
@@ -54,4 +54,5 @@ Acts Online, Legal Deposit Act 54 of 1997, section 4 (time of deposit): https://
 Acts Online, Copyright Act 98 of 1978, section 2 (works eligible for copyright, material form): https://www.acts.co.za/copyright-act-1978/2_works_eligible_for_copyright.php
 University of Cape Town ICTS, Copyright 101 (no registration needed in South Africa): https://icts.uct.ac.za/Copyright_101
 Acts Online, Legal Deposit Regulations, regulation 8 (number of copies): https://www.acts.co.za/legal-deposit-act-1997/r484_part_iii__deposit_of_docu
+South African Language Practitioners' Council Act 8 of 2014: https://www.gov.za/documents/south-african-language-practitioners-council-act
 Last reviewed: 2026-12-25
