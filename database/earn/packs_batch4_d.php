@@ -78,7 +78,7 @@ Manage your services on your Business Profile: Google Business Profile Help: htt
 Get more reviews: Google Business Profile Help: https://support.google.com/business/answer/3474122: undated
 Prohibited and restricted content (fake engagement, incentivised reviews): Google Maps contributed content policy: https://support.google.com/contributionpolicy/answer/7400114: undated
 Consumer Protection Act 68 of 2008 (sections 29 and 41): Government of South Africa: https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf: undated
-Code of Advertising Practice Section II General Principles v2025.1 (clause 10 Testimonials): Advertising Regulatory Board: https://www.arb.org.za/assets/section-ii-general-principles-v2025.1.pdf: version 2025.1
+Code of Advertising Practice Section II General Principles v2025.1 (clause 10 Testimonials): Advertising Regulatory Board: https://www.arb.org.za/: version 2025.1
 Protection of Personal Information Act 4 of 2013: Government of South Africa: https://www.gov.za/documents/protection-personal-information-act: undated
 Value-added tax: SARS: https://www.sars.gov.za/types-of-tax/value-added-tax/: read December 2026
 Personal income tax: SARS: https://www.sars.gov.za/types-of-tax/personal-income-tax/: read December 2026
