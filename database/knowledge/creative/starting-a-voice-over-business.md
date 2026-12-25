@@ -5,7 +5,7 @@ topics: Entertainment and creative industries | Starting a business | Revenue ge
 tags: voice over, voice artist, voice actor, narrator, audiobook, dubbing, presenter, mc, master of ceremonies, usage fees, home studio, creative industries, entertainment
 duration: 3
 duration_type: months
-evidence: Based on the Performers' Protection Act, the Copyright Act and POPIA on Acts Online, the South African Guild of Actors and its collective action site on the Competition Commission exemption, a commercial performer agreement of the Commercial Producers Association published by the Parliamentary Monitoring Group, SARS, one studio's rate card dated March 2026, one studio's undated guide to voice prices and news reports on dubbing, read on 25 December 2026. We found no official South African voice-over rate card and no working website for a national voice artists' association, so prices here are guides only.
+evidence: Based on the Performers' Protection Act, the Copyright Act and POPIA on Acts Online, the South African Guild of Actors and its collective action site on the Competition Commission exemption, a commercial performer agreement of the Commercial Producers Association published by the Parliamentary Monitoring Group, SARS, one studio's rate card dated March 2026, one studio's July 2025 guide to voice prices and news reports on dubbing, read on 25 December 2026. We found no official South African voice-over rate card and no working website for a national voice artists' association, so prices here are guides only.
 ---
 A voice-over business sells spoken performance. Someone needs a voice for an advert, a training video, a phone menu, an audiobook or a dubbed series, and pays you to read or act it well and deliver clean sound on time. Many voice artists also present and work as MCs, because the skill is the same: making words easy to listen to.
 
@@ -76,7 +76,7 @@ This is the part that beginners lose money on.
 - Buy-out: one payment for a wide or unlimited use. Ask what it covers, because the word has no single legal meaning. Never accept "all media, worldwide, for ever" at the price of one read.
 - Renewal: a new payment when the period ends.
 Is there an official rate? No published South African rate card was found. The South African Guild of Actors (SAGA) and the Personal Managers' Association received a conditional exemption from the Competition Commission that lets them negotiate suggested minimum rates. The rates are meant as guidance and do not bind every producer. Ask SAGA whether a voice-over guide has been released before you rely on any figure called a "SAGA rate".
-Price guide from one South African studio's website, undated, seen in December 2026: local radio R1,200 to R2,500, national radio R3,000 to R5,000 or more, national TV R6,000 to R10,000 or more, a one to two minute company video R1,500 to R4,000, and audiobooks R2,500 to R6,000 per finished hour. This is one company's opinion.
+Price guide from one South African studio's website, dated July 2025 and updated in May 2026: local radio R1,200 to R2,500, national radio R3,000 to R5,000 or more, national TV R6,000 to R10,000 or more, a one to two minute company video R1,500 to R4,000, and audiobooks R2,500 to R6,000 per finished hour. This is one company's opinion.
 Example only: recording fee R1,500, plus R2,500 for three months of online use in South Africa, plus R500 for a rush job. Total R4,500. A renewal for three more months at R2,500 would be a new invoice.
 Done when: you have a one-page price list with recording, usage, extra versions, script changes after recording, rush work and travel, for example in Dot.Sheet.
 
@@ -184,7 +184,7 @@ South African Guild of Actors, about the Competition Commission exemption, 12 Ma
 SAGA collective action site, voice-over section: https://collective-action.org.za/docs-category/voice-over/
 Commercial Producers Association, performer agreement for international media content 2023, on the Parliamentary Monitoring Group site: https://static.pmg.org.za/Annex_BB_CPA_and_ACA_Annexure_A.pdf
 Bigmouth Studios, rates from 1 March 2026 to 28 February 2027 (an example, not a recommendation): https://www.bigmouthstudios.co.za/rates/
-PRBLMTiC, what to charge for voice-overs in South Africa (one studio's undated guide): https://problematic.co.za/how-much-should-you-charge-for-voice-overs-in-south-africa/
+PRBLMTiC, what to charge for voice-overs in South Africa (one studio's guide, July 2025): https://problematic.co.za/how-much-should-you-charge-for-voice-overs-in-south-africa/
 The Media Online, report on dubbed series, September 2025: https://themediaonline.co.za/2025/09/the-future-of-entertainment-sounds-different/
 TV with Thinus, report on StarTimes dubbing studios, September 2022: https://teeveetee.blogspot.com/2022/09/startimes-media-sa-continues-to-create.html
 VoiceMe, directory of South African voice artists: https://voiceme.co.za/
