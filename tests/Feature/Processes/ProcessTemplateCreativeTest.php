@@ -18,7 +18,31 @@ class ProcessTemplateCreativeTest extends ProcessTemplateBatchTwoTest
     protected const STAGE = 'start';
 
     protected const SLUGS = [
+        'starting-a-film-and-tv-production-company',
+        'starting-a-video-production-business',
+        'starting-a-post-production-and-editing-business',
+        'starting-an-animation-and-visual-effects-studio',
+        'starting-a-film-equipment-rental-business',
+        'starting-a-screenwriting-business',
+        'starting-an-independent-record-label',
+        'starting-a-music-recording-studio',
+        'earning-from-your-own-music',
+        'starting-an-artist-management-and-booking-agency',
+        'starting-a-dj-business',
         'starting-a-podcast-business',
+        'starting-an-online-radio-station',
+        'starting-an-advertising-or-creative-agency',
+        'starting-an-outdoor-advertising-business',
+        'starting-a-graphic-design-studio',
+        'starting-an-event-management-company',
+        'promoting-a-concert-or-festival',
+        'starting-a-stage-sound-and-lighting-business',
+        'starting-a-voice-over-business',
+        'producing-a-theatre-show',
+        'starting-a-content-creator-business',
+        'starting-a-video-game-studio',
+        'starting-a-fashion-label',
+        'starting-a-book-publishing-business',
     ];
 
     public function test_every_creative_process_has_an_industry_and_no_journey_level(): void

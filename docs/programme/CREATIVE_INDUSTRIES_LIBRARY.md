@@ -25,6 +25,6 @@ STATUS_TABLE
 | Talent and performing arts | Talent and modelling agency, dance and performing arts studio, comedy |
 | Content creators and digital media | Creator management, digital publication, online courses |
 | Games and interactive entertainment | Esports events, gaming lounge or VR arcade, virtual and augmented reality studio |
-| Fashion and beauty for the screen and stage | Makeup and special effects, costume and wardrobe |
+| Fashion, costume and beauty | Makeup and special effects, costume and wardrobe |
 | Books, language and culture | Audiobooks, visual arts and craft, heritage experiences |
 | Across industries | Merchandise, intellectual property licensing |

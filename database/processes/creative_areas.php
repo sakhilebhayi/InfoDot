@@ -11,7 +11,7 @@ return [
         'performance' => 'Talent and performing arts',
         'digital' => 'Content creators and digital media',
         'games' => 'Games and interactive entertainment',
-        'fashion' => 'Fashion and beauty for the screen and stage',
+        'fashion' => 'Fashion, costume and beauty',
         'publishing' => 'Books, language and culture',
     ],
     'processes' => [
@@ -37,5 +37,8 @@ return [
         'starting-a-voice-over-business' => 'performance',
         'producing-a-theatre-show' => 'performance',
         'starting-a-content-creator-business' => 'digital',
+        'starting-a-video-game-studio' => 'games',
+        'starting-a-fashion-label' => 'fashion',
+        'starting-a-book-publishing-business' => 'publishing',
     ],
 ];
