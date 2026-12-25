@@ -79,7 +79,7 @@ Holding the money: we found no law that gives managers a trust account like an a
 Done when: the account is open and a sample statement adds up.
 
 ## Step 5: Ask whether you are an employment agency
-The Employment Services Act says no person may charge a work seeker a fee for providing employment services, and calls anyone who provides such services for gain a private employment agency. The definition includes referring work seekers to employers and helping employers to recruit.
+The Employment Services Act says no person may charge a work seeker a fee for providing employment services, and calls anyone who provides such services for gain a private employment agency. The definition includes referring work seekers to employers and helping employers to recruit. A transitional rule in Schedule 2 lets agencies charge work seekers only the fees that older regulations allowed, until the Minister publishes a notice.
 Does it cover a manager who takes commission from an artist? This is unsettled. One view is that a performer selling shows to many promoters runs a business and is not looking for a job. The other is that "work seeker" means any person looking for work, and SARS's film guide itself compares the performer's agent to an employment agency. We found no court decision on music managers.
 What to do:
 1. Write to the Department of Employment and Labour. Describe exactly what you do, who signs the show contract, who pays and how you earn. Ask whether you must register and whether you may charge the performer commission.
@@ -160,7 +160,7 @@ Done when: no single act brings more than half of your commission, and every sta
 ## Funding, training and support
 Checked on 25 December 2026. Most grants pay for a project or tour and not for an agency's running costs.
 - SAMPRA Development Fund, travel and touring. Status: 2026 call closed 16 March 2026, watch for the next. For SAMPRA members who have earned at least R3,000 from SAMPRA and hold an invitation. The artist applies.
-- Concerts SA Mobility Fund. Status: not confirmed for 2027. In early 2025 it paid up to R45,000 for tours in South Africa and the region. Watch Music In Africa's opportunities page.
+- Concerts SA Mobility Fund. Status: not confirmed for 2027. In 2025 it paid up to R45,000 for tours in South Africa and the region. Watch Music In Africa's opportunities page.
 - Mzansi Golden Economy, Department of Sport, Arts and Culture. Status: 2026/27 call closed 1 February 2026, recurs yearly. Check its rules for touring.
 - National Arts Council project funding. Status: closed 13 March 2026, recurs yearly, up to R350,000 for arts projects, music included.
 - NYDA Grant Programme. Status: continuing. Ages 18 to 35, turnover not above R750,000. nyda.gov.za, 0800 58 58 58.

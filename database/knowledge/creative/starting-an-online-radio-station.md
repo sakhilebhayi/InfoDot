@@ -163,7 +163,7 @@ Checked on 25 December 2026. Confirm on the official site before you apply.
 - NYDA Grant Programme. Status: continuing. Ages 18 to 35, turnover not above R750,000. nyda.gov.za, 0800 58 58 58.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, criteria not confirmed. Covers digital media and music. Ask whether online radio qualifies: 086 010 3703.
 - National Arts Council. Status: 2026/27 call closed 13 March 2026, recurs yearly. An arts or storytelling series may fit, running costs probably will not.
-- CAPASSO social investment grants. Status: third call announced 9 December 2026, check the closing date. Members only.
+- CAPASSO social investment grants. Status: closed 22 December 2026, two calls a year. Members only.
 Private support: a college, municipality, church or local company may lend a room and a line in return for named airtime. Put it in writing.
 Done when: one suitable source and its next date are in your calendar.
 

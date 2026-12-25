@@ -61,7 +61,7 @@ Done when: you can say in two lines why someone would choose your show or servic
 List your start-up costs, your monthly costs and what must come in to cover them.
 Start-up costs to price: microphone, headphones, stand, software, artwork, company registration if you choose a company, first studio hours.
 Monthly costs: podcast hosting, internet and data, software, editing help, transport, marketing.
-Studio hire, if you need it: rates that studios advertised in December 2026 ran from about R350 to R2,500 an hour depending on cameras and an engineer, with editing charged separately. Ask whether VAT and editing are included.
+Studio hire, if you need it: two studios advertised R850 an hour for audio only and R2,500 an hour with two cameras and basic editing when we read their pages in December 2026. Ask whether VAT and editing are included.
 What advertising can earn: podcast adverts are usually priced per thousand plays, called CPM. The chief operating officer of one South African host said in March 2024 that its average was about R588 per thousand adverts delivered. As a sum, 2,000 plays an episode with one advert is 2 x R588, or about R1,176 an episode, before the host's share. He also said few people make good money from adverts alone. Treat these as one company's old figures, not a promise.
 What production can earn: work out your price from hours. If an episode takes you 2 hours to plan, 2 to record, 6 to edit and 1 to publish, that is 11 hours. At R350 an hour that is R3,850, plus studio hire, plus travel. These are example figures: use your own hourly rate.
 Done when: you have a one-page budget, for example in Dot.Sheet, showing how many episodes or clients a month cover your costs.
@@ -199,6 +199,8 @@ Parliament of South Africa, committee report on the podcasting roundtable, May 2
 South African Podcasters Guild: https://www.sapg.co.za/
 Business News South Africa, report on iono.fm's 2024 advertising figures: https://businessnewssouthafrica.co.za/tech-telco/south-africa-podcast-ad-market-r588-cpm/
 Creative Arts College, Radio and Multimedia Content Practitioner (an example of the qualification, not a recommendation): https://creativearts.co.za/courses/radio-podcasting
+Cape Town Sound, studio rates (an example of a hire price): https://capetownsound.com/rates/
+Soft Creative Lab, podcast studio prices (an example of a hire price): https://softcreativelab.co.za/
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 National Arts Council, 2026/27 annual project funding call: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/

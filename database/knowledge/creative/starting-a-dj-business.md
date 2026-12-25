@@ -162,7 +162,7 @@ Checked on 25 December 2026. Confirm on the official site before you apply. We f
 - Creative Biz Fund, SEDFA and the Department of Small Business Development. Status: launched 26 September 2026, criteria not confirmed. R150 million to start, and music and sound recording is one of its areas. We found no application form. Ask SEDFA whether event DJs qualify: 086 010 3703.
 - SAMRO Music Creation Support Fund. Status: last call opened in September 2026 and has closed, and it has been repeated yearly. Up to R25,000 for SAMRO members to create original music. Useful once you produce.
 - SAMPRA Development Fund. Status: 2026 call closed on 16 March 2026, watch for the next. Covers music production, travel and touring, among others, for SAMPRA members who have earned at least R3,000 from SAMPRA.
-- CAPASSO social investment grants. Status: third call announced 9 December 2026, check the closing date. Up to R200,000, members only.
+- CAPASSO social investment grants. Status: closed 22 December 2026, two calls a year. Up to R200,000, members only.
 Without a grant, hire for the first ten functions and buy from the profit.
 Done when: you have written down which of these fits you and the date you will check it again.
 
