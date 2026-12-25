@@ -5,6 +5,7 @@ namespace App\Services\Guide;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Booking\BookingFeature;
+use App\Services\Departments\DepartmentsFeature;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\InsightsFeature;
@@ -112,6 +113,10 @@ class GuidePages
                 'can' => fn (User $u, ?Team $t): bool => $t !== null && ! $t->personal_team && app(GoalsFeature::class)->available() && $this->goals->canRead($u, $t),
                 'purpose' => 'The goals the business set, and how each is going.',
                 'words' => 'goals targets objectives measure'],
+            'departments' => ['route' => 'business.departments', 'business' => true, 'title' => 'Departments',
+                'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(DepartmentsFeature::class)->available() && $this->access->approves($u, $t),
+                'purpose' => 'The departments the business has, who works in each, who heads it and whether its work is private.',
+                'words' => 'departments department head structure divisions private finance people sales organisation'],
             'activity' => ['route' => 'business.activity', 'business' => true, 'title' => 'Business activity',
                 'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(WorkspaceFeature::class)->available(),
                 'purpose' => 'What changed in the company lately, across InfoDot and the Dot platforms.',

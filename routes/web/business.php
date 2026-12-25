@@ -26,6 +26,7 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\CompanyActivityController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JourneyDeskController;
@@ -132,6 +133,19 @@ Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(
     Route::post('/setup/level', [JourneySetupController::class, 'chooseLevel'])->middleware('throttle:30,1,business.journey.write')->name('.setup.level');
     Route::post('/templates/{template}/start', [JourneyDeskController::class, 'start'])->middleware('throttle:10,1,business.processes.write')->name('.start');
     Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
+});
+
+// Business Operating System R1: the business's departments, for its owner and administrators, behind the departments switch.
+Route::prefix('/business/{team:uuid}/departments')->name('business.departments')->controller(DepartmentController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('/place', 'place')->middleware('throttle:30,1,business.departments.write')->name('.place');
+    Route::post('/start', 'start')->middleware('throttle:30,1,business.departments.write')->name('.start');
+    Route::get('/{key}', 'show')->name('.show');
+    Route::post('/{key}', 'update')->middleware('throttle:60,1,business.departments.write')->name('.update');
+    Route::post('/{key}/on', 'enable')->middleware('throttle:60,1,business.departments.write')->name('.enable');
+    Route::post('/{key}/off', 'disable')->middleware('throttle:60,1,business.departments.write')->name('.disable');
+    Route::post('/{key}/people', 'person')->middleware('throttle:60,1,business.departments.write')->name('.person');
+    Route::delete('/{key}/people/{person}', 'removePerson')->whereNumber('person')->middleware('throttle:60,1,business.departments.write')->name('.person.remove');
 });
 
 // Knowledge to execution, Phase 1: a business's processes, their versions and the runs that follow them.
