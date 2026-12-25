@@ -99,7 +99,7 @@ What to do:
 2. Write a script or an interview list. Get it approved before you book a day.
 3. Make a shot list, with the shots you cannot do without at the top.
 4. Visit the place. Listen for air conditioners, traffic and generators. Find the plugs and the parking.
-5. Check permission. Private places need the owner's written consent. Public places often need a permit. Durban asks for applications at least seven days before, or 14 for larger shoots. Cape Town asks production businesses to register each year. For Johannesburg, ask the City, since we could not confirm a procedure.
+5. Check permission. Private places need the owner's written consent. Public places often need a permit. Durban asks for applications at least seven days before, or 14 for larger shoots, road closures, stunts or special effects. Cape Town asks production businesses to register each year. For Johannesburg, ask the City, since we could not confirm a procedure.
 6. Send a call sheet the day before: date, times, address, parking, contacts, schedule, clothes to wear, weather plan, nearest hospital.
 Drones: the Civil Aviation Authority treats paid work as commercial. The operator needs an operating certificate, a licensed remote pilot and a registered aircraft. Hire one and ask for copies.
 Done when: everyone who will be on site has the call sheet and nobody needs to phone you for the address.

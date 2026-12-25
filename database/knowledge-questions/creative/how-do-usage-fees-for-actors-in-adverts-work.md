@@ -19,7 +19,7 @@ The first fee pays for the actor's day. The second pays for showing the actor's 
 
 The parts of the fee
 - Performance fee: a day of filming.
-- Other days: under the 2023 contract annexure of the Commercial Producers Association (CPA), rehearsal, travel and waiting days are paid at half the daily fee, and night work at one and a half times.
+- Other days: under the 2023 contract annexure of the Commercial Producers Association (CPA), rehearsals of up to five hours, travel days and waiting days are paid at half the daily fee, and night work at one and a half times.
 - Usage fee: set by media, territory and period, for example South African television and online for 12 months.
 - Exclusivity: extra if the actor may not appear for a competing product.
 - Agency fee: the agent's booking fee, charged separately, with VAT if the agent is registered.

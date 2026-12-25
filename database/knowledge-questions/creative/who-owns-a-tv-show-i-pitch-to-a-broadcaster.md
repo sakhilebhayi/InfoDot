@@ -18,7 +18,7 @@ In short
 The SABC and MultiChoice take proposals through their own online portals. Netflix does not accept ideas sent in directly. Who owns the show depends mostly on who pays: if the channel pays for everything it normally takes the copyright, and if you find the money you usually license the programme and keep it.
 
 SABC
-Submissions go through its online portal when they are open. Its published routes include:
+Submissions go through its online portal when they are open. When we checked, its page said the window for unsolicited proposals was closed, so ask commissioning@sabc.co.za when it opens. Its published routes include:
 - Requests for proposals: the channel describes what it wants and you answer.
 - Licence: you offer a finished programme for a fee.
 - Pre-sale: it buys the licence before you finish. It says it does not pay the whole budget.

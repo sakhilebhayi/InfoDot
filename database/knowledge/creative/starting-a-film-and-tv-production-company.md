@@ -82,7 +82,7 @@ A finance plan lists who pays what, when, and under which signed paper. Films ra
 - Investors, who are paid back in an agreed order called the recoupment schedule. Take legal advice before asking the public for money.
 - Deferrals: fees people agree to receive later. Put the trigger in writing and tell people they may never be paid.
 The dtic's South African Film and Television Production Incentive pays 35% of qualifying spending, up to R25 million a project, plus 5% where extra black empowerment conditions are met. It needs at least R1.5 million of qualifying spending, or R500,000 for a documentary, and 14 days and 60% of filming in South Africa. The Black Filmmakers Incentive pays 50% and starts at R500,000 of spending. Both want a new company used only for that film.
-Do not build your survival on it. Claims were badly delayed, and in August 2026 TimesLIVE reported that new applications would pause from October. A dtic note effective 1 December 2026 still describes how it will consider television drama applications. We could not confirm which position holds, so phone the dtic on 0861 843 384 before you apply.
+Do not build your survival on it. Claims were badly delayed, and in August 2026 TimesLIVE reported that new applications would pause from October. Progress has been reported since: in December 2026 Social TV said the department told Parliament that 17 applications had been approved since September, under the existing guidelines while new ones are written. We could not confirm whether brand new applications are being accepted, so phone the dtic on 0861 843 384 before you apply.
 Done when: every rand has a source, a date and a document, and you know what happens if the slowest money never comes.
 
 ## Step 6: Set up the company and the paperwork
@@ -95,7 +95,7 @@ Copyright in a film needs no registration to exist. But the dtic incentive page 
 Done when: your company folder answers a broadcaster's checklist without a week of searching.
 
 ## Step 7: Pitch to broadcasters and funders
-- SABC: proposals go through its online portal. Its published routes include licences for finished programmes, pre-sales, advertiser funded programmes and requests for proposals. Sign up for request notices. Its form says submissions are not confidential and that you give up claims over similar ideas, so register your script first.
+- SABC: proposals go through its online portal. Its published routes include licences for finished programmes, pre-sales, advertiser funded programmes and requests for proposals. Sign up for request notices. Its form says submissions are not confidential and that you give up claims over similar ideas, so register your script first. When we checked, its page said the window for unsolicited proposals was closed, so email commissioning@sabc.co.za and ask when it opens.
 - M-Net and other MultiChoice channels: upload to the submissions portal. The protocol dated 12 December 2025 says you will hear that it arrived within 5 business days, and that silence for 90 days means no.
 - e.tv: we could not confirm current terms. Ask its commissioning department.
 - NFVF: apply when a cycle is open, with no more than two submissions in the 2026/27 call.
@@ -106,11 +106,11 @@ Done when: three buyers or funders have a complete submission and you have a dat
 ## Step 8: Contract cast, crew and places
 Nobody works without a signed page.
 - Crew: rate, hours, overtime, kit hire, credit, payment date, and transfer of their rights to the company.
-- Hours: the Commercial Producers Association guidelines for advert shoots use a ten-hour day including meals, at least ten hours between days, and overtime at one and a half times for four hours, then double. They are not law. Many people use them as a starting point.
+- Hours: the Commercial Producers Association guidelines for advert shoots use a ten-hour day including meals, at least ten hours between days, and overtime at one and a half times for four hours, then double. Some production crew, trainees and assistants fall outside that overtime rule. They are not law. Many people use them as a starting point.
 - Actors: fee, days, the uses covered and for how long. The actors' guild, SAGA, and the managers' association won an exemption in January 2025 to bargain together on rates. We found no published rate card, so ask SAGA.
 - Performers' status: in January 2026 the Minister of Employment and Labour gave notice of a plan to treat performers as employees under several labour laws. We found no final decision. Check before you budget.
 - Children under 15 need a labour permit before they perform.
-- Places: a signed location agreement for private property, and a municipal permit for public space. Durban asks for at least seven days, or 14 for large or disruptive shoots. Cape Town wants yearly registration and proof of liability cover. We could not confirm Johannesburg's procedure, so ask the City and the Gauteng Film Commission.
+- Places: a signed location agreement for private property, and a municipal permit for public space. Durban asks for at least seven days, or 14 for large shoots, road closures, stunts or special effects. Cape Town wants yearly registration and proof of liability cover. We could not confirm Johannesburg's procedure, so ask the City and the Gauteng Film Commission.
 - Drones: only a certified operator.
 Done when: a signed agreement exists for each person and place on the schedule.
 
@@ -144,8 +144,8 @@ Done when: you have one project earning, one in finance and one being written.
 Checked on 25 December 2026. Confirm on the official site before you apply.
 - NFVF production and development. Status: cycle 1 of 2026/27 closed on 6 July 2026, recurring. Needs a tax PIN, B-BBEE affidavit and chain of title. Apply on its online portal: nfvf.co.za, 011 483 0880.
 - dtic film incentives. Status: not confirmed, see Step 5. Forms are on thedtic.gov.za.
-- KZN film fund. Status: the last call closed on 14 September 2026, later calls not confirmed. At least 70% of the budget must be spent in KwaZulu-Natal. Ask the KZN Tourism and Film Authority: visitkzn-sa.com.
-- National Empowerment Fund film and TV fund. Status: listed, not confirmed as open. Loans from R250,000 to R50 million for companies at least 51% black owned. Ask at nefcorp.co.za.
+- KZN film fund. Status: the last call was reported to close on 14 September 2026, later calls not confirmed. Its spending rule for KwaZulu-Natal has been reported as 70% of the budget, which we could not confirm for the next call. Ask the KZN Tourism and Film Authority: visitkzn-sa.com.
+- National Empowerment Fund film and TV fund. Status: listed, not confirmed as open. Loans from R250,000 to R50 million for companies at least 51% black owned. It bridges money already promised, and the dtic grant must be secured first. Ask at nefcorp.co.za.
 - Creative Biz Fund. Status: launched 26 September 2026, R150 million for fashion, music and screen. We found no application form. Ask SEDFA, 086 010 3703.
 - NYDA Grant. Status: continuing. Ages 18 to 35, up to R200,000, turnover not above R750,000. Apply at nyda.gov.za.
 - Wesgro, the Western Cape film office. Status: ongoing advice, no fund or permits: wesgro.co.za.
@@ -175,6 +175,7 @@ Copyright Act 98 of 1978, section 22 (transfers in writing), Acts Online: https:
 the dtic, South African Film and Television Production Incentive: https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/film-incentive/south-african-film-and-television-production-incentive-3/
 the dtic, South African Black Filmmakers Incentive: https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/film-incentive/sa-emerging-black-film/
 TimesLIVE, film industry and dtic agreement, 14 August 2026: https://www.timeslive.co.za/news/2026-08-14-film-industry-dtic-reach-agreement-on-incentives/
+Social TV, film incentive approvals and payments, December 2026: https://social-tv.co.za/business/ibfc-calls-for-unity-on-film-incentive-recovery/
 the dtic, interpretation note on television drama series, 1 December 2026: https://www.thedtic.gov.za/wp-content/uploads/Notice-to-FIlm-and-Television-Sector-Treatment-on-the-running-time-for-Television-Drama-Series-2026.pdf
 NFVF, 2026/27 production and development call: https://www.nfvf.co.za/nfvf-call-for-funding-applications-production-development-2026-27/
 NFVF, Funding Policy 2026: https://www.nfvf.co.za/wp-content/uploads/2026/09/NFVF-FUNDING-POLICY-2026.edited-1.pdf

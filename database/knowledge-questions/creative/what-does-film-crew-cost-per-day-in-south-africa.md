@@ -33,7 +33,7 @@ The agency calls these indicative. It says the lower end usually applies to docu
 Normal hours
 The Commercial Producers Association's crew guidelines, in force since 1 November 2022, were written for advert shoots:
 - A day is ten hours, including meals.
-- The first four hours of overtime are paid at one and a half times, and later hours at double.
+- The first four hours of overtime are paid at one and a half times, and later hours at double. Production crew and trainees are excluded, and runners and production assistants earn overtime only after 14 hours, at the ordinary rate.
 - Sundays and public holidays are paid at one and a half times.
 - A travel day is half the rate.
 - Crew should have at least ten hours between finishing and starting again.
@@ -44,7 +44,7 @@ What the law adds
 A day rate does not settle whether someone is an employee. SARS's film crew guide, which dates from 2008, says the production company must decide person by person. Somebody who works mainly at your premises under your control or supervision may have tax deducted, whatever the contract is called. In January 2026 the labour minister also announced a plan to treat performers as employees under several labour laws. We found no final decision, so check with the Department of Employment and Labour before you budget for actors.
 
 Example only
-A one-day music video with a director of photography at R7,000, a camera assistant at R3,200, a gaffer at R3,500, make-up at R3,200 and an assistant at R1,800 costs R18,700 in labour. If the day runs two hours over, each person earns two extra hours at one and a half times a tenth of their rate, or R5,610 together.
+A one-day music video with a director of photography at R7,000, a camera assistant at R3,200, a gaffer at R3,500, make-up at R3,200 and an assistant at R1,800 costs R18,700 in labour. If you agreed the same overtime for all five and the day runs two hours over, each person earns two extra hours at one and a half times a tenth of their rate, or R5,610 together.
 
 What to do
 1. List only the jobs your shoot cannot do without.

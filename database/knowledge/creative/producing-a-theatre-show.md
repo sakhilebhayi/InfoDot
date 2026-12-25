@@ -165,7 +165,7 @@ Done when: the first show is fully paid and at least two performances have been 
 ## Funding, training and support
 Checked on 25 December 2026. Confirm each on its own site and never pay someone to promise you a grant.
 - National Arts Council annual project funding. Offers up to R350,000 for projects, including theatre. Status: 2026/27 closed on 13 March 2026, recurs yearly. Apply on its online portal: nac.org.za.
-- Mzansi Golden Economy, Department of Sport, Arts and Culture. For events, touring and public art by organisations. Status: 2026/27 closed on 1 February 2026, recurs. See gov.za.
+- Mzansi Golden Economy, Department of Sport, Arts and Culture. For events, touring and public art by organisations. Status: the 2026/27 call was listed as closing on 1 February 2026, and calls have come back each year. Confirm the next date. See gov.za.
 - Business and Arts South Africa supporting grants. For arts projects that already have a business sponsor. Status: dates not confirmed. Ask info@basa.co.za.
 - NYDA Grant Programme. For owners aged 18 to 35 with turnover of R750,000 or less. Status: continuing: nyda.gov.za.
 - Creative Biz Fund, SEDFA. Status: launched 26 September 2026, rules not confirmed. Its release names fashion, music and screen, not theatre, so ask first: 086 010 3703.

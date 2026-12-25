@@ -30,7 +30,7 @@ Twitch
 Twitch opened some earning tools to more streamers in May 2026, but only Affiliates and Partners can be paid. For Affiliate it lists 25 followers, 4 hours of streaming on 4 different days, and an average of 3 viewers. The minimum payout is 50 US dollars. We could not confirm the payout methods for South Africa. Look at them before you build your plan on Twitch.
 
 Facebook and Instagram
-South Africa is on Facebook's list for page subscriptions. A page needs 10,000 followers or 250 returning viewers, and either 50,000 post engagements or 180,000 minutes watched in 60 days. Other tools may be by invitation. We could not confirm Instagram subscriptions for South Africa, so check the professional dashboard.
+South Africa is on Facebook's list for page subscriptions. In October 2026 a page was reported to need 10,000 followers or 250 returning viewers, and either 50,000 post engagements or 180,000 minutes watched in 60 days. We could not open Facebook's own page to confirm the numbers. Other tools may be by invitation. We could not confirm Instagram subscriptions for South Africa, so check the professional dashboard.
 
 Income without a follower target
 Brands also pay people to make videos for the brand's own page. The number of followers matters less because you sell the video. For many beginners this is the quickest first income.
