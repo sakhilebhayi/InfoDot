@@ -69,7 +69,7 @@ Done when: you have tested your rate on three real shows, one of which lost mone
 - Form: register a company through BizPortal (R125, or R175 with a name reservation) if you will handle other people's money and sign large contracts. A sole proprietor does not register at CIPC and is personally liable.
 - VAT: compulsory once your own taxable supplies pass R2.3 million in 12 months. When you act as an agent, section 54 of the VAT Act treats the supply as made by your principal, the artist. Your commission is your own supply. Your contracts and invoices must show clearly that you are the agent.
 - PAYE: SARS's guide for the film industry says an agent who only introduces a performer to a producer is not a labour broker, and that the duty to deduct tax rests with the party that must pay the performer. If you sign with the buyer in your own name and supply the act yourself, the guide treats you as a labour broker with your own duties. It is written for film, so ask an accountant how it applies to your shows.
-- Artists' tax: tell them to record income and register for provisional tax. Do not promise to handle it unless you will.
+- Artists' tax: tell them to record income and send SARS provisional tax returns when they must. Do not promise to handle it unless you will.
 Holding the money: we found no law that gives managers a trust account like an attorney's, and money in your business account can be lost if you are sued. Good practice:
 1. Ask buyers to pay the artist directly, and invoice your commission. This is the cleanest.
 2. If you must collect, use a separate bank account for client money. The Forum's guidelines advise a separate account for each artist.

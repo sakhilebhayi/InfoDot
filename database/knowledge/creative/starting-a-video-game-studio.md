@@ -79,7 +79,7 @@ You can start as a sole proprietor, in your own name, with no CIPC registration.
 
 Register with SARS for income tax. VAT is compulsory once taxable sales pass R2.3 million in 12 months, and voluntary from R120,000. Register for UIF and PAYE when you employ people.
 
-Now the industry rule. The Films and Publications Act says anyone who distributes a film or game in South Africa must register with the Film and Publication Board (FPB) as a distributor and submit games that have not been classified. A 2024 FPB notice says "distribute" includes selling over the internet, and that knowingly distributing without registration can bring a fine of up to R150,000, prison of up to eight months, or both.
+Now the industry rule. The Films and Publications Act says anyone who distributes a film or game in South Africa must register with the Film and Publication Board (FPB) as a distributor and submit games that have not been classified. A 2024 FPB notice says "distribute" includes selling over the internet, and that knowingly distributing without registration can bring a fine of up to R150,000, prison of up to eight months, or both. This is enforced: in September 2026 the FPB fined 21 distributors of films and games, in South Africa and abroad and mostly online. ITWeb reported that the fines started at R150,000 for not being registered.
 
 We could not confirm how the FPB applies this to a small studio that sells only through a foreign store with its own age ratings. Write to the FPB, describe exactly how you sell, and keep the reply. If you sell discs, run your own download site or show the game to the paying public, plan to register.
 
@@ -141,7 +141,7 @@ Done when: a stranger can play from start to finish on a modest device without y
 ## Step 8: Deal with stores and the tax forms before launch
 Open the store accounts in the name of the business that owns the game. Do this at least two months early, because identity, bank and tax checks take time.
 
-Know the store's share. Google Play says that in markets on its new fee structure it takes 10% of the first US$1 million a year, plus 5% if you use its billing. In its other markets it takes 15% of the first US$1 million and 30% above that. Apple's Small Business Program charges 15% for developers who earned up to US$1 million in the past year. Steam's share has long been reported as 30% for smaller games. Read the agreement you accept.
+Know the store's share. Google Play says that in markets on its new fee structure it takes 10% of the first US$1 million a year, plus 5% if you use its billing. In its other markets it takes 15% of the first US$1 million, if you enrol for that rate, and 30% above that. Apple's Small Business Program charges 15% for developers who earned up to US$1 million in the past calendar year. You must apply to join it. Steam's share has long been reported as 30% for smaller games. Read the agreement you accept.
 
 Then there is United States tax. Steam says it treats what it pays you as royalties (payment for using your work), and holds back tax only on sales to buyers in the United States. Without a treaty claim, the rate is 30%. The tax treaty between South Africa and the United States puts the rate on copyright royalties at 0% for a South African resident who qualifies. You claim it in the store's tax questionnaire, which completes form W-8BEN for a person or W-8BEN-E for a company, using your South African tax number. Do it before the first sale. Steam says it does not pay back tax already held back when the rate later changes.
 
@@ -152,7 +152,7 @@ Done when: each store shows your bank and tax details as accepted, with the trea
 ## Step 9: Judge a publisher's offer and follow the exchange control rules
 Choose publishers that already sell your kind of game. Send a playable demo, a two-minute video, a monthly budget and one page on similar games. Talk to two developers they have worked with.
 
-The law firm Voyer Law studied more than 100 publishing agreements from 2017 to 2025, reported in May 2025. Where the publisher paid an advance, the developer's median share was 50%. Without an advance it was 70%. Nearly all advances were recouped, which means the publisher took its money back from sales first. Most developers kept ownership of the game.
+The law firm Voyer Law studied more than 100 publishing agreements from 2017 to 2025, reported in May 2025. Where the publisher paid an advance, the developer's median share was 50%. Without an advance it was 70%. Nearly all advances were recouped, which means the publisher took its money back out of sales, in about half the cases before the developer received any share. Most developers kept ownership of the game.
 
 Read these points before you sign: what is recouped and from whose share, when a milestone counts as accepted, who owns the game, sequel rights, how long the deal lasts, your right to check the books, and what happens if the publisher closes.
 
@@ -178,10 +178,10 @@ Checked on 25 December 2026. Always confirm on the official site before you prep
 
 - National Film and Video Foundation, Market Readiness Programme for gaming studios. R240,000 for each of three studios, with a ten-week programme from January to March 2027. For studios with a playable game, registered at CIPC, South African owned and at least 51% black-owned, with 12 months of history. Status: closed on 4 December 2026. We could not confirm another round.
 - Playtopia Foundation, The Jam Dole. Pays developers about R10,000 for a two-week prototype. Status: we could not confirm the next closing date. Ask the foundation.
-- Google Play Indie Games Fund for Africa (reported by ITWeb Africa). US$50,000 to US$200,000 a studio, South Africa included. Status: closed on 31 July 2026.
+- Google Play Indie Games Fund for Africa (announced by Google). US$50,000 to US$200,000 a studio, for studios that had already launched a game. Status: closed on 31 July 2026.
 - Creative Biz Fund, from the small business department and SEDFA. R150 million for fashion, music and screen businesses, including immersive and digital media. Status: launched on 26 September 2026. We found no application form or criteria. Call SEDFA on 086 010 3703 and ask whether games qualify.
 - NYDA Grant Programme. For businesses owned by people aged 18 to 35 with turnover up to R750,000. Most businesses can receive up to R200,000 in total, and technology businesses up to R250,000. Status: open.
-- Interactive Entertainment South Africa. It describes itself as the trade body for game development. We could not confirm membership terms. Ask at info@iesa.org.za.
+- Interactive Entertainment South Africa. It describes itself as the trade body for game development. Its website was unfinished when we read it, so we could not confirm membership terms. Ask at info@iesa.org.za.
 
 ## Your completion checklist
 - One market chosen and three prototypes tested with strangers
@@ -212,6 +212,7 @@ This entry is general information, not legal or tax advice.
 ## Sources and further reading
 Films and Publications Act section 18, registration and classification of games: https://www.acts.co.za/films-and-publications-act-1996/18__classification_of_films_and_games.php
 Film and Publication Board, notice under section 18(1), 16 February 2024: https://fpb.org.za/wp-content/uploads/2024/04/NOTICE-IN-TERMS-OF-SECTION-181-16-FEBRUARY-2024.pdf
+ITWeb, Film and Publication Board fines, September 2026: https://www.itweb.co.za/article/online-content-crackdown-nets-r16m-in-fines/j5alr7QAoYa7pYQk
 Film and Publication Board tariffs 2026/27, Government Notice 8097: https://www.gov.za/sites/default/files/gcis_document/202610/55638gon8097.pdf
 Copyright Act section 22, assignment and licences: https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
 South African Reserve Bank, Currency and Exchanges Manual for Authorised Dealers 2026: https://www.resbank.co.za/content/dam/sarb/what-we-do/financial-surveillance/financial-surveillance-documents/2026/Currency%20and%20Exchanges%20Manual%20for%20Authorised%20Dealers.pdf

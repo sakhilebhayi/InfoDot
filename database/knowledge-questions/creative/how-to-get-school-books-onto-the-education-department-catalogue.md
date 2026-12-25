@@ -28,7 +28,7 @@ The catalogue lists approved learning and teaching support material, or LTSM. Th
 The department said a reader that had cost about R55 came down to about R16. Work out whether you could print, deliver and support a book at such a price.
 
 What has happened lately
-In March 2026 the department wrote to independent authors about gaps, mainly in isiNdebele, Siswati, Tshivenda and Xitsonga. Proposals had to be emailed within weeks. In October 2026 it called again. Sunday World reported that publishers had about a month and needed at least 177 items for one home-language package. It also reported that the selection closed on 12 November 2026 and that no reply meant no approval.
+In March 2026 the department wrote to publishers about gaps, mainly in isiNdebele, Siswati, Tshivenda and Xitsonga. Proposals had to be emailed within weeks. In October 2026 it called again. Sunday World reported that publishers had about a month and needed at least 177 items for one home-language package. It also reported that the selection closed on 12 November 2026 and that no reply meant no approval.
 
 The process has been disputed in public. Check the department's own notices before you rely on any report, including this one. We found no open call on 25 December 2026.
 
@@ -63,6 +63,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 
 ## Sources
 Parliamentary Monitoring Group, education department on the catalogue process: https://pmg.org.za/committee-meeting/43041/
-Department of Basic Education, circular to independent authors, 7 March 2026: https://www.education.gov.za/Portals/0/Documents/Publications/LTSM%20Catalogue/closing%20of%20Gaps/Circular%20to%20all%20Independent%20Authors.pdf?ver=2026-04-09-135305-150
+Department of Basic Education, circular to publishers, 7 March 2026: https://www.education.gov.za/Portals/0/Documents/Publications/LTSM%20Catalogue/closing%20of%20Gaps/Circular%20to%20all%20Independent%20Authors.pdf?ver=2026-04-09-135305-150
 Sunday World, the October 2026 call: https://sundayworld.co.za/news/dbe-embroiled-in-yet-another-textbook-tender-storm/
 Last reviewed: 2026-12-25

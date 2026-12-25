@@ -90,13 +90,13 @@ Done when: author, illustrator and publisher have signed, and each person can ex
 A sole proprietor trades in their own name with no CIPC registration. A company costs R125, or R175 with a name reservation, through BizPortal, and is better if you will hold rights for many authors. Register with SARS for income tax.
 
 We found no licence or permit that you need to publish books, and copyright does not have to be registered. These steps do apply:
-- ISBN. This 13-digit number identifies one edition of a book. The National Library of South Africa issues it through its online portal. Print and e-book versions need separate numbers. We could not confirm the current fee, so check on the portal.
+- ISBN. This 13-digit number identifies one edition of a book. The National Library of South Africa issues it. Its page sends commercial publishers to commercialisbn@nlsa.ac.za, and keeps the online form for people who publish themselves. Print and e-book versions need separate numbers. The library says it issues the numbers at no charge and can take up to 14 working days. Ask what it needs for each version.
 - Legal deposit. The law requires publishers to give copies to certain libraries within 14 days of publication, at the publisher's own cost. The National Library says a print run of more than 100 means one copy to each legal deposit library. For fewer, send one copy to the National Library. E-books go by email. The fine for ignoring this can be up to R20,000.
 - VAT. Books carry the standard 15% rate. Several websites say books are zero-rated, but we found no such item in the VAT Act list, and the paragraph those sites quote has been deleted. You charge VAT only if you are registered. Registration is compulsory above R2.3 million of taxable sales in 12 months.
 
 If a book has explicit sexual content or pictures of children that worry you, get advice on the Films and Publications Act before printing.
 
-Done when: you can invoice, you have access to the ISBN portal and the legal deposit addresses are in your calendar.
+Done when: you can invoice, you have asked the National Library how to apply for ISBNs, and the legal deposit addresses are in your calendar.
 
 ## Step 5: Work out the money before you edit a page
 Use real quotes. This example has invented choices based on published guide rates. A 60,000-word novel of 200 pages, 300 copies, shop price R250:

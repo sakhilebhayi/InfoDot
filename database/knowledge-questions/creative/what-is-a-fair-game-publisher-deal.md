@@ -15,7 +15,7 @@ You have a playable demo, a publisher has sent an offer, and you cannot tell whe
 
 ## Answer
 In short
-A share of about half the income for the developer is common when the publisher pays for development, and about 70% is common when it does not. The percentage matters less than when it starts. Most publishers first take back everything they paid. Keep ownership of the game, know exactly what is deducted, and have a lawyer read the agreement.
+A share of about half the income for the developer is common when the publisher pays for development, and about 70% is common when it does not. The percentage matters less than when it starts. Publishers that pay an advance nearly always take it back out of sales, and in about half of those deals before the developer receives any share. Keep ownership of the game, know exactly what is deducted, and have a lawyer read the agreement.
 
 What other developers have signed
 The law firm Voyer Law studied more than 100 publishing agreements signed from 2017 to 2025. GameDev Reports published a summary in May 2025. These are mostly foreign deals, so use them as a guide and not as a rule:
@@ -40,7 +40,7 @@ What to check in the agreement
 - Income: is your share worked out before or after store fees, refunds, taxes, marketing and testing costs? Ask for a limit on each deduction.
 - Milestones: who accepts them, within how many days, and what happens if nobody answers?
 - Ownership: license the game to the publisher for a set time, rather than selling it.
-- Next games: about 63% of the agreements studied gave the publisher some right over a sequel. Limit it to a first chance to make an offer.
+- Next games: about 63% of the deals with an advance gave the publisher some right over a sequel. Limit it to a first chance to make an offer.
 - Work promised: which stores, languages and marketing will the publisher pay for, and by when?
 - Reports: how often you receive sales figures and money, and your right to have the books checked.
 - Ending: when you get the game back if the publisher stops paying, stops selling it or closes.

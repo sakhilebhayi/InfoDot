@@ -12,7 +12,53 @@ official InfoDot account. The industry of each process is set in `database/proce
 
 ## Tracker
 
-STATUS_TABLE
+### Wave 1: 25 businesses, 62 questions
+
+Status on 25 December 2026. "Written, fact-checked" means one person wrote it and a second, independent check opened the sources, redid the sums and corrected
+what was wrong. "In the review queue" becomes "Published" when the official account publishes the templates and the guides and questions go live.
+
+| Industry | Business process | Steps | Questions | Status |
+|---|---|---|---|---|
+| Film, television and video | Starting a film and TV production company | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting a video production business | 10 | 4 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting a post-production and editing business | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting an animation and visual effects studio | 10 | 2 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting a film equipment rental business | 10 | 3 | Written, fact-checked, in the review queue |
+| Film, television and video | Starting a screenwriting business | 10 | 2 | Written, fact-checked, in the review queue |
+| Music | Starting an independent record label | 10 | 2 | Written, fact-checked, in the review queue |
+| Music | Starting a music recording and production studio | 10 | 2 | Written, fact-checked, in the review queue |
+| Music | Earning from your own music | 10 | 2 | Written, fact-checked, in the review queue |
+| Music | Starting an artist management and booking agency | 10 | 3 | Written, fact-checked, in the review queue |
+| Music | Starting a DJ business | 10 | 3 | Written, fact-checked, in the review queue |
+| Podcasting and online radio | Starting a podcast business | 10 | 2 | Written, fact-checked, in the review queue |
+| Podcasting and online radio | Starting an online radio station | 10 | 3 | Written, fact-checked, in the review queue |
+| Advertising and design | Starting an advertising or creative agency | 10 | 2 | Written, fact-checked, in the review queue |
+| Advertising and design | Starting an outdoor advertising business | 10 | 2 | Written, fact-checked, in the review queue |
+| Advertising and design | Starting a graphic design studio | 10 | 2 | Written, fact-checked, in the review queue |
+| Events and live shows | Starting an event management company | 10 | 2 | Written, fact-checked, in the review queue |
+| Events and live shows | Promoting a concert or festival | 10 | 4 | Written, fact-checked, in the review queue |
+| Events and live shows | Starting a stage, sound and lighting business | 10 | 3 | Written, fact-checked, in the review queue |
+| Talent and performing arts | Starting a voice-over business | 10 | 2 | Written, fact-checked, in the review queue |
+| Talent and performing arts | Producing a theatre or comedy show | 10 | 3 | Written, fact-checked, in the review queue |
+| Content creators and digital media | Starting a content creator business | 10 | 2 | Written, fact-checked, in the review queue |
+| Games and interactive entertainment | Starting a video game studio | 10 | 3 | Written, fact-checked, in the review queue |
+| Fashion | Starting a fashion label | 10 | 3 | Written, fact-checked, in the review queue |
+| Books and publishing | Starting a book publishing business | 10 | 3 | Written, fact-checked, in the review queue |
+
+### Awaiting verification
+
+Each of these is worded as not confirmed in the entry itself. Recheck them at the date given.
+
+| What | When |
+|---|---|
+| SAMPRA tariffs for DJs, online radio and events (the 2026 figures end on 31 December 2026) | January 2027 |
+| Animation School bursary closing 31 December 2026, Durban FilmMart calls closing 10 and 31 January 2027 | January 2027 |
+| Whether the dtic film incentive takes brand new applications, and whether the SABC window for unsolicited proposals is open | On the day of publishing, then every quarter |
+| Film and Publication Board treatment of a studio that sells only through a foreign store | When the Board answers in writing |
+| ICASA's position on internet-only radio, and the final white paper on audio and audiovisual services | Every six months |
+| Licensing of pyrotechnicians, and whether the 2003 Explosives Act has started | Every six months |
+| SAMRO and CAPASSO prices for DJs, online radio and known songs in podcasts | When a quote is received |
+| Creative Biz Fund criteria | When the fund publishes them |
 
 ## Wave 2: discovered, not yet researched
 

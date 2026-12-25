@@ -27,7 +27,7 @@ The Reserve Bank's 2026 manual for authorised dealers says a bank may approve tw
 The manual leaves out a sale where you then rent the same rights back. Deals with a company you are connected to, such as your own company in another country, need extra care. Ask the bank whether that deal must go to the Reserve Bank itself.
 
 The money must come home
-For these deals, the manual says the money must be brought to South Africa within 30 days of the date you become entitled to it. The bank records it under its own code: 201 for licence income and 210 for a sale. Give the bank the right description, because a wrong code causes trouble later.
+For these deals, the manual says the money must be brought to South Africa within 30 days of the date you become entitled to it. The bank reports each payment under a code. These rules name 201 for licence income and 210 for a sale, but the manual's own code list also has separate codes for copyright. Describe the deal exactly and let the bank confirm the code.
 
 What about selling copies on a store?
 Selling copies to players through a store such as Steam or an app store is different from giving a publisher the rights to the game. We could not confirm from the manual how banks treat each store's agreement. Send your bank the store agreement, ask how it wants the payments described, and keep the reply.
