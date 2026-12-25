@@ -18,7 +18,7 @@ class StuckQuestions
 {
     public function __construct(private ProcessAccess $access) {}
 
-    /** The step, when the journey desk is open and the person belongs to its company; otherwise null (and nothing is filled). */
+    /** The step, when the journey desk is open and the person may see its run; otherwise null (and nothing is filled). */
     public function step(mixed $id, ?User $user): ?ProcessRunStep
     {
         if ($user === null || ! is_numeric($id) || ! app(JourneyDeskFeature::class)->available()) {
@@ -28,7 +28,7 @@ class StuckQuestions
         $step = ProcessRunStep::with('run.process.team')->find((int) $id);
         $team = $step?->run?->process?->team;
 
-        return $team !== null && $this->access->isMember($user, $team) ? $step : null;
+        return $team !== null && $this->access->canViewRun($user, $step->run) ? $step : null;
     }
 
     /**

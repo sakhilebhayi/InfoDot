@@ -40,6 +40,7 @@ use App\Services\Brains\BrainsKnowledge;
 use App\Services\Commercial\BillingTestRecipients;
 use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
+use App\Services\Departments\DepartmentRecords;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Notifications\AccountMail;
 use App\Services\Platforms\PlatformNotices;
@@ -95,6 +96,7 @@ class AppServiceProvider extends ServiceProvider
 
         // The commercial settings are read once per request (or queued job) from the audit trail (commercial readiness C3).
         $this->app->scoped(CommercialSettings::class);
+        $this->app->scoped(DepartmentRecords::class);
         $this->app->scoped(BillingTestRecipients::class);
 
         // R-72 (S-03): the breached-password check asks Pwned Passwords for the first five characters of the password's SHA-1 hash only.
@@ -216,7 +218,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(MessageSending::class, SkipMailToReservedDomains::class);
         // Dot.Brains: a pilot company's adopted procedures and verified solutions reach its knowledge store; nothing while Brains is off.
         BusinessProcess::saved(function (BusinessProcess $p): void {
-            if ($p->wasChanged(['status', 'current_version_id']) || $p->wasRecentlyCreated) {
+            if ($p->wasChanged(['status', 'current_version_id', 'department']) || $p->wasRecentlyCreated) {
                 app(BrainsKnowledge::class)->process($p);
             }
         });

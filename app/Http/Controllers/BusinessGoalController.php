@@ -6,6 +6,7 @@ use App\Models\BusinessGoal;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
 use Illuminate\Http\RedirectResponse;
@@ -22,12 +23,12 @@ class BusinessGoalController extends Controller
     /** The largest figure a goal takes, either way. */
     private const MAX = 999999999999;
 
-    public function __construct(private BusinessGoals $goals) {}
+    public function __construct(private BusinessGoals $goals, private DepartmentAccess $departments) {}
 
     public function index(Request $request, Team $team): View
     {
         $user = $this->reader($request, $team);
-        $goals = BusinessGoal::where('team_id', $team->id)->with(['owner:id,name', 'entries'])->orderByRaw("case when status = 'open' then 0 else 1 end")->orderBy('due_on')->get();
+        $goals = $this->departments->goals(BusinessGoal::where('team_id', $team->id), $user, $team)->with(['owner:id,name', 'entries'])->orderByRaw("case when status = 'open' then 0 else 1 end")->orderBy('due_on')->get();
 
         return view('business.goals.index', [
             'team' => $team,
@@ -83,14 +84,14 @@ class BusinessGoalController extends Controller
     public function show(Request $request, Team $team, BusinessGoal $goal): View
     {
         $user = $this->reader($request, $team);
-        $this->mustBelong($team, $goal);
+        $this->mustSee($team, $goal, $user);
         $goal->load(['owner:id,name', 'closer:id,name', 'entries.enterer:id,name', 'templates']);
         $starter = $goal->starter !== null ? ($this->goals->starters()[$goal->starter] ?? null) : null;
 
         return view('business.goals.show', [
             'team' => $team,
             'goal' => $goal,
-            'facts' => $this->goals->facts($goal),
+            'facts' => $this->goals->facts($goal, $user),
             'suggested' => $starter === null ? collect() : $starter['templates']->reject(fn ($t) => $goal->templates->contains('id', $t->id))->values(),
             'platforms' => $starter['platforms'] ?? [],
             'library' => ProcessTemplate::published()->orderBy('title')->get(['id', 'title']),
@@ -125,7 +126,7 @@ class BusinessGoalController extends Controller
     public function record(Request $request, Team $team, BusinessGoal $goal): RedirectResponse
     {
         $user = $this->reader($request, $team);
-        $this->mustBelong($team, $goal);
+        $this->mustSee($team, $goal, $user);
         abort_unless($this->goals->canRecord($user, $team), 403);
         $data = $request->validate([
             'value' => ['required', 'numeric', 'between:-'.self::MAX.','.self::MAX],
@@ -170,14 +171,14 @@ class BusinessGoalController extends Controller
     private function setter(Request $request, Team $team, BusinessGoal $goal): User
     {
         $user = $this->reader($request, $team);
-        $this->mustBelong($team, $goal);
+        $this->mustSee($team, $goal, $user);
         abort_unless($this->goals->canSet($user, $team), 403);
 
         return $user;
     }
 
-    private function mustBelong(Team $team, BusinessGoal $goal): void
+    private function mustSee(Team $team, BusinessGoal $goal, User $user): void
     {
-        abort_unless($goal->team_id === $team->id, 404);
+        abort_unless($goal->team_id === $team->id && $this->departments->seesGoal($user, $goal), 404);
     }
 }

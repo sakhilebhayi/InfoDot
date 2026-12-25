@@ -238,7 +238,7 @@ class BusinessGoalsTest extends TestCase
             $service->tick($step, $this->owner, null);
         }
 
-        $facts = collect(app(BusinessGoals::class)->facts($goal->fresh()))->keyBy(fn ($f) => $f['template']->slug);
+        $facts = collect(app(BusinessGoals::class)->facts($goal->fresh(), $this->owner))->keyBy(fn ($f) => $f['template']->slug);
 
         $this->assertTrue($facts['reviewing-the-sales-pipeline-each-week']['adopted']);
         $this->assertSame(1, $facts['reviewing-the-sales-pipeline-each-week']['finished']);

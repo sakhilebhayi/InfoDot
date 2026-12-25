@@ -8,6 +8,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneySetup;
 use App\Services\Platforms\CompanyCatalogue;
@@ -27,7 +28,7 @@ class Progress
 
     public const WORKING = ['running', 'ready', 'draft'];
 
-    public function __construct(private JourneyDesk $desk, private JourneySetup $setup, private ProcessAccess $access) {}
+    public function __construct(private JourneyDesk $desk, private JourneySetup $setup, private ProcessAccess $access, private DepartmentAccess $departments) {}
 
     /**
      * @return array{
@@ -49,7 +50,7 @@ class Progress
         $counted = 0;
         $focus = null;
 
-        foreach ($this->desk->levelItems($team) as $n => ['level' => $level, 'items' => $items]) {
+        foreach ($this->desk->levelItems($team, $user) as $n => ['level' => $level, 'items' => $items]) {
             $row = ['name' => (string) $level['name'], 'about' => (string) $level['about'], 'established' => [], 'working' => [], 'outstanding' => [], 'set_aside' => 0, 'counted' => 0];
 
             foreach ($items as $item) {
@@ -113,13 +114,13 @@ class Progress
     {
         $out = [];
 
-        $overdue = ProcessRunStep::whereNull('done_at')->whereNotNull('due_on')->whereDate('due_on', '<', today())
+        $overdue = $this->departments->steps(ProcessRunStep::whereNull('done_at'), $user, $team)->whereNotNull('due_on')->whereDate('due_on', '<', today())
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->count();
         if ($overdue > 0) {
             $out[] = ['title' => $overdue.' overdue '.str('step')->plural($overdue), 'why' => 'Steps past their due date in running processes', 'url' => route('business.processes', $team)];
         }
 
-        BusinessProcess::where('team_id', $team->id)->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')->whereDate('next_review_on', '<=', today())
+        $this->departments->processes(BusinessProcess::where('team_id', $team->id), $user, $team)->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')->whereDate('next_review_on', '<=', today())
             ->orderBy('next_review_on')->limit(5)->get()
             ->each(function (BusinessProcess $p) use (&$out, $team) {
                 $out[] = ['title' => 'Review '.$p->name, 'why' => 'Review was due '.$p->next_review_on->format('j M Y'), 'url' => route('business.processes.show', [$team, $p])];

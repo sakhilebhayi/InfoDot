@@ -9,6 +9,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Support\PlatformCategories;
 use Illuminate\Database\Eloquent\Builder;
@@ -71,7 +72,7 @@ class Workspace
      */
     public function processes(Team $team, User $user): array
     {
-        return ProcessRun::query()->where('team_id', $team->id)->where('status', ProcessRun::OPEN)
+        return app(DepartmentAccess::class)->runs(ProcessRun::query()->where('team_id', $team->id)->where('status', ProcessRun::OPEN), $user, $team)
             ->with('process')
             ->withCount(['steps', 'steps as done_count' => fn (Builder $q) => $q->whereNotNull('done_at')])
             ->latest()->limit(self::LIMIT * 2)->get()

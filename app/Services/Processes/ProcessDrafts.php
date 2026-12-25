@@ -12,6 +12,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
+use App\Support\Departments;
 use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
@@ -39,6 +40,7 @@ final class ProcessDrafts
                 'team_id' => $team->id,
                 'name' => $data['name'],
                 'category' => $data['category'] ?? null,
+                'department' => $template === null ? null : Departments::ofTemplate($template->slug),
                 'owner_id' => $user->id,
                 'status' => BusinessProcess::DRAFT,
                 'source' => $from ? 'solution' : ($template ? 'template' : 'scratch'),

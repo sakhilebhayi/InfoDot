@@ -25,7 +25,7 @@ class ProcessInsightsController extends Controller
 
         return view('business.processes.insights', [
             'team' => $team,
-            'items' => $insights->for($team),
+            'items' => $insights->for($team, $user),
             'insights' => $insights,
             'minimum' => ProcessInsights::MIN_RUNS,
             'window' => ProcessInsights::WINDOW,

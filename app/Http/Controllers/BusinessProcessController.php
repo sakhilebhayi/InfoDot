@@ -7,6 +7,7 @@ use App\Models\BusinessProcessVersion;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessFormStarts;
@@ -26,7 +27,7 @@ use Illuminate\View\View;
  */
 class BusinessProcessController extends Controller
 {
-    public function __construct(private ProcessAccess $access, private ProcessService $processes, private ProcessDocuments $documents, private ProcessFormStarts $formStarts) {}
+    public function __construct(private ProcessAccess $access, private ProcessService $processes, private ProcessDocuments $documents, private ProcessFormStarts $formStarts, private DepartmentAccess $departments) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -36,7 +37,7 @@ class BusinessProcessController extends Controller
         $approves = $this->access->approves($user, $team);
         $all = BusinessProcess::where('team_id', $team->id)
             ->with(['owner:id,name', 'currentVersion:id,number,steps', 'draft:id,process_id,number,submitted_at,drafted_by'])
-            ->withCount(['runs as open_runs_count' => fn ($q) => $q->where('status', 'open')])
+            ->withCount(['runs as open_runs_count' => fn ($q) => $this->departments->runs($q->where('status', 'open'), $user, $team)])
             ->orderBy('name')->get()
             ->filter(fn (BusinessProcess $p) => $this->access->canView($user, $p));
 
@@ -98,9 +99,10 @@ class BusinessProcessController extends Controller
             'version' => $process->currentVersion,
             'draft' => $draft !== null && $this->access->canSeeDraft($user, $draft) ? $draft : null,
             'versions' => $process->versions()->where('status', '!=', BusinessProcessVersion::DRAFT)->with('approver:id,name')->orderByDesc('number')->get(),
-            'openRuns' => $process->runs()->where('status', 'open')->with('steps:id,run_id,done_at,due_on')->latest()->get(),
-            'pastRuns' => $process->runs()->where('status', '!=', 'open')->latest()->limit(10)->get(),
-            'events' => $process->events()->with(['user:id,name', 'run:id,uuid,label'])->latest('id')->limit(40)->get(),
+            'openRuns' => $this->departments->runs($process->runs()->getQuery(), $user, $team)->where('status', 'open')->with('steps:id,run_id,done_at,due_on')->latest()->get(),
+            'pastRuns' => $this->departments->runs($process->runs()->getQuery(), $user, $team)->where('status', '!=', 'open')->latest()->limit(10)->get(),
+            // Someone here only for a step they were given sees the procedure and their run, not the process's whole history.
+            'events' => ! $this->departments->seesAll($user, $process) ? collect() : $process->events()->with(['user:id,name', 'run:id,uuid,label'])->latest('id')->limit(40)->get(),
             'members' => $this->processes->members($team)->sortBy('name'),
             'owners' => $this->processes->members($team)->filter(fn (User $u) => $this->access->drafts($u, $team))->sortBy('name'),
             'approves' => $this->access->approves($user, $team),
@@ -108,7 +110,7 @@ class BusinessProcessController extends Controller
             'canStartVersion' => $this->access->canStartVersion($user, $process),
             'access' => $this->access,
             'roleNames' => self::roles(),
-            'documentsOn' => $this->documents->isOnFor($team),
+            'documentsOn' => $this->documents->isOnFor($team) && ! $this->departments->isPrivate($team, $process->department),
             'document' => $this->documents->state($process),
             'formStartsOn' => $formStartsOn = $this->formStarts->isOnFor($team),
             // The list is asked of Dot.Forms only when an owner or administrator opens the chooser.

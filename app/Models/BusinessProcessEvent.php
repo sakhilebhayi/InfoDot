@@ -41,6 +41,7 @@ class BusinessProcessEvent extends Model
         'retired' => 'Retired the process',
         'restored' => 'Brought the process back into use',
         'settings_saved' => 'Changed the owner or review',
+        'department_changed' => 'Moved it to another department',
         'reviewed' => 'Reviewed it and kept it as it is',
         'run_started' => 'Started a run',
         'step_done' => 'Marked a step done',
