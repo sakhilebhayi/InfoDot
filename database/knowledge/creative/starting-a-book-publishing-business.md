@@ -91,7 +91,7 @@ A sole proprietor trades in their own name with no CIPC registration. A company 
 
 We found no licence or permit that you need to publish books, and copyright does not have to be registered. These steps do apply:
 - ISBN. This 13-digit number identifies one edition of a book. The National Library of South Africa issues it. Its page sends commercial publishers to commercialisbn@nlsa.ac.za, and keeps the online form for people who publish themselves. Print and e-book versions need separate numbers. The library says it issues the numbers at no charge and can take up to 14 working days. Ask what it needs for each version.
-- Legal deposit. The law requires publishers to give copies to certain libraries within 14 days of publication, at the publisher's own cost. The National Library says a print run of more than 100 means one copy to each legal deposit library. For fewer, send one copy to the National Library. E-books go by email. The fine for ignoring this can be up to R20,000.
+- Legal deposit. The law requires publishers to give copies to certain libraries within 14 days of publication, at the publisher's own cost. Under the regulations, a standard edition of 100 or more copies means five copies, one for each legal deposit library. A run of 20 to 99 means one copy, and under 20 means none. The National Library asks for that single copy to go to it. E-books go by email. The fine for ignoring this can be up to R20,000.
 - VAT. Books carry the standard 15% rate. Several websites say books are zero-rated, but we found no such item in the VAT Act list, and the paragraph those sites quote has been deleted. You charge VAT only if you are registered. Registration is compulsory above R2.3 million of taxable sales in 12 months.
 
 If a book has explicit sexual content or pictures of children that worry you, get advice on the Films and Publications Act before printing.
@@ -239,4 +239,5 @@ Bizcommunity, Publishing Hub fourth call: https://www.bizcommunity.com/article/a
 National Arts Council, annual project funding: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Acts Online, Legal Deposit Regulations, regulation 8 (number of copies): https://www.acts.co.za/legal-deposit-act-1997/r484_part_iii__deposit_of_docu
 Last reviewed: 2026-12-25.

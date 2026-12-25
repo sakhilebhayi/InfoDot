@@ -19,7 +19,7 @@ On the best evidence we found, no. In 2010 ICASA said programming made available
 
 Why people disagree
 - The Act: section 1 of the Electronic Communications Act defines broadcasting as one-way electronic communication meant for the public, whether carried by radio frequency or by any electronic communications network. Read alone, that could cover a stream.
-- ICASA's paper: Notice 770 in Government Gazette 33436 of 3 August 2010 said internet television and what it called internet broadcasting do not fall within its jurisdiction, even when the content is the same as on a broadcasting service. It also said this may change.
+- ICASA's paper: Notice 770 in Government Gazette 33436 of 3 August 2010 said internet television and what it called internet broadcasting do not fall within its jurisdiction, even when the content is the same as on a broadcasting service. It also said this may change. In a discussion document gazetted on 7 December 2026, ICASA repeated that view of its powers and asked whether the law should change. It gives 60 working days for comments.
 - The draft white paper: Government Gazette 52972 of 11 July 2025 describes the 2010 position as the one ICASA holds and proposes a new framework for audio and audiovisual services. A draft policy creates no duty. We found no final version on 25 December 2026.
 - The complaints body: in 2012 the tribunal of the Broadcasting Complaints Commission held that internet communication was not broadcasting for its own purposes.
 
@@ -57,4 +57,5 @@ ICASA, position paper on IPTV and video on demand, Government Gazette 33436, 3 A
 Department of Communications and Digital Technologies, Draft White Paper on Audio and Audiovisual Media Services and Online Safety, Government Gazette 52972, 11 July 2025: https://www.gov.za/sites/default/files/gcis_document/202507/52972gen3369.pdf
 Broadcasting Complaints Commission of South Africa, Freeman v 5FM, case 35/2012: https://bccsa.co.za/wp-content/uploads/2015/12/case-no-35-2012.pdf
 SAMPRA, Tariff 35-01 Online radio stations, 2027: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-35-01-ONLINE-RADIO-STATIONS-ANNUAL-FEE.pdf
+ICASA, discussion document on internet services, Government Gazette 55868, 7 December 2026 (copy on MyBroadband): https://mybroadband.co.za/news/wp-content/uploads/2026/12/55868-7-12-ICASA.pdf
 Last reviewed: 2026-12-25

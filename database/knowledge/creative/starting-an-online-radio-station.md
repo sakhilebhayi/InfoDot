@@ -60,7 +60,7 @@ Done when: at least 30 people return in the second week and three businesses ask
 Do this before you spend on launch.
 What the sources say:
 - The Electronic Communications Act defines broadcasting widely: one-way electronic communication meant for the public, carried by radio frequency or by any electronic communications network. Read alone, that could include the internet.
-- ICASA's position paper of 3 August 2010 looked at internet television and video on demand. It said programming made available over the public internet, which it also calls internet broadcasting, does not fall within its regulatory jurisdiction, even when the content is the same as on a licensed service. It added that this may change.
+- ICASA's position paper of 3 August 2010 looked at internet television and video on demand. It said programming made available over the public internet, which it also calls internet broadcasting, does not fall within its regulatory jurisdiction, even when the content is the same as on a licensed service. It added that this may change. In a discussion document gazetted on 7 December 2026, ICASA repeated that view of its powers and asked whether the law should change. It gives 60 working days for comments.
 - A draft government white paper of July 2025 repeats that 2010 position as the current one and proposes a new framework. It is not law.
 So the best evidence is that a station only on the public internet needs no broadcasting licence today. But the paper is old, deals mainly with video, and the Act was not rewritten to match it.
 What to do: write to ICASA. Say that you stream audio only on the public internet, use no frequency, and where your listeners are. Ask whether any licence, registration or exemption applies. Keep the answer. Look again every six months.
@@ -202,4 +202,5 @@ DSNet, radio streaming packages (an example of prices): https://dsnet.co.za/radi
 Asura Hosting, internet radio hosting (an example of prices): https://www.asurahosting.co.za/internet-radio-hosting
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+ICASA, discussion document on internet services, Government Gazette 55868, 7 December 2026 (copy on MyBroadband): https://mybroadband.co.za/news/wp-content/uploads/2026/12/55868-7-12-ICASA.pdf
 Last reviewed: 2026-12-25.
