@@ -1,10 +1,10 @@
-{{-- The public list of process templates (owner, 2026-12-11), by stage. Each title opens the template's own public page (owner, 2026-12-15). --}}
+{{-- The public list of process templates (owner, 2026-12-11), by stage, and the creative ones by industry (owner, 2026-12-25). Each title opens the template's own public page (owner, 2026-12-15). --}}
 <x-public-layout title="Business process templates" reveal band="PROCESSES" crumb="Business process templates" description="The ready-made business processes on InfoDot, from registering a business to hiring and getting paid. Read any one step by step, then make it your own.">
     <article class="ix-prose ix-prose--ledger pg-prose pl-page">
         <span class="pg-plate" data-pg-plate>Process templates</span>
         <h1 class="ix-h1 pg-title" data-pg-in>Business process templates</h1>
         @if ($total > 0)
-            <p class="ix-lede" data-pg-in>{{ $total }} ready-made processes, grouped by where your business is. Adopt one and it becomes your own process, with clear steps and someone responsible for each.</p>
+            <p class="ix-lede" data-pg-in>{{ $total }} ready-made processes, grouped by where your business is. Adopt one and it becomes your own process, with clear steps and someone responsible for each.@if ($industries->isNotEmpty()) Building a business in film, music, events, design or games? <a href="#creative">Go to the creative industries</a>.@endif</p>
         @else
             <p class="ix-lede" data-pg-in>Ready-made processes, grouped by where your business is. The first ones are being checked before they are published.</p>
         @endif
@@ -20,6 +20,21 @@
                 </ol>
             </section>
         @endforeach
+
+        @if ($industries->isNotEmpty())
+            <section class="pl-stage" id="creative" aria-labelledby="creative-title">
+                <h2 id="creative-title">Entertainment and creative industries <span class="pl-stage__count">{{ $industries->flatten(1)->count() }}</span></h2>
+                <p class="pl-stage__about">How to build one kind of creative business, from the idea to paying clients.</p>
+                @foreach ($industries as $industry => $templates)
+                    <h3 class="pl-industry">{{ $industry }}</h3>
+                    <ol class="pl-list" role="list">
+                        @foreach ($templates as $template)
+                            <li><a class="pl-list__title" href="{{ route('process-library.show', $template) }}">{{ $template->title }}</a></li>
+                        @endforeach
+                    </ol>
+                @endforeach
+            </section>
+        @endif
 
         <section class="pl-open" aria-labelledby="open-title">
             <h2 id="open-title">Make one your own</h2>

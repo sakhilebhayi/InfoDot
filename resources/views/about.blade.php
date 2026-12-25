@@ -1,4 +1,6 @@
-<x-public-layout title="About" reveal band="ABOUT" crumb="About" description="InfoDot helps business owners start, run and grow their businesses: answers from other owners, 112 ready-to-use business processes, and the Dot platforms to do the work.">
+@php($processes = max(112, \App\Models\ProcessTemplate::published()->count()))
+@php($creative = \App\Models\ProcessTemplate::published()->where('function', \App\Support\Processes\CreativeIndustries::AREA)->exists())
+<x-public-layout title="About" reveal band="ABOUT" crumb="About" description="InfoDot helps business owners start, run and grow their businesses: answers from other owners, {{ $processes }} ready-to-use business processes, and the Dot platforms to do the work.">
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>Who we are</span>
         <h1 class="ix-h1 pg-title" data-pg-in>About InfoDot</h1>
@@ -13,7 +15,7 @@
         <p>On InfoDot you ask those questions and get answers from other business owners who have dealt with the same thing. Our <a href="{{ route('solution_search_results') }}">library</a> holds practical solutions, each checked against its source.</p>
 
         <h2>Ready-to-use business processes</h2>
-        <p>When you know what to do, InfoDot helps you do it. Choose from 112 ready-to-use <a href="{{ route('process-library') }}">business process templates</a>, grouped by where your business is: starting, managing or growing. Adopt one and it becomes your own process, with clear steps and a place to name who is responsible for each.</p>
+        <p>When you know what to do, InfoDot helps you do it. Choose from {{ $processes }} ready-to-use <a href="{{ route('process-library') }}">business process templates</a>, grouped by where your business is: starting, managing or growing. @if ($creative)There are also step-by-step processes for building a creative business, from film and music to events. @endif Adopt one and it becomes your own process, with clear steps and a place to name who is responsible for each.</p>
 
         <h2>The work happens where it belongs</h2>
         <p>Those steps connect to the <a href="{{ route('business-tools') }}">Dot platforms</a>. A step can become a task for someone in your business in Dot.Tasks, an onboarding checklist in Dot.HR, or an invoice, expense claim or supplier bill in Dot.Finance. A completed form in Dot.Forms can start a process for you. You move between the platforms without signing in again, and every finished step is recorded against your process.</p>
