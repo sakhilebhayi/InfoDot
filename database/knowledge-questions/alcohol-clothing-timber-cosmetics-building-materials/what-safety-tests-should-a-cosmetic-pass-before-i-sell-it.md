@@ -53,5 +53,5 @@ Department of Health, Foodstuffs, Cosmetics and Disinfectants Act 54 of 1972 (se
 Department of Health, Regulation: Labelling and advertising, GN R908 of 1977 as amended (subregulation 7, substantiated claims): https://www.health.gov.za/wp-content/uploads/2026/07/Cosmetics-n-disinfectants-Regs-GNR-2567-of-Nov-1985.pdf
 Department of Health, Regulations prohibiting depigmenting ingredients, lead and mercury in cosmetics, GN R1227 of 1988 as amended: https://www.health.gov.za/wp-content/uploads/2026/07/reg1227-hydroquinone-lead-mercury-cosmetics.pdf
 Government Gazette 41351, Notice R1469 of 22 December 2017, draft cosmetics regulations (regulations 4 and 6, Annexes I and II): https://www.gov.za/sites/default/files/gcis_document/201712/41351rg10790gon1469s.pdf
-Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clauses 6.2.2, 6.2.7 and 6.2.8): https://www.arb.org.za/code-file-downloads/Appendix_Cosmetics%202026.pdf
+Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clauses 6.2.2, 6.2.7 and 6.2.8): https://www.arb.org.za/
 Last reviewed: 2026-12-15

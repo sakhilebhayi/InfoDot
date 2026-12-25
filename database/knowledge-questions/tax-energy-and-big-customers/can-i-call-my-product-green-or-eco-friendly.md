@@ -52,6 +52,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 
 ## Sources
 Consumer Protection Act, section 41, false, misleading or deceptive representations, Acts Online: https://www.acts.co.za/consumer-protection-act-2008/41_false_misleading_or_deceptive_representations
-Advertising Regulatory Board, Code of Advertising Practice, Appendix G, Advertising containing environmental claims: https://www.arb.org.za/code-file-downloads/Appendix_Environmental_v2026-02.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Appendix G, Advertising containing environmental claims: https://www.arb.org.za/
 Daily Maverick, SA advertising regulator finds TotalEnergies was misleading on sustainable development commitments (21 August 2024): https://www.dailymaverick.co.za/article/2024-08-21-sa-advertising-regulator-finds-totalenergies-was-misleading-on-sustainable-development-commitments/
 Last reviewed: 2026-12-13

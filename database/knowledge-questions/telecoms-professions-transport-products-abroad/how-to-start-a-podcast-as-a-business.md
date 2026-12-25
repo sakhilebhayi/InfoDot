@@ -47,7 +47,7 @@ Today, write the one-sentence description of your show and a list of ten episode
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Appendix K Social Media Code: https://www.arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
+Advertising Regulatory Board, Appendix K Social Media Code: https://www.arb.org.za/
 SARS, Social media influencers and content creators: https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/social-media-influencers-and-content-creators/
 SAMRO, Music users (why a licence is needed): https://www.samro.org.za/user
 Government of South Africa, Register copyright (copyright arises automatically): https://www.gov.za/services/services-organisations/intellectual-property/register-copyright

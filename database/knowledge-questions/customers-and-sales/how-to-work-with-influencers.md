@@ -44,8 +44,8 @@ Today, write a one-page brief listing the goal, the product facts, the disclosur
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Appendix K Social Media Code: https://arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
-Advertising Regulatory Board, The Codes: https://www.arb.org.za/The_Codes/
+Advertising Regulatory Board, Appendix K Social Media Code: https://www.arb.org.za/
+Advertising Regulatory Board, The Codes: https://www.arb.org.za/
 TikTok Ads Help Center, How to turn on the commercial content disclosure setting: https://ads.tiktok.com/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
 Enterprise Nation, How to find influencers: https://www.enterprisenation.com/learn-something/how-to-find-influencers
 Last reviewed: 2026-12-13

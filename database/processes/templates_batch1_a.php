@@ -119,7 +119,7 @@ return [
             ],
             [
                 'title' => 'Capture every transaction',
-                'instructions' => 'Record every transaction for the month in the ledger, spreadsheet or accounting app, each entry linked to its source document. Leave out private or domestic spending, which is not deductible. Record capital items such as equipment in the asset register: SARS\'s small business guide says items costing less than R7 000 may be written off in full in the year of purchase, and bigger items go through a wear-and-tear allowance. Keep the invoice and the date the asset came into use.',
+                'instructions' => 'Record every transaction for the month in the ledger, spreadsheet or accounting app, each entry linked to its source document. Leave out private or domestic spending, which is not deductible. Record capital items such as equipment in the asset register: SARS\'s small business guide says items costing less than R7 000 may be written off in full in the year of purchase, unless you bought them to hire out, and bigger items go through a wear-and-tear allowance. Keep the invoice and the date the asset came into use.',
                 'needs' => 'The labelled source documents and the asset register.',
                 'role' => 'admin',
                 'due_days' => 5,
