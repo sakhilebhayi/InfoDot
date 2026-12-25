@@ -25,7 +25,7 @@ Calling promoters independent contractors does not settle it. Section 198(3) exc
 
 The three month rule. For workers at or below that threshold, section 198A says a placement with one client longer than three months, unless it covers an absent employee or falls in a declared category, makes the worker the client's employee. Long in-store promotions are where this bites.
 
-Fees and registration. Section 15 of the Employment Services Act forbids charging work seekers a fee and requires your agreement with a client to show the workers' pay and your fee separately. Section 198(4F) of the Labour Relations Act says no one may act as a temporary employment service unless registered under any applicable law. The Employment Services Act registration section was not in operation when the rest of that Act started in 2015, so ask the Department what applies now.
+Fees and registration. Section 15 of the Employment Services Act forbids charging work seekers a fee, unless the Minister has allowed a set fee by notice, and requires your agreement with a client to show the workers' pay and your fee separately. Section 198(4F) of the Labour Relations Act says no one may act as a temporary employment service unless registered under any applicable law. The Employment Services Act registration section was not in operation when the rest of that Act started in 2015, so ask the Department what applies now.
 
 What to do
 1. Register the business, then register with SARS as an employer, with the Unemployment Insurance Fund and with the Compensation Fund before your first event.
@@ -55,4 +55,4 @@ Proclamation 33 of 2015, Commencement of the Employment Services Act, 2014 (sect
 National Minimum Wage Act 9 of 2018, section 5 (calculation of wage), Acts Online: https://www.acts.co.za/national-minimum-wage-act-2018/5__calculation_wage.php
 Basic Conditions of Employment Act 75 of 1997, section 9A (daily wage payment), Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/bcoe97_9a__daily_wage_payment.php
 Department of Employment and Labour, Compensation Fund service booklet (employees of a labour broker): https://www.labour.gov.za/DocumentCenter/Publications/Compensation%20for%20Occupational%20Injuries%20and%20Diseases/COIDA_SERVICE_BOOK_VERSION_23.pdf
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25
