@@ -229,6 +229,7 @@ Route::prefix('/business/{team:uuid}/inbox')->name('business.inbox')->controller
     Route::get('/{enquiry:uuid}', 'show')->name('.show');
     Route::post('/{enquiry:uuid}/reply', 'reply')->middleware('throttle:30,1,enquiry.business.reply')->name('.reply');
     Route::post('/{enquiry:uuid}', 'update')->middleware('throttle:30,1,enquiry.update')->name('.update');
+    Route::post('/{enquiry:uuid}/process', 'startProcess')->middleware('throttle:20,1,enquiry.process')->name('.process');
     Route::post('/{enquiry:uuid}/block', 'block')->middleware('throttle:10,1,enquiry.block')->name('.block');
 });
 
