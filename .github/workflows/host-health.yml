@@ -48,7 +48,10 @@ jobs:
           echo "php: $(command -v php || echo MISSING) $(php -r 'echo PHP_VERSION;' 2>&1 | head -1)"
           echo "composer: $(command -v composer || echo MISSING) $(composer --version --no-interaction 2>&1 | head -1)"
           for t in git rsync tar flock; do echo "$t: $(command -v $t || echo MISSING)"; done
-          echo "php extensions missing: $(for e in pdo_mysql mbstring intl gd zip bcmath curl openssl fileinfo dom; do php -m | grep -qix $e || printf "%s " $e; done)"
+          M="$(cd ~/public_html/main && php -m 2>/dev/null)"
+          echo "php in InfoDot's folder: $(cd ~/public_html/main && php -r 'echo PHP_VERSION;')"
+          echo "php extensions missing there: $(for e in pdo_mysql mbstring intl gd zip bcmath curl openssl fileinfo dom; do case "$(printf '%s' "$M" | tr '\n' ' ' | tr 'A-Z' 'a-z')" in *"$e "*) ;; *) printf '%s ' "$e" ;; esac; done)"
+          echo "composer platform check: $(cd ~/public_html/main && composer check-platform-reqs --no-dev --no-interaction 2>/dev/null | grep -viE 'success' | head -5 | tr '\n' ';')"
           echo "artisan: $(cd ~/public_html/main && php artisan --version 2>&1 | head -1)"
           echo "pending migrations: $(cd ~/public_html/main && php artisan migrate:status --pending 2>&1 | tail -2 | tr "\n" " " | cut -c1-200)"
           echo "github reach: $(cd ~/public_html/main && git ls-remote origin main 2>&1 | cut -c1-12)"
