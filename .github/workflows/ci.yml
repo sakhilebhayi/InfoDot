@@ -174,8 +174,8 @@ jobs:
         run: |
           sudo apt-get update -q
           npx playwright install --with-deps chromium || { sleep 20; sudo apt-get update -q; npx playwright install --with-deps chromium; }
-      - name: Accessibility scan, keyboard journeys, and every signed-in screen at three widths
-        run: npm run test:browser -- --project=desktop-chromium h-accessibility i-keyboard n-signed-in-sweep
+      - name: Accessibility scan, keyboard journeys, every signed-in screen at three widths, and every way of signing in
+        run: npm run test:browser -- --project=desktop-chromium h-accessibility i-keyboard n-signed-in-sweep o-sign-in
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
