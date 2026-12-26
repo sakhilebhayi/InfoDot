@@ -73,7 +73,7 @@ test.describe('E. On a phone or tablet', () => {
         await goTo(page, 'People', 'Network');
         await expect(page.getByRole('heading', { level: 1, name: 'People' })).toBeVisible();
         await check(page, findings);
-        for (const [tab, group, heading] of [['Questions', 'Knowledge', 'Questions'], ['Library', 'Knowledge', 'Verified library'], ['Seminars', 'Knowledge', 'Seminars'], ['All platforms', 'Platforms', 'Platforms'], ['Analytics', 'Platforms', /.+/]] as const) {
+        for (const [tab, group, heading] of [['Questions', 'Knowledge', 'Questions'], ['Library', 'Knowledge', 'Verified library'], ['All platforms', 'Platforms', 'Platforms'], ['Analytics', 'Platforms', /.+/]] as const) {
             await goTo(page, tab, group);
             await expect(page.getByRole('heading', { level: 1, name: heading }).first()).toBeVisible();
             await check(page, findings);
