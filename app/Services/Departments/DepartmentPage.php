@@ -16,6 +16,7 @@ use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Support\Departments;
+use App\Support\IndustryPacks;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
@@ -81,7 +82,7 @@ class DepartmentPage
             'processes' => $processes->where('status', BusinessProcess::APPROVED)->values(),
             'drafts' => $processes->where('status', BusinessProcess::DRAFT)->values(),
             'goals' => $goals,
-            'ready' => $this->access->drafts($user, $team) ? $this->ready($keys, $processes) : collect(),
+            'ready' => $this->access->drafts($user, $team) ? $this->ready($team, $keys, $processes) : collect(),
             'platforms' => $this->platforms($team, $user, $keys),
             'measures' => $this->measures->for($team, $user, $keys, $processes, $goals, $approves),
             'worthMeasuring' => $approves && $goals !== null ? $this->measures->suggested($keys) : [],
@@ -127,15 +128,17 @@ class DepartmentPage
     }
 
     /**
-     * Published library processes that belong here and this person sees no copy of yet, in the order of the list.
+     * Published library processes that belong here and this person sees no copy of yet: those of this kind of business first, then the general
+     * ones, each in the order of its list.
      *
      * @param  list<string>  $keys
      * @param  Collection<int, BusinessProcess>  $has
      * @return Collection<int, ProcessTemplate>
      */
-    private function ready(array $keys, Collection $has): Collection
+    private function ready(Team $team, array $keys, Collection $has): Collection
     {
-        $slugs = collect($keys)->flatMap(fn (string $key) => Departments::all()[$key]['processes'] ?? []);
+        $slugs = collect($keys)->flatMap(fn (string $key) => IndustryPacks::processesFor($team->industry, $key))
+            ->concat(collect($keys)->flatMap(fn (string $key) => Departments::all()[$key]['processes'] ?? []));
 
         return ProcessTemplate::published()->whereIn('slug', $slugs)->whereNotIn('id', $has->pluck('source_template_id')->filter())
             ->get(['id', 'slug', 'title', 'summary'])->sortBy(fn (ProcessTemplate $t) => $slugs->search($t->slug))->values()->toBase();
