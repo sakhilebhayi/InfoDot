@@ -42,3 +42,17 @@
     .hv-bay__pick, .hv-bay__shot img, .hv-bay__icon-tick { transition: none; }
     .hv-bay__pick:hover .hv-bay__shot img { transform: none; }
 }
+
+/* "More admin pages" on the platform admin catalogue: pages with no other link, shown to the official account only. */
+.hv-more { margin: 0 0 28px; padding: 18px 20px 20px; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.hv-more__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.hv-more__head h2 { margin: 0; font-size: var(--dot-text-h3-size); }
+.hv-more__note { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.hv-more__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.hv-more__item { display: grid; gap: 3px; align-content: start; padding: 12px 0; border-top: 1px solid var(--ix-rule); }
+.hv-more__link, .hv-more__name { font-weight: 600; }
+.hv-more__link { justify-self: start; color: var(--ix-text); text-decoration: underline; text-decoration-color: var(--area); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hv-more__link:hover { text-decoration-color: currentColor; }
+.hv-more__link:focus-visible { outline: 3px solid var(--ix-ring); outline-offset: 2px; border-radius: var(--ix-radius-sm); }
+.hv-more__about, .hv-more__needs { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+.hv-more__needs { font-style: normal; color: var(--ix-text-3); }
