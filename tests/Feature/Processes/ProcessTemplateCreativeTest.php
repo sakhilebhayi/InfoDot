@@ -3,7 +3,7 @@
 namespace Tests\Feature\Processes;
 
 use App\Models\ProcessTemplate;
-use App\Support\Processes\CreativeIndustries;
+use App\Support\Processes\IndustryLibrary;
 use App\Support\Processes\ProcessShape;
 use App\Support\Processes\TemplateDrafts;
 
@@ -84,11 +84,11 @@ class ProcessTemplateCreativeTest extends ProcessTemplateBatchTwoTest
         foreach ((array) glob(database_path('processes/industry_creative_*.php')) as $path) {
             TemplateDrafts::load((string) $path);
         }
-        $map = CreativeIndustries::map();
+        $map = IndustryLibrary::map(IndustryLibrary::CREATIVE);
 
         $this->assertEqualsCanonicalizing(ProcessTemplate::pluck('slug')->all(), array_keys($map['processes']));
         foreach (ProcessTemplate::all() as $template) {
-            $this->assertSame(CreativeIndustries::AREA, $template->function, $template->slug);
+            $this->assertSame(IndustryLibrary::CREATIVE, $template->function, $template->slug);
             $this->assertArrayHasKey($map['processes'][$template->slug], $map['areas'], $template->slug);
             $this->assertNull($template->journey_level, $template->slug);
             $this->assertArrayNotHasKey($template->slug, ProcessShape::journeyLevelsBySlug());
