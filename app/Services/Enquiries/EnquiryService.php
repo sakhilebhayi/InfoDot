@@ -142,6 +142,8 @@ final class EnquiryService
                 // The customer wrote back: whatever was settled is open again.
                 if (in_array($enquiry->status, [Enquiry::AWAITING, Enquiry::RESOLVED], true)) {
                     $enquiry->status = Enquiry::OPEN;
+                    // An earlier "yes, it is solved" no longer holds.
+                    $enquiry->solved = null;
                 }
             } elseif ($kind === EnquiryMessage::BUSINESS) {
                 $enquiry->last_business_message_at = now();

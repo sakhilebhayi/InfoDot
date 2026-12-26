@@ -17,6 +17,9 @@ use Illuminate\Support\Carbon;
  */
 final class CustomerSupport
 {
+    /** @var array<int, \DateTimeZone> one lookup for each business, however many rows a list has */
+    private array $zones = [];
+
     public function __construct(private readonly CustomerSupportFeature $feature) {}
 
     public function available(): bool
@@ -141,6 +144,6 @@ final class CustomerSupport
 
     private function zone(Team $team): \DateTimeZone
     {
-        return BookingSetting::forTeam($team)->zone();
+        return $this->zones[$team->id] ??= BookingSetting::forTeam($team)->zone();
     }
 }

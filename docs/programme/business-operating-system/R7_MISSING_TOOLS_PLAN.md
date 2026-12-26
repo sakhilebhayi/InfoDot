@@ -52,7 +52,7 @@ repeated the category, person responsible, statuses and follow-up reminders the 
 | Answer by | Hours for each priority, set by the owner or an administrator. None is suggested, and with none set nothing is ever late. The clock starts at the first unanswered message and stops at a reply, or when it is resolved or closed. An internal note is not a reply |
 | Weekends | The business chooses whether Saturdays and Sundays count, in its own time zone. Nights and public holidays always count |
 | Late | Worked out when a page is read, so no new scheduled job. A count and a list in the inbox, and first on the workspace's waiting customers. Members see only the ones given to them. No reminder is sent when a request becomes late |
-| The question | When it is marked resolved, the customer is told and asked whether it was. "Not yet" needs a few words, which become their next message and open the request again |
+| The question | When it is marked resolved, the customer gets a notice and is asked on the conversation's page. An email goes too, unless one about the same conversation went in the last few minutes, as with a reply just before. "Not yet" needs a few words, which become their next message and open the request again |
 | Private | The customer never sees the priority, the answer-by time or who handles it |
 
 The same change shows inbox times in local time. They were the server's time, two hours early in South Africa.

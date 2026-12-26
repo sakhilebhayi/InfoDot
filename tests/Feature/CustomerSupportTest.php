@@ -78,7 +78,7 @@ class CustomerSupportTest extends TestCase
         return $e->fresh()->answer_by?->toDateTimeString();
     }
 
-    public function test_nothing_changes_while_it_is_switched_off(): void
+    public function test_no_support_features_appear_while_it_is_switched_off(): void
     {
         // Off before the first request: a controller already built in this test keeps the switch it was given.
         $this->switch(false);
@@ -209,6 +209,25 @@ class CustomerSupportTest extends TestCase
         $this->post(route('inbox.solved', $e), ['solved' => 0, 'still' => 'Changed my mind.'])->assertRedirect();
         $this->assertTrue($e->fresh()->solved, 'one answer each time it is resolved');
         $this->actingAs($this->owner)->get(route('business.inbox', $this->acme))->assertSee('1 of 1 customer answer in the last 90 days said the support request was solved.');
+    }
+
+    public function test_saving_the_form_again_asks_nothing_new_and_a_later_message_withdraws_the_yes(): void
+    {
+        $e = $this->request();
+        $this->handle($e, ['status' => 'resolved']);
+        // What the form really sends: every field, with only the follow-up date changed.
+        $again = fn (string $day) => $this->handle($e, ['status' => 'resolved', 'priority' => 'normal', 'assigned_to' => '', 'follow_up_on' => $day]);
+        $again('2027-02-10');
+        $this->actingAs($this->customer)->post(route('inbox.solved', $e), ['solved' => 1]);
+        $again('2027-02-11');
+        $this->assertTrue($e->fresh()->solved);
+        $this->assertSame(1, UserNotice::where('kind', UserNotice::ENQUIRY_RESOLVED)->count());
+
+        Carbon::setTestNow('2027-02-05 08:00:00');
+        $this->actingAs($this->customer)->post(route('inbox.reply', $e), ['body' => 'It has stopped once more.'])->assertSessionHasNoErrors();
+        $this->assertSame('open', $e->fresh()->status);
+        $this->assertNull($e->fresh()->solved, 'the earlier yes no longer holds');
+        $this->actingAs($this->owner)->get(route('business.inbox.show', [$this->acme, $e]))->assertDontSee('Solved, says the customer');
     }
 
     public function test_not_yet_needs_words_opens_the_request_again_and_tells_the_business(): void

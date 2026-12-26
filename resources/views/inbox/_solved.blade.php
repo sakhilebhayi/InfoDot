@@ -3,12 +3,12 @@
     <section class="ix-biz__card" aria-labelledby="solved-h">
         <h2 id="solved-h">Did this solve it?</h2>
         <p class="ix-trust__line">{{ $enquiry->team->name }} marked your request as resolved.</p>
-        <form method="post" action="{{ route('inbox.solved', $enquiry) }}">
+        <form method="post" class="ix-vgap" action="{{ route('inbox.solved', $enquiry) }}">
             @csrf
             <input type="hidden" name="solved" value="1">
             <button type="submit" class="ix-btn ix-btn--primary">Yes, it is solved</button>
         </form>
-        <details class="ix-vgap" @if ($errors->has('still')) open @endif><summary class="ix-btn">Not yet</summary>
+        <details class="ix-vgap" @if ($errors->has('still') || old('still') !== null) open @endif><summary class="ix-btn">Not yet</summary>
             <form method="post" action="{{ route('inbox.solved', $enquiry) }}" class="ix-form ix-vgap">
                 @csrf
                 <input type="hidden" name="solved" value="0">
