@@ -147,8 +147,10 @@ Decisions on the pipeline, support requests and payroll can wait for R7.
 
 | Release | Status | Depends on |
 |---|---|---|
-| R0 | Awaiting approval | D1 |
-| R1 | Awaiting approval | R0, D2, D3 |
-| R2 | Awaiting approval | R1 |
-| R3 | Awaiting approval | Legal check of wording on retrenchment, equity and illness |
-| R4 to R9 | Planned | R2 |
+| R0 | InfoDot side live (#701). Dot.HR and Dot.Finance changes are open | D1 |
+| R1 | Live, switched off (#702, #703) | R0, D2, D3 |
+| R2 | Live, switched off (#704) | R1 |
+| R3 | Twelve processes in review, not published (#705) | Legal check of wording on retrenchment, equity and illness |
+| R4 | Merged, department pages switched off (#717) | R2 |
+| R5 | Built as a list only, switched off. Amount limits stay in Dot.Finance | R1 |
+| R6 to R9 | Planned | R2 |
