@@ -44,6 +44,7 @@ use App\Services\Demo\DemoRegistry;
 use App\Services\Departments\DepartmentRecords;
 use App\Services\Departments\DepartmentsFeature;
 use App\Services\Departments\JoinedDepartmentsFeature;
+use App\Services\Enquiries\CustomerSupportFeature;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Notifications\AccountMail;
 use App\Services\Platforms\PlatformNotices;
@@ -103,6 +104,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(DepartmentsFeature::class);
         $this->app->scoped(DecisionsFeature::class);
         $this->app->scoped(JoinedDepartmentsFeature::class);
+        $this->app->scoped(CustomerSupportFeature::class);
         $this->app->scoped(BillingTestRecipients::class);
 
         // R-72 (S-03): the breached-password check asks Pwned Passwords for the first five characters of the password's SHA-1 hash only.

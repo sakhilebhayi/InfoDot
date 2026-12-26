@@ -38,6 +38,7 @@ final class EnquiryService
     public function __construct(
         private readonly AttachmentService $attachments,
         private readonly InAppNotices $notices,
+        private readonly CustomerSupport $support,
     ) {}
 
     /** Why this person cannot open a new enquiry with this business, or null when they can. */
@@ -101,6 +102,7 @@ final class EnquiryService
 
             $this->write($enquiry, $customer, EnquiryMessage::CUSTOMER, $data['body'], $files);
             $this->markRead($enquiry, $customer);
+            $this->support->settle($enquiry);
 
             return $enquiry;
         });
@@ -152,6 +154,7 @@ final class EnquiryService
             $enquiry->touch();
             $enquiry->save();
             $this->markRead($enquiry, $author);
+            $this->support->settle($enquiry);
 
             return $message;
         });
@@ -178,8 +181,65 @@ final class EnquiryService
             $from = Enquiry::STATUSES[$enquiry->status] ?? $enquiry->status;
             $enquiry->status = $status;
             $enquiry->closed_at = $status === Enquiry::CLOSED ? now() : null;
+            if ($status === Enquiry::RESOLVED && $this->support->isRequest($enquiry)) {
+                $enquiry->solved_asked_at = now();
+                $enquiry->solved = null;
+            }
             $enquiry->save();
+            $this->support->settle($enquiry);
             $this->event($enquiry, $actor, 'Status: '.$from.' → '.Enquiry::STATUSES[$status]);
+        });
+
+        if ($this->support->asks($enquiry) && $enquiry->customer !== null) {
+            $this->tell($enquiry->customer, $enquiry, UserNotice::ENQUIRY_RESOLVED, 'resolved:'.now()->getTimestamp(), $actor);
+        }
+    }
+
+    /** Someone who handles it says how soon this support request needs an answer. */
+    public function setPriority(Enquiry $enquiry, User $actor, string $priority): void
+    {
+        if (! $this->support->isRequest($enquiry) || ! array_key_exists($priority, Enquiry::PRIORITIES) || $priority === $enquiry->priority) {
+            return;
+        }
+
+        DB::transaction(function () use ($enquiry, $actor, $priority) {
+            $enquiry->priority = $priority;
+            $enquiry->save();
+            $this->support->settle($enquiry);
+            $this->event($enquiry, $actor, 'Priority: '.Enquiry::PRIORITIES[$priority]);
+        });
+    }
+
+    /** The customer chose another subject, but this is about something they bought. */
+    public function treatAsSupport(Enquiry $enquiry, User $actor): void
+    {
+        if (! $this->support->available() || $enquiry->category === Enquiry::SUPPORT || $enquiry->isAppointmentRequest()) {
+            return;
+        }
+
+        DB::transaction(function () use ($enquiry, $actor) {
+            $enquiry->category = Enquiry::SUPPORT;
+            $enquiry->save();
+            $this->support->settle($enquiry);
+            $this->event($enquiry, $actor, 'Made a support request');
+        });
+    }
+
+    /** The customer says whether it was solved. "Not yet" needs what is still wrong: it is their next message, so the request opens again. */
+    public function answerSolved(Enquiry $enquiry, User $customer, bool $solved, string $body = ''): void
+    {
+        if (! $this->support->asks($enquiry)) {
+            return;
+        }
+
+        if (! $solved) {
+            $this->reply($enquiry, $customer, $body);
+        }
+
+        DB::transaction(function () use ($enquiry, $customer, $solved) {
+            $enquiry->solved = $solved;
+            $enquiry->save();
+            $this->event($enquiry, $customer, $solved ? 'Said it is solved' : 'Said it is not solved yet');
         });
     }
 

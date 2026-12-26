@@ -89,6 +89,9 @@ class UserNotice extends Model
 
     public const ENQUIRY_FOLLOW_UP = 'enquiry_follow_up';
 
+    /** R7: the business marked a support request resolved, and asks the customer whether it was. */
+    public const ENQUIRY_RESOLVED = 'enquiry_resolved';
+
     /** R-33 Phase 4a: reviewers — a business report or appeal is waiting. */
     public const BUSINESS_TRUST_QUEUE = 'business_trust_queue';
 
@@ -214,7 +217,7 @@ class UserNotice extends Model
         self::SEMINAR_DEBT_OPENED, self::SEMINAR_DEBT_CLEARED, self::SEMINAR_DEBT_REOPENED, self::SEMINAR_DEBT_WRITTEN_OFF, self::SEMINAR_REMOVED, self::SEMINAR_REINSTATED, self::SEMINAR_APPEAL_DECIDED,
         self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE,
         self::IDENTITY_CONFLICT, self::IDENTITY_ALERT, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED,
-        self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP,
+        self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::ENQUIRY_RESOLVED,
         self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP,
         self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
@@ -232,7 +235,7 @@ class UserNotice extends Model
         self::SEMINAR_REPORT_DECIDED,
         self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE,
         self::IDENTITY_CONFLICT, self::IDENTITY_ALERT, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED,
-        self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP,
+        self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::ENQUIRY_RESOLVED,
         self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP,
         self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING, self::TEAM_INVITATION,
         ...self::BOOKING_KINDS,
@@ -270,7 +273,7 @@ class UserNotice extends Model
             in_array($kind, [self::PLATFORM_ENTITLEMENT, self::LICENCE_BILLING], true) => 'platforms',
             str_starts_with($kind, 'seminar_') => 'seminars',
             in_array($kind, self::PROCESS_KINDS, true) => 'business',
-            in_array($kind, [self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED, self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP], true) => 'business',
+            in_array($kind, [self::BUSINESS_VERIFICATION, self::BUSINESS_VERIFICATION_RENEWAL, self::VERIFICATION_QUEUE, self::RELATIONSHIP_REQUEST, self::RELATIONSHIP_DECIDED, self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::ENQUIRY_RESOLVED, self::BUSINESS_TRUST_QUEUE, self::BUSINESS_REPORT_DECIDED, self::BUSINESS_STANDING, self::BUSINESS_OWNERSHIP], true) => 'business',
             default => 'knowledge',
         };
     }
@@ -299,7 +302,7 @@ class UserNotice extends Model
             in_array($kind, [self::IDENTITY_CONFLICT, self::IDENTITY_ALERT, self::GIG_PAYOUT_FAILED, self::SEMINAR_LINK_BROKEN], true) => 'critical',
             in_array($kind, [
                 self::PROCESS_APPROVAL_WANTED, self::PROCESS_SIGN_OFF_WANTED, self::PROCESS_STEP_ASSIGNED, self::PROCESS_REVIEW_DUE,
-                self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP,
+                self::ENQUIRY_RECEIVED, self::ENQUIRY_REPLY, self::ENQUIRY_ASSIGNED, self::ENQUIRY_FOLLOW_UP, self::ENQUIRY_RESOLVED,
                 self::BOOKING_RECEIVED, self::BOOKING_RESCHEDULE_REQUESTED, self::TEAM_INVITATION, self::RELATIONSHIP_REQUEST,
                 self::GIG_APPLICATION, self::GIG_DELIVERED, self::GIG_DISPUTED, self::SUPPORT_ASSIGNED, self::SUPPORT_PERSON_REPLIED,
             ], true) => 'high',

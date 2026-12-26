@@ -10,6 +10,7 @@ use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
+use App\Services\Enquiries\CustomerSupport;
 use App\Services\Processes\ProcessAccess;
 use App\Support\PlatformCategories;
 use Illuminate\Database\Eloquent\Builder;
@@ -46,7 +47,8 @@ class Workspace
     }
 
     /**
-     * Customers waiting for a reply: open enquiries whose last word is the customer's, the longest waiting first.
+     * Customers waiting for a reply: open enquiries whose last word is the customer's, the longest waiting first. Support requests with a time to
+     * answer by come before the rest, the soonest first.
      *
      * @return array{items: list<array{title: string, why: string, url: string}>, total: int}
      */
@@ -56,11 +58,17 @@ class Workspace
             ->whereNotNull('last_customer_message_at')
             ->where(fn (Builder $q) => $q->whereNull('last_business_message_at')->orWhereColumn('last_business_message_at', '<', 'last_customer_message_at'));
 
-        $items = (clone $query)->oldest('last_customer_message_at')->limit(self::LIMIT)->get()->map(fn (Enquiry $e) => [
-            'title' => (string) ($e->subject ?: $e->categoryLabel()),
-            'why' => $e->categoryLabel().', waiting since '.$e->last_customer_message_at->diffForHumans(),
-            'url' => route('business.inbox.show', [$team, $e]),
-        ]);
+        $support = app(CustomerSupport::class);
+        $items = (clone $query)->when($support->available(), fn (Builder $q) => $q->orderByRaw('case when answer_by is null then 1 else 0 end')->orderBy('answer_by'))
+            ->oldest('last_customer_message_at')->limit(self::LIMIT)->get()->map(fn (Enquiry $e) => [
+                'title' => (string) ($e->subject ?: $e->categoryLabel()),
+                'why' => match (true) {
+                    $support->isLate($e) => 'Late, the answer was due '.$support->answerByLabel($e),
+                    $support->answerByLabel($e) !== null => $e->categoryLabel().', answer by '.$support->answerByLabel($e),
+                    default => $e->categoryLabel().', waiting since '.$e->last_customer_message_at->diffForHumans(),
+                },
+                'url' => route('business.inbox.show', [$team, $e]),
+            ]);
 
         return ['items' => $items->all(), 'total' => $items->count() < self::LIMIT ? $items->count() : $query->count()];
     }
