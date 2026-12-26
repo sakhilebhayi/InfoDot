@@ -58,6 +58,7 @@ class BusinessProcessEvent extends Model
         'form_linked' => 'Linked a form that starts this process',
         'form_unlinked' => 'Removed the form that started this process',
         'run_started_by_form' => 'A form copy started a run',
+        'run_started_by_enquiry' => 'Started a run from a customer enquiry',
         'form_start_refused' => 'A form copy could not start a run',
         'run_done' => 'Finished a run',
         'run_cancelled' => 'Cancelled a run',

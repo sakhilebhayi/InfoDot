@@ -112,6 +112,8 @@
                 </form>
             </section>
 
+            @include('inbox._process')
+
             @if ($manager && $enquiry->customer)
                 <section class="ix-biz__card">
                     <h2>Sender</h2>

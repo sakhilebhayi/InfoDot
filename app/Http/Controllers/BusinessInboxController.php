@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BusinessProcess;
 use App\Models\Enquiry;
 use App\Models\EnquiryBlock;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Enquiries\EnquiryProcesses;
 use App\Services\Enquiries\EnquiryService;
+use App\Services\Processes\ProcessAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -23,7 +26,7 @@ use Illuminate\View\View;
  */
 class BusinessInboxController extends Controller
 {
-    public function __construct(private EnquiryService $enquiries) {}
+    public function __construct(private EnquiryService $enquiries, private EnquiryProcesses $started, private ProcessAccess $processes) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -74,6 +77,7 @@ class BusinessInboxController extends Controller
             'files' => $this->enquiries->filesFor($messages),
             'manager' => $manager,
             'members' => $manager ? $team->allUsers()->sortBy('name')->values() : collect(),
+            'work' => $this->started->card($enquiry, $user),
             'blocked' => $enquiry->user_id !== null && EnquiryBlock::where('team_id', $team->id)->where('user_id', $enquiry->user_id)->exists(),
         ]);
     }
@@ -131,6 +135,34 @@ class BusinessInboxController extends Controller
         }
 
         return $this->back($team, $enquiry, 'Saved.');
+    }
+
+    /** Business Operating System R6, behind its switch: start one of the business's processes from this enquiry. */
+    public function startProcess(Request $request, Team $team, Enquiry $enquiry): RedirectResponse
+    {
+        abort_unless($this->started->available(), 404);
+        $this->guard($request, $team, $enquiry);
+        $user = $request->user();
+        abort_unless($this->processes->drafts($user, $team), 403);
+        $id = $request->validate(['process' => ['required', 'integer']], ['process.required' => 'Choose a process first.'])['process'];
+
+        // One answer for a process that is not there, not in use, or private to others, so this never says that one exists.
+        $process = BusinessProcess::where('team_id', $team->id)->whereKey($id)->first();
+        if ($process === null || $enquiry->isClosed() || ! $this->processes->canStartRun($user, $process)) {
+            throw ValidationException::withMessages(['process' => 'That process cannot be started from this enquiry. Choose another one.']);
+        }
+
+        try {
+            $run = $this->started->start($enquiry, $process, $user);
+        } catch (ValidationException $refusal) {
+            throw collect($refusal->errors())->keys()->contains(fn (string $key) => str_starts_with($key, 'assignees.'))
+                ? ValidationException::withMessages(['process' => 'Someone must be chosen for a step of this process before it starts. Open the process, choose them and start it there.'])
+                : $refusal;
+        }
+
+        return redirect()->route('business.processes.run', [$team, $run])->with('status', $run->wasRecentlyCreated
+            ? 'Run started from the enquiry. Give each step to someone.'
+            : 'This process was already started from the enquiry. This is that run.');
     }
 
     public function block(Request $request, Team $team, Enquiry $enquiry): RedirectResponse
