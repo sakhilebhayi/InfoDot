@@ -22,6 +22,7 @@ use App\Http\Controllers\ProcessLibraryController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SkillsController;
 use App\Http\Controllers\WebManifestController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\EndSuspendedSession;
@@ -53,6 +54,9 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // The public list of process templates, titles only (owner, 2026-12-11).
 Route::get('/business-processes', ProcessLibraryController::class)->middleware('throttle:120,1,process-library')->name('process-library');
 Route::get('/business-processes/{template}', [ProcessLibraryController::class, 'show'])->middleware('throttle:120,1,process-library')->name('process-library.show');
+
+// "What do you know how to do?" (owner brief 2026-12-26, skills to business): from a skill to the businesses it can become.
+Route::get('/skills', SkillsController::class)->middleware('throttle:60,1,skills')->name('skills');
 
 // The Business Growth Digest (owner brief 2026-12-15): published editions and their Atom feeds.
 Route::get('/digest/unsubscribe/{user}', [DigestConsentController::class, 'unsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,digest.unsubscribe'])->name('digest.unsubscribe');

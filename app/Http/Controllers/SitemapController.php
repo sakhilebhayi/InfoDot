@@ -8,6 +8,7 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Services\Demo\DemoRegistry;
+use App\Services\Skills\SkillFinder;
 use App\Support\Knowledge\PublicTopics;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
@@ -62,6 +63,11 @@ class SitemapController extends Controller
                     $modified = max($team->updated_at?->getTimestamp() ?? 0, $team->profile?->updated_at?->getTimestamp() ?? 0);
                     $lines[] = '  <url><loc>'.e(route('business.show', $team)).'</loc>'.($modified ? '<lastmod>'.date('Y-m-d', $modified).'</lastmod>' : '').'<changefreq>weekly</changefreq></url>';
                 });
+
+            // The skills page is worth finding only once it has a business to show.
+            if (app(SkillFinder::class)->open()->isNotEmpty()) {
+                $lines[] = '  <url><loc>'.e(route('skills')).'</loc><changefreq>weekly</changefreq></url>';
+            }
 
             // Every published process template has a public page (owner, 2026-12-15).
             ProcessTemplate::published()->orderBy('title')->get(['slug', 'updated_at'])
