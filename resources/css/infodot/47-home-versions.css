@@ -5,3 +5,89 @@
 .hv-tone--people { --tone: var(--ix-people); --pg-tone: var(--ix-people); }
 .hv-tone--documents { --tone: var(--ix-documents); --pg-tone: var(--ix-documents); }
 .hv-tone--analytics { --tone: var(--ix-analytics); --pg-tone: var(--ix-analytics); }
+
+/* The question page: the two photographs framed off-centre. */
+.hq__photo img.hv-pos--38 { object-position: 38% 50%; }
+
+/* The all-in-one page: the photograph behind each of the three pillar titles. */
+.hv-pillar--discover { --pillar-img: url('../../img/pages/market-jars-800.jpg'); }
+.hv-pillar--manage { --pillar-img: url('../../img/pages/market-burger-800.jpg'); }
+.hv-pillar--grow { --pillar-img: url('../../img/pages/kalkbay-boats-800.jpg'); }
+
+/* search page: its rules as they were then, where they have changed since. */
+:where(:root:has([data-home="search"])) .lp-search { position: relative; display: flex; align-items: center; gap: 8px; max-width: 760px; margin: 0 auto; padding: 8px 8px 8px 22px; border: 1px solid var(--ix-rule-strong); border-radius: 999px; background: var(--ix-panel); box-shadow: var(--lp-search-shadow); transition: transform var(--ix-dur-base) var(--lp-ease), box-shadow var(--ix-dur-base) var(--lp-ease), border-color var(--ix-dur-fast) ease-out; }
+:where(:root:has([data-home="search"])) .lp-search__go { flex: none; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1b2124; color: var(--ix-logo-gold); font-size: 24px; cursor: pointer; transition: transform var(--ix-dur-fast) var(--lp-ease), background-color var(--ix-dur-fast) ease-out; }
+:where(:root:has([data-home="search"])) .lp-chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--ix-rule-strong); border-radius: 999px; background: var(--ix-panel); color: var(--ix-text); font-weight: 600; font-size: var(--dot-text-body-size); text-decoration: none; transition: transform var(--ix-dur-fast) var(--lp-ease), background-color var(--ix-dur-fast) ease-out; }
+:where(:root:has([data-home="search"])) .lp-hero__ask { margin: 18px 0 0; color: var(--ix-text); font-size: var(--dot-text-body-size); }
+:where(:root:has([data-home="search"])) .lp-hero__ask a { color: var(--ix-text); font-weight: 600; text-underline-offset: 3px; }
+:where(.has-motion.motion-failsafe:has([data-home="search"])) [data-hero], :where(.has-motion.motion-failsafe:has([data-home="search"])) [data-reveal], :where(.has-motion.motion-failsafe:has([data-home="search"])) .lp-hero__title, :where(.has-motion.motion-failsafe:has([data-home="search"])) .lp-hero__sub, :where(.has-motion.motion-failsafe:has([data-home="search"])) .lp-search, :where(.has-motion.motion-failsafe:has([data-home="search"])) .lp-chips, :where(.has-motion.motion-failsafe:has([data-home="search"])) .lp-chips li, :where(.has-motion.motion-failsafe:has([data-home="search"])) .lp-hero__ask { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+:where(:root:has([data-home="search"])) .lp-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; }
+:where(:root:has([data-home="search"])) .lp-logos li { position: relative; height: 104px; border-radius: var(--ix-radius); background: var(--lp-logo-ground); }
+:where(:root:has([data-home="search"])) .lp-logos img { position: absolute; top: 14px; right: 18px; bottom: 14px; left: 18px; display: block; width: calc(100% - 36px); height: calc(100% - 28px); object-fit: contain; }
+:where(:root:has([data-home="search"])) .ix .lp-search .lp-search__input:focus, :where(:root:has([data-home="search"])) .ix .lp-search .lp-search__input:focus-visible { border-color: transparent; }
+:where(:root:has([data-home="search"])) .lp-ledger a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 18px 10px; text-decoration: none; color: inherit; transition: background-color var(--ix-dur-fast) ease-out; }
+:where(:root:has([data-home="search"])) .lp-ledger .material-symbols-rounded { color: var(--ix-knowledge); transition: transform var(--ix-dur-fast) ease-out; }
+
+
+/* allinone page: its rules as they were then, where they have changed since. */
+:where(:root:has([data-home="allinone"])) .lp-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; }
+:where(:root:has([data-home="allinone"])) .lp-logos li { position: relative; height: 104px; border-radius: var(--ix-radius); background: var(--lp-logo-ground); }
+:where(:root:has([data-home="allinone"])) .lp-logos img { position: absolute; top: 14px; right: 18px; bottom: 14px; left: 18px; display: block; width: calc(100% - 36px); height: calc(100% - 28px); object-fit: contain; }
+:where(:root:has([data-home="allinone"])) .hp-pillars h2, :where(:root:has([data-home="allinone"])) .hp-how h2, :where(:root:has([data-home="allinone"])) .hp-tools h2, :where(:root:has([data-home="allinone"])) .hp-chain h2, :where(:root:has([data-home="allinone"])) .hp-trust h2, :where(:root:has([data-home="allinone"])) .hp-who h2 { margin: 0 0 12px; font-weight: 600; font-size: var(--dot-text-h2-size); line-height: 1.15; letter-spacing: -0.014em; text-wrap: balance; }
+:where(:root:has([data-home="allinone"])) .hp-pillars { max-width: 1280px; margin: 0 auto; padding: 96px 24px 72px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+:where(:root:has([data-home="allinone"])) .hp-pillars__intro { position: sticky; top: 88px; }
+:where(:root:has([data-home="allinone"])) .hp-pillars__list { display: grid; gap: 72px; }
+:where(:root:has([data-home="allinone"])) .hp-pillar { display: grid; grid-template-columns: minmax(150px, 3fr) minmax(0, 7fr); gap: 32px; align-items: stretch; }
+:where(:root:has([data-home="allinone"])) .hp-pillar__plate { position: relative; display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: 22px 20px; min-height: 220px; border-radius: var(--ix-radius); color: #fff; transform-origin: left center;--pillar-tone: var(--ix-knowledge); isolation: isolate; overflow: hidden; background-image: var(--pillar-img, none); background-size: cover; background-position: center; }
+:where(:root:has([data-home="allinone"])) .hp-pillar--discover .hp-pillar__plate { background: var(--ix-knowledge);--pillar-tone: var(--ix-knowledge); background-color: var(--ix-knowledge); }
+:where(:root:has([data-home="allinone"])) .hp-pillar--manage .hp-pillar__plate { background: var(--ix-platforms); color: #1a1300;--pillar-tone: var(--ix-platforms); background-color: var(--ix-platforms); }
+:where(:root:has([data-home="allinone"])) .hp-pillar--grow .hp-pillar__plate { background: var(--ix-documents);--pillar-tone: var(--ix-documents); background-color: var(--ix-documents); }
+:where(:root:has([data-home="allinone"])) .hp-pillar__word { font-family: var(--ix-stencil-font); font-weight: 700; font-size: clamp(1.3rem, 1.9vw, 1.8rem); letter-spacing: 0.05em; overflow-wrap: anywhere; line-height: 1; text-transform: uppercase; }
+:where(:root:has([data-home="allinone"])) .hp-pillar__tag { font-weight: 500; font-size: var(--dot-text-body-size); line-height: 1.35;color: #fff; }
+:where(:root:has([data-home="allinone"])) .hp-pillar__lede { margin: 0 0 14px; max-width: 58ch; font-size: var(--dot-text-body-lg-size); line-height: 1.55; text-wrap: pretty; }
+:where(:root:has([data-home="allinone"])) .hp-pillar__list { margin-bottom: 20px; }
+:where(:root:has([data-home="allinone"])) .hp-pillar__actions { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 0 0 22px; }
+:where(:root:has([data-home="allinone"])) .hp-how { max-width: 1280px; margin: 0 auto; padding: 72px 24px 80px; }
+:where(:root:has([data-home="allinone"])) .hp-how__cta { margin: 36px 0 0; }
+:where(:root:has([data-home="allinone"])) .hp-tools { max-width: 1280px; margin: 0 auto; padding: 72px 24px 96px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+:where(:root:has([data-home="allinone"])) .hp-tools__head { position: sticky; top: 88px; }
+:where(:root:has([data-home="allinone"])) .hp-tools__groups { display: grid; gap: 14px; }
+:where(:root:has([data-home="allinone"])) .hp-group { display: grid; grid-template-columns: minmax(150px, 3fr) minmax(0, 8fr); gap: 20px 28px; align-items: center; padding: 20px 22px; border-radius: var(--ix-radius); background: var(--ix-panel); }
+:where(:root:has([data-home="allinone"])) .hp-group:nth-child(even) { background: var(--ix-sunken); }
+:where(:root:has([data-home="allinone"])) .hp-group h3 { margin: 0; font-weight: 600; font-size: var(--dot-text-body-lg-size); line-height: 1.25; }
+:where(:root:has([data-home="allinone"])) .hp-group .lp-logos { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); margin: 0;grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+:where(:root:has([data-home="allinone"])) .hp-group .lp-logos li { height: 84px;height: auto; aspect-ratio: 3 / 2; background: #080b0d; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); transition: box-shadow var(--ix-dur-base) var(--ix-ease), translate var(--ix-dur-base) var(--ix-ease); }
+:where(:root:has([data-home="allinone"])) .hp-group .lp-logos img { top: 12px; right: 14px; bottom: 12px; left: 14px; width: calc(100% - 28px); height: calc(100% - 24px);top: 6px; right: 6px; bottom: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; filter: none; }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillars, :where(:root:has([data-home="allinone"])) .hp-tools { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 56px 16px; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillars__intro, :where(:root:has([data-home="allinone"])) .hp-tools__head { position: static; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillars__list { gap: 48px; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillar { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillar__plate { min-height: 0; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px;min-height: 200px; aspect-ratio: 16 / 10; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillar__tag { margin: 0; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-how, :where(:root:has([data-home="allinone"])) .hp-chain { padding: 56px 16px; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-group { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+:where(.has-motion.motion-failsafe:has([data-home="allinone"])) .hp-pillar__plate, :where(.has-motion.motion-failsafe:has([data-home="allinone"])) .hp-pillar__list li, :where(.has-motion.motion-failsafe:has([data-home="allinone"])) [data-cta-title] { clip-path: none !important; transform: none !important; }
+:where(.has-motion.motion-failsafe:has([data-home="allinone"])) .hp-group .lp-logos li { filter: none !important; transform: none !important; }
+:where(:root:has([data-home="allinone"])) .hp-pillar__plate::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--pillar-tone) 0%, var(--pillar-tone) 18%, color-mix(in srgb, var(--pillar-tone) 40%, transparent) 55%, transparent 80%), linear-gradient(0deg, rgb(8 12 14 / 0.78) 0%, transparent 45%); }
+@media (min-width: 901px) { :where(:root:has([data-home="allinone"])) .hp-pillar__plate { min-height: 320px; } }
+:where(:root:has([data-home="allinone"])) .hp-pillar--discover .hp-pillar__plate, :where(:root:has([data-home="allinone"])) .hp-pillar--manage .hp-pillar__plate, :where(:root:has([data-home="allinone"])) .hp-pillar--grow .hp-pillar__plate { background-image: var(--pillar-img, none); background-size: cover; background-position: center; }
+:where(:root:has([data-home="allinone"])) .hp-group .lp-logos li:hover { box-shadow: inset 0 0 0 1px #eab31f; translate: 0 -2px; }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillar--manage .hp-pillar__tag { color: #1a1300;color: #fff; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillar__plate::before { background: linear-gradient(180deg, var(--pillar-tone) 0%, var(--pillar-tone) 30%, transparent 75%), linear-gradient(0deg, rgb(8 12 14 / 0.88) 0%, rgb(8 12 14 / 0.4) 40%, transparent 70%); } }
+@media (min-width: 901px) { :where(:root:has([data-home="allinone"])) .hp-tools__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;display: block; columns: 2; column-gap: 16px; } }
+@media (min-width: 901px) { :where(:root:has([data-home="allinone"])) .hp-tools__groups .hp-group { margin: 0; align-content: start;break-inside: avoid; margin: 0 0 16px; } }
+@media (min-width: 901px) { :where(:root:has([data-home="allinone"])) .hp-group { display: grid; grid-template-columns: 1fr; gap: 12px; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillars { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 72px; padding-bottom: 56px; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillars__intro { position: static; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 56px; align-items: end; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillars__intro h2 { margin: 0; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillars__intro .lp-lede { margin: 0; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillars__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillar { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillar__plate { min-height: 0; aspect-ratio: 16 / 11; } }
+@media (min-width: 1000px) { :where(:root:has([data-home="allinone"])) .hp-pillar__list { margin-bottom: 16px; } }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hp-pillar__word { font-size: var(--dot-text-h3-size); } }
+:where(:root:has([data-home="allinone"])) .hd__grid { position: relative; z-index: 2; display: grid; align-content: center; width: 50%; min-height: inherit; box-sizing: border-box; padding: 88px 48px 150px max(24px, calc((100vw - 1232px) / 2)); }
+:where(:root:has([data-home="allinone"])) .hd .lp-hero__title { margin: 0 0 18px; max-width: 12ch; color: var(--hd-ink); font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1; transition: color var(--ix-dur-scene-slow) var(--ix-ease); }
+:where(:root:has([data-home="allinone"])) .hd__ledger { position: absolute; z-index: 3; bottom: 40px; left: calc(50% - 150px); width: min(560px, 44vw); }
+@media (max-width: 900px) { :where(:root:has([data-home="allinone"])) .hd__ledger { order: 3; position: relative; z-index: 3; left: 0; bottom: auto; width: auto; margin: -44px 12px 56px; } }
+

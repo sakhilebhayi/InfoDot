@@ -16,6 +16,8 @@
         : \App\Models\Solutions::withoutGlobalScopes()->whereNotNull('seed_key')->where('visibility', \App\Models\Solutions::VISIBILITY_PUBLIC)->whereNull('hidden_at')->count();
 @endphp
 <x-public-layout landing title="InfoDot" description="Most businesses are figuring it out as they go. InfoDot brings business knowledge, connected tools and other businesses together, so you can start, manage and grow with more to go on.">
+    {{-- Marks which homepage this is, so its own rules in 47-home-versions.css apply to it only. --}}
+    <span data-home="story" hidden></span>
     {{-- Who publishes this site, for search engines (R-17 §13.3). Facts only: name, address, contact page. --}}
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org',

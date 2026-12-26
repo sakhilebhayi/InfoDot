@@ -98,4 +98,26 @@ class HomepageVersionsTest extends TestCase
 
         $this->assertSame('story', HomepageVersions::current());
     }
+
+    public function test_every_photograph_a_version_names_is_in_the_build(): void
+    {
+        // Tests do not build assets, so a picture missing from resources/img would only fail on the live page.
+        foreach (glob(resource_path('views/home/*/*.blade.php')) as $view) {
+            preg_match_all('#resources/img/[A-Za-z0-9_/.-]+\\.(?:jpg|png|webp)#', (string) file_get_contents($view), $found);
+            foreach ($found[0] as $image) {
+                $this->assertFileExists(base_path($image), basename(dirname($view)).' names '.$image);
+            }
+        }
+    }
+
+    public function test_the_switch_page_lists_every_version(): void
+    {
+        $html = (string) $this->actingAs($this->official())->get(route('admin.homepage'))->assertOk()->getContent();
+
+        foreach (HomepageVersions::VERSIONS as $key => $version) {
+            $this->assertStringContainsString('value="'.$key.'"', $html);
+            $this->assertStringContainsString(e($version['name']), $html);
+        }
+        $this->assertSame(6, count(HomepageVersions::VERSIONS));
+    }
 }

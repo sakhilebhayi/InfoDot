@@ -20,11 +20,35 @@ final class HomepageVersions
      * @var array<string, array{name: string, live: string, about: string, view: string}>
      */
     public const VERSIONS = [
+        'search' => [
+            'name' => 'Search first',
+            'live' => '28 October to 23 November 2026',
+            'about' => '"Find practical business solutions." A search box over a photograph, the platform logos and the researched library.',
+            'view' => 'home.search.page',
+        ],
+        'allinone' => [
+            'name' => 'All in one place',
+            'live' => '23 to 25 November 2026',
+            'about' => '"Your business, all in one place." Discover, Manage and Grow, how it works, and the tools by goal.',
+            'view' => 'home.allinone.page',
+        ],
         'story' => [
             'name' => 'The story page',
             'live' => '26 November to 5 December 2026',
             'about' => '"A better, more connected way to build your business." The dream, the reality, four things every business needs, and the journey in four steps.',
             'view' => 'home.story.page',
+        ],
+        'question' => [
+            'name' => 'The question page',
+            'live' => '6 to 11 December 2026',
+            'about' => '"How\'s business going? Really." Questions from a business owner\'s day over photographs, each answered by the part of InfoDot that helps.',
+            'view' => 'home.question.page',
+        ],
+        'plain' => [
+            'name' => 'The plain page',
+            'live' => '11 to 13 December 2026',
+            'about' => '"InfoDot helps businesses start, run and grow." What InfoDot is, how it works in four points, and the public templates.',
+            'view' => 'home.plain.page',
         ],
         'office' => [
             'name' => 'The digital office',

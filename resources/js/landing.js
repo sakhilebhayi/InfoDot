@@ -337,15 +337,22 @@ if (root.classList.contains('has-motion') && !reduce && !shownAlready) {
     const hero = gsap.timeline({ defaults: { ease: 'expo.out' } });
     hero.call(() => window.clearTimeout(failsafe), [], 1.1);
     // Each homepage version has its own hero; the failsafe is cleared at the same moment whichever one arrives.
-    if (document.querySelector('[data-hd]')) {
-        hero
-            .fromTo('[data-hx-ledger]', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.7)
-            .fromTo('.hx-ledger__list li', { x: 18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, 0.95)
-            .fromTo('.lp-hero__title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.1)
-            .fromTo('.lp-hero__sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.3)
-            .fromTo('.lp-hero__what', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.38)
-            .fromTo('.lp-search', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.45)
-            .fromTo('.hp-hero__actions', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8 }, 0.75);
+    // The earlier homepages (search first, all in one place, the story page) share the photograph hero; each part arrives only if that page has it.
+    if (document.querySelector('.lp-hero')) {
+        const parts = [
+            ['.lp-hero__bg', { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power2.out' }, 0],
+            ['[data-hx-ledger]', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.7],
+            ['.hx-ledger__list li', { x: 18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, 0.95],
+            ['.lp-hero__title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.1],
+            ['.lp-hero__sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.3],
+            ['.lp-hero__what', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.38],
+            ['.lp-search', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.45],
+            ['.lp-chips', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.75],
+            ['.lp-chips li', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07 }, 0.75],
+            ['.hp-hero__actions', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8 }, 0.75],
+            ['.lp-hero__ask', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.2],
+        ];
+        parts.filter(([target]) => document.querySelector(target)).forEach(([target, from, to, at]) => hero.fromTo(target, from, to, at));
     } else {
         hero
             .fromTo('.hq__slide.is-on > *, .hq--member .hq__q, .hq--member .hq__line', { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.1 }, 0.1)
@@ -355,7 +362,7 @@ if (root.classList.contains('has-motion') && !reduce && !shownAlready) {
     }
 
     // Leaving the hero: the photograph drifts down slower than the page, the words lift away a little faster.
-    const heroEnd = { trigger: document.querySelector('[data-hd]') ? '.lp-hero' : '.hq', start: 'top top', end: 'bottom top', scrub: true };
+    const heroEnd = { trigger: document.querySelector('.lp-hero') ? '.lp-hero' : '.hq', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('[data-hero-inner]', { y: -56, ease: 'none', scrollTrigger: heroEnd });
 
     // Below the hero: whatever comes into view rises into place, grouped so a section's parts arrive one after another.
