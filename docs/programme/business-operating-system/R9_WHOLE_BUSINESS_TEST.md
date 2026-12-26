@@ -24,16 +24,16 @@ A business of one person who invites a bookkeeper is tested as such: "one person
 3. A private Finance department is closed to a manager and a member who are not in it, on the page, in lists and by address.
 4. The bookkeeper sees the books of each business and not the private plans of either, and nothing crosses from one business to the other. When they are
    removed from one, they lose it at once and keep the other.
-5. The homepage, the list of departments and Decisions need at most two more database queries at 400 employees than for one person.
+5. With all thirteen departments on, the homepage, the list of departments and Decisions need at most two more database queries than with the set for one
+   person. The number of people and the amount of work were the same in both.
 
 ## What was found
 
-**InfoDot has no role for a bookkeeper from outside.** The safe way inside InfoDot is to make them a member and put them in the Finance department.
-On Dot.Finance's main branch today that gives them reading only, and the owner cannot raise it there. The other way, making them a manager in InfoDot,
-lets them keep the books but also lets them write and start the business's processes everywhere.
+**InfoDot has no role for a bookkeeper from outside.** Inside InfoDot the right way is to make them a member and put them in the Finance department: they
+see that department and nothing private elsewhere. Making them a manager would also let them write and start processes across the whole business.
 
-Dot.Finance pull request 120 (open) solves it: an owner may then make an ordinary member a bookkeeper or accountant in Dot.Finance alone. No new InfoDot role
-is needed. Until it is live, do not advise businesses to add an outside bookkeeper as a manager.
+What they may do in the books is set in Dot.Finance. Dot.Finance pull request 120 (open) lets an owner make an ordinary member a bookkeeper or accountant
+there and nowhere else, so no new InfoDot role is needed.
 
 ## What this does not cover
 
@@ -41,4 +41,4 @@ is needed. Until it is live, do not advise businesses to add an outside bookkeep
   and a test business on the live platforms.
 - **Joined departments (R6) and industry packs (R8).** They are in their own pull requests with their own tests. Add them here once merged.
 - **A real person at a screen or with a screen reader.** These checks use the pages' addresses and answers, not the browser.
-- **Amount of data.** 400 employees sets the number of departments. It does not fill the business with 400 accounts and years of work.
+- **Amount of data.** The size sets the number of departments. No test fills a business with hundreds of accounts and years of work.
