@@ -10,13 +10,11 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Jetstream\HasTeams;
 use Laravel\Sanctum\HasApiTokens;
 use Laravel\Scout\Searchable;
-use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
  * A person with an InfoDot account: their companies, sign-in, two-factor, roles on InfoDot itself (moderator, platform
@@ -108,27 +106,37 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * The password reset email goes out inside the request (the host has no queue worker). When the mail server
-     * refuses it, the link that was never delivered is not kept, so the person can ask again without waiting, and
-     * the form says the email did not go instead of the request ending in an error page.
+     * The password reset email goes out after the answer has been sent (the host has no queue worker), so "forgot password" takes
+     * as long for an address with an account as for one without, and says the same when the mail server is down. When the email
+     * cannot be sent, the link that was never delivered is not kept, so the person can ask again without waiting.
      *
      * @param  string  $token
      */
-    public function sendPasswordResetNotification($token): void
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
     {
-        try {
-            parent::sendPasswordResetNotification($token);
-        } catch (TransportExceptionInterface $e) {
-            Log::error('account.password_reset_mail_failed', [
-                'category' => 'mail',
-                'user_id' => $this->getAuthIdentifier(),
-                'exception' => $e::class,
-            ]);
+        $sent = false;
 
-            Password::broker()->deleteToken($this);
+        // terminating(), not defer(): the HTTP kernel here does not run deferred callbacks, so a deferred email would never go.
+        app()->terminating(function () use ($token, &$sent): void {
+            if ($sent) {
+                return; // the callback stays registered when one process answers more than one request
+            }
 
-            throw ValidationException::withMessages(['email' => 'The password reset email could not be sent just now. Please try again in a few minutes.']);
-        }
+            $sent = true;
+
+            try {
+                parent::sendPasswordResetNotification($token);
+            } catch (\Throwable $e) {
+                // The class only: the message can hold the address.
+                Log::error('account.password_reset_mail_failed', [
+                    'category' => 'mail',
+                    'user_id' => $this->getAuthIdentifier(),
+                    'exception' => $e::class,
+                ]);
+
+                Password::broker()->deleteToken($this);
+            }
+        });
     }
 
     /**
