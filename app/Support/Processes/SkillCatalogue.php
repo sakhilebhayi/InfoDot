@@ -13,13 +13,13 @@ use Illuminate\Support\Str;
 final class SkillCatalogue
 {
     /** Words that do not tell one skill from another. "Fix" and "install" are here because almost every trade does both: the thing worked on decides. */
-    private const FILLER = ['i', 'im', 'am', 'me', 'we', 'you', 'your', 'our', 'be', 'was', 'as', 'so', 'if', 'own', 'like', 'love', 'some', 'any', 'things', 'thing', 'creative', 'industry', 'industries', 'entertainment', 'can', 'could', 'know', 'how', 'to', 'do', 'does', 'a', 'an', 'the', 'and', 'or', 'of', 'for', 'from', 'in', 'on', 'at', 'up', 'by', 'my',
+    private const FILLER = ['i', 'im', 'am', 'me', 'we', 'you', 'your', 'our', 'be', 'was', 'as', 'so', 'if', 'own', 'like', 'love', 'some', 'any', 'things', 'thing', 'sell', 'selling', 'sale', 'sales', 'produce', 'product', 'products', 'manager', 'manage', 'managing', 'management', 'creative', 'industry', 'industries', 'entertainment', 'can', 'could', 'know', 'how', 'to', 'do', 'does', 'a', 'an', 'the', 'and', 'or', 'of', 'for', 'from', 'in', 'on', 'at', 'up', 'by', 'my',
         'with', 'work', 'job', 'good', 'want', 'business', 'start', 'starting', 'it', 'is', 'are', 'that', 'have', 'has', 'but', 'not', 'every', 'needs', 'need', 'people', 'customers', 'small', 'new',
         'install', 'installing', 'installation', 'fix', 'fixing', 'repair', 'repairing', 'build', 'building', 'make', 'making', 'set', 'setting', 'look', 'looking', 'after', 'test', 'testing',
         'service', 'servicing', 'maintain', 'maintaining', 'maintenance', 'broken', 'old', 'two', 'there', 'enough', 'reach'];
 
-    /** Words that lead to the wrong business: where the work is done ("I build houses" is not renting a house out for films) and "play" (a guitar, a match, a stage). In the form terms() gives. */
-    public const MISLEADING = ['hous', 'hom', 'offic', 'shop', 'play'];
+    /** Words that lead to the wrong business: where the work is done ("I build houses" is not renting a house out for films), "play" (a guitar, a match, a stage) and "beauty" (products, or a pageant). In the form terms() gives. */
+    public const MISLEADING = ['hous', 'hom', 'offic', 'shop', 'play', 'beauty'];
 
     /**
      * @return array<string, array{name: string, industry: string, start: string, run: string, guide: string, restricted: ?string, can: list<string>, equipment: list<string>, problems: list<string>}>

@@ -121,6 +121,22 @@ class SkillsPageTest extends TestCase
         $this->assertStringContainsString('No full path for “creative”', $this->page('creative'), 'a tag every guide carries says nothing');
     }
 
+    public function test_everyday_words_do_not_reach_businesses_that_only_look_like_them(): void
+    {
+        $this->load('industry_creative_events');
+        $this->load('industry_creative_photo_live');
+        $this->publish('producing-exhibitions-and-trade-shows', 'starting-an-event-management-company');
+        $this->guide('producing-exhibitions-and-trade-shows', 'exhibition organiser, technical production');
+        $this->guide('starting-an-event-management-company', 'event management');
+
+        foreach (['I sell fresh produce', 'I make beauty products', 'I am a manager'] as $words) {
+            $this->assertStringContainsString('No full path for', $this->page($words), $words);
+        }
+        $events = $this->page('I organise events');
+        $this->assertStringContainsString('Starting an event management company', $events);
+        $this->assertStringContainsString('Read that part before you take paid work', $events);
+    }
+
     public function test_words_that_fit_nothing_offer_answers_and_the_whole_list(): void
     {
         $this->load('industry_creative_podcasting');

@@ -31,6 +31,9 @@
                                         <p class="sk-biz__law"><strong>Before you work for customers.</strong> {{ $business['restricted'] }}</p>
                                     @endif
                                     <p>{{ $business['summary'] }}</p>
+                                    @if (! $business['restricted'])
+                                        <p>The guide says which registrations and permissions apply. Read that part before you take paid work.</p>
+                                    @endif
                                     @if ($business['problems'] !== [])
                                         <dl class="sk-biz__facts">
                                             <div><dt>Work you could sell</dt><dd>{{ collect($business['can'])->map(fn ($line) => Str::ucfirst(Str::after($line, 'I ')))->reject(fn ($line) => Str::startsWith($line, 'Am '))->take(5)->implode('. ') }}.</dd></div>
@@ -51,7 +54,7 @@
                     </ol>
                 @else
                     <h2 id="found-h">No full path for “{{ $words }}” yet</h2>
-                    <p>Try the thing you work on, such as “cameras” or “music”, instead of a whole sentence.@if ($questions->isNotEmpty()) The answers below may already help.@endif</p>
+                    <p>Try another word for the work, or the thing you work on or with.@if ($questions->isNotEmpty()) The answers below may already help.@endif</p>
                 @endif
             </section>
 

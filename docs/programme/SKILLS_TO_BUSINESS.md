@@ -45,6 +45,8 @@ Status on 26 December 2026. Nothing here is published. Templates load into the r
 
 ## Before publishing
 
+Every reader also reads that trade's entry in `database/skills/catalogue.php`: the skills page shows its registration notice, the work it lists and the problems.
+
 | Business | Who should read it | What |
 |---|---|---|
 | Electrical contracting | Master installation electrician | The rules in the guide, steps 2, 6 and 7 of running jobs, the answer on certifying other people's work |

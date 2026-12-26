@@ -26,7 +26,7 @@ class SkillFinder
     private const MOST_QUESTIONS = 6;
 
     /** Words that say little in a question ("write off", "lucky draw"), in the form SkillCatalogue::terms() gives. */
-    private const VAGUE = [...SkillCatalogue::MISLEADING, 'cut', 'draw', 'writ', 'tak', 'keep', 'giv', 'get', 'sell', 'slow'];
+    private const VAGUE = ['hous', 'hom', 'offic', 'shop', 'play', 'cut', 'draw', 'writ', 'tak', 'keep', 'giv', 'get', 'slow'];
 
     public function __construct(private readonly PublicTopics $public) {}
 
