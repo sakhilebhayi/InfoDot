@@ -12,6 +12,7 @@ use App\Http\Responses\GenericPasswordResetLinkResponse;
 use App\Http\Responses\VerifiedEmailResponse;
 use App\Models\User;
 use App\Services\Accounts\AccountSuspension;
+use App\Support\AccountLimitKey;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
@@ -118,17 +119,17 @@ class FortifyServiceProvider extends ServiceProvider
     private function rateLimits(): void
     {
         RateLimiter::for('login', function (Request $request) {
-            // R-54: the address is lower-cased and trimmed, so `A@x.com` and `a@x.com ` are one account to the limiter
-            // (they were separate counters, which let a guesser multiply the allowance by changing case).
-            $email = mb_strtolower(trim((string) $request->email));
+            // R-54 and GHSA-j2hx-42rj-gx4f: every way of writing one account's address is that one account to the limiter, so a guesser
+            // cannot multiply the allowance by changing case or adding characters the database ignores.
+            $account = AccountLimitKey::for($request->input(Fortify::username()));
 
             // Three limits: the email-and-address pair, the address on its own (so one address cannot keep trying by
             // changing the email each time), and the account on its own (so a spread of addresses cannot share the
             // guessing of one password out between them).
             return [
-                Limit::perMinute(5)->by($email.$request->ip()),
+                Limit::perMinute(5)->by('login:'.$account.'|'.$request->ip()),
                 Limit::perMinute(30)->by('login-address:'.$request->ip()),
-                Limit::perMinutes(15, 20)->by('login-account:'.sha1($email)),
+                Limit::perMinutes(15, 20)->by('login-account:'.$account),
             ];
         });
 

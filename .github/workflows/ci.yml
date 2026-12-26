@@ -339,6 +339,18 @@ jobs:
           CACHE_DRIVER: file
         run: php tools/mysql-concurrency-test.php
 
+      # The live database ignores capitals, accents and some invisible characters in an email address; SQLite does not.
+      - name: Sign-in limit on MySQL (every spelling of an address is one account)
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: infodot_ci
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          CACHE_DRIVER: file
+        run: php tools/mysql-sign-in-limit-test.php
+
       # The demonstration content (R-49) is installed on the live site and must come off it exactly. The suite proves that on SQLite; this proves
       # it on MySQL with the real commands: refused without --force in production, installed, the two companies listed for a visitor, a second
       # install creates nothing, and after demo:remove every table's row count equals the count before. Files go to storage/ in the checkout.
