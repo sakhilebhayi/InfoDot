@@ -130,4 +130,18 @@ return [
     'planning-succession-for-key-people' => 6,
     'selling-or-buying-a-business' => 6,
     'closing-a-business-properly' => 6,
+
+    // Business Operating System R3: the twelve processes the department audit found missing.
+    'planning-the-week-s-work-and-capacity' => 3,
+    'handling-customer-support-requests' => 3,
+    'approving-purchases-and-issuing-purchase-orders' => 3,
+    'answering-a-legal-claim-or-letter-of-demand' => 3,
+    'keeping-one-register-of-all-contracts' => 3,
+    'responding-to-a-cyber-attack-or-lost-device' => 3,
+    'managing-subcontractors-from-appointment-to-payment' => 4,
+    'retrenching-employees-fairly' => 4,
+    'preparing-the-employment-equity-plan-and-report' => 4,
+    'managing-long-illness-or-injury' => 4,
+    'running-health-and-safety-representatives-and-the-committee' => 4,
+    'reviewing-doubtful-debts-and-writing-off-bad-debts' => 5,
 ];

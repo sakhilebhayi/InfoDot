@@ -81,6 +81,7 @@ return [
             'preventing-fraud-and-checking-payment-details',
             'getting-ready-for-investors-or-a-loan',
             'applying-for-a-government-grant-or-incentive',
+            'reviewing-doubtful-debts-and-writing-off-bad-debts',
         ],
     ],
     'people' => [
@@ -102,6 +103,9 @@ return [
             'handling-an-employee-grievance',
             'when-an-employee-resigns-or-leaves',
             'appointing-a-manager-or-supervisor',
+            'retrenching-employees-fairly',
+            'preparing-the-employment-equity-plan-and-report',
+            'managing-long-illness-or-injury',
         ],
     ],
     'sales' => [
@@ -143,6 +147,8 @@ return [
             'maintaining-equipment-and-vehicles',
             'writing-standard-operating-procedures',
             'keeping-the-business-running-through-a-power-cut-or-outage',
+            'planning-the-week-s-work-and-capacity',
+            'managing-subcontractors-from-appointment-to-payment',
         ],
     ],
     'procurement' => [
@@ -156,6 +162,7 @@ return [
             'reordering-stock-before-it-runs-out',
             'monthly-stock-count',
             'reviewing-suppliers-every-quarter',
+            'approving-purchases-and-issuing-purchase-orders',
         ],
     ],
     'service' => [
@@ -169,6 +176,7 @@ return [
             'collecting-and-acting-on-customer-feedback',
             'keeping-customer-records-up-to-date',
             'keeping-customers-coming-back',
+            'handling-customer-support-requests',
         ],
     ],
     'it' => [
@@ -180,6 +188,7 @@ return [
             'managing-passwords-and-system-access',
             'backing-up-business-data',
             'automating-a-repeated-task',
+            'responding-to-a-cyber-attack-or-lost-device',
         ],
     ],
     'legal' => [
@@ -201,6 +210,9 @@ return [
             'making-an-insurance-claim',
             'workplace-health-and-safety-basics',
             'reporting-an-injury-at-work',
+            'running-health-and-safety-representatives-and-the-committee',
+            'answering-a-legal-claim-or-letter-of-demand',
+            'keeping-one-register-of-all-contracts',
         ],
     ],
     'projects' => [

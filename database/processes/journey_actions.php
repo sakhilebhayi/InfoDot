@@ -89,4 +89,17 @@ return [
 
     // Connected template library: the Dot.Forms Priority 1 forms (Dot.Forms #200).
     'handling-a-customer-complaint' => [[0, 'Log the complaint the same day', 'forms.customer_complaint']],
+
+    // Business Operating System R3: the twelve processes the department audit found missing. Illness has no link: its papers stay private.
+    'planning-the-week-s-work-and-capacity' => [[0, 'List all the work you have promised', 'sheet.new_spreadsheet']],
+    'managing-subcontractors-from-appointment-to-payment' => [[9, 'Keep a subcontractor register and score each job', 'sheet.supplier_register']],
+    'handling-customer-support-requests' => [[0, 'Give all requests one place to go', 'forms.new_form'], [7, 'Write down the answers you give most often', 'docs.new_document']],
+    'approving-purchases-and-issuing-purchase-orders' => [[8, 'Keep an order register and check open orders weekly', 'sheet.procurement_tracker']],
+    'answering-a-legal-claim-or-letter-of-demand' => [[2, 'Keep every document and write down what happened', 'files.upload'], [9, 'Keep a claims register and fix what caused the claim', 'sheet.new_spreadsheet']],
+    'keeping-one-register-of-all-contracts' => [[1, 'Put each contract on the register', 'sheet.new_spreadsheet']],
+    'reviewing-doubtful-debts-and-writing-off-bad-debts' => [[8, 'Write a rule for estimating doubtful debts', 'docs.new_document']],
+    'responding-to-a-cyber-attack-or-lost-device' => [[9, 'Print a one-page response sheet and practise it', 'docs.new_document']],
+    'retrenching-employees-fairly' => [[4, 'Keep a consultation log and a scoring sheet', 'sheet.new_spreadsheet']],
+    'preparing-the-employment-equity-plan-and-report' => [[5, 'Check progress against the targets every quarter', 'sheet.new_spreadsheet']],
+    'running-health-and-safety-representatives-and-the-committee' => [[8, 'Use one inspection sheet and one action list each month', 'sheet.new_spreadsheet']],
 ];

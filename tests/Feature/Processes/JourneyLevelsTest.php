@@ -45,7 +45,7 @@ class JourneyLevelsTest extends TestCase
         $levels = ProcessShape::journeyLevelsBySlug();
         $library = $this->library();
 
-        $this->assertCount(112, $library);
+        $this->assertCount(124, $library);
         $this->assertSame([], array_values(array_diff(array_keys($library), array_keys($levels))), 'templates without a level');
         $this->assertSame([], array_values(array_diff(array_keys($levels), array_keys($library))), 'levels for templates that do not exist');
 
