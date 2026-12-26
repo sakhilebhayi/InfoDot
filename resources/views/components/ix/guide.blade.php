@@ -60,7 +60,7 @@
 
             <div x-show="error" x-cloak class="ix-guide__error">
                 <p x-text="error"></p>
-                <button type="button" class="ix-btn" x-on:click="ask(last)">Try again</button>
+                <button type="button" class="ix-btn" x-on:click="ask(last)">Ask again</button>
             </div>
 
             <template x-if="asked && ! error && found">
@@ -89,7 +89,7 @@
                 <p>Try other words, or:</p>
                 <ul>
                     <li><a href="{{ route('help') }}">Search the help centre</a></li>
-                    <li><a href="{{ route('contact') }}">Ask the InfoDot team</a></li>
+                    <li><a href="{{ route('contact') }}">Contact InfoDot</a></li>
                 </ul>
             </div>
 

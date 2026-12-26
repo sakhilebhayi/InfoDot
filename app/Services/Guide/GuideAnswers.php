@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
  * what InfoDot already holds and can vouch for: the page catalogue (GuidePages), the help articles, the platforms the Business Tools
  * page shows, and the published process templates. Every answer is assembled from those records, so the guide can only name a page,
  * platform or process that exists, and only offers what this person may open in the business they are working in. When nothing
- * matches well enough it says so and points to the help centre and to the InfoDot team.
+ * matches well enough it says so and points to the help centre and to the contact page.
  *
  * Dot.Brains takes over the wording in G5; the knowledge it is given will be this same set.
  */
