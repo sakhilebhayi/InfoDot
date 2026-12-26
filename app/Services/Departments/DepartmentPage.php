@@ -37,6 +37,7 @@ class DepartmentPage
         private ProcessAccess $access,
         private ProcessService $service,
         private GoalsFeature $goals,
+        private DepartmentMeasures $measures,
     ) {}
 
     /** Whether the way to departments is shown: to those who set them up, and to everyone else once one is switched on. */
@@ -82,6 +83,8 @@ class DepartmentPage
             'goals' => $goals,
             'ready' => $this->access->drafts($user, $team) ? $this->ready($keys, $processes) : collect(),
             'platforms' => $this->platforms($team, $user, $keys),
+            'measures' => $this->measures->for($team, $user, $keys, $processes, $goals, $approves),
+            'worthMeasuring' => $approves && $goals !== null ? $this->measures->suggested($keys) : [],
         ];
     }
 

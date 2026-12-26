@@ -90,6 +90,8 @@
                 @endif
             </section>
 
+            @include('business.departments._measures')
+
             <section aria-labelledby="processes-h">
                 <h2 class="ix-procsec" id="processes-h">Processes <span class="ix-count">{{ $processes->count() }}</span></h2>
                 @if ($processes->isEmpty())
@@ -141,7 +143,7 @@
                 <section aria-labelledby="goals-h">
                     <h2 class="ix-procsec" id="goals-h">Goals <span class="ix-count">{{ $goals->count() }}</span></h2>
                     @if ($goals->isEmpty())
-                        <p class="ix-hint">No open goal belongs to this department.@if ($manages) Set one under <a href="{{ route('business.goals', $team) }}">Goals</a>, then place it here from Departments.@endif</p>
+                        <p class="ix-hint">No open goal belongs to this department.@if ($manages) <a href="{{ route('business.goals.create', [$team, 'department' => $department->key]) }}">Set a goal for {{ $name }}</a>.@endif</p>
                     @else
                         @include('business.goals._table', ['goals' => $goals])
                     @endif
