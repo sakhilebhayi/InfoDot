@@ -342,7 +342,8 @@ if (root.classList.contains('has-motion') && !reduce && !shownAlready) {
         const parts = [
             ['.lp-hero__bg', { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power2.out' }, 0],
             ['[data-hx-ledger]', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.7],
-            ['.hx-ledger__list li', { x: 18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, 0.95],
+            // The library card arrives as one piece. Its rows used to slide in one after another, and the last one was still
+            // faint when a slow machine read the page (the accessibility scan flagged it as low contrast on 26 December).
             ['.lp-hero__title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.1],
             ['.lp-hero__sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.3],
             ['.lp-hero__what', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.38],
