@@ -1,6 +1,9 @@
 {{-- Business Operating System R4: how the department is doing. Counts are written "2 of 3", never as a percentage, and a figure that is not there says so. --}}
 <section aria-labelledby="measures-h">
     <h2 class="ix-procsec" id="measures-h">How it is doing</h2>
+    @if (collect($measures)->every(fn (array $m) => $m['now'] === null))
+        <p class="ix-hint" data-department-measures-empty>Nothing to measure yet. Figures appear here once steps come due, a goal has a figure or a connected platform reports.</p>
+    @else
     <div class="ix-tablewrap">
         <table class="ix-table ix-measures" data-department-measures>
             <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Now</th><th scope="col">Before</th></tr></thead>
@@ -18,6 +21,7 @@
             </tbody>
         </table>
     </div>
+    @endif
 
     @if ($worthMeasuring !== [])
         <details class="ix-disclose ix-vgap" data-department-suggested>

@@ -136,7 +136,9 @@ class DepartmentMeasuresTest extends TestCase
         $this->goal->forceFill(['created_at' => today()->subDays(60), 'due_on' => today()->addDays(40)->toDateString()])->save();
         $this->assertSame('0 of 1', $this->measures($this->owner)['Goals keeping pace']['now']);
         $this->goal->entries()->delete();
-        $this->assertSame('0 of 1', $this->measures($this->owner)['Goals keeping pace']['now']);
+        $seen = $this->measures($this->owner)['Goals keeping pace'];
+        $this->assertSame([null, 'No figure yet'], [$seen['now'], $seen['missing']]);
+        $this->assertStringContainsString('1 has no figure yet.', $seen['about']);
 
         DB::table('platform_features')->where('key', 'goals')->orWhere('key', 'journey_goals')->update(['state' => 'development']);
         $this->assertArrayNotHasKey('Goals keeping pace', $this->measures($this->owner));
@@ -223,7 +225,8 @@ class DepartmentMeasuresTest extends TestCase
         $page = route('business.departments.show', [$this->team, 'finance']);
         $create = route('business.goals.create', [$this->team, 'department' => 'finance', 'measure' => 'debtor-days']);
 
-        $this->actingAs($this->owner)->get($page)->assertOk()->assertSee('Get paid in fewer days')->assertSee($create);
+        // A department with nothing to count says so in one line and still offers what to measure.
+        $this->actingAs($this->owner)->get($page)->assertOk()->assertSee('Nothing to measure yet.')->assertDontSee('No step was due')->assertSee('Get paid in fewer days')->assertSee($create);
         $this->actingAs($this->manager)->get($page)->assertOk()->assertDontSee('Get paid in fewer days');
         $this->actingAs($this->owner)->get($create)->assertOk()->assertSee('value="Get paid in fewer days"', false)->assertSee('What customers owe divided by credit sales')
             ->assertSee('For this goal a lower figure is better.')->assertSee('<option value="finance" selected', false);
@@ -231,7 +234,8 @@ class DepartmentMeasuresTest extends TestCase
         $goal = ['title' => 'Get paid in fewer days', 'starter' => '', 'unit' => 'days', 'start_value' => 45, 'target_value' => 30, 'due_on' => today()->addMonths(3)->toDateString()];
         $this->actingAs($this->owner)->post(route('business.goals.store', $this->team), $goal + ['department' => 'finance'])->assertSessionHasNoErrors();
         $this->assertSame('finance', BusinessGoal::where('title', $goal['title'])->sole()->department);
-        $this->assertSame('0 of 1', $this->measures($this->owner, 'finance')['Goals keeping pace']['now'] ?? null);
+        // A goal set today has no figure, so it is not counted as behind.
+        $this->assertNull($this->measures($this->owner, 'finance')['Goals keeping pace']['now']);
 
         // A department that is off, or is not one, is refused; anything unknown in the address is left out.
         foreach (['sales', 'nonsense'] as $key) {

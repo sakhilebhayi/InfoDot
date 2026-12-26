@@ -125,23 +125,25 @@ class DepartmentMeasures
 
     /**
      * Open goals whose latest figure has moved at least as far towards the target as the time that has gone. One without a figure is not
-     * counted as keeping pace.
+     * counted either way; the page says how many there are.
      *
      * @param  Collection<int, BusinessGoal>  $goals
      * @return array<string, mixed>
      */
     private function goalsOnPace(Collection $goals): array
     {
-        $keeping = $goals->filter(function (BusinessGoal $g): bool {
-            $share = $g->share();
-            $days = max(1, (int) $g->created_at->copy()->startOfDay()->diffInDays($g->due_on, true));
-            $gone = min($days, (int) $g->created_at->copy()->startOfDay()->diffInDays(today(), true));
+        $measured = $goals->filter(fn (BusinessGoal $g) => $g->latest() !== null);
+        $silent = $goals->count() - $measured->count();
+        $keeping = $measured->filter(function (BusinessGoal $g): bool {
+            $set = $g->created_at->copy()->startOfDay();
+            $days = max(1, (int) $set->diffInDays($g->due_on, true));
+            $gone = min($days, (int) $set->diffInDays(today(), true));
 
-            return $share !== null && $share >= (int) floor($gone / $days * 100);
+            return (int) $g->share() >= (int) floor($gone / $days * 100);
         })->count();
 
-        return $this->own('Goals keeping pace', 'Open goals whose latest figure has moved as far as the time that has gone. One with no figure yet is not keeping pace.',
-            $goals->isEmpty() ? null : $keeping.' of '.$goals->count(), 'No open goal', null);
+        return $this->own('Goals keeping pace', 'Open goals whose latest figure has moved as far as the time that has gone.'.($silent === 0 ? '' : ' '.$silent.($silent === 1 ? ' has' : ' have').' no figure yet.'),
+            $measured->isEmpty() ? null : $keeping.' of '.$measured->count(), $goals->isEmpty() ? 'No open goal' : 'No figure yet', null);
     }
 
     /**
