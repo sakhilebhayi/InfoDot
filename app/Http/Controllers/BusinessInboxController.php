@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\BusinessProcess;
 use App\Models\Enquiry;
+use App\Models\EnquiryAnswerTimes;
 use App\Models\EnquiryBlock;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Enquiries\CustomerSupport;
 use App\Services\Enquiries\EnquiryProcesses;
 use App\Services\Enquiries\EnquiryService;
 use App\Services\Processes\ProcessAccess;
@@ -26,7 +28,7 @@ use Illuminate\View\View;
  */
 class BusinessInboxController extends Controller
 {
-    public function __construct(private EnquiryService $enquiries, private EnquiryProcesses $started, private ProcessAccess $processes) {}
+    public function __construct(private EnquiryService $enquiries, private EnquiryProcesses $started, private ProcessAccess $processes, private CustomerSupport $support) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -35,8 +37,9 @@ class BusinessInboxController extends Controller
         $manager = Gate::allows('updateProfile', $team);
 
         $f = $request->validate([
-            'status' => ['nullable', Rule::in(array_merge(array_keys(Enquiry::STATUSES), ['active', 'all']))],
+            'status' => ['nullable', Rule::in([...array_keys(Enquiry::STATUSES), 'active', 'all', ...($this->support->available() ? ['late'] : [])])],
             'who' => ['nullable', 'in:mine,unassigned'],
+            'about' => ['nullable', 'in:support'],
             'q' => ['nullable', 'string', 'max:80'],
         ]);
         $status = $f['status'] ?? 'active';
@@ -44,11 +47,15 @@ class BusinessInboxController extends Controller
         $list = $team->enquiries()->with(['customer:id,name', 'assignee:id,name', 'customerTeam:id,name'])
             ->when(! $manager, fn ($q) => $q->where('assigned_to', $user->id))
             ->when($status === 'active', fn ($q) => $q->active())
-            ->when(! in_array($status, ['active', 'all'], true), fn ($q) => $q->where('status', $status))
+            ->when($status === 'late', fn ($q) => $q->tap($this->support->late(...))->orderBy('answer_by'))
+            ->when(! in_array($status, ['active', 'all', 'late'], true), fn ($q) => $q->where('status', $status))
+            ->when(($f['about'] ?? null) === 'support' && $this->support->available(), fn ($q) => $q->where('category', Enquiry::SUPPORT))
             ->when(($f['who'] ?? null) === 'mine', fn ($q) => $q->where('assigned_to', $user->id))
             ->when(($f['who'] ?? null) === 'unassigned', fn ($q) => $q->whereNull('assigned_to'))
             ->when($f['q'] ?? null, fn ($q, $words) => $q->where('subject', 'like', '%'.$words.'%'))
             ->latest('updated_at')->paginate(25)->withQueryString();
+
+        $said = $manager && $this->support->available() ? $this->support->said($team) : null;
 
         return view('inbox.business-index', [
             'team' => $team,
@@ -58,6 +65,10 @@ class BusinessInboxController extends Controller
             'manager' => $manager,
             'f' => $f + ['status' => $status],
             'stats' => $manager ? $this->enquiries->stats($team) : null,
+            'support' => $this->support->available() ? $this->support : null,
+            'late' => $this->support->available() ? $team->enquiries()->tap($this->support->late(...))->when(! $manager, fn ($q) => $q->where('assigned_to', $user->id))->count() : 0,
+            'said' => $said !== null && $said['answers'] > 0 ? $said : null,
+            'times' => $manager && $this->support->available() ? $this->support->times($team) : null,
         ]);
     }
 
@@ -78,6 +89,7 @@ class BusinessInboxController extends Controller
             'manager' => $manager,
             'members' => $manager ? $team->allUsers()->sortBy('name')->values() : collect(),
             'work' => $this->started->card($enquiry, $user),
+            'support' => $this->support->available() ? $this->support : null,
             'blocked' => $enquiry->user_id !== null && EnquiryBlock::where('team_id', $team->id)->where('user_id', $enquiry->user_id)->exists(),
         ]);
     }
@@ -114,7 +126,17 @@ class BusinessInboxController extends Controller
             'assigned_to' => ['nullable', 'integer'],
             'follow_up_on' => ['nullable', 'date', 'after_or_equal:today'],
             'clear_follow_up' => ['nullable', 'boolean'],
+            'priority' => ['nullable', Rule::in(array_keys(Enquiry::PRIORITIES))],
+            'support_request' => ['nullable', 'boolean'],
         ]);
+
+        // Before the status: a request resolved in the same go is a support request by then, so its customer is asked.
+        if ($request->boolean('support_request')) {
+            $this->enquiries->treatAsSupport($enquiry, $user);
+        }
+        if (isset($data['priority'])) {
+            $this->enquiries->setPriority($enquiry, $user, $data['priority']);
+        }
 
         if (isset($data['status'])) {
             $this->enquiries->setStatus($enquiry, $user, $data['status']);
@@ -135,6 +157,22 @@ class BusinessInboxController extends Controller
         }
 
         return $this->back($team, $enquiry, 'Saved.');
+    }
+
+    /** Business Operating System R7, behind its switch: how long the business gives itself to answer a support request. */
+    public function answerTimes(Request $request, Team $team): RedirectResponse
+    {
+        abort_unless($this->support->available() && ! $team->personal_team, 404);
+        Gate::authorize('updateProfile', $team);
+
+        $hours = ['nullable', 'integer', Rule::in(array_keys(EnquiryAnswerTimes::CHOICES))];
+        $data = $request->validate(['high' => $hours, 'normal' => $hours, 'low' => $hours, 'weekends' => ['nullable', 'boolean']]);
+        $this->support->times($team)->fill([
+            'high' => $data['high'] ?? null, 'normal' => $data['normal'] ?? null, 'low' => $data['low'] ?? null, 'weekends' => $request->boolean('weekends'),
+        ])->save();
+        $this->support->settleAll($team);
+
+        return redirect()->route('business.inbox', $team)->with('status', 'Answer times saved. Requests that are waiting have their new time.');
     }
 
     /** Business Operating System R6, behind its switch: start one of the business's processes from this enquiry. */

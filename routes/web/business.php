@@ -224,8 +224,11 @@ Route::post('/business/{team:uuid}/inbox/{enquiry:uuid}/appointment', [Appointme
 Route::get('/inbox', [EnquiryController::class, 'index'])->name('inbox');
 Route::get('/inbox/{enquiry:uuid}', [EnquiryController::class, 'show'])->name('inbox.show');
 Route::post('/inbox/{enquiry:uuid}/reply', [EnquiryController::class, 'reply'])->middleware('throttle:20,1,enquiry.reply')->name('inbox.reply');
+Route::post('/inbox/{enquiry:uuid}/solved', [EnquiryController::class, 'solved'])->middleware('throttle:20,1,enquiry.reply')->name('inbox.solved');
 Route::prefix('/business/{team:uuid}/inbox')->name('business.inbox')->controller(BusinessInboxController::class)->group(function () {
     Route::get('/', 'index');
+    // Before /{enquiry}, so it is never read as one.
+    Route::post('/answer-times', 'answerTimes')->middleware('throttle:20,1,enquiry.update')->name('.answer-times');
     Route::get('/{enquiry:uuid}', 'show')->name('.show');
     Route::post('/{enquiry:uuid}/reply', 'reply')->middleware('throttle:30,1,enquiry.business.reply')->name('.reply');
     Route::post('/{enquiry:uuid}', 'update')->middleware('throttle:30,1,enquiry.update')->name('.update');

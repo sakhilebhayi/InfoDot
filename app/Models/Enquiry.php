@@ -37,6 +37,10 @@ use Illuminate\Support\Str;
  * @property Carbon|null $follow_up_on
  * @property Carbon|null $follow_up_notified_at
  * @property Carbon|null $closed_at
+ * @property string $priority
+ * @property Carbon|null $answer_by
+ * @property Carbon|null $solved_asked_at
+ * @property bool|null $solved
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
@@ -53,6 +57,12 @@ class Enquiry extends Model
     public const RESOLVED = 'resolved';
 
     public const CLOSED = 'closed';
+
+    /** The category of a customer who needs help with something they bought: a support request, see App\Services\Enquiries\CustomerSupport. */
+    public const SUPPORT = 'support';
+
+    /** How soon a support request needs an answer. The customer never sees it. */
+    public const PRIORITIES = ['high' => 'High', 'normal' => 'Normal', 'low' => 'Low'];
 
     /** R-66 phase 3: the category of an appointment request, sent to a business with no published calendar. Not offered in the message form. */
     public const APPOINTMENT = 'appointment';
@@ -95,6 +105,8 @@ class Enquiry extends Model
 
     protected $fillable = ['subject', 'category'];
 
+    protected $attributes = ['priority' => 'normal'];
+
     protected function casts(): array
     {
         return [
@@ -104,6 +116,9 @@ class Enquiry extends Model
             'follow_up_on' => 'date',
             'follow_up_notified_at' => 'datetime',
             'closed_at' => 'datetime',
+            'answer_by' => 'datetime',
+            'solved_asked_at' => 'datetime',
+            'solved' => 'boolean',
             'requested_on' => 'date',
             'appointment_at' => 'datetime',
             'appointment_decided_at' => 'datetime',

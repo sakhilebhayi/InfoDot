@@ -24,16 +24,18 @@
                 $side === 'customer' && $m->kind === 'customer' => $enquiry->customer?->name ?? $who,
                 default => $who,
             };
-            $thisDay = $m->created_at->toDateString();
+            // The time where people read it, not the server's.
+            $at = $m->created_at->copy()->timezone((string) config('app.display_timezone'));
+            $thisDay = $at->toDateString();
         @endphp
         @if ($thisDay !== $day)
             @php $day = $thisDay; @endphp
-            <li class="ix-thread__day" aria-hidden="true"><span>{{ $m->created_at->isToday() ? 'Today' : ($m->created_at->isYesterday() ? 'Yesterday' : $m->created_at->format('l j F Y')) }}</span></li>
+            <li class="ix-thread__day" aria-hidden="true"><span>{{ $at->isToday() ? 'Today' : ($at->isYesterday() ? 'Yesterday' : $at->format('l j F Y')) }}</span></li>
         @endif
         @if ($m->kind === 'event')
             <li class="ix-thread__event" @if($loop->last) id="latest" @endif>
                 <span class="ix-thread__tick" aria-hidden="true"></span>
-                <span><span>{{ $m->body }}</span><span class="ix-hint">@if ($m->author) {{ $m->author->name }},@endif <time datetime="{{ $m->created_at->toIso8601String() }}">{{ $m->created_at->format('j M, H:i') }}</time></span></span>
+                <span><span>{{ $m->body }}</span><span class="ix-hint">@if ($m->author) {{ $m->author->name }},@endif <time datetime="{{ $at->toIso8601String() }}">{{ $at->format('j M, H:i') }}</time></span></span>
             </li>
         @else
             <li @class(['ix-msg', 'is-mine' => $mine, 'is-note' => $m->kind === 'note']) @if($loop->last) id="latest" @endif>
@@ -41,7 +43,7 @@
                 <div class="ix-msg__card">
                     <p class="ix-msg__head">
                         <b>{{ $who }}</b>@if ($role)<span class="ix-msg__role">{{ $role }}</span>@endif
-                        <time datetime="{{ $m->created_at->toIso8601String() }}" title="{{ $m->created_at->format('j M Y, H:i') }}"><span class="ix-sr">{{ $m->created_at->format('j M Y,') }} </span>{{ $m->created_at->format('H:i') }}</time>
+                        <time datetime="{{ $at->toIso8601String() }}" title="{{ $at->format('j M Y, H:i') }}"><span class="ix-sr">{{ $at->format('j M Y,') }} </span>{{ $at->format('H:i') }}</time>
                     </p>
                     <div class="ix-msg__body">{{ $m->body }}</div>
                     @if ($files->has($m->id))

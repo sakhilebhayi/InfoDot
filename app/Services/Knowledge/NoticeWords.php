@@ -349,7 +349,7 @@ final class NoticeWords
         }
 
         if ($enquiry->isCustomer($reader)) {
-            return ['text' => "$business replied to your enquiry $subject.", 'url' => route('inbox.show', $enquiry)];
+            return ['text' => $notice->kind === UserNotice::ENQUIRY_RESOLVED ? "$business marked your request $subject as resolved. Say whether it was." : "$business replied to your enquiry $subject.", 'url' => route('inbox.show', $enquiry)];
         }
 
         return null;
@@ -555,7 +555,7 @@ final class NoticeWords
             UserNotice::BUSINESS_VERIFICATION, UserNotice::BUSINESS_VERIFICATION_RENEWAL, UserNotice::VERIFICATION_QUEUE => 'Verification',
             UserNotice::IDENTITY_CONFLICT, UserNotice::IDENTITY_ALERT => 'Identity',
             UserNotice::RELATIONSHIP_REQUEST, UserNotice::RELATIONSHIP_DECIDED => 'Linked business',
-            UserNotice::ENQUIRY_RECEIVED, UserNotice::ENQUIRY_REPLY, UserNotice::ENQUIRY_ASSIGNED, UserNotice::ENQUIRY_FOLLOW_UP => 'Inbox',
+            UserNotice::ENQUIRY_RECEIVED, UserNotice::ENQUIRY_REPLY, UserNotice::ENQUIRY_ASSIGNED, UserNotice::ENQUIRY_FOLLOW_UP, UserNotice::ENQUIRY_RESOLVED => 'Inbox',
             UserNotice::BUSINESS_TRUST_QUEUE, UserNotice::BUSINESS_REPORT_DECIDED, UserNotice::BUSINESS_STANDING => 'Business review',
             UserNotice::BOOKING_RECEIVED, UserNotice::BOOKING_SUBMITTED, UserNotice::BOOKING_CONFIRMED, UserNotice::BOOKING_REJECTED, UserNotice::BOOKING_CANCELLED, UserNotice::BOOKING_RESCHEDULED, UserNotice::BOOKING_RESCHEDULE_REQUESTED, UserNotice::BOOKING_RESCHEDULE_DECLINED, UserNotice::BOOKING_EXPIRED, UserNotice::BOOKING_REMINDER => 'Bookings',
             UserNotice::BUSINESS_OWNERSHIP => 'Ownership',

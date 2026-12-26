@@ -12,7 +12,9 @@
         <dl class="ix-convhead__meta">
             <div><dt>From</dt><dd>{{ $enquiry->customer?->name ?? 'A former InfoDot user' }}@if ($enquiry->customerTeam), for @if ($enquiry->customerTeam->isVisibleTo(auth()->user()))<a href="{{ route('business.show', $enquiry->customerTeam) }}">{{ $enquiry->customerTeam->name }}</a>@else{{ $enquiry->customerTeam->name }}@endif @endif</dd></div>
             <div><dt>About</dt><dd>{{ $enquiry->categoryLabel() }}</dd></div>
-            <div><dt>Received</dt><dd>{{ $enquiry->created_at->format('j M Y, H:i') }}</dd></div>
+            <div><dt>Received</dt><dd>{{ $enquiry->created_at->copy()->timezone((string) config('app.display_timezone'))->format('j M Y, H:i') }}</dd></div>
+            @if ($support?->answerByLabel($enquiry))<div><dt>Answer by</dt><dd>{{ $support->answerByLabel($enquiry) }}@if ($support->isLate($enquiry)) <span class="ix-chip ix-chip--open">Late</span>@endif</dd></div>@endif
+            @if ($support?->isRequest($enquiry) && $enquiry->solved !== null)<div><dt>Solved, says the customer</dt><dd>{{ $enquiry->solved ? 'Yes' : 'Not yet' }}</dd></div>@elseif ($support?->asks($enquiry))<div><dt>Solved, says the customer</dt><dd>No answer yet</dd></div>@endif
             <div><dt>First reply</dt><dd>{{ match (true) { $firstReply === null => 'Not yet', $firstReply < 60 => 'Within a minute', default => $enquiry->created_at->diffForHumans($enquiry->first_response_at, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE]).' after it arrived' } }}</dd></div>
         </dl>
     </header>
@@ -91,6 +93,18 @@
                             @foreach (\App\Models\Enquiry::STATUSES as $value => $label)<option value="{{ $value }}" @selected($enquiry->status === $value)>{{ $label }}</option>@endforeach
                         </select>
                     </div>
+                    @if ($support?->isRequest($enquiry))
+                        <div class="ix-field">
+                            <label class="ix-label" for="priority">Priority</label>
+                            <select class="ix-select" id="priority" name="priority" aria-describedby="priority-h">
+                                @foreach (\App\Models\Enquiry::PRIORITIES as $value => $label)<option value="{{ $value }}" @selected($enquiry->priority === $value)>{{ $label }}</option>@endforeach
+                            </select>
+                            <p class="ix-hint" id="priority-h">The customer does not see it. When you mark the request resolved, they are asked whether it was.</p>
+                        </div>
+                    @elseif ($support && ! $enquiry->isAppointmentRequest())
+                        <label class="ix-choice__chk"><input type="checkbox" name="support_request" value="1"> Make this a support request</label>
+                        <p class="ix-hint">For someone who needs help with something they bought. It gets a priority and your answer times.</p>
+                    @endif
                     @if ($manager)
                         <div class="ix-field">
                             <label class="ix-label" for="assigned_to">With</label>
