@@ -176,11 +176,31 @@ class PlatformActivityFeed
     public function office(Team $team, User $user, bool $approver): array
     {
         $items = collect($this->open($team, $user, $approver))->groupBy('platform');
+
+        return array_map(fn (array $feed) => $feed + ['items' => $items->get($feed['platform'], collect())->values()->all()], $this->reported($team, $approver));
+    }
+
+    /**
+     * The latest figures this person may see, by platform: only from a platform the company holds and they may use, and those kept for
+     * owners and administrators only when they are one. No work item is read and no platform is called.
+     *
+     * @return array<string, array{platform: string, name: string, reported_at: Carbon, quiet: bool, figures: list<array{label: string, count: int, amount: ?string, tone: string, url: ?string, last_week: ?int}>}>
+     */
+    public function figuresFor(Team $team, User $user, bool $approver): array
+    {
+        return collect($this->reported($team, $approver))->whereIn('platform', $this->usable($team, $user))->keyBy('platform')->all();
+    }
+
+    /**
+     * @return list<array{platform: string, name: string, reported_at: Carbon, quiet: bool, figures: list<array{label: string, count: int, amount: ?string, tone: string, url: ?string, last_week: ?int}>}>
+     */
+    private function reported(Team $team, bool $approver): array
+    {
         $summaries = DB::table('platform_activity_feeds')->where('team_id', $team->id)->pluck('summary', 'platform');
         $before = DB::table('platform_figure_weeks')->where('team_id', $team->id)->where('week_of', now()->startOfWeek(Carbon::MONDAY)->subWeek()->toDateString())
             ->get()->mapWithKeys(fn ($w) => [$w->platform.'|'.$w->label => (int) $w->count]);
 
-        return array_map(function (array $feed) use ($items, $summaries, $approver, $before) {
+        return array_map(function (array $feed) use ($summaries, $approver, $before) {
             $figures = json_decode((string) ($summaries[$feed['platform']] ?? 'null'), true);
             $figures = is_array($figures) ? $figures : [];
 
@@ -189,7 +209,6 @@ class PlatformActivityFeed
                     fn (array $f) => ['label' => $f['label'], 'count' => $f['count'], 'amount' => $f['amount'], 'tone' => $f['tone'], 'url' => $f['url'], 'last_week' => $before[$feed['platform'].'|'.$f['label']] ?? null],
                     array_filter($figures, fn ($f) => is_array($f) && ($f['audience'] === 'everyone' || $approver)),
                 )),
-                'items' => $items->get($feed['platform'], collect())->values()->all(),
             ];
         }, $this->freshness($team));
     }
