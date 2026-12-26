@@ -42,12 +42,20 @@ inventory are part of the first pull request.
 
 ## 3. Customer support requests
 
-**The choice is the owner's. Recommendation: the same inbox, with a priority and an answer-by time.** It already has the category "Help with something you
-bought", a person responsible, statuses and follow-up reminders, and R6 lets one start the support process. A separate desk would repeat all of that. Dot.Assets
-has support calls with response times, but those are for a business's own equipment.
+**The owner chose the enquiry inbox on 27 December 2026. Built, behind the switch "Customer support requests", in development.** A separate desk would have
+repeated the category, person responsible, statuses and follow-up reminders the inbox already has. InfoDot's own help desk (`App\Services\Support`) is something else.
 
-Missing: priority, an answer-by time set by the business, a list of what is late, and a short question to the customer once it is resolved. No response time is
-suggested as a standard; each business sets its own.
+| Part | How it works |
+|---|---|
+| What counts | Enquiries sent as "Help with something you bought". Whoever handles another enquiry can make it a support request |
+| Priority | High, normal or low, set by whoever handles it. The change is kept in the conversation as an event |
+| Answer by | Hours for each priority, set by the owner or an administrator. None is suggested, and with none set nothing is ever late. The clock starts at the first unanswered message and stops at a reply, or when it is resolved or closed. An internal note is not a reply |
+| Weekends | The business chooses whether Saturdays and Sundays count, in its own time zone. Nights and public holidays always count |
+| Late | Worked out when a page is read, so no new scheduled job. A count and a list in the inbox, and first on the workspace's waiting customers. Members see only the ones given to them. No reminder is sent when a request becomes late |
+| The question | When it is marked resolved, the customer is told and asked whether it was. "Not yet" needs a few words, which become their next message and open the request again |
+| Private | The customer never sees the priority, the answer-by time or who handles it |
+
+The same change shows inbox times in local time. They were the server's time, two hours early in South Africa.
 
 ## 4. Stock
 
