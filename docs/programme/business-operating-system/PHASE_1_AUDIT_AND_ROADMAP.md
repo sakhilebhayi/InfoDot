@@ -155,7 +155,8 @@ Decisions on the pipeline, support requests and payroll can wait for R7.
 | R5 | Merged as a list only, switched off (#720). Amount limits stay in Dot.Finance | R1 |
 | R6 | Built in InfoDot, switched off: a process started from an enquiry, a supplier bill that waits for the approval before it, and the department named on work sent. See the note below | R2 |
 | R7 | Planned in `R7_MISSING_TOOLS_PLAN.md`. The home of the pipeline and of support requests is the owner's choice | R6 |
-| R8, R9 | Planned | R2 |
+| R8 | First three packs built (#727): shops, restaurants and builders, with twelve processes as drafts. Film, music and agency follow | R2 |
+| R9 | InfoDot walked through at five sizes (#726). The other platforms are not covered yet | R2 |
 
 **What R6 leaves to other platforms.** Dot.Finance takes three kinds of work from InfoDot: an expense claim, an invoice and a bill. It cannot be asked for a
 quote, so the quote step opens Dot.Finance's own quote page instead. Answers on a Dot.Forms purchase request are not carried to the bill. The department is sent
