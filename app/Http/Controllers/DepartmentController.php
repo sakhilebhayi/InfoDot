@@ -17,6 +17,7 @@ use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Support\Departments;
 use App\Support\DepartmentSizes;
+use App\Support\IndustryPacks;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -102,6 +103,7 @@ class DepartmentController extends Controller
             'team' => $team,
             'department' => $department,
             'listed' => Departments::all()[$key],
+            'usual' => IndustryPacks::nameFor($team->industry, $key),
             'on' => $has,
             'holds' => $has->filter(fn (BusinessDepartment $d) => $d->joined_to === $key),
             'joinable' => $has->filter(fn (BusinessDepartment $d) => $d->key !== $key && $d->joined_to === null),

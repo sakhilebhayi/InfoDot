@@ -85,7 +85,8 @@
                 @csrf
                 <div class="ix-field">
                     <label class="ix-label" for="d-name">What you call it</label>
-                    <input class="ix-input" id="d-name" name="name" type="text" maxlength="60" value="{{ old('name', $department->name ?? $listed['name']) }}">
+                    <input class="ix-input" id="d-name" name="name" type="text" maxlength="60" value="{{ old('name', $department->name ?? $listed['name']) }}"@if ($usual) aria-describedby="d-name-usual"@endif>
+                    @if ($usual)<p class="ix-hint" id="d-name-usual">Businesses like yours often call it {{ $usual }}.</p>@endif
                     @error('name')<p class="ix-error">{{ $message }}</p>@enderror
                 </div>
                 @if ($holds->isEmpty())
