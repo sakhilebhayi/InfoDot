@@ -5,6 +5,7 @@ namespace App\Services\Guide;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Booking\BookingFeature;
+use App\Services\Decisions\DecisionsFeature;
 use App\Services\Departments\DepartmentsFeature;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
@@ -117,6 +118,10 @@ class GuidePages
                 'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(DepartmentsFeature::class)->available(),
                 'purpose' => 'The departments the business has. Open one to see its people, processes, goals and what needs attention.',
                 'words' => 'departments department head structure divisions private finance people sales organisation'],
+            'decisions' => ['route' => 'business.decisions', 'business' => true, 'title' => 'Decisions',
+                'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(DecisionsFeature::class)->available(),
+                'purpose' => 'What is waiting for your decision: processes and steps to approve, appointment requests and what the Dot platforms report.',
+                'words' => 'decisions decide approve approval approvals waiting requests who approves'],
             'activity' => ['route' => 'business.activity', 'business' => true, 'title' => 'Business activity',
                 'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(WorkspaceFeature::class)->available(),
                 'purpose' => 'What changed in the company lately, across InfoDot and the Dot platforms.',

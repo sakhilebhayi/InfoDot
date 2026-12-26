@@ -586,3 +586,8 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .ix-yd-digest { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .dg-ways { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
 .dg-ways legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+
+/* Decisions (R5): the notes under the list, and the way to it from the In tray. */
+.ix-decide-more { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-decide-more a, .ix-decide-who a, .ix-yd-tray__all a { color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-yd-tray__all { margin: 14px 0 0; font-size: var(--dot-text-body-sm-size); }
