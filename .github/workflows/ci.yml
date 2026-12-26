@@ -174,8 +174,8 @@ jobs:
         run: |
           sudo apt-get update -q
           npx playwright install --with-deps chromium || { sleep 20; sudo apt-get update -q; npx playwright install --with-deps chromium; }
-      - name: Accessibility scan, keyboard journeys, and every signed-in screen at three widths
-        run: npm run test:browser -- --project=desktop-chromium h-accessibility i-keyboard n-signed-in-sweep
+      - name: Accessibility scan, keyboard journeys, every signed-in screen at three widths, and every way of signing in
+        run: npm run test:browser -- --project=desktop-chromium h-accessibility i-keyboard n-signed-in-sweep o-sign-in
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -338,6 +338,18 @@ jobs:
           DB_PASSWORD: root
           CACHE_DRIVER: file
         run: php tools/mysql-concurrency-test.php
+
+      # The live database ignores capitals, accents and some invisible characters in an email address; SQLite does not.
+      - name: Sign-in limit on MySQL (every spelling of an address is one account)
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: infodot_ci
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          CACHE_DRIVER: file
+        run: php tools/mysql-sign-in-limit-test.php
 
       # The demonstration content (R-49) is installed on the live site and must come off it exactly. The suite proves that on SQLite; this proves
       # it on MySQL with the real commands: refused without --force in production, installed, the two companies listed for a visitor, a second
