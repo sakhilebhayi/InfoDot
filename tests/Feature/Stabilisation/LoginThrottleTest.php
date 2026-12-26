@@ -30,7 +30,11 @@ class LoginThrottleTest extends TestCase
 
         [$pair, $address, $account] = $limits;
         $this->assertSame(5, $pair->maxAttempts);
-        $this->assertStringContainsString('pat@example.com', (string) $pair->key);
+        // The pair is counted by the account, not by the text typed for it (AccountLimitKey), and never holds the email in clear.
+        $this->assertStringNotContainsString('pat@example.com', (string) $pair->key);
+        $this->assertStringContainsString('203.0.113.9', (string) $pair->key);
+        $other = RateLimiter::limiter('login')(Request::create('/login', 'POST', ['email' => 'sam@example.com'], server: ['REMOTE_ADDR' => '203.0.113.9']));
+        $this->assertNotSame($pair->key, $other[0]->key);
         $this->assertSame(30, $address->maxAttempts);
         $this->assertStringNotContainsString('pat@example.com', (string) $address->key);
         $this->assertStringContainsString('203.0.113.9', (string) $address->key);
