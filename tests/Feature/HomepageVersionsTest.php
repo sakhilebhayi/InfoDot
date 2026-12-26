@@ -7,6 +7,7 @@ use App\Support\HomepageVersions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -117,7 +118,10 @@ class HomepageVersionsTest extends TestCase
         foreach (HomepageVersions::VERSIONS as $key => $version) {
             $this->assertStringContainsString('value="'.$key.'"', $html);
             $this->assertStringContainsString(e($version['name']), $html);
+            $this->assertFileExists(resource_path('img/pages/home-'.$key.'-960.jpg'), 'the switch page shows a picture of '.$key);
+            $this->assertStringContainsString('alt="The first screen of '.e(Str::lower($version['name'])).'"', $html);
         }
+        $this->assertStringContainsString('ix-band__code">CTRL', $html, 'the switch page sits in the admin area, with its margins');
         $this->assertSame(6, count(HomepageVersions::VERSIONS));
     }
 }
