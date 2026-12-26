@@ -1,4 +1,4 @@
-_Last updated: 6 August 2026_
+_Last updated: 26 December 2026_
 
 This Privacy Policy explains how **BluePin Inc** ("BluePin", "we", "us", "our"), the company responsible for InfoDot, collects, uses, stores, and shares personal information when you use InfoDot and any platform in the Dot Ecosystem that signs you in through InfoDot. It is written to align with South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
 
@@ -26,26 +26,37 @@ We process personal information to:
 - let you sign in once and move between connected Dot Ecosystem platforms without re-entering your credentials (see "Ecosystem single sign-on" below);
 - operate the Questions, Solutions, comments, likes, Associates, and Teams features you choose to use;
 - keep InfoDot secure, prevent abuse, and enforce our [Terms & Conditions](/terms);
+- send you the InfoDot Business Growth Digest (business answers, processes and news about InfoDot and the Dot platforms), by email or inside InfoDot, only if you chose to receive it;
 - respond when you contact us; and
 - meet our legal obligations.
 
-## 4. Ecosystem single sign-on
+## 4. The Business Growth Digest
+
+The digest is InfoDot's own direct marketing. We send it only to people who chose it: by ticking the box when they created their account, by turning it on in their notification settings, or by answering yes when InfoDot asked inside the app. The box is never ticked for you, and we ask only once.
+
+To send it we use your name and your email address. We keep a record of when and where you chose it or stopped it, as proof of your consent.
+
+Every digest email has a link that stops it at once. You can also stop it, or choose email or in-app only, in your notification settings. Stopping the digest does not affect account, security or other emails you need.
+
+## 5. Ecosystem single sign-on
 
 When you use InfoDot to sign in to another Dot Ecosystem platform, InfoDot issues that platform a short-lived, single-use authentication token (valid for a few minutes, scoped to a single permission, and deleted immediately after use). This token lets the connected platform confirm who you are without you re-entering a password — it does not hand your password to the connected platform, and every connected platform is itself a Dot Ecosystem product bound by this same Privacy Policy.
 
-## 5. Cookies
+## 6. Cookies
 
 InfoDot uses a small number of strictly necessary cookies to keep you signed in and to protect your account and forms from cross-site attacks, and one optional first-party cookie that remembers a referral code or campaign tag for up to 30 days when you arrive through a tagged link. See our [Cookie Policy](/cookies) for the full list and what each one does.
 
-## 6. How long we keep your information
+## 7. How long we keep your information
 
 We keep your account information for as long as your account is active. If you delete your account, we remove your personal account information; content you posted publicly (Questions, Solutions, comments) may be retained in de-identified or attributed-to-a-deleted-account form so that discussions other members relied on remain intact, unless you specifically ask us to remove individual posts as well.
 
-## 7. How we protect your information
+We keep the record of your digest choices for as long as you have an account, and for one year after you stop the digest or close your account, so we can show that we had your consent.
+
+## 8. How we protect your information
 
 Passwords are hashed, never stored in plain text. Ecosystem sign-on tokens are short-lived and single-use. We apply reasonable technical and organisational security measures appropriate to the information we hold, and we expect the same of every platform in the Dot Ecosystem. No system is completely secure, and we can't guarantee absolute security.
 
-## 8. Your rights under POPIA
+## 9. Your rights under POPIA
 
 As a data subject under POPIA, you have the right to:
 
@@ -58,14 +69,14 @@ As a data subject under POPIA, you have the right to:
 
 To exercise any of these rights, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
 
-## 9. Children
+## 10. Children
 
 InfoDot is not directed at children, and we do not knowingly collect personal information from children without the consent of a parent or guardian as required by POPIA. If you believe a child has provided us with personal information, please contact us and we will act promptly.
 
-## 10. Changes to this policy
+## 11. Changes to this policy
 
 We may update this Privacy Policy from time to time. We'll change the "Last updated" date above when we do, and for material changes we'll take reasonable steps to let you know before they take effect.
 
-## 11. Contact us
+## 12. Contact us
 
 Questions about this Privacy Policy or how we handle your personal information can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za), or via our [Contact page](/contact).
