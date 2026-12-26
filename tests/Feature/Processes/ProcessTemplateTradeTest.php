@@ -1,0 +1,64 @@
+<?php
+
+namespace Tests\Feature\Processes;
+
+use App\Models\ProcessTemplate;
+use App\Support\Departments;
+use App\Support\Processes\IndustryLibrary;
+use App\Support\Processes\ProcessShape;
+use Illuminate\Support\Str;
+
+/**
+ * Skills to business (owner brief 2026-12-26), pilot: the same checks as every batch, plus the rules of its own. Every trade has a process
+ * for starting the business and one for running the work, each in an industry; none is put on every business's desk.
+ */
+class ProcessTemplateTradeTest extends ProcessTemplateBatchTwoTest
+{
+    protected const BATCH = 'industry_trade_';
+
+    protected const STAGES = ['start', 'manage'];
+
+    protected const SLUGS = [
+        'starting-an-electrical-contracting-business',
+        'running-electrical-contracting-jobs',
+        'starting-a-network-installation-business',
+        'running-network-installation-jobs',
+        'starting-a-cctv-and-access-control-business',
+        'running-cctv-and-access-control-jobs',
+        'starting-a-motor-repair-workshop',
+        'running-motor-repair-workshop-jobs',
+        'starting-a-furniture-making-business',
+        'running-furniture-orders-from-design-to-delivery',
+    ];
+
+    public function test_every_trade_has_a_start_and_a_running_process_in_one_industry_with_its_own_guide(): void
+    {
+        $this->load();
+        $map = IndustryLibrary::map(IndustryLibrary::TRADE);
+
+        $this->assertEqualsCanonicalizing(ProcessTemplate::pluck('slug')->all(), array_keys($map['processes']));
+        foreach (ProcessTemplate::all() as $template) {
+            $this->assertSame(IndustryLibrary::TRADE, $template->function, $template->slug);
+            $this->assertArrayHasKey($map['processes'][$template->slug], $map['areas'], $template->slug);
+            $this->assertSame(Str::startsWith($template->slug, 'starting-') ? 'start' : 'manage', $template->stage, $template->slug);
+            $this->assertFileExists(database_path('knowledge/'.$template->based_on.'.md'), $template->slug);
+        }
+        foreach (ProcessTemplate::all()->groupBy('based_on') as $guide => $pair) {
+            $this->assertEqualsCanonicalizing(['start', 'manage'], $pair->pluck('stage')->all(), (string) $guide);
+            $this->assertCount(1, $pair->map(fn (ProcessTemplate $t) => $map['processes'][$t->slug])->unique(), (string) $guide);
+        }
+    }
+
+    public function test_a_trade_process_has_no_journey_level_and_goes_to_a_department_only_once_adopted(): void
+    {
+        $this->load();
+        $offered = collect(Departments::all())->pluck('processes')->flatten();
+
+        foreach (ProcessTemplate::all() as $template) {
+            $this->assertNull($template->journey_level, $template->slug);
+            $this->assertArrayNotHasKey($template->slug, ProcessShape::journeyLevelsBySlug());
+            $this->assertNotContains($template->slug, $offered, 'offered to every business');
+            $this->assertSame($template->stage === 'start' ? 'executive' : 'operations', Departments::ofTemplate($template->slug), $template->slug);
+        }
+    }
+}

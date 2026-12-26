@@ -86,6 +86,33 @@ class ProcessLibraryPageTest extends TestCase
         $this->actingAs($owner)->get(route('business.processes.templates', [$team, 'area' => 'creative']))->assertOk()->assertSee('Starting a podcast business');
     }
 
+    public function test_the_trade_processes_are_listed_by_industry_and_not_offered_to_every_business(): void
+    {
+        $this->loadAndPublish(['registering-the-business']);
+        TemplateDrafts::load(database_path('processes/industry_trade_electrical.php'));
+        $this->get(route('process-library'))->assertOk()->assertDontSee('Trades and technical services');
+        ProcessTemplate::query()->where('function', 'trade')->update(['status' => ProcessTemplate::PUBLISHED]);
+
+        $html = html_entity_decode((string) $this->get(route('process-library'))->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+        $this->assertStringContainsString('href="#trade"', $html);
+        $this->assertStringNotContainsString('href="#creative"', $html);
+        $trade = Str::after($html, 'id="trade"');
+        $this->assertStringContainsString('Electrical', $trade);
+        $start = strpos($trade, route('process-library.show', 'starting-an-electrical-contracting-business'));
+        $run = strpos($trade, route('process-library.show', 'running-electrical-contracting-jobs'));
+        $this->assertIsInt($start);
+        $this->assertGreaterThan($start, $run, 'starting the business comes before running it');
+
+        // Each of the two leads to the other, and to nothing general.
+        $related = $this->get(route('process-library.show', 'starting-an-electrical-contracting-business'))->assertOk()->viewData('related');
+        $this->assertSame(['running-electrical-contracting-jobs'], $related->pluck('slug')->all());
+
+        $owner = User::factory()->create(['email_verified_at' => now()]);
+        $team = Team::factory()->create(['user_id' => $owner->id, 'personal_team' => false]);
+        $response = $this->actingAs($owner)->get(route('business.processes.templates', $team))->assertOk();
+        $this->assertSame(['registering-the-business'], $response->viewData('startHere')->pluck('slug')->all());
+    }
+
     public function test_with_nothing_published_the_page_says_so_without_a_count(): void
     {
         $html = (string) $this->get(route('process-library'))->assertOk()->getContent();
