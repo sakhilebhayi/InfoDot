@@ -336,7 +336,7 @@ final class NoticeWords
         $business = Str::limit($enquiry->team->name, 60, '…', true);
 
         if ($enquiry->isHandler($reader)) {
-            $who = $enquiry->customer->name ?? 'A former InfoDot user';
+            $who = $enquiry->fromLabel();
             $text = match ($notice->kind) {
                 UserNotice::ENQUIRY_RECEIVED => "New enquiry for $business from $who: $subject.",
                 UserNotice::ENQUIRY_REPLY => "$who replied to $subject.",

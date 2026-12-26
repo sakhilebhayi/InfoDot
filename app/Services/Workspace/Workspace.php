@@ -11,6 +11,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
 use App\Services\Enquiries\CustomerSupport;
+use App\Services\Enquiries\SalesPipeline;
 use App\Services\Processes\ProcessAccess;
 use App\Support\PlatformCategories;
 use Illuminate\Database\Eloquent\Builder;
@@ -166,6 +167,7 @@ class Workspace
     private function followUps(Team $team, User $user): Collection
     {
         return $this->handledBy(Enquiry::query()->where('team_id', $team->id)->active(), $team, $user)
+            ->when(! app(SalesPipeline::class)->available(), fn (Builder $q) => $q->received())
             ->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', today())
             ->orderBy('follow_up_on')->limit(self::LIMIT)->get()
             ->map(fn (Enquiry $e) => [

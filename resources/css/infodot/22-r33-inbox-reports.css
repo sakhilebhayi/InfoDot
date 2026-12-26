@@ -9,6 +9,7 @@
    a one-line preview of the latest message, and on the right the time over the state. The whole row is the link. */
 .ix-inhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px; }
 .ix-inhead .ix-lede { max-width: 62ch; }
+.ix-inhead__go { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .ix-inbox { border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); background: var(--ix-panel); overflow: hidden; }
 .ix-inbox + .ix-pager, .ix-inbox ~ nav { margin-top: 16px; }
@@ -225,3 +226,10 @@
 .ix-inboxstats dd.ix-hint { margin: 6px 0 0; font-family: inherit; font-weight: 400; font-size: var(--dot-text-body-sm-size); line-height: 1.4; color: var(--ix-text-3); }
 @media (prefers-reduced-motion: reduce) { .ix-trend__tip { transition: none; } }
 
+/* The sales list: one inbox panel with a ruled heading for each stage. The reason for a lost sale shows only when Lost is chosen. */
+.ix-salegroup + .ix-salegroup { border-top: 1px solid var(--ix-rule); }
+.ix-salegroup__h { margin: 0; padding: 12px 20px; font-size: var(--dot-text-body-size); font-weight: 600; background: var(--ix-bg); border-bottom: 1px solid var(--ix-rule); color: var(--ix-text); }
+.ix-salegroup__h .ix-inbox__count { margin-left: 6px; font-weight: 400; }
+.ix-salegroup__none { margin: 0; padding: 16px 20px; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); }
+.ix-saleform:has(#stage option:checked:not([value='lost'])) .ix-saleform__lost { display: none; }
+@media (max-width: 640px) { .ix-inboxstats--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ix-inboxstats--pairs div { padding: 12px 16px; } .ix-inboxstats--pairs div:last-child:nth-child(odd) { grid-column: 1 / -1; } }

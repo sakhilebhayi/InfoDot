@@ -202,6 +202,8 @@ class NavSection
             [['business.standing', 'business.appeal'], fn () => self::business(['Standing and appeals', null])],
             [['business.message*'], fn () => self::business(['Message', null])],
             [['business.inbox'], fn () => self::business(['Inbox', null])],
+            [['business.inbox.sales'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Sales', null])],
+            [['business.inbox.sales.*'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Sales', route('business.inbox.sales', request()->route('team'))], ['Add someone', null])],
             [['business.inbox.*'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Enquiry', null])],
             [['business.book*'], fn () => self::business(['Book an appointment', null])],
             [['my-bookings*'], fn () => [['My bookings', null]]],
