@@ -33,13 +33,20 @@ class GuidePanelTest extends TestCase
         DB::table('platform_features')->where('platform_key', 'infodot')->update(['state' => 'available']);
     }
 
-    public function test_the_feature_is_registered_switched_off(): void
+    public function test_the_feature_is_switched_on(): void
     {
-        $this->assertSame('development', DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'business_guide')->value('state'));
+        // Owner, 2026-12-26: the guide is open to everyone signed in.
+        $this->assertSame('available', DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'business_guide')->value('state'));
+    }
+
+    private function switchOff(): void
+    {
+        DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'business_guide')->update(['state' => 'development']);
     }
 
     public function test_switched_off_there_is_no_button_and_no_answers(): void
     {
+        $this->switchOff();
         $this->actingAs($this->owner)->get(route('dashboard'))->assertOk()->assertDontSee('data-guide', false);
         $this->actingAs($this->owner)->postJson(route('guide.answer'), ['q' => 'invoice'])->assertNotFound();
     }

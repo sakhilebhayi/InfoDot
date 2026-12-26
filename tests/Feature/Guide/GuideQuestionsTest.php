@@ -60,6 +60,7 @@ class GuideQuestionsTest extends TestCase
 
     public function test_switched_off_nothing_is_kept(): void
     {
+        DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'business_guide')->update(['state' => 'development']);
         $this->actingAs($this->owner)->postJson(route('guide.answer'), ['q' => 'change my password'])->assertNotFound();
 
         $this->assertSame(0, DB::table('guide_questions')->count());
