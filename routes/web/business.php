@@ -26,6 +26,7 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\CompanyActivityController;
+use App\Http\Controllers\DecisionsController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\IdentityDeskController;
@@ -134,6 +135,9 @@ Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(
     Route::post('/templates/{template}/start', [JourneyDeskController::class, 'start'])->middleware('throttle:10,1,business.processes.write')->name('.start');
     Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
 });
+
+// Business Operating System R5: what waits for this person's decision, behind the decisions switch.
+Route::get('/business/{team:uuid}/decisions', [DecisionsController::class, 'show'])->middleware('throttle:60,1,business.decisions')->name('business.decisions');
 
 // Business Operating System R1 and R2: the business's departments, behind the departments switch. Everyone in the business reads the list and
 // each department's page (a private one only its own people); the owner and administrators set them up.

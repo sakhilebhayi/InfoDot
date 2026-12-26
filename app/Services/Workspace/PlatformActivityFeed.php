@@ -230,15 +230,25 @@ class PlatformActivityFeed
     }
 
     /**
-     * Every item open for this person, ranked for the office.
+     * Business Operating System R5: what a platform says is waiting for this person's decision.
      *
      * @return list<array{key: string, platform: string, name: string, title: string, what: string, url: string, priority: string, kind: ?string, due: ?Carbon, at: Carbon}>
      */
-    private function open(Team $team, User $user, bool $approver): array
+    public function decisions(Team $team, User $user, bool $approver): array
+    {
+        return $this->open($team, $user, $approver, 'approval');
+    }
+
+    /**
+     * Every item open for this person, or every one of a kind, ranked for the office.
+     *
+     * @return list<array{key: string, platform: string, name: string, title: string, what: string, url: string, priority: string, kind: ?string, due: ?Carbon, at: Carbon}>
+     */
+    private function open(Team $team, User $user, bool $approver, ?string $kind = null): array
     {
         $names = (array) config('ecosystem.platforms', []);
 
-        return $this->visible($team, $user, $approver)->limit(500)->get()
+        return $this->visible($team, $user, $approver)->when($kind !== null, fn (Builder $q) => $q->where('kind', $kind))->limit(500)->get()
             ->map(fn (PlatformActivity $a) => [
                 'key' => 'platform:'.$a->platform.':'.$a->external_id,
                 'platform' => $a->platform,

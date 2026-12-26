@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Departments;
 
+use App\Models\ProcessRunStep;
 use App\Models\User;
 use App\Services\Departments\DepartmentService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -79,6 +80,9 @@ class PrivateDepartmentSweepTest extends TestCase
         $this->buildPrivateDepartment();
         $this->assertGreaterThan(60, count($this->pages()), 'The sweep must reach the pages.');
 
+        $this->assertArrayHasKey('business.decisions', $this->pages());
+        ProcessRunStep::where('run_id', $this->otherRun->id)->update(['needs_approval' => true, 'sign_off_asked_at' => now(), 'sign_off_asked_by' => $this->manager->id]);
+        $this->process->draft->update(['submitted_at' => now(), 'drafted_by' => $this->manager->id]);
         $this->assertSame([], $this->found($this->manager), 'a manager outside the department');
         $this->assertSame([], $this->found($this->member), 'a member outside the department');
     }

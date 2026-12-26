@@ -7,6 +7,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Decisions\InfoDotDecisions;
 use App\Services\Processes\ProcessAccess;
 use Illuminate\Support\Collection;
 
@@ -20,7 +21,7 @@ class NextSteps
 {
     public const LIMIT = 5;
 
-    public function __construct(private ProcessAccess $access, private JourneyDesk $desk) {}
+    public function __construct(private ProcessAccess $access, private JourneyDesk $desk, private InfoDotDecisions $decisions) {}
 
     /**
      * @param  array<string, mixed>|null  $desk  the journey desk already worked out for this company and person, if any
@@ -48,12 +49,11 @@ class NextSteps
     /** @return Collection<int, array{kind: string, title: string, why: string, url: string}> */
     private function approvals(Team $team, User $user): Collection
     {
-        $drafts = BusinessProcessVersion::where('status', BusinessProcessVersion::DRAFT)->whereNotNull('submitted_at')
-            ->whereHas('process', fn ($q) => $q->where('team_id', $team->id))->with('process:id,team_id,uuid,name')->oldest('submitted_at')->limit(self::LIMIT)->get()
+        $drafts = $this->decisions->drafts($team)->limit(self::LIMIT)->get()
             ->map(fn (BusinessProcessVersion $v) => ['kind' => 'approval', 'title' => 'Approve '.$v->name, 'why' => 'Sent for your approval', 'url' => route('business.processes.draft', [$team, $v->process])]);
 
-        $signOffs = ProcessRunStep::whereNull('done_at')->whereNotNull('sign_off_asked_at')->where(fn ($q) => $q->whereNull('sign_off_asked_by')->orWhere('sign_off_asked_by', '!=', $user->id))
-            ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')->oldest('sign_off_asked_at')->limit(self::LIMIT)->get()
+        $signOffs = $this->decisions->signOffs($team)->where(fn ($q) => $q->whereNull('sign_off_asked_by')->orWhere('sign_off_asked_by', '!=', $user->id))
+            ->with('run.process:id,name')->limit(self::LIMIT)->get()
             ->map(fn (ProcessRunStep $s) => ['kind' => 'approval', 'title' => 'Sign off '.$s->title, 'why' => 'Ready for your sign-off in '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position]);
 
         // W5: a blocked step needs someone who can clear the way; the person who said it is blocked already knows.
