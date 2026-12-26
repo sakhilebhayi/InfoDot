@@ -153,6 +153,8 @@ Builders: ask for the drawings, the payment dates, how much money is held back u
 Government: register on the Central Supplier Database, look for notices on eTenders, and register with CIDB in class EB if you want construction contracts. CIDB grade 1 has no experience requirement, and the application fee is R450. Read the contract value each grade allows.
 Subcontracting: you still need your own contractor registration, and must give the main contractor your safety papers and proof of injury cover.
 Do not buy a tender document or pay an agent who promises a contract.
+Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
+
 Done when: ten possible customers have received a quote, and you know why each said yes or no.
 
 ## Do the work and run the week
@@ -263,4 +265,5 @@ SARS, registering for PAYE: https://www.sars.gov.za/types-of-tax/pay-as-you-earn
 Central Supplier Database: https://secure.csd.gov.za/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA: https://www.sedfa.org.za/
+
 Last reviewed: 2026-12-26.
