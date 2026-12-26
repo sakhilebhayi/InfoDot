@@ -38,6 +38,7 @@
                     <input id="ix-guide-q" class="ix-input" type="search" maxlength="200" autocomplete="off" enterkeyhint="search" x-ref="box" x-model="question" placeholder="For example: send an invoice">
                     <button type="submit" class="ix-btn ix-btn--primary" x-bind:disabled="busy" x-bind:class="busy && 'is-busy'">Find</button>
                 </div>
+                <p class="ix-guide__note">We keep your questions to improve InfoDot, as the <a href="{{ route('policy') }}">Privacy Policy</a> explains.</p>
             </form>
 
             <p class="ix-guide__status" role="status" aria-live="polite" x-text="status"></p>
