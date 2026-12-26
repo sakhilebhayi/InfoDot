@@ -1,6 +1,6 @@
 {{-- One conversation in an inbox list. The whole row is the link; the subject is its accessible name.
      $href, $subject, $who, $meta (array of short phrases), $plate (logo url or null), $initial, $unread, $unreadLabel,
-     $status, $statusTone ('open' | 'done' | null), $preview (string or null), $previewMine, $updated, $of (for the demo mark), $late (optional: a support request not answered in time). --}}
+     $status (or null), $statusTone ('open' | 'done' | null), $preview (string or null), $previewMine, $updated, $of (for the demo mark), $late (optional: a support request not answered in time). --}}
 <li @class(['ix-inrow', 'is-unread' => $unread])>
     <span class="ix-inrow__plate" aria-hidden="true">
         @if ($plate)<img src="{{ $plate }}" alt="" width="40" height="40" loading="lazy">@else{{ mb_strtoupper(mb_substr(trim((string) $initial), 0, 1)) ?: '?' }}@endif
@@ -18,7 +18,7 @@
         <span class="ix-inrow__chips">
             @if ($unread)<span class="ix-inrow__new"><span class="ix-inrow__dot" aria-hidden="true"></span>{{ $unreadLabel }}</span>@endif
             @if ($late ?? false)<span class="ix-chip ix-chip--open">Late</span>@endif
-            <span @class(['ix-chip', 'ix-chip--open' => $statusTone === 'open', 'ix-chip--done' => $statusTone === 'done'])>{{ $status }}</span>
+            @if ($status !== null)<span @class(['ix-chip', 'ix-chip--open' => $statusTone === 'open', 'ix-chip--done' => $statusTone === 'done'])>{{ $status }}</span>@endif
         </span>
     </div>
 </li>

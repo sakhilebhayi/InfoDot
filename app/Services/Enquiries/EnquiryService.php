@@ -39,6 +39,7 @@ final class EnquiryService
         private readonly AttachmentService $attachments,
         private readonly InAppNotices $notices,
         private readonly CustomerSupport $support,
+        private readonly SalesPipeline $sales,
     ) {}
 
     /** Why this person cannot open a new enquiry with this business, or null when they can. */
@@ -97,6 +98,7 @@ final class EnquiryService
                 $enquiry->appointment_state = Enquiry::APPOINTMENT_REQUESTED;
             }
             $enquiry->status = Enquiry::NEW;
+            $enquiry->sale_stage = $this->sales->firstStage($data['category']);
             $enquiry->last_customer_message_at = now();
             $enquiry->save();
 
@@ -215,12 +217,13 @@ final class EnquiryService
     /** The customer chose another subject, but this is about something they bought. */
     public function treatAsSupport(Enquiry $enquiry, User $actor): void
     {
-        if (! $this->support->available() || $enquiry->category === Enquiry::SUPPORT || $enquiry->isAppointmentRequest()) {
+        if (! $this->support->available() || $enquiry->category === Enquiry::SUPPORT || $enquiry->isAppointmentRequest() || $enquiry->isByHand()) {
             return;
         }
 
         DB::transaction(function () use ($enquiry, $actor) {
             $enquiry->category = Enquiry::SUPPORT;
+            $this->sales->leaveFor($enquiry);
             $enquiry->save();
             $this->support->settle($enquiry);
             $this->event($enquiry, $actor, 'Made a support request');
@@ -377,7 +380,7 @@ final class EnquiryService
             ->where(fn ($q) => $q->whereNull('r.read_at')->orWhereColumn('last_business_message_at', '>', 'r.read_at'))
             ->count();
 
-        $asHandler = $this->handledQuery($user)
+        $asHandler = $this->handledQuery($user)->received()
             ->leftJoinSub($reads, 'r', 'r.enquiry_id', '=', 'enquiries.id')
             ->whereNotIn('status', [Enquiry::CLOSED])
             ->where(fn ($q) => $q->whereNull('r.read_at')->orWhereColumn('last_customer_message_at', '>', 'r.read_at'))
@@ -393,9 +396,9 @@ final class EnquiryService
      */
     public function stats(Team $team): array
     {
-        $byStatus = $team->enquiries()->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status')->map(fn ($n) => (int) $n)->all();
+        $byStatus = $team->enquiries()->received()->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status')->map(fn ($n) => (int) $n)->all();
 
-        $recent = $team->enquiries()->where('created_at', '>=', now()->subDays(90))->get(['created_at', 'first_response_at']);
+        $recent = $team->enquiries()->received()->where('created_at', '>=', now()->subDays(90))->get(['created_at', 'first_response_at']);
         $hours = $recent->filter(fn (Enquiry $e) => $e->first_response_at !== null)
             ->map(fn (Enquiry $e) => $e->created_at->diffInMinutes($e->first_response_at) / 60)->sort()->values();
 
@@ -407,7 +410,7 @@ final class EnquiryService
 
         return [
             'by_status' => $byStatus,
-            'last_30_days' => $team->enquiries()->where('created_at', '>=', now()->subDays(30))->count(),
+            'last_30_days' => $team->enquiries()->received()->where('created_at', '>=', now()->subDays(30))->count(),
             'answered' => $hours->count(),
             'median_first_response_hours' => $median,
         ];
@@ -418,7 +421,8 @@ final class EnquiryService
     {
         $sent = 0;
 
-        Enquiry::query()->active()->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', now()->toDateString())
+        // While the sales list is switched off, nobody can open a lead added by hand, so nobody is reminded of one.
+        Enquiry::query()->active()->when(! $this->sales->available(), fn ($q) => $q->received())->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', now()->toDateString())
             ->whereNull('follow_up_notified_at')->with(['team', 'assignee'])->chunkById(100, function ($due) use (&$sent) {
                 foreach ($due as $enquiry) {
                     if ($enquiry->team === null) {

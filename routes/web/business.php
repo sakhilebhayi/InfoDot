@@ -37,6 +37,7 @@ use App\Http\Controllers\MyBookingsController;
 use App\Http\Controllers\ProcessInsightsController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
+use App\Http\Controllers\SalesPipelineController;
 use App\Http\Controllers\VerificationDeskController;
 use Illuminate\Support\Facades\Route;
 
@@ -227,7 +228,14 @@ Route::post('/inbox/{enquiry:uuid}/reply', [EnquiryController::class, 'reply'])-
 Route::post('/inbox/{enquiry:uuid}/solved', [EnquiryController::class, 'solved'])->middleware('throttle:20,1,enquiry.reply')->name('inbox.solved');
 Route::prefix('/business/{team:uuid}/inbox')->name('business.inbox')->controller(BusinessInboxController::class)->group(function () {
     Route::get('/', 'index');
-    // Before /{enquiry}, so it is never read as one.
+    // Before /{enquiry}, so none of these is read as one.
+    Route::controller(SalesPipelineController::class)->group(function () {
+        Route::get('/sales', 'index')->name('.sales');
+        Route::get('/sales/add', 'create')->name('.sales.add');
+        Route::post('/sales', 'store')->middleware('throttle:30,1,enquiry.sales')->name('.sales.store');
+        Route::post('/{enquiry:uuid}/sale', 'update')->middleware('throttle:30,1,enquiry.sales')->name('.sale');
+        Route::post('/{enquiry:uuid}/clear', 'clear')->middleware('throttle:20,1,enquiry.sales')->name('.clear');
+    });
     Route::post('/answer-times', 'answerTimes')->middleware('throttle:20,1,enquiry.update')->name('.answer-times');
     Route::get('/{enquiry:uuid}', 'show')->name('.show');
     Route::post('/{enquiry:uuid}/reply', 'reply')->middleware('throttle:30,1,enquiry.business.reply')->name('.reply');

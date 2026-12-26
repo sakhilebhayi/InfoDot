@@ -27,18 +27,33 @@ unless the rule already allows it. New approval subject `purchase`. Built A and 
 
 ## 2. A sales pipeline
 
-**The choice is the owner's. Recommendation: InfoDot, on top of the enquiry inbox.**
+**The owner chose the enquiry inbox on 27 December 2026. Built, behind the switch "Sales pipeline", in development.** Dot.Engage holds agreements and no leads, and
+Dot.Finance would have meant giving salespeople the books.
 
-| | InfoDot enquiry inbox | Dot.Engage | Dot.Finance |
-|---|---|---|---|
-| Already there | Enquiries, who has it, follow-up date with a reminder, internal notes, and since R6 the quote process | Agreements, signing, meetings | Customers and quotes |
-| Missing | Stages, expected value, a lead added by hand, won or lost with the reason | Everything before an agreement: no customers and no leads | Anything before a quote |
-| Main risk | A person who phoned has no InfoDot account, so a lead needs its own contact details and privacy rules | Leads would be copied from InfoDot, so two versions | Salespeople would need access to the books |
+| Part | How it works |
+|---|---|
+| What is in it | New enquiries about a quote, a product or a service, from the day it is switched on. Any other enquiry can be added, or taken out |
+| Stages | New, Contacted, Quoted, Won, Lost. A person moves a sale; nothing moves it for them. Lost needs a reason from a short list |
+| Value | Whole rand and a month, both optional. Totals add up only what was typed and say how many had a value. No forecast and no weighting |
+| Added by hand | Someone who called or came in: name, a phone number or email address, how they asked and what they want. Notes only, because there is nobody to reply to. Never counted as an enquiry received |
+| Who sees it | The owner and administrators see all. A member sees those given to them and the ones they added. The customer never sees a stage, a value or a reason |
+| The list | Grouped by stage, or one stage in full. A plain list, so it works on a phone and with a keyboard |
 
-Shape: stages New, Contacted, Quoted, Won, Lost on enquiries of the sales kinds; expected value and expected month; a lead added by hand with a name and one
-way to reach them; a list by stage that works on a phone. The customer is created in Dot.Finance only when a quote is needed. Private to the people who handle
-enquiries, as the inbox is today. Contact details of leads are personal information: a purpose, a time after which they are removed, and an entry in the data
-inventory are part of the first pull request.
+Not in this part: creating the customer in Dot.Finance, and moving a sale by itself when a quote is sent.
+
+### Personal details of people added by hand
+
+- **Purpose:** to answer someone who asked the business about buying something. InfoDot never contacts them. The form says to add only people who asked themselves, and to tell them.
+- **Kept:** name, phone number and email address (the last two encrypted), what they asked for, and the notes and files staff add.
+- **Removed:** at once by whoever handles the lead, or 24 months after its last change, as for old bookings. The stage, value and dates stay, so a won or lost sale still counts; an open one leaves the list and the totals. The daily job
+  `enquiries:clear-old-leads` is on the essential list, so the pause on other scheduled jobs does not stop it.
+- **For the owner, before it is switched on:** agree the 24 months, and add this to the Privacy Policy. It is not in the policy yet, because the policy is live and this is not. Proposed wording:
+
+> When you ask a business about buying something by phone, in person or another way, that business may record your name, how to reach you and what you asked for in its InfoDot
+> sales list, so that it can answer you. Only the people in that business who handle the request can see it. InfoDot does not contact you or use these details for anything else.
+> They are removed when the business removes them, or 24 months after the last change. To have them removed sooner, ask the business, or contact us.
+
+`POPIA_INVENTORY.md` is generated from the main branches of every repository, so it picks up `lead_name`, `lead_phone` and `lead_email` the next time it is run.
 
 ## 3. Customer support requests
 

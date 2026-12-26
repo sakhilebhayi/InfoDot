@@ -10,7 +10,10 @@
                 @endif
             </p>
         </div>
-        <a href="{{ route('business.show', $team) }}" class="ix-btn"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Business page</a>
+        <div class="ix-inhead__go">
+            @if ($sales)<a href="{{ route('business.inbox.sales', $team) }}" class="ix-btn">Sales</a>@endif
+            <a href="{{ route('business.show', $team) }}" class="ix-btn"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Business page</a>
+        </div>
     </header>
 
     @if ($stats)
@@ -96,6 +99,7 @@
                             mb_strtolower($e->categoryLabel()),
                             $support?->isRequest($e) && $e->priority !== 'normal' ? $e->priority.' priority' : null,
                             $support?->answerByLabel($e) ? 'answer by '.$support->answerByLabel($e) : null,
+                            $sales && $e->sale_stage ? 'sale: '.mb_strtolower(\App\Models\Enquiry::SALE_STAGES[$e->sale_stage]) : null,
                             $e->assignee ? 'with '.$e->assignee->name : null,
                             $e->follow_up_on ? 'follow up '.$e->follow_up_on->format('j M') : null,
                         ])),

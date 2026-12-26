@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Enquiries\CustomerSupport;
 use App\Services\Enquiries\EnquiryProcesses;
 use App\Services\Enquiries\EnquiryService;
+use App\Services\Enquiries\SalesPipeline;
 use App\Services\Processes\ProcessAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ use Illuminate\View\View;
  */
 class BusinessInboxController extends Controller
 {
-    public function __construct(private EnquiryService $enquiries, private EnquiryProcesses $started, private ProcessAccess $processes, private CustomerSupport $support) {}
+    public function __construct(private EnquiryService $enquiries, private EnquiryProcesses $started, private ProcessAccess $processes, private CustomerSupport $support, private SalesPipeline $sales) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -44,7 +45,7 @@ class BusinessInboxController extends Controller
         ]);
         $status = $f['status'] ?? 'active';
 
-        $list = $team->enquiries()->with(['customer:id,name', 'assignee:id,name', 'customerTeam:id,name'])
+        $list = $team->enquiries()->received()->with(['customer:id,name', 'assignee:id,name', 'customerTeam:id,name'])
             ->when(! $manager, fn ($q) => $q->where('assigned_to', $user->id))
             ->when($status === 'active', fn ($q) => $q->active())
             ->when($status === 'late', fn ($q) => $q->tap($this->support->late(...))->orderBy('answer_by'))
@@ -60,6 +61,7 @@ class BusinessInboxController extends Controller
         return view('inbox.business-index', [
             'team' => $team,
             'enquiries' => $list,
+            'sales' => $this->sales->available(),
             'reads' => $this->enquiries->readTimes($list, $user),
             'latest' => $this->enquiries->latestPublicMessages($list),
             'manager' => $manager,
@@ -90,6 +92,8 @@ class BusinessInboxController extends Controller
             'members' => $manager ? $team->allUsers()->sortBy('name')->values() : collect(),
             'work' => $this->started->card($enquiry, $user),
             'support' => $this->support->available() ? $this->support : null,
+            'sales' => $this->sales->available(),
+            'months' => SalesPipeline::months($enquiry->sale_month),
             'blocked' => $enquiry->user_id !== null && EnquiryBlock::where('team_id', $team->id)->where('user_id', $enquiry->user_id)->exists(),
         ]);
     }
@@ -105,13 +109,14 @@ class BusinessInboxController extends Controller
             'files.*' => ['file'],
         ]);
 
+        $this->notCleared($enquiry);
         if ($enquiry->customer === null && ! ($data['internal'] ?? false)) {
-            return back()->withErrors(['body' => 'The person who sent this no longer has an InfoDot account, so only internal notes can be added.']);
+            return back()->withErrors(['body' => $enquiry->isByHand() ? 'This lead was added by hand, so there is nobody to reply to here. Add a note, and call or email them.' : 'The person who sent this no longer has an InfoDot account, so only internal notes can be added.']);
         }
 
         $this->enquiries->reply($enquiry, $request->user(), $data['body'], $request->file('files', []), (bool) ($data['internal'] ?? false));
 
-        return $this->back($team, $enquiry, ($data['internal'] ?? false) ? 'Note added. The customer does not see notes.' : 'Reply sent to '.($enquiry->customer->name ?? 'the customer').'.');
+        return $this->back($team, $enquiry, ($data['internal'] ?? false) ? ($enquiry->isByHand() ? 'Note added.' : 'Note added. The customer does not see notes.') : 'Reply sent to '.($enquiry->customer->name ?? 'the customer').'.');
     }
 
     /** Status, follow-up date and — for the owner and administrators — who has it. */
@@ -130,6 +135,8 @@ class BusinessInboxController extends Controller
             'support_request' => ['nullable', 'boolean'],
         ]);
 
+        $this->notCleared($enquiry);
+
         // Before the status: a request resolved in the same go is a support request by then, so its customer is asked.
         if ($request->boolean('support_request')) {
             $this->enquiries->treatAsSupport($enquiry, $user);
@@ -138,7 +145,8 @@ class BusinessInboxController extends Controller
             $this->enquiries->setPriority($enquiry, $user, $data['priority']);
         }
 
-        if (isset($data['status'])) {
+        // A lead added by hand has no conversation; its status follows the sale.
+        if (isset($data['status']) && ! $enquiry->isByHand()) {
             $this->enquiries->setStatus($enquiry, $user, $data['status']);
         }
 
@@ -224,6 +232,14 @@ class BusinessInboxController extends Controller
     private function guard(Request $request, Team $team, Enquiry $enquiry): void
     {
         abort_unless($enquiry->team_id === $team->id && $request->user()->can('handle', $enquiry), 404);
+    }
+
+    /** Nothing is written about a person again once their details were removed. */
+    private function notCleared(Enquiry $enquiry): void
+    {
+        if ($enquiry->lead_cleared_at !== null) {
+            throw ValidationException::withMessages(['body' => 'The details of this lead were removed, so nothing can be added to it.']);
+        }
     }
 
     private function back(Team $team, Enquiry $enquiry, string $status): RedirectResponse
