@@ -149,6 +149,6 @@ $o = [];
 foreach ($q as $k => $f) { try { $o[$k] = $f(); } catch (\Throwable $e) { $o[$k] = 'ERROR: '.substr($e->getMessage(), 0, 160); } }
 echo json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), "\n";
 PHP
-"$PHP_BIN" artisan tinker --execute="$PHP_COUNTS" 2>&1 | tail -220
+"$PHP_BIN" artisan tinker --execute="$PHP_COUNTS" 2>&1 | tail -700
 
 sec "end"
