@@ -42,4 +42,16 @@ class UpdateTeamNameTest extends TestCase
         $this->assertMatchesRegularExpression('/\sdisabled(\s|>|=)/', $memberTag[0]);
         $this->assertStringNotContainsString('Gate::', $forOwner.$forMember, 'PHP reached the page as an attribute');
     }
+
+    public function test_the_company_form_opens_when_the_owner_account_is_gone(): void
+    {
+        $owner = User::factory()->withPersonalTeam()->create();
+        $member = User::factory()->withPersonalTeam()->create();
+        $team = $owner->currentTeam;
+        $team->users()->attach($member, ['role' => 'admin']);
+        User::whereKey($owner->id)->toBase()->delete();
+
+        Livewire::actingAs($member)->test(UpdateTeamNameForm::class, ['team' => $team->fresh()])
+            ->assertOk()->assertSee("The owner's account no longer exists.");
+    }
 }
