@@ -44,6 +44,15 @@ jobs:
           echo "== load: $(cat /proc/loadavg)  cores: $(nproc 2>/dev/null)"
           echo "== my processes now: $(ps -u "$(id -un)" -o pid= | wc -l) total, $(pgrep -u "$(id -un)" -c php 2>/dev/null || echo 0) php"
           echo "== limits (ulimit -a)"; ulimit -a 2>/dev/null | head -20
+          echo "== tools a release needs"
+          echo "php: $(command -v php || echo MISSING) $(php -r 'echo PHP_VERSION;' 2>&1 | head -1)"
+          echo "composer: $(command -v composer || echo MISSING) $(composer --version --no-interaction 2>&1 | head -1)"
+          for t in git rsync tar flock; do echo "$t: $(command -v $t || echo MISSING)"; done
+          echo "php extensions missing: $(for e in pdo_mysql mbstring intl gd zip bcmath curl openssl fileinfo dom; do php -m | grep -qix $e || printf "%s " $e; done)"
+          echo "artisan: $(cd ~/public_html/main && php artisan --version 2>&1 | head -1)"
+          echo "pending migrations: $(cd ~/public_html/main && php artisan migrate:status --pending 2>&1 | tail -2 | tr "\n" " " | cut -c1-200)"
+          echo "github reach: $(cd ~/public_html/main && git ls-remote origin main 2>&1 | cut -c1-12)"
+          df -h ~ | tail -1; quota -s 2>/dev/null | tail -2
           echo "== my longest-running / busiest processes"
           ps -u "$(id -un)" -o pid,etime,pcpu,pmem,args --sort=-pcpu 2>/dev/null | cut -c1-150 | head -15
 
