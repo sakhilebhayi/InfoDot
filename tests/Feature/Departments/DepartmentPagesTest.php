@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
-/** Business Operating System R1: the pages where an owner or administrator sets up the departments. */
+/** Business Operating System R1: the pages where an owner or administrator sets up the departments. What everyone reads is in DepartmentPageTest. */
 class DepartmentPagesTest extends TestCase
 {
     use BuildsPrivateDepartment;
@@ -35,16 +35,15 @@ class DepartmentPagesTest extends TestCase
         return BusinessDepartment::where('team_id', $this->team->id)->where('key', $key)->first();
     }
 
-    public function test_only_the_owner_and_administrators_reach_the_pages(): void
+    public function test_only_the_owner_and_administrators_set_departments_up(): void
     {
         foreach ([$this->owner, $this->admin] as $who) {
-            $this->actingAs($who)->get($this->at(''))->assertOk()->assertSee('People and HR');
-            $this->get($this->at('.show', 'people'))->assertOk()->assertSee($this->insider->name)->assertSee('Zebra hearing');
+            $this->actingAs($who)->get($this->at(''))->assertOk()->assertSee('People and HR')->assertSee($this->at('.settings', 'people'));
+            $this->get($this->at('.settings', 'people'))->assertOk()->assertSee($this->insider->name)->assertSee('Zebra hearing');
         }
 
         foreach ([$this->manager, $this->member, $this->insider, User::factory()->create()] as $who) {
-            $this->actingAs($who)->get($this->at(''))->assertNotFound();
-            $this->get($this->at('.show', 'people'))->assertNotFound();
+            $this->actingAs($who)->get($this->at('.settings', 'people'))->assertNotFound();
             $this->post($this->at('.enable', 'finance'))->assertNotFound();
             $this->post($this->at('.update', 'people'), ['name' => 'People'])->assertNotFound();
             $this->post($this->at('.disable', 'people'))->assertNotFound();
@@ -63,17 +62,21 @@ class DepartmentPagesTest extends TestCase
         $this->get(route('business.processes', $this->team))->assertOk()->assertDontSee($this->at(''));
     }
 
-    public function test_the_processes_area_links_to_departments_for_those_who_manage_them(): void
+    public function test_the_processes_area_links_to_departments_once_there_is_something_to_open(): void
     {
         $this->actingAs($this->owner)->get(route('business.processes', $this->team))->assertSee($this->at(''));
-        $this->actingAs($this->manager)->get(route('business.processes', $this->team))->assertDontSee($this->at(''));
+        $this->actingAs($this->member)->get(route('business.processes', $this->team))->assertSee($this->at(''));
+
+        BusinessDepartment::where('team_id', $this->team->id)->firstOrFail()->update(['enabled' => false]);
+        $this->actingAs($this->owner)->get(route('business.processes', $this->team))->assertSee($this->at(''));
+        $this->actingAs($this->member)->get(route('business.processes', $this->team))->assertDontSee($this->at(''));
     }
 
     public function test_a_department_is_switched_on_named_made_private_and_switched_off(): void
     {
-        $this->actingAs($this->owner)->post($this->at('.enable', 'finance'))->assertRedirect($this->at('.show', 'finance'));
+        $this->actingAs($this->owner)->post($this->at('.enable', 'finance'))->assertRedirect($this->at('.settings', 'finance'));
         $this->post($this->at('.update', 'finance'), ['name' => 'Money desk', 'private' => '1'])->assertRedirect();
-        $this->get($this->at('.show', 'finance'))->assertSee('Money desk')->assertSee('Private');
+        $this->get($this->at('.settings', 'finance'))->assertSee('Money desk')->assertSee('Private');
         $this->assertTrue($this->row('finance')->private);
 
         $this->post($this->at('.disable', 'finance'))->assertRedirect($this->at(''));
@@ -86,7 +89,7 @@ class DepartmentPagesTest extends TestCase
     {
         $this->actingAs($this->owner)->post($this->at('.enable', 'administration'));
         $this->post($this->at('.update', 'people'), ['private' => '1', 'joined_to' => 'administration'])->assertSessionHasNoErrors();
-        $this->get($this->at('.show', 'administration'))->assertSee('is run inside', false)->assertDontSee('Switch off this department');
+        $this->get($this->at('.settings', 'administration'))->assertSee('is run inside', false)->assertDontSee('Switch off this department');
         $this->post($this->at('.disable', 'administration'))->assertSessionHasErrors('department');
 
         $this->post($this->at('.disable', 'people'))->assertSessionHasNoErrors();

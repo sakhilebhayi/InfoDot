@@ -5,7 +5,7 @@ namespace App\Support;
 /** The list of departments a business can have (config/departments.php). */
 final class Departments
 {
-    /** @return array<string, array{name: string, plain_name: string, about: string, processes: list<string>}> */
+    /** @return array<string, array{name: string, plain_name: string, about: string, platforms: list<string>, processes: list<string>}> */
     public static function all(): array
     {
         return (array) config('departments', []);

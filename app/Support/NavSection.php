@@ -192,6 +192,7 @@ class NavSection
             [['business.processes'], fn () => self::business(['Processes', null])],
             [['business.processes.*'], fn () => self::business(['Processes', route('business.processes', request()->route('team'))], [self::firstMatch(self::PROCESS_PAGES, 'Process'), null])],
             [['business.departments'], fn () => self::business(['Departments', null])],
+            [['business.departments.settings'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), route('business.departments.show', [request()->route('team'), request()->route('key')])], ['Settings', null])],
             [['business.departments.*'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), null])],
             [['business.insights'], fn () => self::business(['Insights', null])],
             [['inbox.*'], fn () => [['Inbox', route('inbox')], ['Enquiry', null]]],

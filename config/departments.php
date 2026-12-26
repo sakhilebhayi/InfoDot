@@ -11,6 +11,7 @@
 |   name        what the department is called
 |   plain_name  what it is called for a business run by one person
 |   about       one line on what it looks after
+|   platforms   the Dot platforms its work is done on, most used first; its page shows the ones the person can open
 |   processes   the library processes that belong to it. Each general process has exactly one home; the creative industry processes are about
 |               starting one kind of business and belong to none, so a business places its own copy itself.
 |
@@ -23,6 +24,7 @@ return [
         'name' => 'Executive management',
         'plain_name' => 'My business',
         'about' => 'Where the business is going, who owns what, and how it is doing.',
+        'platforms' => ['analytics', 'docs'],
         'processes' => [
             'writing-a-one-page-business-plan',
             'choosing-a-legal-structure',
@@ -45,6 +47,7 @@ return [
         'name' => 'Administration',
         'plain_name' => 'Office',
         'about' => 'Records, premises and the day to day running of the office.',
+        'platforms' => ['files', 'docs', 'tasks'],
         'processes' => [
             'setting-up-business-records-and-a-filing-system',
             'keeping-and-destroying-records-on-time',
@@ -56,6 +59,7 @@ return [
         'name' => 'Finance',
         'plain_name' => 'Money',
         'about' => 'Money in and out, tax, and what the figures say.',
+        'platforms' => ['finance', 'sheet'],
         'processes' => [
             'working-out-start-up-costs-and-a-first-budget',
             'setting-prices-that-cover-your-costs',
@@ -87,6 +91,7 @@ return [
         'name' => 'People and HR',
         'plain_name' => 'People',
         'about' => 'Hiring, leave, training, pay reviews and fair treatment at work.',
+        'platforms' => ['hr'],
         'processes' => [
             'writing-the-first-company-policies',
             'writing-a-job-description-and-advert',
@@ -108,6 +113,7 @@ return [
         'name' => 'Sales',
         'plain_name' => 'Customers',
         'about' => 'Finding customers, quoting and winning the work.',
+        'platforms' => ['finance', 'engage', 'forms'],
         'processes' => [
             'finding-your-first-customers',
             'answering-a-customer-enquiry',
@@ -123,6 +129,7 @@ return [
         'name' => 'Marketing',
         'plain_name' => 'Marketing',
         'about' => 'What the business is known for, and how people hear about it.',
+        'platforms' => ['design', 'press', 'projects'],
         'processes' => [
             'defining-what-you-sell-and-to-whom',
             'choosing-and-protecting-the-business-name-and-brand',
@@ -135,6 +142,7 @@ return [
         'name' => 'Operations',
         'plain_name' => 'My work',
         'about' => 'Doing the work and delivering what was sold.',
+        'platforms' => ['tasks', 'projects', 'assets'],
         'processes' => [
             'taking-and-fulfilling-a-customer-order',
             'delivering-a-service-job-from-booking-to-sign-off',
@@ -149,6 +157,7 @@ return [
         'name' => 'Buying and stock',
         'plain_name' => 'Buying and stock',
         'about' => 'Suppliers, orders, deliveries and stock.',
+        'platforms' => ['finance', 'engage', 'sheet'],
         'processes' => [
             'opening-an-account-with-a-supplier',
             'buying-from-a-supplier',
@@ -162,6 +171,7 @@ return [
         'name' => 'Customer service',
         'plain_name' => 'Customer service',
         'about' => 'Looking after customers once they have bought.',
+        'platforms' => ['forms', 'tasks'],
         'processes' => [
             'taking-on-a-new-customer',
             'handling-a-customer-complaint',
@@ -175,6 +185,7 @@ return [
         'name' => 'IT and systems',
         'plain_name' => 'IT and systems',
         'about' => 'Software, access, backups and the tools people work with.',
+        'platforms' => ['assets'],
         'processes' => [
             'choosing-business-software-and-accounts',
             'managing-passwords-and-system-access',
@@ -186,6 +197,7 @@ return [
         'name' => 'Legal, risk and compliance',
         'plain_name' => 'Rules and dates',
         'about' => 'Registrations, licences, contracts, risks and the dates that go with them.',
+        'platforms' => ['engage', 'files'],
         'processes' => [
             'registering-the-business',
             'filing-the-company-annual-return',
@@ -207,6 +219,7 @@ return [
         'name' => 'Projects',
         'plain_name' => 'Projects',
         'about' => 'Work with a start, an end and a budget.',
+        'platforms' => ['projects', 'tasks'],
         'processes' => [
             'running-a-project-from-start-to-finish',
         ],
@@ -215,6 +228,7 @@ return [
         'name' => 'Research and development',
         'plain_name' => 'New ideas',
         'about' => 'Testing ideas, studying the market and launching new things.',
+        'platforms' => ['forms', 'analytics', 'projects'],
         'processes' => [
             'testing-a-business-idea',
             'researching-customers-and-the-market',

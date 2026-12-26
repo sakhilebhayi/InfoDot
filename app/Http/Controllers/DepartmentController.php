@@ -8,6 +8,8 @@ use App\Models\BusinessGoal;
 use App\Models\BusinessProcess;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
+use App\Services\Departments\DepartmentPage;
 use App\Services\Departments\DepartmentRecords;
 use App\Services\Departments\DepartmentService;
 use App\Services\Departments\DepartmentsFeature;
@@ -22,8 +24,9 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Business Operating System R1: the departments a business has, who is in each and what belongs there, behind the departments switch. Only
- * the owner and administrators see or change these pages; anyone else gets a 404.
+ * Business Operating System R1 and R2: the departments a business has, who is in each and what belongs there, behind the departments switch.
+ * Everyone in the business reads the list and each department's page, except a private department they are not in (404). Only the owner and
+ * administrators set departments up; every other address here answers anyone else with a 404.
  */
 class DepartmentController extends Controller
 {
@@ -33,11 +36,27 @@ class DepartmentController extends Controller
         private DepartmentRecords $records,
         private ProcessAccess $access,
         private ProcessService $processes,
+        private DepartmentAccess $privacy,
+        private DepartmentPage $page,
     ) {}
 
+    /** The list. The people who manage departments set them up here; everyone else is shown which there are and which they can open. */
     public function index(Request $request, Team $team): View
     {
-        $this->manager($request, $team);
+        $user = $this->reader($request, $team);
+
+        if (! $this->access->approves($user, $team)) {
+            $on = $this->inOrder($team)->filter(fn (BusinessDepartment $d) => $d->enabled);
+
+            return view('business.departments.list', [
+                'team' => $team,
+                'on' => $on,
+                'hidden' => $this->privacy->hidden($user, $team),
+                'people' => $this->processes->members($team)->keyBy('id'),
+                'me' => $user,
+            ]);
+        }
+
         $has = $this->inOrder($team);
         $on = $has->filter(fn (BusinessDepartment $d) => $d->enabled);
         // The number typed in the question on this page, or the one on the business profile.
@@ -60,7 +79,18 @@ class DepartmentController extends Controller
         ]);
     }
 
+    /** R2: the department at work, for everyone who may see it. */
     public function show(Request $request, Team $team, string $key): View
+    {
+        $user = $this->reader($request, $team);
+        $department = $this->department($team, $key);
+        abort_if(in_array($key, $this->privacy->hidden($user, $team), true), 404);
+
+        return view('business.departments.show', ['team' => $team, 'department' => $department, 'listed' => Departments::all()[$key]] + $this->page->for($team, $user, $department));
+    }
+
+    /** Who works in it, what it is called, where it is run and whether its work is private. */
+    public function settings(Request $request, Team $team, string $key): View
     {
         $this->manager($request, $team);
         $department = $this->department($team, $key);
@@ -68,7 +98,7 @@ class DepartmentController extends Controller
         $members = $this->processes->members($team)->sortBy('name');
         $in = $department->people->pluck('user_id');
 
-        return view('business.departments.show', [
+        return view('business.departments.settings', [
             'team' => $team,
             'department' => $department,
             'listed' => Departments::all()[$key],
@@ -99,7 +129,7 @@ class DepartmentController extends Controller
         $this->manager($request, $team);
         $department = $this->departments->save($team, $key, ['enabled' => true]);
 
-        return redirect()->route('business.departments.show', [$team, $key])->with('status', $department->label().' is on. Say who works in it.');
+        return redirect()->route('business.departments.settings', [$team, $key])->with('status', $department->label().' is on. Say who works in it.');
     }
 
     public function disable(Request $request, Team $team, string $key): RedirectResponse
@@ -122,7 +152,7 @@ class DepartmentController extends Controller
         ], ['name.max' => 'Keep the name to 60 characters.', 'joined_to.in' => 'Choose a department from the list.']);
         $this->departments->save($team, $key, ['name' => $data['name'] ?? null, 'joined_to' => $data['joined_to'] ?? null, 'private' => $request->boolean('private')]);
 
-        return redirect()->route('business.departments.show', [$team, $key])->with('status', 'Saved.');
+        return redirect()->route('business.departments.settings', [$team, $key])->with('status', 'Saved.');
     }
 
     /** Puts someone in the department, or makes someone already in it the head (or no longer the head). */
@@ -135,7 +165,7 @@ class DepartmentController extends Controller
         abort_if($person === null, 404);
         $this->departments->addPerson($department, $person, $request->boolean('head'));
 
-        return redirect()->route('business.departments.show', [$team, $key])
+        return redirect()->route('business.departments.settings', [$team, $key])
             ->with('status', $request->boolean('head') ? $person->name.' now heads '.$department->label().'.' : 'Saved.');
     }
 
@@ -144,7 +174,7 @@ class DepartmentController extends Controller
         $this->manager($request, $team);
         $this->departments->removePerson($this->department($team, $key), $person);
 
-        return redirect()->route('business.departments.show', [$team, $key])->with('status', 'Taken out of the department.');
+        return redirect()->route('business.departments.settings', [$team, $key])->with('status', 'Taken out of the department.');
     }
 
     /** Places processes and goals: each one's department, or empty for none. Only what changed is written. */
@@ -173,11 +203,20 @@ class DepartmentController extends Controller
         return back()->with('status', $moved === 0 ? 'Nothing was changed.' : ($moved === 1 ? '1 item moved.' : $moved.' items moved.'));
     }
 
+    /** The person, once it is certain they are in this business and departments are open. */
+    private function reader(Request $request, Team $team): User
+    {
+        $user = $request->user();
+        abort_unless(! $team->personal_team && $this->feature->available() && $this->access->isMember($user, $team), 404);
+
+        return $user;
+    }
+
     /** The person, once it is certain they may manage this business's departments. */
     private function manager(Request $request, Team $team): User
     {
-        $user = $request->user();
-        abort_unless(! $team->personal_team && $this->feature->available() && $this->access->approves($user, $team), 404);
+        $user = $this->reader($request, $team);
+        abort_unless($this->access->approves($user, $team), 404);
 
         return $user;
     }
