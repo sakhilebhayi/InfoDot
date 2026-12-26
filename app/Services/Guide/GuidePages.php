@@ -88,7 +88,7 @@ class GuidePages
                 'purpose' => 'Appointments you booked with businesses on InfoDot.',
                 'words' => 'my bookings appointments booked reservations'],
             'support' => ['route' => 'support.index', 'business' => false, 'title' => 'Your enquiries', 'can' => $anyone,
-                'purpose' => 'The questions you sent to the InfoDot team and their replies.',
+                'purpose' => 'The questions you sent to InfoDot and their replies.',
                 'words' => 'support help enquiry contact infodot team problem'],
             'new-business' => ['route' => 'onboarding.business', 'params' => ['another' => 1], 'business' => false, 'title' => 'Create a company', 'can' => fn (User $u, ?Team $t): bool => Gate::forUser($u)->allows('create', Team::class),
                 'purpose' => 'Add a business to your account, with its name, industry and stage.',
