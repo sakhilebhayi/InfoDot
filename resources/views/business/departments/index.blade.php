@@ -53,7 +53,7 @@
         @else
             <div class="ix-tablewrap">
                 <table class="ix-table" data-departments>
-                    <thead><tr><th scope="col">Department</th><th scope="col">Head</th><th scope="col" class="num">People</th><th scope="col" class="num">Processes</th><th scope="col" class="num">Goals</th><th scope="col">Who sees its work</th></tr></thead>
+                    <thead><tr><th scope="col">Department</th><th scope="col">Head</th><th scope="col" class="num">People</th><th scope="col" class="num">Processes</th><th scope="col" class="num">Goals</th><th scope="col">Who sees its work</th><th scope="col"><span class="sr-only">Settings</span></th></tr></thead>
                     <tbody>
                         @foreach ($on as $key => $d)
                             @php($head = $d->people->firstWhere('is_head', true))
@@ -68,6 +68,7 @@
                                 <td class="num" data-label="Processes">{{ $processCounts[$key] ?? 0 }}</td>
                                 <td class="num" data-label="Goals">{{ $goalCounts[$key] ?? 0 }}</td>
                                 <td>@if ($d->private || $inside?->private)<span class="ix-chip ix-chip--info">Private</span>@else<span class="ix-chip">Whole business</span>@endif</td>
+                                <td class="ix-depts__do"><a class="ix-btn ix-btn--sm" href="{{ route('business.departments.settings', [$team, $key]) }}" aria-label="Settings for {{ $d->label() }}">Settings</a></td>
                             </tr>
                         @endforeach
                     </tbody>

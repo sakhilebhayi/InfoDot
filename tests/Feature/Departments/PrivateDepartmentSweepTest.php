@@ -26,6 +26,7 @@ class PrivateDepartmentSweepTest extends TestCase
     private const SHOWS_IT = [
         'dashboard', 'business.activity', 'business.goals', 'business.goals.show', 'business.journey.progress', 'business.processes',
         'business.processes.show', 'business.processes.run', 'business.processes.version', 'business.processes.insights',
+        'business.departments.show',
     ];
 
     protected function setUp(): void
@@ -38,7 +39,7 @@ class PrivateDepartmentSweepTest extends TestCase
     /** @return array<string, string> route name => address, for every signed-in page whose parts this business can fill */
     private function pages(): array
     {
-        $fill = ['team' => $this->team, 'process' => $this->process, 'run' => $this->otherRun, 'goal' => $this->goal, 'number' => 1, 'template' => $this->process->sourceTemplate];
+        $fill = ['team' => $this->team, 'process' => $this->process, 'run' => $this->otherRun, 'goal' => $this->goal, 'number' => 1, 'key' => 'people', 'template' => $this->process->sourceTemplate];
         $pages = [];
 
         foreach (Route::getRoutes()->getRoutes() as $route) {

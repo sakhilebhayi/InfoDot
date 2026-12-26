@@ -135,12 +135,14 @@ Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(
     Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
 });
 
-// Business Operating System R1: the business's departments, for its owner and administrators, behind the departments switch.
+// Business Operating System R1 and R2: the business's departments, behind the departments switch. Everyone in the business reads the list and
+// each department's page (a private one only its own people); the owner and administrators set them up.
 Route::prefix('/business/{team:uuid}/departments')->name('business.departments')->controller(DepartmentController::class)->group(function () {
     Route::get('/', 'index');
     Route::post('/place', 'place')->middleware('throttle:30,1,business.departments.write')->name('.place');
     Route::post('/start', 'start')->middleware('throttle:30,1,business.departments.write')->name('.start');
     Route::get('/{key}', 'show')->name('.show');
+    Route::get('/{key}/settings', 'settings')->name('.settings');
     Route::post('/{key}', 'update')->middleware('throttle:60,1,business.departments.write')->name('.update');
     Route::post('/{key}/on', 'enable')->middleware('throttle:60,1,business.departments.write')->name('.enable');
     Route::post('/{key}/off', 'disable')->middleware('throttle:60,1,business.departments.write')->name('.disable');
