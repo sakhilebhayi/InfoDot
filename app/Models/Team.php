@@ -55,6 +55,20 @@ class Team extends JetstreamTeam
         'deleted' => TeamDeleted::class,
     ];
 
+    /**
+     * Everyone in the business: its members and its owner. Jetstream's own version fails when the owner's account is gone, and the
+     * live site has such businesses (2026-12-26), so a missing owner is left out instead.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection<int, User>
+     */
+    public function allUsers()
+    {
+        /** @var \Illuminate\Database\Eloquent\Collection<int, User> $people */
+        $people = $this->users->merge(array_filter([$this->owner]));
+
+        return $people;
+    }
+
     public function licence()
     {
         return $this->hasOne(TeamLicence::class);

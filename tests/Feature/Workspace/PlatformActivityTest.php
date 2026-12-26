@@ -81,6 +81,25 @@ class PlatformActivityTest extends TestCase
         $this->assertSame(0, PlatformActivity::count());
     }
 
+    /** The live site has businesses whose owner account is gone: every report that said who is away failed for them. */
+    public function test_a_report_is_kept_for_a_business_whose_owner_account_is_gone(): void
+    {
+        DB::table('users')->where('id', $this->owner->id)->delete();
+
+        $this->report(['items' => [$this->item('t1')], 'away' => [
+            ['person' => $this->member->uuid, 'until' => now()->addDays(3)->format('Y-m-d')],
+            ['person' => $this->owner->uuid, 'until' => now()->addDays(3)->format('Y-m-d')],
+        ]])->assertOk()->assertJson(['saved' => 1]);
+
+        $this->assertSame(['t1'], PlatformActivity::pluck('external_id')->all());
+        $this->assertSame([$this->member->id], $this->team->fresh()->allUsers()->pluck('id')->all());
+    }
+
+    public function test_the_people_of_a_business_still_include_its_owner(): void
+    {
+        $this->assertEqualsCanonicalizing([$this->owner->id, $this->member->id], $this->team->fresh()->allUsers()->pluck('id')->all());
+    }
+
     public function test_wrong_secret_company_without_the_platform_and_switch_off_are_refused(): void
     {
         $this->report(['items' => []], 'wrong')->assertUnauthorized();
