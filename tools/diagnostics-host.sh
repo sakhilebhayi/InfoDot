@@ -142,6 +142,7 @@ $q = [
   'failed_job_reasons' => fn () => DB::table('failed_jobs')->orderByDesc('id')->limit(5)->pluck('exception')->map(fn ($e) => substr(strtok((string) $e, "\n"), 0, 300)),
   'queued_jobs_waiting' => fn () => DB::table('jobs')->count(),
   'sessions' => fn () => DB::table('sessions')->count(),
+  'access_updates_by_state' => fn () => DB::table('entitlement_outbox')->selectRaw("platform_key, case when failed_at is not null then 'gave up' when sent_at is not null then 'sent' else 'waiting' end state, last_error, count(*) c, min(attempts) least_attempts, max(attempts) most_attempts, min(date(created_at)) oldest, max(date(created_at)) newest, max(date(updated_at)) last_touched")->groupBy('platform_key', 'state', 'last_error')->orderBy('platform_key')->get(),
   'sso_platforms' => fn () => DB::table('dot_platforms')->selectRaw('status, count(*) c')->groupBy('status')->get(),
 ];
 $o = [];
