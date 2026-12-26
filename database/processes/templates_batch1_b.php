@@ -303,7 +303,7 @@ return [
             ],
             [
                 'title' => 'Check sick leave and ask for a certificate where allowed',
-                'instructions' => 'Over each 36-month cycle an employee is entitled to paid sick leave equal to the days they normally work in six weeks. In the first six months it is one day for every 26 days worked. You may withhold pay if the employee is absent more than two consecutive days, or twice in an eight-week period, and does not give a medical certificate from a practitioner registered with a professional council when you ask for it. For injuries and diseases covered by the Compensation Fund, these sick leave rules do not apply, except for periods when no compensation is payable. Do not count family responsibility leave as sick leave.',
+                'instructions' => 'Over each 36-month cycle an employee is entitled to paid sick leave equal to the days they normally work in six weeks. In the first six months it is one day for every 26 days worked. You may withhold pay if the employee is absent more than two consecutive days, or on more than two occasions in an eight-week period, and does not give a medical certificate from a practitioner registered with a professional council when you ask for it. For injuries and diseases covered by the Compensation Fund, these sick leave rules do not apply, except for periods when no compensation is payable. Do not count family responsibility leave as sick leave.',
                 'needs' => 'The sick leave balance for the current 36-month cycle and any medical certificate.',
                 'role' => 'manager',
                 'due_days' => 1,
