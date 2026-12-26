@@ -6,12 +6,14 @@ use App\Models\Solutions;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /** R-10/R-24: the landing page shows the REAL researched library — rows from the database, or nothing at all. */
 class LandingLibraryTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     public function test_without_library_entries_the_section_does_not_render(): void
     {
