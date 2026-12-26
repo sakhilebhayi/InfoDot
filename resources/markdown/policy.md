@@ -27,6 +27,7 @@ We process personal information to:
 - operate the Questions, Solutions, comments, likes, Associates, and Teams features you choose to use;
 - keep InfoDot secure, prevent abuse, and enforce our [Terms & Conditions](/terms);
 - send you the InfoDot Business Growth Digest (business answers, processes and news about InfoDot and the Dot platforms), by email or inside InfoDot, only if you chose to receive it;
+- answer the questions you ask the Business Guide, and learn which parts of InfoDot people find hard to use;
 - respond when you contact us; and
 - meet our legal obligations.
 
@@ -38,25 +39,31 @@ To send it we use your name and your email address. We keep a record of when and
 
 Every digest email has a link that stops it at once. You can also stop it, or choose email or in-app only, in your notification settings. Stopping the digest does not affect account, security or other emails you need.
 
-## 5. Ecosystem single sign-on
+## 5. The Business Guide
+
+When you ask the Business Guide a question, we keep the question and the page you asked it on. For 30 days it is also linked to your account. After 30 days we remove that link and keep only the question and the page. We use them to see where people get stuck and to improve InfoDot, and our reports on them never name you or your business. The guide answers from InfoDot's own pages and help, and does not send your question to any other company.
+
+## 6. Ecosystem single sign-on
 
 When you use InfoDot to sign in to another Dot Ecosystem platform, InfoDot issues that platform a short-lived, single-use authentication token (valid for a few minutes, scoped to a single permission, and deleted immediately after use). This token lets the connected platform confirm who you are without you re-entering a password — it does not hand your password to the connected platform, and every connected platform is itself a Dot Ecosystem product bound by this same Privacy Policy.
 
-## 6. Cookies
+## 7. Cookies
 
 InfoDot uses a small number of strictly necessary cookies to keep you signed in and to protect your account and forms from cross-site attacks, and one optional first-party cookie that remembers a referral code or campaign tag for up to 30 days when you arrive through a tagged link. See our [Cookie Policy](/cookies) for the full list and what each one does.
 
-## 7. How long we keep your information
+## 8. How long we keep your information
 
 We keep your account information for as long as your account is active. If you delete your account, we remove your personal account information; content you posted publicly (Questions, Solutions, comments) may be retained in de-identified or attributed-to-a-deleted-account form so that discussions other members relied on remain intact, unless you specifically ask us to remove individual posts as well.
 
 We keep the record of your digest choices for as long as you have an account, and for one year after you stop the digest or close your account, so we can show that we had your consent.
 
-## 8. How we protect your information
+We keep questions asked of the Business Guide linked to your account for 30 days, then keep them without any link to you.
+
+## 9. How we protect your information
 
 Passwords are hashed, never stored in plain text. Ecosystem sign-on tokens are short-lived and single-use. We apply reasonable technical and organisational security measures appropriate to the information we hold, and we expect the same of every platform in the Dot Ecosystem. No system is completely secure, and we can't guarantee absolute security.
 
-## 9. Your rights under POPIA
+## 10. Your rights under POPIA
 
 As a data subject under POPIA, you have the right to:
 
@@ -69,14 +76,14 @@ As a data subject under POPIA, you have the right to:
 
 To exercise any of these rights, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
 
-## 10. Children
+## 11. Children
 
 InfoDot is not directed at children, and we do not knowingly collect personal information from children without the consent of a parent or guardian as required by POPIA. If you believe a child has provided us with personal information, please contact us and we will act promptly.
 
-## 11. Changes to this policy
+## 12. Changes to this policy
 
 We may update this Privacy Policy from time to time. We'll change the "Last updated" date above when we do, and for material changes we'll take reasonable steps to let you know before they take effect.
 
-## 12. Contact us
+## 13. Contact us
 
 Questions about this Privacy Policy or how we handle your personal information can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za), or via our [Contact page](/contact).
