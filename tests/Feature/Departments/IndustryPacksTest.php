@@ -40,6 +40,9 @@ class IndustryPacksTest extends TestCase
             $this->assertTrue(Industry::valid($industry), $industry);
             $this->assertSame([], array_diff(array_keys($pack['names']), array_keys(Departments::all())), $industry);
             $this->assertSame([], array_diff($pack['processes'], array_keys(Departments::all())), $industry);
+            foreach ($pack['names'] as $key => $name) {
+                $this->assertNotContains($name, [Departments::all()[$key]['name'], Departments::all()[$key]['plain_name'] ?? null], $industry.': '.$key.' is already called that');
+            }
             foreach ($pack['processes'] as $slug => $department) {
                 $this->assertSame($department, Departments::ofTemplate($slug), $slug);
             }
@@ -71,6 +74,9 @@ class IndustryPacksTest extends TestCase
 
         $this->isA('hospitality');
         $this->actingAs($this->owner->fresh())->get($page)->assertOk()->assertSee('Businesses like yours often call it Kitchen and service.')->assertSee('value="Operations"', false);
-        $this->assertNull($this->team->fresh()->industry === 'hospitality' ? app(DepartmentRecords::class)->of($this->team)->get('operations')->name : 'x');
+        $this->assertNull(app(DepartmentRecords::class)->of($this->team)->get('operations')->name);
+
+        app(DepartmentService::class)->save($this->team, 'operations', ['name' => 'Kitchen and service']);
+        $this->actingAs($this->owner->fresh())->get($page)->assertOk()->assertDontSee('often call it');
     }
 }

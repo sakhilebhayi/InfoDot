@@ -19,7 +19,7 @@ They load as drafts in review. **None is published by the pull request or by a d
 
 | Process | Department | Who reads it first |
 |---|---|---|
-| Choosing the range and buying for the season | Procurement | Consumer lawyer: clothing labels |
+| Choosing the range and buying for the season | Buying and stock | Consumer lawyer: clothing labels |
 | Planning prices, promotions and markdowns | Sales | Consumer lawyer: offers and changing prices |
 | Preventing stock loss in a shop | Operations | Attorney: arrest and searches. Labour lawyer: staff rules |
 | Cashing up the till at the end of a shift | Finance | Labour lawyer: shortages. Accountant: rounding and VAT |

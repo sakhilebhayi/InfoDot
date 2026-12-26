@@ -19,7 +19,7 @@
 
 return [
     'retail' => [
-        'names' => ['operations' => 'Shop floor', 'procurement' => 'Buying and stock'],
+        'names' => ['operations' => 'Shop floor'],
         'processes' => [
             'choosing-the-range-and-buying-for-the-season' => 'procurement',
             'planning-prices-promotions-and-markdowns' => 'sales',
