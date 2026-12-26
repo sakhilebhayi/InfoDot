@@ -1,0 +1,7 @@
+/* Owner, 2026-12-26: the homepages the official account can choose between (App\Support\HomepageVersions).
+   The older pages kept their own rules in the earlier files; what lives here replaces their inline styles, which the nonce CSP rules out. */
+.hv-tone--knowledge { --tone: var(--ix-knowledge); --pg-tone: var(--ix-knowledge); }
+.hv-tone--platforms { --tone: var(--ix-platforms); --pg-tone: var(--ix-platforms); }
+.hv-tone--people { --tone: var(--ix-people); --pg-tone: var(--ix-people); }
+.hv-tone--documents { --tone: var(--ix-documents); --pg-tone: var(--ix-documents); }
+.hv-tone--analytics { --tone: var(--ix-analytics); --pg-tone: var(--ix-analytics); }

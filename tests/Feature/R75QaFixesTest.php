@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Topic;
 use App\Services\Knowledge\TopicService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -13,6 +14,7 @@ use Tests\TestCase;
 class R75QaFixesTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     public function test_discontinued_platform_topics_are_switched_off_and_leave_the_filter(): void
     {
