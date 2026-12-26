@@ -85,6 +85,7 @@ class PrivateDepartmentSweepTest extends TestCase
         $this->process->draft->update(['submitted_at' => now(), 'drafted_by' => $this->manager->id]);
         $this->assertSame([], $this->found($this->manager), 'a manager outside the department');
         $this->assertSame([], $this->found($this->member), 'a member outside the department');
+        $this->assertContains('business.decisions', $this->found($this->owner), 'the owner is asked to decide it');
     }
 
     public function test_someone_outside_with_a_step_is_shown_their_run_and_nothing_of_the_others(): void

@@ -3,6 +3,7 @@
 namespace App\Services\Decisions;
 
 use App\Models\Booking;
+use App\Models\BusinessProcess;
 use App\Models\BusinessProcessVersion;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
@@ -13,6 +14,7 @@ use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\Office;
 use App\Services\Workspace\PlatformActivityFeed;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -52,7 +54,7 @@ class DecisionList
      *   asked: Collection<int, array{title: string, what: string, since: ?Carbon, url: string}>,
      *   more: list<array{name: string, count: int, url: string}>,
      *   quiet: list<array{name: string, at: CarbonInterface}>,
-     *   tasks: bool, deciders: Collection<int, User>, bookings: bool, limits: ?string
+     *   tasks: bool, forms: bool, deciders: Collection<int, User>, bookings: bool, limits: ?string
      * }
      */
     public function for(Team $team, User $user): array
@@ -79,6 +81,7 @@ class DecisionList
             'quiet' => array_values(array_map(fn (array $f) => ['name' => $f['name'], 'at' => $f['reported_at']],
                 array_filter($reported, fn (array $f) => $f['quiet'] && ($approver || $platforms->contains('platform', $f['platform']))))),
             'tasks' => isset($reported['tasks']),
+            'forms' => isset($reported['forms']),
             'deciders' => $team->allUsers()->filter(fn (User $u) => $this->access->approves($u, $team))->values(),
             'bookings' => $this->bookings->available(),
             'limits' => $approver && isset($reported['finance'])
@@ -86,10 +89,20 @@ class DecisionList
         ];
     }
 
+    /**
+     * Versions sent for approval, without those of a retired process.
+     *
+     * @return Builder<BusinessProcessVersion>
+     */
+    private function drafted(Team $team): Builder
+    {
+        return $this->own->drafts($team)->whereHas('process', fn (Builder $q) => $q->where('status', '!=', BusinessProcess::RETIRED));
+    }
+
     /** @return list<Row> */
     private function drafts(Team $team): array
     {
-        return $this->own->drafts($team)->limit(self::LIMIT)->get()->map(fn (BusinessProcessVersion $v) => $this->row(
+        return $this->drafted($team)->limit(self::LIMIT)->get()->map(fn (BusinessProcessVersion $v) => $this->row(
             'Approve '.$v->name, 'Version '.$v->number.' of the process', $v->submitted_at, null, route('business.processes.draft', [$team, $v->process]),
         ))->all();
     }
@@ -133,7 +146,7 @@ class DecisionList
      */
     private function asked(Team $team, User $user): Collection
     {
-        $drafts = $this->own->drafts($team)->where('drafted_by', $user->id)->limit(self::LIMIT)->get()
+        $drafts = $this->drafted($team)->where('drafted_by', $user->id)->limit(self::LIMIT)->get()
             ->filter(fn (BusinessProcessVersion $v) => $this->access->canSeeDraft($user, $v))
             ->map(fn (BusinessProcessVersion $v) => ['title' => $v->name, 'what' => 'Version '.$v->number.' of the process', 'since' => $v->submitted_at, 'url' => route('business.processes.draft', [$team, $v->process])]);
 

@@ -39,12 +39,12 @@ class DecisionsPageTest extends TestCase
         parent::setUp();
         Http::preventStrayRequests();
         $this->travelTo(now()->setDate(2026, 11, 20)->setTime(10, 0));
-        config(['ecosystem.trusted_domains' => ['example.test']] + collect(['hr', 'finance', 'sheet', 'tasks'])->mapWithKeys(fn ($p) => ["ecosystem.platforms.$p.url" => "https://$p.example.test"])->all());
+        config(['ecosystem.trusted_domains' => ['example.test']] + collect(['hr', 'finance', 'sheet', 'tasks', 'forms'])->mapWithKeys(fn ($p) => ["ecosystem.platforms.$p.url" => "https://$p.example.test"])->all());
         [$this->team, $this->owner] = $this->business();
         $this->manager = $this->member($this->team, 'manager', 'Mpho Manager');
         $this->member = $this->member($this->team, 'member', 'Lindi Member');
         $this->open();
-        foreach (['hr', 'finance', 'sheet', 'tasks'] as $platform) {
+        foreach (['hr', 'finance', 'sheet', 'tasks', 'forms'] as $platform) {
             PlatformEntitlement::create(['team_id' => $this->team->id, 'platform_key' => $platform, 'status' => 'active', 'source' => 'free', 'access_mode' => 'everyone']);
         }
     }
@@ -156,6 +156,10 @@ class DecisionsPageTest extends TestCase
         $this->assertStringNotContainsString('Sign off Check', $this->page($this->owner));
         $work->forceFill(['done_at' => now()])->save();
         $this->assertStringContainsString('Sign off Check the result of Closing the month', $this->page($this->owner));
+        // Given to nobody, it still needs an answer from the people who approve, and from no one else.
+        $check->forceFill(['assignee_id' => null])->save();
+        $this->assertStringContainsString('Sign off Check the result of Closing the month', $this->page($this->owner));
+        $this->assertStringNotContainsString('Sign off Check', $this->page($this->manager));
         $check->forceFill(['done_at' => now()])->save();
         $this->assertStringNotContainsString('Sign off Check', $this->page($this->owner));
     }
@@ -190,6 +194,7 @@ class DecisionsPageTest extends TestCase
             $this->item('sheet', 'Approve the workbook: Budget', ['audience' => 'person', 'person' => $this->member->uuid]),
             $this->item('sheet', 'Approve the workbook: Stock', ['audience' => 'person', 'person' => $this->owner->uuid]),
             $this->item('sheet', 'A comment to answer', ['kind' => 'reply']),
+            $this->item('sheet', 'Sent to the whole business', ['audience' => 'everyone']),
         ]);
 
         $owner = $this->page($this->owner);
@@ -201,6 +206,8 @@ class DecisionsPageTest extends TestCase
 
         $member = $this->page($this->member);
         $this->assertStringContainsString('Budget', $member);
+        $this->assertStringContainsString('Sent to the whole business', $owner);
+        $this->assertStringNotContainsString('Sent to the whole business', $member);
         $this->assertStringNotContainsString('Leave for Thandi', $member);
 
         // A platform limited to selected people shows nothing to the rest.
@@ -229,11 +236,13 @@ class DecisionsPageTest extends TestCase
         $this->assertStringNotContainsString('Spending limits', $this->page($this->owner));
         $this->report('finance', []);
         $this->report('tasks', []);
+        $this->report('forms', []);
 
         $owner = $this->page($this->owner);
         $this->assertStringContainsString('Spending limits', $owner);
         $this->assertStringContainsString('redirect=%2Fcontrols%2Fpolicies', $owner);
         $this->assertStringContainsString('Look for them in Dot.Tasks', $owner);
+        $this->assertStringContainsString('in your In tray and in Dot.Forms', $this->page($this->member));
         $this->assertStringNotContainsString('Spending limits', $this->page($this->manager));
     }
 

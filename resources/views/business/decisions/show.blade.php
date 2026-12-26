@@ -22,7 +22,7 @@
                                     <tr>
                                         <td><a class="title" href="{{ $row['url'] }}">{{ $row['title'] }}</a><p class="sub">{{ $row['what'] }}</p></td>
                                         <td class="muted" data-label="Where">{{ $row['name'] }}</td>
-                                        <td class="muted" data-label="Asked">{{ $row['since']?->format('j M Y') ?? 'Given to you' }}</td>
+                                        <td class="muted" data-label="Asked">{{ $row['since']?->format('j M Y') ?? 'Its turn has come' }}</td>
                                         <td data-label="Date">
                                             @if ($row['by'] === null)<span class="muted">None</span>
                                             @elseif ($row['by']->lt(today()))<span class="ix-chip ix-chip--open">{{ $row['by']->format('j M Y') }}, passed</span>
@@ -77,7 +77,7 @@
                 </ul>
             </section>
 
-            @if ($quiet !== [] || $tasks)
+            @if ($quiet !== [] || $tasks || $forms)
                 <section aria-labelledby="gaps-h">
                     <h2 class="ix-procsec" id="gaps-h">What may be missing</h2>
                     <ul class="ix-prochistory" data-decisions-gaps>
@@ -85,6 +85,7 @@
                             <li><span>{{ $q['name'] }}</span><span class="ix-hint">Last reported {{ $q['at']->format('j M Y, H:i') }}</span></li>
                         @endforeach
                         @if ($tasks)<li><span>Dot.Tasks</span><span class="ix-hint">Approvals asked for on a task are not sent here yet. Look for them in Dot.Tasks.</span></li>@endif
+                        @if ($forms)<li><span>Dot.Forms</span><span class="ix-hint">Forms waiting for your approval are in your In tray and in Dot.Forms, not in this list yet.</span></li>@endif
                     </ul>
                 </section>
             @endif

@@ -2,7 +2,6 @@
 
 namespace App\Services\Decisions;
 
-use App\Models\BusinessProcess;
 use App\Models\BusinessProcessVersion;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
@@ -17,14 +16,14 @@ use Illuminate\Database\Eloquent\Builder;
 class InfoDotDecisions
 {
     /**
-     * Versions sent for approval, oldest first. The whole process is loaded: the privacy rule reads its department and owner. One of a retired process is left out: it cannot be approved until the process is back in use.
+     * Versions sent for approval, oldest first. One of a retired process cannot be approved until the process is back in use. The whole process is loaded: the privacy rule reads its department and owner.
      *
      * @return Builder<BusinessProcessVersion>
      */
     public function drafts(Team $team): Builder
     {
         return BusinessProcessVersion::where('status', BusinessProcessVersion::DRAFT)->whereNotNull('submitted_at')
-            ->whereHas('process', fn (Builder $q) => $q->where('team_id', $team->id)->where('status', '!=', BusinessProcess::RETIRED))
+            ->whereHas('process', fn (Builder $q) => $q->where('team_id', $team->id))
             ->with('process')->oldest('submitted_at')->orderBy('id');
     }
 
@@ -39,13 +38,14 @@ class InfoDotDecisions
     }
 
     /**
-     * Sign-off steps given to this person whose turn has come: every step before it is done, and nobody had to ask.
+     * Sign-off steps whose turn has come though nobody asked: every step before it is done, and it was given to this person or to nobody.
      *
      * @return Builder<ProcessRunStep>
      */
     public function readyFor(Team $team, User $user): Builder
     {
-        return $this->openSteps($team)->where('needs_approval', true)->whereNull('sign_off_asked_at')->where('assignee_id', $user->id)
+        return $this->openSteps($team)->where('needs_approval', true)->whereNull('sign_off_asked_at')
+            ->where(fn (Builder $q) => $q->where('assignee_id', $user->id)->orWhereNull('assignee_id'))
             ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('process_run_steps as earlier')->whereColumn('earlier.run_id', 'process_run_steps.run_id')
                 ->whereColumn('earlier.position', '<', 'process_run_steps.position')->whereNull('earlier.done_at'))
             ->orderBy('id');
