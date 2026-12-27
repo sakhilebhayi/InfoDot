@@ -44,7 +44,9 @@
             <li><a href="https://unsplash.com/photos/y0njljTYxHA" rel="noopener">Market stall, Cape Town</a> by FitNish Media (home page)</li>
             <li><a href="https://unsplash.com/photos/ime_dBOnmwY" rel="noopener">Fishing boats at Kalk Bay</a> by M Lagan (home page)</li>
             <li><a href="https://unsplash.com/photos/mQ2mZMcI1dc" rel="noopener">Produce stall, Cape Town market</a> by FitNish Media (home page)</li>
-            <li><a href="https://unsplash.com/photos/VzPbLj-hH_g" rel="noopener">Shopfront in Kalk Bay, Cape Town</a> by ryan mayes (home page)</li>
+            <li><a href="https://unsplash.com/photos/TJTw4djEhGg" rel="noopener">Writing notes at a desk, Johannesburg</a> by Sweet Life (home page)</li>
+            <li><a href="https://unsplash.com/photos/fO7HyMzfe14" rel="noopener">People working around a table, Johannesburg</a> by Sweet Life (home page)</li>
+            <li><a href="https://unsplash.com/photos/yWlex9d7900" rel="noopener">Sandton skyline, Johannesburg</a> by Sipho Ndebele (home page)</li>
             <li><a href="https://unsplash.com/photos/INhWlJf6oFA" rel="noopener">Corner restaurant in Camps Bay, Cape Town</a> by Timo Wielink (home page)</li>
             <li><a href="https://unsplash.com/photos/hgm1xkVxsX0" rel="noopener">Outdoor cafe, Cape Town</a> by Mario Scheibl (Contact)</li>
             <li><a href="https://unsplash.com/photos/TxoIosWDP7M" rel="noopener">Hout Bay harbour, Cape Town</a> by Gerhard Venter (home page)</li>
@@ -52,7 +54,7 @@
             <li><a href="https://unsplash.com/photos/udbcIP_f6kA" rel="noopener">"Please start here", a Cape Town coffee shop</a> by Sincerely Media (Create your account)</li>
             <li><a href="https://unsplash.com/photos/PgSm_blvwLo" rel="noopener">Rosebank Sunday Market hall, Johannesburg</a> by Vije Vijendranath (password and account pages)</li>
             <li><a href="https://unsplash.com/photos/NLVj-FTLwu4" rel="noopener">Stained glass door at a Cape Town market</a> by Amy Harrison (Businesses)</li>
-            <li><a href="https://unsplash.com/photos/xvJVDUoGpoU" rel="noopener">Johannesburg views</a> by Clodagh Da Paixao (What InfoDot does and home page)</li>
+            <li><a href="https://unsplash.com/photos/xvJVDUoGpoU" rel="noopener">Johannesburg views</a> by Clodagh Da Paixao (What InfoDot does)</li>
             <li><a href="https://unsplash.com/photos/D4l8jOd-7jI" rel="noopener">Bo-Kaap street and mural</a> by Nigel SB Photography (Questions people ask)</li>
         </ul>
         <p>On the home page and About page, one photograph comes from Wikimedia Commons under the Creative Commons Attribution-ShareAlike 4.0 licence (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>):</p>

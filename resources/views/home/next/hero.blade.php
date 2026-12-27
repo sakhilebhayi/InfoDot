@@ -10,7 +10,7 @@
         $titles = $situations !== [] ? collect($situations)->keyBy('key')->all() : array_slice((array) config('homepage.next_steps'), 0, 1);
         $photo = fn (string $file): string => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/next-'.$file);
         // The width of each photograph's larger copy; the smaller is 800 for all.
-        $widths = ['starting' => 1400, 'operations' => 1400, 'growth' => 800, 'knowledge' => 934, 'team' => 800, 'opportunities' => 1400];
+        $widths = ['starting' => 1400, 'operations' => 1400, 'growth' => 1400, 'knowledge' => 800, 'team' => 1297, 'opportunities' => 1400];
     @endphp
     <section @class(['nx', 'nx--one' => $situations === []]) id="next" data-hq data-nx data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
         <div class="nx__text">

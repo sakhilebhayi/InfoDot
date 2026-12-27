@@ -68,7 +68,9 @@
     .nx { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
     .nx__media { grid-area: 1 / 1; min-height: 0; height: clamp(190px, 50vw, 400px); }
     /* The strip is shallow on a phone, so the part that matters is kept. */
-    .nx__media [data-nx-photo='team'] img { object-position: 50% 38%; }
+    .nx__media [data-nx-photo='starting'] img, .nx__media [data-nx-photo='team'] img { object-position: 50% 18%; }
+    .nx__media [data-nx-photo='growth'] img { object-position: 50% 30%; }
+    .nx__media [data-nx-photo='knowledge'] img { object-position: 50% 38%; }
     .nx__text { grid-area: 2 / 1; padding: 26px 24px 28px; }
     .nx__title { align-items: start; font-size: clamp(1.9rem, 8.6vw, 3.25rem); }
     .nx__lead { margin-top: 14px; }
