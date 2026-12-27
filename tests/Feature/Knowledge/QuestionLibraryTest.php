@@ -240,6 +240,18 @@ class QuestionLibraryTest extends TestCase
         $this->assertSame(0, Questions::withoutGlobalScopes()->count());
     }
 
+    public function test_only_the_named_questions_are_published(): void
+    {
+        $this->write();
+        $this->write(['key' => 'still-being-read', 'question' => 'What is still being read?']);
+
+        $this->artisan('knowledge:questions', ['--dir' => $this->dir, '--only' => 'is-my-business-idea-viable,not-a-key'])->assertFailed();
+        $this->assertSame(0, Questions::withoutGlobalScopes()->count());
+
+        $this->artisan('knowledge:questions', ['--dir' => $this->dir, '--only' => 'is-my-business-idea-viable'])->assertSuccessful();
+        $this->assertSame(['is-my-business-idea-viable'], Questions::withoutGlobalScopes()->pluck('seed_key')->all());
+    }
+
     public function test_a_community_question_with_the_same_words_is_left_alone(): void
     {
         $member = User::factory()->withPersonalTeam()->create();

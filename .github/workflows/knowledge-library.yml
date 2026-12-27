@@ -11,6 +11,10 @@ name: Knowledge Library
 # demo-content.yml; the commands to read it are in server-logs.yml's header). The job log shows the mode, the exit
 # status and the size of the output.
 #
+# The one value a person types that reaches the host is `only`: question keys, checked to be small letters, digits,
+# hyphens and commas before anything is sent. It names the questions to publish, because answers still waiting for a
+# professional reader are in the same folder. `publish` has no such choice: it publishes every guide.
+#
 # publish changes the live site: run the Backups workflow (mode run, keys infodot) first, and run `status` before it.
 
 on:
@@ -24,6 +28,10 @@ on:
         options: [status, publish, questions-status, questions-publish, consolidate-dry, consolidate]
       confirm:
         description: 'publish and consolidate change the live site: type the mode (publish, questions-publish or consolidate) to confirm'
+        required: false
+        default: ''
+      only:
+        description: 'questions-status and questions-publish: the keys of the questions, with commas between them. questions-publish needs this; type all to publish every file, also those still waiting for a professional reader'
         required: false
         default: ''
 
@@ -45,6 +53,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           CONFIRM: ${{ inputs.confirm }}
+          ONLY: ${{ inputs.only }}
         run: |
           case "$MODE" in status|publish|questions-status|questions-publish|consolidate-dry|consolidate) ;; *) echo "::error::unknown mode"; exit 1 ;; esac
           if [ "$MODE" = publish ] && [ "$CONFIRM" != publish ]; then
@@ -52,6 +61,12 @@ jobs:
           fi
           if [ "$MODE" = questions-publish ] && [ "$CONFIRM" != questions-publish ]; then
             echo '::error::questions-publish needs confirm=questions-publish'; exit 1
+          fi
+          if [ "$MODE" = questions-publish ] && [ -z "$ONLY" ]; then
+            echo '::error::questions-publish needs only: the keys to publish, or all'; exit 1
+          fi
+          if [ -n "$ONLY" ] && ! [[ "$ONLY" =~ ^[a-z0-9-]+(,[a-z0-9-]+)*$ ]]; then
+            echo '::error::only takes keys (small letters, digits and hyphens) with commas between them and no spaces'; exit 1
           fi
           if [ "$MODE" = consolidate ] && [ "$CONFIRM" != consolidate ]; then
             echo '::error::consolidate needs confirm=consolidate'; exit 1
@@ -91,13 +106,15 @@ jobs:
       - name: Run on the host (nothing is printed)
         env:
           MODE: ${{ inputs.mode }}
+          ONLY: ${{ inputs.only }}
         run: |
           set -uo pipefail
           umask 077
+          [ "$ONLY" = all ] && ONLY=''
           mkdir -p "$RUNNER_TEMP/knowledge"
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes \
               "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-              DEPLOY_PATH="$APP_PATH" MODE="$MODE" 'bash -s' > "$RUNNER_TEMP/knowledge/output.txt" 2>&1 <<'RUN'
+              DEPLOY_PATH="$APP_PATH" MODE="$MODE" ONLY="$ONLY" 'bash -s' > "$RUNNER_TEMP/knowledge/output.txt" 2>&1 <<'RUN'
           set -uo pipefail
           cd "$DEPLOY_PATH" || exit 1
           PHP_BIN="$(command -v php || true)"
@@ -105,8 +122,8 @@ jobs:
           case "$MODE" in
             status)  "$PHP_BIN" artisan knowledge:seed --dry --no-interaction ;;
             publish) "$PHP_BIN" artisan knowledge:seed --no-interaction ;;
-            questions-status) "$PHP_BIN" artisan knowledge:questions --dry --no-interaction ;;
-            questions-publish) "$PHP_BIN" artisan knowledge:questions --no-interaction ;;
+            questions-status) "$PHP_BIN" artisan knowledge:questions --dry --only="$ONLY" --no-interaction ;;
+            questions-publish) "$PHP_BIN" artisan knowledge:questions --only="$ONLY" --no-interaction ;;
             consolidate-dry) "$PHP_BIN" artisan knowledge:consolidate-account --dry --no-interaction ;;
             consolidate) "$PHP_BIN" artisan knowledge:consolidate-account --no-interaction ;;
             *) echo "unknown mode"; exit 2 ;;
