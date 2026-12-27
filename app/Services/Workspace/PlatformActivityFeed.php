@@ -2,6 +2,7 @@
 
 namespace App\Services\Workspace;
 
+use App\Models\BookingSetting;
 use App\Models\PlatformActivity;
 use App\Models\Team;
 use App\Models\User;
@@ -157,11 +158,12 @@ class PlatformActivityFeed
      */
     public function freshness(Team $team): array
     {
+        $zone = BookingSetting::forTeam($team)->zone();
         $names = (array) config('ecosystem.platforms', []);
 
         return DB::table('platform_activity_feeds')->where('team_id', $team->id)->whereIn('platform', $this->held($team))->orderBy('platform')->get()
-            ->map(function ($f) use ($names) {
-                $at = Carbon::parse($f->reported_at);
+            ->map(function ($f) use ($names, $zone) {
+                $at = Carbon::parse($f->reported_at)->setTimezone($zone);
 
                 return ['platform' => (string) $f->platform, 'name' => (string) ($names[$f->platform]['name'] ?? $f->platform), 'reported_at' => $at, 'quiet' => $at->lt(now()->subHours(self::QUIET_HOURS))];
             })->values()->all();

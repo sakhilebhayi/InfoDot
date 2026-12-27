@@ -51,6 +51,8 @@ class WorkListTest extends TestCase
         ProcessTemplate::query()->update(['status' => ProcessTemplate::PUBLISHED]);
         app(LinkRecord::class)->rebuild();
         $this->turn('available');
+        // The list on the office page. The homepage by stage shows the same list its own way (HomeStageTest).
+        DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'home_stages')->update(['state' => 'development']);
     }
 
     /** @return array{User, Team} */

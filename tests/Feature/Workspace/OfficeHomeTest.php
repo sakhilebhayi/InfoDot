@@ -151,7 +151,7 @@ class OfficeHomeTest extends TestCase
         $this->home($this->owner)
             ->assertSee('This week, 7 to 13 December')
             ->assertSee('Today, Thu 10')->assertSee('1 overdue')->assertSee('1 due')
-            ->assertSee('1 in, 1 out')->assertSee('Online now')->assertSee('Last seen')->assertSee('9 Dec, 16:05')
+            ->assertSee('1 in, 1 out')->assertSee('Online now')->assertSee('Last seen')->assertSee('9 Dec, 18:05')
             ->assertSee('Notice board')->assertSee('Dot.HR reported');
     }
 

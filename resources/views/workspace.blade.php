@@ -4,21 +4,13 @@
 <x-app-layout>
     @php
         $first = Str::before(auth()->user()->name, ' ');
-        $hour = (int) now()->format('G');
+        $local = now(\App\Models\BookingSetting::forTeam($team)->zone());
+        $hour = (int) $local->format('G');
         $greeting = $hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good evening');
         $attention = collect($office['attention']);
 
-        // Each room counts the attention lines from its own platforms; a room with an overdue line has the red wall, one with any line the gold.
-        $rooms = collect($office['departments'])->map(function (array $d) use ($attention, $customers, $today) {
-            $platforms = $d['key'] === 'other'
-                ? collect($d['cards'])->pluck('platform')->concat(collect($d['idle'])->pluck('platform'))->all()
-                : (Office::DEPARTMENTS[$d['key']]['platforms'] ?? []);
-            $lines = $attention->whereIn('platform', $platforms);
-            $need = $lines->count() + ($d['key'] === 'customers' ? $customers['total'] + collect($today)->where('urgent', true)->count() : 0);
-            $over = $lines->where('overdue', true)->count() > 0 || $lines->where('priority', 'critical')->count() > 0;
-
-            return $d + ['need' => $need, 'tone' => $over ? 'over' : ($need > 0 ? 'wait' : 'calm')];
-        })->reject(fn (array $d) => $d['key'] === 'people' && $d['cards'] === [] && $d['idle'] === [])->values();
+        // A room with an overdue line has the red wall, one with any line the gold.
+        $rooms = collect(Office::rooms($office, $customers, $today));
 
         $cards = $rooms->pluck('cards')->flatten(1)->keyBy('platform');
         $trayTone = $attention->where('overdue', true)->count() > 0 || $attention->where('priority', 'critical')->count() > 0 ? 'over' : ($attention->isNotEmpty() ? 'wait' : 'calm');
@@ -35,6 +27,13 @@
             <p class="ix-alert" role="status">{{ session('status') }}</p>
         @endif
 
+        @if ($home && $home['notice'])
+            @include('workspace.home._notice')
+        @endif
+        @if ($stages)
+            <p class="ix-hs-office-back">This is the whole office. <a href="{{ route('dashboard') }}">Back to your homepage</a></p>
+        @endif
+
         <div class="ix-yd__wrap">
             <aside class="ix-yd__side" aria-label="Reception">
                 {{-- Reception: who the company is, and a directory of the rooms with what each needs. --}}
@@ -45,7 +44,7 @@
                         <p class="ix-yd-rec__code"><span class="ix-sr">Owner code </span>{{ $team->code }}</p>
                     @endif
                     <p class="ix-yd-rec__hi" data-office-brief>
-                        {{ $greeting }}, {{ $first }}. {{ now()->format('l j F') }}.@if ($role) You are {{ Str::lower($role) === 'owner' ? 'the owner' : 'an '.Str::lower($role) }}.@endif
+                        {{ $greeting }}, {{ $first }}. {{ $local->format('l j F') }}.@if ($role) You are {{ Str::lower($role) === 'owner' ? 'the owner' : 'an '.Str::lower($role) }}.@endif
                         @if ($office['attention_total'] === 0 && $pressing > 0)
                             {{ $pressing }} {{ $pressing === 1 ? 'thing' : 'things' }} on <a href="#work">your list</a> {{ $pressing === 1 ? 'is' : 'are' }} late or waiting for you.
                         @elseif ($office['attention_total'] === 0)
@@ -271,70 +270,15 @@
                     </section>
                 @endif
 
-                @if ($digestInvite ?? false)
-                    {{-- Business Growth Digest D2 (owner, 2026-12-15): the one time InfoDot asks an existing member. Either answer hides it. --}}
-                    <section class="ix-yd-box" aria-labelledby="yd-digest-h" data-digest-invite>
-                        <div class="ix-yd-box__head"><h2 id="yd-digest-h">Business Growth Digest</h2></div>
-                        <p class="ix-yd-box__note">Four short editions a week: planning for the week, a business problem solved, what is new on InfoDot and the next opportunity. By email and here. Stop it any time.</p>
-                        <form method="POST" action="{{ route('digest.answer') }}" class="ix-yd-digest">
-                            @csrf
-                            <button class="ix-btn ix-btn--primary" name="answer" value="yes">Yes, send it to me</button>
-                            <button class="ix-btn ix-btn--ghost" name="answer" value="no">No thanks</button>
-                        </form>
-                        <a class="ix-yd-box__more" href="{{ route('digest.index') }}">Read an edition first</a>
-                    </section>
-                @endif
+                @include('workspace._digest')
 
-                @if ($fieldQuestions->isNotEmpty())
-                    {{-- Market brief (owner 2026-12-15): questions in this business's field that no business has shared its experience on yet. --}}
-                    <section class="ix-yd-box" aria-labelledby="yd-field-h" data-field-questions>
-                        <div class="ix-yd-box__head"><h2 id="yd-field-h">Questions in your field</h2>@if ($field)<span>{{ $field }}</span>@endif</div>
-                        <ul class="ix-yd-field">
-                            @foreach ($fieldQuestions as $q)
-                                <li><a href="{{ route('questions.view', ['qid' => $q->id]) }}">{{ $q->question }}</a></li>
-                            @endforeach
-                        </ul>
-                        <p class="ix-yd-box__note">No business has shared its own experience on these yet. What worked for {{ $team->name }} helps the next owner who asks.</p>
-                        <a class="ix-yd-box__more" href="{{ route('questions') }}">More questions</a>
-                    </section>
-                @endif
+                @include('workspace._field')
 
-                {{-- Notice board: when each platform last reported, and what changed in the company lately. --}}
-                <section class="ix-yd-box" aria-labelledby="ws-act-h" data-workspace-activity>
-                    <div class="ix-yd-box__head"><h2 id="ws-act-h">Notice board</h2></div>
-                    @if ($freshness !== [])
-                        @php([$quietFeeds, $liveFeeds] = collect($freshness)->partition(fn ($f) => $f['quiet']))
-                        @php($latest = $liveFeeds->max('reported_at'))
-                        <ul class="ix-yd-log">
-                            @foreach ($quietFeeds as $f)
-                                @include('office._feed-line', ['f' => $f])
-                            @endforeach
-                            @if ($liveFeeds->count() > 4)
-                                <li class="ix-yd-log__fold">
-                                    <details class="ix-yd-more">
-                                        <summary>{{ $liveFeeds->count() }} platforms reported, the last at {{ $latest->isToday() ? $latest->format('H:i') : $latest->format('j M H:i') }}</summary>
-                                        <ul class="ix-yd-log">
-                                            @foreach ($liveFeeds as $f)
-                                                @include('office._feed-line', ['f' => $f])
-                                            @endforeach
-                                        </ul>
-                                    </details>
-                                </li>
-                            @else
-                                @foreach ($liveFeeds as $f)
-                                    @include('office._feed-line', ['f' => $f])
-                                @endforeach
-                            @endif
-                        </ul>
-                    @endif
-                    @if ($activity === [])
-                        <p class="ix-yd-box__note">Nothing has happened in the last {{ \App\Services\Workspace\CompanyActivity::DAYS }} days that you can see.</p>
-                    @else
-                        @include('business._activity-list', ['entries' => array_slice($activity, 0, 3)])
-                    @endif
-                    <a class="ix-yd-box__more" href="{{ route('business.activity', $team) }}">All business activity</a>
-                </section>
+                @include('workspace._board')
             </aside>
         </div>
+        @if ($home)
+            <footer class="ix-hs-foot">@include('workspace.home._choose')</footer>
+        @endif
     </div>
 </x-app-layout>

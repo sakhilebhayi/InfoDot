@@ -4,6 +4,7 @@ namespace App\Services\Workspace;
 
 use App\Models\Booking;
 use App\Models\BookingProvider;
+use App\Models\BookingSetting;
 use App\Models\Enquiry;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
@@ -115,14 +116,18 @@ class Workspace
     /** @return Collection<int, array{kind: string, title: string, why: string, url: string, urgent: bool}> */
     private function appointments(Team $team, User $user): Collection
     {
-        return $this->bookingsFor($team, $user)->whereBetween('starts_at', [now()->startOfDay(), now()->addDay()->endOfDay()])->orderBy('starts_at')->limit(self::LIMIT)->get()->map(function (Booking $b) use ($team) {
-            $day = $b->starts_at->isToday() ? 'Today' : 'Tomorrow';
+        // In the business's own time zone: the database keeps UTC.
+        $now = now(BookingSetting::forTeam($team)->zone());
+
+        return $this->bookingsFor($team, $user)->whereBetween('starts_at', [$now->copy()->startOfDay()->utc(), $now->copy()->addDay()->endOfDay()->utc()])->orderBy('starts_at')->limit(self::LIMIT)->get()->map(function (Booking $b) use ($team, $now) {
+            $starts = $b->starts_at->copy()->setTimezone($now->getTimezone());
+            $day = $starts->isSameDay($now) ? 'Today' : 'Tomorrow';
             $pending = $b->status === Booking::PENDING;
 
             return [
                 'kind' => 'appointment',
                 'title' => 'Appointment with '.$b->customer_name,
-                'why' => $day.' at '.$b->starts_at->format('H:i').($pending ? ', waiting for you to confirm' : ''),
+                'why' => $day.' at '.$starts->format('H:i').($pending ? ', waiting for you to confirm' : ''),
                 'url' => route('business.appointments.show', [$team, $b]),
                 'urgent' => $pending,
             ];
@@ -137,12 +142,15 @@ class Workspace
      */
     public function bookedThisWeek(Team $team, User $user): array
     {
-        $week = $this->bookingsFor($team, $user)->whereBetween('starts_at', [now()->startOfWeek(Carbon::MONDAY), now()->endOfWeek(Carbon::SUNDAY)]);
+        $now = now(BookingSetting::forTeam($team)->zone());
+        $week = $this->bookingsFor($team, $user)->whereBetween('starts_at', [$now->copy()->startOfWeek(Carbon::MONDAY)->utc(), $now->copy()->endOfWeek(Carbon::SUNDAY)->utc()]);
         $next = (clone $week)->where('starts_at', '>=', now())->orderBy('starts_at')->first();
+
+        $starts = $next?->starts_at->copy()->setTimezone($now->getTimezone());
 
         return ['count' => $week->count(), 'next' => $next === null ? null : [
             'title' => 'Appointment with '.$next->customer_name,
-            'when' => ($next->starts_at->isToday() ? 'Today' : $next->starts_at->format('l j M')).' at '.$next->starts_at->format('H:i'),
+            'when' => ($starts->isSameDay($now) ? 'Today' : $starts->format('l j M')).' at '.$starts->format('H:i'),
             'url' => route('business.appointments.show', [$team, $next]),
         ]];
     }
@@ -152,7 +160,7 @@ class Workspace
      *
      * @return Builder<Booking>
      */
-    private function bookingsFor(Team $team, User $user): Builder
+    public function bookingsFor(Team $team, User $user): Builder
     {
         $query = Booking::query()->where('team_id', $team->id)->holding();
 
@@ -161,6 +169,19 @@ class Workspace
         }
 
         return $query;
+    }
+
+    /**
+     * Guided onboarding G6: customers to come back to in a stretch of days, for this person.
+     *
+     * @return Collection<int, array{on: Carbon, title: string, url: string}>
+     */
+    public function followUpsBetween(Team $team, User $user, string $from, string $to): Collection
+    {
+        return $this->handledBy(Enquiry::query()->where('team_id', $team->id)->active(), $team, $user)
+            ->when(! app(SalesPipeline::class)->available(), fn (Builder $q) => $q->received())
+            ->whereDate('follow_up_on', '>=', $from)->whereDate('follow_up_on', '<=', $to)->orderBy('follow_up_on')->limit(200)->get()->toBase()
+            ->flatMap(fn (Enquiry $e): array => $e->follow_up_on === null ? [] : [['on' => $e->follow_up_on, 'title' => (string) ($e->subject ?: $e->categoryLabel()), 'url' => route('business.inbox.show', [$team, $e])]]);
     }
 
     /** @return Collection<int, array{kind: string, title: string, why: string, url: string, urgent: bool}> */
