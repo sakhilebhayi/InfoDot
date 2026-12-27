@@ -160,6 +160,10 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
           test -s public/build/manifest.json
+          # Browsers may keep these files: every name carries a fingerprint. A name without one stops the release.
+          PLAIN="$(find public/build/assets -type f | grep -vE -- '-[A-Za-z0-9_-]{8}\.[A-Za-z0-9]+$' || true)"
+          [ -z "$PLAIN" ] || { echo "::error::built files without a fingerprint in the name: $PLAIN"; exit 1; }
+          cp tools/web/build-assets.htaccess public/build/assets/.htaccess
 
       - name: Set up SSH
         run: |

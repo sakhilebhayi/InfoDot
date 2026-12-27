@@ -3,8 +3,8 @@
 namespace App\Support;
 
 /**
- * The address of a static file in public/ with a fingerprint of its contents (`?v=` and 12 hex characters). The server tells
- * browsers to keep these files for a week, so without the fingerprint a changed file (the shared dot-ui stylesheet, say) kept
+ * The address of a static file in public/ with a fingerprint of its contents (`?v=` and 12 hex characters). public/dot-ui/.htaccess
+ * tells browsers to keep these files for a year, so without the fingerprint a changed file (the shared dot-ui stylesheet, say) kept
  * showing its old version beside a new page until a hard refresh. Each file is read once per process.
  */
 class VersionedAsset
