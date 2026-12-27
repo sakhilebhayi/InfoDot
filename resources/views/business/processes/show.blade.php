@@ -93,6 +93,10 @@
                     </section>
                 @endif
 
+                @if ($linked)
+                    @include('knowledge._about-process', ['linked' => $linked])
+                @endif
+
                 <section class="ix-vgap" aria-labelledby="runs-h">
                     <h2 class="ix-procsec" id="runs-h">Runs</h2>
                     @if ($openRuns->isEmpty() && $pastRuns->isEmpty())

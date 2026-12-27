@@ -64,6 +64,8 @@
             @include('business.processes._ledger', ['version' => $template, 'steps' => $steps, 'showLevels' => true])
         </section>
 
+        @include('knowledge._about-process', ['linked' => $linked])
+
         @if (count($template->sourceLinks()) > 0)
             <section class="ix-vgap" aria-labelledby="sources-h">
                 <h2 class="ix-procsec" id="sources-h">Sources</h2>
