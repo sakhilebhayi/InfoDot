@@ -40,6 +40,7 @@ use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\SalesPipelineController;
 use App\Http\Controllers\VerificationDeskController;
+use App\Http\Controllers\WeekController;
 use App\Http\Controllers\WorkChoiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -131,6 +132,8 @@ Route::get('/business/{team:uuid}/activity', [CompanyActivityController::class, 
 // Business navigation N4: decisions about a line of the one list of work, behind its own switch.
 Route::post('/business/{team:uuid}/work', [WorkChoiceController::class, 'store'])->middleware('throttle:60,1,business.work')->name('business.work.choose');
 Route::post('/business/{team:uuid}/work/{choice}/back', [WorkChoiceController::class, 'bringBack'])->whereNumber('choice')->middleware('throttle:60,1,business.work')->name('business.work.back');
+// Guided onboarding G4: the week's review, behind the week switch.
+Route::post('/business/{team:uuid}/week/close', [WeekController::class, 'closeReview'])->middleware('throttle:30,1,business.week')->name('business.week.close');
 
 // Business journey, Phase C1: the setup check, behind the journey desk switch.
 Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(function () {
@@ -211,6 +214,9 @@ Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->gr
     Route::post('/{process}/retire', [BusinessProcessController::class, 'retire'])->middleware('throttle:20,1,business.processes.write')->name('.retire');
     Route::post('/{process}/restore', [BusinessProcessController::class, 'restore'])->middleware('throttle:20,1,business.processes.write')->name('.restore');
     Route::post('/{process}/settings', [BusinessProcessController::class, 'settings'])->middleware('throttle:20,1,business.processes.write')->name('.settings');
+    Route::post('/{process}/repeat', [WeekController::class, 'repeat'])->middleware('throttle:20,1,business.processes.write')->name('.repeat');
+    Route::post('/{process}/repeat/start', [WeekController::class, 'start'])->middleware('throttle:20,1,business.processes.write')->name('.repeat.start');
+    Route::post('/{process}/repeat/skip', [WeekController::class, 'skip'])->middleware('throttle:20,1,business.processes.write')->name('.repeat.skip');
     Route::post('/{process}/reviewed', [BusinessProcessController::class, 'reviewed'])->middleware('throttle:20,1,business.processes.write')->name('.reviewed');
     Route::post('/{process}/document', [BusinessProcessController::class, 'saveDocument'])->middleware('throttle:10,1,business.processes.write')->name('.document');
     Route::post('/{process}/form', [BusinessProcessController::class, 'linkForm'])->middleware('throttle:10,1,business.processes.write')->name('.form');

@@ -15,6 +15,7 @@
                 <span>{{ \App\Support\Processes\ProcessShape::levelName($version->level) }} level</span>@endif
                 <span>Owner: {{ $process->owner?->name ?? 'nobody yet' }}</span>
                 @if ($process->reviewIsDue())<span class="ix-chip ix-chip--open">Review due</span>@elseif ($process->next_review_on)<span>Next review {{ $process->next_review_on->format('j M Y') }}</span>@endif
+                @if ($weekOn && $process->repeats)<span>Comes round {{ \App\Support\Processes\Rhythm::LABELS[$process->repeats] }}, next {{ $process->repeats_next_on->format('j M Y') }}</span>@endif
             </p>
         </div>
         <div class="ix-actions">
@@ -226,6 +227,10 @@
                             <div class="ix-actions"><button type="submit" class="ix-btn ix-btn--sm">Make a draft at this level</button></div>
                         </form>
                     </section>
+                @endif
+
+                @if ($weekOn && $approves && $process->isApproved())
+                    @include('business.processes._repeat')
                 @endif
 
                 @if ($approves || ((int) $process->owner_id === (int) auth()->id() && $process->reviewIsDue()))

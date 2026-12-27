@@ -17,6 +17,9 @@ use App\Services\Journey\WorkListFeature;
 use App\Services\Knowledge\FieldQuestions;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Week\Repeats;
+use App\Services\Week\WeekFeature;
+use App\Services\Week\WeeklyReview;
 use App\Services\Workspace\CompanyActivity;
 use App\Services\Workspace\Office;
 use App\Services\Workspace\PlatformActivityFeed;
@@ -99,6 +102,11 @@ class HomeController extends Controller
         $people = $team->allUsers();
         $manages = $access->approves($user, $team);
         $company = $this->companySummary($user, $team, $people->count());
+        // Guided onboarding G4: what may start by itself does so before the desk is read, so the page already shows it.
+        $week = app(WeekFeature::class)->available();
+        if ($week) {
+            app(Repeats::class)->startDue($team);
+        }
         $desk = $this->desk($user, $team);
 
         $nextSteps = $desk['next_steps'] ?? [];
@@ -134,6 +142,7 @@ class HomeController extends Controller
             'nextSteps' => $nextSteps,
             'work' => $work,
             'continue' => $continue,
+            'review' => $week && $work !== null ? app(WeeklyReview::class)->for($team, $user, $work['lines']) : null,
             'company' => $company,
             'today' => $today,
             'customers' => $workspace->customers($team, $user),

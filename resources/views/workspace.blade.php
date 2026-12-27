@@ -65,6 +65,9 @@
             </aside>
 
             <div class="ix-yd__main">
+                @if ($review)
+                    @include('workspace._review', ['review' => $review])
+                @endif
                 @if ($continue)
                     {{-- Guided onboarding G3: the last thing this person did here, and the step that follows from it. --}}
                     <section class="ix-yd-cont" aria-labelledby="yd-cont-h" data-continue>

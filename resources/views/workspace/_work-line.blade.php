@@ -11,6 +11,16 @@
         <p class="ix-yd-work__p ix-yd-work__p--back">{{ $line['back'] }}</p>
     @endisset
     <div class="ix-yd-work__acts">
+        @isset($line['repeat'])
+            <form method="POST" action="{{ route('business.processes.repeat.start', [$team, $line['repeat']]) }}">
+                @csrf
+                <button type="submit" class="ix-yd-work__b">Start it<span class="sr-only">: {{ $line['title'] }}</span></button>
+            </form>
+            <form method="POST" action="{{ route('business.processes.repeat.skip', [$team, $line['repeat']]) }}">
+                @csrf
+                <button type="submit" class="ix-yd-work__b">Skip this time<span class="sr-only">: {{ $line['title'] }}</span></button>
+            </form>
+        @endisset
         @if ($line['step'])
             <form method="POST" action="{{ route('business.processes.step.done', [$team, $line['step']->run, $line['step']]) }}">
                 @csrf
