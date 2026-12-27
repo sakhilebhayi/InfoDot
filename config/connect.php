@@ -61,6 +61,11 @@ return [
             'files' => ['documents.read', 'documents.write'],
             'sheet' => ['documents.read'],
         ],
+        // Equipment delivered on a purchase order in Dot.Finance opens a new asset in Dot.Assets with its details filled in, read in
+        // the person's own name. Nothing is written in Dot.Finance.
+        'assets' => [
+            'finance' => ['records.read'],
+        ],
         'analytics' => [
             'files' => ['summary.read'],
             'sheet' => ['summary.read'],
