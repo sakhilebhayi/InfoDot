@@ -36,7 +36,7 @@ class SkillCatalogueTest extends TestCase
 
     public function test_work_the_law_restricts_says_so(): void
     {
-        foreach (['electrical-contracting', 'cctv-and-access-control', 'plumbing', 'small-building'] as $key) {
+        foreach (['electrical-contracting', 'cctv-and-access-control', 'plumbing', 'small-building', 'solar-and-inverters', 'generators', 'air-conditioning-and-refrigeration', 'gas-installation', 'electric-fences-and-gate-motors'] as $key) {
             $this->assertNotEmpty(SkillCatalogue::all()[$key]['restricted'], $key);
         }
     }
@@ -70,6 +70,20 @@ class SkillCatalogueTest extends TestCase
             'welding' => ['I weld gates and burglar bars', 'welding-and-steelwork'],
             'gates' => ['I install gates', 'welding-and-steelwork'],
             'windows' => ['I fit aluminium windows', 'aluminium-and-glass'],
+            'solar' => ['I install solar panels', 'solar-and-inverters'],
+            'batteries' => ['I fit inverters and batteries', 'solar-and-inverters'],
+            'generators' => ['I service generators', 'generators'],
+            'air conditioners' => ['I install air conditioners', 'air-conditioning-and-refrigeration'],
+            'fridges at home' => ['I fix fridges and washing machines', 'appliance-repairs'],
+            'phones' => ['I fix cell phones', 'phone-and-computer-repairs'],
+            'laptops' => ['I repair laptops', 'phone-and-computer-repairs'],
+            'fibre' => ['I install fibre', 'fibre-installation'],
+            'motors' => ['I rewind electric motors', 'motor-and-pump-repairs'],
+            'pumps' => ['I repair pumps', 'motor-and-pump-repairs'],
+            'plc' => ['I program PLCs', 'automation-and-control'],
+            'fences' => ['I install electric fences', 'electric-fences-and-gate-motors'],
+            'gate motors' => ['I install gate motors', 'electric-fences-and-gate-motors'],
+            'gas' => ['I install gas stoves', 'gas-installation'],
         ];
     }
 
