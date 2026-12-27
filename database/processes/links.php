@@ -1765,4 +1765,134 @@ return [
         ],
         'uses' => ['delivering-a-service-job-from-booking-to-sign-off'],
     ],
+    'starting-a-plumbing-business' => [
+        'next' => [
+            'running-plumbing-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-plumbing-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-waterproofing-business' => [
+        'next' => [
+            'running-waterproofing-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-waterproofing-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-small-building-business' => [
+        'next' => [
+            'running-building-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-building-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-roofing-business' => [
+        'next' => [
+            'running-roofing-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-roofing-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-painting-business' => [
+        'next' => [
+            'running-painting-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-painting-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-tiling-and-flooring-business' => [
+        'next' => [
+            'running-tiling-and-flooring-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-tiling-and-flooring-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-ceiling-and-drywall-business' => [
+        'next' => [
+            'running-ceiling-and-drywall-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-ceiling-and-drywall-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-paving-and-landscaping-business' => [
+        'next' => [
+            'running-paving-and-landscaping-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-paving-and-landscaping-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-welding-and-steelwork-business' => [
+        'next' => [
+            'running-welding-and-steelwork-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-welding-and-steelwork-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-an-aluminium-and-glass-business' => [
+        'next' => [
+            'running-aluminium-and-glass-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-aluminium-and-glass-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
 ];
