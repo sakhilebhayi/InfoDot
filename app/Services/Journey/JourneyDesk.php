@@ -190,10 +190,7 @@ class JourneyDesk
      */
     private function item(ProcessTemplate $template, ?JourneyAnswer $answer, ?BusinessProcess $process, ?array $fit = null): array
     {
-        // What the business says or does comes before a rule: something left out that it asked for, or already has, is back.
-        if ($fit !== null && $fit['label'] === JourneyFit::LEFT_OUT && ($process !== null || $answer !== null)) {
-            $fit = ['label' => JourneyFit::OPTIONAL, 'reason' => 'You brought this one back.', 'source' => null, 'before' => null];
-        }
+        $fit = $fit === null ? null : JourneyFit::unless($process !== null || $answer !== null, $fit);
 
         $item = ['fit' => $fit, 'template' => $template, 'answer' => $answer, 'process' => $process, 'run' => null, 'steps_done' => 0, 'steps_total' => 0];
         $runs = $process === null ? collect() : $process->runs;

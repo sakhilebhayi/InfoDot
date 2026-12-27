@@ -2,7 +2,7 @@
 
 /*
  * Guided onboarding G1: what each library process is to one business. The first rule that holds decides; a process with no rule that holds
- * is good practice (should), with the sentence in `default`.
+ * is good practice (should), and the pages say the sentence in `default` once.
  *
  *   label    must        the law requires it of this business, or later work cannot start without it
  *            should      good practice for this kind and size of business

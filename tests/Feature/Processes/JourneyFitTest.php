@@ -212,6 +212,9 @@ class JourneyFitTest extends TestCase
         $this->assertLessThan(5, $earlier->max('level'));
         $this->assertNotContains('registering-the-business', $earlier->map(fn (array $i) => $i['template']->slug)->all());
 
+        // Nothing is ticked in advance: that a duty is met is for the business to say.
+        $this->assertStringNotContainsString('checked', str($this->actingAs($this->owner)->get(route('business.journey.setup', $this->team))->getContent())->between('data-journey-earlier', '</section>')->toString());
+
         $keep = $earlier->first()['template'];
         $this->actingAs($this->owner)->post(route('business.journey.setup.earlier', $this->team), [
             // One of them is left unticked, and a process it was not asked about is ignored.
@@ -220,6 +223,10 @@ class JourneyFitTest extends TestCase
 
         $this->assertSame([$keep->id], $setup->earlier($this->team)->map(fn (array $i) => $i['template']->id)->all());
         $this->assertSame($earlier->count() - 1, JourneyAnswer::where('team_id', $this->team->id)->count());
+
+        $this->post(route('business.journey.setup.earlier', $this->team), [])->assertSessionHasErrors('in_place');
+        $this->post(route('business.journey.setup.earlier', $this->team), ['all' => 1, 'listed' => [$keep->id]])->assertSessionHasNoErrors();
+        $this->assertCount(0, $setup->earlier($this->team));
     }
 
     public function test_the_starting_level_follows_the_stage(): void

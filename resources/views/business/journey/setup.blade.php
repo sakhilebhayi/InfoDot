@@ -1,7 +1,6 @@
 @php
     use App\Models\JourneyAnswer;
     use App\Models\JourneySetting;
-    use App\Services\Journey\JourneyFit;
     $levelInfo = $levels[$level];
     $currentName = $current.'. '.$levels[$current]['name'];
 @endphp
@@ -88,23 +87,23 @@
     @if ($earlier->isNotEmpty())
         <section class="ix-vgap" aria-labelledby="jset-early-h" data-journey-earlier>
             <h2 class="ix-procsec" id="jset-early-h">Check these first</h2>
-            <p class="ix-hint">You start at level {{ $current }}. {{ $earlier->count() === 1 ? 'This one is' : 'These '.$earlier->count().' are' }} from earlier levels, and a business like yours needs {{ $earlier->count() === 1 ? 'it' : 'them' }}. Untick anything that is not in place, then save.</p>
+            <p class="ix-hint">You start at level {{ $current }}. {{ $earlier->count() === 1 ? 'This one is' : 'These '.$earlier->count().' are' }} from earlier levels, and a business like yours needs {{ $earlier->count() === 1 ? 'it' : 'them' }}. Tick what is already in place. The rest stays on this list until it is.</p>
             <form method="POST" action="{{ route('business.journey.setup.earlier', $team) }}">
                 @csrf
                 <ul class="ix-jset">
                     @foreach ($earlier as $item)
                         <li class="ix-jearly">
-                            @if ($canAnswer)<input type="checkbox" id="early-{{ $item['template']->id }}" name="in_place[]" value="{{ $item['template']->id }}" checked>@endif
+                            @if ($canAnswer)<input type="checkbox" id="early-{{ $item['template']->id }}" name="in_place[]" value="{{ $item['template']->id }}"><input type="hidden" name="listed[]" value="{{ $item['template']->id }}">@endif
                             <div class="ix-jset__what">
                                 <label class="ix-jset__name" for="early-{{ $item['template']->id }}">{{ $item['template']->title }}</label>
-                                <x-journey.why :fit="$item" />
+                                <x-journey.why :fit="$item" :template="$item['template']" />
                             </div>
                             <a class="ix-hint" href="{{ route('business.processes.template', [$team, $item['template']]) }}">Open<span class="ix-sr"> {{ $item['template']->title }}</span></a>
                         </li>
                     @endforeach
                 </ul>
                 @error('in_place')<p class="ix-error">{{ $message }}</p>@enderror
-                @if ($canAnswer)<div class="ix-actions"><button type="submit" class="ix-btn ix-btn--primary"><span class="material-symbols-rounded" aria-hidden="true">check</span>These are in place</button></div>@endif
+                @if ($canAnswer)<div class="ix-actions"><button type="submit" class="ix-btn ix-btn--primary"><span class="material-symbols-rounded" aria-hidden="true">check</span>Save the ticked ones</button>@if ($earlier->count() > 1)<button type="submit" name="all" value="1" class="ix-btn ix-btn--ghost">All {{ $earlier->count() }} are in place</button>@endif</div>@endif
             </form>
         </section>
     @endif
@@ -122,7 +121,7 @@
         <h2 class="ix-procsec" id="jset-list-h">{{ $level }}. {{ $levelInfo['name'] }}</h2>
         <p class="ix-hint">{{ $levelInfo['about'] }}</p>
 
-        @if ($templates->isEmpty())
+        @if ($groups->isEmpty())
             <div class="ix-empty ix-vgap">
                 <h3>Nothing to answer here yet</h3>
                 <p>The processes for this level are still being reviewed. They appear here once a moderator publishes them.</p>
@@ -130,23 +129,24 @@
         @elseif ($canAnswer)
             <form method="POST" action="{{ route('business.journey.setup.answer', [$team, $level]) }}">
                 @csrf
-                <ol class="ix-jset">
-                    @foreach ($templates as $t)
+                @foreach ($groups as $label => $group)
+                @if ($label !== '')<x-journey.group :$label :count="$group->count()" />@endif
+                <ol class="ix-jset" @if ($label !== '') data-fit="{{ $label }}" @endif>
+                    @foreach ($group as $t)
                         @php $mine = $answers->get($t->id); $picked = old("answers.$t->id", $mine?->answer); @endphp
                         <li class="ix-jset__row">
                             <div class="ix-jset__what">
                                 <a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a>
                                 @if ($fit = $fits[$t->id] ?? null)
-                                    <span class="ix-jset__label" data-fit="{{ $fit['label'] }}">{{ $fit['label'] === JourneyFit::LEFT_OUT ? JourneyFit::LABELS[JourneyFit::OPTIONAL] : JourneyFit::LABELS[$fit['label']] }}</span>
-                                    <x-journey.why :fit="$fit" />
+                                    <x-journey.why :fit="$fit" :template="$t" />
                                 @else
                                     <span class="ix-jset__area">{{ $t->functionName() }}</span>
                                 @endif
                             </div>
                             <fieldset class="ix-jset__answers">
                                 <legend class="ix-sr">{{ $t->title }}</legend>
-                                @foreach (JourneyAnswer::ANSWERS as $key => $label)
-                                    <label class="ix-jset__opt"><input type="radio" name="answers[{{ $t->id }}]" value="{{ $key }}" @checked($picked === $key)><span>{{ $label }}</span></label>
+                                @foreach (JourneyAnswer::ANSWERS as $key => $says)
+                                    <label class="ix-jset__opt"><input type="radio" name="answers[{{ $t->id }}]" value="{{ $key }}" @checked($picked === $key)><span>{{ $says }}</span></label>
                                 @endforeach
                             </fieldset>
                             <div class="ix-jset__why">
@@ -157,18 +157,20 @@
                         </li>
                     @endforeach
                 </ol>
+                @endforeach
                 <div class="ix-actions"><button type="submit" class="ix-btn ix-btn--primary"><span class="material-symbols-rounded" aria-hidden="true">check</span>Save the answers for level {{ $level }}</button></div>
             </form>
         @else
-            <ol class="ix-jset">
-                @foreach ($templates as $t)
+            @foreach ($groups as $label => $group)
+            @if ($label !== '')<x-journey.group :$label :count="$group->count()" />@endif
+            <ol class="ix-jset" @if ($label !== '') data-fit="{{ $label }}" @endif>
+                @foreach ($group as $t)
                     @php $mine = $answers->get($t->id); @endphp
                     <li class="ix-jset__row">
                         <div class="ix-jset__what">
                             <a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a>
                             @if ($fit = $fits[$t->id] ?? null)
-                                <span class="ix-jset__label" data-fit="{{ $fit['label'] }}">{{ $fit['label'] === JourneyFit::LEFT_OUT ? JourneyFit::LABELS[JourneyFit::OPTIONAL] : JourneyFit::LABELS[$fit['label']] }}</span>
-                                <x-journey.why :fit="$fit" />
+                                <x-journey.why :fit="$fit" :template="$t" />
                             @else
                                 <span class="ix-jset__area">{{ $t->functionName() }}</span>
                             @endif
@@ -177,16 +179,17 @@
                     </li>
                 @endforeach
             </ol>
+            @endforeach
             <p class="ix-hint">The owner and administrators give these answers.</p>
         @endif
 
         @if ($leftOut->isNotEmpty())
-            <details class="ix-jdesk__aside" data-journey-left-out>
+            <details class="ix-jdesk__aside ix-vgap" data-journey-left-out>
                 <summary>Left out for this business ({{ $leftOut->count() }})</summary>
                 <ul class="ix-kinds">
                     @foreach ($leftOut as $t)
                         <li>
-                            <span class="ix-jset__what"><a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a><x-journey.why :fit="$fits[$t->id]" /></span>
+                            <span class="ix-jset__what"><a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a><x-journey.why :fit="$fits[$t->id]" :template="$t" /></span>
                             @if ($canAnswer)
                                 <form method="POST" action="{{ route('business.journey.setup.answer', [$team, $level]) }}">
                                     @csrf

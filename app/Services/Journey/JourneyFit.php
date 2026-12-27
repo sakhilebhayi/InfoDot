@@ -6,11 +6,13 @@ use App\Models\JourneySetting;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Support\BusinessKinds;
+use App\Support\IndustryPacks;
 use Illuminate\Support\Collection;
 
 /**
  * Guided onboarding G1: what each library process is to one business (must, should, optional or left out, and why), which processes are
- * its own, and the level it starts at. Fixed rules in database/journey/rules.php, so the same facts always give the same journey. While
+ * its own, and the level it starts at. A process that is simply good practice has no reason of its own ('')
+ * and the pages say it once. Fixed rules in database/journey/rules.php, so the same facts always give the same journey. While
  * the switch is off, the journey is the same for every business, as before.
  *
  * @phpstan-type Fit array{label: string, reason: string, source: ?string, before: ?string}
@@ -35,6 +37,18 @@ class JourneyFit
 
     public function __construct(private JourneyFacts $facts, private JourneyFitFeature $feature) {}
 
+    /**
+     * What the business says or does comes before a rule: something left out that it asked for, or already has, is back.
+     *
+     * @param  Fit  $fit
+     * @return Fit
+     */
+    public static function unless(bool $taken, array $fit): array
+    {
+        return $taken && $fit['label'] === self::LEFT_OUT
+            ? ['label' => self::OPTIONAL, 'reason' => 'You brought this one back.', 'source' => null, 'before' => null] : $fit;
+    }
+
     public function on(): bool
     {
         return $this->feature->available();
@@ -56,7 +70,7 @@ class JourneyFit
         foreach ($templates as $template) {
             $fit = isset($own[$template->slug])
                 ? ['label' => self::SHOULD, 'reason' => 'Written for your kind of business.']
-                : $this->first($rules['rules'][$template->slug] ?? [], $facts, $rules['default']);
+                : $this->first($rules['rules'][$template->slug] ?? [], $facts, IndustryPacks::industryOf($template->slug) === null ? '' : 'Written for your kind of business.');
             $out[(int) $template->id] = ['label' => $fit['label'], 'reason' => $fit['reason'], 'source' => $fit['source'] ?? null, 'before' => $fit['before'] ?? null];
         }
 

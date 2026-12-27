@@ -73,8 +73,10 @@
             <p class="ix-jdesk__empty">Every process of this level is set aside as not for you. <a href="{{ route('business.journey.setup', $team) }}">Check where you stand</a> to move on.</p>
         @else
             @foreach ($groups as $label => $group)
-            @if ($label !== '')
-                @if ($label === \App\Services\Journey\JourneyFit::OPTIONAL)<details class="ix-jdesk__more"><summary>@else<h3 class="ix-jdesk__group">@endif{{ \App\Services\Journey\JourneyFit::LABELS[$label] }} <span class="ix-count">{{ $group->count() }}</span>@if ($label === \App\Services\Journey\JourneyFit::OPTIONAL)</summary>@else</h3>@endif
+            @if ($label === \App\Services\Journey\JourneyFit::OPTIONAL)
+                <details class="ix-jdesk__more"><summary>{{ \App\Services\Journey\JourneyFit::LABELS[$label] }} ({{ $group->count() }})</summary>
+            @elseif ($label !== '')
+                <x-journey.group :$label :count="$group->count()" />
             @endif
             <ol class="ix-jdesk__list" @if ($label !== '') data-fit="{{ $label }}" @endif>
                 @foreach ($group as $item)
@@ -82,7 +84,7 @@
                     <li class="ix-jdesk__row" data-journey-item="{{ $t->slug }}" data-state="{{ $item['state'] }}">
                         <div class="ix-jdesk__what">
                             <a class="ix-jdesk__name" href="{{ $p ? route('business.processes.show', [$team, $p]) : route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a>
-                            @if ($item['fit'])<x-journey.why :fit="$item['fit']" />@else<span class="ix-jdesk__area">{{ $t->functionName() }}</span>@endif
+                            @if ($item['fit'])<x-journey.why :fit="$item['fit']" :template="$t" />@else<span class="ix-jdesk__area">{{ $t->functionName() }}</span>@endif
                         </div>
                         <div class="ix-jdesk__state">
                             @if ($item['state'] === 'done')

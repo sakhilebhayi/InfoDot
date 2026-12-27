@@ -108,14 +108,13 @@
 
 /* Guided onboarding G1: a journey that fits the kind of business. The ledger is grouped by what the business must, should and may do, each
    line with its reason; the kinds of business are ruled rows, two abreast where there is room. */
-.ix-jdesk__group, .ix-jdesk__more > summary { margin: 24px 0 8px; font-size: var(--dot-text-h3-size); font-weight: 700; }
+.ix-jdesk__group, .ix-jdesk__more > summary { margin: 28px 0 4px; font-size: var(--dot-text-body-lg-size); font-weight: 700; }
 .ix-jdesk__more > summary { cursor: pointer; }
 .ix-jdesk__more > summary:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
 .ix-jdesk__area a, .ix-jdesk__early a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.ix-jdesk__early { margin: 0 0 16px; }
-.ix-jset__label { color: var(--ix-text); font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-jdesk__early { margin: 16px 0; }
 .ix-jearly { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
-.ix-jearly > input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ix-signal); }
+.ix-jearly > input[type='checkbox'] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ix-signal); }
 .ix-kinds { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
 .ix-kinds > li { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; min-width: 0; padding: 8px 0; border-bottom: 1px solid var(--ix-rule); }
 .ix-kinds > li > span { min-width: 0; overflow-wrap: break-word; }
