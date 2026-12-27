@@ -86,7 +86,7 @@ class JourneyDesk
         $out = [];
 
         foreach ($this->setup->levels($team) as $n => $level) {
-            $out[$n] = ['level' => $level, 'items' => $this->setup->templates($n)
+            $out[$n] = ['level' => $level, 'items' => $this->setup->templates($team, $n)
                 ->reject(fn (ProcessTemplate $t) => $reader !== null && ($p = $processes->get($t->id)) !== null && ! $this->departments->seesAll($reader, $p->setRelation('team', $team)))->values()
                 ->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)))];
         }
@@ -135,7 +135,7 @@ class JourneyDesk
 
     /**
      * Of these templates, the ones with nothing yet: no process of the company's own, no answer that it is in place or not for them, and not
-     * a level the company does not see. The order is kept.
+     * a level the company does not see or a process for another kind of business. The order is kept.
      *
      * @param  Collection<int, ProcessTemplate>  $templates
      * @return Collection<int, ProcessTemplate>
@@ -146,7 +146,7 @@ class JourneyDesk
         $answers = $this->setup->answers($team);
         $levels = $this->setup->levels($team);
 
-        return $templates->filter(fn (ProcessTemplate $t): bool => ($t->journey_level === null || isset($levels[$t->journey_level]))
+        return $this->setup->suited($team, $templates)->filter(fn (ProcessTemplate $t): bool => ($t->journey_level === null || isset($levels[$t->journey_level]))
             && $this->item($t, $answers->get($t->id), $processes->get($t->id))['state'] === 'todo')->values();
     }
 
