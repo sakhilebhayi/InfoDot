@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ProcessTemplate;
 use App\Models\Team;
+use App\Services\Skills\SkillFinder;
 use App\Support\Processes\IndustryLibrary;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Contracts\View\View;
@@ -17,7 +18,7 @@ use Illuminate\Http\Request;
  */
 class ProcessLibraryController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(SkillFinder $skills): View
     {
         $templates = ProcessTemplate::published()->orderBy('title')->get(['slug', 'title', 'function', 'maturity', 'stage']);
 
@@ -37,6 +38,7 @@ class ProcessLibraryController extends Controller
             'stages' => $stages,
             'collections' => IndustryLibrary::group($byIndustry),
             'total' => $templates->count(),
+            'bySkill' => $byIndustry->isNotEmpty() && $skills->open()->isNotEmpty(),
             'team' => $this->team(),
         ]);
     }

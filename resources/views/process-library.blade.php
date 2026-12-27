@@ -4,7 +4,7 @@
         <span class="pg-plate" data-pg-plate>Process templates</span>
         <h1 class="ix-h1 pg-title" data-pg-in>Business process templates</h1>
         @if ($total > 0)
-            <p class="ix-lede" data-pg-in>{{ $total }} ready-made processes, grouped by where your business is. Adopt one and it becomes your own process, with clear steps and someone responsible for each.@if ($collections->has('trade')) Do you have a trade or a technical skill? <a href="#trade">Go to trades and technical services</a>.@endif @if ($collections->has('creative')) Building a business in film, music, events, design or games? <a href="#creative">Go to the creative industries</a>.@endif</p>
+            <p class="ix-lede" data-pg-in>{{ $total }} ready-made processes, grouped by where your business is. Adopt one and it becomes your own process, with clear steps and someone responsible for each.@if ($collections->has('trade')) Do you have a trade or a technical skill? <a href="#trade">Go to trades and technical services</a>.@endif @if ($collections->has('creative')) Building a business in film, music, events, design or games? <a href="#creative">Go to the creative industries</a>.@endif @if ($bySkill) Know how to do something, but not which business it could be? <a href="{{ route('skills') }}">Start from your skill</a>.@endif</p>
         @else
             <p class="ix-lede" data-pg-in>Ready-made processes, grouped by where your business is. The first ones are being checked before they are published.</p>
         @endif

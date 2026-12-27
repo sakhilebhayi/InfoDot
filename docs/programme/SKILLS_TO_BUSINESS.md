@@ -21,7 +21,8 @@ All of it belongs to the official InfoDot account.
   the leadership department and running to operations (`IndustryLibrary::departmentOf()`).
 - Registering, tax, hiring, stock, complaints and similar work stay in the general processes. The trades link to them.
 - The five levels in a guide are reached by readiness, such as "every job has a signed quote". No turnover figure decides a level. Steps carry the usual Essential, Structured and Advanced marks.
-- `SkillCatalogue::find()` turns "I know how to install CCTV cameras" into a business. No page uses it yet.
+- `SkillCatalogue::find()` turns "I know how to install CCTV cameras" into a business, and `/skills` ("What do you know how to do?") is the page that uses it. A business appears there only once
+  its starting process is published and its guide is public (`SkillFinder`). Creative businesses are found by the title of their process and the tags of their guide.
 
 ## Rules for writing
 
@@ -43,6 +44,8 @@ Status on 26 December 2026. Nothing here is published. Templates load into the r
 | Furniture and making | Furniture making | 2, of 10 steps each | 4 | Written, fact-checked |
 
 ## Before publishing
+
+Every reader also reads that trade's entry in `database/skills/catalogue.php`: the skills page shows its registration notice, the work it lists and the problems.
 
 | Business | Who should read it | What |
 |---|---|---|
