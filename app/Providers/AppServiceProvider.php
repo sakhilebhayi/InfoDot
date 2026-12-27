@@ -13,6 +13,7 @@ use App\Events\Knowledge\LibraryEntryWithdrawn;
 use App\Events\Knowledge\QuestionSubmitted;
 use App\Events\Knowledge\SolutionUnverified;
 use App\Events\Knowledge\SolutionVerified;
+use App\Http\Controllers\HomepageEventController;
 use App\Listeners\ForwardKnowledgeEventToMemory;
 use App\Listeners\ForwardKnowledgeEventToPoints;
 use App\Listeners\RecordAuthEvents;
@@ -53,6 +54,7 @@ use App\Services\Sso\PlatformContext;
 use App\Services\Web\SafeFetcher;
 use App\Support\CanonicalUrl;
 use App\Support\EssentialCron;
+use App\Support\HomepageVersions;
 use App\Support\Input;
 use App\Support\LazyLoadLog;
 use App\Support\PlatformSecret;
@@ -265,6 +267,10 @@ class AppServiceProvider extends ServiceProvider
             try {
                 DB::table('user_login_days')->insertOrIgnore(['user_id' => $e->user->getAuthIdentifier(), 'day' => now()->toDateString()]);
                 app(OnboardingEvents::class)->record($e->user, 'login_completed');
+                // Sign-up has already taken this value, so the sign-in that follows a new account is not counted as one.
+                if (($seen = HomepageVersions::takeSeen()) !== null) {
+                    HomepageEventController::signedIn($seen);
+                }
             } catch (\Throwable $x) {
                 report($x);
             }

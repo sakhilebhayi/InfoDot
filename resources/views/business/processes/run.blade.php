@@ -26,6 +26,10 @@
 
     @include('business.processes._flash')
 
+    @if ($next !== null)
+        @include('business.processes._next', ['next' => $next])
+    @endif
+
     <ol class="ix-legs ix-proclegs ix-runlegs">
         @foreach ($run->steps as $step)
             @php

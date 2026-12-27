@@ -13,6 +13,19 @@
         </div>
     </div>
 
+    {{-- Navigation N3: what the library already answers about the step comes before asking anyone. --}}
+    @if ($stuckWritten->isNotEmpty())
+        <section class="ix-vgap ix-u-mb-24" aria-labelledby="written-h">
+            <h2 class="ix-procsec" id="written-h">Already answered</h2>
+            <p class="ix-hint">Written answers that may help with this step. If they do not, ask below.</p>
+            <ul class="ix-proctpl__sources">
+                @foreach ($stuckWritten as $answered)
+                    <li><a href="{{ route('questions.view', ['qid' => $answered->id]) }}">{{ $answered->question }}</a></li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
     <div class="ix-ask-grid">
     <form class="ix-form" x-data="{ q: @js($draftQuestion) }" method="POST" action="{{ route('questions.add') }}" @keydown.enter="if ($event.target.tagName !== 'TEXTAREA') $event.preventDefault()">
         @csrf

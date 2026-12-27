@@ -14,6 +14,7 @@
 .ix-proctpl__card:hover .ix-proctpl__name { color: var(--ix-signal-text); }
 .ix-proctpl__sum { color: var(--ix-text-2); line-height: 1.5; overflow-wrap: break-word; }
 .ix-proctpl__sources { display: grid; gap: 6px; max-width: 76ch; margin: 0; padding-left: 1.2em; overflow-wrap: anywhere; }
+.ix-proctpl__sources a { text-decoration: underline; text-underline-offset: 2px; }
 .ix-procdecide { display: grid; gap: 20px; max-width: 880px; padding-top: 16px; border-top: 1px solid var(--ix-rule); }
 @media (prefers-reduced-motion: reduce) {
     .ix-proctpl__name { transition: none; }

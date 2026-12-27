@@ -458,6 +458,10 @@ jobs:
           $PHP artisan view:cache
           $PHP artisan event:cache
 
+          # The record of links between questions, guides and processes follows the library's files (navigation N2). A failure
+          # leaves the previous record in place: pages then miss new links, which is no reason to keep the site down.
+          $PHP artisan knowledge:links || echo "::warning::knowledge:links failed; the previous record of links stays in use."
+
           # ---- owner-only secrets and live state (2026-11-26)
           # The docroot .htaccess refuses these paths, but on two releases that day the web server answered 200 for
           # /main/.env, artisan and the composer files for a few seconds right after the release, and those requests never

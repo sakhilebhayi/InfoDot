@@ -13,6 +13,7 @@ use App\Services\Knowledge\MentionService;
 use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
 use App\Support\Input;
+use App\Support\Knowledge\LinkedContent;
 use App\Support\KnowledgePreview;
 use App\Support\Related;
 use Illuminate\Http\Request;
@@ -66,6 +67,7 @@ class QuestionsController extends Controller
         return view('questions.seek', [
             'stuckStep' => $step,
             'stuckDraft' => $step ? app(StuckQuestions::class)->draft($step) : null,
+            'stuckWritten' => $step ? app(StuckQuestions::class)->written($step) : collect(),
             'industry' => Industry::for(auth()->user()->currentTeam),
             'topicChoices' => $choices,
             'preselectedTopic' => $preselected?->id,
@@ -85,11 +87,15 @@ class QuestionsController extends Controller
         // Not found, not forbidden: do not reveal that another company's question exists.
         abort_if($question === null, 404);
 
+        $linked = app(LinkedContent::class)->question($question);
+
         return view('questions.view', [
             'question' => $question,
+            'linked' => $linked,
             // Phase C4: the process step it was asked from, shown only to people in that step's company.
             'fromStep' => app(StuckQuestions::class)->step($question->process_run_step_id, $reader),
-            'related' => Related::questions($question),
+            // The questions the library names; word matching only when it names none (a question a person asked).
+            'related' => $linked['questions']->isNotEmpty() ? $linked['questions'] : Related::questions($question),
             // Only a moderator who may correct this one is given the list to pick from.
             'topicChoices' => $topics->canCorrect($question, $reader) ? $topics->choicesFor($question) : null,
         ]);

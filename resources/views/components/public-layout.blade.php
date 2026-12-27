@@ -36,7 +36,7 @@
     @livewireStyles
 </head>
 {{-- The shell for pages a visitor who is not signed in may open: the same top bar, band and footer as the app, without the company and the app tabs. --}}
-<body class="ix" data-area="{{ $landing ? 'home' : ($motion ? 'platforms' : 'knowledge') }}">
+<body class="ix" data-area="{{ $landing ? 'home' : ($motion ? 'platforms' : 'knowledge') }}" @if ($homeSeen = request()->attributes->get(\App\Support\HomepageVersions::SEEN)) data-home-shown="{{ $homeSeen }}" data-home-track="{{ url('/home/track') }}" @endif>
     <a href="#main" class="ix-skip">Skip to content</a>
 
     <div class="ix-shell">
