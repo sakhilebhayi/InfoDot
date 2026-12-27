@@ -122,3 +122,5 @@
 .ix-kinds--all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 40px; }
 .ix-kinds__q { width: min(100%, 360px); }
 .ix-gnote { max-width: 72ch; }
+.ix-jdesk__name, .ix-jset__name { display: inline-block; min-height: 24px; }
+.ix-jdesk__aside summary, .ix-jdesk__more > summary { padding: 8px 0; }

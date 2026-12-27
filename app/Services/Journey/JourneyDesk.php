@@ -185,6 +185,17 @@ class JourneyDesk
     }
 
     /**
+     * The next process to start: the first one still to do that is not merely on offer.
+     *
+     * @param  Collection<int, array<string, mixed>>  $items
+     * @return array<string, mixed>|null
+     */
+    public static function nextToStart(Collection $items): ?array
+    {
+        return $items->first(fn (array $item): bool => $item['state'] === 'todo' && ! self::isOffer($item));
+    }
+
+    /**
      * @param  array{label: string, reason: string, source: ?string, before: ?string}|null  $fit
      * @return array<string, mixed>
      */

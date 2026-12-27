@@ -117,7 +117,7 @@ class NextSteps
             return ['kind' => 'journey', 'title' => $next->title, 'why' => 'Next in your business journey: '.$next->run->process->name, 'url' => route('business.processes.run', [$team, $next->run]).'#step-'.$next->position];
         }
 
-        $todo = collect($desk['items'])->firstWhere('state', 'todo');
+        $todo = JourneyDesk::nextToStart(collect($desk['items']));
         if ($todo !== null) {
             return ['kind' => 'journey', 'title' => 'Start '.$todo['template']->title, 'why' => 'Next in your business journey, level '.$desk['current'], 'url' => route('business.processes.template', [$team, $todo['template']])];
         }

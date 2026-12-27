@@ -252,6 +252,24 @@ class JourneyFitTest extends TestCase
         $this->assertStringNotContainsString('responding-to-a-data-breach', (string) json_encode(collect($this->progress()['levels'])->pluck('outstanding')->flatten(1)));
     }
 
+    public function test_the_next_step_and_the_weekly_email_never_name_something_optional_or_left_out(): void
+    {
+        $this->is('consulting', ['stage' => 'running', 'business_type' => 'company'], JourneySetting::NONE);
+        $next = JourneyDesk::nextToStart(collect(app(JourneyDesk::class)->for($this->team, $this->owner)['items']));
+        $this->assertSame(JourneyFit::MUST, $next['fit']['label'] ?? null);
+
+        // A chosen level with nothing left but offers has no next process, rather than an optional one.
+        app(JourneySetup::class)->chooseLevel($this->team, $this->owner, 6);
+        foreach (app(JourneySetup::class)->templates($this->team, 6) as $template) {
+            if ($this->label($template->slug) !== JourneyFit::OPTIONAL) {
+                $this->answer($template->slug, JourneyAnswer::IN_PLACE);
+            }
+        }
+        $items = collect(app(JourneyDesk::class)->for($this->team->refresh(), $this->owner)['items']);
+        $this->assertNotEmpty($items->filter(JourneyDesk::isOffer(...)));
+        $this->assertNull(JourneyDesk::nextToStart($items));
+    }
+
     /** @return array<string, mixed> */
     private function progress(): array
     {
