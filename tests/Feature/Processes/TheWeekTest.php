@@ -261,6 +261,9 @@ class TheWeekTest extends TestCase
         $this->home($this->owner)->assertDontSee('data-week-review', false);
         $this->home($this->manager)->assertSee('data-week-review', false);
 
+        // What the review suggests is named as the process is.
+        $this->home($this->manager)->assertDontSee('Start Setting');
+
         // A month away is one review, and closing it keeps one row.
         $this->on('2027-02-16 09:00');
         $this->home($this->owner)->assertSee('Last week, 8 to 14 February')->assertSee('late');

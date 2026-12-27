@@ -24,8 +24,8 @@ use Illuminate\Support\Str;
  * that comes round again; what follows what they just finished; then the next processes of the journey, the musts first. Every line says why it is here and nothing is made
  * up to fill it. A line can be moved to a date, put first or set aside, and returns only when a fact behind it changes, saying which.
  *
- * @phpstan-type Found array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess}
- * @phpstan-type Line array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, step: ProcessRunStep|null, back?: string, pinned?: bool, choice?: WorkChoice}
+ * @phpstan-type Found array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string}
+ * @phpstan-type Line array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string, step: ProcessRunStep|null, back?: string, pinned?: bool, choice?: WorkChoice}
  */
 class WorkList
 {
@@ -138,16 +138,20 @@ class WorkList
     {
         $given = $this->steps->given($team, $user, self::LIMIT)->map(fn (array $l) => [...$l, 'group' => $l['facts']['late'] ? 1 : 2]);
 
+        $stopped = $this->stoppedAt($team, $user);
+
         return $this->steps->waiting($team, $user, self::LIMIT)->map(fn (array $l) => [...$l, 'group' => 1])
             ->concat($given->where('group', 1))
-            ->concat($this->stoppedAt($team, $user))
+            ->concat($stopped)
             ->concat($given->where('group', 2))
             ->concat($this->journeyStep($team, $user, $desk))
             ->concat(app(WeekFeature::class)->available() ? app(Repeats::class)->lines($team, $user) : [])
             ->concat($this->follows($team, $user))
             ->concat($this->processes($team, $user, $desk))
             ->concat($this->profile($team, $user))
-            ->unique('key')->values();
+            ->unique('key')
+            // A step that is late or given to them can also be the one they stopped at: it keeps its own reason, and this one beside it.
+            ->map(fn (array $l): array => $l['kind'] !== 'stopped' && $l['key'] === ($stopped->first()['key'] ?? null) ? [...$l, 'stopped' => $stopped->first()['why']] : $l)->values();
     }
 
     /**

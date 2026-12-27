@@ -123,7 +123,9 @@ class HomeController extends Controller
         $shown = $work === null ? array_column($nextSteps, 'url') : $work['lines']->concat($work['aside'])->pluck('url')->all();
 
         // Guided onboarding G3: where the person stopped is the first thing on the page, and then not a second time in the list.
-        $continue = $work === null || ! app(ContinueFeature::class)->available() ? null : $work['lines']->firstWhere('kind', 'stopped');
+        $continues = $work !== null && app(ContinueFeature::class)->available();
+        $continue = $continues ? $work['lines']->first(fn (array $line): bool => $line['kind'] === 'stopped' || isset($line['stopped'])) : null;
+        $pressing = $continues ? $work['lines']->where('group', 1)->count() : 0;
         if ($work !== null && $continue !== null) {
             $work['lines'] = $work['lines']->reject(fn (array $line): bool => $line['key'] === $continue['key'])->values();
         }
@@ -142,6 +144,8 @@ class HomeController extends Controller
             'nextSteps' => $nextSteps,
             'work' => $work,
             'continue' => $continue,
+            // What is late or waits for the person on their own list, for the greeting.
+            'pressing' => $pressing,
             'review' => $week && $work !== null ? app(WeeklyReview::class)->for($team, $user, $work['lines']) : null,
             'company' => $company,
             'today' => $today,

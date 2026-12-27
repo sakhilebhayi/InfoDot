@@ -354,6 +354,11 @@ class WorkListTest extends TestCase
         $page = $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertSee('Continue where you stopped')->assertSee('you finished “'.$step->title.'”');
         $this->assertSame(1, substr_count((string) $page->getContent(), 'data-work-line="step:'.$next->id.'"'));
 
+        // Late, it is still where they stopped, and the greeting no longer says that nothing needs them.
+        $next->update(['due_on' => today()->subDays(2)]);
+        $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertSee('Continue where you stopped')->assertSee('Overdue since')
+            ->assertSee('you finished “'.$step->title.'”')->assertSee('late or waiting for you')->assertDontSee('Nothing needs you right now.');
+
         // Moved to a later date, it is not put in front of the person any more.
         $this->choose($this->owner, 'step:'.$next->id, 'later', ['until' => today()->addWeek()->toDateString()])->assertRedirect();
         $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertDontSee('data-work-line="step:'.$next->id.'"', false);

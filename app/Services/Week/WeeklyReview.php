@@ -61,7 +61,7 @@ class WeeklyReview
             'open' => $open->take(self::LIMIT)->values()->all(),
             'open_total' => $open->count(),
             'coming' => $coming->take(self::LIMIT)->values()->all(),
-            'suggested' => $lines->skip(WorkList::SHOWN)->whereIn('kind', ['follows', 'journey'])->take(self::SUGGESTIONS)->map(fn (array $l): array => ['title' => $l['title'], 'url' => $l['url']])->values()->all(),
+            'suggested' => $lines->skip(WorkList::SHOWN)->whereIn('kind', ['follows', 'journey'])->take(self::SUGGESTIONS)->map(fn (array $l): array => ['title' => $l['template']->title, 'url' => $l['url']])->values()->all(),
         ];
     }
 

@@ -12,7 +12,7 @@
     @else
         <p class="ix-hint">Leave this as it is for work that starts when something happens.</p>
     @endif
-    <form method="POST" action="{{ route('business.processes.repeat', [$team, $process]) }}" class="ix-form ix-procside__form">
+    <form method="POST" action="{{ route('business.processes.repeat', [$team, $process]) }}" class="ix-form ix-procside__form ix-u-mt-12">
         @csrf
         <div class="ix-field">
             <label class="ix-label" for="r-often">How often</label>
