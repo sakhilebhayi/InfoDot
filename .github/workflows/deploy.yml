@@ -160,6 +160,10 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
           test -s public/build/manifest.json
+          # Browsers may keep these files: every name carries a fingerprint. A name without one stops the release.
+          PLAIN="$(find public/build/assets -type f | grep -vE -- '-[A-Za-z0-9_-]{8}\.[A-Za-z0-9]+$' || true)"
+          [ -z "$PLAIN" ] || { echo "::error::built files without a fingerprint in the name: $PLAIN"; exit 1; }
+          cp tools/web/build-assets.htaccess public/build/assets/.htaccess
 
       - name: Set up SSH
         run: |
@@ -412,6 +416,8 @@ jobs:
             ln -s "$APPDIR/public/dot-ui" "$DOTUI"
             echo "== docroot dot-ui/ did not exist; linked to $APPDIR/public/dot-ui"
           fi
+          # How long a browser keeps these files. After the mirror, because its --delete removes anything the package did not ship.
+          if [ -n "${DOCROOT:-}" ] && [ -f "$DOTUI/css/dot-ui.min.css" ]; then cp -f tools/web/dot-ui.htaccess "$DOTUI/.htaccess"; fi
 
           # ---- static files the docroot serves as its own physical copies (not through PHP):
           # refresh the repo-owned ones, or edits to them never reach the browser (robots.txt
