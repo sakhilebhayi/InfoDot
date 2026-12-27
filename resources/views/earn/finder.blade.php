@@ -15,6 +15,7 @@
             <p class="ix-yard__back"><a href="{{ route('earn') }}"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>All the ways to earn</a></p>
             <h1 class="ix-yard__h">{{ count($questions) }} questions, then the businesses that fit you</h1>
             <p class="ix-lede">About two minutes. You do not need an account. We keep nothing unless you sign in and save your ideas.</p>
+            @if ($bySkill)<p class="ix-yard__other">Already have a trade or a skill? <a href="{{ route('skills') }}">Start from what you know how to do</a>.</p>@endif
         </div>
     </header>
     @if ($errors->any())<p class="ix-error" role="alert">{{ $errors->first() }}</p>@endif

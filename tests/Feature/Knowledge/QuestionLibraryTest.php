@@ -156,6 +156,14 @@ class QuestionLibraryTest extends TestCase
         $this->assertSame([], $errors);
     }
 
+    public function test_the_free_state_is_a_place_and_not_a_price(): void
+    {
+        $this->write([], str_replace('Talk to ten', 'In the Free State, talk to ten', self::BODY));
+        [, $errors] = $this->parse();
+
+        $this->assertSame([], $errors);
+    }
+
     public function test_the_word_team_in_the_question_itself_is_refused(): void
     {
         $this->write(['question' => 'How do I build a team for my business idea?']);

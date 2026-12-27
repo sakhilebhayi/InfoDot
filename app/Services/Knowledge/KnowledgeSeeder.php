@@ -143,7 +143,7 @@ class KnowledgeSeeder
         if (preg_match('/\S - \S/', $prose)) {
             $errors[] = $name.': has a hyphen used as a dash (use a comma, a colon or a full stop).';
         }
-        if (preg_match('/\bfree\b/i', $prose)) {
+        if (preg_match('/\bfree\b(?! State\b)/i', $prose)) {
             $errors[] = $name.': uses the word "free" (owner rule: no price talk).';
         }
     }

@@ -15,6 +15,7 @@ use App\Models\StarterKit;
 use App\Models\User;
 use App\Services\Earn\EarnFeatures;
 use App\Services\Earn\IdeaFinder;
+use App\Services\Skills\SkillFinder;
 use App\Support\Input;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -64,11 +65,11 @@ class EarnController extends Controller
 
     // ---------------------------------------------------------------------------------------------------------------------------- idea finder
 
-    public function finder(): View
+    public function finder(SkillFinder $skills): View
     {
         $this->features->abortUnless(EarnFeatures::IDEA_FINDER);
 
-        return view('earn.finder', ['answers' => session('idea_finder.answers', []), 'fits' => $this->finder->facts()]);
+        return view('earn.finder', ['answers' => session('idea_finder.answers', []), 'fits' => $this->finder->facts(), 'bySkill' => $skills->open()->isNotEmpty()]);
     }
 
     public function find(Request $request): View

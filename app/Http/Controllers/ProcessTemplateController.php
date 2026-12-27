@@ -6,7 +6,7 @@ use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
-use App\Support\Processes\CreativeIndustries;
+use App\Support\Processes\IndustryLibrary;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,8 +50,8 @@ class ProcessTemplateController extends Controller
             // Only the areas that have something in them are offered, so a filter never leads to an empty page.
             'areas' => collect(ProcessTemplate::FUNCTIONS)->only($published->pluck('function')->unique()->all()),
             'stages' => collect(ProcessShape::STAGES)->map(fn (array $s) => $s['name'])->only($published->pluck('stage')->unique()->all()),
-            // How to build one kind of creative business is not where most businesses start, so those are left to the area filter.
-            'startHere' => $published->where('stage', 'start')->where('function', '!=', CreativeIndustries::AREA)->take(6)->values(),
+            // How to build one kind of business is not where most businesses start, so those are left to the area filter.
+            'startHere' => $published->where('stage', 'start')->whereNotIn('function', IndustryLibrary::areas())->take(6)->values(),
             'total' => $published->count(),
             'canUse' => $this->access->drafts($request->user(), $team),
         ]);

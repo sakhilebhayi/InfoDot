@@ -1,5 +1,5 @@
 @php($processes = max(112, \App\Models\ProcessTemplate::published()->count()))
-@php($creative = \App\Models\ProcessTemplate::published()->where('function', \App\Support\Processes\CreativeIndustries::AREA)->exists())
+@php($creative = \App\Models\ProcessTemplate::published()->where('function', \App\Support\Processes\IndustryLibrary::CREATIVE)->exists())
 <x-public-layout title="About" reveal band="ABOUT" crumb="About" description="InfoDot helps business owners start, run and grow their businesses: answers from other owners, {{ $processes }} ready-to-use business processes, and the Dot platforms to do the work.">
     <article class="ix-prose ix-prose--ledger pg-prose">
         <span class="pg-plate" data-pg-plate>Who we are</span>
