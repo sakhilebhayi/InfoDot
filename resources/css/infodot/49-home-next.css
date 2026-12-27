@@ -7,14 +7,14 @@
 .nx__in { width: 100%; max-width: 1232px; margin-inline: auto; padding: clamp(36px, 4.4vw, 64px) 24px clamp(40px, 5vw, 72px); box-sizing: border-box; }
 
 .nx__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end; }
-.nx__title { margin: 0; color: var(--nx-ink); font-weight: 800; font-size: clamp(2.6rem, 4.9vw, 4.375rem); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: break-word; }
-/* The six titles share one cell, as the sheets do, so the heading keeps the height of the longest and nothing under it moves. */
-.nx__title:has(span), .nx__answer { display: grid; align-items: end; }
-.nx__title span, .nx__answer span { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
-.nx__answer { margin: 0 0 10px; max-width: 46ch; font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1.3; text-wrap: balance; }
+.nx__title { margin: 0; color: var(--nx-ink); font-weight: 800; font-size: clamp(2.25rem, 4.1vw, 3.625rem); line-height: 1.03; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; }
+/* The six titles share one cell, as the descriptions and the sheets do, so each keeps the height of the longest and nothing under it moves. */
+.nx__title, .nx__lead { display: grid; align-items: end; }
+.nx__title span, .nx__lead span { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
 .nx__lead { margin: 0; max-width: 50ch; font-size: var(--dot-text-body-lg-size); line-height: 1.5; text-wrap: pretty; }
 .nx__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.nx__calm { margin: 12px 0 0; font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+.nx--one .nx__title span, .nx--one .nx__lead span { visibility: visible; opacity: 1; }
+.nx__calm { max-width: 60ch; text-wrap: pretty; margin: 12px 0 0; font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
 
 .ix-btn.nx-btn { min-height: 52px; padding: 0 24px; border-color: var(--nx-ink); font-size: var(--dot-text-body-size); }
 .ix-btn.nx-btn--ink { background: var(--nx-ink); color: #fff; }
@@ -39,12 +39,12 @@
 /* Every sheet sits in one cell, so the board keeps the height of the longest and nothing below it moves. */
 .nx-sheets { display: grid; min-width: 0; border-radius: var(--ix-radius); background: var(--ix-panel); color: var(--ix-text); }
 .nx-sheet { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 66fr) minmax(0, 34fr); min-width: 0; visibility: hidden; opacity: 0; }
-.nx:has([value='begin']:checked) [data-nx-for='begin'],
-.nx:has([value='systems']:checked) [data-nx-for='systems'],
-.nx:has([value='next']:checked) [data-nx-for='next'],
-.nx:has([value='guidance']:checked) [data-nx-for='guidance'],
-.nx:has([value='alone']:checked) [data-nx-for='alone'],
-.nx:has([value='ambition']:checked) [data-nx-for='ambition'] { visibility: visible; opacity: 1; transition: opacity var(--ix-dur-base) var(--ix-ease-out); }
+.nx:has([value='starting']:checked) [data-nx-for='starting'],
+.nx:has([value='operations']:checked) [data-nx-for='operations'],
+.nx:has([value='growth']:checked) [data-nx-for='growth'],
+.nx:has([value='knowledge']:checked) [data-nx-for='knowledge'],
+.nx:has([value='team']:checked) [data-nx-for='team'],
+.nx:has([value='funding']:checked) [data-nx-for='funding'] { visibility: visible; opacity: 1; transition: opacity var(--ix-dur-base) var(--ix-ease-out); }
 
 .nx-sheet__plan { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2vw, 28px) clamp(18px, 2.2vw, 32px); }
 .nx-sheet__title { margin: 0 0 14px; font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1.2; letter-spacing: -0.015em; }
@@ -94,7 +94,7 @@
 }
 @media (max-width: 900px) {
     .nx__head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; }
-    .nx__title:has(span), .nx__answer { align-items: start; }
+    .nx__title, .nx__lead { align-items: start; }
     .nx-board { grid-template-columns: minmax(0, 1fr); }
     /* Six lines become two columns of three, so the sheet starts within reach of a thumb. */
     .nx-where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 12px; }
@@ -108,7 +108,7 @@
 }
 @media (max-width: 560px) {
     .nx__in { padding: 28px 16px 36px; }
-    .nx__title { font-size: clamp(2.35rem, 11.4vw, 3rem); }
+    .nx__title { font-size: clamp(1.9rem, 8.8vw, 2.4rem); }
     .nx__lead { font-size: var(--dot-text-body-size); }
     .nx__actions { flex-wrap: nowrap; margin-top: 18px; }
     .ix-btn.nx-btn { flex: 0 1 auto; padding: 0 18px; }

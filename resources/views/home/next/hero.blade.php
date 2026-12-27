@@ -6,28 +6,25 @@
 @else
     @php
         $situations = \App\Support\NextSteps::get();
+        // Without a published library there is nothing to choose, so the first title stands alone.
+        $titles = $situations !== [] ? collect($situations)->keyBy('key')->all() : array_slice((array) config('homepage.next_steps'), 0, 1);
         $name = fn (string $key): string => (string) config('ecosystem.platforms.'.$key.'.name', $key);
     @endphp
-    <section class="nx" id="next" data-hq data-nx data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
+    <section @class(['nx', 'nx--one' => $situations === []]) id="next" data-hq data-nx data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
         <div class="nx__in">
             <div class="nx__head">
                 {{-- One heading: each situation has its own title in the same place, and only the chosen one is shown or read out. --}}
                 <h1 id="hero-title" class="nx__title">
-                    @forelse ($situations as $s)
-                        <span data-nx-for="{{ $s['key'] }}">{{ $s['headline'] }}</span>
-                    @empty
-                        Every business has a next step. Find yours.
-                    @endforelse
+                    @foreach ($titles as $key => $title)
+                        <span data-nx-for="{{ $key }}">{{ $title['headline'] }}</span>
+                    @endforeach
                 </h1>
                 <div class="nx__pitch">
-                    @if ($situations !== [])
-                        <p class="nx__answer">
-                            @foreach ($situations as $s)
-                                <span data-nx-for="{{ $s['key'] }}">{{ $s['answer'] }}</span>
-                            @endforeach
-                        </p>
-                    @endif
-                    <p class="nx__lead">InfoDot gives you step-by-step business processes, researched answers and connected tools, so you can start, run and grow without working it all out alone.</p>
+                    <p class="nx__lead">
+                        @foreach ($titles as $key => $title)
+                            <span data-nx-for="{{ $key }}">{{ $title['description'] }}</span>
+                        @endforeach
+                    </p>
                     <div class="nx__actions">
                         @auth
                             <a href="{{ route('dashboard') }}" class="ix-btn nx-btn nx-btn--ink">Go to your Home</a>
@@ -38,7 +35,7 @@
                         @endauth
                     </div>
                     @guest
-                        <p class="nx__calm">It can be just you, and your business doesn't need to be registered.</p>
+                        <p class="nx__calm">InfoDot gives you step-by-step business processes, researched answers and connected tools. It can be just you, and your business doesn't need to be registered.</p>
                     @endguest
                 </div>
             </div>
@@ -46,7 +43,7 @@
             @if ($situations !== [])
                 <div class="nx-board">
                     <fieldset class="nx-where">
-                        <legend>Which one sounds like you?</legend>
+                        <legend>What are you working on?</legend>
                         @foreach ($situations as $s)
                             <label class="nx-where__one">
                                 <input type="radio" name="nx-where" value="{{ $s['key'] }}" data-stage="{{ $s['stage'] }}" aria-controls="nx-{{ $s['key'] }}" @checked($loop->first)>
