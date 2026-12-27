@@ -74,7 +74,7 @@ class HomepageNextStepTest extends TestCase
         $this->assertStringNotContainsString('ho-chain', $html, 'one row of six is enough');
         $this->assertSame(1, substr_count($hero, 'fetchpriority="high"'), 'only the first photograph is fetched with the page');
         $this->assertSame(5, substr_count($hero, 'loading="lazy"'));
-        $this->assertStringContainsString('aria-label="Stop the photograph moving"', $hero, 'a picture that keeps moving can be stopped');
+        $this->assertStringContainsString('aria-label="Pause the slides"', $hero, 'slides that change by themselves can be stopped');
     }
 
     public function test_every_situation_opens_a_published_process_with_its_real_first_step(): void
@@ -101,6 +101,7 @@ class HomepageNextStepTest extends TestCase
         foreach ((array) config('homepage.next_steps') as $key => $situation) {
             $this->assertStringContainsString(".nx:has([value='$key']:checked) [data-nx-for='$key']", $css);
             $this->assertStringContainsString("[value='$key']:checked) [data-nx-photo='$key']", $css);
+            $this->assertStringContainsString("is-ready:has([value='$key']:checked) .nx__media [data-nx-photo='$key']", $css);
             $this->assertFileExists(resource_path("img/pages/next-$key-800.jpg"));
         }
     }

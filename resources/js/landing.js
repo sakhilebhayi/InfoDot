@@ -233,11 +233,35 @@ if (nx) {
     };
     nx.addEventListener('change', (e) => {
         if (e.target.name !== 'nx-where') return;
-        nx.classList.add('is-moved');
+        nx.classList.remove('is-playing'); // the visitor has chosen, so the slides wait
         carry(e.target.dataset.stage);
     });
     // The other photographs are fetched once the page has loaded, so a choice shows its picture at once.
-    window.addEventListener('load', () => nx.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }));
+    // Then the slides start changing by themselves. A slide the visitor did not choose is not counted as a choice and is not carried to sign-up.
+    const slides = [...nx.querySelectorAll('input[name="nx-where"]')];
+    const still = nx.querySelector('.nx-still input');
+    const begin = () => {
+        nx.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+        nx.classList.add('is-ready');
+        if (slides.length > 1 && (slides[0].checked || !slides.some((s) => s.checked))) nx.classList.add('is-playing');
+    };
+    if (document.readyState === 'complete') begin();
+    else window.addEventListener('load', begin);
+    nx.addEventListener('animationend', (e) => {
+        if (e.animationName !== 'nx-fill') return;
+        slides[(slides.findIndex((s) => s.checked) + 1) % slides.length].checked = true;
+    });
+    // Nobody loses what they are reading or about to press: the slides wait while the pointer or the keyboard is on the words.
+    const waits = { pointer: false, keyboard: false };
+    const wait = (why, on) => { waits[why] = on; nx.classList.toggle('is-held', waits.pointer || waits.keyboard); };
+    nx.querySelectorAll('.nx__text, .nx-next').forEach((part) => {
+        part.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wait('pointer', true); });
+        part.addEventListener('pointerleave', () => wait('pointer', false));
+    });
+    nx.addEventListener('focusin', (e) => wait('keyboard', e.target !== still && e.target.matches(':focus-visible')));
+    nx.addEventListener('focusout', () => wait('keyboard', false));
+    // Pressing play again also restarts slides that stopped because the visitor chose one.
+    still?.addEventListener('change', () => { if (!still.checked) nx.classList.add('is-playing'); });
     // A browser that restores the page may restore another choice than the first.
     const chosen = nx.querySelector('input[type="radio"]:checked');
     if (chosen && !chosen.defaultChecked) carry(chosen.dataset.stage);

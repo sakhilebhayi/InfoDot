@@ -1,5 +1,5 @@
 {{-- One title, one description, the two ways in, one photograph and one real next step (owner, 2026-12-27: add imagery, declutter). The visitor
-     picks a theme and all of them change together. The choice is a set of radio buttons, so it works without a script; titles, descriptions
+     sees six slides that change by themselves, or picks a theme and stays on it. The choice is a set of radio buttons, so it works without a script; titles, descriptions
      and steps each share one cell, so nothing moves when it changes. A signed-in person gets the same greeting as on the office page. --}}
 @if ($first)
     @include('partials.home-hero')
@@ -47,9 +47,9 @@
             @endforeach
         </div>
 
-        {{-- The photographs never stop drifting by themselves, so they can be stopped (WCAG 2.2.2). A checkbox, so it works without a script. --}}
+        {{-- The slides change and the photographs drift by themselves, so both can be stopped (WCAG 2.2.2). A checkbox, so it works without a script. --}}
         <label class="nx-still">
-            <input type="checkbox" name="nx-still" autocomplete="off" aria-label="Stop the photograph moving">
+            <input type="checkbox" name="nx-still" autocomplete="off" aria-label="Pause the slides">
             <svg class="nx-still__stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>
             <svg class="nx-still__play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
         </label>
