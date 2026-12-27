@@ -44,6 +44,10 @@
             <li><a href="https://unsplash.com/photos/y0njljTYxHA" rel="noopener">Market stall, Cape Town</a> by FitNish Media (home page)</li>
             <li><a href="https://unsplash.com/photos/ime_dBOnmwY" rel="noopener">Fishing boats at Kalk Bay</a> by M Lagan (home page)</li>
             <li><a href="https://unsplash.com/photos/mQ2mZMcI1dc" rel="noopener">Produce stall, Cape Town market</a> by FitNish Media (home page)</li>
+            <li><a href="https://unsplash.com/photos/TJTw4djEhGg" rel="noopener">Writing notes at a desk, Johannesburg</a> by Sweet Life (home page)</li>
+            <li><a href="https://unsplash.com/photos/fO7HyMzfe14" rel="noopener">People working around a table, Johannesburg</a> by Sweet Life (home page)</li>
+            <li><a href="https://unsplash.com/photos/yWlex9d7900" rel="noopener">Sandton skyline, Johannesburg</a> by Sipho Ndebele (home page)</li>
+            <li><a href="https://unsplash.com/photos/INhWlJf6oFA" rel="noopener">Corner restaurant in Camps Bay, Cape Town</a> by Timo Wielink (home page)</li>
             <li><a href="https://unsplash.com/photos/hgm1xkVxsX0" rel="noopener">Outdoor cafe, Cape Town</a> by Mario Scheibl (Contact)</li>
             <li><a href="https://unsplash.com/photos/TxoIosWDP7M" rel="noopener">Hout Bay harbour, Cape Town</a> by Gerhard Venter (home page)</li>
             <li><a href="https://unsplash.com/photos/EdWqdnOJ4e8" rel="noopener">Cafe table, Cape Town</a> by Narissa de Villiers (Sign in)</li>

@@ -50,6 +50,7 @@ class GrowthCentreController extends Controller
             'capture' => $tab === 'funnel' ? $metrics->captureMethods($from, $to) : null,
             'sources' => $tab === 'funnel' ? $metrics->signupSources($from, $to) : null,
             'homepage' => $tab === 'funnel' ? HomepageEventController::totals($from, $to) : null,
+            'homepages' => $tab === 'funnel' ? array_replace_recursive(HomepageEventController::byVersion($from, $to), app(OnboardingFunnel::class)->byHomepage($from, $to)) : null,
             'insights' => $tab === 'funnel' ? [
                 'website' => $insights->websiteFields($from, $to),
                 'time' => $insights->timeToFirstCompany($from, $to),
