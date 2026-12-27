@@ -5,7 +5,9 @@ namespace App\Services\Guide;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Booking\BookingFeature;
+use App\Services\Decisions\DecisionsFeature;
 use App\Services\Departments\DepartmentsFeature;
+use App\Services\Enquiries\SalesPipelineFeature;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\InsightsFeature;
@@ -88,7 +90,7 @@ class GuidePages
                 'purpose' => 'Appointments you booked with businesses on InfoDot.',
                 'words' => 'my bookings appointments booked reservations'],
             'support' => ['route' => 'support.index', 'business' => false, 'title' => 'Your enquiries', 'can' => $anyone,
-                'purpose' => 'The questions you sent to the InfoDot team and their replies.',
+                'purpose' => 'The questions you sent to InfoDot and their replies.',
                 'words' => 'support help enquiry contact infodot team problem'],
             'new-business' => ['route' => 'onboarding.business', 'params' => ['another' => 1], 'business' => false, 'title' => 'Create a company', 'can' => fn (User $u, ?Team $t): bool => Gate::forUser($u)->allows('create', Team::class),
                 'purpose' => 'Add a business to your account, with its name, industry and stage.',
@@ -117,6 +119,10 @@ class GuidePages
                 'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(DepartmentsFeature::class)->available(),
                 'purpose' => 'The departments the business has. Open one to see its people, processes, goals and what needs attention.',
                 'words' => 'departments department head structure divisions private finance people sales organisation'],
+            'decisions' => ['route' => 'business.decisions', 'business' => true, 'title' => 'Decisions',
+                'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(DecisionsFeature::class)->available(),
+                'purpose' => 'What is waiting for your decision: processes and steps to approve, appointment requests and what the Dot platforms report.',
+                'words' => 'decisions decide approve approval approvals waiting requests who approves'],
             'activity' => ['route' => 'business.activity', 'business' => true, 'title' => 'Business activity',
                 'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(WorkspaceFeature::class)->available(),
                 'purpose' => 'What changed in the company lately, across InfoDot and the Dot platforms.',
@@ -132,6 +138,10 @@ class GuidePages
                 'can' => fn (User $u, ?Team $t): bool => $t !== null && ! $t->personal_team && $u->belongsToTeam($t),
                 'purpose' => 'Messages and appointment requests customers sent to the business.',
                 'words' => 'business inbox customer messages enquiries front desk'],
+            'sales' => ['route' => 'business.inbox.sales', 'business' => true, 'title' => 'Sales',
+                'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(SalesPipelineFeature::class)->available(),
+                'purpose' => 'Possible sales by stage, with what each may be worth, and people who asked by phone or in person.',
+                'words' => 'sales pipeline leads quotes won lost deals prospects expected value'],
             'business-insights' => ['route' => 'business.insights', 'business' => true, 'title' => 'Business insights', 'can' => $profile,
                 'purpose' => 'How many people found and contacted the business through InfoDot.',
                 'words' => 'insights views visitors statistics how many people found us'],

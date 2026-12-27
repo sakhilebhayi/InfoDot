@@ -15,7 +15,9 @@
                 <span>Following version {{ $run->version->number }}</span>
                 <span>Started {{ $run->created_at->format('j M Y') }}@if ($run->starter) by {{ $run->starter->name }}@endif</span>
             </p>
-            @if ($run->source !== null)
+            @if (\App\Services\Enquiries\EnquiryProcesses::startedFrom($run))
+                <p class="ix-hint">Started from a customer enquiry.@if ($enquiry) <a href="{{ route('business.inbox.show', [$team, $enquiry]) }}">Open the enquiry</a>.@endif</p>
+            @elseif ($run->source !== null)
                 <p class="ix-hint">Started by a new copy of the form {{ $run->source_label }} in Dot.Forms.@if ($run->source_url) <a href="{{ $run->source_url }}" rel="noopener">See the copies in Dot.Forms</a>.@endif</p>
             @endif
         </div>
@@ -23,6 +25,10 @@
     </div>
 
     @include('business.processes._flash')
+
+    @if ($next !== null)
+        @include('business.processes._next', ['next' => $next])
+    @endif
 
     <ol class="ix-legs ix-proclegs ix-runlegs">
         @foreach ($run->steps as $step)
@@ -68,7 +74,9 @@
                     @endif
 
                     @if ($step->platform && ! $step->isDone())
-                        @if ($sending)
+                        @if ($sending && $before = $work->waitsFor($step))
+                            <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Waits for step {{ $before->position }}</span><span>Once that step is approved, {{ $where }} is asked for {{ \App\Services\Processes\StepWork::record($step->platform_kind) }}.</span></p>
+                        @elseif ($sending)
                             <p class="ix-procwhere"><span class="ix-chip ix-chip--info">Sending to {{ $where }}</span>@if ($step->platform_note)<span>{{ $step->platform_note }}</span>@endif</p>
                         @elseif ($held)
                             <p class="ix-procwhere">
@@ -181,6 +189,9 @@
             </li>
         @endforeach
     </ol>
+
+    {{-- Guided onboarding G1: a process that came from InfoDot's library says how far to trust it while it is being followed. --}}
+    @if ($process->source_template_id !== null && app(\App\Services\Journey\JourneyFit::class)->on())<x-guidance.note class="ix-vgap" />@endif
 
     @if ($canManage)
         <form method="POST" action="{{ route('business.processes.run.cancel', [$team, $run]) }}" class="ix-procdanger" data-confirm="Cancel this run? Its steps and history are kept." data-confirm-label="Cancel the run" data-cancel-label="Keep it open">

@@ -13,6 +13,7 @@ use App\Events\Knowledge\LibraryEntryWithdrawn;
 use App\Events\Knowledge\QuestionSubmitted;
 use App\Events\Knowledge\SolutionUnverified;
 use App\Events\Knowledge\SolutionVerified;
+use App\Http\Controllers\HomepageEventController;
 use App\Listeners\ForwardKnowledgeEventToMemory;
 use App\Listeners\ForwardKnowledgeEventToPoints;
 use App\Listeners\RecordAuthEvents;
@@ -39,9 +40,13 @@ use App\Services\Accounts\SignInDevices;
 use App\Services\Brains\BrainsKnowledge;
 use App\Services\Commercial\BillingTestRecipients;
 use App\Services\Commercial\CommercialSettings;
+use App\Services\Decisions\DecisionsFeature;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Departments\DepartmentRecords;
 use App\Services\Departments\DepartmentsFeature;
+use App\Services\Departments\JoinedDepartmentsFeature;
+use App\Services\Enquiries\CustomerSupportFeature;
+use App\Services\Enquiries\SalesPipelineFeature;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Notifications\AccountMail;
 use App\Services\Platforms\PlatformNotices;
@@ -49,6 +54,7 @@ use App\Services\Sso\PlatformContext;
 use App\Services\Web\SafeFetcher;
 use App\Support\CanonicalUrl;
 use App\Support\EssentialCron;
+use App\Support\HomepageVersions;
 use App\Support\Input;
 use App\Support\LazyLoadLog;
 use App\Support\PlatformSecret;
@@ -99,6 +105,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(CommercialSettings::class);
         $this->app->scoped(DepartmentRecords::class);
         $this->app->scoped(DepartmentsFeature::class);
+        $this->app->scoped(DecisionsFeature::class);
+        $this->app->scoped(JoinedDepartmentsFeature::class);
+        $this->app->scoped(CustomerSupportFeature::class);
+        $this->app->scoped(SalesPipelineFeature::class);
         $this->app->scoped(BillingTestRecipients::class);
 
         // R-72 (S-03): the breached-password check asks Pwned Passwords for the first five characters of the password's SHA-1 hash only.
@@ -257,6 +267,10 @@ class AppServiceProvider extends ServiceProvider
             try {
                 DB::table('user_login_days')->insertOrIgnore(['user_id' => $e->user->getAuthIdentifier(), 'day' => now()->toDateString()]);
                 app(OnboardingEvents::class)->record($e->user, 'login_completed');
+                // Sign-up has already taken this value, so the sign-in that follows a new account is not counted as one.
+                if (($seen = HomepageVersions::takeSeen()) !== null) {
+                    HomepageEventController::signedIn($seen);
+                }
             } catch (\Throwable $x) {
                 report($x);
             }

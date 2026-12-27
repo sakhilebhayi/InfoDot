@@ -14,7 +14,7 @@ return [
     */
 
     'reset' => 'Your password has been reset!',
-    'sent' => 'If an InfoDot account uses that address, we have emailed it a link to choose a new password. The link works for an hour.',
+    'sent' => 'If an InfoDot account uses that address, we are emailing it a link to choose a new password. The link works for an hour. If it does not arrive in a few minutes, please ask again.',
     'throttled' => 'Please wait before retrying.',
     'token' => 'This password reset token is invalid.',
     'user' => "We can't find a user with that email address.",

@@ -73,7 +73,7 @@ class BusinessGoals
     }
 
     /**
-     * @param  array{title: string, starter: ?string, unit: string, start_value: float|string, target_value: float|string, due_on: string, owner_id?: ?int, templates?: list<int|string|null>}  $data
+     * @param  array{title: string, starter: ?string, unit: string, start_value: float|string, target_value: float|string, due_on: string, owner_id?: ?int, department?: ?string, templates?: list<int|string|null>}  $data
      */
     public function create(Team $team, User $by, array $data): BusinessGoal
     {
@@ -90,6 +90,7 @@ class BusinessGoals
                 'target_value' => $data['target_value'],
                 'due_on' => $data['due_on'],
                 'owner_id' => $owner?->id,
+                'department' => $data['department'] ?? null,
                 'status' => BusinessGoal::OPEN,
                 'created_by' => $by->id,
             ]);

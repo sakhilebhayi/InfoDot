@@ -156,6 +156,14 @@ class QuestionLibraryTest extends TestCase
         $this->assertSame([], $errors);
     }
 
+    public function test_the_free_state_is_a_place_and_not_a_price(): void
+    {
+        $this->write([], str_replace('Talk to ten', 'In the Free State, talk to ten', self::BODY));
+        [, $errors] = $this->parse();
+
+        $this->assertSame([], $errors);
+    }
+
     public function test_the_word_team_in_the_question_itself_is_refused(): void
     {
         $this->write(['question' => 'How do I build a team for my business idea?']);
@@ -230,6 +238,18 @@ class QuestionLibraryTest extends TestCase
         $this->write(['key' => 'a-broken-one', 'question' => 'What is broken here?', 'audience' => 'everyone']);
         $this->artisan('knowledge:questions', ['--dir' => $this->dir])->assertFailed();
         $this->assertSame(0, Questions::withoutGlobalScopes()->count());
+    }
+
+    public function test_only_the_named_questions_are_published(): void
+    {
+        $this->write();
+        $this->write(['key' => 'still-being-read', 'question' => 'What is still being read?']);
+
+        $this->artisan('knowledge:questions', ['--dir' => $this->dir, '--only' => 'is-my-business-idea-viable,not-a-key'])->assertFailed();
+        $this->assertSame(0, Questions::withoutGlobalScopes()->count());
+
+        $this->artisan('knowledge:questions', ['--dir' => $this->dir, '--only' => 'is-my-business-idea-viable'])->assertSuccessful();
+        $this->assertSame(['is-my-business-idea-viable'], Questions::withoutGlobalScopes()->pluck('seed_key')->all());
     }
 
     public function test_a_community_question_with_the_same_words_is_left_alone(): void

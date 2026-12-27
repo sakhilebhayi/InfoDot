@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\BusinessTools;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
@@ -18,6 +19,7 @@ use Tests\TestCase;
 class BusinessToolsPageTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     /** Live, public platforms that the homepage wall shows (Central is live but not placed on the homepage yet). */
     private function homepageWall(): array

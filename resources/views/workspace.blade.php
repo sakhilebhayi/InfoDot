@@ -155,14 +155,16 @@
                                     <li @class(['is-now' => $n === $desk['current'], 'is-past' => $n < $desk['current']])><i aria-hidden="true"></i><span>{{ $l['name'] }}</span></li>
                                 @endforeach
                             </ol>
-                            @if ($next = $desk['next'])
+                            @if ($work === null && ($next = $desk['next']))
                                 <div class="ix-yd-grow__next" data-journey-next>
                                     <p class="ix-yd-grow__step">Up next: {{ $next->title }}</p>
                                     <p class="ix-yd-grow__k">Step {{ $next->position }} of {{ $next->run->process->name }}{{ $next->assignee_id === auth()->id() ? ', given to you' : '' }}.</p>
                                 </div>
                             @endif
                         @endif
-                        @if ($nextSteps !== [])
+                        @if ($work !== null)
+                            @include('workspace._work', ['work' => $work])
+                        @elseif ($nextSteps !== [])
                             <div class="ix-yd-grow__list">
                                 <h3>Your next steps</h3>
                                 <ol>
@@ -186,7 +188,7 @@
                             </ol>
                         @endif
                         <div class="ix-yd-grow__acts">
-                            @if ($desk && ($next = $desk['next']))
+                            @if ($work === null && $desk && ($next = $desk['next']))
                                 @if (app(\App\Services\Processes\ProcessAccess::class)->canTick(auth()->user(), $next))
                                     <form method="POST" action="{{ route('business.processes.step.done', [$team, $next->run, $next]) }}">
                                         @csrf

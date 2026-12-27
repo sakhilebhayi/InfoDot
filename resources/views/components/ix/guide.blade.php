@@ -38,6 +38,7 @@
                     <input id="ix-guide-q" class="ix-input" type="search" maxlength="200" autocomplete="off" enterkeyhint="search" x-ref="box" x-model="question" placeholder="For example: send an invoice">
                     <button type="submit" class="ix-btn ix-btn--primary" x-bind:disabled="busy" x-bind:class="busy && 'is-busy'">Find</button>
                 </div>
+                <p class="ix-guide__note">We keep your questions to improve InfoDot, as the <a href="{{ route('policy') }}">Privacy Policy</a> explains.</p>
             </form>
 
             <p class="ix-guide__status" role="status" aria-live="polite" x-text="status"></p>
@@ -59,7 +60,7 @@
 
             <div x-show="error" x-cloak class="ix-guide__error">
                 <p x-text="error"></p>
-                <button type="button" class="ix-btn" x-on:click="ask(last)">Try again</button>
+                <button type="button" class="ix-btn" x-on:click="ask(last)">Ask again</button>
             </div>
 
             <template x-if="asked && ! error && found">
@@ -88,7 +89,7 @@
                 <p>Try other words, or:</p>
                 <ul>
                     <li><a href="{{ route('help') }}">Search the help centre</a></li>
-                    <li><a href="{{ route('contact') }}">Ask the InfoDot team</a></li>
+                    <li><a href="{{ route('contact') }}">Contact InfoDot</a></li>
                 </ul>
             </div>
 

@@ -27,7 +27,7 @@ final class BusinessFacts
             'a logo' => $team->logo()->exists(),
         ];
 
-        $enq = Enquiry::query()->where('team_id', $team->id);
+        $enq = Enquiry::query()->where('team_id', $team->id)->received();
         $waitingQuery = (clone $enq)->whereNull('first_response_at')->whereNotIn('status', [Enquiry::RESOLVED, Enquiry::CLOSED])->where('category', '!=', Enquiry::APPOINTMENT);
         $oldest = (clone $waitingQuery)->min('created_at');
 

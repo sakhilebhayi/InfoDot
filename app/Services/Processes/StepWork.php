@@ -7,8 +7,11 @@ use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Connect\TokenIssuer;
+use App\Services\Departments\JoinedDepartmentsFeature;
 use App\Services\Platforms\PlatformAccess;
+use App\Support\Departments;
 use App\Support\EcosystemHandoff;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
@@ -59,7 +62,10 @@ class StepWork
 
     public const SOURCE_PREFIX = 'infodot:process-step:';
 
-    public function __construct(private TokenIssuer $tokens, private PlatformAccess $platforms) {}
+    /** The records that are asked for only once the approvals before them are given. */
+    private const AFTER_APPROVAL = ['bill'];
+
+    public function __construct(private TokenIssuer $tokens, private PlatformAccess $platforms, private JoinedDepartmentsFeature $joined) {}
 
     /** Whether work can be sent to this platform at all: Connect is on and the platform is on the work list. */
     public function isOn(?string $platform): bool
@@ -231,10 +237,46 @@ class StepWork
         return self::SOURCE_PREFIX.$step->uuid;
     }
 
+    /**
+     * The approval a step waits for before its platform is asked (R6): a supplier bill is not asked for until every approval before it is
+     * given. Null when it waits for none, and always while joined departments are switched off.
+     */
+    public function waitsFor(ProcessRunStep $step): ?ProcessRunStep
+    {
+        if ($step->platform_status !== self::SENDING || ! in_array($step->platform_kind, self::AFTER_APPROVAL, true) || ! $this->joined->available()) {
+            return null;
+        }
+
+        return ProcessRunStep::where('run_id', $step->run_id)->where('position', '<', $step->position)->where('needs_approval', true)->whereNull('done_at')->orderBy('position')->first();
+    }
+
+    /** @return Builder<ProcessRunStep> this run's steps that can go to their platforms now */
+    public function sendable(ProcessRun $run): Builder
+    {
+        return $this->pastApproval(ProcessRunStep::where('run_id', $run->id)->where('platform_status', self::SENDING));
+    }
+
+    /**
+     * Leaves out the steps still waiting for an approval, so they neither go nor take up a round.
+     *
+     * @param  Builder<ProcessRunStep>  $query
+     * @return Builder<ProcessRunStep>
+     */
+    private function pastApproval(Builder $query): Builder
+    {
+        if (! $this->joined->available()) {
+            return $query;
+        }
+
+        return $query->where(fn (Builder $q) => $q->whereNull('platform_kind')->orWhereNotIn('platform_kind', self::AFTER_APPROVAL)
+            ->orWhereNotExists(fn ($sub) => $sub->selectRaw('1')->from('process_run_steps as earlier')->whereColumn('earlier.run_id', 'process_run_steps.run_id')
+                ->whereColumn('earlier.position', '<', 'process_run_steps.position')->where('earlier.needs_approval', true)->whereNull('earlier.done_at')));
+    }
+
     /** Send this run's waiting steps straight after the response, so the records usually exist within a second. */
     public function sendSoon(ProcessRun $run): void
     {
-        $ids = $run->steps()->where('platform_status', self::SENDING)->pluck('id')->all();
+        $ids = $this->sendable($run)->pluck('id')->all();
 
         if ($ids !== []) {
             dispatch(fn () => rescue(fn () => app(self::class)->sendIds($ids)))->afterResponse();
@@ -266,7 +308,7 @@ class StepWork
             return 0;
         }
 
-        $waiting = ProcessRunStep::where('platform_status', self::SENDING)->whereIn('platform', $on)->whereNull('done_at')
+        $waiting = $this->pastApproval(ProcessRunStep::where('platform_status', self::SENDING))->whereIn('platform', $on)->whereNull('done_at')
             ->whereHas('run', fn ($q) => $q->where('status', ProcessRun::OPEN))
             ->orderBy('id')->limit($limit)->get();
 
@@ -293,7 +335,7 @@ class StepWork
         $run = $step->run;
         $platform = (string) $step->platform;
 
-        if ($step->platform_status !== self::SENDING || $step->isDone() || ! $run->isOpen() || ! $this->isOn($platform)) {
+        if ($step->platform_status !== self::SENDING || $step->isDone() || ! $run->isOpen() || ! $this->isOn($platform) || $this->waitsFor($step) !== null) {
             return false;
         }
 
@@ -489,9 +531,18 @@ class StepWork
             'due_on' => $step->due_on?->format('Y-m-d'),
             'checklist' => $step->needs !== null ? ['Have ready: '.Str::limit($step->needs, 240, '')] : [],
             'link' => route('business.processes.run', [$team, $run]).'#step-'.$step->position,
-            'context' => Str::limit($run->process->name.' (step '.$step->position.')', 255, ''),
+            'context' => $this->context($run, $step),
             'kind' => $step->platform_kind,
         ], fn ($value) => $value !== null && $value !== []);
+    }
+
+    /** Where the work comes from, in words. With joined departments on, a process placed in a department says which one. */
+    private function context(ProcessRun $run, ProcessRunStep $step): string
+    {
+        $department = $this->joined->available() ? (Departments::all()[(string) $run->process->department]['name'] ?? null) : null;
+        $where = ' (step '.$step->position.')'.($department !== null ? ', '.$department : '');
+
+        return Str::limit($run->process->name, 255 - mb_strlen($where), '').$where;
     }
 
     private function refusal(string $platform, string $reason, ?string $kind = null): string

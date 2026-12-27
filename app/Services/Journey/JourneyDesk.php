@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
+use App\Support\BusinessKinds;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
@@ -21,24 +22,26 @@ use Illuminate\Validation\ValidationException;
  * from its setup answers and from its own processes and runs (one process system: the journey keeps no checklist of its own).
  *
  * An item's state is one of:
- * - not_for_us: the company said it does not apply; it is left out of progress.
+ * - not_for_us: the company said it does not apply, or its kind of business does not need it (then there is no answer); left out of progress.
  * - in_place: the company said it already has it (or does it informally); it counts as done.
  * - todo: nothing yet; it can be started from the desk.
  * - draft: the company's own copy is being written or waits for approval.
  * - ready: the company's process is approved but has not been run.
  * - running: a run is open; progress is its steps done (or not needed) out of all.
  * - done: a run of the company's process has finished.
+ *
+ * Where the journey follows the kind of business, `fit` says whether it must, should or may be done and why (JourneyFit); otherwise null.
  */
 class JourneyDesk
 {
     public const COUNTED_DONE = ['in_place', 'done'];
 
-    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes, private DepartmentAccess $departments) {}
+    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes, private DepartmentAccess $departments, private JourneyFit $fit) {}
 
     /**
      * Everything the desk shows for one company and person.
      *
-     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool}
+     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool, fits: bool, kinds: list<string>, earlier: int}
      */
     public function for(Team $team, User $user): array
     {
@@ -50,8 +53,10 @@ class JourneyDesk
         $items = [];
         foreach ($this->levelItems($team, $user) as $n => ['level' => $level, 'items' => $levelItems]) {
             $published += $levelItems->count();
-            $levelCounted = $levelItems->where('state', '!=', 'not_for_us')->count();
-            $levelDone = $levelItems->whereIn('state', self::COUNTED_DONE)->count();
+            // Something optional only counts once the business has taken it up.
+            $counts = $levelItems->reject(fn (array $i): bool => $i['state'] === 'not_for_us' || self::isOffer($i));
+            $levelCounted = $counts->count();
+            $levelDone = $counts->whereIn('state', self::COUNTED_DONE)->count();
             $levels[$n] = [...$level, 'done' => $levelDone, 'counted' => $levelCounted];
             $done += $levelDone;
             $counted += $levelCounted;
@@ -70,6 +75,9 @@ class JourneyDesk
             'published' => $published,
             'counted' => $counted,
             'can_start' => $this->access->drafts($user, $team),
+            'fits' => $this->fit->on(),
+            'kinds' => $this->fit->on() ? array_column(BusinessKinds::of($team), 'name') : [],
+            'earlier' => $this->setup->earlier($team)->count(),
         ];
     }
 
@@ -85,10 +93,15 @@ class JourneyDesk
         $answers = $this->setup->answers($team);
         $out = [];
 
+        $all = $this->setup->byLevel($team);
+        $fits = $this->fit->on() ? $this->fit->labels($team, collect($all)->flatten(1)) : [];
+        $order = array_flip(array_keys(JourneyFit::LABELS));
+
         foreach ($this->setup->levels($team) as $n => $level) {
-            $out[$n] = ['level' => $level, 'items' => $this->setup->templates($n)
+            $out[$n] = ['level' => $level, 'items' => $all[$n]
                 ->reject(fn (ProcessTemplate $t) => $reader !== null && ($p = $processes->get($t->id)) !== null && ! $this->departments->seesAll($reader, $p->setRelation('team', $team)))->values()
-                ->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)))];
+                ->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id), $fits[$t->id] ?? null))
+                ->sortBy(fn (array $i): int => $i['fit'] === null ? 0 : $order[$i['fit']['label']])->values()];
         }
 
         return $out;
@@ -133,6 +146,26 @@ class JourneyDesk
         return ['process' => $process, 'run' => $run, 'status' => 'Started. Work through the steps here or on the desk.'];
     }
 
+    /**
+     * Of these templates, the ones with nothing yet: no process of the company's own, no answer that it is in place or not for them, and not
+     * a level the company does not see or a process for another kind of business. The order is kept.
+     *
+     * @param  Collection<int, ProcessTemplate>  $templates
+     * @return Collection<int, ProcessTemplate>
+     */
+    public function stillToDo(Team $team, Collection $templates): Collection
+    {
+        $processes = $this->processes($team);
+        $answers = $this->setup->answers($team);
+        $levels = $this->setup->levels($team);
+
+        $templates = $this->setup->suited($team, $templates);
+        $fits = $this->fit->on() ? $this->fit->labels($team, $templates) : [];
+
+        return $templates->filter(fn (ProcessTemplate $t): bool => ($t->journey_level === null || isset($levels[$t->journey_level]))
+            && $this->item($t, $answers->get($t->id), $processes->get($t->id), $fits[$t->id] ?? null)['state'] === 'todo')->values();
+    }
+
     /** @return Collection<int, BusinessProcess> the company's processes copied from library templates, by template id (not retired) */
     private function processes(Team $team): Collection
     {
@@ -141,10 +174,36 @@ class JourneyDesk
             ->oldest('id')->get()->unique('source_template_id')->keyBy('source_template_id');
     }
 
-    /** @return array<string, mixed> */
-    private function item(ProcessTemplate $template, ?JourneyAnswer $answer, ?BusinessProcess $process): array
+    /**
+     * An optional process nobody has taken up: it is offered, and never counts as something still to do.
+     *
+     * @param  array<string, mixed>  $item
+     */
+    public static function isOffer(array $item): bool
     {
-        $item = ['template' => $template, 'answer' => $answer, 'process' => $process, 'run' => null, 'steps_done' => 0, 'steps_total' => 0];
+        return $item['state'] === 'todo' && ($item['fit']['label'] ?? null) === JourneyFit::OPTIONAL;
+    }
+
+    /**
+     * The next process to start: the first one still to do that is not merely on offer.
+     *
+     * @param  Collection<int, array<string, mixed>>  $items
+     * @return array<string, mixed>|null
+     */
+    public static function nextToStart(Collection $items): ?array
+    {
+        return $items->first(fn (array $item): bool => $item['state'] === 'todo' && ! self::isOffer($item));
+    }
+
+    /**
+     * @param  array{label: string, reason: string, source: ?string, before: ?string}|null  $fit
+     * @return array<string, mixed>
+     */
+    private function item(ProcessTemplate $template, ?JourneyAnswer $answer, ?BusinessProcess $process, ?array $fit = null): array
+    {
+        $fit = $fit === null ? null : JourneyFit::unless($process !== null || $answer !== null, $fit);
+
+        $item = ['fit' => $fit, 'template' => $template, 'answer' => $answer, 'process' => $process, 'run' => null, 'steps_done' => 0, 'steps_total' => 0];
         $runs = $process === null ? collect() : $process->runs;
         $open = $runs->firstWhere('status', ProcessRun::OPEN);
 
@@ -153,7 +212,7 @@ class JourneyDesk
             $open !== null => 'running',
             $process !== null && $process->isApproved() => 'ready',
             $process !== null => 'draft',
-            $answer?->answer === JourneyAnswer::NOT_FOR_US => 'not_for_us',
+            $answer?->answer === JourneyAnswer::NOT_FOR_US, ($fit['label'] ?? null) === JourneyFit::LEFT_OUT => 'not_for_us',
             in_array($answer?->answer, [JourneyAnswer::IN_PLACE, JourneyAnswer::INFORMAL], true) => 'in_place',
             default => 'todo',
         };

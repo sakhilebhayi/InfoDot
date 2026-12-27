@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DigestController;
 use App\Http\Controllers\Admin\GrowthCentreController;
+use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\Platforms\BrandingController;
 use App\Http\Controllers\Admin\Platforms\BundlesController;
 use App\Http\Controllers\Admin\Platforms\CatalogueController;
@@ -78,6 +79,13 @@ Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix
         Route::get('/payments', 'payments')->middleware('throttle:60,1,admin.platforms.view')->name('.payments');
         Route::get('/audit', 'audit')->middleware('throttle:60,1,admin.platforms.view')->name('.audit');
     });
+});
+
+// Owner, 2026-12-26: which homepage visitors see. The official InfoDot account only; the controller checks it on every request.
+Route::middleware(['web', 'auth:sanctum', 'verified'])->prefix('/admin/homepage')->group(function () {
+    Route::get('/', [HomepageController::class, 'show'])->middleware('throttle:60,1,admin.homepage')->name('admin.homepage');
+    Route::post('/', [HomepageController::class, 'update'])->middleware('throttle:30,1,admin.homepage.act')->name('admin.homepage.update');
+    Route::get('/{version}', [HomepageController::class, 'preview'])->where('version', '[a-z]+')->middleware('throttle:60,1,admin.homepage')->name('admin.homepage.preview');
 });
 
 // R-59 Phase 1D: the Growth Centre (platform administrators only).

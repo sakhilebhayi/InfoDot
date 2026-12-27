@@ -18,6 +18,10 @@
 
     @include('admin.platforms._flash')
 
+    @if (auth()->user()?->isOfficialAccount())
+        @include('admin.platforms._more-pages')
+    @endif
+
     <section class="ix-panel ix-panel--clip" aria-label="Platforms">
         <div class="ix-tablewrap">
             <table class="ix-table ix-adm__table">

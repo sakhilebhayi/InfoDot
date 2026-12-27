@@ -61,6 +61,11 @@ return [
             'files' => ['documents.read', 'documents.write'],
             'sheet' => ['documents.read'],
         ],
+        // Equipment delivered on a purchase order in Dot.Finance opens a new asset in Dot.Assets with its details filled in, read in
+        // the person's own name. Nothing is written in Dot.Finance.
+        'assets' => [
+            'finance' => ['records.read'],
+        ],
         'analytics' => [
             'files' => ['summary.read'],
             'sheet' => ['summary.read'],
@@ -186,7 +191,8 @@ return [
     */
     'work_kinds' => [
         'hr' => ['onboarding', 'offboarding'],
-        'finance' => ['expense_claim', 'invoice', 'bill'],
+        // A purchase request is offered only once Dot.Finance has purchase orders switched on: until then it refuses the step.
+        'finance' => ['expense_claim', 'invoice', 'bill', ...(env('CONNECT_PURCHASE_REQUEST_STEPS', false) ? ['purchase_request'] : [])],
         // Dot.docs: a blank document, or one of its built-in templates named as Dot.docs names them (the template links use
         // the same names).
         'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal',
@@ -216,6 +222,8 @@ return [
         'expense_claim' => ['record' => 'an expense claim', 'noun' => 'claim', 'who' => 'the person claiming'],
         'invoice' => ['record' => 'a sales invoice', 'noun' => 'invoice', 'who' => 'the person who prepares the invoice'],
         'bill' => ['record' => 'a supplier bill', 'noun' => 'bill', 'who' => 'the person who captures the bill'],
+        // Not the form of the same name in Dot.Forms ('purchase-request'): this one is approved and ordered in Dot.Finance.
+        'purchase_request' => ['record' => 'a purchase request', 'noun' => 'request', 'who' => 'the person who asks for it'],
         // A document can be written by whoever starts the run: these kinds do not need the step given to anyone.
         'document' => ['record' => 'a document', 'noun' => 'document', 'who' => 'the person who writes it', 'needs_person' => false],
         'meeting-notes' => ['record' => 'meeting notes', 'noun' => 'document', 'who' => 'the person who writes them', 'needs_person' => false],

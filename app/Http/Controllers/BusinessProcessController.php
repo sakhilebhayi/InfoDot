@@ -13,6 +13,7 @@ use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessFormStarts;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
+use App\Support\Knowledge\LinkedContent;
 use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
@@ -90,7 +91,7 @@ class BusinessProcessController extends Controller
         $this->mustBelong($team, $process);
         abort_unless($this->access->canView($user, $process), 404);
 
-        $process->load(['owner:id,name', 'currentVersion.approver:id,name', 'sourceSolution:id,solution_title', 'sourceTemplate:id,slug,title,status', 'draft.drafter:id,name']);
+        $process->load(['owner:id,name', 'currentVersion.approver:id,name', 'sourceSolution:id,solution_title', 'sourceTemplate:id,slug,title,status,based_on', 'draft.drafter:id,name']);
         $draft = $process->draft;
 
         return view('business.processes.show', [
@@ -98,6 +99,7 @@ class BusinessProcessController extends Controller
             'process' => $process,
             'version' => $process->currentVersion,
             'draft' => $draft !== null && $this->access->canSeeDraft($user, $draft) ? $draft : null,
+            'linked' => $process->sourceTemplate?->isPublished() ? app(LinkedContent::class)->process($process->sourceTemplate) : null,
             'versions' => $process->versions()->where('status', '!=', BusinessProcessVersion::DRAFT)->with('approver:id,name')->orderByDesc('number')->get(),
             'openRuns' => $this->departments->runs($process->runs()->getQuery(), $user, $team)->where('status', 'open')->with('steps:id,run_id,done_at,due_on')->latest()->get(),
             'pastRuns' => $this->departments->runs($process->runs()->getQuery(), $user, $team)->where('status', '!=', 'open')->latest()->limit(10)->get(),

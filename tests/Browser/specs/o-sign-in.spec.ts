@@ -1,4 +1,4 @@
-import { op, unique } from '../support/app';
+import { op, resetLink, unique } from '../support/app';
 import { expect, password, register, signIn, signOut, test, verifyByEmailLink } from '../support/fixtures';
 import { totpCode } from '../support/totp';
 
@@ -78,6 +78,39 @@ test.describe('O. Signing in', () => {
             } else {
                 await expect(page).not.toHaveURL(/\/(home|onboarding\/business)$/);
             }
+        }
+    });
+
+    test('a person who forgot their password chooses a new one from the emailed link', async ({ page }) => {
+        op({ op: 'clear-rate-limits' });
+        const email = `${unique('forgot-')}@browser-tests.example.com`;
+        op({ op: 'make-user', name: 'Fikile Forgot', email });
+
+        // An address with an account and one without get the same answer.
+        const answers: string[] = [];
+        for (const address of [`${unique('nobody-')}@browser-tests.example.com`, email]) {
+            await page.goto('/forgot-password');
+            await page.getByLabel('Email').fill(address);
+            await page.getByRole('button', { name: 'Send the reset link' }).click();
+            answers.push(await page.getByRole('status').filter({ hasText: 'If an InfoDot account uses that address' }).innerText());
+        }
+        expect(answers[1]).toBe(answers[0]);
+
+        // The email goes out after the answer, so give it a moment.
+        await expect(() => resetLink(email)).toPass({ timeout: 10_000 });
+        await page.goto(resetLink(email));
+        const chosen = `${password()}-new`;
+        await page.getByLabel('New password', { exact: true }).fill(chosen);
+        await page.getByLabel('Confirm new password').fill(chosen);
+        await page.getByRole('button', { name: 'Save the new password' }).click();
+        await expect(page).toHaveURL(/\/login$/);
+
+        for (const [typed, lands] of [[password(), /\/login$/], [chosen, /\/(home|onboarding\/business)$/]] as const) {
+            await page.getByLabel('Email').fill(email);
+            await page.locator('#password').fill(typed);
+            await page.getByRole('button', { name: 'Sign in' }).click();
+            await page.waitForLoadState('networkidle');
+            await expect(page).toHaveURL(lands);
         }
     });
 

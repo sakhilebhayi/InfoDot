@@ -122,9 +122,22 @@
                 </dl>
             </section>
 
+            @include('knowledge._put-to-work', ['linked' => $linked])
+
             @include('topics._rail', ['item' => $solution, 'choices' => $topicChoices, 'action' => route('solutions.topics', ['id' => $solution->id]), 'kind' => 'solution'])
 
             <livewire:verify-solution :solution-id="$solution->id" />
+
+            @if ($linked['questions']->isNotEmpty())
+                <section class="ix-related" aria-labelledby="asked-h">
+                    <h2 id="asked-h">Questions about this</h2>
+                    <ul>
+                        @foreach ($linked['questions'] as $asked)
+                            <li><a href="{{ route('questions.view', ['qid' => $asked->id]) }}">{{ $asked->question }}</a></li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
 
             @if ($related->isNotEmpty())
                 <section class="ix-related">
