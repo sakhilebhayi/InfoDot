@@ -114,6 +114,23 @@ class WorkListTest extends TestCase
         $this->choose($this->owner, 'profile', 'first')->assertNotFound();
     }
 
+    public function test_the_list_is_switched_on_and_an_administrators_choice_is_left_alone(): void
+    {
+        // Owner, 2026-12-27: the list is open to everyone signed in, with its Privacy Policy section.
+        $open = require database_path('migrations/2027_01_16_100000_open_the_work_list.php');
+        $state = fn (?string $to = null) => tap(DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'work_list'), fn ($q) => $to && $q->update(['state' => $to]))->value('state');
+
+        $state('development');
+        $open->up();
+        $this->assertSame('available', $state());
+
+        $state('paused');
+        $open->up();
+        $this->assertSame('paused', $state());
+
+        $this->get(route('policy'))->assertOk()->assertSee('Your list of next steps')->assertSee('We remove choices after 12 months without a change')->assertSee('stays there until someone changes it');
+    }
+
     public function test_one_order_each_thing_once_with_the_reason(): void
     {
         $run = $this->runOf('registering-the-business', $this->owner);
