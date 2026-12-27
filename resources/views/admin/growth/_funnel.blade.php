@@ -46,6 +46,22 @@
         </section>
         <p class="ix-hint">Recorded from the homepage's join buttons since R-73. "Anywhere else" is every other way people signed up.</p>
 
+        {{-- Owner brief, 2026-12-27: the homepages beside each other. Presses are counts; accounts are people. --}}
+        <section class="ix-panel ix-panel--clip ix-vgap" aria-label="Homepages compared" data-homepages-compared>
+            <div class="ix-panel__head"><h2>Homepages compared</h2></div>
+            <div class="ix-tablewrap">
+                <table class="ix-table ix-adm__table">
+                    <thead><tr><th scope="col">Homepage</th><th scope="col" class="num">Times shown</th><th scope="col" class="num">Create account pressed</th><th scope="col" class="num">Accounts created</th><th scope="col" class="num">Accounts per 100 shown</th><th scope="col" class="num">Email confirmed</th><th scope="col" class="num">Business created</th><th scope="col" class="num">Sign in pressed</th><th scope="col" class="num">Signed in</th></tr></thead>
+                    <tbody>
+                        @foreach ($homepages as $key => $row)
+                            <tr><td class="title">{{ \App\Support\HomepageVersions::VERSIONS[$key]['name'] }}</td><td class="num">{{ number_format($row['shown']) }}</td><td class="num">{{ number_format($row['join']) }}</td><td class="num">{{ number_format($row['accounts']) }}</td><td class="num">{{ $row['shown'] === 0 ? 'None' : number_format($row['accounts'] / $row['shown'] * 100, 1) }}</td><td class="num">{{ number_format($row['verified']) }}</td><td class="num">{{ number_format($row['business']) }}</td><td class="num">{{ number_format($row['signin']) }}</td><td class="num">{{ number_format($row['signedin']) }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p class="ix-hint">Shown to visitors who are not signed in. Accounts and sign-ins are counted when they follow the homepage in the same visit. Compare homepages over the same number of days, and change only one thing at a time.</p>
+
         {{-- R-80: what the homepage does for its visitors. Counts of events, not people: nothing about a visitor is kept. --}}
         <section class="ix-panel ix-panel--clip ix-vgap" aria-label="Homepage activity" data-homepage-events>
             <div class="ix-panel__head"><h2>Homepage activity</h2></div>
@@ -54,7 +70,7 @@
                     <thead><tr><th scope="col">What happened</th><th scope="col" class="num">Times</th></tr></thead>
                     <tbody>
                         @foreach ($homepage as $row)
-                            <tr><td class="title">{{ \Illuminate\Support\Str::of($row['event'])->replaceMatches('/^hero_cta_q(\d+)$/', 'Hero button pressed under question $1')->replace(['hero_explore', 'close_cta', 'close_explore'], ['Hero "Explore" pressed', 'Closing button pressed', 'Closing "Explore" pressed'])->replaceMatches('/^reach_(\w+)$/', 'Read as far as: $1') }}</td><td class="num">{{ number_format($row['count']) }}</td></tr>
+                            <tr><td class="title">{{ \Illuminate\Support\Str::of($row['event'])->replaceMatches('/^hero_cta_q(\d+)$/', 'Hero button pressed under question $1')->replace(['hero_explore', 'close_cta', 'close_explore'], ['Hero "Explore" pressed', 'Closing button pressed', 'Closing "Explore" pressed'])->replaceMatches('/^reach_(\w+)$/', 'Read as far as: $1')->replaceMatches('/^pick_(\w+)$/', 'Next step page, situation chosen: $1') }}</td><td class="num">{{ number_format($row['count']) }}</td></tr>
                         @endforeach
                     </tbody>
                 </table>

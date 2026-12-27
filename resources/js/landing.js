@@ -219,6 +219,26 @@ if (picker) {
     choose('1');
 }
 
+// The next step page: the situation chosen in the hero goes with the visitor to sign-up, so they are not asked it again. The sheets
+// themselves change with CSS alone.
+const nx = document.querySelector('[data-nx]');
+if (nx) {
+    const join = nx.querySelector('[data-nx-join]');
+    const carry = (stage) => {
+        if (!join) return;
+        const url = new URL(join.href);
+        url.searchParams.set('stage', stage);
+        join.href = url.toString();
+    };
+    nx.addEventListener('change', (e) => {
+        nx.querySelector('.nx-board').classList.add('is-moved');
+        carry(e.target.dataset.stage);
+    });
+    // A browser that restores the page may restore another choice than the first.
+    const chosen = nx.querySelector('input[type="radio"]:checked');
+    if (chosen && !chosen.defaultChecked) carry(chosen.dataset.stage);
+}
+
 // Finding a process by its title, from the titles already on the page. Without the script the field stays hidden and the list is there.
 document.querySelectorAll('[data-ho-find]').forEach((finder) => {
     const field = finder.querySelector('[data-ho-find-input]');
@@ -253,7 +273,7 @@ document.querySelectorAll('[data-ho-find]').forEach((finder) => {
 
 // R-80: what the homepage is doing for its visitors, as counts only. A click on a marked button and the first time each part of the story
 // comes into view are each sent once, with nothing about the visitor: no cookie, no identifier. The page works the same if nothing arrives.
-const trackBase = document.querySelector('[data-hp-track]')?.dataset.hpTrack;
+const trackBase = document.querySelector('[data-hp-track]')?.dataset.hpTrack ?? document.body.dataset.homeTrack;
 const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
 if (trackBase && csrf && navigator.sendBeacon) {
     const sent = new Set();
@@ -270,6 +290,17 @@ if (trackBase && csrf && navigator.sendBeacon) {
         // The hero's main button also says which question was showing when it was pressed.
         send(link.dataset.hpEvent === 'hero_cta' ? `hero_cta_q${hqCurrent + 1}` : link.dataset.hpEvent);
     });
+    // Which homepage was shown, and whether "Create account" or "Sign in" was pressed anywhere on it, header included (owner brief, 2026-12-27).
+    const shown = document.body.dataset.homeShown;
+    if (shown) {
+        send(`shown_${shown}`);
+        document.addEventListener('click', (e) => {
+            const path = e.target.closest('a[href]')?.pathname;
+            if (path === '/register') send(`join_${shown}`);
+            if (path === '/login') send(`signin_${shown}`);
+        });
+    }
+    document.querySelector('[data-nx]')?.addEventListener('change', (e) => send(`pick_${e.target.value}`));
     if ('IntersectionObserver' in window) {
         const seen = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {

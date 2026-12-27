@@ -1,0 +1,116 @@
+/* ===== The next step page (owner brief, 2026-12-27): the hero of the seventh homepage. The whole field is the brand's yellow with ink on it,
+   as on the page's close, so the page opens and ends on the same ground. The visitor's situation is a tab cut into the paper: the chosen
+   line and the sheet beside it are one surface. Class prefix: nx. Colours, type and timing come from The Yard's tokens; the ink on the yellow
+   is fixed (#14181a, 9:1) because the yellow does not change with the scheme. ===== */
+.nx { --nx-ink: #14181a; --nx-line: rgb(20 24 26 / 0.28); overflow: clip; background: var(--ix-stencil); color: var(--nx-ink); }
+.nx ::selection { background: var(--nx-ink); color: var(--ix-stencil); }
+.nx__in { width: 100%; max-width: 1232px; margin-inline: auto; padding: clamp(36px, 4.4vw, 64px) 24px clamp(40px, 5vw, 72px); box-sizing: border-box; }
+
+.nx__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end; }
+.nx__title { margin: 0; color: var(--nx-ink); font-weight: 800; font-size: clamp(2.6rem, 5.3vw, 4.75rem); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: break-word; }
+.nx__title span { display: block; }
+.nx__lead { margin: 0; max-width: 50ch; font-size: var(--dot-text-body-lg-size); line-height: 1.5; text-wrap: pretty; }
+.nx__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.nx__calm { margin: 12px 0 0; font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+
+.ix-btn.nx-btn { min-height: 52px; padding: 0 24px; border-color: var(--nx-ink); font-size: var(--dot-text-body-size); }
+.ix-btn.nx-btn--ink { background: var(--nx-ink); color: #fff; }
+.ix-btn.nx-btn--ink:hover { background: #000; color: #fff; }
+.ix-btn.nx-btn--line { background: transparent; color: var(--nx-ink); }
+.ix-btn.nx-btn--line:hover { background: rgb(20 24 26 / 0.1); color: var(--nx-ink); }
+.nx .ix-btn:focus-visible { outline: 3px solid var(--nx-ink); outline-offset: 3px; }
+
+/* The board: where you are on the left, the sheet for it on the right. */
+.nx-board { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 73fr); align-items: stretch; margin-top: clamp(28px, 3.4vw, 48px); }
+.nx-where { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; }
+.nx-where legend { padding: 0 0 12px; font-weight: 700; font-size: var(--dot-text-body-size); }
+.nx-where__one { position: relative; display: flex; flex: 1 1 0; align-items: center; min-height: 52px; padding: 0 20px 0 0; border-top: 1px solid var(--nx-line); font-weight: 600; font-size: var(--dot-text-body-lg-size); line-height: 1.2; cursor: pointer; transition: background-color var(--ix-dur-fast) var(--ix-ease-out), padding-left var(--ix-dur-base) var(--ix-ease-out); }
+.nx-where__one:last-child { border-bottom: 1px solid var(--nx-line); }
+.nx-where__one input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nx-where__one:hover { background: rgb(20 24 26 / 0.08); padding-left: 12px; }
+.nx-where__one:has(input:checked) { padding-left: 20px; border-color: transparent; border-radius: var(--ix-radius) 0 0 var(--ix-radius); background: var(--ix-panel); color: var(--ix-text); }
+.nx-where__one:has(input:checked) + .nx-where__one { border-top-color: transparent; }
+.nx-where__one:has(input:focus-visible) { outline: 3px solid var(--nx-ink); outline-offset: -3px; }
+.nx-where__one:has(input:checked:focus-visible) { outline-color: var(--ix-text); }
+
+/* Every sheet sits in one cell, so the board keeps the height of the longest and nothing below it moves. */
+.nx-sheets { display: grid; min-width: 0; border-radius: var(--ix-radius); background: var(--ix-panel); color: var(--ix-text); }
+.nx-sheet { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 66fr) minmax(0, 34fr); min-width: 0; visibility: hidden; opacity: 0; }
+.nx-board:has([value='idea']:checked) #nx-idea,
+.nx-board:has([value='skill']:checked) #nx-skill,
+.nx-board:has([value='starting']:checked) #nx-starting,
+.nx-board:has([value='solo']:checked) #nx-solo,
+.nx-board:has([value='running']:checked) #nx-running,
+.nx-board:has([value='established']:checked) #nx-established { visibility: visible; opacity: 1; transition: opacity var(--ix-dur-base) var(--ix-ease-out); }
+
+.nx-sheet__plan { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2vw, 28px) clamp(18px, 2.2vw, 32px); }
+.nx-sheet__title { margin: 0 0 14px; font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1.2; letter-spacing: -0.015em; }
+.nx-steps { margin: 0; padding: 0; list-style: none; }
+.nx-step { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--ix-rule); }
+.nx-step__n { font-weight: 700; font-size: var(--dot-text-body-size); font-variant-numeric: tabular-nums; text-align: center; color: var(--ix-text-3); }
+.nx-step__t strong { font-weight: 500; font-size: var(--dot-text-body-size); line-height: 1.35; }
+.nx-step__who { color: var(--ix-text-3); font-size: var(--dot-text-small-size); white-space: nowrap; }
+.nx-step.is-later { border-top-style: dashed; border-top-color: var(--ix-rule-strong); }
+/* The next step is a plate, the way a container is marked: graphite with the yellow on it. */
+.nx-step.is-next { grid-template-columns: 34px minmax(0, 1fr) auto; margin: 0 calc(-1 * clamp(8px, 1vw, 14px)); padding: 14px clamp(8px, 1vw, 14px); border: 0; border-radius: var(--ix-radius); background: #1b2124; color: #fff; }
+.nx-step.is-next + .nx-step { border-top-color: transparent; }
+.nx-step.is-next .nx-step__n { color: var(--ix-stencil); font-weight: 800; font-size: var(--dot-text-h2-size); line-height: 1; }
+.nx-step.is-next strong { display: block; color: #fff; font-weight: 700; font-size: var(--dot-text-body-lg-size); }
+.nx-step.is-next .nx-step__who { color: #c3cbce; }
+.nx-step__flag { display: block; color: var(--ix-stencil); font-weight: 600; font-size: var(--dot-text-small-size); }
+/* By night the sheet is graphite itself, so the plate turns yellow and the marks keep a ground of their own. */
+@media (prefers-color-scheme: dark) {
+    .nx-step.is-next { background: var(--ix-stencil); }
+    .nx-step.is-next strong, .nx-step.is-next .nx-step__n, .nx-step.is-next .nx-step__flag, .nx-step.is-next .nx-step__who { color: #14181a; }
+    .nx-tools__mark { background: #232b2f; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .nx-board.is-moved .nx-step.is-next { animation: nx-plate var(--ix-dur-scene) var(--ix-ease-out); }
+    @keyframes nx-plate { from { clip-path: inset(0 100% 0 0 round 3px); } to { clip-path: inset(0 0 0 0 round 3px); } }
+}
+
+.nx-link { align-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-top: 6px; color: var(--ix-text); font-weight: 600; font-size: var(--dot-text-body-sm-size); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--ix-stencil); text-underline-offset: 5px; }
+.nx-link:hover, .nx-ask:hover { text-decoration-color: currentColor; }
+.nx-sheet a:focus-visible { outline: 3px solid var(--ix-ring); outline-offset: 2px; border-radius: var(--ix-radius-sm); }
+
+.nx-sheet__side { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px); border-radius: 0 var(--ix-radius) var(--ix-radius) 0; background: var(--ix-sunken); }
+.nx-sheet__side h3 { margin: 0 0 8px; color: var(--ix-text-2); font-weight: 600; font-size: var(--dot-text-body-sm-size); }
+.nx-tools { display: grid; gap: 6px; margin: 0 0 22px; padding: 0; list-style: none; }
+.nx-tools li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: var(--dot-text-body-size); }
+/* The logo files carry the name under the mark; the name is set beside it here, so only the mark shows. */
+.nx-tools__mark { flex: none; position: relative; width: 56px; height: 35px; overflow: hidden; border-radius: var(--ix-radius-sm); background: #1b2124; }
+.nx-tools__mark img { position: absolute; left: -10px; top: 0; width: 76px; height: 51px; max-width: none; }
+.nx-ask { text-wrap: pretty; color: var(--ix-text); font-weight: 600; font-size: var(--dot-text-body-size); line-height: 1.4; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--ix-knowledge); text-underline-offset: 4px; }
+.nx-sheet__join { margin: auto 0 0; padding-top: 20px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+
+@media (max-width: 1100px) {
+    .nx-sheet { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .nx-sheet__side { border-radius: 0 0 var(--ix-radius) 0; }
+    .nx-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nx-sheet__join { margin-top: 0; }
+}
+@media (max-width: 900px) {
+    .nx__head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; }
+    .nx-board { grid-template-columns: minmax(0, 1fr); }
+    /* Six lines become two columns of three, so the sheet starts within reach of a thumb. */
+    .nx-where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 12px; }
+    .nx-where__one, .nx-where__one:last-child { min-height: 52px; padding: 6px 12px; border: 1.5px solid rgb(20 24 26 / 0.5); border-radius: var(--ix-radius); font-size: var(--dot-text-body-size); }
+    .nx-where__one:hover { padding-left: 12px; }
+    .nx-where__one:has(input:checked) + .nx-where__one { border-color: rgb(20 24 26 / 0.5); }
+    .nx-where__one:has(input:checked) { border-color: var(--nx-ink); }
+    .nx-where__one:has(input:checked) { padding-left: 12px; border-radius: var(--ix-radius); background: var(--nx-ink); color: #fff; }
+    .nx-where__one:has(input:checked:focus-visible) { outline-color: #fff; }
+    .nx-sheet__side { border-radius: 0 0 var(--ix-radius) var(--ix-radius); }
+}
+@media (max-width: 560px) {
+    .nx__in { padding: 28px 16px 36px; }
+    .nx__title { font-size: clamp(2.35rem, 11.4vw, 3rem); }
+    .nx__lead { font-size: var(--dot-text-body-size); }
+    .nx__actions { flex-wrap: nowrap; margin-top: 18px; }
+    .ix-btn.nx-btn { flex: 0 1 auto; padding: 0 18px; }
+    .ix-btn.nx-btn--ink { flex: 1 1 auto; }
+    .nx-step { grid-template-columns: 26px minmax(0, 1fr); gap: 2px 10px; }
+    .nx-step.is-next { grid-template-columns: 26px minmax(0, 1fr); }
+    .nx-step__who { grid-column: 2; }
+    .nx-tools { grid-template-columns: minmax(0, 1fr); }
+}

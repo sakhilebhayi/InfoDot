@@ -1,0 +1,190 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\HomepageEventController;
+use App\Models\OnboardingEvent;
+use App\Models\ProcessTemplate;
+use App\Models\User;
+use App\Services\Growth\OnboardingFunnel;
+use App\Support\HomepageVersions;
+use App\Support\NextSteps;
+use App\Support\Processes\TemplateDrafts;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Laravel\Jetstream\Jetstream;
+use Tests\TestCase;
+
+/**
+ * Owner brief, 2026-12-27: the next step page. The hero shows only what the published library holds, both ways in are in it, the situation a
+ * visitor chooses goes with them to the company form, and every homepage is counted on its own so they can be compared.
+ */
+class HomepageNextStepTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const BROWSER = ['User-Agent' => 'Mozilla/5.0 (Macintosh) Safari/605'];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        HomepageVersions::choose('next', null);
+    }
+
+    private function publish(): void
+    {
+        User::factory()->create(['email' => (string) config('knowledge.official.email')]);
+        foreach ((array) glob(database_path('processes/templates_batch*.php')) as $path) {
+            TemplateDrafts::load((string) $path);
+        }
+        ProcessTemplate::query()->whereIn('slug', array_column((array) config('homepage.next_steps'), 'process'))->update(['status' => ProcessTemplate::PUBLISHED]);
+    }
+
+    private function signUp(string $email): User
+    {
+        $this->post('/register', [
+            'name' => 'Sign Up', 'email' => $email, 'password' => 'green-kettle-river-9', 'password_confirmation' => 'green-kettle-river-9',
+            'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
+        ])->assertRedirect();
+
+        return User::where('email', $email)->sole();
+    }
+
+    private function counted(string $event): int
+    {
+        return (int) DB::table('homepage_events')->where('event', $event)->sum('count');
+    }
+
+    public function test_the_hero_says_what_infodot_is_and_holds_both_ways_in(): void
+    {
+        $this->publish();
+        $html = (string) $this->get('/')->assertOk()->getContent();
+        $hero = substr($html, (int) strpos($html, '<section class="nx"'), (int) strpos($html, 'class="ho-chain"') - (int) strpos($html, '<section class="nx"'));
+
+        $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertStringContainsString('Every business has a next step. <span>Find yours.</span></h1>', $hero);
+        $this->assertStringContainsString('step-by-step business processes, researched answers and connected tools', $hero);
+        $this->assertStringContainsString('href="'.route('register', ['from' => 'hero']).'"', $hero);
+        $this->assertStringContainsString('href="'.route('login').'"', $hero);
+        $this->assertStringNotContainsString('Where is your business today?', $html, 'the hero already asks it');
+        $this->assertStringNotContainsString('Set up your office', $html);
+    }
+
+    public function test_every_situation_opens_a_published_process_with_its_real_steps(): void
+    {
+        $this->publish();
+        $html = html_entity_decode((string) $this->get('/')->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+        $situations = NextSteps::get();
+
+        $this->assertSame(array_keys((array) config('homepage.next_steps')), array_column($situations, 'key'));
+        foreach ($situations as $situation) {
+            $template = ProcessTemplate::published()->where('slug', $situation['slug'])->sole();
+            $this->assertNotNull(NextSteps::stage($situation['stage']), $situation['key'].' names a stage the company form offers');
+            $this->assertStringContainsString($situation['says'], $html);
+            $this->assertStringContainsString('href="'.route('process-library.show', $situation['slug']).'"', $html);
+            $this->assertStringContainsString('Read all '.count($template->steps).' steps', $html);
+            $this->assertCount(5, $situation['steps']);
+            foreach ($situation['steps'] as $step) {
+                $this->assertSame($template->steps[$step['number'] - 1]['title'], $step['title']);
+            }
+        }
+        $running = collect($situations)->firstWhere('key', 'running');
+        $this->assertSame('finance', $running['steps'][2]['opens'], 'the invoice step opens Dot.Finance');
+    }
+
+    /** The stylesheet shows a sheet by its situation's key, so a new situation needs its line there. */
+    public function test_every_situation_has_its_rule_in_the_stylesheet_and_its_question_in_the_library(): void
+    {
+        $css = (string) file_get_contents(resource_path('css/infodot/49-home-next.css'));
+        $questions = '';
+        foreach (glob(database_path('knowledge-questions/{,*/}*.md'), GLOB_BRACE) ?: [] as $file) {
+            $questions .= substr((string) file_get_contents($file), 0, 200)."\n";
+        }
+        foreach ((array) config('homepage.next_steps') as $key => $situation) {
+            $this->assertStringContainsString("[value='$key']:checked) #nx-$key", $css);
+            $this->assertStringContainsString('key: '.$situation['question']."\n", $questions);
+        }
+    }
+
+    public function test_a_process_that_is_not_published_is_left_out(): void
+    {
+        $this->publish();
+        ProcessTemplate::where('slug', 'registering-the-business')->update(['status' => ProcessTemplate::IN_REVIEW, 'updated_at' => now()->addMinute()]);
+
+        $this->get('/')->assertOk()->assertDontSee('id="nx-starting"', false)->assertSee('id="nx-idea"', false);
+    }
+
+    public function test_without_a_library_the_hero_still_stands(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Find yours.')->assertSee('Create your account')->assertDontSee('nx-board', false)->assertSee('Where is your business today?');
+    }
+
+    public function test_a_member_is_greeted_and_not_asked_to_join(): void
+    {
+        $member = User::factory()->create(['name' => 'Thandi Mokoena', 'email_verified_at' => now()]);
+        $this->actingAs($member)->get('/')->assertOk()->assertSee('Welcome back, Thandi.')->assertDontSee('Create your account')->assertDontSee('data-home-shown', false);
+    }
+
+    public function test_the_chosen_situation_is_filled_in_on_the_company_form(): void
+    {
+        $this->get('/register?from=hero&stage=starting')->assertOk();
+        $user = $this->signUp('stage@example.com');
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $html = (string) $this->actingAs($user)->get(route('onboarding.business'))->assertOk()->assertSee('From what you chose on the homepage.')->getContent();
+        $this->assertMatchesRegularExpression('/<option value="starting"\s+selected/', $html);
+    }
+
+    public function test_a_stage_that_is_not_offered_is_ignored(): void
+    {
+        $this->get('/register?stage=<script>')->assertOk();
+        $this->assertNull(session('signup.stage'));
+        $this->get('/register?stage[]=idea')->assertOk();
+        $this->assertNull(session('signup.stage'));
+    }
+
+    public function test_every_homepage_says_which_one_it_is_and_its_presses_are_counted_apart(): void
+    {
+        foreach (HomepageVersions::keys() as $key) {
+            HomepageVersions::choose($key, null);
+            $this->get('/')->assertOk()->assertSee('data-home-shown="'.$key.'"', false);
+            foreach (['shown', 'join', 'signin'] as $what) {
+                $this->withHeaders(self::BROWSER)->post('/home/track/'.$what.'_'.$key)->assertNoContent();
+            }
+        }
+        $this->post('/home/track/signedin_next')->assertNotFound();
+
+        $this->assertSame(['shown' => 1, 'join' => 1, 'signin' => 1, 'signedin' => 0], HomepageEventController::byVersion()['story']);
+        $this->assertNotContains('shown_story', array_column(HomepageEventController::totals(), 'event'), 'kept out of the shared list');
+    }
+
+    public function test_an_account_and_a_sign_in_are_counted_for_the_homepage_seen_before_them(): void
+    {
+        $this->get('/')->assertOk();
+        $user = $this->signUp('seen@example.com');
+        $this->assertSame('next', OnboardingEvent::where('user_id', $user->id)->where('step', 'account_created')->sole()->meta['home']);
+        $this->assertSame(0, $this->counted('signedin_next'), 'the sign-in that follows a new account is not counted as one');
+        $this->assertSame(1, app(OnboardingFunnel::class)->byHomepage()['next']['accounts']);
+
+        $this->post('/logout');
+        $this->get('/')->assertOk();
+        $this->post('/login', ['email' => 'seen@example.com', 'password' => 'green-kettle-river-9'])->assertRedirect();
+        $this->assertSame(1, $this->counted('signedin_next'));
+
+        $this->post('/logout');
+        $this->post('/login', ['email' => 'seen@example.com', 'password' => 'green-kettle-river-9'])->assertRedirect();
+        $this->assertSame(1, $this->counted('signedin_next'), 'a sign-in that did not follow the homepage is not counted');
+    }
+
+    public function test_looking_at_it_from_the_switch_page_is_not_counted_and_the_growth_centre_compares_them(): void
+    {
+        $official = User::factory()->create(['email' => config('knowledge.official.email'), 'email_verified_at' => now(), 'is_platform_admin' => true]);
+
+        $this->actingAs($official)->get(route('admin.homepage.preview', 'next'))->assertOk()->assertDontSee('data-home-shown', false);
+        $this->actingAs($official)->get(route('admin.homepage'))->assertOk()->assertSee('The next step page')->assertSee('New, not shown to visitors yet');
+        $this->view('admin.growth._funnel', [
+            'dropOffs' => [], 'funnel' => [], 'sources' => [], 'homepage' => HomepageEventController::totals(), 'capture' => [], 'insights' => null,
+            'homepages' => array_replace_recursive(HomepageEventController::byVersion(), app(OnboardingFunnel::class)->byHomepage()),
+        ])->assertSee('Homepages compared')->assertSee('The next step page');
+    }
+}
