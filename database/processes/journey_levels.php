@@ -144,4 +144,18 @@ return [
     'managing-long-illness-or-injury' => 4,
     'running-health-and-safety-representatives-and-the-committee' => 4,
     'reviewing-doubtful-debts-and-writing-off-bad-debts' => 5,
+
+    // Business Operating System R8: the first industry packs, for shops, restaurants and builders.
+    'choosing-the-range-and-buying-for-the-season' => 3,
+    'planning-prices-promotions-and-markdowns' => 3,
+    'preventing-stock-loss-in-a-shop' => 3,
+    'cashing-up-the-till-at-the-end-of-a-shift' => 3,
+    'doing-the-daily-food-safety-checks' => 3,
+    'costing-recipes-and-pricing-the-menu' => 3,
+    'training-food-handlers-and-keeping-the-records' => 3,
+    'closing-a-restaurant-shift-with-cash-cards-and-tips' => 3,
+    'pricing-a-building-job-from-the-drawings' => 3,
+    'opening-a-building-site-with-its-safety-file' => 3,
+    'keeping-a-daily-site-diary' => 3,
+    'handling-changes-and-claiming-progress-payments' => 3,
 ];

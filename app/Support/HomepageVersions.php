@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * The homepages InfoDot has had, kept so the official account can choose which one visitors see (owner, 2026-12-26).
+ * Each version is a page body on today's public layout; the choice is one row in site_settings.
+ */
+final class HomepageVersions
+{
+    public const DEFAULT = 'office';
+
+    private const CACHE_KEY = 'site.homepage';
+
+    /**
+     * @var array<string, array{name: string, live: string, about: string, view: string}>
+     */
+    public const VERSIONS = [
+        'search' => [
+            'name' => 'Search first',
+            'live' => '28 October to 23 November 2026',
+            'about' => '"Find practical business solutions." A search box over a photograph, the platform logos and the researched library.',
+            'view' => 'home.search.page',
+        ],
+        'allinone' => [
+            'name' => 'All in one place',
+            'live' => '23 to 25 November 2026',
+            'about' => '"Your business, all in one place." Discover, Manage and Grow, how it works, and the tools by goal.',
+            'view' => 'home.allinone.page',
+        ],
+        'story' => [
+            'name' => 'The story page',
+            'live' => '26 November to 5 December 2026',
+            'about' => '"A better, more connected way to build your business." The dream, the reality, four things every business needs, and the journey in four steps.',
+            'view' => 'home.story.page',
+        ],
+        'question' => [
+            'name' => 'The question page',
+            'live' => '6 to 11 December 2026',
+            'about' => '"How\'s business going? Really." Questions from a business owner\'s day over photographs, each answered by the part of InfoDot that helps.',
+            'view' => 'home.question.page',
+        ],
+        'plain' => [
+            'name' => 'The plain page',
+            'live' => '11 to 13 December 2026',
+            'about' => '"InfoDot helps businesses start, run and grow." What InfoDot is, how it works in four points, and the public templates.',
+            'view' => 'home.plain.page',
+        ],
+        'office' => [
+            'name' => 'The digital office',
+            'live' => 'From 13 December 2026',
+            'about' => '"Your business gets an office." Where you are in the journey, the step-by-step processes, and the Dot platforms that do the work.',
+            'view' => 'welcome',
+        ],
+    ];
+
+    public static function current(): string
+    {
+        $key = Cache::rememberForever(self::CACHE_KEY, function (): string {
+            if (! Schema::hasTable('site_settings')) {
+                return self::DEFAULT;
+            }
+
+            return (string) (DB::table('site_settings')->where('key', 'homepage')->value('value') ?? self::DEFAULT);
+        });
+
+        return array_key_exists($key, self::VERSIONS) ? $key : self::DEFAULT;
+    }
+
+    public static function view(?string $key = null): string
+    {
+        return self::VERSIONS[$key ?? self::current()]['view'] ?? self::VERSIONS[self::DEFAULT]['view'];
+    }
+
+    public static function choose(string $key, ?int $userId): void
+    {
+        DB::table('site_settings')->updateOrInsert(['key' => 'homepage'], ['value' => $key, 'updated_by' => $userId, 'updated_at' => now(), 'created_at' => now()]);
+        Cache::forget(self::CACHE_KEY);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public static function keys(): array
+    {
+        return array_keys(self::VERSIONS);
+    }
+}

@@ -37,6 +37,20 @@ use Illuminate\Support\Str;
  * @property Carbon|null $follow_up_on
  * @property Carbon|null $follow_up_notified_at
  * @property Carbon|null $closed_at
+ * @property string $priority
+ * @property Carbon|null $answer_by
+ * @property Carbon|null $solved_asked_at
+ * @property bool|null $solved
+ * @property string|null $sale_stage
+ * @property int|null $sale_value
+ * @property Carbon|null $sale_month
+ * @property string|null $sale_lost_reason
+ * @property Carbon|null $sale_settled_at
+ * @property string|null $lead_source
+ * @property string|null $lead_name
+ * @property string|null $lead_phone
+ * @property string|null $lead_email
+ * @property Carbon|null $lead_cleared_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
@@ -53,6 +67,33 @@ class Enquiry extends Model
     public const RESOLVED = 'resolved';
 
     public const CLOSED = 'closed';
+
+    /** The category of a customer who needs help with something they bought: a support request, see App\Services\Enquiries\CustomerSupport. */
+    public const SUPPORT = 'support';
+
+    /** How soon a support request needs an answer. The customer never sees it. */
+    public const PRIORITIES = ['high' => 'High', 'normal' => 'Normal', 'low' => 'Low'];
+
+    public const SALE_NEW = 'new';
+
+    public const SALE_WON = 'won';
+
+    public const SALE_LOST = 'lost';
+
+    /** Where a possible sale stands (App\Services\Enquiries\SalesPipeline). The customer never sees it. */
+    public const SALE_STAGES = [self::SALE_NEW => 'New', 'contacted' => 'Contacted', 'quoted' => 'Quoted', self::SALE_WON => 'Won', self::SALE_LOST => 'Lost'];
+
+    public const SALE_OPEN = [self::SALE_NEW, 'contacted', 'quoted'];
+
+    public const SALE_LOST_REASONS = [
+        'price' => 'The price', 'other_choice' => 'They chose someone else', 'not_needed' => 'They no longer need it',
+        'no_answer' => 'They stopped answering', 'cannot' => 'We could not do it', 'other' => 'Another reason',
+    ];
+
+    /** How someone asked, when the business added them itself. */
+    public const LEAD_SOURCES = [
+        'call' => 'They called', 'visit' => 'They came in', 'email' => 'They sent an email', 'message' => 'They sent a message', 'referred' => 'Someone referred them', 'other' => 'Another way',
+    ];
 
     /** R-66 phase 3: the category of an appointment request, sent to a business with no published calendar. Not offered in the message form. */
     public const APPOINTMENT = 'appointment';
@@ -95,6 +136,8 @@ class Enquiry extends Model
 
     protected $fillable = ['subject', 'category'];
 
+    protected $attributes = ['priority' => 'normal'];
+
     protected function casts(): array
     {
         return [
@@ -104,6 +147,15 @@ class Enquiry extends Model
             'follow_up_on' => 'date',
             'follow_up_notified_at' => 'datetime',
             'closed_at' => 'datetime',
+            'answer_by' => 'datetime',
+            'solved_asked_at' => 'datetime',
+            'solved' => 'boolean',
+            'sale_value' => 'integer',
+            'sale_month' => 'date',
+            'sale_settled_at' => 'datetime',
+            'lead_phone' => 'encrypted',
+            'lead_email' => 'encrypted',
+            'lead_cleared_at' => 'datetime',
             'requested_on' => 'date',
             'appointment_at' => 'datetime',
             'appointment_decided_at' => 'datetime',
@@ -154,6 +206,24 @@ class Enquiry extends Model
     public function scopeActive(Builder $query): void
     {
         $query->whereNotIn('status', [self::RESOLVED, self::CLOSED]);
+    }
+
+    /** @param Builder<Enquiry> $query only what somebody sent through InfoDot, not what the business added itself */
+    public function scopeReceived(Builder $query): void
+    {
+        $query->whereNull('lead_source');
+    }
+
+    /** A lead the business added itself: nobody sent it, so there is no conversation. */
+    public function isByHand(): bool
+    {
+        return $this->lead_source !== null;
+    }
+
+    /** Who it is from, for the business. */
+    public function fromLabel(): string
+    {
+        return $this->isByHand() ? ($this->lead_name ?? 'Details removed') : ($this->customer->name ?? 'A former InfoDot user');
     }
 
     public function isClosed(): bool

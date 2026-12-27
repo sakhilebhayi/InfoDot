@@ -27,6 +27,6 @@ final class Departments
             }
         }
 
-        return IndustryLibrary::departmentOf($slug);
+        return IndustryPacks::departmentOf($slug) ?? IndustryLibrary::departmentOf($slug);
     }
 }

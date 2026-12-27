@@ -102,4 +102,16 @@ return [
     'retrenching-employees-fairly' => [[4, 'Keep a consultation log and a scoring sheet', 'sheet.new_spreadsheet']],
     'preparing-the-employment-equity-plan-and-report' => [[5, 'Check progress against the targets every quarter', 'sheet.new_spreadsheet']],
     'running-health-and-safety-representatives-and-the-committee' => [[8, 'Use one inspection sheet and one action list each month', 'sheet.new_spreadsheet']],
+
+    // Business Operating System R8: the first industry packs.
+    'choosing-the-range-and-buying-for-the-season' => [[2, 'Set the buying budget', 'sheet.new_spreadsheet']],
+    'planning-prices-promotions-and-markdowns' => [[1, 'Work out what the offer costs you', 'sheet.new_spreadsheet']],
+    'preventing-stock-loss-in-a-shop' => [[3, 'Write down every loss on the day it happens', 'forms.new_form'], [9, 'Review losses every month and act on the biggest cause', 'sheet.new_spreadsheet']],
+    'cashing-up-the-till-at-the-end-of-a-shift' => [[0, 'Set the cash-up rules and the sheet', 'sheet.new_spreadsheet']],
+    'doing-the-daily-food-safety-checks' => [[2, 'Read and record the cold and frozen temperatures', 'forms.new_form']],
+    'costing-recipes-and-pricing-the-menu' => [[2, 'Add up the cost of one portion', 'sheet.new_spreadsheet']],
+    'training-food-handlers-and-keeping-the-records' => [[2, 'Prepare a short programme for your own kitchen', 'docs.new_document']],
+    'pricing-a-building-job-from-the-drawings' => [[3, 'Measure the quantities, trade by trade', 'sheet.new_spreadsheet']],
+    'keeping-a-daily-site-diary' => [[0, 'Choose who writes the diary and what every page must show', 'forms.new_form']],
+    'handling-changes-and-claiming-progress-payments' => [[7, 'Send the claim, invoice the approved amount and follow up', 'finance.new_invoice'], [8, 'Keep a change register and a claim register for each job', 'sheet.new_spreadsheet']],
 ];

@@ -28,5 +28,8 @@
                 @if ($n === 1)</details>@endif
             @endforeach
         @endif
+        @if (app(\App\Services\Decisions\DecisionsFeature::class)->available())
+            <p class="ix-yd-tray__all"><a href="{{ route('business.decisions', $team) }}">See the decisions waiting for you</a></p>
+        @endif
     </div>
 </section>
