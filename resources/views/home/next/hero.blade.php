@@ -47,6 +47,13 @@
             @endforeach
         </div>
 
+        {{-- The photographs never stop drifting by themselves, so they can be stopped (WCAG 2.2.2). A checkbox, so it works without a script. --}}
+        <label class="nx-still">
+            <input type="checkbox" name="nx-still" autocomplete="off" aria-label="Stop the photograph moving">
+            <svg class="nx-still__stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>
+            <svg class="nx-still__play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
+        </label>
+
         @if ($situations !== [])
             <fieldset class="nx-where">
                 <legend>What are you working on?</legend>

@@ -232,6 +232,7 @@ if (nx) {
         join.href = url.toString();
     };
     nx.addEventListener('change', (e) => {
+        if (e.target.name !== 'nx-where') return;
         nx.classList.add('is-moved');
         carry(e.target.dataset.stage);
     });
@@ -303,7 +304,7 @@ if (trackBase && csrf && navigator.sendBeacon) {
             if (path === '/login') send(`signin_${shown}`);
         });
     }
-    document.querySelector('[data-nx]')?.addEventListener('change', (e) => send(`pick_${e.target.value}`));
+    document.querySelector('[data-nx]')?.addEventListener('change', (e) => { if (e.target.name === 'nx-where') send(`pick_${e.target.value}`); });
     if ('IntersectionObserver' in window) {
         const seen = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {

@@ -20,7 +20,7 @@
 .ix-btn.nx-btn--line:hover { background: rgb(20 24 26 / 0.1); color: var(--nx-ink); }
 .nx .ix-btn:focus-visible { outline: 3px solid var(--nx-ink); outline-offset: 3px; }
 
-.nx__media { grid-area: 1 / 2; position: relative; min-height: clamp(340px, 37vw, 540px); background: #1b2124; }
+.nx__media { grid-area: 1 / 2; position: relative; overflow: hidden; min-height: clamp(340px, 37vw, 540px); background: #1b2124; }
 .nx__media picture { display: none; }
 .nx__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -60,9 +60,32 @@
 .nx-where__one:has(input:checked:focus-visible) { outline-color: var(--ix-stencil); }
 
 @media (prefers-reduced-motion: no-preference) {
-    .nx.is-moved .nx__media picture { animation: nx-photo var(--ix-dur-scene) var(--ix-ease-out); }
-    @keyframes nx-photo { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+    .nx.is-moved .nx__media picture { animation: nx-photo var(--ix-dur-scene-slow) var(--ix-ease-out); }
+    @keyframes nx-photo { from { opacity: 0; } to { opacity: 1; } }
+    /* Each photograph drifts like a slow camera (owner, 2026-12-27): in, or out, or along, there and back. The scale always covers the drift,
+       so no edge shows, and it turns about the part that matters. The pause control stops it. */
+    .nx__media img { will-change: transform; animation: nx-drift 26s ease-in-out infinite alternate; }
+    .nx:has(.nx-still input:checked) .nx__media img { animation-play-state: paused; }
+    @keyframes nx-drift { from { transform: var(--nx-from); } to { transform: var(--nx-to); } }
 }
+.nx__media { --nx-from: scale(1.01); --nx-to: scale(1.14); }
+.nx__media [data-nx-photo='starting'] img { transform-origin: 62% 32%; }
+.nx__media [data-nx-photo='operations'] { --nx-from: scale(1.12) translateX(3.5%); --nx-to: scale(1.12) translateX(-3.5%); }
+.nx__media [data-nx-photo='growth'] { --nx-from: scale(1.15); --nx-to: scale(1.01); }
+.nx__media [data-nx-photo='growth'] img { transform-origin: 54% 40%; }
+.nx__media [data-nx-photo='knowledge'] img { transform-origin: 56% 36%; }
+.nx__media [data-nx-photo='team'] { --nx-from: scale(1.12) translateX(-3%); --nx-to: scale(1.12) translateX(3%); }
+.nx__media [data-nx-photo='team'] img { transform-origin: 50% 25%; }
+.nx__media [data-nx-photo='opportunities'] { --nx-from: scale(1.14) translateX(-4%); --nx-to: scale(1.14) translateX(4%); }
+
+.nx-still { grid-area: 1 / 2; place-self: end; position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; color: #fff; cursor: pointer; }
+.nx-still::before { content: ''; grid-area: 1 / 1; width: 30px; height: 30px; border-radius: var(--ix-radius); background: #1b2124; }
+.nx-still input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nx-still svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: currentColor; pointer-events: none; }
+.nx-still:has(input:focus-visible)::before { outline: 3px solid var(--ix-stencil); }
+.nx-still__play, .nx-still:has(input:checked) .nx-still__stop { display: none; }
+.nx-still:has(input:checked) .nx-still__play { display: block; }
+@media (prefers-reduced-motion: reduce) { .nx-still { display: none; } }
 
 @media (max-width: 900px) {
     .nx { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
@@ -71,6 +94,7 @@
     .nx__media [data-nx-photo='starting'] img, .nx__media [data-nx-photo='team'] img { object-position: 50% 18%; }
     .nx__media [data-nx-photo='growth'] img { object-position: 50% 30%; }
     .nx__media [data-nx-photo='knowledge'] img { object-position: 50% 38%; }
+    .nx-still { grid-area: 1 / 1; }
     .nx__text { grid-area: 2 / 1; padding: 26px 24px 28px; }
     .nx__title { align-items: start; font-size: clamp(1.9rem, 8.6vw, 3.25rem); }
     .nx__lead { margin-top: 14px; }

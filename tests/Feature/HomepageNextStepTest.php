@@ -74,6 +74,7 @@ class HomepageNextStepTest extends TestCase
         $this->assertStringNotContainsString('ho-chain', $html, 'one row of six is enough');
         $this->assertSame(1, substr_count($hero, 'fetchpriority="high"'), 'only the first photograph is fetched with the page');
         $this->assertSame(5, substr_count($hero, 'loading="lazy"'));
+        $this->assertStringContainsString('aria-label="Stop the photograph moving"', $hero, 'a picture that keeps moving can be stopped');
     }
 
     public function test_every_situation_opens_a_published_process_with_its_real_first_step(): void
