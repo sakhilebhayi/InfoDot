@@ -6,6 +6,7 @@ use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
+use App\Support\Knowledge\LinkedContent;
 use App\Support\Processes\IndustryLibrary;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Http\RedirectResponse;
@@ -67,6 +68,7 @@ class ProcessTemplateController extends Controller
             'template' => $template,
             'level' => $level,
             'steps' => $template->stepsForLevel($level),
+            'linked' => app(LinkedContent::class)->process($template),
             'roleNames' => BusinessProcessController::roles(),
             'canUse' => $this->access->drafts($request->user(), $team),
         ]);
