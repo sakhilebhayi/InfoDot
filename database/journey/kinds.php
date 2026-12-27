@@ -38,12 +38,8 @@ return [
         'guest-house' => ['name' => 'Guest house or B&B', 'industry' => 'hospitality', 'words' => ['bed and breakfast', 'bnb', 'accommodation', 'lodge', 'rooms'], 'question' => 'how-to-start-a-guest-house-or-bnb', 'traits' => ['premises']],
 
         // Building and repairs
-        'builder' => ['name' => 'Building contractor', 'industry' => 'construction', 'words' => ['builder', 'building', 'construction', 'bricklayer', 'houses'], 'question' => 'how-to-start-a-building-or-construction-business', 'traits' => ['jobs', 'equipment']],
         'renovations' => ['name' => 'Home renovations', 'industry' => 'construction', 'words' => ['renovator', 'alterations', 'home improvements'], 'question' => 'how-to-start-a-home-renovation-business-that-uses-subcontractors', 'traits' => ['jobs', 'equipment']],
-        'painting' => ['name' => 'Painting contractor', 'industry' => 'construction', 'words' => ['painter', 'house painting'], 'question' => 'how-to-start-a-painting-contractor-business', 'traits' => ['jobs', 'equipment']],
-        'plumbing' => ['name' => 'Plumbing', 'industry' => 'construction', 'words' => ['plumber', 'geysers', 'drains', 'pipes', 'leaks'], 'question' => null, 'traits' => ['jobs', 'equipment']],
         'handyman' => ['name' => 'Handyman or home maintenance', 'industry' => 'construction', 'words' => ['odd jobs', 'repairs at home', 'maintenance'], 'question' => 'how-to-start-a-handyman-or-home-maintenance-business', 'traits' => ['jobs', 'equipment']],
-        'landscaping' => ['name' => 'Landscaping and paving', 'industry' => 'construction', 'words' => ['paving', 'landscaper'], 'question' => 'how-to-start-a-landscaping-and-paving-business', 'traits' => ['jobs', 'equipment']],
 
         // Services to homes and people
         'cleaning' => ['name' => 'Cleaning', 'industry' => 'general', 'words' => ['cleaner', 'office cleaning', 'carpet cleaning', 'domestic cleaning'], 'question' => 'how-to-start-a-cleaning-business', 'traits' => ['jobs', 'equipment']],
@@ -133,11 +129,33 @@ return [
     ],
 
     // The trades of the skills catalogue, by their key there: what is usual, and the industry of the business profile.
+    // `replaces` names the general kind it takes the place of.
     'trades' => [
         'electrical-contracting' => ['industry' => 'construction', 'words' => ['electrician', 'electrical', 'wiring'], 'traits' => ['jobs', 'equipment']],
         'network-installation' => ['industry' => 'technology', 'words' => ['network installer', 'wifi', 'cabling'], 'traits' => ['jobs', 'equipment']],
         'cctv-and-access-control' => ['industry' => 'technology', 'words' => ['cameras', 'cctv', 'alarms', 'security systems'], 'traits' => ['jobs', 'equipment']],
         'motor-workshop' => ['industry' => 'general', 'words' => ['mechanic', 'garage', 'car repairs', 'car service'], 'traits' => ['premises', 'jobs', 'equipment']],
         'furniture-making' => ['industry' => 'manufacturing', 'words' => ['carpenter', 'furniture', 'joinery', 'woodwork', 'cupboards'], 'traits' => ['premises', 'jobs', 'equipment']],
+        'plumbing' => ['industry' => 'construction', 'words' => ['plumber', 'geysers', 'drains', 'pipes', 'leaks'], 'traits' => ['jobs', 'equipment']],
+        'small-building' => ['industry' => 'construction', 'words' => ['builder', 'building contractor', 'building', 'construction', 'bricklayer', 'houses'], 'question' => 'how-to-start-a-building-or-construction-business', 'traits' => ['jobs', 'equipment']],
+        'roofing' => ['industry' => 'construction', 'words' => ['roofer', 'roofs'], 'traits' => ['jobs', 'equipment']],
+        'waterproofing' => ['industry' => 'construction', 'words' => ['damp proofing', 'leaking roofs'], 'traits' => ['jobs', 'equipment']],
+        'painting' => ['industry' => 'construction', 'words' => ['painter', 'house painting', 'painting contractor'], 'question' => 'how-to-start-a-painting-contractor-business', 'traits' => ['jobs', 'equipment']],
+        'tiling' => ['industry' => 'construction', 'words' => ['tiler', 'tiles', 'floors', 'flooring'], 'traits' => ['jobs', 'equipment']],
+        'ceilings-and-drywall' => ['industry' => 'construction', 'words' => ['ceilings', 'drywall', 'partitions'], 'traits' => ['jobs', 'equipment']],
+        'paving-and-landscaping' => ['industry' => 'construction', 'words' => ['paving', 'landscaper', 'landscaping'], 'question' => 'how-to-start-a-landscaping-and-paving-business', 'traits' => ['jobs', 'equipment']],
+        'welding-and-steelwork' => ['industry' => 'manufacturing', 'words' => ['welder', 'steel', 'gates', 'burglar bars'], 'traits' => ['premises', 'jobs', 'equipment']],
+        'aluminium-and-glass' => ['industry' => 'manufacturing', 'words' => ['glazier', 'windows', 'glass', 'shower doors'], 'traits' => ['premises', 'jobs', 'equipment']],
+        // Added with the electrical and technical trades. One that is not in the catalogue yet is left out until it is.
+        'solar-and-inverters' => ['industry' => 'construction', 'words' => ['solar', 'inverters', 'solar panels', 'backup power'], 'traits' => ['jobs', 'equipment']],
+        'generators' => ['industry' => 'general', 'words' => ['generator repair', 'diesel mechanic'], 'traits' => ['jobs', 'equipment']],
+        'air-conditioning-and-refrigeration' => ['industry' => 'construction', 'words' => ['aircon', 'air conditioners', 'fridges', 'cold rooms'], 'traits' => ['jobs', 'equipment']],
+        'appliance-repairs' => ['industry' => 'general', 'words' => ['washing machines', 'stoves', 'appliances'], 'traits' => ['jobs', 'equipment']],
+        'motor-and-pump-repairs' => ['industry' => 'general', 'words' => ['pumps', 'motor rewinding', 'electric motors'], 'traits' => ['premises', 'jobs', 'equipment']],
+        'automation-and-control' => ['industry' => 'technology', 'words' => ['plc', 'control panels'], 'traits' => ['jobs', 'equipment']],
+        'gas-installation' => ['industry' => 'construction', 'words' => ['gas fitter', 'gas stoves', 'lpg'], 'traits' => ['jobs', 'equipment']],
+        'phone-and-computer-repairs' => ['industry' => 'technology', 'words' => ['cellphone repair', 'phones', 'laptop repair', 'screens'], 'question' => 'how-to-start-a-phone-and-computer-repair-business', 'replaces' => 'phone-repair', 'traits' => ['stock', 'premises', 'jobs', 'equipment']],
+        'fibre-installation' => ['industry' => 'technology', 'words' => ['fibre', 'splicing'], 'traits' => ['jobs', 'equipment']],
+        'electric-fences-and-gate-motors' => ['industry' => 'construction', 'words' => ['electric fence', 'gate motors', 'gate automation'], 'traits' => ['jobs', 'equipment']],
     ],
 ];

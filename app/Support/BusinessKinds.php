@@ -39,8 +39,9 @@ final class BusinessKinds
             $blank = ['industry' => null, 'question' => null, 'start' => null, 'run' => null, 'restricted' => null, 'can' => []];
 
             $all = array_map(fn (array $kind): array => [...$blank, ...$kind], $kinds);
-            foreach ($trades as $key => $trade) {
+            foreach (array_intersect_key($trades, $catalogue) as $key => $trade) {
                 $skill = $catalogue[$key];
+                unset($all[$trade['replaces'] ?? ''], $trade['replaces']);
                 $all[$key] = [...$blank, 'name' => $skill['name'], 'start' => $skill['start'], 'run' => $skill['run'], 'restricted' => $skill['restricted'], 'can' => $skill['can'], ...$trade];
             }
             uasort($all, fn (array $a, array $b): int => strcasecmp($a['name'], $b['name']));

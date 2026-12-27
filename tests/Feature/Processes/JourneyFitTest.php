@@ -19,6 +19,7 @@ use App\Services\Processes\ProcessService;
 use App\Services\Workspace\Progress;
 use App\Support\BusinessKinds;
 use App\Support\Industry;
+use App\Support\Processes\SkillCatalogue;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -142,6 +143,8 @@ class JourneyFitTest extends TestCase
     public function test_the_kinds_are_sound(): void
     {
         $slugs = ProcessTemplate::pluck('slug')->all();
+        // A trade added to the skills catalogue has to be a kind of business too, or its people cannot choose it.
+        $this->assertSame([], array_values(array_diff(array_keys(SkillCatalogue::all()), array_keys(BusinessKinds::all()))));
         foreach (BusinessKinds::all() as $key => $kind) {
             $this->assertSame([], array_diff($kind['traits'], BusinessKinds::TRAITS), $key);
             $this->assertDoesNotMatchRegularExpression('/[–—@]|\bfree\b|\bteams?\b/iu', $kind['name'], $key);
@@ -156,7 +159,7 @@ class JourneyFitTest extends TestCase
 
     public function test_people_find_their_kind_in_their_own_words(): void
     {
-        foreach (['spaza shop' => 'spaza', 'hair salon' => 'salon', 'bakery' => 'bak', 'I install cameras' => 'cctv', 'consultant' => 'consult', 'I sell clothes' => 'cloth', 'restaurant' => 'restaurant', 'plumber' => 'plumb', 'shop' => 'shop'] as $typed => $expected) {
+        foreach (['spaza shop' => 'spaza', 'hair salon' => 'salon', 'bakery' => 'bak', 'I install cameras' => 'cctv', 'consultant' => 'consult', 'I sell clothes' => 'cloth', 'restaurant' => 'restaurant', 'plumber' => 'plumb', 'builder' => 'build', 'painter' => 'paint', 'I tile floors' => 'til', 'welder' => 'weld', 'paving' => 'paving', 'shop' => 'shop'] as $typed => $expected) {
             $found = BusinessKinds::search($typed);
             $this->assertNotSame([], $found, $typed);
             $first = array_key_first($found);
@@ -333,7 +336,7 @@ class JourneyFitTest extends TestCase
         $this->assertNotSame([], app(JourneyFit::class)->waiting($this->team));
         $this->actingAs($this->owner)->get(route('business.journey.setup', $this->team))->assertOk()->assertSee('is still being checked');
 
-        $this->is('plumbing', ['stage' => 'running']);
+        $this->is('consulting', ['stage' => 'running']);
         $this->get(route('business.journey.setup', $this->team))->assertOk()->assertSee('no process written only for')->assertDontSee('is still being checked');
     }
 
@@ -364,7 +367,7 @@ class JourneyFitTest extends TestCase
         $this->assertSame('hospitality', $this->team->refresh()->industry);
         $this->assertSame(['restaurant', 'consulting'], array_keys(BusinessKinds::of($this->team)));
 
-        $this->post(route('business.journey.kind.store', $this->team), ['kind' => 'plumbing'])->assertSessionHasNoErrors();
+        $this->post(route('business.journey.kind.store', $this->team), ['kind' => 'cleaning'])->assertSessionHasNoErrors();
         $this->post(route('business.journey.kind.store', $this->team), ['kind' => 'electrical-contracting'])->assertSessionHasErrors('kind');
         $this->post(route('business.journey.kind.store', $this->team), ['kind' => 'no-such-kind'])->assertSessionHasErrors('kind');
 
