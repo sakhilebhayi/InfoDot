@@ -32,4 +32,16 @@ final class IndustryPacks
     {
         return collect(self::all())->map(fn (array $pack) => $pack['processes'][$slug] ?? null)->filter()->first();
     }
+
+    /** The kind of business a process was written for (a key of config/industries.php), or null when it is for every business. */
+    public static function industryOf(string $slug): ?string
+    {
+        foreach (self::all() as $industry => $pack) {
+            if (isset($pack['processes'][$slug])) {
+                return (string) $industry;
+            }
+        }
+
+        return null;
+    }
 }
