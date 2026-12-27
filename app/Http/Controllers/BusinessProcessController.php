@@ -13,6 +13,7 @@ use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessFormStarts;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
+use App\Services\Week\WeekFeature;
 use App\Support\Knowledge\LinkedContent;
 use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
@@ -118,6 +119,8 @@ class BusinessProcessController extends Controller
             // The list is asked of Dot.Forms only when an owner or administrator opens the chooser.
             'startForms' => $formStartsOn && $request->query('form') === 'choose' && $this->access->approves($user, $team) ? $this->formStarts->forms($user, $team) : null,
             'choosingForm' => $request->query('form') === 'choose',
+            // Guided onboarding G4: how often it comes round, behind its own switch.
+            'weekOn' => app(WeekFeature::class)->available(),
         ]);
     }
 

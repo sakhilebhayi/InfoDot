@@ -63,6 +63,11 @@ final class ProcessRuns
                 }
             }
 
+            // Guided onboarding G4: whatever started it, this is the one that was due.
+            if ($process->isDueAgain()) {
+                $process->moveOn();
+            }
+
             BusinessProcessEvent::record($process, $user, 'run_started', ['version' => $version->number, 'label' => $run->label], $run);
 
             return $run;

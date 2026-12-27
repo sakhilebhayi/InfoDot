@@ -17,6 +17,9 @@ use App\Services\Journey\WorkListFeature;
 use App\Services\Knowledge\FieldQuestions;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Week\Repeats;
+use App\Services\Week\WeekFeature;
+use App\Services\Week\WeeklyReview;
 use App\Services\Workspace\CompanyActivity;
 use App\Services\Workspace\Office;
 use App\Services\Workspace\PlatformActivityFeed;
@@ -99,6 +102,11 @@ class HomeController extends Controller
         $people = $team->allUsers();
         $manages = $access->approves($user, $team);
         $company = $this->companySummary($user, $team, $people->count());
+        // Guided onboarding G4: what may start by itself does so before the desk is read, so the page already shows it.
+        $week = app(WeekFeature::class)->available();
+        if ($week) {
+            app(Repeats::class)->startDue($team);
+        }
         $desk = $this->desk($user, $team);
 
         $nextSteps = $desk['next_steps'] ?? [];
@@ -115,7 +123,9 @@ class HomeController extends Controller
         $shown = $work === null ? array_column($nextSteps, 'url') : $work['lines']->concat($work['aside'])->pluck('url')->all();
 
         // Guided onboarding G3: where the person stopped is the first thing on the page, and then not a second time in the list.
-        $continue = $work === null || ! app(ContinueFeature::class)->available() ? null : $work['lines']->firstWhere('kind', 'stopped');
+        $continues = $work !== null && app(ContinueFeature::class)->available();
+        $continue = $continues ? $work['lines']->first(fn (array $line): bool => $line['kind'] === 'stopped' || isset($line['stopped'])) : null;
+        $pressing = $continues ? $work['lines']->where('group', 1)->count() : 0;
         if ($work !== null && $continue !== null) {
             $work['lines'] = $work['lines']->reject(fn (array $line): bool => $line['key'] === $continue['key'])->values();
         }
@@ -134,6 +144,9 @@ class HomeController extends Controller
             'nextSteps' => $nextSteps,
             'work' => $work,
             'continue' => $continue,
+            // What is late or waits for the person on their own list, for the greeting.
+            'pressing' => $pressing,
+            'review' => $week && $work !== null ? app(WeeklyReview::class)->for($team, $user, $work['lines']) : null,
             'company' => $company,
             'today' => $today,
             'customers' => $workspace->customers($team, $user),

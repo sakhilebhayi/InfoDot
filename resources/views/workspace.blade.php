@@ -46,7 +46,9 @@
                     @endif
                     <p class="ix-yd-rec__hi" data-office-brief>
                         {{ $greeting }}, {{ $first }}. {{ now()->format('l j F') }}.@if ($role) You are {{ Str::lower($role) === 'owner' ? 'the owner' : 'an '.Str::lower($role) }}.@endif
-                        @if ($office['attention_total'] === 0)
+                        @if ($office['attention_total'] === 0 && $pressing > 0)
+                            {{ $pressing }} {{ $pressing === 1 ? 'thing' : 'things' }} on <a href="#work">your list</a> {{ $pressing === 1 ? 'is' : 'are' }} late or waiting for you.
+                        @elseif ($office['attention_total'] === 0)
                             Nothing needs you right now.
                         @else
                             {{ $office['attention_total'] }} {{ $office['attention_total'] === 1 ? 'thing needs' : 'things need' }} you, from {{ \Illuminate\Support\Arr::join($office['sources'], ', ', ' and ') }}.
@@ -65,11 +67,14 @@
             </aside>
 
             <div class="ix-yd__main">
+                @if ($review)
+                    @include('workspace._review', ['review' => $review])
+                @endif
                 @if ($continue)
                     {{-- Guided onboarding G3: the last thing this person did here, and the step that follows from it. --}}
                     <section class="ix-yd-cont" aria-labelledby="yd-cont-h" data-continue>
                         <h2 id="yd-cont-h">Continue where you stopped</h2>
-                        <ol class="ix-yd-work">@include('workspace._work-line', ['line' => $continue])</ol>
+                        <ol class="ix-yd-work">@include('workspace._work-line', ['line' => $continue, 'inContinue' => true])</ol>
                     </section>
                 @endif
                 {{-- This week: the figures that move, and what falls due on each day. --}}
