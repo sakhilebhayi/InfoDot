@@ -89,7 +89,7 @@
                         <details @if ($n === $p['current']) open @endif>
                             <summary>
                                 <span class="ix-jprog__name"><span class="ix-jdesk__lvl">{{ $n }}</span> {{ $level['name'] }}@if ($n === $p['current']) <span class="ix-chip ix-chip--info">Your level</span>@endif</span>
-                                <span class="ix-jprog__tally">{{ count($level['established']) }} established, {{ count($level['working']) }} in progress, {{ count($level['outstanding']) }} outstanding{{ $level['set_aside'] > 0 ? ', '.$level['set_aside'].' set aside' : '' }}</span>
+                                <span class="ix-jprog__tally">{{ count($level['established']) }} established, {{ count($level['working']) }} in progress, {{ count($level['outstanding']) }} outstanding{{ $level['set_aside'] > 0 ? ', '.$level['set_aside'].' set aside' : '' }}{{ $level['optional'] > 0 ? ', '.$level['optional'].' optional' : '' }}</span>
                             </summary>
                             <p class="ix-hint">{{ $level['about'] }}</p>
                             <div class="ix-jprog__cols">

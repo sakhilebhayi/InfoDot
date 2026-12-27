@@ -16,6 +16,7 @@ use App\Http\Controllers\BusinessFeatureController;
 use App\Http\Controllers\BusinessGoalController;
 use App\Http\Controllers\BusinessInboxController;
 use App\Http\Controllers\BusinessInsightsController;
+use App\Http\Controllers\BusinessKindController;
 use App\Http\Controllers\BusinessProcessController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessRelationshipController;
@@ -136,6 +137,11 @@ Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(
     Route::get('/setup', [JourneySetupController::class, 'show'])->name('.setup');
     // Business workspace, W2: where the business stands.
     Route::get('/progress', [JourneyProgressController::class, 'show'])->middleware('throttle:60,1,business.journey.progress')->name('.progress');
+    // Guided onboarding G1: the kind of business, and what it must do from earlier levels, behind the journey fit switch.
+    Route::get('/kind', [BusinessKindController::class, 'show'])->middleware('throttle:60,1,business.journey.kind')->name('.kind');
+    Route::post('/kind', [BusinessKindController::class, 'store'])->middleware('throttle:30,1,business.journey.write')->name('.kind.store');
+    Route::delete('/kind/{kind}', [BusinessKindController::class, 'destroy'])->middleware('throttle:30,1,business.journey.write')->name('.kind.destroy');
+    Route::post('/setup/earlier', [JourneySetupController::class, 'earlier'])->middleware('throttle:30,1,business.journey.write')->name('.setup.earlier');
     Route::post('/setup/employs', [JourneySetupController::class, 'employs'])->middleware('throttle:30,1,business.journey.write')->name('.setup.employs');
     Route::post('/setup/level', [JourneySetupController::class, 'chooseLevel'])->middleware('throttle:30,1,business.journey.write')->name('.setup.level');
     Route::post('/templates/{template}/start', [JourneyDeskController::class, 'start'])->middleware('throttle:10,1,business.processes.write')->name('.start');

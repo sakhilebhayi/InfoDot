@@ -2,13 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BusinessKind;
+use App\Models\BusinessProcess;
 use App\Models\JourneyAnswer;
 use App\Models\JourneySetting;
+use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Journey\JourneyFit;
 use App\Services\Journey\JourneySetup;
 use App\Services\Processes\ProcessAccess;
+use App\Support\BusinessKinds;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,7 +26,7 @@ use Illuminate\View\View;
  */
 class JourneySetupController extends Controller
 {
-    public function __construct(private JourneySetup $setup, private ProcessAccess $access) {}
+    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private JourneyFit $fit) {}
 
     public function show(Request $request, Team $team): View
     {
@@ -31,10 +36,18 @@ class JourneySetupController extends Controller
         $level = (int) $request->query('level', (string) $current);
         $level = isset($levels[$level]) ? $level : $current;
         $answers = $this->setup->answers($team);
+        $all = $this->setup->byLevel($team);
+        $fits = $this->fit->on() ? $this->fit->labels($team, collect($all)->flatten(1)) : [];
+        $has = $fits === [] ? [] : BusinessProcess::where('team_id', $team->id)->where('status', '!=', BusinessProcess::RETIRED)->pluck('source_template_id')->all();
+        foreach ($fits as $id => $fit) {
+            $fits[$id] = JourneyFit::unless($answers->has($id) || in_array($id, $has, true), $fit);
+        }
+        $leftOut = fn (ProcessTemplate $t): bool => ($fits[$t->id]['label'] ?? null) === JourneyFit::LEFT_OUT;
+        $order = array_flip(array_keys(JourneyFit::LABELS));
 
         $counts = [];
         foreach (array_keys($levels) as $n) {
-            $ids = $this->setup->templates($team, $n)->pluck('id');
+            $ids = $all[$n]->reject($leftOut)->pluck('id');
             $counts[$n] = ['total' => $ids->count(), 'answered' => $ids->filter(fn ($id) => $answers->has($id))->count()];
         }
 
@@ -45,7 +58,14 @@ class JourneySetupController extends Controller
             'level' => $level,
             'current' => $current,
             'suggested' => $this->setup->suggestedLevel($team),
-            'templates' => $this->setup->templates($team, $level),
+            'groups' => $all[$level]->reject($leftOut)->sortBy(fn (ProcessTemplate $t): int => $fits === [] ? 0 : $order[$fits[$t->id]['label']])->groupBy(fn (ProcessTemplate $t): string => $fits[$t->id]['label'] ?? ''),
+            'leftOut' => $all[$level]->filter($leftOut)->values(),
+            'fits' => $fits,
+            'earlier' => $this->setup->earlier($team),
+            'kinds' => $fits === [] ? null : BusinessKinds::of($team),
+            'words' => $fits === [] ? null : BusinessKind::where('team_id', $team->id)->whereNull('kind')->value('words'),
+            'stage' => $fits === [] ? null : $this->fit->stage($team),
+            'waiting' => $fits === [] ? [] : $this->fit->waiting($team),
             'answers' => $answers,
             'counts' => $counts,
             'canAnswer' => $this->access->approves($user, $team),
@@ -87,6 +107,22 @@ class JourneySetupController extends Controller
         return redirect()->route('business.journey.setup', $team)->with('status', $level === null
             ? 'Your level now follows your answers.'
             : 'Your level is now '.$level.'. '.ProcessShape::JOURNEY_LEVELS[$level]['name'].'.');
+    }
+
+    /** What the business must do from the levels before its own: all of the ones listed, or the ones ticked, are in place. */
+    public function earlier(Request $request, Team $team): RedirectResponse
+    {
+        abort_unless($this->fit->on(), 404);
+        $user = $this->answerer($request, $team);
+        // "All of these" takes the ones that were on the page, not whatever has joined the list since.
+        $data = $request->validate([
+            'all' => ['nullable', 'boolean'],
+            'listed' => ['required_with:all', 'array', 'max:50'], 'listed.*' => ['integer'],
+            'in_place' => ['required_without:all', 'array', 'max:50'], 'in_place.*' => ['integer'],
+        ], ['in_place.required_without' => 'Tick what is already in place.']);
+        $saved = $this->setup->settleEarlier($team, $user, array_map('intval', ($data['all'] ?? false) ? $data['listed'] : $data['in_place']));
+
+        return redirect()->route('business.journey.setup', $team)->with('status', $saved === 1 ? '1 answer saved.' : "$saved answers saved.");
     }
 
     private function member(Request $request, Team $team): User
