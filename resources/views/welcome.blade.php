@@ -48,10 +48,12 @@
 
     @include($hero)
 
+    {{-- The next step page's hero ends in a row of six themes, so the index is left out under it (owner, 2026-12-27: declutter). --}}
+    @unless ($picksInHero)
     {{-- The chain the brief puts at the centre (know, learn, get the tools, do, track, improve), doubling as the page's own index. --}}
     <nav class="ho-chain" aria-label="How InfoDot works">
         <ol class="ho-wrap ho-chain__list" role="list">
-            <li><a href="{{ $picksInHero ? '#next' : '#where' }}"><strong>Know what to do</strong><span>Where your business is</span></a></li>
+            <li><a href="#where"><strong>Know what to do</strong><span>Where your business is</span></a></li>
             <li><a href="#library"><strong>Learn how</strong><span>Processes, step by step</span></a></li>
             {{-- A link goes only to a section the page has: the opened process and the platforms need a published library and a live platform. --}}
             <li><a href="{{ $opened ? '#process' : '#library' }}"><strong>Get the tools</strong><span>Each step names its platform</span></a></li>
@@ -60,6 +62,7 @@
             <li><a href="#different"><strong>Improve</strong><span>Measures on every process</span></a></li>
         </ol>
     </nav>
+    @endunless
 
     {{-- The owner's line (2026-12-24): said once, right under the page's index, in the owner's own words. --}}
     <section class="ho-promise" aria-label="What InfoDot is for">

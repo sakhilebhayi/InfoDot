@@ -232,9 +232,11 @@ if (nx) {
         join.href = url.toString();
     };
     nx.addEventListener('change', (e) => {
-        nx.querySelector('.nx-board').classList.add('is-moved');
+        nx.classList.add('is-moved');
         carry(e.target.dataset.stage);
     });
+    // The other photographs are fetched once the page has loaded, so a choice shows its picture at once.
+    window.addEventListener('load', () => nx.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }));
     // A browser that restores the page may restore another choice than the first.
     const chosen = nx.querySelector('input[type="radio"]:checked');
     if (chosen && !chosen.defaultChecked) carry(chosen.dataset.stage);

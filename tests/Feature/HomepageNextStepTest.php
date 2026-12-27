@@ -59,7 +59,7 @@ class HomepageNextStepTest extends TestCase
     {
         $this->publish();
         $html = (string) $this->get('/')->assertOk()->getContent();
-        $hero = substr($html, (int) strpos($html, '<section class="nx"'), (int) strpos($html, 'class="ho-chain"') - (int) strpos($html, '<section class="nx"'));
+        $hero = substr($html, (int) strpos($html, '<section class="nx"'), (int) strpos($html, 'class="ho-promise"') - (int) strpos($html, '<section class="nx"'));
 
         $this->assertSame(1, substr_count($html, '<h1'));
         foreach ((array) config('homepage.next_steps') as $key => $situation) {
@@ -71,9 +71,12 @@ class HomepageNextStepTest extends TestCase
         $this->assertStringContainsString('href="'.route('login').'"', $hero);
         $this->assertStringNotContainsString('Where is your business today?', $html, 'the hero already asks it');
         $this->assertStringNotContainsString('Set up your office', $html);
+        $this->assertStringNotContainsString('ho-chain', $html, 'one row of six is enough');
+        $this->assertSame(1, substr_count($hero, 'fetchpriority="high"'), 'only the first photograph is fetched with the page');
+        $this->assertSame(5, substr_count($hero, 'loading="lazy"'));
     }
 
-    public function test_every_situation_opens_a_published_process_with_its_real_steps(): void
+    public function test_every_situation_opens_a_published_process_with_its_real_first_step(): void
     {
         $this->publish();
         $html = html_entity_decode((string) $this->get('/')->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
@@ -85,26 +88,19 @@ class HomepageNextStepTest extends TestCase
             $this->assertSame(config('homepage.next_steps.'.$situation['key'].'.stage'), $situation['stage'], $situation['key'].' names a stage the company form offers, or none');
             $this->assertStringContainsString($situation['says'], $html);
             $this->assertStringContainsString('href="'.route('process-library.show', $situation['slug']).'"', $html);
-            $this->assertStringContainsString('Read all '.count($template->steps).' steps', $html);
-            $this->assertCount(5, $situation['steps']);
-            foreach ($situation['steps'] as $step) {
-                $this->assertSame($template->steps[$step['number'] - 1]['title'], $step['title']);
-            }
+            $this->assertStringContainsString('See all '.count($template->steps).' steps', $html);
+            $this->assertStringContainsString('<strong>'.$template->steps[0]['title'].'</strong>', $html);
         }
-        $this->assertContains('sheet', array_column(collect($situations)->firstWhere('key', 'starting')['steps'], 'opens'), 'a step that opens a tool is among those shown');
     }
 
     /** The stylesheet shows a sheet by its situation's key, so a new situation needs its line there. */
-    public function test_every_situation_has_its_rule_in_the_stylesheet_and_its_question_in_the_library(): void
+    public function test_every_situation_has_its_rule_in_the_stylesheet_and_its_photograph(): void
     {
         $css = (string) file_get_contents(resource_path('css/infodot/49-home-next.css'));
-        $questions = '';
-        foreach (glob(database_path('knowledge-questions/{,*/}*.md'), GLOB_BRACE) ?: [] as $file) {
-            $questions .= substr((string) file_get_contents($file), 0, 200)."\n";
-        }
         foreach ((array) config('homepage.next_steps') as $key => $situation) {
             $this->assertStringContainsString(".nx:has([value='$key']:checked) [data-nx-for='$key']", $css);
-            $this->assertStringContainsString('key: '.$situation['question']."\n", $questions);
+            $this->assertStringContainsString("[value='$key']:checked) [data-nx-photo='$key']", $css);
+            $this->assertFileExists(resource_path("img/pages/next-$key-800.jpg"));
         }
     }
 
@@ -113,12 +109,12 @@ class HomepageNextStepTest extends TestCase
         $this->publish();
         ProcessTemplate::where('slug', 'writing-standard-operating-procedures')->update(['status' => ProcessTemplate::IN_REVIEW, 'updated_at' => now()->addMinute()]);
 
-        $this->get('/')->assertOk()->assertDontSee('id="nx-operations"', false)->assertSee('id="nx-starting"', false);
+        $this->get('/')->assertOk()->assertDontSee('data-nx-for="operations"', false)->assertSee('data-nx-for="starting"', false);
     }
 
     public function test_without_a_library_the_hero_still_stands(): void
     {
-        $this->get('/')->assertOk()->assertSee('What if your business idea could become your next source of income?')->assertDontSee('Is your business running the way it should?')->assertSee('Create your account')->assertDontSee('nx-board', false)->assertSee('Where is your business today?');
+        $this->get('/')->assertOk()->assertSee('What if your business idea could become your next source of income?')->assertDontSee('Is your business running the way it should?')->assertSee('Create your account')->assertDontSee('nx-where', false)->assertSee('Where is your business today?');
     }
 
     public function test_a_member_is_greeted_and_not_asked_to_join(): void

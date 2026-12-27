@@ -1,6 +1,6 @@
-{{-- The hook, what InfoDot is, the reason to join, then the proof: the visitor picks where they are and reads the real first steps for it.
-     The choice is a set of radio buttons, so it works without a script; every sheet shares one cell, so nothing moves when it changes.
-     A signed-in person gets the same greeting as on the office page. --}}
+{{-- One title, one description, the two ways in, one photograph and one real next step (owner, 2026-12-27: add imagery, declutter). The visitor
+     picks a theme and all of them change together. The choice is a set of radio buttons, so it works without a script; titles, descriptions
+     and steps each share one cell, so nothing moves when it changes. A signed-in person gets the same greeting as on the office page. --}}
 @if ($first)
     @include('partials.home-hero')
 @else
@@ -8,90 +8,66 @@
         $situations = \App\Support\NextSteps::get();
         // Without a published library there is nothing to choose, so the first title stands alone.
         $titles = $situations !== [] ? collect($situations)->keyBy('key')->all() : array_slice((array) config('homepage.next_steps'), 0, 1);
-        $name = fn (string $key): string => (string) config('ecosystem.platforms.'.$key.'.name', $key);
+        $photo = fn (string $file): string => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/next-'.$file);
+        // The width of each photograph's larger copy; the smaller is 800 for all.
+        $widths = ['starting' => 1400, 'operations' => 930, 'growth' => 1089, 'knowledge' => 1089, 'team' => 800, 'funding' => 1400];
     @endphp
     <section @class(['nx', 'nx--one' => $situations === []]) id="next" data-hq data-nx data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
-        <div class="nx__in">
-            <div class="nx__head">
-                {{-- One heading: each situation has its own title in the same place, and only the chosen one is shown or read out. --}}
-                <h1 id="hero-title" class="nx__title">
-                    @foreach ($titles as $key => $title)
-                        <span data-nx-for="{{ $key }}">{{ $title['headline'] }}</span>
-                    @endforeach
-                </h1>
-                <div class="nx__pitch">
-                    <p class="nx__lead">
-                        @foreach ($titles as $key => $title)
-                            <span data-nx-for="{{ $key }}">{{ $title['description'] }}</span>
-                        @endforeach
-                    </p>
-                    <div class="nx__actions">
-                        @auth
-                            <a href="{{ route('dashboard') }}" class="ix-btn nx-btn nx-btn--ink">Go to your Home</a>
-                            <a href="{{ route('process-library') }}" class="ix-btn nx-btn nx-btn--line">Browse the processes</a>
-                        @else
-                            <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn nx-btn nx-btn--ink" data-nx-join>Create your account</a>
-                            <a href="{{ route('login') }}" class="ix-btn nx-btn nx-btn--line">Sign in</a>
-                        @endauth
-                    </div>
-                    @guest
-                        <p class="nx__calm">InfoDot gives you step-by-step business processes, researched answers and connected tools. It can be just you, and your business doesn't need to be registered.</p>
-                    @endguest
-                </div>
+        <div class="nx__text">
+            {{-- One heading: each theme has its own title in the same place, and only the chosen one is shown or read out. --}}
+            <h1 id="hero-title" class="nx__title">
+                @foreach ($titles as $key => $title)
+                    <span data-nx-for="{{ $key }}">{{ $title['headline'] }}</span>
+                @endforeach
+            </h1>
+            <p class="nx__lead">
+                @foreach ($titles as $key => $title)
+                    <span data-nx-for="{{ $key }}">{{ $title['description'] }}</span>
+                @endforeach
+            </p>
+            <div class="nx__actions">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="ix-btn nx-btn nx-btn--ink">Go to your Home</a>
+                    <a href="{{ route('process-library') }}" class="ix-btn nx-btn nx-btn--line">Browse the processes</a>
+                @else
+                    <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn nx-btn nx-btn--ink" data-nx-join>Create your account</a>
+                    <a href="{{ route('login') }}" class="ix-btn nx-btn nx-btn--line">Sign in</a>
+                @endauth
             </div>
-
-            @if ($situations !== [])
-                <div class="nx-board">
-                    <fieldset class="nx-where">
-                        <legend>What are you working on?</legend>
-                        @foreach ($situations as $s)
-                            <label class="nx-where__one">
-                                <input type="radio" name="nx-where" value="{{ $s['key'] }}" data-stage="{{ $s['stage'] }}" aria-controls="nx-{{ $s['key'] }}" @checked($loop->first)>
-                                <span>{{ $s['says'] }}</span>
-                            </label>
-                        @endforeach
-                    </fieldset>
-                    <div class="nx-sheets">
-                        @foreach ($situations as $s)
-                            <article class="nx-sheet" id="nx-{{ $s['key'] }}" data-nx-for="{{ $s['key'] }}" data-nx-sheet aria-labelledby="nx-{{ $s['key'] }}-h">
-                                <div class="nx-sheet__plan">
-                                    <h2 id="nx-{{ $s['key'] }}-h" class="nx-sheet__title">{{ $s['title'] }}</h2>
-                                    <ol class="nx-steps" role="list">
-                                        @foreach ($s['steps'] as $i => $step)
-                                            <li @class(['nx-step', 'is-next' => $i === 0, 'is-later' => $i > 0 && $step['number'] > $s['steps'][$i - 1]['number'] + 1])>
-                                                <span class="nx-step__n"><span class="ix-sr">Step </span>{{ $step['number'] }}</span>
-                                                <span class="nx-step__t">
-                                                    @if ($i === 0)<span class="nx-step__flag">Your next step</span>@endif
-                                                    <strong>{{ $step['title'] }}</strong>
-                                                </span>
-                                                @if ($step['opens'] !== null)
-                                                    <span class="nx-step__who">Opens {{ $name($step['opens']) }}</span>
-                                                @endif
-                                            </li>
-                                        @endforeach
-                                    </ol>
-                                    <a class="nx-link" href="{{ route('process-library.show', $s['slug']) }}">Read all {{ $s['total'] }} steps</a>
-                                </div>
-                                <div class="nx-sheet__side">
-                                    @if ($s['tools'] !== [])
-                                        <h3>Do the work in</h3>
-                                        <ul class="nx-tools" role="list">
-                                            @foreach ($s['tools'] as $tool)
-                                                <li><span class="nx-tools__mark"><img src="{{ \Illuminate\Support\Facades\Vite::asset('resources/img/landing/platforms/'.$tool.'.png') }}" alt="" width="76" height="51" decoding="async" @if (! $loop->parent->first) loading="lazy" @endif></span><span>{{ $name($tool) }}</span></li>
-                                            @endforeach
-                                        </ul>
-                                    @endif
-                                    @if ($s['question'] !== null)
-                                        <h3>Asked and answered</h3>
-                                        <a class="nx-ask" href="{{ route('questions.view', $s['question']['id']) }}">{{ $s['question']['title'] }}</a>
-                                    @endif
-                                    <p class="nx-sheet__join">With an account, this becomes your own process, with someone responsible for each step.</p>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
+            <p class="nx__calm">InfoDot gives you step-by-step business processes, researched answers and connected tools.</p>
         </div>
+
+        {{-- Only the chosen photograph is drawn; the script fetches the others once the page has loaded. --}}
+        <div class="nx__media" aria-hidden="true">
+            @foreach ($titles as $key => $title)
+                <picture data-nx-photo="{{ $key }}">
+                    <source type="image/webp" srcset="{{ $widths[$key] > 800 ? $photo($key.'-800.webp').' 800w, ' : '' }}{{ $photo($key.'-'.$widths[$key].'.webp') }} {{ $widths[$key] }}w" sizes="(max-width: 900px) 100vw, 48vw">
+                    <img src="{{ $photo($key.'-800.jpg') }}" alt="" width="800" height="686" decoding="async" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                </picture>
+            @endforeach
+        </div>
+
+        @if ($situations !== [])
+            <fieldset class="nx-where">
+                <legend>What are you working on?</legend>
+                <div class="nx-where__row">
+                    @foreach ($situations as $s)
+                        <label class="nx-where__one">
+                            <input type="radio" name="nx-where" value="{{ $s['key'] }}" data-stage="{{ $s['stage'] }}" @checked($loop->first)>
+                            <span>{{ $s['says'] }}</span>
+                        </label>
+                    @endforeach
+                </div>
+            </fieldset>
+            <div class="nx-next">
+                @foreach ($situations as $s)
+                    <a class="nx-next__one" data-nx-for="{{ $s['key'] }}" href="{{ route('process-library.show', $s['slug']) }}">
+                        <span class="nx-next__say">Your next step</span>
+                        <strong>{{ $s['first'] }}</strong>
+                        <span class="nx-next__all">See all {{ $s['total'] }} steps</span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </section>
 @endif
