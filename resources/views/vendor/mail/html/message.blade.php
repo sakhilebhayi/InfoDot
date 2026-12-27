@@ -26,7 +26,9 @@
 {{-- Footer --}}
 <x-slot:footer>
 <x-mail::footer>
+@if ($canSwitchOff ?? true)
 [Manage your notifications]({{ route('notices.preferences') }})<br>
+@endif
 &copy; {{ date('Y') }} {{ config('app.name') }}. {{ __('All rights reserved.') }}<br>
 {{ __('The hub of the Dot Ecosystem.') }}
 </x-mail::footer>

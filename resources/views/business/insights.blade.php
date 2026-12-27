@@ -68,6 +68,7 @@
                         @endforeach
                     </ul>
                     <p class="ix-hint">Counted when the visitor’s browser reports the tap. A call or email is counted when it is started, not whether it got through.</p>
+                    @if ($t['share'] > 0)<p class="ix-hint">Visitors also passed your page on {{ $t['share'] }} {{ \Illuminate\Support\Str::plural('time', $t['share']) }} with the WhatsApp button.</p>@endif
                 </div>
             </section>
 

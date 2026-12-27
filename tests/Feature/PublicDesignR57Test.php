@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -65,7 +66,7 @@ class PublicDesignR57Test extends TestCase
 
     public function test_motion_for_these_pages_only_hides_things_while_the_motion_flag_is_set(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         preg_match_all('/([^{}]*\[data-pg-(?:in|reveal)\][^{}]*)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
         $this->assertNotEmpty($rules);
         foreach ($rules as [, $selector, $body]) {
@@ -82,18 +83,15 @@ class PublicDesignR57Test extends TestCase
         $this->assertStringNotContainsString("addEventListener('scroll'", $js);
     }
 
-    public function test_the_home_hero_has_one_heading_one_search_and_nine_questions_with_a_pause_button(): void
+    public function test_the_home_hero_has_one_heading_one_search_and_nothing_that_changes_by_itself(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once, not once per scene');
-        $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
-        // R-80: the three picture scenes became five questions, each with its own photograph.
-        // Five carry a photograph; the four frustrations carry a panel naming what helps.
-        $this->assertSame(14, substr_count($html, 'data-hq-photo'));
-        $this->assertSame(9, substr_count($html, 'hq__answer-name'));
-        $this->assertStringContainsString('data-hq-pause', $html, 'the changing questions can always be paused');
-        $this->assertStringContainsString('aria-label="Pause the changing questions"', $html);
+        $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once');
+        $this->assertSame(1, substr_count($html, 'id="lp-q"'), 'one question search box');
+        // Owner, 2026-12-12: the repositioned hero asks one question beside an example office; nothing in it changes by itself.
+        $this->assertSame(0, substr_count($html, 'data-hq-slide '));
+        $this->assertStringNotContainsString('data-hq-pause', $html);
         $this->assertStringNotContainsString('Photograph by', $html, 'credits live on the About page');
 
         $js = (string) file_get_contents(resource_path('js/landing.js'));
@@ -122,6 +120,7 @@ class PublicDesignR57Test extends TestCase
         foreach ($uses as $name => $where) {
             $this->assertCount(1, array_unique($where), "the photograph {$name} appears in more than one place: ".implode(', ', array_unique($where)));
         }
-        $this->assertGreaterThanOrEqual(12, count($uses), 'the pages use a spread of different photographs');
+        // Owner, 2026-12-12: the repositioned homepage shows the library and an example office instead of photographs.
+        $this->assertGreaterThanOrEqual(6, count($uses), 'the pages use a spread of different photographs');
     }
 }

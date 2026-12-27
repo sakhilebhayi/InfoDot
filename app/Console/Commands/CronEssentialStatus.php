@@ -6,6 +6,9 @@ use App\Support\EssentialCron;
 use Illuminate\Console\Command;
 use Illuminate\Console\Scheduling\Schedule;
 
+/**
+ * Lists which scheduled jobs run and which are paused while only email and notification work is allowed.
+ */
 class CronEssentialStatus extends Command
 {
     protected $signature = 'dot:cron-status';

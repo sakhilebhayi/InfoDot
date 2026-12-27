@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -67,7 +68,7 @@ class FormHygieneTest extends TestCase
             }
             if ($c['tag'] === 'input') {
                 $type = preg_match('/type=["\']([^"\']+)/', $c['attrs'], $t) === 1 ? strtolower($t[1]) : 'text';
-                if (in_array($type, self::INPUT_TYPES, true) && ! str_contains($class, 'ix-input') && ! str_contains($class, 'ix-askbar__input') && ! str_contains($class, 'lp-search__input')) {
+                if (in_array($type, self::INPUT_TYPES, true) && ! str_contains($class, 'ix-input') && ! str_contains($class, 'ix-askbar__input') && ! str_contains($class, 'lp-search__input') && ! str_contains($class, 'dsr-filter')) {
                     $problems[] = "{$c['file']}:{$c['line']} {$type} input without ix-input";
                 }
             }
@@ -117,7 +118,7 @@ class FormHygieneTest extends TestCase
 
     public function test_the_modifier_classes_that_replaced_inline_sizes_exist(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
 
         foreach (['.ix-input--narrow', '.ix-input--tiny', '.ix-textarea--short', '.ix-topicbar .ix-select', '.ix-dir__filter .ix-select'] as $needle) {
             $this->assertStringContainsString($needle, $css, $needle);

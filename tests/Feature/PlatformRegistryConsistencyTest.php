@@ -77,7 +77,9 @@ class PlatformRegistryConsistencyTest extends TestCase
         preg_match_all("/'([a-z]+)'/", $m[1], $names);
 
         $this->assertNotEmpty($names[1]);
-        $this->assertSame([], array_values(array_diff($names[1], self::KEYS)));
+        // A registered companion (config/connect.php `companions`, today only Dot.Brains) is not a platform but signs in to
+        // the token endpoint with a secret of its own.
+        $this->assertSame([], array_values(array_diff($names[1], self::KEYS, array_keys((array) config('connect.companions')))));
     }
 
     public function test_the_platforms_page_holds_every_visible_platform_and_nothing_else(): void
@@ -113,16 +115,8 @@ class PlatformRegistryConsistencyTest extends TestCase
         $this->assertNotEmpty($names);
         $this->assertSame([], array_values(array_diff($names, $known)));
 
-        preg_match_all('/<span class="hp-tool__name">(Dot\.[A-Za-z]+)/', $html, $shown);
-        // R-73/R-74: the journey (Start, Manage, Connect, Grow, Special Platforms) shows every live, public platform once. Central has no
-        // agreed visitor-facing description yet. A platform added to the registry fails here until it is placed in a stage
-        // (config/business_tools.php 'journey') or added to this short list on purpose.
-        $notOnTheHomepage = ['central'];
-        $expected = collect(config('ecosystem.platforms'))
-            ->filter(fn (array $p, string $key) => ($p['active'] ?? false) && ! ($p['internal'] ?? false) && ! in_array($key, ['infodot', 'agents', ...$notOnTheHomepage], true))
-            ->pluck('name')->sort()->values()->all();
-        $this->assertSame($expected, collect($shown[1])->sort()->values()->all(), 'the journey shows exactly the live, public platforms of the registry that have been placed in a stage');
-        $this->assertSame(count($shown[1]), count(array_unique($shown[1])), 'each platform appears once');
+        // Owner, 2026-12-11: the journey that listed every live platform made way for "How InfoDot works", which names the platforms a
+        // process step can go to. Business Tools still lists them all.
     }
 
     public function test_the_platforms_page_lists_only_platforms_from_the_registry(): void

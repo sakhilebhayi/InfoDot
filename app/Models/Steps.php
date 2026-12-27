@@ -10,7 +10,6 @@ class Steps extends Model
 {
     use HasAttachments;
     use HasFactory;
-    use Search;
 
     protected $table = 'solutions_step';
 
@@ -26,11 +25,6 @@ class Steps extends Model
 
     protected $fillable = [
         'user_id', 'solution_id', 'solution_heading', 'solution_body',
-    ];
-
-    protected $searchable = [
-        'solution_heading',
-        'solution_body',
     ];
 
     public function solution()

@@ -50,11 +50,11 @@
 
                 <div class="ix-form__row">
                     <div>
-                        <label class="ix-label" for="buffer_before_minutes">Gap before <span class="ix-hint">minutes kept free before it</span></label>
+                        <label class="ix-label" for="buffer_before_minutes">Gap before <span class="ix-hint">minutes kept clear before it</span></label>
                         <input class="ix-input" id="buffer_before_minutes" name="buffer_before_minutes" type="number" inputmode="numeric" min="0" max="240" step="1" required value="{{ old('buffer_before_minutes', $type->buffer_before_minutes) }}">
                     </div>
                     <div>
-                        <label class="ix-label" for="buffer_after_minutes">Gap after <span class="ix-hint">minutes kept free after it</span></label>
+                        <label class="ix-label" for="buffer_after_minutes">Gap after <span class="ix-hint">minutes kept clear after it</span></label>
                         <input class="ix-input" id="buffer_after_minutes" name="buffer_after_minutes" type="number" inputmode="numeric" min="0" max="240" step="1" required value="{{ old('buffer_after_minutes', $type->buffer_after_minutes) }}">
                     </div>
                 </div>

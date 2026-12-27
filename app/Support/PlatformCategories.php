@@ -44,7 +44,7 @@ final class PlatformCategories
     /** The first category a platform names that the catalogue knows: where it is listed when a list shows it once. */
     public static function primary(mixed $categories): ?string
     {
-        foreach ((array) $categories as $key) {
+        foreach ($categories instanceof \Traversable ? iterator_to_array($categories, false) : (array) $categories as $key) {
             if (is_string($key) && isset(self::ALL[$key])) {
                 return $key;
             }

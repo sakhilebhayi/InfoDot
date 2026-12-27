@@ -33,7 +33,7 @@
                     <span class="ix-reccard__title">{{ $recommendation->solution->solution_title }}</span>
                     <span class="ix-reccard__meta">
                         {{ Str::limit((string) $recommendation->solution->solution_description, 110) }}
-                        — by {{ $recommendation->solution->user->name ?? 'Former member' }}@if ($n = (int) $recommendation->solution->confirmations_count), tried by {{ $n }}@endif
+                        by {{ $recommendation->solution->user->name ?? 'Former member' }}@if ($n = (int) $recommendation->solution->confirmations_count), tried by {{ $n }}@endif
                     </span>
                 </a>
             @endforeach
@@ -87,8 +87,11 @@
     @if ($canAnswer)
         <form wire:submit="publish" class="ix-answerform">
             <label for="answer-body">Your answer</label>
+            @if ($question->isPublic())
+                <p class="ix-hint" id="answer-public">This question is public. Anyone can read your answer, including through search engines such as Google.</p>
+            @endif
             <x-mention-box payload-model="mentionsPayload" clear-event="answer-attachments-clear">
-                <textarea class="ix-textarea" id="answer-body" wire:model="body" rows="6" maxlength="10000"
+                <textarea class="ix-textarea" id="answer-body" wire:model="body" @if ($question->isPublic()) aria-describedby="answer-public" @endif rows="6" maxlength="10000" required
                           placeholder="What did you do, what happened, and what would you do differently? Steps and numbers help."></textarea>
             </x-mention-box>
             @error('body') <p class="ix-error" role="alert">{{ $message }}</p> @enderror
@@ -96,7 +99,7 @@
 
             <div class="ix-field" x-data="solutionPicker({ url: @js(route('solutions.picker')), max: 3, debounce: {{ (int) config('search.debounce_ms') }} })" x-on:answer-attachments-clear.window="clearAll()" @click.outside="open = false">
                 <label class="ix-label" for="answer-recommend">Recommend an existing solution <span style="color:var(--ix-text-3);font-weight:400">(optional)</span></label>
-                <input class="ix-input" id="answer-recommend" type="search" x-model="query" @input="onInput()" placeholder="Search published solutions by title or tag" autocomplete="off">
+                <input class="dsr-filter" id="answer-recommend" type="search" x-model="query" @input="onInput()" placeholder="Search published solutions by title or tag" autocomplete="off">
                 <div class="ix-mention__drop" x-show="open" x-cloak role="listbox" aria-label="Solutions to recommend">
                     <template x-for="r in results" :key="r.id">
                         <button type="button" class="ix-mention__option" role="option" @mousedown.prevent="choose(r)">

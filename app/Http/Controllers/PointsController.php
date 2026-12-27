@@ -33,38 +33,9 @@ class PointsController extends Controller
         $this->tickets = $tickets;
         $user = $request->user();
         $configured = $this->points->enabled();
-
-        $rewards = $history = $summary = null;
-        if ($configured) {
-            try {
-                $rewards = $this->points->rewards();
-            } catch (PointsUnavailableException) {
-            }
-            try {
-                $history = $this->points->redemptions($user);
-            } catch (PointsUnavailableException) {
-            }
-            $summary = $this->points->summary((string) $user->uuid);
-            // A summary without a whole-number balance is not one we can show; treat it as unavailable, not as zero.
-            $summary = is_array($summary) && is_int($summary['balance'] ?? null) ? $summary : null;
-        }
-
+        [$rewards, $history, $summary] = $configured ? $this->fetch($user) : [null, null, null];
         $balance = $summary['balance'] ?? null;
-
-        $catalogue = [];
-        foreach (Reward::KINDS as $kind) {
-            $inKind = array_values(array_filter($rewards ?? [], fn (Reward $r) => $r->kind === $kind));
-            if ($inKind !== []) {
-                $catalogue[$kind] = array_map(fn (Reward $r) => [
-                    'reward' => $r,
-                    // A form (and so a key) only for a reward that can be asked for; when the balance is known and
-                    // short there is nothing to confirm.
-                    'token' => $r->available && ($balance === null || $balance >= $r->costPoints)
-                        ? $this->tickets->issue($user->id, $r->id, $r->costPoints) : null,
-                    'unconfirmed' => $this->tickets->isAttempted($user->id, $r->id),
-                ], $inKind);
-            }
-        }
+        $catalogue = $this->catalogue($user, $rewards ?? [], $balance);
 
         // Only when the person switched it on: a plain read of InfoDot's own records, for them alone. Off means not even computed.
         $suggestionTopics = $user->wantsTopicSuggestions() ? TopicSuggestions::expertiseTopics($user) : null;
@@ -201,6 +172,54 @@ class PointsController extends Controller
         }
 
         return null;
+    }
+
+    /**
+     * The three reads from the points service, each allowed to fail on its own: a failed part is null, never a guess.
+     *
+     * @return array{0: list<Reward>|null, 1: mixed, 2: array<string, mixed>|null}
+     */
+    private function fetch(User $user): array
+    {
+        $rewards = $history = null;
+        try {
+            $rewards = $this->points->rewards();
+        } catch (PointsUnavailableException) {
+        }
+        try {
+            $history = $this->points->redemptions($user);
+        } catch (PointsUnavailableException) {
+        }
+        $summary = $this->points->summary((string) $user->uuid);
+
+        // A summary without a whole-number balance is not one we can show; treat it as unavailable, not as zero.
+        return [$rewards, $history, is_array($summary) && is_int($summary['balance'] ?? null) ? $summary : null];
+    }
+
+    /**
+     * The rewards grouped by kind, in the order of the kinds, each with its Redeem key when it can be asked for.
+     *
+     * @param  list<Reward>  $rewards
+     * @return array<string, list<array{reward: Reward, token: string|null, unconfirmed: bool}>>
+     */
+    private function catalogue(User $user, array $rewards, ?int $balance): array
+    {
+        $catalogue = [];
+        foreach (Reward::KINDS as $kind) {
+            $inKind = array_values(array_filter($rewards, fn (Reward $r) => $r->kind === $kind));
+            if ($inKind !== []) {
+                $catalogue[$kind] = array_map(fn (Reward $r) => [
+                    'reward' => $r,
+                    // A form (and so a key) only for a reward that can be asked for; when the balance is known and
+                    // short there is nothing to confirm.
+                    'token' => $r->available && ($balance === null || $balance >= $r->costPoints)
+                        ? $this->tickets->issue($user->id, $r->id, $r->costPoints) : null,
+                    'unconfirmed' => $this->tickets->isAttempted($user->id, $r->id),
+                ], $inKind);
+            }
+        }
+
+        return $catalogue;
     }
 
     private function back(string $level, string $message): RedirectResponse

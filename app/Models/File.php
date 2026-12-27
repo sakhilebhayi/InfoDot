@@ -8,24 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * A file a company keeps in InfoDot's own store: its name, size and path on the local disk, inside the company's folders
+ * (see Obj and Folder). Deleting the record deletes the stored file.
+ */
 class File extends Model
 {
     use HasFactory, HasTeamScope;
 
     protected $fillable = ['name', 'size', 'path'];
-
-    public function sizeForHumans()
-    {
-        $bytes = $this->size;
-
-        $units = ['b', 'kb', 'mb', 'gb', 'tb', 'pd'];
-
-        for ($i = 0; $bytes > 1024; $i++) {
-            $bytes /= 1024;
-        }
-
-        return round($bytes, 2).$units[$i];
-    }
 
     public static function booted()
     {

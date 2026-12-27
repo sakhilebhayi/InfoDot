@@ -3,6 +3,7 @@
     <nav aria-label="Legal">
         <a href="{{ route('features') }}">What it does</a>
         <a href="{{ route('about') }}">About</a>
+        <a href="{{ route('topics') }}">Answers by topic</a>
         <a href="{{ route('faqs') }}">Questions</a>
         <a href="{{ route('contact') }}">Contact</a>
         <a href="{{ route('policy') }}">Privacy</a>

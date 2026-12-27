@@ -11,6 +11,7 @@ use App\Models\Team;
 use App\Models\TeamProfile;
 use App\Models\User;
 use App\Models\WorkingHour;
+use App\Rules\DeliverableEmailDomain;
 use App\Services\Booking\Availability;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,6 +50,15 @@ class BookingReviewFixesTest extends TestCase
     }
 
     // ------------------------------------------------------------------------------------------------------------------- M1: meeting details
+
+    public function test_a_typed_address_on_a_reserved_domain_is_refused_and_the_persons_own_account_address_is_not_judged(): void
+    {
+        config(['auth.block_reserved_email_domains' => true]);
+
+        $this->actingAs($this->customer)->post(route('business.book.store', $this->team), $this->form(['email' => 'someone@example.com']))
+            ->assertSessionHasErrors(['email' => DeliverableEmailDomain::MESSAGE]);
+        $this->actingAs($this->customer)->post(route('business.book.store', $this->team), $this->form())->assertSessionDoesntHaveErrors('email');
+    }
 
     public function test_how_to_join_and_preparation_are_not_shown_before_someone_has_booked(): void
     {

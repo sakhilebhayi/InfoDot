@@ -154,6 +154,34 @@ class UxSignalsTest extends TestCase
         $this->assertNotSame('', $byRule['slow_pages@/question/view/{qid}']['suggestion']);
     }
 
+    public function test_forms_sent_after_the_page_expired_are_a_finding_once_there_are_enough(): void
+    {
+        // A form sent after its page expired (419) is counted as a failed submit of the `timeout` kind (RecordUxSignals).
+        $this->row('/apply', 'form.submit', 'success', 40);
+        $this->row('/apply', 'form.submit', 'failure', 4, 'timeout');
+        $this->assertSame([], app(FrictionReport::class)->build(14)['findings'], 'four is too few to say anything');
+
+        $this->row('/apply', 'form.submit', 'failure', 6, 'timeout', now()->subDay()->toDateString());
+
+        $findings = app(FrictionReport::class)->build(14)['findings'];
+
+        $this->assertCount(1, $findings);
+        $this->assertSame(['expired_forms', '/apply', 10, 50], [$findings[0]['rule'], $findings[0]['route'], $findings[0]['events'], $findings[0]['of']]);
+        $this->assertNotSame('', $findings[0]['suggestion']);
+    }
+
+    public function test_the_page_names_forms_sent_after_the_page_expired(): void
+    {
+        $this->on();
+        $this->row('/apply', 'form.submit', 'success', 10);
+        $this->row('/apply', 'form.submit', 'failure', 10, 'timeout');
+
+        $page = $this->actingAs($this->moderator())->get('/moderation/friction?days=30')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Form had expired when sent', $page);
+        $this->assertStringContainsString('/apply', $page);
+    }
+
     public function test_the_trend_compares_with_the_period_before(): void
     {
         $this->row('/seek', 'form.submit', 'success', 40, '', now()->subDays(20)->toDateString());

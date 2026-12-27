@@ -29,6 +29,9 @@ class DemoRemover
     /** Tables that only tell someone about something: never a reason to stop, always removed with their subject. */
     private const NOTICES = ['user_notices', 'notifications'];
 
+    /** Tables whose author is not in `user_id`: a mention names whoever wrote it in `mentioner_id`. */
+    private const AUTHOR = ['mentions' => 'mentioner_id'];
+
     /** Reference columns followed by name where the schema declares no foreign key (the older tables). */
     private const BY_NAME = ['user_id' => 'users', 'team_id' => 'teams', 'question_id' => 'questions', 'solution_id' => 'solutions', 'answer_id' => 'answers', 'enquiry_id' => 'enquiries'];
 
@@ -78,8 +81,11 @@ class DemoRemover
                 $removed[$table] = ($removed[$table] ?? 0) + DB::table($table)->where($key, $id)->delete();
             }
 
-            if (Schema::hasTable('password_reset_tokens')) {
-                DB::table('password_reset_tokens')->whereIn('email', $plan['emails'])->delete();
+            // The app's own reset table (config auth.passwords.users.table), and Laravel's newer name when it exists.
+            foreach (array_unique([(string) config('auth.passwords.users.table', 'password_resets'), 'password_reset_tokens']) as $resets) {
+                if (Schema::hasTable($resets)) {
+                    DB::table($resets)->whereIn('email', $plan['emails'])->delete();
+                }
             }
             DemoRecord::query()->delete();
 
@@ -103,28 +109,7 @@ class DemoRemover
      */
     private function plan(): array
     {
-        /** @var array<string, array<string, true>> $keyed table => keys to delete */
-        $keyed = [];
-        $order = [];
-        /** @var array<string, list<string>> $aliases table => the names a polymorphic column may use for it */
-        $aliases = [];
-        $keys = [];
-
-        foreach (DemoRecord::query()->orderBy('id')->get() as $record) {
-            if (! class_exists($record->record_type) || ! is_subclass_of($record->record_type, Model::class)) {
-                continue;
-            }
-
-            $model = new ($record->record_type);
-            $table = $model->getTable();
-            $keys[$table] = $model->getKeyName();
-            $aliases[$table] = array_values(array_unique([$record->record_type, $model->getMorphClass()]));
-
-            if (! isset($keyed[$table][$record->record_id])) {
-                $keyed[$table][$record->record_id] = true;
-                $order[] = [$table, $keys[$table], $record->record_id];
-            }
-        }
+        [$keyed, $order, $aliases, $keys] = $this->registered();
 
         $demoUsers = $keyed['users'] ?? [];
         $foreign = [];
@@ -173,9 +158,43 @@ class DemoRemover
     }
 
     /**
+     * The rows the register names, once each, in register order. A register row that does not name a model class is
+     * skipped. A table's polymorphic names come from the last register row for it.
+     *
+     * @return array{0: array<string, array<string, true>>, 1: list<array{0: string, 1: string, 2: string}>, 2: array<string, list<string>>, 3: array<string, string>}
+     */
+    private function registered(): array
+    {
+        /** @var array<string, array<string, true>> $keyed table => keys to delete */
+        $keyed = [];
+        $order = [];
+        /** @var array<string, list<string>> $aliases table => the names a polymorphic column may use for it */
+        $aliases = [];
+        $keys = [];
+
+        foreach (DemoRecord::query()->orderBy('id')->get() as $record) {
+            if (! class_exists($record->record_type) || ! is_subclass_of($record->record_type, Model::class)) {
+                continue;
+            }
+
+            $model = new ($record->record_type);
+            $table = $model->getTable();
+            $keys[$table] = $model->getKeyName();
+            $aliases[$table] = array_values(array_unique([$record->record_type, $model->getMorphClass()]));
+
+            if (! isset($keyed[$table][$record->record_id])) {
+                $keyed[$table][$record->record_id] = true;
+                $order[] = [$table, $keys[$table], $record->record_id];
+            }
+        }
+
+        return [$keyed, $order, $aliases, $keys];
+    }
+
+    /**
      * Add one table's rows that match a reference to the plan. Returns whether anything new was found.
      *
-     * @param  array{key: ?string, owner: bool, references: array<string, string>, morphs: array<string, string>}  $shape
+     * @param  array{key: ?string, author: ?string, references: array<string, string>, morphs: array<string, string>}  $shape
      * @param  list<string>  $parentIds
      * @param  array<string, array<string, true>>  $keyed
      * @param  list<array{0: string, 1: string, 2: string}>  $order
@@ -196,7 +215,7 @@ class DemoRemover
         }
 
         $found = false;
-        $select = $shape['owner'] ? [$shape['key'], 'user_id'] : [$shape['key']];
+        $select = $shape['author'] !== null ? [$shape['key'], $shape['author']] : [$shape['key']];
 
         foreach ($this->matches($table, $where, $select, $parentIds, $column) as $row) {
             $id = (string) $row->{$shape['key']};
@@ -210,8 +229,8 @@ class DemoRemover
             $found = true;
 
             // Reached through something other than its own author, and its author is a real person.
-            $owner = $shape['owner'] ? $row->user_id : null;
-            if ($column !== 'user_id' && $owner !== null && ! isset($demoUsers[(string) $owner]) && ! in_array($table, self::NOTICES, true)) {
+            $owner = $shape['author'] !== null ? $row->{$shape['author']} : null;
+            if ($column !== $shape['author'] && $owner !== null && ! isset($demoUsers[(string) $owner]) && ! in_array($table, self::NOTICES, true)) {
                 $foreign[$table][] = $id;
             }
         }
@@ -242,7 +261,7 @@ class DemoRemover
     /**
      * Every table's shape, read once: its key, whether it names an author, and which columns point at which table.
      *
-     * @return array<string, array{key: ?string, owner: bool, references: array<string, string>, morphs: array<string, string>}>
+     * @return array<string, array{key: ?string, author: ?string, references: array<string, string>, morphs: array<string, string>}>
      */
     private function schema(): array
     {
@@ -275,7 +294,7 @@ class DemoRemover
 
             $shapes[$table] = [
                 'key' => in_array('id', $columns, true) ? 'id' : null,
-                'owner' => in_array('user_id', $columns, true),
+                'author' => in_array($author = self::AUTHOR[$table] ?? 'user_id', $columns, true) ? $author : null,
                 'references' => $references,
                 'morphs' => $morphs,
             ];

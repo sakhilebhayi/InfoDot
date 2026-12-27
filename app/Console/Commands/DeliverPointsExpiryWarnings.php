@@ -8,6 +8,7 @@ use App\Services\Points\ExpiryResultRefusedException;
 use App\Services\Points\ExpiryWarning;
 use App\Services\Points\PointsClient;
 use App\Services\Points\PointsUnavailableException;
+use App\Support\DeliverableMail;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -48,7 +49,7 @@ class DeliverPointsExpiryWarnings extends Command
 
             return self::SUCCESS;
         }
-        if (! $this->mailIsDeliverable()) {
+        if (! DeliverableMail::configured()) {
             $this->warn('Mail not configured: the mailer is log, array or missing, or MAIL_FROM_ADDRESS is unset, so no email can be delivered. Nothing was fetched or reported; the warnings stay pending.');
 
             return self::SUCCESS;
@@ -167,35 +168,5 @@ class DeliverPointsExpiryWarnings extends Command
         }
 
         return 'done';
-    }
-
-    /**
-     * Whether mail sent now would really leave the building: not the log or array transports, and for failover or
-     * round-robin mailers none of the transports behind them may be one of those (a fallback to the log would look
-     * like a delivery).
-     */
-    private function mailIsDeliverable(): bool
-    {
-        if (blank(config('mail.from.address')) || str_ends_with((string) config('mail.from.address'), '@example.com')) {
-            return false;
-        }
-
-        return $this->mailerIsReal((string) config('mail.default'));
-    }
-
-    private function mailerIsReal(string $mailer, int $depth = 0): bool
-    {
-        $config = config("mail.mailers.{$mailer}");
-        if (! is_array($config) || $depth > 3) {
-            return false;
-        }
-        $transport = (string) ($config['transport'] ?? '');
-        if (in_array($transport, ['failover', 'roundrobin'], true)) {
-            $inner = (array) ($config['mailers'] ?? []);
-
-            return $inner !== [] && collect($inner)->every(fn ($m) => $this->mailerIsReal((string) $m, $depth + 1));
-        }
-
-        return $transport !== '' && ! in_array($transport, ['log', 'array'], true);
     }
 }

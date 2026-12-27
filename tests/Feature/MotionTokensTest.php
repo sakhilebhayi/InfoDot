@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use Tests\Support\InfodotCss;
+use Tests\Support\ShellCss;
 use Tests\TestCase;
 
 /**
@@ -12,7 +14,7 @@ class MotionTokensTest extends TestCase
 {
     private function css(): string
     {
-        return (string) file_get_contents(resource_path('css/infodot.css'));
+        return InfodotCss::source();
     }
 
     /** @return array<string, string> */
@@ -57,7 +59,11 @@ class MotionTokensTest extends TestCase
     public function test_no_stylesheet_declares_a_raw_duration_in_a_transition_or_animation(): void
     {
         foreach (['infodot.css', 'shell.css', 'app.css'] as $file) {
-            $css = (string) file_get_contents(resource_path('css/'.$file));
+            $css = match ($file) {
+                'infodot.css' => InfodotCss::source(),
+                'shell.css' => ShellCss::source(),
+                default => (string) file_get_contents(resource_path('css/'.$file)),
+            };
             preg_match_all('/(?<![\w-])(?:transition|animation):[^;{}]*;/', $css, $m);
 
             foreach ($m[0] as $declaration) {

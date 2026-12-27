@@ -108,7 +108,7 @@ class BookingActions
             $slot = $this->availability->find($type, $newStart, $b->booking_provider_id, now(), $b->getKey(), true, true);
 
             if ($slot === null) {
-                throw new BookingRefused(BookingRefused::SLOT_TAKEN, 'That time is not free for this appointment. Choose another time.');
+                throw new BookingRefused(BookingRefused::SLOT_TAKEN, 'That time is not available for this appointment. Choose another time.');
             }
 
             $from = $b->starts_at->toIso8601String();
@@ -137,7 +137,7 @@ class BookingActions
             $slot = $this->availability->find($type, $b->starts_at, $providerId, now(), $b->getKey(), true, true);
 
             if ($slot === null) {
-                throw new BookingRefused(BookingRefused::SLOT_TAKEN, 'That person is not free then, or does not offer this appointment.');
+                throw new BookingRefused(BookingRefused::SLOT_TAKEN, 'That person is not available then, or does not offer this appointment.');
             }
 
             $from = $b->booking_provider_id;

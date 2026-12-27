@@ -48,7 +48,7 @@
     <section class="ix-packnext" aria-labelledby="keep-h">
         <div>
             <h2 class="ix-packnext__h" id="keep-h">{{ $matches->isEmpty() ? 'Try different answers' : 'Want to keep these?' }}</h2>
-            @guest<p class="ix-hint"><a href="{{ route('login') }}">Sign in</a> or <a href="{{ route('register') }}">join free</a>, then come back and save them. Until then we keep nothing.</p>@endguest
+            @guest<p class="ix-hint"><a href="{{ route('login') }}">Sign in</a> or <a href="{{ route('register') }}">join</a>, then come back and save them. Until then we keep nothing.</p>@endguest
         </div>
         <div class="ix-packnext__go">
             @auth

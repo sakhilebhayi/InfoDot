@@ -16,11 +16,15 @@ use App\Support\BusinessTools;
 use App\Support\Input;
 use App\Support\Knowledge\ContributionStats;
 use App\Support\Knowledge\ModerationStatus;
+use App\Support\KnowledgeCentre;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Laravel\Jetstream\Jetstream;
 
+/**
+ * The plain pages (about, FAQs, features, business tools, the legal pages), the search results page and a person's public profile.
+ */
 class PagesController extends Controller
 {
     public function about(Request $request)
@@ -88,14 +92,31 @@ class PagesController extends Controller
 
     public function solution_search_results()
     {
-        $search_term = Input::text(request()->query('search', ''));
+        // A search is words, not a document: anything past 200 characters is dropped rather than searched.
+        $search_term = Str::limit(Input::text(request()->query('search', '')), 200, '');
         $driver = \DB::connection()->getDriverName();
         $startedAt = microtime(true);
 
-        // ?topic=slug narrows the results to one topic. With a topic and no words, everything under the topic is listed.
+        // ?topic=slug narrows the results to one topic. With no words, everything the visitor may see is listed (under
+        // the topic, if one is chosen). No words means no word filter on every driver: on MySQL, MATCH ... AGAINST('')
+        // matches no row, which left "Browse public answers" empty over the whole library.
         $topicSlug = trim(Input::text(request()->query('topic', '')));
         $topic = $topicSlug !== '' ? Topic::where('slug', $topicSlug)->first() : null;
-        $textSearch = ! ($topicSlug !== '' && trim($search_term) === '');
+        $textSearch = trim($search_term) !== '';
+
+        // ?stage=starting|running|growing lists the researched library for one stage of a business.
+        $stage = (string) request()->query('stage', '');
+        $stage = array_key_exists($stage, KnowledgeCentre::STAGES) ? $stage : '';
+
+        // Nothing typed, chosen or paged: the knowledge centre, not an unfiltered list (owner brief 2026-12-13, s7).
+        if (! $textSearch && $topicSlug === '' && $stage === '' && request()->query('qpage') === null && request()->query('spage') === null) {
+            return view('search_results', [
+                'centre' => app(KnowledgeCentre::class)->data(),
+                'searchTerm' => '',
+                'topicSlug' => '',
+                'stage' => '',
+            ]);
+        }
 
         $solutions = Solutions::query();
         $questions = Questions::query();
@@ -138,13 +159,21 @@ class PagesController extends Controller
             $topic ? $questions->inTopic($topic) : $questions->whereRaw('0 = 1');
         }
 
+        if ($stage !== '') {
+            $questions->whereNotNull('questions.seed_key')->where('questions.library->audience', $stage);
+            $solutions->whereRaw('0 = 1');
+        }
+
         $results = [
             'questions' => $questions->with('user:id,name')->withCount(['comments', 'answers'])->orderBy('id', 'DESC')->paginate(10, ['*'], 'qpage')->withQueryString(),
             'solutions' => $solutions->with('user:id,name')->orderBy('id', 'DESC')->paginate(10, ['*'], 'spage')->withQueryString(),
         ];
 
+        // Only the first page of a search with words in it is counted, and only there are close matches offered.
+        $firstPageOfWords = $textSearch && trim($search_term) !== '' && request()->query('qpage') === null && request()->query('spage') === null;
+
         // R-12: a search that finds nothing is a friction signal. Only the fact is counted: never the words searched for.
-        if ($textSearch && trim($search_term) !== '' && request()->query('qpage') === null && request()->query('spage') === null) {
+        if ($firstPageOfWords) {
             $found = $results['questions']->total() + $results['solutions']->total();
             app(UxSignals::class)->record($found === 0 ? 'search.empty' : 'search.run', '/solution-results', $found === 0 ? 'failure' : 'success');
         }
@@ -153,7 +182,7 @@ class PagesController extends Controller
         // described differently from the original wording is still found (R-16 phase 6).
         $related = [];
         $viewer = Auth::user();
-        if ($viewer instanceof User && $textSearch && trim($search_term) !== '' && request()->query('qpage') === null && request()->query('spage') === null
+        if ($viewer instanceof User && $firstPageOfWords
             && ($results['questions']->total() + $results['solutions']->total()) < (int) config('search.related_fallback_below')) {
             $related = app(SimilarContent::class)->find($viewer, 'question', $search_term);
         }
@@ -170,6 +199,7 @@ class PagesController extends Controller
             'topicSlug' => $topicSlug,
             'topicChoices' => Topic::active()->ordered()->get(),
             'activeTopic' => $topic,
+            'stage' => $stage,
         ]);
 
     }

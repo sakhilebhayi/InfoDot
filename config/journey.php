@@ -30,6 +30,13 @@ return [
         'undecided' => 'Not yet decided',
     ],
 
+    // Business journey, Phase D: who the business sells to, asked when a recommendation depends on it.
+    'business_models' => [
+        'businesses' => 'Other businesses',
+        'public' => 'The public',
+        'both' => 'Both businesses and the public',
+    ],
+
     'challenges' => [
         'idea' => 'Finding a profitable business idea',
         'start' => 'Understanding how to start',

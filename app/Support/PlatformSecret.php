@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Services\Brains\Brains;
 use Illuminate\Http\Request;
 
 /**
@@ -29,11 +30,21 @@ final class PlatformSecret
         return false;
     }
 
-    /** Registered in the registry and switched on. */
+    /**
+     * Registered in the registry and switched on. A companion service (Dot.Brains) is never live here, so its secret opens no
+     * platform endpoint (code redemption, the registry, work updates, ...); only the Connect token exchange accepts it, through
+     * Connections, while it is switched on (companionLive()).
+     */
     public static function live(string $platform): bool
     {
         $entry = config('ecosystem.platforms.'.$platform);
 
         return is_array($entry) && ($entry['active'] ?? true) !== false;
+    }
+
+    /** A companion service (today only Dot.Brains) that is switched on: a party to Connect tokens, nothing more. */
+    public static function companionLive(string $key): bool
+    {
+        return is_array(config('connect.companions.'.$key)) && $key === Brains::KEY && Brains::enabled();
     }
 }

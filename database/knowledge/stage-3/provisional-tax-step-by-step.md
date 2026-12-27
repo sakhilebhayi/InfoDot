@@ -5,7 +5,7 @@ topics: Legal and compliance | Money and cash flow
 tags: provisional tax, IRP6, SARS, eFiling, sole proprietor, estimate, underestimation penalty, top-up payment
 duration: 2
 duration_type: days
-evidence: Based on SARS's provisional tax page, SARS Interpretation Note 1 (Issue 3, 20 February 2019) and the SARS Guide on Income Tax and the Individual 2025/26, all read on 2 December 2026. The exact eFiling click path for the IRP6 was not on a page we could open, so use SARS's eFiling help for screen-by-screen steps.
+evidence: Based on SARS's provisional tax page, SARS Interpretation Note 1 (Issue 3, 20 February 2019) and the SARS Guide on Income Tax and the Individual 2025/26, all read on 2 December 2026. The exact eFiling click path for the IRP6 was not on a page we could open, so use SARS's eFiling help for screen-by-screen steps. SARS's provisional tax page was reread on 13 December 2026: there is no longer a registration process.
 ---
 If you earn money outside a salary, for example as a sole proprietor, freelancer or landlord, SARS usually expects you to pay your income tax during the year in instalments rather than in one lump sum after year-end. These instalments are called provisional tax. This entry explains who must pay it, the three payment periods, how to work out the estimate you put on the IRP6 return, which penalties apply, and how to submit on eFiling. At the end you should know your own dates, your own first estimate and what to do if you get it wrong.
 
@@ -19,8 +19,8 @@ Sole proprietors, freelancers, partners and landlords who earn income that is no
 According to SARS, provisional taxpayers include natural persons who earn income other than remuneration (or remuneration from an employer not registered for employees' tax), companies, and anyone SARS has notified in writing.
 SARS says you are not a provisional taxpayer if you have no business income and either your taxable income stays within the tax threshold for your age (for the 2027 tax year SARS lists R99 000 if under 65, R153 250 for 65 to under 75, and R171 300 for 75 and over), or your taxable income comes only from interest, foreign dividends, fixed-property rental and remuneration from an unregistered employer, and is R30 000 or less. If you carry on any business, assume you are a provisional taxpayer unless SARS tells you otherwise.
 
-## Step 2: Register for provisional tax on eFiling
-Per SARS, you register for SARS eFiling, or add provisional tax to your existing eFiling profile. Companies are in the system automatically and do not register, but must still request and submit their own IRP6 returns. Have your income tax number and eFiling login ready. You know it worked when the Provisional Tax return (IRP6) shows as available to request on your profile.
+## Step 2: Set up provisional tax on eFiling
+SARS says there is no longer a registration or deregistration process for provisional tax. It is up to you to work out whether you are a provisional taxpayer, and then to request and submit an IRP6 return through eFiling. If you are not yet on eFiling, register for it first. Companies are in the system automatically, but must still request and submit their own IRP6 returns. Have your income tax number and eFiling login ready. You know it worked when the Provisional Tax return (IRP6) shows as available to request on your profile.
 
 ## Step 3: Know your three periods and dates
 For a tax year that starts in March, SARS gives these dates:
@@ -55,4 +55,4 @@ If your income is irregular, you have a mix of salary and business income, or SA
 Provisional Tax: SARS: https://www.sars.gov.za/types-of-tax/provisional-tax/ (read 2 December 2026).
 Interpretation Note 1 (Issue 3) Provisional Tax Estimates: SARS: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf (20 February 2019).
 Guide on Income Tax and the Individual 2025/26: SARS: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-IT01-Guide-on-Income-Tax-and-the-Individual.pdf (2025/26 edition).
-Last reviewed: 2026-12-02.
+Last reviewed: 2026-12-13.

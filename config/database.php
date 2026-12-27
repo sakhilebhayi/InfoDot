@@ -45,6 +45,10 @@ return [
             // R-72: how long a connection waits for another writer's lock before failing (milliseconds). The browser tests run several
             // processes against one SQLite file; without a wait, one of them failed at once with "database is locked".
             'busy_timeout' => env('DB_BUSY_TIMEOUT'),
+            // How a transaction begins (DEFERRED when unset). The browser tests set IMMEDIATE: a DEFERRED transaction that reads
+            // and then writes fails at once with "database is locked" while another process is writing, because SQLite does
+            // not wait for the busy timeout in that case. IMMEDIATE takes the write lock first, so it waits like any other writer.
+            'transaction_mode' => env('DB_TRANSACTION_MODE'),
         ],
 
         'mysql' => [

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 9: motion that earns its place. Only cheap properties move, hover is for a mouse, nothing is hidden without the script, and reduced motion wins. */
@@ -9,7 +10,7 @@ class MotionInteractionTest extends TestCase
 {
     private function css(): string
     {
-        return (string) file_get_contents(resource_path('css/infodot.css'));
+        return InfodotCss::source();
     }
 
     private function block(): string

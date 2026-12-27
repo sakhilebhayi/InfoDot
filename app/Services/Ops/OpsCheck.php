@@ -28,6 +28,23 @@ class OpsCheck
     /** @return array<string, int> */
     public function run(): array
     {
+        return [
+            ...$this->outboxes(),
+            ...$this->overdueQueues(),
+            ...$this->signInSetup(),
+            ...$this->commercialRecords(),
+            ...$this->queuedJobs(),
+            ...$this->host(),
+        ];
+    }
+
+    /**
+     * Each outbox: events parked for good, and events still waiting after six hours.
+     *
+     * @return array<string, int>
+     */
+    private function outboxes(): array
+    {
         $found = [];
 
         foreach (self::OUTBOXES as $table => $label) {
@@ -39,6 +56,18 @@ class OpsCheck
             $found["outbox_{$label}_backlog"] = (int) DB::table($table)->whereNull('sent_at')->whereNull('failed_at')->where('created_at', '<', now()->subHours(6))->count();
         }
 
+        return $found;
+    }
+
+    /**
+     * People owed an answer or money: appeals past their time, refunds not confirmed in a day, seat holds not released in an hour.
+     *
+     * @return array<string, int>
+     */
+    private function overdueQueues(): array
+    {
+        $found = [];
+
         // A person who appeals a score or a removal is owed an answer; nothing else puts a clock on a moderator's queue.
         $found['score_appeals_open_14d'] = (int) (Schema::hasTable('reputation_appeals') ? DB::table('reputation_appeals')->where('status', 'open')->where('created_at', '<', now()->subDays(14))->count() : 0);
         $found['removal_appeals_open_7d'] = (int) (Schema::hasTable('seminar_removal_appeals') ? DB::table('seminar_removal_appeals')->where('status', 'open')->where('created_at', '<', now()->subDays(7))->count() : 0);
@@ -46,6 +75,18 @@ class OpsCheck
         $found['refunds_unconfirmed_24h'] = (int) DB::table('seminar_registrations')->whereNotNull('refund_requested_at')->whereNull('refunded_at')
             ->where('refund_requested_at', '<', now()->subDay())->whereIn('payment_status', ['paid', 'partially_refunded'])->count();
         $found['holds_not_released_1h'] = (int) DB::table('seminar_registrations')->where('status', 'pending_payment')->where('hold_expires_at', '<', now()->subHour())->count();
+
+        return $found;
+    }
+
+    /**
+     * What sign-in depends on: security.txt not about to lapse, the OIDC signing keys present, every platform slug in the registry.
+     *
+     * @return array<string, int>
+     */
+    private function signInSetup(): array
+    {
+        $found = [];
 
         // RFC 9116 requires a future Expires in security.txt; this starts shouting 30 days before it lapses (R-19).
         $found['security_txt_expiring_30d'] = $this->securityTxtExpiring() ? 1 : 0;
@@ -57,6 +98,18 @@ class OpsCheck
         // cannot be judged, so that platform's sign-in is let through unchecked until the slug is corrected.
         $found['sso_platform_slug_not_in_registry'] = (int) (Schema::hasTable('dot_platforms')
             ? DB::table('dot_platforms')->whereNotIn('slug', array_map('strval', array_keys((array) config('ecosystem.platforms', []))))->count() : 0);
+
+        return $found;
+    }
+
+    /**
+     * Rows written around the commercial services: paid without a confirmation, active licences without an activation record, plans on sale without an approval, entitlements past their end.
+     *
+     * @return array<string, int>
+     */
+    private function commercialRecords(): array
+    {
+        $found = [];
 
         // R-50: nothing may be paid without Dot.Finance's signed confirmation, and nothing may be on sale without a recorded approval.
         // Either count above zero means a row was written around the services and needs a person to look at it.
@@ -83,11 +136,35 @@ class OpsCheck
                 ->orWhere(fn ($q) => $q->where('status', 'active')->whereNotNull('ended_at')->where('ended_at', '<', now()->subHour())))->count();
         }
 
+        return $found;
+    }
+
+    /**
+     * Queued jobs that failed for good in the last day, and jobs still waiting after an hour (the worker is not running).
+     *
+     * @return array<string, int>
+     */
+    private function queuedJobs(): array
+    {
+        $found = [];
+
         // R-72 (E-09): a queued job (an email, a notice email) that failed for good. Each one is a message a person never got, so a
         // person must look at it; `php artisan queue:failed` lists them and `queue:retry` sends them again. Queued work still waiting
         // after an hour means the worker is not running.
         $found['queue_jobs_failed_24h'] = (int) (Schema::hasTable('failed_jobs') ? DB::table('failed_jobs')->where('failed_at', '>=', now()->subDay())->count() : 0);
         $found['queue_jobs_waiting_1h'] = (int) (Schema::hasTable('jobs') ? DB::table('jobs')->where('created_at', '<', now()->subHour()->getTimestamp())->count() : 0);
+
+        return $found;
+    }
+
+    /**
+     * The host conditions behind uploads and sign-ups failing: folders the web user cannot write to, and a full disk.
+     *
+     * @return array<string, int>
+     */
+    private function host(): array
+    {
+        $found = [];
 
         // The host conditions behind uploads and sign-ups failing: a folder the web user cannot write to, and a full disk.
         foreach ($this->writablePaths() as $label => $path) {

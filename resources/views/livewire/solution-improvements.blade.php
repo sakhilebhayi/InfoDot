@@ -53,7 +53,7 @@
 
             <div class="ix-field">
                 <label class="ix-label" for="imp-why">Why this is better</label>
-                <textarea class="ix-textarea" id="imp-why" rows="3" maxlength="2000" wire:model="form.rationale" placeholder="Simpler, cheaper, safer, more current — and how you know (your experience, a source)."></textarea>
+                <textarea class="ix-textarea" id="imp-why" rows="3" maxlength="2000" wire:model="form.rationale" placeholder="Simpler, cheaper, safer, more current, and how you know (your experience, a source)."></textarea>
                 @error('form.rationale')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
             </div>
 
@@ -75,7 +75,7 @@
                     <span class="ix-chip {{ $proposal->status === 'approved' ? 'ix-chip--done' : ($isOpen ? 'ix-chip--open' : '') }}">{{ ['pending' => 'Waiting for the author', 'clarify' => 'Clarification asked', 'approved' => 'Approved', 'rejected' => 'Not taken up'][$proposal->status] }}</span>
                     <span>{{ $proposal->proposer->name ?? 'Former member' }} · {{ $proposal->created_at->diffForHumans() }} ·
                         {{ $proposal->target_kind === 'description' ? 'the description' : ($proposal->target_kind === 'new-step' ? 'a new step' : 'step: '.Str::limit($proposal->step->solution_heading ?? '(removed)', 40)) }}</span>
-                    @if ($proposal->isStale())<span class="ix-chip">Based on v{{ $proposal->base_version }} — the solution has moved on</span>@endif
+                    @if ($proposal->isStale())<span class="ix-chip">Based on v{{ $proposal->base_version }}. The solution has moved on</span>@endif
                 </header>
 
                 <div class="ix-improve__compare">
@@ -84,7 +84,7 @@
                         <p>{!! nl2br(e($proposal->target_kind === 'description' ? $solution->solution_description : ($proposal->target_kind === 'new-step' ? '(no such step yet)' : ($proposal->step->solution_body ?? '(step removed)')))) !!}</p>
                     </div>
                     <div>
-                        <h3>Proposed{{ $proposal->proposed_heading ? ' — '.$proposal->proposed_heading : '' }}</h3>
+                        <h3>Proposed{{ $proposal->proposed_heading ? ': '.$proposal->proposed_heading : '' }}</h3>
                         <p>{!! nl2br(e($proposal->proposed_body)) !!}</p>
                     </div>
                 </div>
@@ -111,9 +111,9 @@
                 @elseif ($proposal->proposer_id === $me && $isOpen)
                     @if ($revising === $proposal->id)
                         <form class="ix-improve__form" wire:submit="saveRevision">
-                            <textarea class="ix-textarea" rows="4" maxlength="5000" wire:model="revision.body" aria-label="Revised proposed text"></textarea>
+                            <textarea class="ix-textarea" rows="4" maxlength="5000" wire:model="revision.body" required aria-label="Revised proposed text"></textarea>
                             @error('revision.body')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
-                            <textarea class="ix-textarea" rows="2" maxlength="2000" wire:model="revision.rationale" aria-label="Revised reason"></textarea>
+                            <textarea class="ix-textarea" rows="2" maxlength="2000" wire:model="revision.rationale" required aria-label="Revised reason"></textarea>
                             @error('revision.rationale')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
                             <div class="ix-actions" style="margin:0">
                                 <button type="submit" class="ix-btn ix-btn--sm ix-btn--primary">Send revision</button>
@@ -136,7 +136,7 @@
                     <li>
                         <details>
                             <summary>
-                                <b>v{{ $version->version }}</b> — {{ $version->created_at?->format('j M Y') }}
+                                <b>v{{ $version->version }}</b>, {{ $version->created_at?->format('j M Y') }}
                                 @if ($version->contributor_id) · improved by {{ $version->contributor->name ?? 'Former member' }} @endif
                                 @if ($version->summary) · {{ $version->summary }} @endif
                             </summary>

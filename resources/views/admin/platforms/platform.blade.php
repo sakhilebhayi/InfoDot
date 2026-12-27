@@ -6,7 +6,7 @@
             'operational' => 'Operational: people can use it', 'degraded' => 'Degraded: usable, with a known fault', 'maintenance' => 'Maintenance: closed for a short time',
             'unavailable' => 'Unavailable: down', 'development' => 'In development: not open to businesses', 'not_launched' => 'Not launched: built, not open to businesses',
         ];
-        $models = ['free' => 'Free', 'included' => 'Included', 'subscription' => 'Subscription', 'per_user' => 'Per person', 'usage' => 'By usage', 'enterprise' => 'Enterprise'];
+        $models = ['free' => 'No charge', 'included' => 'Included', 'subscription' => 'Subscription', 'per_user' => 'Per person', 'usage' => 'By usage', 'enterprise' => 'Enterprise'];
         $adding = old('model') !== null;
     @endphp
 
@@ -26,7 +26,7 @@
             <p class="ix-hint ix-panel__body">{{ $entry->is_core ? 'A core platform is included for every company, so it has no plans.' : 'This platform has its own sign-in and is managed in the platform itself, so it has no plans here.' }}</p>
         @else
             @if ($plans->isEmpty())
-                <p class="ix-hint ix-panel__body">No plan exists, so a company can switch {{ $entry->name }} on for free while pricing is being finalised. Nothing is charged until a plan is created here, its price is approved, and the company agrees to it.</p>
+                <p class="ix-hint ix-panel__body">No plan exists, so a company can switch {{ $entry->name }} on without a price. Nothing is charged until a plan is created here, its price is approved, and the company agrees to it.</p>
             @else
                 <div class="ix-tablewrap">
                     <table class="ix-table ix-adm__table">
@@ -83,7 +83,7 @@
 
     <section class="ix-panel ix-panel--clip ix-vgap" id="features" aria-labelledby="features-h">
         <div class="ix-panel__head"><h2 id="features-h">Features</h2><span class="ix-hint">{{ $features->count() }}</span></div>
-        <p class="ix-hint ix-panel__body">Switch one feature off without switching {{ $entry->name }} off. Nothing is deleted: data, purchases and entitlements stay exactly as they are, and people see that the feature is temporarily unavailable. Free or paid is only a label here; it does not change whether the feature is on.</p>
+        <p class="ix-hint ix-panel__body">Switch one feature off without switching {{ $entry->name }} off. Nothing is deleted: data, purchases and entitlements stay exactly as they are, and people see that the feature is temporarily unavailable. Included or paid is only a label here; it does not change whether the feature is on.</p>
         @php($featureStates = ['available' => 'Available', 'disabled' => 'Temporarily disabled', 'development' => 'In development', 'retired' => 'Retired'])
         @if ($features->isEmpty())
             <p class="ix-hint ix-panel__body">No feature of {{ $entry->name }} is listed yet, so all of it is available. A feature appears here once it is listed below and the platform's own code checks its key.</p>
@@ -96,7 +96,7 @@
                             <tr>
                                 <td class="title">{{ $feature->name }}<br><span class="ix-hint">{{ $feature->description }}</span></td>
                                 <td data-label="Key"><span class="ix-ref">{{ $feature->key }}</span></td>
-                                <td data-label="Label">{{ $feature->kind === 'paid' ? 'Paid' : 'Free' }}</td>
+                                <td data-label="Label">{{ $feature->kind === 'paid' ? 'Paid' : 'Included' }}</td>
                                 <td data-label="State"><span class="ix-chip {{ $feature->state === 'available' ? 'ix-chip--done' : 'ix-chip--open' }}">{{ $featureStates[$feature->state] ?? $feature->state }}</span></td>
                                 <td data-label="Change">
                                     <form method="post" action="{{ route('admin.platforms.feature.update', ['entry' => $entry, 'feature' => $feature]) }}" class="ix-form">
@@ -122,7 +122,7 @@
                     <div class="ix-field"><label class="ix-label" for="f-name">Name</label><input id="f-name" name="name" type="text" maxlength="120" class="ix-input" required></div>
                     <div class="ix-field"><label class="ix-label" for="f-key">Key</label><input id="f-key" name="key" type="text" maxlength="60" class="ix-input" required pattern="[a-z][a-z0-9_]{1,59}"><p class="ix-hint">Lower case letters, digits and underscores. It must match the key the platform's code checks, and cannot be changed later.</p></div>
                     <div class="ix-field"><label class="ix-label" for="f-desc">What it does (optional)</label><input id="f-desc" name="description" type="text" maxlength="300" class="ix-input"></div>
-                    <div class="ix-field"><label class="ix-label" for="f-kind">Label</label><select id="f-kind" name="kind" class="ix-select"><option value="free">Free</option><option value="paid">Paid</option></select></div>
+                    <div class="ix-field"><label class="ix-label" for="f-kind">Label</label><select id="f-kind" name="kind" class="ix-select"><option value="free">Included</option><option value="paid">Paid</option></select></div>
                     @include('admin.platforms._reason', ['id' => 'feature-reason', 'sticky' => false])
                     <div><button type="submit" class="ix-btn ix-btn--primary">List the feature</button></div>
                 </form>

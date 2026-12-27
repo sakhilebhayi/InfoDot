@@ -68,10 +68,11 @@ Commands (host, from `/home/infodotc/public_html/main`):
 
 ```
 php artisan knowledge:seed --dry    # validate and list, write nothing
-php artisan knowledge:seed         # publish/update under the official account
+php artisan knowledge:seed --only=key,key    # publish/update just these guides
+php artisan knowledge:seed         # publish/update every guide, also those still waiting for a reader
 ```
 
-Without a host terminal, use the **Knowledge Library** workflow (`.github/workflows/knowledge-library.yml`): mode `status` runs `--dry`, mode `publish` (with `confirm` set to `publish`) runs the real seed. Run the Backups workflow (mode run, keys infodot) before a publish. The host output is encrypted like the other host workflows; the job log shows only the exit status and size.
+Without a host terminal, use the **Knowledge Library** workflow (`.github/workflows/knowledge-library.yml`): mode `status` runs `--dry`, mode `publish` (with `confirm` set to `publish` and `only` set to the keys of the guides, with commas between them) publishes those guides and leaves the rest as they are. `only` set to `all` publishes every guide, also those still waiting for a professional reader, and makes any other solution of the account public. Run the Backups workflow (mode run, keys infodot) before a publish. The host output is encrypted like the other host workflows; the job log shows only the exit status and size.
 
 `--force` publishes a new entry even when a community solution already has the same title (by
 default such entries are skipped and reported, so a batch never shouts over a member). Tests:

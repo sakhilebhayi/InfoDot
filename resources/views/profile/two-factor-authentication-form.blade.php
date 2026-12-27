@@ -8,7 +8,7 @@
     </x-slot>
 
     <x-slot name="content">
-        <h3 style="margin: 0; font-size: var(--dot-text-body-size); font-weight: 600;">
+        <h3 class="ix-u-m-0 ix-u-size-body ix-u-w-600">
             @if ($this->enabled && $showingConfirmation)
                 {{ __('Finish turning on two factor authentication.') }}
             @elseif ($this->enabled)
@@ -18,7 +18,7 @@
             @endif
         </h3>
 
-        <div class="mt-3 max-w-xl text-sm" style="color: var(--ix-text-2);">
+        <div class="mt-3 max-w-xl text-sm ix-u-ink-2">
             <p>
                 When two factor authentication is on, signing in also asks for a six-digit code from an authenticator app on your phone. Any authenticator app works.
             </p>
@@ -26,8 +26,8 @@
 
         @if ($this->enabled)
             @if ($showingQrCode)
-                <div class="mt-4 max-w-xl text-sm" style="color: var(--ix-text-2);">
-                    <p style="font-weight: 600; color: var(--ix-text);">
+                <div class="mt-4 max-w-xl text-sm ix-u-ink-2">
+                    <p class="ix-u-w-600 ix-u-ink">
                         @if ($showingConfirmation)
                             {{ __('It is not on yet. Scan this QR code with the authenticator app on your phone, or type the setup key into it, then enter the six-digit code the app shows.') }}
                         @else
@@ -37,12 +37,12 @@
                 </div>
 
                 {{-- A QR code must be dark on light to scan, so it keeps a white ground in both colour schemes. --}}
-                <div class="mt-4 inline-block" style="padding: 12px; background: white; border-radius: var(--ix-radius);">
+                <div class="mt-4 inline-block ix-qr-plate">
                     {!! $this->user->twoFactorQrCodeSvg() !!}
                 </div>
 
-                <p class="mt-4 max-w-xl text-sm" style="color: var(--ix-text-2); overflow-wrap: anywhere;">
-                    {{ __('Setup key') }}: <span style="font-weight: 600; color: var(--ix-text);">{{ decrypt($this->user->two_factor_secret) }}</span>
+                <p class="mt-4 max-w-xl text-sm ix-u-ink-2 ix-u-break">
+                    {{ __('Setup key') }}: <span class="ix-u-w-600 ix-u-ink">{{ decrypt($this->user->two_factor_secret) }}</span>
                 </p>
 
                 @if ($showingConfirmation)
@@ -56,13 +56,13 @@
             @endif
 
             @if ($showingRecoveryCodes)
-                <div class="mt-4 max-w-xl text-sm" style="color: var(--ix-text-2);">
-                    <p style="font-weight: 600; color: var(--ix-text);">
+                <div class="mt-4 max-w-xl text-sm ix-u-ink-2">
+                    <p class="ix-u-w-600 ix-u-ink">
                         {{ __('Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost.') }}
                     </p>
                 </div>
 
-                <div class="mt-4 grid max-w-xl gap-1 text-sm" style="padding: 12px 16px; font-family: var(--ix-font); background: var(--ix-sunken); border: 1px solid var(--ix-rule); border-radius: var(--ix-radius);">
+                <div class="mt-4 grid max-w-xl gap-1 text-sm ix-u-p-12-16 ix-u-font ix-u-bg-sunken ix-u-border ix-u-radius">
                     @foreach (json_decode(decrypt($this->user->two_factor_recovery_codes), true) as $code)
                         <div>{{ $code }}</div>
                     @endforeach

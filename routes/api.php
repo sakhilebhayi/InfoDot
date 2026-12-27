@@ -1,10 +1,16 @@
 <?php
 
+use App\Http\Controllers\Api\CommercialModeController;
 use App\Http\Controllers\Api\CompanyPlatformsController;
 use App\Http\Controllers\Api\Connect\ActiveCompanyController;
+use App\Http\Controllers\Api\Connect\ActivityController;
+use App\Http\Controllers\Api\Connect\BrainContextController;
+use App\Http\Controllers\Api\Connect\CompanyLogoController;
 use App\Http\Controllers\Api\Connect\PersonContextController;
+use App\Http\Controllers\Api\Connect\ProcessStartController;
 use App\Http\Controllers\Api\Connect\RegistryController;
 use App\Http\Controllers\Api\Connect\TokenController;
+use App\Http\Controllers\Api\Connect\WorkUpdateController;
 use App\Http\Controllers\Api\EcosystemRedeemController;
 use App\Http\Controllers\Api\FinancePlatformPlansController;
 use App\Http\Controllers\Api\GigEscrowEventsController;
@@ -49,6 +55,13 @@ Route::get('/connect/v1/people/{uuid}/context', PersonContextController::class)
     ->middleware('throttle:connect-context')
     ->name('api.connect.people.context');
 
+// Actionable workflows W3: the company's logo, for a platform that offers it to the company's brand kit there. Same proof
+// and least-privilege rule as the context read. See CompanyLogoController.
+Route::get('/connect/v1/people/{uuid}/companies/{company}/logo', CompanyLogoController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-context')
+    ->name('api.connect.people.company-logo');
+
 // R-81 Dot Connect: a platform records that a person chose a business in its own switcher, so the choice follows them everywhere.
 Route::put('/connect/v1/people/{uuid}/active-company', ActiveCompanyController::class)
     ->withoutMiddleware('throttle:api')
@@ -60,6 +73,30 @@ Route::post('/connect/v1/token', TokenController::class)
     ->withoutMiddleware('throttle:api')
     ->middleware('throttle:connect-token')
     ->name('api.connect.token');
+
+// Work contract 0.4 (knowledge to execution Phase 3): a platform says where the record it made for a process step stands.
+// Dot.Brains reads the business context it answers from (only for its pilot companies; see BrainContextController).
+Route::get('/connect/v1/companies/{uuid}/brain-context', BrainContextController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:brain-context')
+    ->name('api.connect.brain-context');
+
+Route::post('/connect/v1/work-updates', WorkUpdateController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-token')
+    ->name('api.connect.work-updates');
+
+// Business workspace, W4: a platform reports the current state of a company's work there, for the company's workspace.
+Route::post('/connect/v1/activity', ActivityController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-token')
+    ->name('api.connect.activity');
+
+// Knowledge to execution Phase 3: Dot.Forms says a copy came in, and the processes linked to that form start a run.
+Route::post('/connect/v1/process-starts', ProcessStartController::class)
+    ->withoutMiddleware('throttle:api')
+    ->middleware('throttle:connect-token')
+    ->name('api.connect.process-starts');
 
 // A platform registers (and removes) pointers to the objects it owns. Authenticated by that
 // platform's secret. See ResourceRegistryController.
@@ -103,6 +140,12 @@ Route::get('/finance/platform-plans', FinancePlatformPlansController::class)
 Route::get('/licences/reconcile/{teamUuid}', LicenceReconcileController::class)
     ->middleware('throttle:finance-callbacks')
     ->name('api.licences.reconcile');
+
+// Commercial readiness C2: Dot.Finance reads the commercial mode before it starts a payment with a live key. Signed over the method and
+// path with the licence secret; refused entirely while that secret is unset. See CommercialModeController.
+Route::get('/commercial/mode', CommercialModeController::class)
+    ->middleware('throttle:finance-callbacks')
+    ->name('api.commercial.mode');
 
 // LiveKit tells InfoDot who connected to a seminar room. Signed with the LiveKit API secret; see SeminarRoomWebhookController.
 Route::post('/seminars/livekit-webhook', SeminarRoomWebhookController::class)

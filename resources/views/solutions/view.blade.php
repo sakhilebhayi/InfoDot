@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :title="$solution->solution_title">
     @php
         $ref = \App\Support\Reference::for($solution);
         $tags = collect(explode(',', (string) $solution->tags))->map(fn ($t) => trim($t))->filter()->values();
@@ -7,7 +7,7 @@
 
     <div class="ix-readbar" aria-hidden="true"></div>
 
-    <div class="ix-detail">
+    <div class="ix-detail ix-detail--full">
         <article class="ix-detail__main" x-data="{ copied: false }">
             <div class="ix-itemhead">
                 <span class="ix-ref ix-ref--lg" aria-label="Reference {{ $ref }}">{{ $ref }}</span>
@@ -42,6 +42,26 @@
             @if ($tags->isNotEmpty())
                 <ul class="ix-tags" aria-label="Tags">@foreach ($tags as $tag)<li>{{ $tag }}</li>@endforeach</ul>
             @endif
+
+            {{-- Knowledge to execution, Phase 1: a business the reader writes processes for can start one from these steps. --}}
+            @auth
+                @php($processTeams = $count > 0 ? auth()->user()->allTeams()->filter(fn ($t) => app(\App\Services\Processes\ProcessAccess::class)->drafts(auth()->user(), $t))->values() : collect())
+                @if ($processTeams->isNotEmpty())
+                    <form method="POST" action="{{ route('solutions.make-process', $solution->id) }}" class="ix-makeproc">
+                        @csrf
+                        @if ($processTeams->count() === 1)
+                            <input type="hidden" name="team" value="{{ $processTeams->first()->uuid }}">
+                            <p class="ix-hint">Use these steps in {{ $processTeams->first()->name }}: a draft process is made for you to adjust and get approved.</p>
+                        @else
+                            <label class="ix-label" for="make-proc-team">Use these steps as a process in</label>
+                            <select class="ix-select ix-select--auto" id="make-proc-team" name="team">
+                                @foreach ($processTeams as $t)<option value="{{ $t->uuid }}">{{ $t->name }}</option>@endforeach
+                            </select>
+                        @endif
+                        <button type="submit" class="ix-btn ix-btn--sm"><span class="material-symbols-rounded" aria-hidden="true">checklist</span>Make this a process</button>
+                    </form>
+                @endif
+            @endauth
 
             <section class="ix-proc" aria-labelledby="proc-h"
                      x-data="{ n: {{ $count }}, done: [], key: 'ix-proc-{{ $solution->id }}',
@@ -102,9 +122,22 @@
                 </dl>
             </section>
 
+            @include('knowledge._put-to-work', ['linked' => $linked])
+
             @include('topics._rail', ['item' => $solution, 'choices' => $topicChoices, 'action' => route('solutions.topics', ['id' => $solution->id]), 'kind' => 'solution'])
 
             <livewire:verify-solution :solution-id="$solution->id" />
+
+            @if ($linked['questions']->isNotEmpty())
+                <section class="ix-related" aria-labelledby="asked-h">
+                    <h2 id="asked-h">Questions about this</h2>
+                    <ul>
+                        @foreach ($linked['questions'] as $asked)
+                            <li><a href="{{ route('questions.view', ['qid' => $asked->id]) }}">{{ $asked->question }}</a></li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
 
             @if ($related->isNotEmpty())
                 <section class="ix-related">
@@ -117,6 +150,15 @@
                             </li>
                         @endforeach
                     </ul>
+                </section>
+            @endif
+
+            {{-- Someone it is passed to meets the preview: the title, a few words and the way in. --}}
+            @if ($solution->isPublic() && ! $solution->isHidden() && ! $solution->isWithdrawn() && ! app(\App\Services\Demo\DemoRegistry::class)->has($solution))
+                <section class="ix-facts" aria-labelledby="share-h">
+                    <h2 id="share-h">Pass it on</h2>
+                    @include('partials.share', ['url' => route('solutions.view', ['id' => $solution->id]), 'say' => $solution->solution_title.':'])
+                    <p class="ix-hint">They will need an account to read it in full.</p>
                 </section>
             @endif
 

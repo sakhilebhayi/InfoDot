@@ -3,7 +3,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Seminars</h1>
-            <p class="ix-lede">Free sessions run by people in the community. Anyone signed in can host one, and no level or ranking is needed. Each host brings their own meeting link, which you get when you register.</p>
+            <p class="ix-lede">Sessions run by people in the community. Anyone signed in can host one, and no level or ranking is needed. Each host brings their own meeting link, which you get when you register.</p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             @if (config('seminars.paid.enabled'))<a class="ix-btn" href="{{ route('seminars.payouts') }}">Get paid for seminars</a>@endif

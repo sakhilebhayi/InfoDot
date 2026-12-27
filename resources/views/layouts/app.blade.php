@@ -59,7 +59,14 @@
                     </nav>
                 </div>
             </div>
-            @if ($area === 'knowledge')
+            @if ($area === 'knowledge' && auth()->guest())
+                {{-- A signed-out visitor at the preview of a question or solution: the Knowledge places are behind sign-in, so the one place open to them is offered. --}}
+                <nav class="ix-subnav" aria-label="Knowledge">
+                    <div class="ix-subnav__inner">
+                        <a href="{{ route('solution_search_results') }}">Browse public answers</a>
+                    </div>
+                </nav>
+            @elseif ($area === 'knowledge')
                 <nav class="ix-subnav" aria-label="Knowledge">
                     <div class="ix-subnav__inner">
                         <a href="{{ route('questions') }}" @if(request()->routeIs('questions*', 'seek')) aria-current="page" @endif>Questions</a>
@@ -73,6 +80,9 @@
 
         <main id="main" class="ix-page" @if($area === 'home') style="padding-top:0;max-width:none;padding-left:0;padding-right:0" @endif>{{ $slot }}</main>
         @auth
+            @if (app(\App\Services\Guide\GuideFeature::class)->available())
+                <x-ix.guide />
+            @endif
             <x-ix.toasts :flash="\App\Support\Toast::fromSession($errors->any() ? (string) $errors->first() : null)" :url="route('notices.arrivals')" :last="app(\App\Services\Knowledge\InAppNotices::class)->bellSummary(auth()->user())['latest']" />
         @endauth
 

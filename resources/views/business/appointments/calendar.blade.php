@@ -24,7 +24,7 @@
                 @if ($nextUrl)<a class="ix-btn ix-btn--sm ix-btn--ghost" href="{{ $nextUrl }}" rel="next">Next</a>@endif
                 <a class="ix-btn ix-btn--sm ix-btn--ghost" href="{{ $closedUrl }}">{{ $showClosed ? 'Hide closed appointments' : 'Show closed appointments too' }}</a>
             </nav>
-            <p class="ix-hint">Appointments that hold time (waiting and confirmed){{ $showClosed ? ', and closed ones' : '' }}. Holidays and blocked time are marked, with the note only your team sees.</p>
+            <p class="ix-hint">Appointments that hold time (waiting and confirmed){{ $showClosed ? ', and closed ones' : '' }}. Holidays and blocked time are marked, with the note only your colleagues see.</p>
         </div>
     </section>
 

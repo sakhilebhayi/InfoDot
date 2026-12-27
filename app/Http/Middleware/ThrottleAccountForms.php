@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\AccountLimitKey;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -23,7 +24,7 @@ class ThrottleAccountForms
     /**
      * R-54: a second, per-address limit for the two forms that send mail or change a password. The per-source limit
      * above stops one machine; this one stops many machines (or one rotating its address) aimed at a single mailbox
-     * or account. Counted in ten minutes, on the lower-cased address so `A@x.com` and `a@x.com` are one.
+     * or account. Counted in ten minutes, per account however its address is written (AccountLimitKey).
      */
     private const PER_EMAIL = ['forgot-password' => 5, 'reset-password' => 5];
 
@@ -42,7 +43,7 @@ class ThrottleAccountForms
             RateLimiter::hit($key, 600);
 
             if (isset(self::PER_EMAIL[$form]) && is_string($email = $request->input('email')) && $email !== '') {
-                $emailKey = 'account-form-email:'.$form.':'.sha1(mb_strtolower(trim($email)));
+                $emailKey = 'account-form-email:'.$form.':'.AccountLimitKey::for($email);
 
                 if (RateLimiter::tooManyAttempts($emailKey, self::PER_EMAIL[$form])) {
                     throw new TooManyRequestsHttpException(RateLimiter::availableIn($emailKey), 'Too many attempts. Please wait a few minutes and try again.');

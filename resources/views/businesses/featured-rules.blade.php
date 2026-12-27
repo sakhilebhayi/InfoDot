@@ -8,7 +8,7 @@
             <h1 class="ix-h1">How featuring works</h1>
             <p class="ix-lede">A few businesses are shown at the top of the directory for a while. These are the rules, all of them.</p>
         </div>
-        <a href="{{ route('businesses.index') }}" class="ix-btn ix-btn--ghost">Back to Businesses</a>
+        <a href="{{ route('businesses.index') }}" class="ix-btn ix-btn--ghost">Back to the Business Network</a>
     </div>
 
     <div class="ix-rules">

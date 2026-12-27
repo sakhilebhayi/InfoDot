@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Onboarding;
 
 use App\Http\Controllers\Controller;
+use App\Models\CaptureRecord;
 use App\Models\CompanyProfileImport;
 use App\Models\TeamProfile;
 use App\Models\User;
+use App\Rules\DeliverableEmailDomain;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Onboarding\CompanyCapture;
 use App\Services\Onboarding\DocumentExtractor;
@@ -16,7 +18,9 @@ use App\Services\Sso\BusinessOnboarding;
 use App\Services\Sso\PlatformContext;
 use App\Services\Web\FetchFailed;
 use App\Services\Web\UnsafeUrl;
+use App\Support\Capture\Capture;
 use App\Support\Industry;
+use App\Support\NextSteps;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -41,11 +45,9 @@ class BusinessController extends Controller
     {
         $another = $this->wantsAnother($request);
 
-        if (! $another && ! $this->onboarding->needsBusiness($request->user())) {
-            return redirect($this->context->pendingUrl() ?? route('dashboard'));
+        if ($leave = $this->leaveIfDone($request, $another)) {
+            return $leave;
         }
-
-        abort_if($another && ! Gate::forUser($request->user())->allows('create', Jetstream::newTeamModel()), 403);
 
         return view('onboarding.business', $this->formData($another) + $this->prefill($request));
     }
@@ -59,10 +61,9 @@ class BusinessController extends Controller
         $user = $request->user();
         $another = $this->wantsAnother($request);
 
-        if (! $another && ! $this->onboarding->needsBusiness($user)) {
-            return redirect($this->context->pendingUrl() ?? route('dashboard'));
+        if ($leave = $this->leaveIfDone($request, $another)) {
+            return $leave;
         }
-        abort_if($another && ! Gate::forUser($user)->allows('create', Jetstream::newTeamModel()), 403);
 
         $data = $request->validate(['website' => ['required', 'string', 'max:255']], ['website.required' => 'Type your website address.']);
         $back = redirect()->route('onboarding.business', $another ? ['another' => 1] : []);
@@ -79,13 +80,13 @@ class BusinessController extends Controller
         try {
             $result = $extractor->extract($data['website']);
         } catch (UnsafeUrl|FetchFailed $e) {
-            $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
+            $this->abandon($import);
 
             return $back->withInput()->withErrors(['website' => $e->getMessage().' You can type the details in instead.']);
         } catch (\Throwable $e) {
             // Whatever a stranger's web page does to the reader, the person gets a plain answer and nothing is left half done.
             report($e);
-            $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
+            $this->abandon($import);
 
             return $back->withInput()->withErrors(['website' => 'We could not read that website. You can type the details in instead.']);
         }
@@ -94,7 +95,7 @@ class BusinessController extends Controller
         $capture->propose($import, CompanyProfileImport::WEBSITE, array_map(fn ($f) => ['value' => $f['value'], 'confidence' => $f['confidence']], $result['fields']));
 
         if ($import->fresh()->extracted === null || count($import->fresh()->extracted) <= 1) {
-            $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
+            $this->abandon($import);
 
             return $back->withInput()->withErrors(['website' => 'We could not find company details on that website. You can type them in instead.']);
         }
@@ -111,10 +112,9 @@ class BusinessController extends Controller
         $user = $request->user();
         $another = $this->wantsAnother($request);
 
-        if (! $another && ! $this->onboarding->needsBusiness($user)) {
-            return redirect($this->context->pendingUrl() ?? route('dashboard'));
+        if ($leave = $this->leaveIfDone($request, $another)) {
+            return $leave;
         }
-        abort_if($another && ! Gate::forUser($user)->allows('create', Jetstream::newTeamModel()), 403);
 
         $back = redirect()->route('onboarding.business', $another ? ['another' => 1] : []);
         $request->validate(['document' => ['required', 'file', 'max:5120']], [
@@ -134,12 +134,12 @@ class BusinessController extends Controller
         try {
             $result = $extractor->extract($request->file('document'));
         } catch (DocumentRejected $e) {
-            $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
+            $this->abandon($import);
 
             return $back->withErrors(['document' => $e->getMessage()]);
         } catch (\Throwable $e) {
             report($e);
-            $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
+            $this->abandon($import);
 
             return $back->withErrors(['document' => 'We could not read that file. You can type the details in instead.']);
         }
@@ -148,7 +148,7 @@ class BusinessController extends Controller
         $capture->propose($import, CompanyProfileImport::DOCUMENT, $result['fields']);
 
         if ($import->fresh()->extracted === null) {
-            $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
+            $this->abandon($import);
 
             return $back->withErrors(['document' => 'We could not find company details in that file. You can type them in instead.']);
         }
@@ -183,11 +183,13 @@ class BusinessController extends Controller
 
         // A second tap, or a person who already has a business: nothing is created twice. (Asking for another company is a choice, and the
         // duplicate check below catches an accidental second tap on that.)
-        if (! $another && ! $this->onboarding->needsBusiness($user)) {
-            return redirect($this->context->pendingUrl() ?? route('dashboard'));
+        if ($leave = $this->leaveIfDone($request, $another)) {
+            return $leave;
         }
 
-        abort_if($another && ! Gate::forUser($user)->allows('create', Jetstream::newTeamModel()), 403);
+        // A website or a social profile is read into its standard form first, so a username or a bare domain is accepted.
+        $links = Capture::profileLinks();
+        $captured = Capture::read($request, ['website' => 'web', 'contact_phone' => 'phone', 'registration_number' => 'registration'] + $links['fields']);
 
         $about = $request->validate([
             // R-62: a name and one sentence about what the business does are all that is asked up front; everything else comes later.
@@ -197,13 +199,13 @@ class BusinessController extends Controller
             'objectives' => ['nullable', 'array', 'max:'.(int) config('onboarding.max_objectives')],
             'objectives.*' => ['string', Rule::in(array_keys(config('onboarding.objectives')))],
             // Details a website import may supply: optional, checked here the way the business page checks them.
-            'website' => ['nullable', 'url:http,https', 'max:255'],
-            'contact_email' => ['nullable', 'email', 'max:255'],
-            'contact_phone' => ['nullable', 'string', 'max:40'],
+            'website' => Capture::website(),
+            'contact_email' => ['bail', 'nullable', new DeliverableEmailDomain, 'email', 'max:255'],
+            'contact_phone' => Capture::phone(),
             'location' => ['nullable', 'string', 'max:160'],
-            'registration_number' => ['nullable', 'string', 'max:60'],
+            'registration_number' => Capture::rule('registration', 60),
             'links' => ['nullable', 'array'],
-            'links.*' => ['nullable', 'url:http,https', 'max:255'],
+            ...$links['rules'],
         ], ['description.required' => 'Say what the business does in a sentence or two.']);
 
         $values = $request->only(['name', 'industry', 'description', 'visibility', 'website', 'contact_email', 'contact_phone', 'location', 'registration_number']);
@@ -236,6 +238,8 @@ class BusinessController extends Controller
             return back()->withInput()->withErrors($e->errors());
         }
 
+        CaptureRecord::keep('onboarding.business', $team, $user, $captured);
+
         if ($objectives !== []) {
             app(OnboardingEvents::class)->record($user, 'objectives_set', $team);
         }
@@ -266,6 +270,7 @@ class BusinessController extends Controller
             'industries' => Industry::options(),
             'visibility' => TeamProfile::VISIBILITY,
             'stages' => config('onboarding.stages'),
+            'chosenStage' => $another ? null : NextSteps::stage(session('signup.stage')),
             'sizeBands' => config('onboarding.size_bands'),
             'objectives' => config('onboarding.objectives'),
             'maxObjectives' => (int) config('onboarding.max_objectives'),
@@ -280,5 +285,25 @@ class BusinessController extends Controller
             : null;
 
         return $resume ?? $capture->start($user, CompanyProfileImport::MANUAL);
+    }
+
+    /**
+     * A person who already has a business and is not asking for another goes on to where they were heading; asking for another needs the
+     * right to create one.
+     */
+    private function leaveIfDone(Request $request, bool $another): ?RedirectResponse
+    {
+        if (! $another && ! $this->onboarding->needsBusiness($request->user())) {
+            return redirect($this->context->pendingUrl() ?? route('dashboard'));
+        }
+
+        abort_if($another && ! Gate::forUser($request->user())->allows('create', Jetstream::newTeamModel()), 403);
+
+        return null;
+    }
+
+    private function abandon(CompanyProfileImport $import): void
+    {
+        $import->forceFill(['status' => CompanyProfileImport::ABANDONED])->save();
     }
 }

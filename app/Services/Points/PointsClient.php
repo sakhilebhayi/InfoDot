@@ -328,17 +328,45 @@ class PointsClient
     {
         $start = $this->plainDate($row['period_start'] ?? null);
         $end = $this->plainDate($row['period_end'] ?? null);
-        if (! $this->validDigestId($row['digest_id'] ?? null) || ! is_string($row['user_uuid'] ?? null) || ! preg_match('/\A[A-Za-z0-9-]{1,64}\z/', $row['user_uuid'])
-            || ($row['period'] ?? null) !== $period || $start === null || $end === null || $end->lt($start)
-            || ! is_int($row['points_earned'] ?? null) || $row['points_earned'] < 1
-            || ! is_int($row['points_reversed'] ?? null) || $row['points_reversed'] < 0
-            || ! is_int($row['balance'] ?? null) || $row['balance'] < 0
-            || ! is_array($row['awards'] ?? null) || ! array_is_list($row['awards'])) {
+        if ($start === null || $end === null || ! $this->digestHeadIsValid($row, $period, $start, $end)) {
             return null;
         }
 
+        $awards = $this->awardsFrom($row['awards']);
+        $expiring = $this->expiringFrom($row['expiring_next_30_days'] ?? null);
+        if ($awards === null || $expiring === false) {
+            return null;
+        }
+
+        return new PointsDigest($row['digest_id'], $row['user_uuid'], $period, $start, $end, $row['points_earned'], $awards, $row['points_reversed'], $row['balance'], $expiring);
+    }
+
+    /**
+     * The digest's own fields: its id, whose it is, the period it covers and the totals.
+     *
+     * @param  array<string, mixed>  $row
+     */
+    private function digestHeadIsValid(array $row, string $period, Carbon $start, Carbon $end): bool
+    {
+        return $this->validDigestId($row['digest_id'] ?? null)
+            && is_string($row['user_uuid'] ?? null) && preg_match('/\A[A-Za-z0-9-]{1,64}\z/', $row['user_uuid']) === 1
+            && ($row['period'] ?? null) === $period && ! $end->lt($start)
+            && is_int($row['points_earned'] ?? null) && $row['points_earned'] >= 1
+            && is_int($row['points_reversed'] ?? null) && $row['points_reversed'] >= 0
+            && is_int($row['balance'] ?? null) && $row['balance'] >= 0
+            && is_array($row['awards'] ?? null) && array_is_list($row['awards']);
+    }
+
+    /**
+     * What the points were earned for, one line per rule; null when any line is not in the documented shape.
+     *
+     * @param  list<mixed>  $rows
+     * @return list<array{rule_key: string, label: string, count: int, points: int}>|null
+     */
+    private function awardsFrom(array $rows): ?array
+    {
         $awards = [];
-        foreach ($row['awards'] as $award) {
+        foreach ($rows as $award) {
             if (! is_array($award) || ! is_string($award['rule_key'] ?? null) || ! is_string($award['label'] ?? null)
                 || ! is_int($award['count'] ?? null) || $award['count'] < 1 || ! is_int($award['points'] ?? null) || $award['points'] < 0) {
                 return null;
@@ -346,21 +374,26 @@ class PointsClient
             $awards[] = ['rule_key' => $award['rule_key'], 'label' => $award['label'], 'count' => $award['count'], 'points' => $award['points']];
         }
 
-        $expiring = null;
-        if (($row['expiring_next_30_days'] ?? null) !== null) {
-            $e = $row['expiring_next_30_days'];
-            try {
-                $first = is_array($e) && is_string($e['first_at'] ?? null) ? Carbon::parse($e['first_at']) : null;
-            } catch (Throwable) {
-                $first = null;
-            }
-            if (! is_array($e) || ! is_int($e['points'] ?? null) || $e['points'] < 1 || $first === null) {
-                return null;
-            }
-            $expiring = ['points' => $e['points'], 'first_at' => $first];
+        return $awards;
+    }
+
+    /**
+     * Points lapsing in the next 30 days: null when there are none, false when what was sent is not in the documented shape.
+     *
+     * @return array{points: int, first_at: Carbon}|false|null
+     */
+    private function expiringFrom(mixed $e): array|false|null
+    {
+        if ($e === null) {
+            return null;
+        }
+        try {
+            $first = is_array($e) && is_string($e['first_at'] ?? null) ? Carbon::parse($e['first_at']) : null;
+        } catch (Throwable) {
+            $first = null;
         }
 
-        return new PointsDigest($row['digest_id'], $row['user_uuid'], $period, $start, $end, $row['points_earned'], $awards, $row['points_reversed'], $row['balance'], $expiring);
+        return is_array($e) && is_int($e['points'] ?? null) && $e['points'] >= 1 && $first !== null ? ['points' => $e['points'], 'first_at' => $first] : false;
     }
 
     /** A strict Y-m-d date (2026-13-45 would otherwise roll over into a real, wrong date). */

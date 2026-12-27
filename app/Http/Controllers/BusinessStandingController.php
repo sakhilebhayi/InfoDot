@@ -43,7 +43,7 @@ class BusinessStandingController extends Controller
             'body' => ['required', 'string', 'min:30', 'max:3000'],
             'files' => ['nullable', 'array', 'max:'.BusinessTrustService::MAX_FILES],
             'files.*' => ['file'],
-        ], ['body.min' => 'Explain why the decision is wrong in at least :min characters — what the reviewer should look at again.']);
+        ], ['body.min' => 'Explain why the decision is wrong in at least :min characters, and what the reviewer should look at again.']);
 
         [$type, $id] = explode(':', $data['subject']);
         $this->trust->appeal($request->user(), $team, $type, (int) $id, $data['body'], $request->file('files', []));

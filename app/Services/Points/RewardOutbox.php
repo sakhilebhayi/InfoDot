@@ -4,6 +4,7 @@ namespace App\Services\Points;
 
 use App\Services\Demo\DemoRegistry;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -64,13 +65,7 @@ class RewardOutbox
                 continue;
             }
 
-            // Claim the row before sending. The scheduler and the after-response flushes can overlap; without a claim two of them could
-            // send the same event (the ledger de-duplicates by event id, but a duplicate should not be sent at all). A claim lasts five
-            // minutes: if this process dies mid-send the row comes back, which is the at-least-once guarantee.
-            $claimed = DB::table('reward_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
-                ->update(['next_attempt_at' => now()->addMinutes(5)]);
-
-            if ($claimed === 0) {
+            if (! $this->claim($row)) {
                 continue;
             }
 
@@ -85,21 +80,48 @@ class RewardOutbox
                 continue;
             }
 
-            if ($response->successful()) {
-                DB::table('reward_outbox')->where('id', $row->id)->update(['sent_at' => now(), 'last_error' => null, 'updated_at' => now()]);
+            if ($this->settle($row, $response)) {
                 $sent++;
-            } elseif ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
-                $this->retryLater($row, 'HTTP '.$response->status());
-            } elseif (in_array($response->status(), [401, 403], true)) {
-                Log::error('Points ledger refused our signature: the shared secret is wrong or missing on one side.', ['status' => $response->status()]);
-                $this->retryLater($row, 'HTTP '.$response->status().' (check the shared secret)', 3600);
-            } else {
-                DB::table('reward_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
-                Log::warning('A contribution event was refused by the points ledger and parked.', ['status' => $response->status(), 'type' => $row->type]);
             }
         }
 
         return $sent;
+    }
+
+    /**
+     * Claims the row before sending. The scheduler and the after-response flushes can overlap; without a claim two of
+     * them could send the same event (the ledger de-duplicates by event id, but a duplicate should not be sent at all).
+     * A claim lasts five minutes: if this process dies mid-send the row comes back, which is the at-least-once guarantee.
+     */
+    private function claim(object $row): bool
+    {
+        return DB::table('reward_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
+            ->update(['next_attempt_at' => now()->addMinutes(5)]) > 0;
+    }
+
+    /**
+     * Records the ledger's answer: delivered (true); tried again later on a server error, a conflict or a rate limit;
+     * tried again in an hour, loudly, when the signature is refused; parked for good on any other refusal.
+     */
+    private function settle(object $row, Response $response): bool
+    {
+        if ($response->successful()) {
+            DB::table('reward_outbox')->where('id', $row->id)->update(['sent_at' => now(), 'last_error' => null, 'updated_at' => now()]);
+
+            return true;
+        }
+
+        if ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
+            $this->retryLater($row, 'HTTP '.$response->status());
+        } elseif (in_array($response->status(), [401, 403], true)) {
+            Log::error('Points ledger refused our signature: the shared secret is wrong or missing on one side.', ['status' => $response->status()]);
+            $this->retryLater($row, 'HTTP '.$response->status().' (check the shared secret)', 3600);
+        } else {
+            DB::table('reward_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => 'HTTP '.$response->status(), 'updated_at' => now()]);
+            Log::warning('A contribution event was refused by the points ledger and parked.', ['status' => $response->status(), 'type' => $row->type]);
+        }
+
+        return false;
     }
 
     /** True while an earlier event about the same contribution has neither been delivered nor been parked. */

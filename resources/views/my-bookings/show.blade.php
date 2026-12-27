@@ -25,7 +25,7 @@
             <p class="ix-alert" role="status"><b>Your appointment is confirmed.</b> Nothing is charged through InfoDot.</p>
         @endif
     @elseif (session('status') === 'cancelled')
-        <p class="ix-alert" role="status">Your appointment has been cancelled and the time is free for others.</p>
+        <p class="ix-alert" role="status">Your appointment has been cancelled and the time is open for others.</p>
     @elseif (session('status') === 'reschedule_requested')
         <p class="ix-alert" role="status">Your request to move this appointment has been sent. {{ $booking->team->name }} will answer here. Until then the appointment stays as it is.</p>
     @endif
@@ -54,7 +54,7 @@
     </x-booking-zone>
 
     @if ($why === null)
-        <form method="post" action="{{ route('my-bookings.cancel', $booking->reference) }}" data-confirm="Cancel this appointment? The business is told, and the time becomes free for someone else." data-confirm-label="Cancel the appointment">@csrf
+        <form method="post" action="{{ route('my-bookings.cancel', $booking->reference) }}" data-confirm="Cancel this appointment? The business is told, and the time becomes open for someone else." data-confirm-label="Cancel the appointment">@csrf
             <button type="submit" class="ix-btn ix-btn--danger">Cancel this appointment</button>
         </form>
     @elseif ($holding && ! ($whyMove !== null && str_contains($whyMove, 'too close')))

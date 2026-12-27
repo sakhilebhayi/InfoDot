@@ -112,14 +112,9 @@ class MeetingLinkCheck
             $code = $response->status();
 
             if ($code >= 300 && $code < 400 && $response->header('Location') !== '') {
-                $next = $this->absolute($current, $response->header('Location'));
+                $next = $this->nextHop($current, $response->header('Location'));
 
-                // The first address passed shape(); a redirect target gets the same rules, so a redirect cannot lead to another port (curl would
-                // resolve that port itself, outside the pinned address), to an IP literal, or to an address with a name and password in it.
-                $q = $next === null ? false : parse_url($next);
-                $odd = $q === false || isset($q['user']) || isset($q['pass']) || (isset($q['port']) && (int) $q['port'] !== 443) || filter_var($q['host'] ?? '', FILTER_VALIDATE_IP);
-
-                if ($next === null || $odd || ! str_starts_with($next, 'https://')) {
+                if ($next === null) {
                     return ['status' => 'warn', 'message' => "{$name} sent us somewhere we could not follow. If you are sure it is right you can continue.", 'service' => $service];
                 }
 
@@ -185,6 +180,24 @@ class MeetingLinkCheck
             && ord($bytes[0]) !== 0xFF
             && ! str_starts_with($bytes, "\x00\x64\xff\x9b")
             && ! str_starts_with($bytes, "\x20\x02");
+    }
+
+    /**
+     * Where a redirect leads, or null when it must not be followed. The first address passed shape(); a redirect target gets the
+     * same rules, so a redirect cannot lead to another port (curl would resolve that port itself, outside the pinned address), to an
+     * IP literal, to an address with a name and password in it, or off https.
+     */
+    private function nextHop(string $current, string $location): ?string
+    {
+        $next = $this->absolute($current, $location);
+        $q = $next === null ? false : parse_url($next);
+
+        if ($next === null || $q === false || isset($q['user']) || isset($q['pass']) || (isset($q['port']) && (int) $q['port'] !== 443)
+            || filter_var($q['host'] ?? '', FILTER_VALIDATE_IP) || ! str_starts_with($next, 'https://')) {
+            return null;
+        }
+
+        return $next;
     }
 
     private function absolute(string $base, string $location): ?string

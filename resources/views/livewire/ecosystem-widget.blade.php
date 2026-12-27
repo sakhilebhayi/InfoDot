@@ -25,7 +25,7 @@
                 @if ($isCompany)
                     What {{ $team->name }} has today, and what else it can switch on. A platform your company has opens already signed in.
                 @else
-                    Your personal workspace has the free core. The other platforms are for companies.
+                    Your personal workspace has the core platforms. The other platforms are for companies.
                 @endif
             </p>
         </div>
@@ -41,7 +41,7 @@
 
     @unless ($isCompany)
         <div class="ix-cat__personal">
-            <p>Platforms beyond the free core are switched on by a company, for the people who work in it. Create a company, or switch to one you belong to from the menu at the top left.</p>
+            <p>Platforms beyond the core are switched on by a company, for the people who work in it. Create a company, or switch to one you belong to from the menu at the top left.</p>
             <a href="{{ route('teams.create') }}" class="ix-btn">Create a company</a>
         </div>
     @endunless
@@ -79,8 +79,7 @@
     <form class="ix-cat__tools" method="GET" action="{{ route('ecosystem.widget') }}" role="search" wire:submit="$refresh">
         <label class="ix-cat__search">
             <span class="ix-sr">Search platforms by name or by what you need</span>
-            <span class="material-symbols-rounded" aria-hidden="true">search</span>
-            <input type="search" name="q" class="ix-input" wire:model.live.debounce.250ms="q" placeholder="Search by name or need, such as invoices or leave" autocomplete="off">
+            <input type="search" name="q" class="dsr-filter" wire:model.live.debounce.250ms="q" placeholder="Search by name or need, such as invoices or leave" autocomplete="off">
         </label>
         <label>
             <span class="ix-sr">Category</span>

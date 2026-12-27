@@ -6,6 +6,10 @@ use App\Services\Sso\PlatformContext;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
 
+/**
+ * Sends a signed-out visitor to sign in (or to register, when a platform asked for account creation), keeping the
+ * platform's sign-in flow in the address. A JSON request gets a 401 instead.
+ */
 class Authenticate extends Middleware
 {
     /**

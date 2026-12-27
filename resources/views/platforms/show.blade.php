@@ -93,11 +93,11 @@
             <h2>What it costs</h2>
             <div data-pricing="{{ $unpriced ? 'none' : 'approved' }}">
                 @if ($entry->is_core)
-                    <p>{{ $name }} is part of the free core that every company has. There is nothing to pay and nothing to switch on.</p>
+                    <p>{{ $name }} is one of the core platforms every company has. There is nothing to pay and nothing to switch on.</p>
                 @elseif ($row['state'] === 'managed_in_platform')
                     <p>{{ $name }} has its own sign-in and its own accounts. Anything it charges is arranged in {{ $name }} itself, not in InfoDot.</p>
                 @elseif ($unpriced)
-                    <p>Free while pricing is being finalised. No price has been set for {{ $name }}.</p>
+                    <p>Nothing is charged. No price has been set for {{ $name }}.</p>
                     <p>Nothing is charged now. If a price is set later, nothing will be charged unless the owner of the company agrees to it first, in a new and separate step.</p>
                 @else
                     <ul class="ix-plat__plans">
@@ -108,7 +108,15 @@
                     @if ($row['state'] === 'trial_available')
                         <p data-trial-offer><strong>A trial costs nothing.</strong> {{ $manages ? 'You can start one for '.$team->name.'.' : 'The owner or an administrator of '.$company.' can start one.' }} When it ends, access simply ends: nothing is charged, and nothing is deleted. A company can have one trial of {{ $name }}.</p>
                     @endif
-                    @if (! $row['held'] && ! $plans->contains->isFree())
+                    @php($paying = $entitlement !== null && $entitlement->source === 'paid' && in_array($entitlement->status, ['active', 'payment_required'], true))
+                    @if ($paying)
+                        <p data-plan-paid>{{ $team->name }} pays for {{ $name }}@if ($entitlement->current_period_ends_at), paid until <time datetime="{{ $entitlement->current_period_ends_at->toDateString() }}">{{ $entitlement->current_period_ends_at->format('j F Y') }}</time>@endif.
+                            @if ($owns)<a href="{{ route('platforms.stop.confirm', ['platform' => $row['key']]) }}">Stop paying for it</a>@endif</p>
+                    @elseif ($plansOpen && $owns && $plans->contains(fn ($p) => ! $p->isFree()))
+                        <p data-plan-buy><a class="ix-btn ix-btn--primary" href="{{ route('platforms.buy.confirm', ['platform' => $row['key']]) }}">Buy a plan</a> You pay on Paystack's page through Dot.Finance, and {{ $name }} opens once the payment is confirmed.</p>
+                    @elseif ($plansOpen && ! $owns)
+                        <p data-plan-owner-only>Only the owner of {{ $team->name }} can buy a plan.</p>
+                    @elseif (! $row['held'] && ! $plans->contains->isFree())
                         <p data-paid-not-open><strong>Paid activation is not open yet.</strong> Payment for a platform runs through Dot.Finance, which is not taking payments yet, so this plan cannot be started and nothing can be charged. The price above is the approved one; it is shown so you know it, not so you can buy it today.</p>
                     @endif
                 @endif
@@ -119,7 +127,7 @@
                 @if (! $isCompany)
                     <p>{{ $entry->is_core ? 'You. A personal workspace belongs to one person.' : 'Nobody from a personal workspace. '.$name.' is for companies.' }}</p>
                 @elseif ($entry->is_core)
-                    <p>Everyone in {{ $team->name }}. The free core is always open to the whole company.</p>
+                    <p>Everyone in {{ $team->name }}. The core platforms are always open to the whole company.</p>
                 @elseif ($row['state'] === 'managed_in_platform')
                     <p>Whoever has an account in {{ $name }}. InfoDot does not decide who signs in there.</p>
                 @elseif ($entitlement === null || ! $row['held'])

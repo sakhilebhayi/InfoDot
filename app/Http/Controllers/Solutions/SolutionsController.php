@@ -13,10 +13,15 @@ use App\Services\Attachments\AttachmentService;
 use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
 use App\Support\Input;
+use App\Support\Knowledge\LinkedContent;
+use App\Support\KnowledgePreview;
 use App\Support\Related;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * The solutions pages: the list with its topic filter, the form to write one, saving it with its topics and attachments, and a single solution.
+ */
 class SolutionsController extends Controller
 {
     /** The list pages show the latest this many and say so; narrowing by topic reaches the rest. Unbounded, they grew with the table. */
@@ -129,9 +134,17 @@ class SolutionsController extends Controller
         return redirect()->route('solutions')->with('status', 'Your solution was saved.');
     }
 
+    /** One solution, for a signed-in reader. A signed-out visitor is given the preview and the way in (KnowledgePreview). */
     public function view_solution($id, TopicService $topics)
     {
-        $solution = Solutions::where('id', $id)->with(['topics', 'attachments'])->firstOrFail();
+        $reader = auth()->user();
+        $solution = Solutions::where('id', $id)->with(['topics', 'attachments'])->first();
+
+        if ($door = KnowledgePreview::door($reader, $solution)) {
+            return $door;
+        }
+
+        abort_if($solution === null, 404);
 
         // The people whose approved improvements shaped this solution (the original author keeps ownership).
         $improvers = User::whereIn('id', SolutionVersion::where('solution_id', $solution->id)
@@ -141,9 +154,10 @@ class SolutionsController extends Controller
             'solution' => $solution,
             'improvers' => $improvers,
             'steps' => Steps::where('solution_id', $solution->id)->with('attachments')->get(),
+            'linked' => app(LinkedContent::class)->solution($solution),
             'related' => Related::solutions($solution),
             // Only a moderator who may correct this one is given the list to pick from.
-            'topicChoices' => $topics->canCorrect($solution, auth()->user()) ? $topics->choicesFor($solution) : null,
+            'topicChoices' => $reader !== null && $topics->canCorrect($solution, $reader) ? $topics->choicesFor($solution) : null,
         ]);
     }
 }

@@ -10,7 +10,7 @@
 
     <form method="get" action="{{ route('moderation.accounts') }}" class="ix-dir__filters" role="search" aria-label="Find an account">
         {{-- On a phone the filter bar is a two-column grid; one field alone takes the whole row. --}}
-        <label class="ix-dir__filter" style="grid-column: 1 / -1"><span>Name or email</span><input class="ix-input" type="search" name="q" maxlength="120" value="{{ $q }}" autocomplete="off"></label>
+        <label class="ix-dir__filter" style="grid-column: 1 / -1"><span>Name or email</span><input class="dsr-filter" type="search" name="q" maxlength="120" value="{{ $q }}" autocomplete="off"></label>
         <button type="submit" class="ix-btn">Find</button>
         @if ($q !== '')<a class="ix-btn ix-btn--ghost" href="{{ route('moderation.accounts') }}">Clear</a>@endif
     </form>
@@ -36,7 +36,7 @@
                             <tr>
                                 <td><a class="title" href="{{ route('moderation.accounts.show', $person) }}">{{ $person->name }}</a>@if ($person->isModerator()) <span class="ix-chip ix-chip--info">Moderator</span>@endif <x-demo-mark :of="$person" /></td>
                                 <td>{{ $person->email }}</td>
-                                <td class="muted">@if ($person->created_at)<time datetime="{{ $person->created_at->toIso8601String() }}">{{ $person->created_at->format('j M Y') }}</time>@else — @endif</td>
+                                <td class="muted">@if ($person->created_at)<time datetime="{{ $person->created_at->toIso8601String() }}">{{ $person->created_at->format('j M Y') }}</time>@else Not known @endif</td>
                                 <td>@if ($person->email_verified_at)<span class="ix-chip ix-chip--done">Email verified</span>@else<span class="ix-chip">Email not verified</span>@endif</td>
                                 <td class="muted">{{ $companies->isEmpty() ? 'No company' : $companies->pluck('name')->implode(', ') }}</td>
                                 <td>

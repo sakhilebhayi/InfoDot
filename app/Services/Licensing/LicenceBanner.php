@@ -34,7 +34,8 @@ class LicenceBanner
     /** @return array{text: string, tone: string}|null */
     private function compute(Team $team, User $user): ?array
     {
-        $day = fn ($d) => $d->timezone(config('app.timezone'))->format('j F Y');
+        // In South African time, on a copy: the stored date is left as it is.
+        $day = fn ($d) => $d->copy()->timezone((string) config('app.display_timezone'))->format('j F Y');
         $tail = $user->ownsTeam($team) ? '' : ' Tell the owner.';
 
         // One query for the common case (nothing to say): the company's licence row plus, as a sub-select, whether any batch is in a grace.
@@ -60,7 +61,7 @@ class LicenceBanner
         }
 
         if ($licence->grandfathered_until?->isFuture() && $licence->grandfathered_until->lte(now()->addDays(30))) {
-            return ['tone' => 'info', 'text' => 'The free period for the people already in '.$team->name.' ends on '.$day($licence->grandfathered_until).'. After that each person other than the owner needs a licence.'.$tail];
+            return ['tone' => 'info', 'text' => 'The transition period for the people already in '.$team->name.' ends on '.$day($licence->grandfathered_until).'. After that each person other than the owner needs a licence.'.$tail];
         }
 
         return null;

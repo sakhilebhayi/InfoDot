@@ -40,7 +40,7 @@
                     @endif
 
                     @if ($key === 'knowledge')
-                        <x-form.switch name="knowledge_in_app" id="knowledge-in-app" label="Record these on my notifications page" :checked="$knowledgeInApp" hint="Turn this off and nothing new is recorded about your questions and answers. Notices about bookings, seminars you paid for and your companies are never held back by it." />
+                        <x-form.switch name="knowledge_in_app" id="knowledge-in-app" label="Record these on my notifications page" :checked="$knowledgeInApp" :hint="'Turn this off and nothing new is recorded about your questions and answers. Notices about bookings, '.(config('seminars.listed') ? 'seminars you paid for ' : '').'and your companies are never held back by it.'" />
                     @endif
                 </div>
             </section>
@@ -50,6 +50,20 @@
             <div class="ix-panel__body">
                 <h2 class="ix-h2" id="journey-mail-h">Guidance for your business</h2>
                 <x-form.switch name="journey_emails" id="journey-emails" label="Email me helpful next steps for my business" :checked="$journeyEmails" hint="A few emails a month at most, each about something you have not finished yet. Reminders to confirm your email address, and account protection emails, are not affected." />
+            </div>
+        </section>
+
+        {{-- Business Growth Digest D2 (owner, 2026-12-15): opt-in only. Turning it off changes nothing else. --}}
+        <section class="ix-panel" aria-labelledby="digest-h" data-digest-settings>
+            <div class="ix-panel__body">
+                <h2 class="ix-h2" id="digest-h">Business Growth Digest</h2>
+                <x-form.switch name="digest" id="digest" label="Send me the Business Growth Digest" :checked="$digest['on']" hint="Four short editions a week: the week ahead on Monday, a business problem solved on Wednesday, what is new on Friday and the next opportunity on Sunday. Account and security emails are not affected." />
+                <fieldset class="dg-ways">
+                    <legend>How it reaches you</legend>
+                    <label class="ix-check" for="digest-email"><input type="hidden" name="digest_email" value="0"><input type="checkbox" id="digest-email" name="digest_email" value="1" @checked($digest['email'])><span class="ix-check__text">By email</span></label>
+                    <label class="ix-check" for="digest-in-app"><input type="hidden" name="digest_in_app" value="0"><input type="checkbox" id="digest-in-app" name="digest_in_app" value="1" @checked($digest['in_app'])><span class="ix-check__text">Inside InfoDot</span></label>
+                </fieldset>
+                <p class="ix-hint"><a href="{{ route('digest.index') }}">Read earlier editions</a></p>
             </div>
         </section>
 

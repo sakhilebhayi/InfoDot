@@ -113,8 +113,28 @@ class MemoryRecommendationsClient
             return null;
         }
 
+        $confidence = $row['confidence'] ?? null;
+
+        return [
+            'decision_event_id' => $id,
+            'contribution_ref' => trim($ref),
+            'confidence' => is_int($confidence) || is_float($confidence) || is_string($confidence) ? $confidence : null,
+            'rationale' => $this->rationale($row['rationale'] ?? null),
+            'rule_version' => is_scalar($row['rule_version'] ?? null) ? (string) $row['rule_version'] : null,
+            'decided_at' => is_string($row['decided_at'] ?? null) ? $row['decided_at'] : null,
+            'status' => is_string($row['status'] ?? null) ? $row['status'] : null,
+        ];
+    }
+
+    /**
+     * The reasons Memory gives, one per rule it applied; a step without a rule is left out.
+     *
+     * @return list<array{rule: string, effect: string, detail: string}>
+     */
+    private function rationale(mixed $steps): array
+    {
         $rationale = [];
-        foreach (is_array($row['rationale'] ?? null) ? $row['rationale'] : [] as $step) {
+        foreach (is_array($steps) ? $steps : [] as $step) {
             if (is_array($step) && is_string($step['rule'] ?? null)) {
                 $rationale[] = [
                     'rule' => $step['rule'],
@@ -124,17 +144,7 @@ class MemoryRecommendationsClient
             }
         }
 
-        $confidence = $row['confidence'] ?? null;
-
-        return [
-            'decision_event_id' => $id,
-            'contribution_ref' => trim($ref),
-            'confidence' => is_int($confidence) || is_float($confidence) || is_string($confidence) ? $confidence : null,
-            'rationale' => $rationale,
-            'rule_version' => is_scalar($row['rule_version'] ?? null) ? (string) $row['rule_version'] : null,
-            'decided_at' => is_string($row['decided_at'] ?? null) ? $row['decided_at'] : null,
-            'status' => is_string($row['status'] ?? null) ? $row['status'] : null,
-        ];
+        return $rationale;
     }
 
     /**

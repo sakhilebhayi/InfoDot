@@ -6,6 +6,7 @@ use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /**
@@ -31,7 +32,7 @@ class HomeGateTest extends TestCase
 
     public function test_the_gate_has_no_stripe_down_one_side(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         preg_match_all('/\.ix-gate[a-z_-]*\s*\{[^}]*\}/', $css, $rules);
 
         $this->assertNotEmpty($rules[0]);

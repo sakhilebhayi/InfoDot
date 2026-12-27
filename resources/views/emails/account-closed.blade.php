@@ -1,4 +1,4 @@
-@component('mail::message')
+@component('mail::message', ['canSwitchOff' => false])
 Hello{{ $name !== '' ? ' '.$name : '' }},
 
 Your InfoDot account was deleted on {{ $at }}. Your profile, your sign-in and the companies you owned alone are gone, and you were signed out of InfoDot and every Dot platform.

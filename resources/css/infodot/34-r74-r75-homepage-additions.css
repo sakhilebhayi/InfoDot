@@ -1,0 +1,237 @@
+/* R-74: the fifth journey, Special Platforms, and InfoDot as the lead of Start. -------------------------------------- */
+/* Five tabs: on a narrow screen the row scrolls sideways (the script brings the chosen tab into view) instead of wrapping. */
+.hp-journey__tab { white-space: nowrap; }
+.hp-journey__tab--special { display: inline-flex; align-items: center; gap: 8px; }
+.hp-journey__tab--special::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ix-stencil); box-shadow: 0 0 0 2px var(--ix-top); }
+
+@media (max-width: 640px) {
+    .hp-journey__tabs { position: relative; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .hp-journey__tabs::-webkit-scrollbar { display: none; }
+    .hp-journey__tab, .hp-journey__tab--special { flex: 0 0 auto; padding: 0 16px; scroll-snap-align: start; }
+}
+
+/* Special Platforms: a different audience, so its intro is a graphite plate with a stencil-gold rule and its own heading;
+   the platform rows stay the same rows as every other stage. */
+.hp-stage--special { border-top-color: var(--ix-stencil); }
+.hp-stage--special .hp-stage__intro {
+    align-self: start;
+    padding: 28px 28px 30px;
+    border-radius: var(--ix-radius);
+    background: var(--ix-top);
+    color: var(--ix-top-ink);
+}
+.is-tabbed .hp-stage--special .hp-stage__title,
+.hp-stage--special .hp-stage__title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    margin: 0 0 14px;
+    color: var(--ix-top-ink);
+    font-size: var(--dot-text-h2-size);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+.hp-stage--special .hp-stage__line { margin: 0 0 18px; color: var(--ix-top-ink); font-weight: 400; font-size: var(--dot-text-body-lg-size); line-height: 1.55; }
+.hp-stage__note { margin: 0; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.16); color: var(--ix-top-ink-2); font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.hp-stage--special .hp-tool__value { color: var(--ix-text); }
+
+/* Start: InfoDot as the one place to begin, the same parts as a platform row, open and with its own call to action. */
+.hp-lead { padding: 20px 0 4px; border-top: 1px solid var(--ix-rule); }
+.hp-lead__head { display: flex; align-items: center; gap: 16px; }
+.hp-lead__logo { display: block; flex: none; }
+.hp-lead__logo img { display: block; width: auto; height: 40px; }
+.hp-lead__value { margin: 16px 0 0; color: var(--ix-text); font-weight: 600; font-size: var(--dot-text-h3-size); line-height: 1.35; text-wrap: balance; }
+.hp-lead .hp-tool__body { margin: 0; padding: 16px 0 20px; }
+.hp-lead .ix-btn { margin-bottom: 8px; }
+
+@media (max-width: 640px) {
+    .hp-stage--special .hp-stage__intro { padding: 22px 20px 24px; }
+}
+
+/* A stage with InfoDot's own features and no platform row (Grow): the features use the full width, two to a row. */
+.hp-stage--plain { grid-template-columns: minmax(0, 1fr); }
+.hp-stage--plain .hp-stage__line { max-width: 40ch; }
+.hp-stage--plain .hp-stage__own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+@media (max-width: 760px) { .hp-stage--plain .hp-stage__own { grid-template-columns: minmax(0, 1fr); } }
+
+/* R-75 add-on messages (2026-11-27). Additions to the R-67/R-73 homepage, nothing replaced.
+   The promise band is said once, on the same graphite as the closing section, under a stencil rule. */
+.hp-promise {
+    background: var(--ix-top);
+    color: var(--ix-top-ink);
+}
+
+.hp-promise__inner {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 96px 24px;
+}
+
+.hp-promise__turn { display: block; color: var(--ix-stencil); }
+
+.hp-promise__title {
+    position: relative;
+    margin-block: 0;
+    font-weight: 700;
+    font-size: var(--dot-text-display-size);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.hp-promise__title::before {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin-bottom: 28px;
+    background: var(--ix-stencil);
+}
+
+.hp-promise__line {
+    margin-block: 20px 0;
+    color: var(--ix-top-ink-2);
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.6;
+    max-width: 60ch;
+}
+
+/* One feeling per journey stage, under the stage's own line. */
+.hp-stage__feel {
+    margin: -12px 0 24px;
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.hp-stage--special .hp-stage__feel { color: var(--ix-top-ink-2); }
+
+/* "Check InfoDot first": four everyday needs, each a real door. */
+.hp-first { margin-top: 72px; }
+
+.hp-first__title {
+    margin: 0;
+    font-weight: 600;
+    font-size: var(--dot-text-h2-size);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.hp-first__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hp-first__list li { margin: 0; }
+
+.hp-first__list a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 18px 0 20px;
+    border-top: 2px solid var(--ix-rule);
+    color: var(--ix-text);
+    text-decoration: none;
+    transition: border-color var(--ix-dur-fast) var(--ix-ease-out);
+}
+
+.hp-first__need {
+    color: var(--ix-text-2);
+    font-size: var(--dot-text-body-sm-size);
+    line-height: 1.4;
+}
+
+.hp-first__go {
+    display: block;
+    font-weight: 600;
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.3;
+}
+
+.hp-first__go .material-symbols-rounded {
+    display: inline;
+    position: relative;
+    left: 0;
+    margin-left: 6px;
+    vertical-align: -0.18em;
+    font-size: 1.1em;
+    transition: left var(--ix-dur-fast) var(--ix-ease-out);
+}
+
+.hp-first__list a:hover,
+.hp-first__list a:focus-visible { border-top-color: var(--ix-stencil); }
+
+.hp-first__list a:hover .material-symbols-rounded,
+.hp-first__list a:focus-visible .material-symbols-rounded { left: 4px; }
+
+@media (max-width: 1099px) {
+    .hp-first__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+    .hp-promise__inner { padding-block: 64px; }
+    .hp-first__list { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hp-first__go .material-symbols-rounded { transition: none; }
+}
+
+/* The closing invitation sits under the closing lede, on the closing section's graphite. */
+.hp-cta__invite {
+    flex: 1 1 100%;
+    max-width: 60ch;
+    margin: 0;
+    color: var(--ix-top-ink);
+    font-weight: 600;
+    font-size: var(--dot-text-body-lg-size);
+    line-height: 1.5;
+}
+
+/* R-75 phase 2 add-ons (public pages). */
+.ix-entry__next { margin-top: 4px; }
+
+.pg-promise strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ix-text);
+    font-size: var(--dot-text-h3-size);
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.ix-foot__promise {
+    flex: 1 1 100%;
+    order: -1;
+    color: var(--ix-text-2);
+    font-weight: 600;
+}
+
+/* R-75 P3: the WebP <picture> wrappers must not change the layout of the images they hold. */
+.hd__scene--a picture,
+.pg-strip picture { display: contents; }
+
+/* R-75 (owner, 2026-11-27): one plain line under the hero's dream line saying what InfoDot is. It follows the hero's ink so it
+   reads on both scenes; the dream line gives up a little of its gap to keep the pair together. */
+.hd .lp-hero__sub.hd__dream:has(+ .lp-hero__what) { margin-bottom: 12px; }
+.lp-hero__what {
+    margin: 0 0 28px;
+    max-width: 52ch;
+    color: var(--hd-ink-2, var(--ix-text-2));
+    font-size: var(--dot-text-body-size);
+    line-height: 1.5;
+    text-wrap: pretty;
+    transition: color var(--ix-dur-scene-slow) var(--ix-ease);
+}
+@media (prefers-reduced-motion: reduce) { .lp-hero__what { transition: none; } }
+

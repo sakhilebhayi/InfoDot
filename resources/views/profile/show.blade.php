@@ -9,7 +9,7 @@
         $associateCount = $user->associates->count();
     @endphp
 
-    <div class="ix-pagehead" style="align-items: center;">
+    <div class="ix-pagehead ix-u-items-center">
         <div class="flex min-w-0 items-center gap-4">
             <x-ix.avatar :user="$user" :size="56" />
 
@@ -17,7 +17,7 @@
                 <h1 class="ix-h1 truncate">{{ $user->name }}</h1>
                 <x-demo-mark :of="$user" />
                 @if ($user->created_at)
-                    <p class="ix-lede" style="margin-top: 2px;">Member since {{ $user->created_at->format('j M Y') }}</p>
+                    <p class="ix-lede ix-u-mt-2">Member since {{ $user->created_at->format('j M Y') }}</p>
                 @endif
             </div>
         </div>
@@ -35,36 +35,36 @@
 
     <div class="ix-state-bar">
         <div class="ix-readouts">
-            <div class="ix-readout" style="border-left: 0;">
+            <div class="ix-readout ix-u-border-left-0">
                 <x-ix.figure :value="$associateCount" />
-                <span class="block text-xs" style="color: var(--ix-text-3);">Associates</span>
+                <span class="block text-xs ix-u-ink-3">Associates</span>
             </div>
             <div class="ix-readout">
                 <x-ix.figure :value="$questions->count()" />
-                <span class="block text-xs" style="color: var(--ix-text-3);">Questions</span>
+                <span class="block text-xs ix-u-ink-3">Questions</span>
             </div>
             <div class="ix-readout">
                 <x-ix.figure :value="$solutions->count()" />
-                <span class="block text-xs" style="color: var(--ix-text-3);">Solutions</span>
+                <span class="block text-xs ix-u-ink-3">Solutions</span>
             </div>
         </div>
     </div>
 
     <section class="mb-8 ix-contrib" aria-labelledby="profile-contribution">
-        <h2 id="profile-contribution" style="margin: 0 0 10px; font-family: var(--ix-font); font-weight: 700; font-size: var(--dot-text-h3-size);">Contribution</h2>
+        <h2 class="ix-u-m-0-0-10 ix-u-font ix-u-w-700 ix-u-size-h3" id="profile-contribution">Contribution</h2>
 
         <div class="ix-readouts">
-            <div class="ix-readout" style="border-left: 0;">
+            <div class="ix-readout ix-u-border-left-0">
                 <x-ix.figure :value="$stats['questions']" />
-                <span class="block text-xs" style="color: var(--ix-text-3);">Questions asked</span>
+                <span class="block text-xs ix-u-ink-3">Questions asked</span>
             </div>
             <div class="ix-readout">
                 <x-ix.figure :value="$stats['answers']" />
-                <span class="block text-xs" style="color: var(--ix-text-3);">Answers given</span>
+                <span class="block text-xs ix-u-ink-3">Answers given</span>
             </div>
             <div class="ix-readout">
                 <x-ix.figure :value="$stats['accepted']" />
-                <span class="block text-xs" style="color: var(--ix-text-3);">Accepted as the solution</span>
+                <span class="block text-xs ix-u-ink-3">Accepted as the solution</span>
             </div>
         </div>
         @unless ($isOwner)
@@ -128,7 +128,7 @@
 
     @if ($isOwner && $moderation->isNotEmpty())
         <section class="mb-8 ix-modstatus" aria-labelledby="profile-moderation">
-            <h2 id="profile-moderation" style="margin: 0 0 10px; font-family: var(--ix-font); font-weight: 700; font-size: var(--dot-text-h3-size);">Moderation of your content</h2>
+            <h2 class="ix-u-m-0-0-10 ix-u-font ix-u-w-700 ix-u-size-h3" id="profile-moderation">Moderation of your content</h2>
             <p class="ix-points__note">A moderator hid these. Open one to read why and, if you disagree, appeal it once.</p>
             <ul class="ix-modstatus__list">
                 @foreach ($moderation as $row)
@@ -161,13 +161,13 @@
     @endif
 
     <section class="mb-8" aria-labelledby="profile-questions">
-        <h2 id="profile-questions" style="margin: 0 0 10px; font-family: var(--ix-font); font-weight: 700; font-size: var(--dot-text-h3-size);">Questions</h2>
+        <h2 class="ix-u-m-0-0-10 ix-u-font ix-u-w-700 ix-u-size-h3" id="profile-questions">Questions</h2>
 
         @if ($questions->isEmpty())
-            <div class="ix-panel ix-panel__body" style="color: var(--ix-text-2);">
+            <div class="ix-panel ix-panel__body ix-u-ink-2">
                 {{ $isOwner ? 'You have not asked any questions yet.' : $user->name.' has not asked any questions yet.' }}
                 @if ($isOwner)
-                    <a href="{{ route('seek') }}" style="color: var(--ix-text); text-decoration: underline;">Ask a question</a>
+                    <a class="ix-u-ink ix-u-underline" href="{{ route('seek') }}">Ask a question</a>
                 @endif
             </div>
         @else
@@ -192,13 +192,13 @@
     </section>
 
     <section aria-labelledby="profile-solutions">
-        <h2 id="profile-solutions" style="margin: 0 0 10px; font-family: var(--ix-font); font-weight: 700; font-size: var(--dot-text-h3-size);">Solutions</h2>
+        <h2 class="ix-u-m-0-0-10 ix-u-font ix-u-w-700 ix-u-size-h3" id="profile-solutions">Solutions</h2>
 
         @if ($solutions->isEmpty())
-            <div class="ix-panel ix-panel__body" style="color: var(--ix-text-2);">
+            <div class="ix-panel ix-panel__body ix-u-ink-2">
                 {{ $isOwner ? 'You have not added any solutions yet.' : $user->name.' has not added any solutions yet.' }}
                 @if ($isOwner)
-                    <a href="{{ route('add') }}" style="color: var(--ix-text); text-decoration: underline;">Add a solution</a>
+                    <a class="ix-u-ink ix-u-underline" href="{{ route('add') }}">Add a solution</a>
                 @endif
             </div>
         @else

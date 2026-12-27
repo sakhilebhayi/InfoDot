@@ -5,13 +5,20 @@ import { appEnv, browserRoot, dataDir, logFile, repoRoot, runFile } from './env'
 
 /** Run one artisan command against the scratch database and return what it printed. */
 export function artisan(args: string[], extraEnv: Record<string, string> = {}): string {
-    return execFileSync('php', ['artisan', ...args], {
-        cwd: repoRoot,
-        env: { ...appEnv(), ...extraEnv },
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'pipe'],
-        maxBuffer: 32 * 1024 * 1024,
-    });
+    try {
+        return execFileSync('php', ['artisan', ...args], {
+            cwd: repoRoot,
+            env: { ...appEnv(), ...extraEnv },
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'pipe'],
+            maxBuffer: 32 * 1024 * 1024,
+        });
+    } catch (error: any) {
+        // execFileSync throws on any non-zero exit with only "Command failed" and stderr in its message, but artisan and
+        // tinker print the PHP error on stdout. Keep both, so the failure says what went wrong and op() can see a lock.
+        const output = `${error?.stdout ?? ''}${error?.stderr ?? ''}`.trim();
+        throw Object.assign(new Error(`php artisan ${args[0]} failed (exit ${error?.status ?? '?'}): ${output || error?.message}`), { output });
+    }
 }
 
 /** What global-setup generated for this run: the password every test account uses, and a tag that keeps names unique. */
@@ -24,12 +31,18 @@ export function op<T = any>(operation: Record<string, unknown>): T {
     // The browser run's processes share one SQLite file. A transaction that read first and then needs the write lock while
     // another process holds it fails at once with "database is locked" (SQLite does not wait in that case, whatever the busy
     // timeout). The operation was rolled back whole, so it is safe to run again after a short pause.
+    // A PHP exception makes tinker exit 1, so artisan() throws: read its output here, or the retry below never runs.
     for (let attempt = 1; ; attempt++) {
-        const out = artisan(['tinker', `--execute=require base_path('tests/Browser/support/e2e.php');`], {
-            E2E_OP: JSON.stringify(operation),
-            E2E_PASSWORD: fs.existsSync(runFile) ? run().password : '',
-            E2E_TOTP: fs.existsSync(runFile) ? run().totp ?? '' : '',
-        });
+        let out: string;
+        try {
+            out = artisan(['tinker', `--execute=require base_path('tests/Browser/support/e2e.php');`], {
+                E2E_OP: JSON.stringify(operation),
+                E2E_PASSWORD: fs.existsSync(runFile) ? run().password : '',
+                E2E_TOTP: fs.existsSync(runFile) ? run().totp ?? '' : '',
+            });
+        } catch (error: any) {
+            out = error?.output ?? String(error?.message ?? error);
+        }
         const line = out.split('\n').find((l) => l.startsWith('E2E_RESULT:'));
         if (line) {
             return JSON.parse(line.slice('E2E_RESULT:'.length));
@@ -78,11 +91,21 @@ export function fixture(name: string): string {
     return path.join(dataDir, 'fixtures', name);
 }
 
-/**
- * The verification link the app emailed to this address. MAIL_MAILER=log writes the whole message to the log, so the
- * test reads the newest link for the address and opens it, exactly as the person would from their inbox.
- */
+/** The verification link the app emailed to this address. */
 export function verificationLink(email: string): string {
+    return emailedLink(email, /https?:\/\/[^\s"'<>\]]+\/email\/verify\/\d+\/[a-f0-9]+\?[^\s"'<>\]]+/);
+}
+
+/** The link for choosing a new password that the app emailed to this address. */
+export function resetLink(email: string): string {
+    return emailedLink(email, /https?:\/\/[^\s"'<>\]]+\/reset-password\/[a-f0-9]{64}\?[^\s"'<>\]]+/);
+}
+
+/**
+ * MAIL_MAILER=log writes the whole message to the log, so the test reads the newest message to the address and opens its
+ * link, exactly as the person would from their inbox.
+ */
+function emailedLink(email: string, pattern: RegExp): string {
     const log = fs.readFileSync(logFile, 'utf8');
     const at = log.lastIndexOf(`To: ${email}`);
     if (at === -1) {
@@ -91,9 +114,9 @@ export function verificationLink(email: string): string {
 
     // The message body is quoted-printable: undo the soft line breaks and the =3D escapes before looking for the link.
     const message = log.slice(at, at + 20000).replace(/=\r?\n/g, '').replace(/=3D/g, '=').replace(/&amp;/g, '&');
-    const match = message.match(/https?:\/\/[^\s"'<>\]]+\/email\/verify\/\d+\/[a-f0-9]+\?[^\s"'<>\]]+/);
+    const match = message.match(pattern);
     if (!match) {
-        throw new Error(`The mail to ${email} has no verification link`);
+        throw new Error(`The mail to ${email} has no link of the expected kind`);
     }
 
     return match[0];

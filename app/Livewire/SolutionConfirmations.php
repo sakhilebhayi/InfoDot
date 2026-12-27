@@ -10,6 +10,7 @@ use App\Services\Knowledge\InAppNotices;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -19,6 +20,7 @@ use Livewire\Component;
  */
 class SolutionConfirmations extends Component
 {
+    #[Locked]
     public int $solutionId;
 
     public bool $showFeedback = false;
@@ -120,7 +122,7 @@ class SolutionConfirmations extends Component
         ]);
 
         $this->showFeedback = false;
-        session()->flash('confirmation-status', 'Thanks — your experience is recorded with your confirmation.');
+        session()->flash('confirmation-status', 'Thanks. Your experience is recorded with your confirmation.');
     }
 
     public function render(): View

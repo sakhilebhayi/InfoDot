@@ -10,7 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Earn\EarnFeatures;
 use App\Services\Earn\PartnerProgramme;
-use App\Services\Earn\SellWhatYouKnow;
+use App\Services\Earn\SellAService;
 use App\Services\Gigs\GigPayments;
 use App\Services\Gigs\GigRefused;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +19,7 @@ use Illuminate\View\View;
 
 /**
  * R-76 P4: Become a Dot partner (joining, the partner link, naming a partner for a business, commission and payouts) and Sell what you know
- * (a person's progress from helpful answers to paid teaching). Each is a 404 until its feature is open.
+ * (now Sell what you do as a service: a person's progress from a skill to customers who can find and book them). Each is a 404 until its feature is open.
  */
 class PartnerController extends Controller
 {
@@ -30,8 +30,8 @@ class PartnerController extends Controller
         $this->features->abortUnless('sell_what_you_know');
         $user = $request->user();
 
-        return view('earn.sell', ['progress' => $user instanceof User ? app(SellWhatYouKnow::class)->progress($user) : null,
-            'paidOpen' => (bool) config('seminars.paid.enabled'), 'tutorUrl' => $user ? route('platform.launch', 'tutor') : null]);
+        // Owner, 2026-12-11: "Sell what you know" became "Sell what you do as a service", built on the Business Network and bookings.
+        return view('earn.sell', ['progress' => $user instanceof User ? app(SellAService::class)->progress($user) : null]);
     }
 
     public function index(Request $request): View

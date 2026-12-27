@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Seminar;
 use App\Services\Seminars\LiveKit;
 use App\Services\Seminars\SeminarService;
+use App\Support\Input;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -28,8 +29,8 @@ class SeminarRoomWebhookController extends Controller
             return response()->json(['status' => 'ignored']);
         }
 
-        $room = (string) ($body['room']['name'] ?? '');
-        $identity = (string) ($body['participant']['identity'] ?? '');
+        $room = Input::text(is_array($body['room'] ?? null) ? ($body['room']['name'] ?? '') : '');
+        $identity = Input::text(is_array($body['participant'] ?? null) ? ($body['participant']['identity'] ?? '') : '');
 
         if (! preg_match('/^seminar-(\d+)$/', $room, $m) || ! preg_match('/^u(\d+)$/', $identity, $u) || ! ($seminar = Seminar::find((int) $m[1]))) {
             return response()->json(['status' => 'ignored']);

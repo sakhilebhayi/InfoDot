@@ -1,0 +1,27 @@
+/* the logo is a link of its own: keep it from squeezing when the status area is long */
+.ix-header .dh-brand img {
+    height: var(--dh-logo-h);
+    width: auto;
+}
+
+.ix-brand__name {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------- the search: InfoDot's own, in the shared pill */
+
+/* the Material icon rows in the dropdown take the pill's row rhythm (18px, the icon colour), as the .ix-results__item icons did */
+.dsr .dsr-item .dsr-glyph,
+.dsr .dsr-chip .dsr-glyph {
+    flex: none;
+    font-size: 18px;
+    color: var(--dsr-icon);
+    position: static;
+    transform: none;
+}
+
+.dsr .dsr-chip .dsr-glyph {
+    color: inherit;
+}
+

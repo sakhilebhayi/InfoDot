@@ -34,6 +34,8 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
 
     public function test_it_lists_every_discoverable_platform_with_its_state_for_the_company(): void
     {
+        // These tests are about other states: open the platforms held as getting ready since 2026-12-11.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $team = $this->company();
         $this->activatePlatforms($team, 'forms');
 
@@ -284,9 +286,11 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
         $member = $this->memberOf($team, 'member');
         $admin = $this->memberOf($team, 'admin');
 
-        $this->readMember($team->uuid, $member->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor']);
-        $this->readMember($team->uuid, $admin->uuid)->assertOk()->assertJsonPath('member', ['role' => 'admin']);
-        $this->readMember($team->uuid, $team->owner->uuid)->assertOk()->assertJsonPath('member', ['role' => 'owner']);
+        $this->readMember($team->uuid, $member->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor', 'infodot_role' => 'member']);
+        $manager = $this->memberOf($team, 'manager');
+        $this->readMember($team->uuid, $manager->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor', 'infodot_role' => 'manager']);
+        $this->readMember($team->uuid, $admin->uuid)->assertOk()->assertJsonPath('member', ['role' => 'admin', 'infodot_role' => 'admin']);
+        $this->readMember($team->uuid, $team->owner->uuid)->assertOk()->assertJsonPath('member', ['role' => 'owner', 'infodot_role' => 'owner']);
     }
 
     public function test_someone_not_in_the_company_is_answered_with_null(): void

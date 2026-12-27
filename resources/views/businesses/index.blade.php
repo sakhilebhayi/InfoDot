@@ -17,7 +17,7 @@
     <div class="pg-dir">
     <header class="ix-dir__head">
         <span class="pg-plate" data-pg-plate style="--pg-tone: var(--ix-people)">Find a business</span>
-        <h1 class="ix-h1 pg-hero__title" data-pg-in>Businesses</h1>
+        <h1 class="ix-h1 pg-hero__title" data-pg-in>Business Network</h1>
         <p class="ix-lede">Find a business by what it does, where it works or what it offers. Ask the way you would ask a person: “accounting firms in Johannesburg”.</p>
         @auth
             @php
@@ -34,11 +34,10 @@
         @endauth
 
         <form class="ix-dir__form" method="get" action="{{ route('businesses.index') }}" role="search" aria-label="Search businesses">
+            {{-- The top bar's pill (owner, 2026-12-15); its arrow submits this form with the filters below. --}}
             <div class="ix-dir__bar">
-                <span class="material-symbols-rounded" aria-hidden="true">search</span>
-                <label class="sr-only" for="dir-q">What do you need, and where?</label>
-                <input class="ix-input" type="search" id="dir-q" name="q" maxlength="120" value="{{ $f['q'] ?? '' }}" placeholder="What do you need, and where?" autocomplete="off" @if(! $searching) autofocus @endif>
-                <button type="submit" class="ix-btn ix-btn--primary">Search</button>
+                <x-dot.search :page="true" :form="false" id="dir-q" name="q" :value="$f['q'] ?? ''" label="What do you need, and where?"
+                              placeholder="What do you need, and where?" maxlength="120" :autofocus="! $searching" />
             </div>
 
             @php
@@ -140,7 +139,7 @@
             <section class="ix-dir__browse ix-featured" aria-labelledby="feat-h">
                 <div class="ix-featured__head">
                     <h2 id="feat-h" class="ix-dir__h2">Featured</h2>
-                    <p class="ix-hint">A placement InfoDot gave under <a href="{{ route('businesses.featured') }}">published rules</a> — not a rating, a recommendation or a verification.</p>
+                    <p class="ix-hint">A placement InfoDot gave under <a href="{{ route('businesses.featured') }}">published rules</a>. It is not a rating, a recommendation or a verification.</p>
                 </div>
                 <ul class="ix-dir__results is-grid">
                     @foreach ($featured as $team)

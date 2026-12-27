@@ -6,6 +6,7 @@ use App\Models\Team;
 use App\Models\TeamProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -15,6 +16,7 @@ use Tests\TestCase;
 class R75OwnerFixesTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function text(string $url): string
     {
@@ -25,10 +27,9 @@ class R75OwnerFixesTest extends TestCase
     {
         $text = $this->text('/');
 
-        // R-80 (owner brief 2026-12-05): the hero opens on a question, the proposition moved to the turn of the story, and one sentence says what InfoDot is.
-        $this->assertStringContainsString('A better and connected way to build business.', $text);
-        $this->assertStringContainsString("That business you've been dreaming about?", $text);
-        $this->assertStringContainsString('InfoDot connects you to the knowledge, tools and business opportunities that help you start, manage and grow your business.', $text);
+        // Owner, 2026-12-12: the repositioned hero says what InfoDot gives a business in one line, and the chain of how it works follows.
+        $this->assertStringContainsString('Your business gets an office.', $text);
+        $this->assertStringContainsString('Know what to do', $text);
         $this->assertStringNotContainsString('grow, get it right the first time', $text);
     }
 

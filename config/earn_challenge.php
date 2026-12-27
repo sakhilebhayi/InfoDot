@@ -18,7 +18,7 @@ return [
         10 => ['Make a second example', 'Show a different kind of job, or the same job done better.'],
         11 => ['Tell three more people', 'Use the script again. Write down what they asked.'],
         12 => ['Answer one question on InfoDot', 'Help someone in your field. It builds your name and your reputation.'],
-        13 => ['Offer one free or trial job', 'A small, clearly limited trial in exchange for honest feedback.'],
+        13 => ['Offer one trial job', 'A small, clearly limited trial in exchange for honest feedback.'],
         14 => ['Check the gig board', 'Look for a paid gig that fits your skill, and apply if one does.'],
         15 => ['Halfway: look back', 'What worked? Who replied? Change one thing about your offer.'],
         16 => ['Do the trial job well', 'Deliver on time, exactly what was agreed.'],

@@ -7,6 +7,7 @@ use App\Services\Web\FetchFailed;
 use App\Services\Web\Robots;
 use App\Services\Web\SafeFetcher;
 use App\Services\Web\UnsafeUrl;
+use App\Support\Capture\SocialProfile;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -31,6 +32,8 @@ class WebsiteExtractor
         'instagram' => ['instagram.com'],
         'x' => ['x.com', 'twitter.com'],
         'youtube' => ['youtube.com'],
+        'tiktok' => ['tiktok.com'],
+        'whatsapp' => ['wa.me'],
     ];
 
     public function __construct(private readonly SafeFetcher $fetcher, private readonly Robots $robots) {}
@@ -187,6 +190,17 @@ class WebsiteExtractor
             $this->fromOrganization($org, $out);
         }
 
+        return [...$out, ...$this->metaSignals($xp), ...$this->linkSignals($xp)];
+    }
+
+    /**
+     * What the page's meta tags and title say, in this order: site name, descriptions, then the title cut at its first separator.
+     *
+     * @return list<array{0: string, 1: mixed, 2: float, 3: string}>
+     */
+    private function metaSignals(DOMXPath $xp): array
+    {
+        $out = [];
         $meta = function (string $attr, string $name) use ($xp): ?string {
             $node = $xp->query('//meta[translate(@'.$attr.', "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="'.$name.'"]')->item(0);
 
@@ -206,6 +220,18 @@ class WebsiteExtractor
         if ($title && ($t = $this->clean($title->textContent))) {
             $out[] = ['name', trim(preg_split('/\s[|\x{2013}\x{2014}-]\s/u', $t)[0]), 0.3, 'page title'];
         }
+
+        return $out;
+    }
+
+    /**
+     * What the page's links say: mailto and tel links, and social profile links, in page order.
+     *
+     * @return list<array{0: string, 1: mixed, 2: float, 3: string}>
+     */
+    private function linkSignals(DOMXPath $xp): array
+    {
+        $out = [];
 
         foreach ($xp->query('//a[@href]') as $a) {
             if (! $a instanceof DOMElement) {
@@ -286,15 +312,8 @@ class WebsiteExtractor
             $out[] = ['contact_phone', $phone, 0.85, 'structured data'];
         }
 
-        $address = $org['address'] ?? null;
-        if (is_array($address)) {
-            $country = $address['addressCountry'] ?? null;
-            $parts = array_filter([$address['streetAddress'] ?? null, $address['addressLocality'] ?? null, $address['addressRegion'] ?? null, $address['postalCode'] ?? null, is_array($country) ? ($country['name'] ?? null) : $country], fn ($p) => is_string($p) && trim($p) !== '');
-            if ($parts !== []) {
-                $out[] = ['location', $this->clean(implode(', ', $parts)), 0.8, 'structured data'];
-            }
-        } elseif (is_string($address) && $this->clean($address) !== '') {
-            $out[] = ['location', $this->clean($address), 0.7, 'structured data'];
+        if (($location = $this->location($org['address'] ?? null)) !== null) {
+            $out[] = ['location', $location[0], $location[1], 'structured data'];
         }
 
         foreach ((array) ($org['sameAs'] ?? []) as $profile) {
@@ -302,6 +321,23 @@ class WebsiteExtractor
                 $out[] = ['links', $social, 0.85, 'structured data'];
             }
         }
+    }
+
+    /**
+     * The place structured data gives: an address object's parts joined in order (0.8), or an address written as one line (0.7).
+     *
+     * @return array{0: string, 1: float}|null
+     */
+    private function location(mixed $address): ?array
+    {
+        if (is_array($address)) {
+            $country = $address['addressCountry'] ?? null;
+            $parts = array_filter([$address['streetAddress'] ?? null, $address['addressLocality'] ?? null, $address['addressRegion'] ?? null, $address['postalCode'] ?? null, is_array($country) ? ($country['name'] ?? null) : $country], fn ($p) => is_string($p) && trim($p) !== '');
+
+            return $parts === [] ? null : [$this->clean(implode(', ', $parts)), 0.8];
+        }
+
+        return is_string($address) && $this->clean($address) !== '' ? [$this->clean($address), 0.7] : null;
     }
 
     /** @return array{0: string, 1: string}|null a social slot and its profile address, for an https profile link (not a share button) */
@@ -321,7 +357,10 @@ class WebsiteExtractor
         foreach (self::SOCIAL as $slot => $hosts) {
             // Every SOCIAL slot is one of TeamProfile::LINK_KEYS (PHPStan proves it), so only the host is checked.
             if (in_array($host, $hosts, true)) {
-                return [$slot, 'https://'.$parts['host'].rtrim($path, '/')];
+                // The same reader the forms use, so a link found on a site and one a person types end in one form. A link it cannot read as a profile is not proposed.
+                $profile = SocialProfile::resolve($slot, 'https://'.$parts['host'].rtrim($path, '/'));
+
+                return $profile->ok() && $profile->value !== null ? [$slot, $profile->value] : null;
             }
         }
 

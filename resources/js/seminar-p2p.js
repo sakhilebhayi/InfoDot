@@ -145,7 +145,7 @@ if (root) {
         if (id === parent) return
         parent = id
         closeUpstream()
-        if (parent) { say('Connecting…'); helloAt = Date.now(); signal(parent, 'hello') } else say('Waiting for a free place in the room…')
+        if (parent) { say('Connecting…'); helloAt = Date.now(); signal(parent, 'hello') } else say('Waiting for a place in the room…')
     }
 
     // ---- messages from the server ----

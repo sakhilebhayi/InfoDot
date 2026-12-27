@@ -219,6 +219,22 @@ class SeminarsTest extends TestCase
         $this->assertStringContainsString('data-area="knowledge"', $html);
     }
 
+    public function test_the_seminar_pages_never_call_a_seminar_free(): void
+    {
+        // Owner, 2026-12-12: no "Seminars are free", "free seminar" or "Register for free" on the seminar pages.
+        $host = $this->person('Host');
+        $s = $this->seminar($host);
+        $pages = [
+            $this->actingAs($host)->get('/seminars/new')->assertOk()->getContent(),
+            $this->actingAs($this->person('Guest'))->get('/seminars/'.$s->id)->assertOk()->assertSee('Register')->getContent(),
+        ];
+        foreach ($pages as $html) {
+            foreach (['/seminars are free/i', '/free seminar/i', '/register for free/i'] as $pattern) {
+                $this->assertDoesNotMatchRegularExpression($pattern, (string) $html);
+            }
+        }
+    }
+
     public function test_guests_are_sent_to_sign_in(): void
     {
         $this->get('/seminars')->assertRedirect();

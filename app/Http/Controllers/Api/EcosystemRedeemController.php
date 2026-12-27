@@ -124,6 +124,9 @@ class EcosystemRedeemController extends Controller
             ])->values(),
             'current_team_id' => $chosen !== null ? $chosen->id : $user->current_team_id,
             'current_team_uuid' => $chosen !== null ? $chosen->uuid : $user->currentTeam?->uuid,
+            // Only when the launch chose a company: current_team_uuid alone may just be the person's current company here, and a platform
+            // that opens a company's own books (Dot.Finance) should do so only for a launch made for that company.
+            ...($chosen !== null ? ['chosen_team_uuid' => $chosen->uuid] : []),
         ]);
     }
 

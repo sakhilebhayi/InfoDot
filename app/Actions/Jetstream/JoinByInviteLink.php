@@ -30,13 +30,14 @@ class JoinByInviteLink
             return $team; // already in: nothing to do, and no use is counted
         }
 
-        AddingTeamMember::dispatch($team, $user);
-
         app(SeatLedger::class)->guard($team, function () use ($team, $link, $user) {
             $fresh = TeamInviteLink::whereKey($link->getKey())->lockForUpdate()->first();
             if ($fresh === null || $fresh->problem() !== null) {
                 throw ValidationException::withMessages(['link' => __('This link no longer works.')]);
             }
+
+            // Announced only once the seat is held and the link has been read again: a dead link or a full company raises nothing.
+            AddingTeamMember::dispatch($team, $user);
 
             $fresh->increment('uses');
             $team->users()->attach($user, ['role' => 'member']);

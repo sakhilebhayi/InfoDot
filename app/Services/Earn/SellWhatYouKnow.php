@@ -36,6 +36,6 @@ class SellWhatYouKnow
         }
 
         return 'Paid seminars are for people who have shown what they know on InfoDot: '.config('earn.sell.min_accepted_answers').' answers accepted by someone else, or '
-            .config('earn.sell.min_verified_solutions').' verified solution. You can host free seminars now.';
+            .config('earn.sell.min_verified_solutions').' verified solution. You can host seminars now.';
     }
 }

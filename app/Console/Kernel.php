@@ -26,6 +26,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('attachments:prune')->dailyAt('03:35')->withoutOverlapping(30)->onOneServer();
         $schedule->command('business:verifications')->dailyAt('03:45')->withoutOverlapping(30)->onOneServer();
         $schedule->command('business:enquiry-follow-ups')->dailyAt('07:30')->withoutOverlapping(30)->onOneServer();
+        $schedule->command('business:process-reviews')->dailyAt('07:35')->withoutOverlapping(30)->onOneServer();
         $schedule->command('onboarding:prune-imports')->dailyAt('03:55')->withoutOverlapping(30)->onOneServer();
         $schedule->command('journey:mail')->hourly()->withoutOverlapping(30)->onOneServer();
         $schedule->command('referrals:advance')->hourly()->withoutOverlapping(30)->onOneServer();
@@ -63,8 +64,11 @@ class Kernel extends ConsoleKernel
         // The support desk: emails that did not go the first time are sent again (this sends mail, so it keeps running), and closed enquiries are removed after the retention period.
         $schedule->command('support:retry-mail')->everyTenMinutes()->withoutOverlapping(30)->onOneServer();
         $schedule->command('support:prune')->dailyAt('03:35')->withoutOverlapping(30)->onOneServer();
+        // Last week's numbers to the platform administrators, Monday 08:00 South African time (market brief, 2026-12-15).
+        $schedule->command('growth:weekly-numbers')->weeklyOn(1, '06:00')->withoutOverlapping(30)->onOneServer();
         $schedule->command('notices:digest')->dailyAt('07:30')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:retention')->dailyAt('03:40')->withoutOverlapping(30)->onOneServer();
+        $schedule->command('enquiries:clear-old-leads')->dailyAt('03:45')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:expire-pending')->everyFifteenMinutes()->withoutOverlapping(30)->onOneServer();
         $schedule->command('seminars:award-hosts')->everyThirtyMinutes()->withoutOverlapping(30)->onOneServer();
         // Company invitations live 14 days; one that has been expired for 30 more is removed.
@@ -87,6 +91,8 @@ class Kernel extends ConsoleKernel
         // In the essential list (owner decision 2 of the R-81 assessment): without it a platform that was down when a person was removed
         // would never hear.
         $schedule->command('connect:flush-events')->everyMinute()->withoutOverlapping(5)->onOneServer()->runInBackground();
+        // Knowledge to execution Phase 3: process steps waiting to reach their Dot platform, and a check on the ones still open there.
+        $schedule->command('processes:sync-work')->everyMinute()->withoutOverlapping(5)->onOneServer()->runInBackground();
 
         // Entitlement changes waiting to be told to their platform (R-50; retried with growing delays, see EntitlementOutbox).
         $schedule->command('platforms:flush-outbox')->everyMinute()->withoutOverlapping(5)->onOneServer()->runInBackground();

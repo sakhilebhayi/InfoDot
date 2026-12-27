@@ -27,12 +27,12 @@ class PublicPagesAddOnMessagesTest extends TestCase
         $this->assertStringContainsString("Nothing to set up first. Once you're in, ask a question, read a solution or open a tool.", $text);
     }
 
-    public function test_about_opens_why_it_exists_with_the_promise(): void
+    public function test_about_opens_with_the_promise(): void
     {
+        // Owner, 2026-12-12: About was rewritten around what InfoDot does; the promise stays, right under the opening line.
         $text = $this->text('/about');
 
-        $this->assertMatchesRegularExpression('/Why it exists\s*'.preg_quote(self::PROMISE, '/').'/', $text);
-        $this->assertStringContainsString('None of this is a lack of ambition.', $text);
+        $this->assertMatchesRegularExpression('/start, run and grow their businesses\.\s*'.preg_quote(self::PROMISE, '/').'/', $text);
     }
 
     public function test_features_invites_starting_with_one_thing(): void

@@ -1,0 +1,80 @@
+/* ------------------------------------------------------------- touch sizes and the narrow phone (R-52: 44px up to 1024px) */
+
+/* the Knowledge sub-bar (Questions, Solutions, Topics, Library): four 44px links that fit 320px (Roboto is wider than the face this replaced) */
+.ix-subnav a {
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+    .ix-subnav a {
+        min-height: 44px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .ix-attach__tool {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 479px) {
+    .ix-subnav__inner {
+        gap: 0;
+    }
+
+    .ix-subnav a {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .ix-subnav a[aria-current='page']::after {
+        left: 8px;
+        right: 8px;
+    }
+}
+
+/* An icon is typed as its name ("chevron_right") and drawn by the icon font, which BLOCKS until it arrives. Until then the name's width is
+   laid out, so a breadcrumb or a row wrapped and then shifted when the font came (CLS 0.2 on a phone under the harness's slow profile).
+   One em of box, the rest clipped: the layout is the same before and after the font. */
+.material-symbols-rounded {
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+/* Text links inside dense content (a person's name in a facts list, a business name on a card, a tag, a platform in a list) are 16 to 24px high:
+   a real 44px box up to 1024px, with the same amount taken back by the margin so the page keeps its rhythm. */
+@media (max-width: 1024px), (pointer: coarse) {
+    .ix-facts dd a,
+    .ix-biz__facts dd a,
+    .ix-bizcard__name h3 a,
+    .ix-bizcard__tags a,
+    .ixa-cover a,
+    .ixa-cover__more a,
+    a.ix-notices__text,
+    .ix-cat__suggest li p a {
+        display: inline-block;
+        padding-block: 14px;
+        margin-block: -14px;
+    }
+
+    .ix-lib__title {
+        padding-block: 11px;
+        margin-block: -11px;
+    }
+
+    .ix-input,
+    .ix-select,
+    .ix-dir__check {
+        min-height: 44px;
+        height: 44px;
+    }
+
+    .ix-textarea {
+        min-height: 120px;
+    }
+}
+

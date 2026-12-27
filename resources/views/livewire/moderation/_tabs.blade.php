@@ -9,6 +9,7 @@
     <a href="{{ route('moderation.trust') }}" @if (($current ?? null) === 'trust') aria-current="page" @endif>Business trust</a>
     <a href="{{ route('moderation.identity') }}" @if (($current ?? null) === 'identity') aria-current="page" @endif>Identity conflicts</a>
     <a href="{{ route('moderation.accounts') }}" @if (($current ?? null) === 'accounts') aria-current="page" @endif>Accounts</a>
+    <a href="{{ route('process-templates.review') }}">Process templates</a>
     <a href="{{ route('moderation.seminars') }}" @if (($current ?? null) === 'seminars') aria-current="page" @endif>Seminars</a>
     <a href="{{ route('moderation.friction') }}" @if ($current === 'friction') aria-current="page" @endif>Where people struggle</a>
     @if (config('reputation.enabled'))

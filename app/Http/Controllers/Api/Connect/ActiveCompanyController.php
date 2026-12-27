@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api\Connect;
 
 use App\Http\Controllers\Controller;
-use App\Models\DotPlatform;
 use App\Models\SsoPlatformSession;
 use App\Models\Team;
 use App\Models\User;
@@ -56,7 +55,7 @@ class ActiveCompanyController extends Controller
             return $this->refuse($caller, 'person is not in that company', 'forbidden', 403);
         }
 
-        if ((bool) config('connect.on_behalf_requires_sign_in', true) && ! $this->signedInTo($person, $caller)) {
+        if ((bool) config('connect.on_behalf_requires_sign_in', true) && ! SsoPlatformSession::signedInRecently($person, $caller)) {
             return $this->refuse($caller, 'person has not signed in to the caller', 'forbidden', 403);
         }
 
@@ -67,16 +66,6 @@ class ActiveCompanyController extends Controller
         }
 
         return response()->json(['active_company_uuid' => (string) $company->uuid, 'changed' => $changed], 200, ['Cache-Control' => 'no-store']);
-    }
-
-    private function signedInTo(User $person, string $caller): bool
-    {
-        $platform = DotPlatform::where('slug', $caller)->where('status', 'active')->first();
-
-        return $platform !== null && SsoPlatformSession::where('user_id', $person->id)
-            ->where('dot_platform_id', $platform->id)
-            ->where('last_issued_at', '>=', now()->subDays(max(1, (int) config('connect.on_behalf_sign_in_days', 30))))
-            ->exists();
     }
 
     private function refuse(string $caller, string $reason, string $error, int $status): JsonResponse

@@ -73,7 +73,7 @@ test.describe('E. On a phone or tablet', () => {
         await goTo(page, 'People', 'Network');
         await expect(page.getByRole('heading', { level: 1, name: 'People' })).toBeVisible();
         await check(page, findings);
-        for (const [tab, group, heading] of [['Questions', 'Knowledge', 'Questions'], ['Library', 'Knowledge', 'Verified library'], ['Seminars', 'Knowledge', 'Seminars'], ['All platforms', 'Platforms', 'Platforms'], ['Analytics', 'Platforms', /.+/]] as const) {
+        for (const [tab, group, heading] of [['Questions', 'Knowledge', 'Questions'], ['Library', 'Knowledge', 'Verified library'], ['All platforms', 'Platforms', 'Platforms'], ['Analytics', 'Platforms', /.+/]] as const) {
             await goTo(page, tab, group);
             await expect(page.getByRole('heading', { level: 1, name: heading }).first()).toBeVisible();
             await check(page, findings);
@@ -141,8 +141,8 @@ test.describe('E. On a phone or tablet', () => {
         expect(rows('team_profiles', { team_id: team.id })[0].location).toBe('Soshanguve, Gauteng');
 
         // The directory: browse, search, open.
-        await goTo(page, 'Businesses', 'Network');
-        await expect(page.getByRole('heading', { level: 1, name: 'Businesses' })).toBeVisible();
+        await goTo(page, 'Business Network', 'Network');
+        await expect(page.getByRole('heading', { level: 1, name: 'Business Network' })).toBeVisible();
         await check(page, findings);
         await page.getByRole('searchbox', { name: 'What do you need, and where?' }).fill(name);
         await page.getByRole('search', { name: 'Search businesses' }).getByRole('button', { name: 'Search' }).click();

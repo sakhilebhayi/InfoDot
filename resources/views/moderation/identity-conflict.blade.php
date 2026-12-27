@@ -32,7 +32,7 @@
                 @endforeach
                 <li><span class="total">Score</span><span class="w total">{{ $c->score }}</span></li>
             </ul>
-            <p class="ix-hint ix-vgap">Suggested: {{ \App\Models\IdentityConflict::RESPONSES[$c->level] }} Registration numbers are compared as hashes — neither number is shown here.</p>
+            <p class="ix-hint ix-vgap">Suggested: {{ \App\Models\IdentityConflict::RESPONSES[$c->level] }} Registration numbers are compared as hashes, so neither number is shown here.</p>
         </div>
     </section>
 
@@ -49,11 +49,11 @@
                 </div>
                 @if ($cover)<img class="ix-idpair__cover" src="{{ route('attachments.show', $cover) }}" alt="{{ $team?->name }} cover photograph" loading="lazy" decoding="async">@endif
                 <dl class="ix-biz__facts ix-vgap">
-                    <div><dt>Trading as</dt><dd>{{ $team?->profile?->trading_name ?: '—' }}</dd></div>
-                    <div><dt>Registered in</dt><dd>{{ $team?->profile?->registration_country ?: '—' }}</dd></div>
-                    <div><dt>Website</dt><dd>{{ $team?->profile?->website ?: '—' }}</dd></div>
+                    <div><dt>Trading as</dt><dd>{{ $team?->profile?->trading_name ?: 'Not given' }}</dd></div>
+                    <div><dt>Registered in</dt><dd>{{ $team?->profile?->registration_country ?: 'Not given' }}</dd></div>
+                    <div><dt>Website</dt><dd>{{ $team?->profile?->website ?: 'Not given' }}</dd></div>
                     <div><dt>Account created</dt><dd>{{ $team?->created_at?->format('j M Y') }}</dd></div>
-                    <div><dt>Owner</dt><dd>{{ $team?->owner?->name ?? '—' }}</dd></div>
+                    <div><dt>Owner</dt><dd>{{ $team?->owner?->name ?? 'Not known' }}</dd></div>
                 </dl>
                 @if ($team && ! $team->personal_team)<p class="ix-vgap"><a href="{{ route('business.show', $team) }}">Business page</a></p>@endif
             </section>
@@ -65,7 +65,7 @@
             <div class="ix-panel__head"><h2 id="dec-h">Decide</h2></div>
             <div class="ix-panel__body ix-vactions">
                 <details>
-                    <summary class="ix-btn">Different businesses — dismiss</summary>
+                    <summary class="ix-btn">Different businesses: dismiss</summary>
                     <form method="post" action="{{ route('moderation.identity.resolve', [$c, 'dismiss']) }}" class="ix-form ix-vgap">
                         @csrf
                         <div class="ix-field"><label class="ix-label" for="note-dismiss">Why (reviewers only)</label><textarea id="note-dismiss" name="note" class="ix-textarea" rows="2" minlength="10" maxlength="2000" required></textarea></div>
@@ -73,7 +73,7 @@
                     </form>
                 </details>
                 <details>
-                    <summary class="ix-btn">They are related — record the link</summary>
+                    <summary class="ix-btn">They are related: record the link</summary>
                     <form method="post" action="{{ route('moderation.identity.resolve', [$c, 'relate']) }}" class="ix-form ix-vgap">
                         @csrf
                         <div class="ix-field">

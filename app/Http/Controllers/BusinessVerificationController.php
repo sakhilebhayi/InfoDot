@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\BusinessRelationship;
 use App\Models\BusinessVerification;
+use App\Models\CaptureRecord;
 use App\Models\IdentityConflict;
 use App\Models\Team;
 use App\Rules\DeliverableEmailDomain;
 use App\Services\Identity\IdentityProtection;
 use App\Services\Verification\VerificationService;
+use App\Support\Capture\Capture;
+use App\Support\Capture\Country;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -67,14 +70,22 @@ class BusinessVerificationController extends Controller
     {
         $this->authoriseBusiness($team);
 
+        // The website is read into its standard form first, so a bare domain is accepted. A well-formed address proves nothing about ownership.
+        $phoneCountry = Country::code($request->input('registration_country')) ?? $team->profile?->phoneCountry() ?? Country::HOME;
+        // A registered company's number must have its country's company shape; other entities' numbers are only tidied.
+        $companyCountry = $request->input('category') === 'registered_company' ? Country::code($request->input('registration_country')) : null;
+        $registration = $companyCountry === null ? 'registration' : "registration:$companyCountry";
+        $captured = Capture::read($request, ['website' => 'web', 'registration_country' => 'country', 'phone' => "phone:$phoneCountry", 'registration_number' => $registration]);
+
         $data = $request->validate([
             'category' => ['required', Rule::in(array_keys(BusinessVerification::CATEGORIES))],
             'registered_name' => ['required', 'string', 'max:160'],
             'trading_name' => ['nullable', 'string', 'max:160'],
-            'registration_number' => ['nullable', 'required_if:category,registered_company', 'string', 'max:60'],
-            'registration_country' => ['required', 'string', 'max:60'],
-            'website' => ['nullable', 'url:http,https', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:40'],
+            'registration_number' => [...Capture::rule($registration, 60), 'required_if:category,registered_company'],
+            // A verification application is a new record, so the country must be one from the list.
+            'registration_country' => Capture::country(required: true),
+            'website' => Capture::website(),
+            'phone' => Capture::phone($phoneCountry),
             'address' => ['nullable', 'string', 'max:500'],
             'applicant_role' => ['required', 'string', 'max:80'],
             'declaration' => ['accepted'],
@@ -84,10 +95,11 @@ class BusinessVerificationController extends Controller
         ], [
             'registration_number.required_if' => 'A registered company needs its registration number.',
             'declaration.accepted' => 'Confirm you are authorised to act for this business.',
-            'evidence.required' => 'Attach at least one document — for example the registration certificate.',
+            'evidence.required' => 'Attach at least one document, for example the registration certificate.',
         ]);
 
         $this->verification->apply($request->user(), $team, collect($data)->except(['declaration', 'evidence'])->all(), $this->evidence($data['evidence']));
+        CaptureRecord::keep('business.verification', $team, $request->user(), $captured);
 
         return redirect()->route('business.verification', $team)->with('status', 'Your application is with InfoDot. A reviewer who is not part of your business will look at it; you will hear here and in your notices.');
     }

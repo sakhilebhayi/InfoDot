@@ -6,7 +6,7 @@
     $yearSaving = $price && $price['annual_amount_minor_units'] ? max(0, $price['amount_minor_units'] * 12 - $price['annual_amount_minor_units']) : 0;
 @endphp
 <ul class="ix-plat__terms" data-licence-why>
-    <li><strong>Why a licence is needed.</strong> {{ $team->name }} has one free licence, held by its owner. Anyone else who works in {{ $team->name }} needs a licence of their own before they can join.</li>
+    <li><strong>Why a licence is needed.</strong> {{ $team->name }} has one included licence, held by its owner. Anyone else who works in {{ $team->name }} needs a licence of their own before they can join.</li>
     <li><strong>What a licence includes.</strong> One person, one company. It lets them sign in to InfoDot and to every Dot platform {{ $team->name }} has switched on, with no extra charge per platform.</li>
     <li>
         <strong>What it costs.</strong>

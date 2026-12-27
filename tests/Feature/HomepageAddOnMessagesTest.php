@@ -3,60 +3,53 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
- * R-75 phase 1, carried into R-80's question-led homepage: add-on messages on the homepage ("Business is hard enough. Getting the support you need shouldn't be."). They are
- * additions: the hero, the story sections and the journey tabs keep their own words, and every new link is a real public page.
+ * R-75 phase 1, carried through each homepage since: what InfoDot is is said once, someone who does not know where to start has a path, and
+ * the close keeps the guards. Since the repositioned homepage (owner, 2026-12-12) the path is "Where is your business today?".
  */
 class HomepageAddOnMessagesTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function html(): string
     {
         return html_entity_decode((string) $this->get('/')->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
     }
 
-    public function test_the_central_proposition_is_said_once_on_the_promise_band(): void
+    public function test_what_infodot_is_is_said_once_in_the_hero(): void
     {
         $html = $this->html();
 
-        // R-80 (owner brief 2026-12-05): the band now carries the turn of the story. The R-75 promise line and the old hero heading made way for it.
-        $this->assertSame(1, substr_count(strip_tags($html), 'A better and connected way to build business.'));
-        $this->assertStringContainsString("What if you didn't have to work it all out alone?", $html);
-        $this->assertStringContainsString('We connect you to the knowledge, tools and business opportunities to start, manage and grow.', $html);
+        $this->assertSame(1, substr_count(strip_tags($html), 'Somewhere to work, something to work towards, and the tools to make progress'));
+        $this->assertStringNotContainsString('A better and connected way to build business.', $html);
+        $this->assertStringNotContainsString("It's one account", $html);
+    }
+
+    public function test_the_owners_line_is_said_once(): void
+    {
+        $html = $this->html();
+
+        $this->assertSame(1, substr_count(strip_tags($html), 'A better, more connected way to build business.'));
     }
 
     public function test_someone_who_does_not_know_where_to_start_has_a_path(): void
     {
         $html = $this->html();
 
-        $this->assertStringContainsString('Still an idea', $html);
-        $this->assertStringContainsString('Read the first steps.', $html);
-        $this->assertStringContainsString("You don't have to learn the whole ecosystem first.", $html);
-    }
-
-    public function test_every_journey_stage_carries_one_feeling_line(): void
-    {
-        $html = $this->html();
-
-        foreach ([
-            "You don't need everything figured out before you begin.",
-            'Fewer places to look, so the day-to-day feels more organised.',
-            "The people you need are easier to find when they're in one place.",
-            'Progress one step at a time, with the numbers that matter in view.',
-            'Ways to put your skills to work, without needing a business plan first.',
-        ] as $line) {
-            $this->assertStringContainsString($line, $html);
-        }
+        $this->assertStringContainsString('Where is your business today?', $html);
+        $this->assertStringContainsString('I have an idea', $html);
+        $this->assertStringContainsString('Pick the one that sounds most like you.', $html);
     }
 
     public function test_the_close_and_the_existing_guards_still_hold(): void
     {
         $html = $this->html();
 
-        $this->assertStringContainsString('They believed in it before it made sense.', $html);
+        $this->assertStringContainsString('You started a business to build something.', $html);
         $this->assertStringNotContainsStringIgnoringCase('guarantee', $html);
         $this->assertStringNotContainsString('—', strip_tags($html));
     }

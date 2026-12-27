@@ -13,6 +13,10 @@ use Illuminate\Support\ServiceProvider;
 use Laravel\Jetstream\Actions\UpdateTeamMemberRole;
 use Laravel\Jetstream\Jetstream;
 
+/**
+ * Points Jetstream at InfoDot's own company actions (create, rename, add, invite, remove, change role, delete) and sets
+ * the company roles and what each may do.
+ */
 class JetstreamServiceProvider extends ServiceProvider
 {
     /**

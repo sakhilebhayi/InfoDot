@@ -80,7 +80,9 @@ class PlatformCatalogueConsistencyTest extends TestCase
         sort($visible);
 
         $this->assertSame($visible, $keys);
-        $this->assertSame(0, PlatformCatalogue::where('operational_status', '!=', 'operational')->count());
+        // Owner, 2026-12-11: the four platforms with Paystack accounts of their own are held as getting ready until those are set up.
+        $this->assertSame(['auction', 'ehail', 'emall', 'mines'], PlatformCatalogue::where('operational_status', '!=', 'operational')->orderBy('key')->pluck('key')->all());
+        $this->assertSame(['development'], PlatformCatalogue::where('operational_status', '!=', 'operational')->distinct()->pluck('operational_status')->all());
         $this->assertSame(0, PlatformCatalogue::where('discoverable', false)->count());
         $this->assertSame(0, PlatformCatalogue::whereIn('key', Platforms::INTERNAL)->count(), 'bridge services are never in the catalogue');
     }
@@ -144,5 +146,12 @@ class PlatformCatalogueConsistencyTest extends TestCase
             ->assertSuccessful();
 
         $this->assertSame(['central'], DotPlatform::pluck('slug')->all());
+    }
+
+    public function test_the_primary_category_is_read_from_a_list_or_a_collection(): void
+    {
+        $this->assertSame('business_management', PlatformCategories::primary(['nope', 'business_management']));
+        $this->assertSame('business_management', PlatformCategories::primary(collect(['nope', 'business_management'])));
+        $this->assertNull(PlatformCategories::primary(collect()));
     }
 }

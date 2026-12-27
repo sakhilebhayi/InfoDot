@@ -2,19 +2,8 @@
 
 namespace App\Services\Attachments;
 
-use App\Models\Answer;
 use App\Models\Attachment;
-use App\Models\BusinessAppeal;
-use App\Models\BusinessReport;
-use App\Models\BusinessVerification;
-use App\Models\Comment;
-use App\Models\EnquiryMessage;
-use App\Models\Questions;
-use App\Models\Solutions;
-use App\Models\Steps;
-use App\Models\Team;
 use App\Models\User;
-use App\Services\Knowledge\AnswerService;
 use App\Support\ImageBudget;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -28,36 +17,21 @@ use Smalot\PdfParser\Parser;
 /**
  * Every rule about uploaded files lives here (R-15): what may be uploaded, how much, who may see a file, and how an
  * upload becomes part of a question, solution, step, answer or comment. The controllers and composers only ask.
+ * Refactoring Phase 2g: who may see a file is decided by AttachmentAccess; canView() here passes the question on.
  *
  * The type of a file is decided by sniffing its content (fileinfo), never by its name, and the extension has to agree
  * with the sniffed type. Files are stored on the private local disk; nothing under public/.
  */
 class AttachmentService
 {
-    public function __construct(private readonly AnswerService $answers) {}
+    public function __construct(private readonly AttachmentAccess $access) {}
 
     // ------------------------------------------------------------------------------------------------- uploads
 
     /** Validate and store one file for this person. The attachment starts unbound and expires unless a form binds it. */
     public function upload(User $user, UploadedFile $file): Attachment
     {
-        if (! $file->isValid() || $file->getSize() <= 0) {
-            throw ValidationException::withMessages(['file' => 'The upload did not arrive intact. Try again.']);
-        }
-
-        [$kind, $mime] = $this->sniff($file);
-
-        $max = (int) config('attachments.kinds.'.$kind.'.max_bytes');
-        if ($file->getSize() > $max) {
-            throw ValidationException::withMessages(['file' => 'A '.$kind.' may be at most '.round($max / 1048576).' MB.']);
-        }
-
-        $this->guardDailyQuota($user, (int) $file->getSize());
-
-        $meta = [];
-        if ($kind === Attachment::IMAGE) {
-            $meta = $this->imageMeta($file); // throws on decompression bombs
-        }
+        [$kind, $mime, $meta] = $this->check($user, $file);
 
         $extension = strtolower($file->getClientOriginalExtension());
         $uuid = (string) Str::uuid();
@@ -89,6 +63,30 @@ class AttachmentService
         }
 
         return $attachment;
+    }
+
+    /**
+     * Every check an upload passes before anything is stored: it arrived whole, its sniffed type is allowed, it is within the size for
+     * its kind and the person's daily quota, and an image is not a decompression bomb.
+     *
+     * @return array{0: string, 1: string, 2: array<string, int>} kind, sniffed mime and image size
+     */
+    private function check(User $user, UploadedFile $file): array
+    {
+        if (! $file->isValid() || $file->getSize() <= 0) {
+            throw ValidationException::withMessages(['file' => 'The upload did not arrive intact. Try again.']);
+        }
+
+        [$kind, $mime] = $this->sniff($file);
+
+        $max = (int) config('attachments.kinds.'.$kind.'.max_bytes');
+        if ($file->getSize() > $max) {
+            throw ValidationException::withMessages(['file' => 'A '.$kind.' may be at most '.round($max / 1048576).' MB.']);
+        }
+
+        $this->guardDailyQuota($user, (int) $file->getSize());
+
+        return [$kind, $mime, $kind === Attachment::IMAGE ? $this->imageMeta($file) : []];
     }
 
     /**
@@ -141,9 +139,18 @@ class AttachmentService
             }
         }
 
-        // PDF text joins the parent's search index, best-effort and after the response: a slow or broken PDF never
-        // delays or fails the submission (there is no queue worker on this host; afterResponse is the pattern).
-        foreach ($pdfIds as $id) {
+        $this->readTextLater($pdfIds);
+    }
+
+    /**
+     * PDF text joins the parent's search index, best-effort and after the response: a slow or broken PDF never delays or fails the
+     * submission (there is no queue worker on this host; afterResponse is the pattern).
+     *
+     * @param  list<int>  $attachmentIds
+     */
+    private function readTextLater(array $attachmentIds): void
+    {
+        foreach ($attachmentIds as $id) {
             dispatch(function () use ($id) {
                 $attachment = Attachment::find($id);
                 if ($attachment) {
@@ -179,7 +186,7 @@ class AttachmentService
 
         // The content the text belongs to re-enters the search index with it.
         $parent = $attachment->attachable()->withoutGlobalScopes()->first();
-        [$content] = $parent ? $this->resolve($parent) : [null];
+        [$content] = $parent ? $this->access->contentOf($parent) : [null];
 
         if ($content && method_exists($content, 'searchable')) {
             $content->searchable();
@@ -229,121 +236,10 @@ class AttachmentService
 
     // ------------------------------------------------------------------------------------------------- viewing
 
-    /**
-     * Whether this person may see this file. Unbound: its owner only. Bound: exactly who may see the content it is part
-     * of — and when that content is hidden or withdrawn, only its author, the uploader and moderators.
-     */
+    /** Whether this person may see this file (see AttachmentAccess, where the rules live). */
     public function canView(?User $user, Attachment $attachment): bool
     {
-        // Business media (R-29, R-33 §11): current branding and gallery are seen by whoever may
-        // open the business's page — anyone for a public business, signed-in people for a
-        // members-only one, the business's own people for a private one. Superseded history
-        // stays with the company's decision-makers and the moderators who may compare against it.
-        if ($attachment->isBound() && $attachment->attachable_type === 'team' && $attachment->role !== null) {
-            $team = $attachment->attachable()->withoutGlobalScopes()->first();
-
-            if (! $team instanceof Team) {
-                return false;
-            }
-
-            if ($attachment->superseded_at === null) {
-                return $team->isVisibleTo($user) || ($user !== null && $user->belongsToTeam($team));
-            }
-
-            return $user !== null
-                && ($user->ownsTeam($team) || $user->hasTeamRole($team, 'admin') || $user->isModerator());
-        }
-
-        // Everything else is for signed-in people only.
-        if (! $user) {
-            return false;
-        }
-
-        if (! $attachment->isBound()) {
-            return $attachment->user_id === $user->id;
-        }
-
-        // Inbox files (R-33): the people in the conversation — the customer and those who handle it for
-        // the business. A file on an internal note is for the business side only.
-        if ($attachment->attachable_type === 'enquiry_message') {
-            $message = $attachment->attachable()->with('enquiry.team')->first();
-            $enquiry = $message instanceof EnquiryMessage ? $message->enquiry : null;
-
-            return $enquiry !== null
-                && ($enquiry->isHandler($user) || ($message->isPublic() && $enquiry->isCustomer($user)));
-        }
-
-        // Reports and appeals about businesses (R-33 Phase 4a): reviewers, plus the person who reported,
-        // or the business's owner and administrators for their own appeal.
-        if ($attachment->attachable_type === 'business_report') {
-            $report = $attachment->attachable()->with('team')->first();
-
-            return $report instanceof BusinessReport && $report->team !== null
-                && ($report->reporter_id === $user->id || ($user->isModerator() && ! $user->belongsToTeam($report->team)));
-        }
-
-        if ($attachment->attachable_type === 'business_appeal') {
-            $appeal = $attachment->attachable()->with('team')->first();
-
-            return $appeal instanceof BusinessAppeal && $appeal->team !== null
-                && ($user->ownsTeam($appeal->team) || $user->hasTeamRole($appeal->team, 'admin') || ($user->isModerator() && ! $user->belongsToTeam($appeal->team)));
-        }
-
-        // Verification evidence (R-29 §25): the business's owner and administrators, and InfoDot
-        // reviewers — never the public, never other members, never a search result.
-        if ($attachment->attachable_type === 'business_verification') {
-            $verification = $attachment->attachable()->first();
-            $team = $verification instanceof BusinessVerification ? $verification->team : null;
-
-            return $team !== null
-                && ($user->ownsTeam($team) || $user->hasTeamRole($team, 'admin') || $user->isModerator());
-        }
-
-        $parent = $attachment->attachable()->withoutGlobalScopes()->first();
-
-        if (! $parent) {
-            return false;
-        }
-
-        [$content, $restricted] = $this->resolve($parent);
-
-        if (! $content) {
-            return false;
-        }
-
-        if ($restricted || (method_exists($content, 'isHidden') && $content->isHidden())) {
-            return $user->id === $attachment->user_id || $user->id === $content->getAttribute('user_id') || $user->isModerator();
-        }
-
-        return $this->answers->canSeeContent($content, $user);
-    }
-
-    /**
-     * The question or solution that decides visibility, plus whether something on the way there (a hidden or withdrawn
-     * answer, a step of a hidden solution) restricts the file to the people involved.
-     *
-     * @return array{0: Model|null, 1: bool}
-     */
-    private function resolve(Model $parent): array
-    {
-        $restricted = false;
-
-        if ($parent instanceof Steps) {
-            $parent = $parent->solution()->withoutGlobalScopes()->first();
-        } elseif ($parent instanceof Comment) {
-            $parent = $parent->commentable()->withoutGlobalScopes()->first();
-        } elseif ($parent instanceof Answer) {
-            $restricted = $parent->isHidden() || $parent->deleted_at !== null || $parent->status !== Answer::PUBLISHED;
-            $question = $parent->question()->withoutGlobalScopes()->first();
-
-            return [$question, $restricted];
-        }
-
-        if (! $parent instanceof Questions && ! $parent instanceof Solutions) {
-            return [null, false];
-        }
-
-        return [$parent, $restricted];
+        return $this->access->canView($user, $attachment);
     }
 
     // ------------------------------------------------------------------------------------------------- housekeeping

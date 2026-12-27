@@ -2,7 +2,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Collections</h1>
-            <p class="ix-lede">Your own lists of businesses — suppliers, contractors, businesses to contact later. Only you see them; the businesses are not told. Save a business from its page.</p>
+            <p class="ix-lede">Your own lists of businesses: suppliers, contractors, businesses to contact later. Only you see them; the businesses are not told. Save a business from its page.</p>
         </div>
         <a href="{{ route('businesses.index') }}" class="ix-btn ix-btn--ghost"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Find businesses</a>
     </div>

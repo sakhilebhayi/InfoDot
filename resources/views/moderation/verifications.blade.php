@@ -4,7 +4,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Business verification</h1>
-            <p class="ix-lede">Applications from businesses that want InfoDot’s approval plate. Approval needs at least {{ config('verification.minimum_checks') }} confirmed checks, one of them a document review — and you cannot decide for a business you belong to.</p>
+            <p class="ix-lede">Applications from businesses that want InfoDot’s approval plate. Approval needs at least {{ config('verification.minimum_checks') }} confirmed checks, one of them a document review. You cannot decide for a business you belong to.</p>
         </div>
     </div>
 

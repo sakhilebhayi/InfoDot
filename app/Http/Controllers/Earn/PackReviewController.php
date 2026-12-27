@@ -56,16 +56,18 @@ class PackReviewController extends Controller
 
     public function publish(Request $request, BusinessPack $pack): RedirectResponse
     {
+        $reviewer = $this->reviewer($request);
         $data = $request->validate(['note' => ['nullable', 'string', 'max:1000']]);
-        $this->review->publish($this->reviewer($request), $pack, $data['note'] ?? null);
+        $this->review->publish($reviewer, $pack, $data['note'] ?? null);
 
         return redirect()->route('earn.review')->with('status', '“'.$pack->title.'” is published.');
     }
 
     public function withdraw(Request $request, BusinessPack $pack): RedirectResponse
     {
+        $reviewer = $this->reviewer($request);
         $data = $request->validate(['note' => ['required', 'string', 'min:5', 'max:1000']]);
-        $this->review->withdraw($this->reviewer($request), $pack, $data['note']);
+        $this->review->withdraw($reviewer, $pack, $data['note']);
 
         return redirect()->route('earn.review')->with('status', '“'.$pack->title.'” is withdrawn.');
     }

@@ -1,10 +1,10 @@
-<x-app-layout>
+<x-app-layout :title="$question->question">
     @php
         $ref = \App\Support\Reference::for($question);
         $solved = (int) $question->status === 1;
     @endphp
 
-    <div class="ix-detail">
+    <div class="ix-detail ix-detail--full">
         <article class="ix-detail__main" x-data="{ copied: false }">
             <div class="ix-itemhead">
                 <span class="ix-ref ix-ref--lg" aria-label="Reference {{ $ref }}">{{ $ref }}</span>
@@ -17,6 +17,9 @@
 
             <p class="ix-detail__kind"><span class="ix-q__state {{ $solved ? 'is-done' : 'is-open' }}">{{ $solved ? 'Solved' : 'Waiting for an answer' }}</span> <x-demo-mark :of="$question" /></p>
             <h1 class="ix-detail__title">{{ $question->question }}</h1>
+            @if ($fromStep ?? null)
+                <p class="ix-hint">Asked from step {{ $fromStep->position }} of <a href="{{ route('business.processes.run', [$fromStep->run->process->team, $fromStep->run]) }}#step-{{ $fromStep->position }}">{{ $fromStep->run->process->name }}</a>. Only people in your company see this link.</p>
+            @endif
 
             <livewire:hidden-notice kind="question" :item-id="$question->id" />
             @include('content._author-actions', ['item' => $question, 'kind' => 'question'])
@@ -46,11 +49,13 @@
                 </dl>
             </section>
 
+            @include('knowledge._put-to-work', ['linked' => $linked])
+
             @include('topics._rail', ['item' => $question, 'choices' => $topicChoices, 'action' => route('questions.topics', ['qid' => $question->id]), 'kind' => 'question'])
 
             @if ($related->isNotEmpty())
                 <section class="ix-related">
-                    <h2>More like this</h2>
+                    <h2>{{ $linked['questions']->isNotEmpty() ? 'Related questions' : 'More like this' }}</h2>
                     <ul>
                         @foreach ($related as $other)
                             <li>
@@ -59,6 +64,15 @@
                             </li>
                         @endforeach
                     </ul>
+                </section>
+            @endif
+
+            {{-- Someone it is passed to meets the preview: the title, a few words and the way in. --}}
+            @if ($question->isPublic() && ! $question->isHidden() && ! $question->isWithdrawn() && ! app(\App\Services\Demo\DemoRegistry::class)->has($question))
+                <section class="ix-facts" aria-labelledby="share-h">
+                    <h2 id="share-h">Pass it on</h2>
+                    @include('partials.share', ['url' => route('questions.view', ['qid' => $question->id]), 'say' => $question->question])
+                    <p class="ix-hint">They will need an account to read it in full.</p>
                 </section>
             @endif
 

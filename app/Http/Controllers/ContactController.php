@@ -48,39 +48,18 @@ class ContactController extends Controller
 
     public function store(Request $request, SupportRouting $routing, SupportAttachments $files, SupportDesk $desk, SupportMailer $mailer): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'min:2', 'max:120'],
-            'email' => ['bail', 'required', 'email:rfc', new DeliverableEmailDomain, 'max:190'],
-            'business_name' => ['nullable', 'string', 'max:120'],
-            'account_email' => ['nullable', 'email:rfc', 'max:190'],
-            'department' => ['required', Rule::in(array_keys($routing->departments()))],
-            'subject' => ['nullable', 'string', 'max:150'],
-            'platform' => ['nullable', Rule::in(array_keys($routing->platforms()))],
-            'message' => ['required', 'string', 'min:10', 'max:5000'],
-            'attachments' => ['nullable', 'array', 'max:'.(int) config('support.attachments.max_files')],
-            'attachments.*' => ['file'],
-            'submission_token' => ['required', 'uuid'],
-            'started' => ['required', 'string'],
-            'website' => ['nullable', 'max:0'], // a field people never see: only a script fills it
-        ], [
-            'name.required' => 'Tell us your name, so we know who to reply to.',
-            'email.required' => 'Enter the email address we should reply to.',
-            'email.email' => 'That email address does not look right. Check it and try again.',
-            'department.required' => 'Choose who you would like to contact.',
-            'department.in' => 'Choose someone from the list.',
-            'platform.in' => 'Choose a platform from the list, or leave it empty.',
-            'message.required' => 'Write your message so we know how to help.',
-            'message.min' => 'Add a little more detail so we can help: at least 10 characters.',
-            'message.max' => 'That message is too long. Keep it under 5,000 characters, or attach a file for the rest.',
-        ]);
+        $data = $request->validate($this->rules($routing), $this->messages());
 
         // Already saved with this form? Show its thank-you page again. (A double click or a refresh makes one enquiry, not two.)
         if ($existing = SupportEnquiry::where('submission_token', $data['submission_token'])->first()) {
             return $this->toThanks($existing);
         }
 
-        if ($this->tooQuick((string) $data['started']) || $this->tooManyLinks((string) $data['message'])) {
-            return back()->withInput()->withErrors(['message' => 'We could not accept that message. Wait a few seconds, remove extra links if there are many, and send it again.']);
+        if ($this->tooQuick((string) $data['started'])) {
+            return back()->withInput()->withErrors(['message' => 'That was sent too quickly after the page opened, so it looked automatic. Wait a few seconds and send it again.']);
+        }
+        if ($this->tooManyLinks((string) $data['message'])) {
+            return back()->withInput()->withErrors(['message' => 'That message has more than four links. Remove some and send it again.']);
         }
 
         $key = 'support-email:'.sha1(mb_strtolower((string) $data['email']));
@@ -108,6 +87,57 @@ class ContactController extends Controller
         Toast::flash('Your message was sent. Your reference is '.$enquiry->reference.'.', 'ok', 'Sent');
 
         return $this->toThanks($enquiry);
+    }
+
+    /**
+     * What the form accepts. The website field is one people never see: only a script fills it.
+     *
+     * @return array<string, mixed>
+     */
+    private function rules(SupportRouting $routing): array
+    {
+        return [
+            'name' => ['required', 'string', 'min:2', 'max:120'],
+            'email' => ['bail', 'required', 'email:rfc', new DeliverableEmailDomain, 'max:190'],
+            'business_name' => ['nullable', 'string', 'max:120'],
+            'account_email' => ['nullable', 'email:rfc', 'max:190'],
+            'department' => ['required', Rule::in(array_keys($routing->departments()))],
+            'subject' => ['nullable', 'string', 'max:150'],
+            'platform' => ['nullable', Rule::in(array_keys($routing->platforms()))],
+            'message' => ['required', 'string', 'min:10', 'max:5000'],
+            'attachments' => ['nullable', 'array', 'max:'.(int) config('support.attachments.max_files')],
+            'attachments.*' => ['file'],
+            'submission_token' => ['required', 'uuid'],
+            'started' => ['required', 'string'],
+            'website' => ['nullable', 'max:0'],
+        ];
+    }
+
+    /**
+     * The messages people see when the form is refused.
+     *
+     * @return array<string, string>
+     */
+    private function messages(): array
+    {
+        return [
+            'name.required' => 'Tell us your name, so we know who to reply to.',
+            'name.min' => 'Enter your name: at least 2 characters.',
+            'name.max' => 'Keep your name under 120 characters.',
+            'email.required' => 'Enter the email address we should reply to.',
+            'email.email' => 'That email address does not look right. Check it and try again.',
+            'email.max' => 'That email address is too long: 190 characters at most.',
+            'business_name.max' => 'Keep the business name under 120 characters.',
+            'account_email.email' => 'The account email address does not look right. Check it, or leave it empty.',
+            'account_email.max' => 'That account email address is too long: 190 characters at most.',
+            'subject.max' => 'Keep the subject under 150 characters.',
+            'department.required' => 'Choose who you would like to contact.',
+            'department.in' => 'Choose someone from the list.',
+            'platform.in' => 'Choose a platform from the list, or leave it empty.',
+            'message.required' => 'Write your message so we know how to help.',
+            'message.min' => 'Add a little more detail so we can help: at least 10 characters.',
+            'message.max' => 'That message is too long. Keep it under 5,000 characters, or attach a file for the rest.',
+        ];
     }
 
     private function toThanks(SupportEnquiry $enquiry): RedirectResponse

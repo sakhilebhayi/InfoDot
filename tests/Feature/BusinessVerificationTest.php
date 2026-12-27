@@ -5,10 +5,12 @@ namespace Tests\Feature;
 use App\Mail\VerificationEmailCode;
 use App\Models\Attachment;
 use App\Models\BusinessVerification;
+use App\Models\CaptureRecord;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Models\VerificationEvent;
+use App\Models\VerifiedIdentity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -80,6 +82,28 @@ class BusinessVerificationTest extends TestCase
         return '/business/'.$this->acme->uuid.'/verification'.$suffix;
     }
 
+    public function test_a_registered_company_number_is_read_into_its_standard_form_and_other_entities_keep_theirs(): void
+    {
+        $fields = fn (array $over) => $over + ['category' => 'registered_company', 'registered_name' => 'Acme Boreholes (Pty) Ltd', 'registration_country' => 'South Africa',
+            'applicant_role' => 'Director', 'declaration' => '1', 'evidence' => [['label' => 'registration', 'file' => $this->pdf()]]];
+
+        $this->actingAs($this->owner)->post($this->url(), $fields(['registration_number' => 'pending']))->assertSessionHasErrors('registration_number');
+        $this->assertStringContainsString('2019/123456/07', session('errors')->first('registration_number'));
+
+        $this->actingAs($this->owner)->post($this->url(), $fields(['registration_number' => '2019 123456 07']))->assertSessionHasNoErrors();
+        $this->assertSame('2019/123456/07', BusinessVerification::firstOrFail()->registration_number);
+    }
+
+    public function test_a_trust_or_partnership_number_is_not_held_to_the_company_shape(): void
+    {
+        $this->actingAs($this->owner)->post($this->url(), [
+            'category' => 'other_entity', 'registered_name' => 'Acme Family Trust', 'registration_number' => 'IT 1234/2019', 'registration_country' => 'South Africa',
+            'applicant_role' => 'Trustee', 'declaration' => '1', 'evidence' => [['label' => 'registration', 'file' => $this->pdf()]],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('IT 1234/2019', BusinessVerification::firstOrFail()->registration_number);
+    }
+
     private function apply(?User $as = null): BusinessVerification
     {
         $this->actingAs($as ?? $this->owner)->post($this->url(), [
@@ -129,6 +153,30 @@ class BusinessVerificationTest extends TestCase
         // One open application at a time.
         $this->actingAs($this->owner)->post($this->url(), ['category' => 'sole_proprietor', 'registered_name' => 'Again', 'registration_country' => 'ZA', 'applicant_role' => 'Owner', 'declaration' => '1', 'evidence' => [['label' => 'other', 'file' => $this->pdf()]]])
             ->assertSessionHasErrors('team');
+    }
+
+    public function test_a_website_typed_without_its_scheme_is_accepted_and_what_was_typed_is_kept(): void
+    {
+        $this->actingAs($this->owner)->get($this->url())->assertOk()->assertSee('id="website-hint"', false);
+        $this->actingAs($this->owner)->post($this->url(), [
+            'category' => 'sole_proprietor', 'registered_name' => 'Acme Boreholes', 'registration_country' => 'South Africa', 'website' => 'WWW.acmeboreholes.co.za/',
+            'applicant_role' => 'Owner', 'declaration' => '1', 'evidence' => [['label' => 'other', 'file' => $this->pdf()]],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $record = CaptureRecord::sole();
+        $this->assertSame(['business.verification', 'website', 'WWW.acmeboreholes.co.za/', 'https://www.acmeboreholes.co.za'], [$record->form, $record->field, $record->typed, $record->stored]);
+    }
+
+    public function test_an_application_takes_its_country_from_the_list_even_when_the_profile_holds_an_older_text(): void
+    {
+        $this->acme->profile()->first()->forceFill(['registration_country' => 'Mzansi'])->save();
+        $form = ['category' => 'sole_proprietor', 'registered_name' => 'Acme Boreholes', 'applicant_role' => 'Owner', 'declaration' => '1', 'phone' => '031 555 0100', 'evidence' => [['label' => 'other', 'file' => $this->pdf()]]];
+
+        $this->actingAs($this->owner)->get($this->url())->assertOk()->assertSee('Choose the country')->assertDontSee('Mzansi (as given before)');
+        $this->actingAs($this->owner)->post($this->url(), $form + ['registration_country' => 'Mzansi'])->assertSessionHasErrors('registration_country');
+        $this->actingAs($this->owner)->post($this->url(), $form + ['registration_country' => 'ZA'])->assertSessionHasNoErrors();
+
+        $this->assertSame('South Africa', BusinessVerification::firstOrFail()->registration_country);
     }
 
     public function test_status_cannot_be_changed_from_outside_the_reviewer_rules(): void
@@ -305,5 +353,50 @@ class BusinessVerificationTest extends TestCase
         } finally {
             VerificationEvent::firstOrFail()->update(['note' => 'tampered']);
         }
+    }
+
+    private function protectedNow(): bool
+    {
+        return VerifiedIdentity::where('team_id', $this->acme->id)->where('active', true)->exists();
+    }
+
+    /**
+     * Owner decision 2026-12-12: an identity is protected only while the business is verified, or verified and being checked
+     * again. Expiry and revocation already took protection away; suspension and an expired outcome now do too, and
+     * reinstating to verified protects again.
+     */
+    public function test_protection_follows_verification_through_suspension_and_reinstatement(): void
+    {
+        $v = $this->apply();
+        $this->approve($v);
+        $this->assertTrue($this->protectedNow(), 'verified: protected');
+
+        $this->decide($v, 'suspend', ['message' => 'A report is being checked.'])->assertSessionHasNoErrors();
+        $this->assertFalse($this->protectedNow(), 'suspended: not protected');
+
+        $this->decide($v, 'reinstate')->assertSessionHasNoErrors();
+        $this->assertSame(BusinessVerification::VERIFIED, $v->fresh()->status);
+        $this->assertTrue($this->protectedNow(), 'reinstated to verified: protected again');
+
+        $this->decide($v, 'suspend', ['message' => 'Checked again.'])->assertSessionHasNoErrors();
+        $v->forceFill(['expires_at' => now()->subDay()])->save();
+        $this->decide($v, 'reinstate')->assertSessionHasNoErrors();
+        $this->assertSame(BusinessVerification::EXPIRED, $v->fresh()->status);
+        $this->assertFalse($this->protectedNow(), 'reinstated to expired: not protected');
+    }
+
+    public function test_a_reconfirmation_that_ends_expired_does_not_protect(): void
+    {
+        $v = $this->apply();
+        $this->approve($v);
+
+        $this->acme->forceFill(['name' => 'Acme Water Group'])->save();
+        $this->assertSame(BusinessVerification::UNDER_REVIEW, $v->fresh()->status);
+        $this->assertTrue($this->protectedNow(), 'a verified business being checked again stays protected');
+
+        $v->forceFill(['expires_at' => now()->subDay()])->save();
+        $this->decide($v, 'reconfirm')->assertSessionHasNoErrors();
+        $this->assertSame(BusinessVerification::EXPIRED, $v->fresh()->status);
+        $this->assertFalse($this->protectedNow(), 'reconfirmed but expired: not protected');
     }
 }

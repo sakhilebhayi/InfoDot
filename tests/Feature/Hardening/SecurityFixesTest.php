@@ -158,10 +158,9 @@ class SecurityFixesTest extends TestCase
 
     // ---- S-05 stripe webhook ---------------------------------------------------------------------------------------------
 
-    public function test_the_stripe_webhook_route_does_not_exist_while_no_secret_is_set(): void
+    /** Cashier was removed on 2026-12-12; this keeps proving that no Stripe webhook route answers. */
+    public function test_the_stripe_webhook_route_does_not_exist(): void
     {
-        $this->assertEmpty(config('cashier.webhook.secret'));
-
         $this->postJson('/stripe/webhook', ['type' => 'customer.subscription.deleted'])->assertNotFound();
     }
 

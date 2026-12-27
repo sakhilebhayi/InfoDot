@@ -43,22 +43,7 @@ final class Journey
         $profile = $business?->profile()->first();
         $held = $business === null ? [] : self::heldPlatforms($business);
 
-        $facts = [
-            'account' => $user->hasVerifiedEmail(),
-            'profile' => $business !== null && self::essentialsComplete($business),
-            'discovery' => $profile !== null && filled($profile->stage) && filled($profile->offering) && (! empty($profile->challenges) || ! empty($profile->objectives)),
-            'planning' => array_intersect($held, (array) config('journey.planning_platforms')) !== [],
-            'tools' => $held !== [],
-            // A solo owner who has switched a platform on and opened it is running the business with it; a colleague is encouraged, never required.
-            'operations' => $business !== null && $held !== [] && $user->platform_opened_at !== null,
-            // Customers can reach the business: a public page that accepts enquiries (or, whatever the settings now, one has already arrived).
-            // Whether anyone writes is not in the owner's hands, so it is not the test.
-            'customers' => $business !== null && (
-                ($profile?->visibility === TeamProfile::PUBLIC && (bool) ($profile->accepts_enquiries ?? false))
-                || Enquiry::query()->where('team_id', $business->id)->exists()
-            ),
-        ];
-        $untracked = ['revenue', 'growth'];
+        $facts = self::facts($user, $business, $profile, $held);
         $setAside = DB::table('journey_skips')->where('user_id', $user->id)->pluck('stage')->all();
         $planningNeeded = in_array($profile?->stage, (array) config('journey.planning_stages'), true);
 
@@ -68,23 +53,15 @@ final class Journey
         $counted = 0;
 
         foreach (config('journey.stages') as $key => $meta) {
-            if (in_array($key, $untracked, true)) {
-                $state = self::UNTRACKED;
-            } elseif ($key === 'planning' && ! $planningNeeded) {
-                $state = self::SKIPPED;
-            } elseif (in_array($key, $setAside, true) && ! $facts[$key]) {
-                $state = self::SET_ASIDE;
-            } else {
+            $state = self::state($key, $facts, $setAside, $planningNeeded, $currentSet);
+            if ($state === self::DONE || $state === self::CURRENT || $state === self::UPCOMING) {
                 $counted++;
-                if ($facts[$key]) {
-                    $state = self::DONE;
-                    $done++;
-                } elseif (! $currentSet) {
-                    $state = self::CURRENT;
-                    $currentSet = true;
-                } else {
-                    $state = self::UPCOMING;
-                }
+            }
+            if ($state === self::DONE) {
+                $done++;
+            }
+            if ($state === self::CURRENT) {
+                $currentSet = true;
             }
             $stages[] = ['key' => $key, 'label' => $meta['label'], 'state' => $state, 'milestone' => $meta['milestone'], 'url' => self::stageUrl($key, $business), 'can_set_aside' => in_array($key, self::SKIPPABLE, true)];
         }
@@ -98,6 +75,56 @@ final class Journey
             'next' => $current === null ? null : self::nextAction($current['key'], $business),
             'business' => $business,
         ];
+    }
+
+    /**
+     * What is true of the person and their business, stage by stage.
+     *
+     * @param  list<string>  $held
+     * @return array<string, bool>
+     */
+    private static function facts(User $user, ?Team $business, ?TeamProfile $profile, array $held): array
+    {
+        return [
+            'account' => $user->hasVerifiedEmail(),
+            'profile' => $business !== null && self::essentialsComplete($business),
+            'discovery' => $profile !== null && filled($profile->stage) && filled($profile->offering) && (! empty($profile->challenges) || ! empty($profile->objectives)),
+            'planning' => array_intersect($held, (array) config('journey.planning_platforms')) !== [],
+            'tools' => $held !== [],
+            // A solo owner who has switched a platform on and opened it is running the business with it; a colleague is encouraged, never required.
+            'operations' => $business !== null && $held !== [] && $user->platform_opened_at !== null,
+            // Customers can reach the business: a public page that accepts enquiries (or, whatever the settings now, one has already arrived).
+            // Whether anyone writes is not in the owner's hands, so it is not the test.
+            'customers' => $business !== null && (
+                ($profile?->visibility === TeamProfile::PUBLIC && (bool) ($profile->accepts_enquiries ?? false))
+                || Enquiry::query()->where('team_id', $business->id)->received()->exists()
+            ),
+        ];
+    }
+
+    /**
+     * One stage's state. Revenue and growth are not tracked; planning is skipped when the business is past needing it; a stage the
+     * person set aside stays aside until it is done. The rest are done, or the first one not done is current and the others upcoming.
+     *
+     * @param  array<string, bool>  $facts
+     * @param  list<string>  $setAside
+     */
+    private static function state(string $key, array $facts, array $setAside, bool $planningNeeded, bool $currentSet): string
+    {
+        if (in_array($key, ['revenue', 'growth'], true)) {
+            return self::UNTRACKED;
+        }
+        if ($key === 'planning' && ! $planningNeeded) {
+            return self::SKIPPED;
+        }
+        if (in_array($key, $setAside, true) && ! $facts[$key]) {
+            return self::SET_ASIDE;
+        }
+        if ($facts[$key]) {
+            return self::DONE;
+        }
+
+        return $currentSet ? self::UPCOMING : self::CURRENT;
     }
 
     /** Where a person goes to look at, or change, what a stage is about. Null when there is nothing to open yet. */
@@ -127,7 +154,7 @@ final class Journey
             $stage === 'tools' => ['stage' => $stage, 'title' => 'Switch on your first tools', 'why' => 'Pick the platforms that fit what you told us. Each one is explained before you switch it on.', 'url' => route('onboarding.recommendations'), 'action' => 'See the suggestions'],
             $stage === 'account' => ['stage' => $stage, 'title' => 'Confirm your email address', 'why' => 'It keeps your account safe and lets us reach you about your business.', 'url' => route('verification.notice'), 'action' => 'Confirm my email'],
             $stage === 'customers' => ['stage' => $stage, 'title' => 'Help customers find you', 'why' => 'A published business page that accepts enquiries is how customers write to you. Check that yours says what you offer.', 'url' => route('business.edit', $business), 'action' => 'Review the business page'],
-            default => ['stage' => $stage, 'title' => 'Bring your team in', 'why' => 'Running a business should not mean doing everything alone. Invite a colleague and open one of your platforms; you decide who can see what.', 'url' => $business === null ? route('onboarding.business') : route('teams.show', $business).'#members', 'action' => 'Invite someone'],
+            default => ['stage' => $stage, 'title' => 'Bring your colleagues in', 'why' => 'Running a business should not mean doing everything alone. Invite a colleague and open one of your platforms; you decide who can see what.', 'url' => $business === null ? route('onboarding.business') : route('teams.show', $business).'#members', 'action' => 'Invite someone'],
         };
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Services\Gigs;
 
+use App\Services\Commercial\CommercialMode;
 use App\Support\Knowledge\Signature;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -53,6 +54,12 @@ class GigPayments
     /** @return array{reference: string, authorization_url: string} */
     public function charge(string $gigRef, string $businessRef, string $payerEmail, int $priceCents, int $feeCents, string $description, string $returnUrl): array
     {
+        // Commercial readiness C2: no gig is paid for until an administrator puts InfoDot in live mode. Releases and refunds of money
+        // already held carry on whatever the mode.
+        if (! app(CommercialMode::class)->isLive()) {
+            throw new GigRefused('Gig payments are not open yet. Nothing was charged.');
+        }
+
         $json = $this->send('POST', '/api/gig-escrow/charges', [
             'gig_ref' => $gigRef, 'business_ref' => $businessRef, 'payer_email' => $payerEmail, 'price_cents' => $priceCents, 'fee_cents' => $feeCents,
             'total_cents' => $priceCents + $feeCents, 'currency' => (string) config('gigs.currency'), 'description' => mb_substr($description, 0, 140), 'return_url' => $returnUrl,

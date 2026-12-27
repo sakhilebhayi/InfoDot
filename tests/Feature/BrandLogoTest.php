@@ -44,11 +44,9 @@ class BrandLogoTest extends TestCase
         $this->assertSame([], $hits);
     }
 
-    public function test_the_homepage_shows_the_dark_lettered_logo_on_light_and_the_white_one_on_dark(): void
+    public function test_the_lead_card_logo_is_dark_lettered_on_light_and_white_on_dark(): void
     {
-        $this->get('/')->assertOk()
-            ->assertSee('<picture class="hp-lead__logo"><source media="(prefers-color-scheme: dark)"', false);
-
+        // Owner, 2026-12-11: the homepage no longer carries InfoDot's lead card; the logo pair it used is still defined for the pages that do.
         // Vite is faked in tests (empty src), so the source is checked directly.
         $source = (string) file_get_contents(app_path('Support/BusinessTools.php'));
         $this->assertStringContainsString("'logo' => Vite::asset('resources/img/brand/logo_dark.png')", $source);

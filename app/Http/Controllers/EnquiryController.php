@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Enquiry;
 use App\Models\EnquiryMessage;
 use App\Models\Team;
+use App\Services\Enquiries\CustomerSupport;
 use App\Services\Enquiries\EnquiryService;
 use App\Support\ActingCompany;
 use Illuminate\Http\RedirectResponse;
@@ -20,7 +21,7 @@ use Illuminate\View\View;
  */
 class EnquiryController extends Controller
 {
-    public function __construct(private EnquiryService $enquiries) {}
+    public function __construct(private EnquiryService $enquiries, private CustomerSupport $support) {}
 
     public function create(Request $request, Team $team): View
     {
@@ -46,7 +47,7 @@ class EnquiryController extends Controller
             'files' => ['nullable', 'array', 'max:'.config('enquiries.max_files')],
             'files.*' => ['file'],
             ActingCompany::FIELD => ['nullable', 'string', 'max:20'],
-        ], ['body.min' => 'Say a little more — at least :min characters — so the business can help.']);
+        ], ['body.min' => 'Say a little more, at least :min characters, so the business can help.']);
 
         $data['company_team'] = ActingCompany::resolve($request->user(), $team, $data[ActingCompany::FIELD] ?? null);
         $enquiry = $this->enquiries->start($request->user(), $team, $data, $request->file('files', []));
@@ -64,7 +65,7 @@ class EnquiryController extends Controller
             'reads' => $this->enquiries->readTimes($mine, $user),
             'latest' => $this->enquiries->latestPublicMessages($mine),
             // Businesses whose inbox this person works in, with how many conversations wait for them.
-            'businesses' => $this->enquiries->handledQuery($user)->with('team')->get()->groupBy('team_id')
+            'businesses' => $this->enquiries->handledQuery($user)->received()->with('team')->get()->groupBy('team_id')
                 ->map(fn (Collection $group) => ['team' => $group->first()?->team, 'active' => $group->whereNotIn('status', [Enquiry::RESOLVED, Enquiry::CLOSED])->count()])
                 ->filter(fn ($row) => $row['team'] !== null)->values(),
         ]);
@@ -88,7 +89,29 @@ class EnquiryController extends Controller
             'enquiry' => $enquiry->load('team.logo'),
             'messages' => $messages,
             'files' => $this->enquiries->filesFor($messages),
+            'asks' => $this->support->asks($enquiry),
+            'solved' => $this->support->isRequest($enquiry) && $enquiry->status === Enquiry::RESOLVED && $enquiry->solved === true,
         ]);
+    }
+
+    /** Business Operating System R7, behind its switch: whether it was solved. "Not yet" carries what is still wrong, as the customer's next message. */
+    public function solved(Request $request, Enquiry $enquiry): RedirectResponse
+    {
+        abort_unless($this->support->available() && $request->user()->can('replyAsCustomer', $enquiry), 404);
+
+        $data = $request->validate([
+            'solved' => ['required', 'boolean'],
+            'still' => ['required_if:solved,0', 'nullable', 'string', 'min:2', 'max:'.config('enquiries.max_length')],
+        ], ['still.required_if' => 'Say what is still wrong, so the business knows what to do.']);
+
+        if (! $this->support->asks($enquiry)) {
+            return redirect()->route('inbox.show', $enquiry)->with('status', 'This was already answered, or the request is open again.');
+        }
+
+        $yes = $request->boolean('solved');
+        $this->enquiries->answerSolved($enquiry, $request->user(), $yes, (string) ($data['still'] ?? ''));
+
+        return redirect()->route('inbox.show', $enquiry)->withFragment('latest')->with('status', $yes ? 'Thank you. '.$enquiry->team->name.' sees that it is solved.' : 'Sent. The request is open again.');
     }
 
     public function reply(Request $request, Enquiry $enquiry): RedirectResponse

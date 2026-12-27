@@ -8,6 +8,8 @@ use App\Models\TeamInvitation;
 use App\Models\TeamLicence;
 use App\Models\TeamLicenceEvent;
 use App\Models\User;
+use App\Services\Commercial\CommercialMode;
+use App\Services\Commercial\CommercialSettings;
 use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -37,7 +39,7 @@ class SeatLedger
      */
     public function freeAllowance(?TeamLicence $licence = null): int
     {
-        $base = max(0, (int) config('licensing.included_seats'));
+        $base = app(CommercialSettings::class)->freeSeats();
 
         if ($licence === null || $licence->included_seats === null) {
             return $base;
@@ -89,7 +91,7 @@ class SeatLedger
             'grandfathered' => $licence->isGrandfathered(),
             'grandfathered_until' => $licence->grandfathered_until,
             'price' => $price,
-            'can_buy' => (bool) config('licensing.finance_connected', false),
+            'can_buy' => (bool) config('licensing.finance_connected', false) && app(CommercialMode::class)->isLive(),
         ];
     }
 
@@ -99,12 +101,13 @@ class SeatLedger
         return (int) LicenceBatch::where('team_id', $team->getKey())->whereIn('status', [LicenceBatch::ACTIVE, LicenceBatch::GRACE, LicenceBatch::REFUNDED])->get()->filter->covers()->sum('quantity');
     }
 
-    /** The approved price of one extra licence (ex VAT), or null when no price has been decided: it comes from configuration only and is never defaulted. */
+    /** The approved price of one extra licence (ex VAT), or null when no price has been decided: it comes from the commercial settings (admin, else the server's values) and is never defaulted. */
     public function price(): ?array
     {
-        $amount = config('licensing.price.amount_minor_units');
-        $annual = config('licensing.price.annual_amount_minor_units');
-        $currency = config('licensing.price.currency');
+        $settings = app(CommercialSettings::class);
+        $amount = $settings->unitPrice('month');
+        $annual = $settings->unitPrice('year');
+        $currency = $settings->currency();
 
         return filled($amount) && filled($currency)
             ? ['amount_minor_units' => (int) $amount, 'annual_amount_minor_units' => filled($annual) ? (int) $annual : null, 'currency' => (string) $currency]
@@ -189,11 +192,11 @@ class SeatLedger
         if ($s['can_buy']) {
             $next = ' Buy a licence to invite someone else'.($price ? " ({$price} per person per month, excluding VAT)" : '').'.';
         } else {
-            $next = ' The owner holds the one free licence, and every other person needs a paid licence'.($price ? " ({$price} per person per month, excluding VAT)" : '').'. Paid licences cannot be bought just now: nothing has been charged and nobody has been removed. You can cancel an unanswered invitation to free its licence.';
+            $next = ' The owner holds the one included licence, and every other person needs a paid licence'.($price ? " ({$price} per person per month, excluding VAT)" : '').'. Paid licences cannot be bought just now: nothing has been charged and nobody has been removed. You can cancel an unanswered invitation to release its licence.';
         }
 
         if ($s['grandfathered']) {
-            $next .= ' This company keeps its current people free until '.$s['grandfathered_until']->format('j F Y').'; adding anyone beyond them needs a paid licence.';
+            $next .= ' This company keeps its current people without a licence until '.$s['grandfathered_until']->format('j F Y').'; adding anyone beyond them needs a paid licence.';
         }
 
         return $base.$next;

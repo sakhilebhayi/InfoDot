@@ -105,7 +105,7 @@ return [
     | with no secret here cannot redeem anything.
     */
 
-    'service_secrets' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'assets', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
+    'service_secrets' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'assets', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor', 'brain'])
         ->mapWithKeys(fn ($key) => [$key => env('ECOSYSTEM_SECRET_'.strtoupper($key))])
         ->filter()
         ->all(),
@@ -115,7 +115,7 @@ return [
     | (ECOSYSTEM_SECRET_<KEY>_NEXT). Set it here first, change the platform to send it, then make it the current secret and remove this
     | line. See docs/programme/runbooks/platform-secret-rotation.md.
     */
-    'service_secrets_next' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'assets', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor'])
+    'service_secrets_next' => collect(['files', 'docs', 'forms', 'sheet', 'projects', 'agents', 'memory', 'central', 'mines', 'engage', 'press', 'charts', 'dopemine', 'analytics', 'auction', 'assets', 'design', 'ehail', 'emall', 'finance', 'hr', 'notify', 'pulse', 'tasks', 'tutor', 'brain'])
         ->mapWithKeys(fn ($key) => [$key => env('ECOSYSTEM_SECRET_'.strtoupper($key).'_NEXT')])
         ->filter()
         ->all(),

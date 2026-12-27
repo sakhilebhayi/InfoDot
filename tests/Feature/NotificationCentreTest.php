@@ -12,6 +12,7 @@ use App\Services\Knowledge\InAppNotices;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
+use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
 /** R-64 phase 6: categories, archive, pop-ups, invitations answered from a notice, and what a person who left a company may still read. */
@@ -326,7 +327,7 @@ class NotificationCentreTest extends TestCase
 
     public function test_the_stylesheet_and_script_for_popups_exist_and_links_stay_on_this_site(): void
     {
-        $css = (string) file_get_contents(resource_path('css/infodot.css'));
+        $css = InfodotCss::source();
         $js = (string) file_get_contents(resource_path('js/notices.js'));
 
         foreach (['.ix-toasts', '.ix-toast__close', '.ix-notices__filters', '.ix-notices__acts'] as $needle) {

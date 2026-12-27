@@ -77,7 +77,11 @@ class SafeFetcher
             try {
                 $response = Http::withHeaders(['User-Agent' => self::USER_AGENT, 'Accept' => implode(',', $accept)])->withOptions($options)->get($request);
             } catch (Throwable $e) {
-                throw new FetchFailed($tooLarge ? 'That page is too large to read.' : 'The site did not answer in time.');
+                throw new FetchFailed(match (true) {
+                    $tooLarge => 'That page is too large to read.',
+                    str_contains($e->getMessage(), 'cURL error 28') => 'The site did not answer in time.',
+                    default => 'The site could not be reached.',
+                });
             }
 
             $status = $response->status();
@@ -295,8 +299,10 @@ class SafeFetcher
             $host = Str::lower($ascii);
         }
 
-        // Numbers written in unusual ways (decimal, octal, hex) are not real host names.
-        if (preg_match('/^[0-9a-fx.]+$/i', $host) === 1 || ! preg_match('/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/', $host) || strlen($host) > 253) {
+        // Numbers written in unusual ways (decimal, octal, hex) are not real host names. As browsers do, a name whose last part is a
+        // number is read as an IP address; a real name made of the letters a to f (cafe.de) is not.
+        $last = (string) Str::afterLast(rtrim($host, '.'), '.');
+        if (preg_match('/^(0x[0-9a-f]*|[0-9]+)$/i', $last) === 1 || ! preg_match('/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/', $host) || strlen($host) > 253) {
             throw new UnsafeUrl('That is not a web address.');
         }
 

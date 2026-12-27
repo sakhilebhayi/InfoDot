@@ -83,15 +83,15 @@ class ParticipationOutbox
                 continue;
             }
 
+            if (! $this->claim($row)) {
+                continue; // another run took it first
+            }
+
             try {
                 $this->client->sendEvent(json_decode($row->payload, true));
             } catch (ParticipationRefusedException $e) {
-                if ($e->reason === ParticipationRefusedException::CONFLICT) {
-                    $this->markSent($row); // Memory already holds this very event.
+                if ($this->refused($row, $e)) {
                     $sent++;
-                } else {
-                    DB::table('participation_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => $e->reason, 'updated_at' => now()]);
-                    Log::warning('participation.event_refused', ['reason' => $e->reason, 'kind' => $row->kind]);
                 }
 
                 continue;
@@ -99,12 +99,7 @@ class ParticipationOutbox
                 if ($e->reason === ParticipationUnavailableException::NOT_CONFIGURED) {
                     break;
                 }
-                if ($e->reason === ParticipationUnavailableException::REJECTED) {
-                    Log::error('Dot.Memory refused our signature: the participation secret is wrong or missing on one side.');
-                    $this->retryLater($row, 'rejected (check the shared secret)', 3600);
-                } else {
-                    $this->retryLater($row, $e->reason);
-                }
+                $this->unavailable($row, $e);
                 if ($e->reason === ParticipationUnavailableException::UNREACHABLE && ++$unreachable >= 3) {
                     break;
                 }
@@ -119,6 +114,32 @@ class ParticipationOutbox
         return $sent;
     }
 
+    /** Memory refused the event: a conflict means it already holds this very event (counted as sent); anything else is parked. */
+    private function refused(object $row, ParticipationRefusedException $e): bool
+    {
+        if ($e->reason === ParticipationRefusedException::CONFLICT) {
+            $this->markSent($row);
+
+            return true;
+        }
+
+        DB::table('participation_outbox')->where('id', $row->id)->update(['failed_at' => now(), 'last_error' => $e->reason, 'updated_at' => now()]);
+        Log::warning('participation.event_refused', ['reason' => $e->reason, 'kind' => $row->kind]);
+
+        return false;
+    }
+
+    /** Memory could not take the event: a refused signature is tried again in an hour, loudly; anything else sooner. */
+    private function unavailable(object $row, ParticipationUnavailableException $e): void
+    {
+        if ($e->reason === ParticipationUnavailableException::REJECTED) {
+            Log::error('Dot.Memory refused our signature: the participation secret is wrong or missing on one side.');
+            $this->retryLater($row, 'rejected (check the shared secret)', 3600);
+        } else {
+            $this->retryLater($row, $e->reason);
+        }
+    }
+
     /** Delivered rows are only kept as long as they are useful for not queueing the same fact again. */
     public function prune(int $keepSentDays = 30): int
     {
@@ -131,6 +152,16 @@ class ParticipationOutbox
     }
 
     /** True while an earlier event about the same contribution of the same person has neither been delivered nor been parked. */
+    /**
+     * Takes the row for this run: moves its next attempt five minutes on while it is still due, so an overlapping run skips it.
+     * Every outcome then sets the row's next attempt (or marks it sent or failed) for itself.
+     */
+    private function claim(object $row): bool
+    {
+        return DB::table('participation_outbox')->where('id', $row->id)->whereNull('sent_at')->whereNull('failed_at')->where('next_attempt_at', '<=', now())
+            ->update(['next_attempt_at' => now()->addMinutes(5)]) > 0;
+    }
+
     private function waitsForEarlierEvent(object $row): bool
     {
         return DB::table('participation_outbox')->where('id', '<', $row->id)

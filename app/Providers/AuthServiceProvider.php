@@ -22,6 +22,10 @@ use Laravel\Passport\Bridge\AccessTokenRepository;
 use Laravel\Passport\Passport;
 use Laravel\Sanctum\Sanctum;
 
+/**
+ * Who may do what, and how tokens are trusted: the policies, the platform administrators' gate, the refusal of launch
+ * codes and suspended accounts' tokens, and InfoDot's settings as the ecosystem's OpenID provider.
+ */
 class AuthServiceProvider extends ServiceProvider
 {
     /**

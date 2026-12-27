@@ -1,0 +1,140 @@
+/* R-76 P2, Earn: the Earn page, the idea finder and the business packs. Same Yard primitives; the numbered rows reuse the stencil numerals. */
+.ix-earn__paths, .ix-earn__packs { margin: 0 0 24px; padding: 0; list-style: none; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-earn__paths li + li, .ix-earn__packs li + li { border-top: 1px solid var(--ix-rule); }
+.ix-earn__paths a, .ix-earn__packs a { display: grid; gap: 2px; padding: 14px 20px; color: inherit; text-decoration: none; }
+.ix-earn__paths a:hover strong, .ix-earn__packs a:hover strong { text-decoration: underline; }
+.ix-earn__paths a:focus-visible, .ix-earn__packs a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: -2px; }
+.ix-earn__paths strong, .ix-earn__packs strong { font-size: var(--dot-text-body-lg-size); font-weight: 600; overflow-wrap: break-word; }
+.ix-earn__paths span, .ix-earn__packs span { color: var(--ix-text-2); max-width: 70ch; }
+.ix-earn__pack ul { margin: 0; padding: 0; list-style: none; }
+.ix-earn__pack li { margin: 4px 0; }
+@media (max-width: 1023px) {
+    .ix-earn__pack > h2 { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); font-size: var(--dot-text-body-lg-size); font-weight: 600; }
+    .ix-earn__pack li + li { margin-top: 8px; }
+}
+.ix-earn__kitact { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+/* R-76 P4: the partner's commission tally, in the yard's stencil numerals. */
+.ix-earn__tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+.ix-earn__tally div { padding: 10px 12px; border-top: 3px solid var(--area); background: var(--ix-sunken); }
+.ix-earn__tally dt { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-earn__tally dd { margin: 2px 0 0; font-family: var(--ix-stencil-font); font-weight: 700; font-size: var(--dot-text-h3-size); font-variant-numeric: tabular-nums; }
+
+/* R-76 Earn, business pack redesign: a pack is a route you walk. Head with fact plates, a rail that keeps count, numbered legs with
+   a tick for "you are done when", then short labelled chapters instead of one long ledger. Reads fine without the script. */
+.ix-route { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 28px; }
+.ix-route__rail { min-width: 0; }
+@media (min-width: 960px) {
+    .ix-route { grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+    .ix-route__rail { position: sticky; top: calc(var(--ix-top-h) + 16px); }
+}
+.ix-route__main { min-width: 0; max-width: 76ch; }
+.ix-route__meter { display: none; margin: 0 0 16px; padding: 14px; border: 1px solid var(--ix-rule-strong); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-route.has-js .ix-route__meter { display: grid; gap: 10px; }
+.ix-route__count { margin: 0; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); }
+.ix-route__count b { font-size: var(--dot-text-h3-size); color: var(--ix-text); font-variant-numeric: tabular-nums; }
+.ix-route__bar { --p: 0%; height: 8px; border-radius: 4px; background: var(--ix-sunken); overflow: hidden; }
+.ix-route__bar i { display: block; height: 100%; width: var(--p); background: var(--ix-ok); border-radius: 4px; transition: width var(--ix-dur-slow) var(--ix-ease-out); }
+.ix-route__jump { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.ix-route__jump a { display: block; padding: 6px 12px; border: 1px solid var(--ix-rule); border-radius: 999px; background: var(--ix-panel); color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); white-space: nowrap; text-decoration: none; }
+.ix-route__jump a:hover { background: var(--ix-hover); color: var(--ix-text); }
+.ix-route__jump a[aria-current] { background: var(--area); border-color: var(--area); color: var(--area-ink); }
+.ix-route__jump a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+@media (min-width: 960px) {
+    .ix-route__jump { flex-direction: column; overflow: visible; }
+    .ix-route__jump a { border: 0; border-radius: var(--ix-radius-sm); background: transparent; white-space: normal; padding: 7px 10px; }
+}
+
+.ix-chap { margin: 0 0 44px; scroll-margin-top: calc(var(--ix-top-h) + 16px); }
+.ix-chap__h { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: var(--dot-text-h2-size); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.ix-chap__h .material-symbols-rounded { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--ix-radius); background: var(--area); color: var(--area-ink); font-size: 22px; }
+.ix-chap__intro { margin: 0 0 18px; color: var(--ix-text-2); max-width: 60ch; }
+
+.ix-legs { margin: 20px 0 0; padding: 0; list-style: none; }
+.ix-leg { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 0 0 28px; scroll-margin-top: calc(var(--ix-top-h) + 16px); transition: opacity var(--ix-dur-base) var(--ix-ease); }
+.ix-leg:not(:last-child)::before { content: ''; position: absolute; left: 21.5px; top: 48px; bottom: 4px; width: 1px; background: var(--ix-rule-strong); }
+.ix-leg__no { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ix-radius); background: var(--area); color: var(--area-ink); font-family: var(--ix-stencil-font); font-size: var(--dot-text-h4-size); font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.ix-leg__t { margin: 8px 0 8px; font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.ix-leg__lead { margin: 0 0 8px; font-size: var(--dot-text-body-lg-size); line-height: 1.5; color: var(--ix-text); max-width: 60ch; }
+.ix-leg__line { margin: 0 0 6px; color: var(--ix-text-2); line-height: 1.55; max-width: 62ch; }
+.ix-leg__done { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--ix-rule-strong); border-radius: var(--ix-radius); background: var(--ix-ok-wash); cursor: pointer; }
+.ix-leg__done input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ix-leg__tick { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--ix-ok); border-radius: var(--ix-radius-sm); background: var(--ix-panel); color: transparent; transition: background var(--ix-dur-fast) var(--ix-ease), color var(--ix-dur-fast) var(--ix-ease); }
+.ix-leg__tick .material-symbols-rounded { font-size: 20px; font-weight: 700; }
+.ix-leg__done input:checked + .ix-leg__tick { background: var(--ix-ok); color: #fff; }
+.ix-leg__done input:focus-visible + .ix-leg__tick { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-leg__donetext { color: var(--ix-text); line-height: 1.5; }
+.ix-leg__donetext b { display: block; color: var(--ix-ok); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ix-leg.is-done { opacity: 0.66; }
+.ix-leg__no .material-symbols-rounded { display: none; font-size: 24px; font-weight: 700; }
+.ix-leg.is-done .ix-leg__no { background: var(--ix-ok); color: #fff; }
+.ix-leg.is-done .ix-leg__n { display: none; }
+.ix-leg.is-done .ix-leg__no .material-symbols-rounded { display: block; }
+.ix-leg.is-done .ix-leg__t { text-decoration: line-through; text-decoration-thickness: 1px; }
+.ix-route__finish { display: none; align-items: center; gap: 14px; margin: 8px 0 0; padding: 14px 16px; border: 1px solid var(--ix-ok); border-radius: var(--ix-radius); background: var(--ix-ok-wash); }
+.ix-route.is-complete .ix-route__finish { display: flex; }
+.ix-route__finish .ix-stamp { flex: none; }
+
+.ix-pk-rows { display: grid; gap: 4px; }
+.ix-pk-row { display: grid; gap: 2px; margin: 0; padding: 12px 0; border-top: 1px solid var(--ix-rule); line-height: 1.55; }
+.ix-pk-row:first-child { border-top: 0; padding-top: 0; }
+.ix-pk-row b { color: var(--ix-text); font-size: var(--dot-text-body-sm-size); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.ix-pk-row span { color: var(--ix-text-2); max-width: 62ch; }
+.ix-pk-row--plain span { color: var(--ix-text); }
+@media (min-width: 640px) { .ix-pk-row:not(.ix-pk-row--plain) { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; } }
+
+.ix-worked { margin: 18px 0 0; padding: 16px 18px; border: 1px dashed var(--ix-rule-strong); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.ix-worked figcaption, .ix-worked__cap { margin: 0 0 8px; color: var(--ix-warn); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ix-worked p { margin: 0 0 6px; max-width: 60ch; font-variant-numeric: tabular-nums; line-height: 1.55; }
+.ix-worked p:last-child { margin: 0; }
+.ix-worked--goal { border-style: solid; border-color: var(--ix-ok); background: var(--ix-ok-wash); }
+.ix-worked--goal .ix-worked__cap { color: var(--ix-ok); }
+
+.ix-needs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .ix-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ix-needs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); background: var(--ix-panel); line-height: 1.5; }
+.ix-needs .material-symbols-rounded { color: var(--ix-ok); font-size: 22px; }
+
+.ix-say { margin: 0 0 20px; }
+.ix-say__label { margin: 0 0 8px; color: var(--ix-text-3); font-size: var(--dot-text-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ix-say__text { margin: 0 0 10px; padding: 16px 18px; border: 1px solid var(--ix-rule-strong); border-radius: 14px 14px 14px 3px; background: var(--ix-panel); font-size: var(--dot-text-body-lg-size); line-height: 1.55; max-width: 56ch; }
+.ix-say__copy:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
+
+.ix-defs { display: grid; gap: 0; margin: 0; }
+.ix-defs > div { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--ix-rule); }
+.ix-defs > div:first-child { border-top: 3px solid var(--area); }
+.ix-defs dt { margin: 0; font-weight: 700; color: var(--ix-text); }
+.ix-defs dd { margin: 0; color: var(--ix-text-2); line-height: 1.6; max-width: 62ch; }
+@media (min-width: 720px) { .ix-defs > div { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; } }
+
+.ix-weeks { display: grid; gap: 0; margin: 18px 0 8px; padding: 0; list-style: none; }
+.ix-weeks li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--ix-rule); line-height: 1.55; }
+.ix-weeks b { color: var(--area); font-weight: 700; }
+.ix-weeks span { color: var(--ix-text); max-width: 60ch; }
+@media (min-width: 640px) { .ix-weeks li { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; } }
+
+.ix-srcs summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.ix-srcs ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ix-srcs li { display: grid; gap: 1px; overflow-wrap: anywhere; }
+.ix-srcs li span { color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
+
+@media (prefers-reduced-motion: reduce) { .ix-route__bar i, .ix-leg, .ix-leg__tick { transition: none; } }
+
+/* The packs index: a plate for each pack, filters as links so they work without script. */
+.ix-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ix-chips a { display: inline-block; padding: 7px 14px; border: 1px solid var(--ix-rule-strong); border-radius: 999px; background: var(--ix-panel); color: var(--ix-text); font-size: var(--dot-text-body-sm-size); text-decoration: none; }
+.ix-chips a:hover { background: var(--ix-hover); }
+.ix-chips a[aria-current] { background: var(--area); border-color: var(--area); color: var(--area-ink); font-weight: 600; }
+.ix-chips a:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-plategrid { display: grid; gap: 16px; margin: 0 0 28px; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (prefers-reduced-motion: reduce) { .ix-platecard { transition: none; } .ix-platecard:hover { transform: none; } }
+
+/* R-73: a field the form will not accept empty says so in words, not by a colour or an asterisk alone. Entry pages (sign in, register) keep their own plainer look. */
+.ix-page .ix-label:has(+ :is(input, select, textarea):required)::after,
+.ix-page .ix-label:has(+ .ix-input:required)::after {
+    content: ' (required)';
+    color: var(--ix-text-3);
+    font-weight: 400;
+    font-size: var(--dot-text-caption-size);
+}
+.ix-entry .ix-label::after { content: none; }
+

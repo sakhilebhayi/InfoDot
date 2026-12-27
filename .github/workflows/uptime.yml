@@ -3,7 +3,10 @@ name: Uptime
 # Probes every Dot host from GitHub's side every 10 minutes (so it still works when the host or the owner's
 # machine is down). A failed run makes GitHub email whoever last edited the schedule, which is the alert.
 #   - /up must answer 200 (one retry after 10 s). A slow answer (> 10 s) is only a warning.
-#   - /.env must never answer 200 (the app-folder exposure we have seen once, right after a deploy).
+#   - /.env must never serve the settings file (the app-folder exposure we have seen once, right after a deploy). A 200 is read
+#     again inside the runner and checked for real settings lines (APP_KEY=, DB_PASSWORD= and the like): only yes or no is
+#     reported, the body is never printed, kept or uploaded. Settings lines fail the run. A 200 page without them (the host's
+#     firewall answers every address with one when it slows GitHub's runners) is a warning with its type and size.
 # Read-only: no secrets, no checkout, no writes. Run it by hand from the Actions tab (workflow_dispatch).
 on:
   schedule:
@@ -37,7 +40,22 @@ jobs:
             secs="${r##* }"
             env_code="$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://$h/.env" || true)"
             if [ "$code" != 200 ]; then fail=1; echo "::error::$h /up answered $code (twice)"; fi
-            if [ "$env_code" = 200 ]; then fail=1; echo "::error::$h served /.env with 200: possible exposure"; fi
+            if [ "$env_code" = 200 ]; then
+              body="$(mktemp)"
+              got="$(curl -s -o "$body" -m 20 -w '%{http_code} %{content_type} %{size_download}' "https://$h/.env" || true)"
+              if [ -z "$got" ] || [ "${got%% *}" = 000 ]; then
+                fail=1; env_code="200, unread"; echo "::error::$h served /.env with 200 and the second read failed: treat as exposure"
+              elif [ "${got%% *}" != 200 ]; then
+                env_code="200, then ${got%% *}"
+                echo "::warning::$h answered /.env with 200, then ${got%% *} on the second read"
+              elif grep -qE '^(APP_KEY|APP_ENV|DB_PASSWORD|DB_USERNAME|MAIL_PASSWORD)=' "$body"; then
+                fail=1; env_code="200, settings"; echo "::error::$h served /.env with 200 and it holds settings lines: exposure"
+              else
+                env_code="200, a page (${got#* })"
+                echo "::warning::$h answered /.env with 200 but no settings lines (type and size: ${got#* }): likely the host's firewall page"
+              fi
+              rm -f "$body"
+            fi
             if awk -v t="$secs" 'BEGIN{exit !(t+0 > 10)}'; then echo "::warning::$h /up took ${secs}s"; fi
             echo "| $h | $code | $secs | $env_code |" >> "$GITHUB_STEP_SUMMARY"
           done

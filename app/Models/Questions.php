@@ -22,6 +22,7 @@ use Laravel\Scout\Searchable;
  * @property int $user_id
  * @property int|null $team_id
  * @property string $visibility public or private (a company's own)
+ * @property int|null $process_run_step_id the process step it was asked from (Phase C4)
  * @property string $question
  * @property string|null $description
  * @property int|null $status 1 once an answer is accepted
@@ -30,6 +31,8 @@ use Laravel\Scout\Searchable;
  * @property Carbon|null $edited_at
  * @property int|null $hidden_by
  * @property string|null $hidden_reason
+ * @property string|null $seed_key the library file it was published from (QuestionLibrary)
+ * @property array<string, mixed>|null $library
  * @property-read User $user
  * @property-read Team|null $team
  */
@@ -46,6 +49,12 @@ class Questions extends Model
     protected $fillable = [
         'user_id', 'team_id', 'visibility', 'question', 'description', 'status',
     ];
+
+    /** The library details of a question published from database/knowledge-questions/ (QuestionLibrary). */
+    protected function casts(): array
+    {
+        return ['library' => 'array'];
+    }
 
     public function topicLinkTable(): string
     {

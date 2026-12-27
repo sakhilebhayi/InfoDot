@@ -140,7 +140,7 @@ final class GettingStarted
     /** @return array{key: string, title: string, note: string, done: bool, url: string, action: string} */
     private static function inviteStep(?Team $business): array
     {
-        $step = ['key' => 'invite', 'title' => 'Invite your team'];
+        $step = ['key' => 'invite', 'title' => 'Invite your colleagues'];
 
         if ($business === null) {
             return $step + ['note' => self::NEEDS_COMPANY, 'done' => false, 'url' => route('onboarding.business'), 'action' => 'Create your company'];
@@ -164,7 +164,7 @@ final class GettingStarted
         }
 
         return $step + [
-            'note' => 'We offer the first free platforms that fit your business. Switching one on is free and does not buy anything.',
+            'note' => 'We offer the first platforms that fit your business. Switching one on does not buy anything.',
             'done' => $held > 0 || $user->platform_opened_at !== null,
             'url' => route('onboarding.recommendations'),
             'action' => 'Choose your first platforms',

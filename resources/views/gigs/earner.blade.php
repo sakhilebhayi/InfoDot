@@ -2,7 +2,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Earn with gigs</h1>
-            <p class="ix-lede">Two things before you apply: confirm your age and agree how gigs work. Taking part is free and always will be.</p>
+            <p class="ix-lede">Two things before you apply: confirm your age and agree how gigs work.</p>
         </div>
     </div>
 

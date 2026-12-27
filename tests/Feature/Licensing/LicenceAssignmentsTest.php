@@ -144,7 +144,7 @@ class LicenceAssignmentsTest extends LicenceTestCase
             $this->svc()->assign($team, $team->owner, $a);
             $this->fail('there is no licence free');
         } catch (LicenceRefused $e) {
-            $this->assertStringContainsString('no licence free', $e->getMessage());
+            $this->assertStringContainsString('no licence available', $e->getMessage());
         }
         $this->assertFalse($this->svc()->isLicensed($team->fresh(), $a));
         $this->assertTrue($this->svc()->isLicensed($team->fresh(), $b));

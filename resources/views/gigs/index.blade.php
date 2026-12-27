@@ -26,7 +26,6 @@
         <div><dt>Posted by</dt><dd>Verified businesses</dd></div>
         <div><dt>Paid</dt><dd>Before the work starts</dd></div>
         <div><dt>Held until</dt><dd>The work is accepted</dd></div>
-        <div class="is-free"><dt>Taking part</dt><dd>Free</dd></div>
     </dl>
     @if (session('status'))<p class="ix-alert" role="status">{{ session('status') }}</p>@endif
     @auth

@@ -6,7 +6,7 @@
 <x-app-layout title="Licences for {{ $team->name }}">
     <div class="ix-plat ix-plat--confirm">
         <h1 class="ix-h1">Add people to {{ $team->name }}</h1>
-        <p class="ix-lede">Your free licence covers you. Each extra person needs a licence.</p>
+        <p class="ix-lede">Your included licence covers you. Each extra person needs a licence.</p>
 
         @if (session('licence_error'))
             <p class="ix-alert" role="alert" data-licence-error>{{ session('licence_error') }}</p>
@@ -15,7 +15,7 @@
         @include('licences._why', ['team' => $team, 'price' => $price, 'bands' => $bands])
 
         @if ($seats['available'] > 0)
-            <p class="ix-hint" data-have-free>You already have {{ $seats['available'] }} {{ $seats['available'] === 1 ? 'licence' : 'licences' }} free. <a href="{{ route('teams.show', $team) }}#members">Invite someone</a> without buying anything.</p>
+            <p class="ix-hint" data-have-free>You already have {{ $seats['available'] }} {{ $seats['available'] === 1 ? 'licence' : 'licences' }} available. <a href="{{ route('teams.show', $team) }}#members">Invite someone</a> without buying anything.</p>
         @endif
 
         @if (! $isOwner)

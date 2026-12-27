@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\PlatformCatalogue;
 use App\Models\Team;
 use App\Models\User;
 use App\Support\EcosystemHandoff;
@@ -163,6 +164,8 @@ class PlatformLaunchTest extends TestCase
 
     public function test_a_platform_with_its_own_sign_in_opens_at_its_front_door_and_no_token_is_minted(): void
     {
+        // About how Mines opens once it is open: lift the getting-ready hold of 2026-12-11 first.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $user = $this->user();
         config(['ecosystem.platforms.mines.url' => 'https://mines.infodot.co.za', 'ecosystem.platforms.mines.active' => true]);
 

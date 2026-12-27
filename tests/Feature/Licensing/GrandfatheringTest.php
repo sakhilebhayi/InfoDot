@@ -80,7 +80,7 @@ class GrandfatheringTest extends TestCase
             app(InviteTeamMember::class)->invite($owner, $team, 'extra@example.test', 'member');
             $this->fail('a person above the frozen headcount needs a paid licence');
         } catch (SeatLimitReached $e) {
-            $this->assertStringContainsString('keeps its current people free until', $e->errors()['email'][0]);
+            $this->assertStringContainsString('keeps its current people without a licence until', $e->errors()['email'][0]);
         }
 
         // The invitation that was live when the company was frozen can still be accepted: it holds its own reservation.

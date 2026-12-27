@@ -42,4 +42,20 @@ class RemoveTeamMemberTest extends TestCase
             ->call('removeTeamMember')
             ->assertStatus(403);
     }
+
+    public function test_a_member_can_be_removed_from_a_business_whose_owner_account_is_gone(): void
+    {
+        $owner = User::factory()->withPersonalTeam()->create();
+        $team = $owner->currentTeam;
+        $team->users()->attach($admin = User::factory()->create(), ['role' => 'admin']);
+        $team->users()->attach($member = User::factory()->create(), ['role' => 'member']);
+        User::whereKey($owner->id)->toBase()->delete();
+
+        Livewire::actingAs($admin)->test(TeamMemberManager::class, ['team' => $team->fresh()])
+            ->set('teamMemberIdBeingRemoved', $member->id)
+            ->call('removeTeamMember')
+            ->assertHasNoErrors();
+
+        $this->assertSame([$admin->id], $team->fresh()->users->pluck('id')->all());
+    }
 }

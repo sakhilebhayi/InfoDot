@@ -50,6 +50,8 @@ class PlatformCataloguePageTest extends PlatformTestCase
 
     public function test_every_state_a_business_can_be_shown_appears_in_words_with_the_action_that_fits_the_owner(): void
     {
+        // These tests are about other states: open the platforms held as getting ready since 2026-12-11.
+        PlatformCatalogue::whereIn('key', ['mines', 'emall', 'ehail', 'auction'])->update(['operational_status' => 'operational']);
         $team = $this->company();
         $owner = $team->owner;
 
@@ -73,15 +75,15 @@ class PlatformCataloguePageTest extends PlatformTestCase
             'forms' => ['active', 'Active', 'open'],
             'hr' => ['trial', 'Trial', 'open'],
             'projects' => ['activation_pending', 'Activation pending', 'details'],
-            'sheet' => ['free_to_activate', 'Free to switch on', 'switch_on'],
-            'notify' => ['free_while_pricing_finalised', 'Free while pricing is being finalised', 'switch_on'],
+            'sheet' => ['free_to_activate', 'No charge to switch on', 'switch_on'],
+            'notify' => ['free_while_pricing_finalised', 'No price set, nothing is charged', 'switch_on'],
             'agents' => ['available_for_purchase', 'Available for purchase', 'details'],
             'design' => ['trial_available', 'Trial available', 'start_trial'],
             'engage' => ['payment_required', 'Payment needed', 'finance'],
             'press' => ['subscription_expired', 'Subscription expired', 'finance'],
             'pulse' => ['suspended', 'Suspended', 'details'],
             'auction' => ['temporarily_unavailable', 'Temporarily unavailable', 'details'],
-            'emall' => ['not_launched', 'Not launched yet', 'details'],
+            'emall' => ['not_launched', 'Getting ready', 'details'],
             'mines' => ['managed_in_platform', 'Managed in the platform', 'open'],
         ];
 
@@ -213,7 +215,7 @@ class PlatformCataloguePageTest extends PlatformTestCase
         foreach (['999', '777', 'R 9', 'R9'] as $figure) {
             $this->assertStringNotContainsString($figure, $this->rowOf($html, 'forms'));
         }
-        $this->assertStringContainsString('Free while pricing is being finalised', $this->rowOf($html, 'forms'));
+        $this->assertStringContainsString('No price set, nothing is charged', $this->rowOf($html, 'forms'));
         $this->assertStringContainsString('From ZAR 250.00 a month', $this->rowOf($html, 'agents'));
 
         // Across the whole page the only amount is the approved one.

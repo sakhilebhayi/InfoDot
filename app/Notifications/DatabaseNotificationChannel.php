@@ -5,6 +5,9 @@ namespace App\Notifications;
 use Illuminate\Notifications\Notification;
 use ReflectionClass;
 
+/**
+ * Saves a notification in the database under its short class name, unread.
+ */
 class DatabaseNotificationChannel
 {
     public function send($notifiable, Notification $notification)

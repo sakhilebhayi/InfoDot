@@ -13,7 +13,7 @@ class AuthPagesTest extends TestCase
     public function test_each_sign_in_page_has_one_heading_and_its_own_tab_title(): void
     {
         // R-67: the tab titles stay plain; the headings speak in InfoDot's voice.
-        foreach (['/login' => ['Sign in', 'Welcome back'], '/register' => ['Create your account', 'Create your free InfoDot account'], '/forgot-password' => ['Reset your password', 'Reset your password']] as $path => [$title, $heading]) {
+        foreach (['/login' => ['Sign in', 'Welcome back'], '/register' => ['Create your account', 'Create your InfoDot account'], '/forgot-password' => ['Reset your password', 'Reset your password']] as $path => [$title, $heading]) {
             $html = $this->get($path)->assertOk()->getContent();
 
             $this->assertSame(1, substr_count($html, '<h1'), $path.' has exactly one h1');
@@ -34,7 +34,11 @@ class AuthPagesTest extends TestCase
         $register = $this->get('/register')->assertOk()->getContent();
         $this->assertStringContainsString('data-panel="register"', $register);
         $this->assertStringContainsString('Your first step to a better-equipped business.', $register);
-        $this->assertStringContainsString('Creating an account is free. You set up your company on the next step.', $register);
+        // Owner, 2026-12-12: sign-up does not talk about price.
+        $this->assertStringContainsString('You set up your company on the next step.', $register);
+        $this->assertStringNotContainsString('free for now', $register);
+        $this->assertStringNotContainsString('Creating an account is free', $register);
+        $this->assertStringNotContainsString('Create your free InfoDot account', $register);
         $this->assertStringContainsString('aria-describedby="email-hint"', $register);
 
         $forgot = $this->get('/forgot-password')->assertOk()->getContent();

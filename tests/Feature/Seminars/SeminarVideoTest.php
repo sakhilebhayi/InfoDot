@@ -202,6 +202,10 @@ class SeminarVideoTest extends TestCase
 
         $this->webhook(['event' => 'participant_joined', 'room' => $room, 'participant' => ['identity' => 'u'.$s->host_id]])->assertJson(['status' => 'ignored']);
         $this->webhook(['event' => 'participant_joined', 'room' => $room, 'participant' => ['identity' => 'u'.$stranger->id]])->assertJson(['status' => 'ignored']);
+        // Signed, but shaped wrongly: ignored, never an error.
+        foreach ([['room' => 'seminar-1', 'participant' => 'u1'], ['room' => ['name' => ['seminar-1']], 'participant' => ['identity' => ['u1']]]] as $odd) {
+            $this->webhook(['event' => 'participant_joined'] + $odd)->assertOk()->assertJson(['status' => 'ignored']);
+        }
         $this->webhook(['event' => 'participant_left', 'room' => $room, 'participant' => ['identity' => 'u1']])->assertJson(['status' => 'ignored']);
         $this->webhook(['event' => 'participant_joined', 'room' => ['name' => 'other'], 'participant' => ['identity' => 'x']])->assertJson(['status' => 'ignored']);
         $this->assertSame(0, SeminarRegistration::whereNotNull('attended_at')->count());
@@ -260,7 +264,11 @@ class SeminarVideoTest extends TestCase
         $this->assertStringNotContainsString(self::SECRET, $page);
         $room = $this->actingAs($guest)->get('/seminars/'.$s->id.'/room')->getContent();
         $this->assertStringNotContainsString(self::SECRET, $room);
-        $this->assertStringNotContainsString('eyJ', $room, 'no token in the page; it is fetched when connecting');
+        // A LiveKit token is a JWT: three base64url parts, the first two JSON ("eyJ" is base64 for '{"'). Looking for "eyJ" alone
+        // failed now and then, because random strings on the page (the CSRF token, nonces) can contain those three letters.
+        $jwt = '/eyJ[\w-]{8,}\.eyJ[\w-]{8,}\.[\w-]+/';
+        $this->assertMatchesRegularExpression($jwt, app(LiveKit::class)->joinToken($s, $guest)['token'], 'the pattern catches a real room token');
+        $this->assertDoesNotMatchRegularExpression($jwt, $room, 'no token in the page; it is fetched when connecting');
     }
 
     public function test_the_form_offers_a_room_only_when_video_is_on(): void

@@ -5,11 +5,11 @@ topics: People and teams | Legal and compliance
 tags: discipline, dismissal, misconduct, incapacity, poor performance, written warning, disciplinary hearing, CCMA, Code of Good Practice Dismissal 2025, unfair dismissal
 duration: 2
 duration_type: weeks
-evidence: Based on the Code of Good Practice: Dismissal (Government Gazette 53294, notice 3470, 4 September 2025), the Labour Relations Act sections 191 to 194 and the Basic Conditions of Employment Act termination sections, all read on 2 December 2026. The CCMA website refused automated access, so CCMA forms, fees and e-referral steps are not described here and must be confirmed on ccma.org.za.
+evidence: Based on the Code of Good Practice: Dismissal (Government Gazette 53294, notice 3470, 4 September 2025), the Labour Relations Act sections 191 to 194 and the Basic Conditions of Employment Act termination sections, all read on 2 December 2026. The retrenchment section was added from Part G of the same Code, section 189 of the Labour Relations Act and section 41 of the Basic Conditions of Employment Act, read on 13 December 2026. The CCMA website refused automated access, so CCMA forms, fees and e-referral steps are not described here and must be confirmed on ccma.org.za.
 ---
-Most small business owners will, at some point, have an employee who steals, turns up drunk, ignores instructions, or simply cannot do the job. What you do next decides whether you keep control of the situation or end up defending an unfair dismissal claim. This entry gives you a practical procedure based on the Code of Good Practice: Dismissal published on 4 September 2025, which replaced the old Schedule 8 of the Labour Relations Act.
+Most small business owners will, at some point, have an employee who steals, turns up drunk, ignores instructions, or simply cannot do the job. What you do next decides whether you keep control of the situation or end up defending an unfair dismissal claim. This entry gives you a practical procedure based on the Code of Good Practice: Dismissal published on 4 September 2025, which replaced both the old Schedule 8 of the Labour Relations Act and the 1999 Code of Good Practice on dismissals for operational requirements.
 
-By the end you will know how to correct behaviour early, run a simple hearing that meets the Code, choose a sanction you can defend, handle poor performance and ill health differently from misconduct, and respond if the employee refers a dispute to the CCMA. It is for employers with a handful of staff and no HR department. It does not cover retrenchments, which have their own consultation rules.
+By the end you will know how to correct behaviour early, run a simple hearing that meets the Code, choose a sanction you can defend, handle poor performance and ill health differently from misconduct, and respond if the employee refers a dispute to the CCMA. It is for employers with a handful of staff and no HR department. Retrenchment, where the reason is the business's needs and not anything the employee did, follows a different procedure in Part G of the same Code; see "If the reason is the business, not the employee" below.
 
 ## The problem
 A dismissal is fair only if it is for a fair reason and follows a fair procedure (Code, item 5). The employer carries the burden: once an employee shows they were dismissed, the employer must prove the dismissal was fair (Labour Relations Act, section 192). If an arbitrator or the Labour Court finds a dismissal unfair, remedies include reinstatement, re-employment or compensation. Compensation for an ordinary unfair dismissal may not exceed 12 months' remuneration, and for an automatically unfair dismissal (for example, because of pregnancy) it may not exceed 24 months (sections 193 and 194).
@@ -47,7 +47,7 @@ The aim is a genuine dialogue and a chance to reflect before a decision (item 11
 When choosing a sanction, ask (item 8): was there a valid and reasonable rule, did the employee know or should they have known of it, how important is the rule, what harm resulted, have you applied the rule consistently, and is dismissal appropriate. Dismissal is generally appropriate only when continued employment is intolerable, considering the job, seriousness, whether progressive discipline could prevent a repeat, any remorse, and the employee's length of service and record (item 9). Serious misconduct can be a single incident (item 7). Be consistent with how you treated others in the past (item 10). In exceptional cases you may drop some steps, but you may have to justify that later (item 11(6)).
 
 ## Step 6: Communicate the outcome and finish the paperwork
-Give the decision in writing with short reasons and, if you have an internal appeal, how to use it. If you dismiss, remember the Basic Conditions of Employment Act: notice of at least one week (employed four weeks or less), two weeks (more than four weeks up to a year) or four weeks (one year or more; section 37), unless the employee committed conduct that the law allows you to dismiss without notice. Notice must be in writing and explained if the employee cannot understand it. Pay all remuneration due within seven days of termination (section 32(3)), including unused leave pay (section 40), and issue a certificate of service (section 42).
+Give the decision in writing with short reasons and, if you have an internal appeal, how to use it. If you dismiss, remember the Basic Conditions of Employment Act: notice of at least one week (employed six months or less), two weeks (more than six months up to a year) or four weeks (one year or more, or a farm or domestic worker employed more than six months; section 37), unless the employee committed conduct that the law allows you to dismiss without notice. Notice must be in writing and explained if the employee cannot understand it. Pay all remuneration due within seven days of termination (section 32(3)), including unused leave pay (section 40), and issue a certificate of service (section 42).
 
 ## Step 7: Handle poor performance, ill health and probation differently
 Misconduct is about breaking a rule. Incapacity is about not being able to do the job.
@@ -63,6 +63,16 @@ An employee who disputes a dismissal must refer it in writing to the CCMA (or th
 
 Prepare by gathering the rule, proof the employee knew it, the notice, your notes of the hearing, the warnings file and the written outcome. Attend conciliation willing to talk about a settlement. Check the CCMA website for current forms, online referral options and hearing procedure before you act.
 
+## If the reason is the business, not the employee
+If you need to let someone go because of the business's economic, technological or structural needs, for example a lost contract or a role you no longer need, that is a retrenchment (a dismissal for operational requirements). It is a "no fault" dismissal, so the misconduct steps above do not apply. Part G of the 2025 Code (items 22 to 24) and section 189 of the Labour Relations Act set out what to do:
+
+- Take steps to avoid it where you reasonably can. Retrenchment must be a last resort.
+- Give written notice that you are considering retrenchment, using the form in Annexure A of the Code. If there is no collective agreement and no registered union for the affected staff, send it to each employee you might retrench.
+- Consult in good faith with a view to reaching agreement: the reasons, ways to avoid or reduce the retrenchments or change their timing, how people will be selected, and severance pay. Share the relevant information.
+- If you cannot agree on selection, use fair and objective criteria such as length of service, skills or qualifications. Never select on union membership, pregnancy or another discriminatory ground.
+- The Code says a simple retrenchment at a small employer can be done relatively quickly, but the consultation must be real.
+- Pay severance of at least one week's remuneration for each completed year of continuous service (Basic Conditions of Employment Act, section 41), on top of notice pay, leave pay and the certificate of service.
+
 ## Common mistakes and when to get help
 Common mistakes: dismissing on the spot in anger with no chance to respond; relying on a verbal warning you cannot prove; treating one employee harshly and another leniently for the same offence; using probation to avoid permanent status; ignoring ill health and calling it absenteeism; dismissing for pregnancy or for acting on health and safety rights; and forgetting final pay, leave pay and the certificate of service.
 
@@ -71,5 +81,7 @@ Get help from a registered labour law practitioner or attorney, an employers' or
 ## Sources and further reading
 Code of Good Practice: Dismissal, General Notice 3470, Government Gazette 53294: Department of Employment and Labour (copy hosted by SEIFSA): https://seifsa.co.za/wp-content/uploads/2025/09/Code-of-Good-Practice-Dismissal.pdf (4 September 2025).
 Labour Relations Act 66 of 1995 (gov.za consolidated copy): Government of South Africa: https://www.gov.za/sites/default/files/gcis_document/201409/act66-1995labourrelations.pdf (undated).
-Basic Conditions of Employment Act 75 of 1997 (sections 32, 37, 40, 42): Department of Employment and Labour: https://admin.labour.gov.za/DocumentCenter/Acts/Basic%20Conditions%20of%20Employment/Act%20-%20Basic%20Conditions%20of%20Employment.pdf (undated).
-Last reviewed: 2026-12-02.
+Basic Conditions of Employment Act 75 of 1997, consolidated text (sections 32, 37, 40, 41, 42): Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/index.html (undated).
+Basic Conditions of Employment Act, section 41 (severance pay): Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/bcoe97_41__severance_pay.php (undated).
+Labour Relations Act, section 189 (dismissals based on operational requirements): Acts Online: https://www.acts.co.za/labour-relations-act-1995/189__dismissals_based_on_operational_requirements.php (undated).
+Last reviewed: 2026-12-13.

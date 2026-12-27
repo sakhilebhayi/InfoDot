@@ -5,7 +5,7 @@ topics: Legal and compliance | Money and cash flow
 tags: contracts, quotations, payment terms, late payment interest, letter of demand, magistrate's court, small claims court, prescription, debt recovery
 duration: 1
 duration_type: weeks
-evidence: Based on the Prescribed Rate of Interest Act and the 2026 gazette notice, the Prescription Act, the Department of Justice pages on courts and the Small Claims Court, the 2014 magistrates' court jurisdiction notice, and the Consumer Protection Act, all read on 2 December 2026. The contract-law points rest on an academic University of Pretoria thesis and not on a statute. The district court limit comes from a 2014 notice; confirm it has not changed.
+evidence: Based on the Prescribed Rate of Interest Act and the 2026 gazette notice, the Prescription Act, the Department of Justice pages on courts and the Small Claims Court, the 2014 magistrates' court jurisdiction notice, and the Consumer Protection Act, all read on 2 December 2026. The rule that most contracts need not be in writing is common law, not statute. Who may sue in the Small Claims Court (section 7(1) of the Small Claims Courts Act) and the effect of an acknowledgement of debt (section 14 of the Prescription Act) were checked in the consolidated Acts on 13 December 2026. The district court limit comes from a 2014 notice; confirm it has not changed.
 ---
 This entry covers two connected jobs: putting your deals in writing so they are easy to enforce, and following a clear sequence of steps when a customer does not pay. It goes deeper than InfoDot's entry on getting paid on time, which covers invoicing and credit control. Here the focus is the contract itself, interest on late payment, the letter of demand, and which court to use.
 
@@ -18,7 +18,7 @@ Many small businesses work on a handshake or a WhatsApp message, then find that 
 Owners who supply goods or services to other businesses or to individuals on credit or after delivery: tradespeople, contractors, consultants, suppliers, caterers, designers. If your customers are consumers, also read InfoDot's entry on the Consumer Protection Act for small sellers.
 
 ## Step 1: Know what makes an agreement binding
-South African law does not require most contracts to be in writing. A University of Pretoria thesis quotes the long-standing rule that, subject to certain exceptions, mostly statutory, any contract may be verbally entered into and writing is not essential to validity. Statutes do require writing for some contracts, such as the sale of land. Parties may also agree that their contract must be in writing, and a written contract may say that changes must also be in writing and signed.
+South African law does not require most contracts to be in writing. Under the long-standing common law rule, a contract may be agreed verbally and writing is not needed for it to be valid, subject to some exceptions, mostly set by statute. Statutes do require writing for some contracts, such as the sale of land. Parties may also agree that their contract must be in writing, and a written contract may say that changes must also be in writing and signed.
 
 The usual elements, as set out in academic commentary: the parties agree on the terms (offer and acceptance), they have the capacity to contract, any required formalities are met, the contract is lawful, and performance is possible. Writing is not required for validity but it is your proof. Put your agreements in writing anyway, and make sure the person signing has authority to bind the customer's company.
 
@@ -40,7 +40,7 @@ The Prescribed Rate of Interest Act, section 1, says that where a debt bears int
 Keep the agreement short and in plain language. Include: names and registration numbers of both parties, scope and price, deposit, due date, late interest, who owns the work until paid (if relevant), how disputes are handled, a clause that changes must be in writing and signed, the physical address for delivery of legal documents, and the signatories' names and capacities. Keep signed copies and the emails and delivery notes that show the work was done.
 
 ## Step 5: Chase early, politely and in writing
-When an invoice is overdue by a few days, send a reminder with the invoice attached and the due date. Phone, then confirm the call by email. Record every promise ("will pay on Friday"). If the customer disputes the work, ask for the dispute in writing and fix genuine problems. Consider an acknowledgement of debt signed by the customer with a payment plan, and note that it may not extend the three-year clock on its own.
+When an invoice is overdue by a few days, send a reminder with the invoice attached and the due date. Phone, then confirm the call by email. Record every promise ("will pay on Friday"). If the customer disputes the work, ask for the dispute in writing and fix genuine problems. Consider an acknowledgement of debt signed by the customer with a payment plan. Under section 14 of the Prescription Act, the customer's acknowledgement interrupts prescription, and the three years start again from the day it is signed, or from the new due date if you agree to postpone payment.
 
 ## Step 6: Send a letter of demand
 The Department of Justice's Small Claims Court page describes the sequence: contact the person and ask them to settle, then send a letter of demand stating the facts and the exact amount, delivered in person or by registered mail, giving 14 days to settle. For magistrates' court claims, the rules say the letter of demand under sections 57 and 58 of the Magistrates' Courts Act must set out the nature and amount of the claim. Your letter should state:
@@ -53,7 +53,7 @@ Keep proof of delivery, such as the registered mail slip.
 
 ## Step 7: Choose the right court
 The Department of Justice states these limits:
-- Small Claims Court: claims up to R30 000, in effect from 1 August 2026. No lawyers are allowed. If your claim is higher you may sue for less. The Department's courts page says only natural persons can bring claims, and that companies, close corporations, sole proprietorships and partnerships cannot, though claims can be brought against them. That page is older and gives the amount as R20 000, so check the Small Claims Court page for who may claim before you plan on this route.
+- Small Claims Court: claims up to R30 000, in effect from 1 August 2026. No lawyers are allowed. If your claim is higher you may sue for less. Section 7(1) of the Small Claims Courts Act says only a natural person may bring a claim, and that a juristic person such as a company or close corporation may only be sued there. A sole proprietor is a natural person, so if you trade in your own name you can claim for your business debts in your own name; the Department of Justice's Small Claims Court information page gives a sole proprietor claiming unpaid credit instalments as an example. A company or close corporation cannot claim there and must use the magistrates' court. If you trade as a partnership, ask the clerk how to bring the claim. The Department's older courts page wrongly lists sole proprietorships among those who cannot claim and gives the old R20 000 limit.
 - District magistrate's court: claims up to R200 000, according to the Department's courts page and the 2014 notice.
 - Regional court: claims above R200 000 up to R400 000, per the Department's courts page.
 Other options under the Consumer Protection Act apply only to consumer disputes. Weigh the cost: attorneys' fees, sheriff's fees and time, against the debt.
@@ -64,14 +64,14 @@ In the magistrates' court you issue a summons through the clerk or registrar, an
 After judgment, the Prescribed Rate of Interest Act says a judgment debt bears interest from the day it is payable unless the order says otherwise. Ask the court clerk or an attorney about warrants of execution and other ways to collect if the debtor still does not pay.
 
 ## Step 9: Watch the three-year clock
-Section 11(d) of the Prescription Act says that, unless an Act provides otherwise, a debt prescribes after three years, and section 12(1) says prescription starts to run as soon as the debt is due. Do not wait. Note the due date of each invoice and act well before three years pass. Ask an attorney how a demand, acknowledgement of debt or summons affects prescription in your case.
+Section 11(d) of the Prescription Act says that, unless an Act provides otherwise, a debt prescribes after three years, and section 12(1) says prescription starts to run as soon as the debt is due. Do not wait. Note the due date of each invoice and act well before three years pass. A signed acknowledgement of debt restarts the three years (section 14). Ask an attorney how a demand or a summons affects prescription in your case.
 
 ## Common mistakes and when to get help
 - Relying on verbal agreements and chat messages as your only proof.
 - Quoting without validity dates or exclusions.
 - No interest clause, then claiming a rate the customer never agreed to.
 - Sending a vague letter of demand with no amount.
-- Planning to use the Small Claims Court as a company when only individuals may claim.
+- Planning to use the Small Claims Court through a company or close corporation: only individuals, including sole proprietors in their own name, may claim there.
 - Waiting until the debt is near three years old.
 - Taking the law into your own hands: do not seize goods or threaten the customer.
 When to get help: this is general information. For your specific situation, consult a registered attorney, especially for large claims, disputes about the quality of your work, credit agreements with individuals, or a debtor in liquidation or business rescue.
@@ -85,5 +85,7 @@ Courts in South Africa: Department of Justice and Constitutional Development: ht
 Magistrates' Courts Act, determination of monetary jurisdiction, Government Notice 217: Government of South Africa: https://www.gov.za/sites/default/files/gcis_document/201409/37477gon217.pdf (27 March 2014).
 Magistrates' court civil forms: Department of Justice and Constitutional Development: https://www.justice.gov.za/forms/form_mcr.htm (undated).
 Consumer Protection Act 68 of 2008: Government of South Africa: https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf (undated).
-Formalities in the law of contract and their impact on visually impaired consumers (academic thesis): University of Pretoria: https://repository.up.ac.za/server/api/core/bitstreams/47277527-6562-4df2-ba29-4ae9b0ecb4b0/content (undated).
-Last reviewed: 2026-12-02.
+Small Claims Courts Act 61 of 1984, section 7 (parties who may appear): Acts Online: https://www.acts.co.za/small-claims-courts-act-1984/7__parties_who_may_appear_in_c.php (as amended in 1986).
+Small Claims Court information: Department of Justice and Constitutional Development: https://justice.gov.za/scc/scc_info.htm (undated).
+Prescription Act 68 of 1969, section 14 (interruption by acknowledgement of liability): Acts Online: https://www.acts.co.za/prescription-act-1969/14__interruption_of_prescripti.php (undated).
+Last reviewed: 2026-12-13.

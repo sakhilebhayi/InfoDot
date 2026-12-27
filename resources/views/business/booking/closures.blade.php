@@ -115,7 +115,7 @@
 
                 <div class="ix-form__row">
                     <div>
-                        <label class="ix-label" for="reason">Note <span class="ix-hint">only your team sees this</span></label>
+                        <label class="ix-label" for="reason">Note <span class="ix-hint">only your colleagues see this</span></label>
                         <input class="ix-input" id="reason" name="reason" type="text" maxlength="160" value="{{ old('reason') }}">
                     </div>
                 </div>

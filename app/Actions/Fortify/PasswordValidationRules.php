@@ -4,6 +4,9 @@ namespace App\Actions\Fortify;
 
 use Illuminate\Validation\Rules\Password;
 
+/**
+ * The rules every new password meets, shared by sign-up, reset and change.
+ */
 trait PasswordValidationRules
 {
     /**

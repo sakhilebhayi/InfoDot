@@ -99,7 +99,7 @@ class PlatformDoorsTest extends PlatformTestCase
 
         $response = $this->actingAs($team->owner)->get('/go/forms?redirect=/f/12');
 
-        $response->assertStatus(403)->assertSee($team->name.' has not switched on Dot.Forms')->assertSee('free while its pricing is being finalised')
+        $response->assertStatus(403)->assertSee($team->name.' has not switched on Dot.Forms')->assertSee('No price has been set for Dot.Forms, so nothing is charged.')
             ->assertSee('name="redirect" value="/f/12"', false)->assertSee('name="company" value="'.$team->uuid.'"', false)
             ->assertDontSee('cannot be opened right now')->assertDontSee('auth/ecosystem');
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
@@ -165,7 +165,7 @@ class PlatformDoorsTest extends PlatformTestCase
         $page($member)->assertSee('You have not been added to Dot.Forms')->assertSee('Ask '.$owner->name);
 
         PlatformCatalogue::where('key', 'forms')->update(['operational_status' => 'not_launched']);
-        $page($owner)->assertSee('Dot.Forms has not launched yet')->assertDontSee('Switch on');
+        $page($owner)->assertSee('We are getting Dot.Forms ready')->assertDontSee('Switch on');
     }
 
     public function test_the_explanation_never_says_team_and_lists_no_other_platforms(): void

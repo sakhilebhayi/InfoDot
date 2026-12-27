@@ -54,7 +54,7 @@ class GrowthMetrics
         return $this->funnel->bySignupSource($from, $to);
     }
 
-    /** @return array{rows: list<array{channel: string, people: int, share: float}>, known: int, unknown: int} */
+    /** @return array{rows: list<array{channel: string, label: string, people: int, share: float}>, known: int, unknown: int} */
     public function channels(?CarbonInterface $from, ?CarbonInterface $to): array
     {
         $touches = AcquisitionTouch::query()
@@ -70,11 +70,19 @@ class GrowthMetrics
 
         $rows = [];
         foreach ($counts as $channel => $people) {
-            $rows[] = ['channel' => (string) $channel, 'people' => (int) $people, 'share' => $known > 0 ? round($people / $known * 100, 1) : 0.0];
+            $rows[] = ['channel' => (string) $channel, 'label' => $this->channelLabel((string) $channel), 'people' => (int) $people, 'share' => $known > 0 ? round($people / $known * 100, 1) : 0.0];
         }
 
         // Accounts made before arrivals were recorded, or whose arrival was not recorded, are not guessed into a channel.
         return ['rows' => $rows, 'known' => $known, 'unknown' => max(0, $accounts - $known)];
+    }
+
+    /** The plain name of a channel (config/acquisition.php); a channel with no name set is shown as its key in words. */
+    private function channelLabel(string $channel): string
+    {
+        $label = config('acquisition.channel_labels.'.$channel);
+
+        return is_string($label) && $label !== '' ? $label : ucfirst(str_replace('_', ' ', $channel));
     }
 
     /**

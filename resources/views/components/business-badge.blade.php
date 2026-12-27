@@ -5,7 +5,7 @@
 @php($standing = $team->standing)
 @if ($standing?->isCurrent())
     <details {{ $attributes->merge(['class' => 'ix-vplate']) }}>
-        <summary aria-label="Verified business — what this means"><span>Verified</span></summary>
+        <summary aria-label="Verified business: what this means"><span>Verified</span></summary>
         <div class="ix-vplate__panel" role="note">
             <p class="ix-vplate__title">{{ $team->name }} is verified by InfoDot</p>
             <dl class="ix-vplate__facts">

@@ -38,8 +38,10 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
 
         $this->assertStringContainsString('Switch on Dot.Forms for Northwind Freight?', $html);
         $this->assertStringContainsString('everyone in Northwind Freight (2 people today)', $html);
-        $this->assertStringContainsString('It is free for now.', $html);
-        $this->assertStringContainsString('No price has been set for Dot.Forms, so nothing is charged', $html);
+        // Owner, 2026-12-12: no "free for now" here either; the page says plainly that nothing is charged.
+        $this->assertStringContainsString('Nothing is charged.', $html);
+        $this->assertStringContainsString('No price has been set for Dot.Forms.', $html);
+        $this->assertStringNotContainsStringIgnoringCase('free for now', $html);
         $this->assertStringContainsString('No charge will ever be made without new, explicit consent.', $html);
         $this->assertStringContainsString('You can switch it off again whenever you like', $html);
         $this->assertStringContainsString('data-platform-confirm="on"', $html);
@@ -52,9 +54,9 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
         PlatformPlan::create(['platform_key' => 'forms', 'slug' => 'free', 'name' => 'Free', 'model' => 'free', 'amount_minor' => 0, 'currency' => 'ZAR', 'approved_at' => now(), 'active' => true]);
 
         $this->actingAs($team->owner)->get('/platforms/forms/switch-on')->assertOk()
-            ->assertSee('It is free.')
-            ->assertSee('no charge will ever be made without new, explicit consent')
-            ->assertDontSee('It is free for now.');
+            ->assertSee('Nothing is charged.')
+            ->assertSee('No charge will ever be made without new, explicit consent from the owner')
+            ->assertDontSee('No price has been set for Dot.Forms.');
     }
 
     public function test_an_owner_switches_an_unpriced_platform_on_from_the_catalogue(): void
@@ -72,7 +74,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
 
         $this->actingAs($team->owner->fresh())->get('/platforms/forms')->assertOk()
             ->assertSee('data-state="active"', false)
-            ->assertSee('Switched on, free while pricing is being finalised')
+            ->assertSee('Switched on, nothing is charged')
             ->assertSee('data-platform-action="open"', false);
     }
 
@@ -202,7 +204,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
 
         $this->actingAs($team->owner)->get('/platforms/hr')->assertOk()->assertDontSee('Switch off Dot.HR');
         $this->actingAs($team->owner)->get('/platforms/hr/switch-off')->assertRedirect(route('platforms.show', ['platform' => 'hr']));
-        $this->actingAs($team->owner)->post('/platforms/hr/switch-off', ['company' => $team->uuid])->assertRedirect()->assertSessionHas('status', 'Only a platform the company switched on for free can be switched off here.');
+        $this->actingAs($team->owner)->post('/platforms/hr/switch-off', ['company' => $team->uuid])->assertRedirect()->assertSessionHas('status', 'Only a platform the company switched on without a charge can be switched off here.');
         $this->assertSame('active', $this->entitlement($team, 'hr')->status);
     }
 
@@ -260,7 +262,7 @@ class PlatformCatalogueActionsTest extends PlatformTestCase
             ->assertRedirect()->assertSessionHas('status', 'The company has not switched this platform on.');
         $this->assertSame(0, PlatformEntitlement::count());
         $this->actingAs($team->owner)->get('/platforms/forms')->assertOk()->assertDontSee('Save who may open it');
-        $this->actingAs($team->owner)->get('/platforms/files')->assertOk()->assertDontSee('Save who may open it')->assertSee('The free core is always open to the whole company.');
+        $this->actingAs($team->owner)->get('/platforms/files')->assertOk()->assertDontSee('Save who may open it')->assertSee('The core platforms are always open to the whole company.');
     }
 
     public function test_the_owner_and_administrators_are_told_in_infodot_when_the_entitlement_changes(): void

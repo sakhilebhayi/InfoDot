@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Services\Points\RewardOutbox;
 use Illuminate\Console\Command;
 
+/** Sends waiting contribution events to the Dot Points ledger. Scheduled every minute; see RewardOutbox for the retry rules. */
 class FlushRewardOutbox extends Command
 {
     protected $signature = 'points:flush-outbox {--limit=50}';

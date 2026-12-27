@@ -66,7 +66,7 @@ If you will be the builder, the NHBRC's registration page lists:
 - An application fee of R745.61, once-off and not refundable, and an annual membership fee of R526.32. A builders' manual is sold separately.
 - A technical assessment at an NHBRC office, with two attempts allowed within 30 days of paying the application fee, and a builders' induction workshop.
 If you will appoint a builder, check the builder's registration yourself.
-Where: the NHBRC e-Services portal, the NHBRC toll-free line 0800 200 824, or an NHBRC customer care office. The NHBRC site links to an online certificate verification service.
+Where: the NHBRC e-Services portal, the NHBRC helpline (0800 200 824), or an NHBRC customer care office. The NHBRC site links to an online certificate verification service.
 We could not confirm the rules for a person building one home for their own use (an "owner builder"). Ask the NHBRC before relying on any exemption. gov.za also shows that the 1998 Act is to be repealed by the Housing Consumer Protection Act 25 of 2024, with no date given, so ask the NHBRC which rules apply when you start.
 Done when: you hold a current NHBRC registration certificate for the builder and have verified it with the NHBRC.
 
@@ -97,7 +97,7 @@ Done when: you hold an enrolment certificate for each home, dated before the fir
 ## Step 8: Work the money and the tax with a professional, before you commit
 What to do: open Dot.Sheet from your InfoDot account and list every cost with a quote behind it: land price, transfer duty or VAT on the land, conveyancing, planner, architect, engineer, surveyor, municipal application fees and any service contributions, NHBRC registration and enrolment, the building contract, site security, insurance, interest for the whole period, selling costs and a reserve for overruns. Then add months to the timeline and see what the delay costs in interest.
 Finance: lenders treat building and development loans differently from an ordinary home loan. We could not confirm their terms from an official page. Ask lenders in writing what they need (approved plans, a registered builder, your own contribution, pre-sales) and how money is released. Check any credit provider on the National Credit Regulator's register.
-Tax: SARS says a property sale carries either VAT or transfer duty, not both. From 1 April 2026 the compulsory VAT registration threshold is R2.3 million of taxable supplies and the voluntary threshold is R120 000; the standard rate is 15%. Whether you must register, and how profit on selling homes is taxed, depends on your facts. Ask a registered tax practitioner before you buy the land. Record quotes, invoices and bills in Dot.Finance (it does not submit tax returns).
+Tax: SARS says a property sale carries either VAT or transfer duty, not both. From 1 April 2026 SARS applies a compulsory VAT registration threshold of R2.3 million of taxable supplies and a voluntary threshold of R120 000, although the amending law had not yet been promulgated at the time of writing; the standard rate is 15%. Whether you must register, and how profit on selling homes is taxed, depends on your facts. Ask a registered tax practitioner before you buy the land. Record quotes, invoices and bills in Dot.Finance (it does not submit tax returns).
 Do not rely on selling prices in adverts or on a seller's or agent's forecast. Nobody can tell you in advance what the homes will sell for or how long they will take to sell.
 Done when: a tax practitioner and an attorney have seen the sheet and the structure, and you know how long you could carry the costs with no sales.
 
@@ -139,4 +139,5 @@ South African Council for the Architectural Profession, home page: SACAP: https:
 South African Council for Planners, home page: SACPLAN: https://sacplan.org.za/ (undated).
 Legal Practice Council, home page: LPC: https://lpc.org.za/ (undated).
 National Credit Regulator, home page: NCR: https://www.ncr.org.za/ (undated).
-Last reviewed: 2026-12-06.
+Budget 2026 Frequently Asked Questions: SARS: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ (updated 12 August 2026).
+Last reviewed: 2026-12-14.

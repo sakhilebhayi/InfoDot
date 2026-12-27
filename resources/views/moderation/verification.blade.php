@@ -42,15 +42,15 @@
             <h2 id="app-h">What the business sent</h2>
             <dl class="ix-biz__facts">
                 <div><dt>Registered name</dt><dd>{{ $v->registered_name }}</dd></div>
-                <div><dt>Trading as</dt><dd>{{ $v->trading_name ?: '—' }}</dd></div>
+                <div><dt>Trading as</dt><dd>{{ $v->trading_name ?: 'Not given' }}</dd></div>
                 <div><dt>Kind</dt><dd>{{ \App\Models\BusinessVerification::CATEGORIES[$v->category] ?? $v->category }}</dd></div>
-                <div><dt>Registration no.</dt><dd>{{ $v->registration_number ?: '—' }}</dd></div>
+                <div><dt>Registration no.</dt><dd>{{ $v->registration_number ?: 'Not given' }}</dd></div>
                 <div><dt>Registered in</dt><dd>{{ $v->registration_country }}</dd></div>
-                <div><dt>Website</dt><dd>@if ($v->website)<a href="{{ $v->website }}" rel="noopener nofollow noreferrer" target="_blank">{{ $v->website }}</a>@else — @endif</dd></div>
-                <div><dt>Official email</dt><dd>{{ $v->official_email ?: '—' }} @if ($v->official_email_confirmed_at)<span class="ix-chip ix-chip--done">confirmed by code</span>@elseif ($v->official_email)<span class="ix-chip">not confirmed</span>@endif</dd></div>
-                <div><dt>Telephone</dt><dd>{{ $v->phone ?: '—' }} <span class="ix-hint">(not verified — no SMS service)</span></dd></div>
-                <div><dt>Address</dt><dd>{{ $v->address ?: '—' }}</dd></div>
-                <div><dt>Applicant</dt><dd>{{ $v->applicant?->name ?? 'Account deleted' }} — {{ $v->applicant_role }}</dd></div>
+                <div><dt>Website</dt><dd>@if ($v->website)<a href="{{ $v->website }}" rel="noopener nofollow noreferrer" target="_blank">{{ $v->website }}</a>@else Not given @endif</dd></div>
+                <div><dt>Official email</dt><dd>{{ $v->official_email ?: 'Not given' }} @if ($v->official_email_confirmed_at)<span class="ix-chip ix-chip--done">confirmed by code</span>@elseif ($v->official_email)<span class="ix-chip">not confirmed</span>@endif</dd></div>
+                <div><dt>Telephone</dt><dd>{{ $v->phone ?: 'Not given' }} <span class="ix-hint">(not verified: no SMS service)</span></dd></div>
+                <div><dt>Address</dt><dd>{{ $v->address ?: 'Not given' }}</dd></div>
+                <div><dt>Applicant</dt><dd>{{ $v->applicant?->name ?? 'Account deleted' }}, {{ $v->applicant_role }}</dd></div>
                 <div><dt>Declared</dt><dd>{{ $v->declared_at->format('j M Y, H:i') }}</dd></div>
             </dl>
         </section>
@@ -59,10 +59,10 @@
             <h2 id="pub-h">What the business shows on InfoDot</h2>
             <dl class="ix-biz__facts">
                 <div><dt>Account name</dt><dd @class(['ix-vdesk__diff' => $differs($team?->name, $v->registered_name) && $differs($team?->name, $v->trading_name)])>{{ $team?->name }}</dd></div>
-                <div><dt>Trading as</dt><dd @class(['ix-vdesk__diff' => $differs($profile?->trading_name, $v->trading_name)])>{{ $profile?->trading_name ?: '—' }}</dd></div>
-                <div><dt>Registration no.</dt><dd @class(['ix-vdesk__diff' => $differs($profile?->registration_number, $v->registration_number)])>{{ $profile?->registration_number ?: '—' }}</dd></div>
-                <div><dt>Registered in</dt><dd>{{ $profile?->registration_country ?: '—' }}</dd></div>
-                <div><dt>Website</dt><dd @class(['ix-vdesk__diff' => $differs($profile?->website, $v->website)])>{{ $profile?->website ?: '—' }}</dd></div>
+                <div><dt>Trading as</dt><dd @class(['ix-vdesk__diff' => $differs($profile?->trading_name, $v->trading_name)])>{{ $profile?->trading_name ?: 'Not given' }}</dd></div>
+                <div><dt>Registration no.</dt><dd @class(['ix-vdesk__diff' => $differs($profile?->registration_number, $v->registration_number)])>{{ $profile?->registration_number ?: 'Not given' }}</dd></div>
+                <div><dt>Registered in</dt><dd>{{ $profile?->registration_country ?: 'Not given' }}</dd></div>
+                <div><dt>Website</dt><dd @class(['ix-vdesk__diff' => $differs($profile?->website, $v->website)])>{{ $profile?->website ?: 'Not given' }}</dd></div>
                 <div><dt>Account created</dt><dd>{{ $team?->created_at?->format('j M Y') }}</dd></div>
             </dl>
             <p class="ix-hint ix-vgap">Highlighted lines differ from the application.</p>
@@ -86,7 +86,7 @@
                         </li>
                     @endforeach
                 </ul>
-                <p class="ix-hint ix-vgap">Look for: the business name and number matching the application, a current date, and — for authority — the applicant named or signing for the business. Files are not malware-scanned on this host; open them in the browser viewer, not downloaded.</p>
+                <p class="ix-hint ix-vgap">Look for: the business name and number matching the application, a current date and, for authority, the applicant named or signing for the business. Files are not malware-scanned on this host; open them in the browser viewer, not downloaded.</p>
             @endif
         </div>
     </section>
@@ -106,7 +106,7 @@
                             <legend class="ix-label">What you confirmed (at least {{ config('verification.minimum_checks') }}, documents always)</legend>
                             @foreach ($checks as $key => $label)
                                 @php $blocked = $key === 'official_email' && ! $v->official_email_confirmed_at; @endphp
-                                <label @if ($blocked) aria-disabled="true" @endif><input type="checkbox" name="checks[]" value="{{ $key }}" @disabled($blocked) @checked(in_array($key, old('checks', []), true))><span>{{ $label }}@if ($blocked) <span class="ix-hint">— not confirmed by code</span>@endif</span></label>
+                                <label @if ($blocked) aria-disabled="true" @endif><input type="checkbox" name="checks[]" value="{{ $key }}" @disabled($blocked) @checked(in_array($key, old('checks', []), true))><span>{{ $label }}@if ($blocked) <span class="ix-hint">(not confirmed by code)</span>@endif</span></label>
                             @endforeach
                         </fieldset>
                         <div class="ix-field">
@@ -121,7 +121,7 @@
                     <form method="post" action="{{ route('moderation.verifications.decide', [$v, 'reconfirm']) }}" class="ix-form">
                         @csrf
                         <p class="ix-hint">The business changed details it was verified with ({{ optional($v->events->where('event', 'identity_changed')->last())->note ?? 'see history' }}). Confirm the new details still describe the same business, or suspend or revoke below.</p>
-                        <div><button type="submit" class="ix-btn ix-btn--primary">The new details are fine — restore the plate</button></div>
+                        <div><button type="submit" class="ix-btn ix-btn--primary">The new details are fine: restore the plate</button></div>
                     </form>
                 @endif
 
@@ -165,7 +165,7 @@
                 @foreach ($v->events->sortByDesc('id') as $e)
                     <li>
                         <time datetime="{{ $e->created_at->toIso8601String() }}">{{ $e->created_at->format('j M Y, H:i') }}</time>
-                        <span>{{ $eventLabels[$e->event] ?? $e->event }} @if ($e->actor)— {{ $e->actor->name }}@elseif (in_array($e->event, ['expired', 'identity_changed', 'evidence_purged'], true))— automatic @endif
+                        <span>{{ $eventLabels[$e->event] ?? $e->event }} @if ($e->actor)by {{ $e->actor->name }}@elseif (in_array($e->event, ['expired', 'identity_changed', 'evidence_purged'], true))(automatic) @endif
                             @if ($e->note)<span class="ix-vhist__note">{{ $e->note }}</span>@endif
                         </span>
                     </li>

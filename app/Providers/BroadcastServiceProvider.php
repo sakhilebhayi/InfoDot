@@ -5,6 +5,9 @@ namespace App\Providers;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * Registers the broadcasting sign-in route and the private channels in routes/channels.php.
+ */
 class BroadcastServiceProvider extends ServiceProvider
 {
     /**

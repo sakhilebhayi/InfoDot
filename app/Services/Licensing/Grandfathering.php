@@ -142,7 +142,7 @@ class Grandfathering
         $action = match (true) {
             $licence?->grandfather_snapshot !== null => 'already frozen',
             $licence?->included_seats !== null => 'manual override kept',   // set by hand on purpose; this command never overwrites it
-            $needed <= $base => 'within the free allowance',
+            $needed <= $base => 'within the included allowance',
             default => 'freeze',
         };
 

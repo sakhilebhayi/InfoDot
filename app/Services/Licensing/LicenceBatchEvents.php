@@ -5,12 +5,15 @@ namespace App\Services\Licensing;
 use App\Models\LicenceBatch;
 use App\Models\PlatformPaymentConfirmation;
 use App\Models\Team;
+use App\Services\Commercial\BillingNotices;
+use App\Services\Commercial\CommercialSettings;
 use App\Services\Demo\DemoRegistry;
 use App\Services\Earn\PartnerProgramme;
 use App\Services\Platforms\PaymentEventRefused;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Applies a licence confirmation that Dot.Finance signed (`kind: licence_batch` on POST /api/finance/platform-subscription-events), after
@@ -85,7 +88,7 @@ class LicenceBatchEvents
                 'event_id' => $eventId, 'event' => $type, 'team_id' => $team->id, 'platform_key' => self::LEDGER_KEY,
                 'plan_id' => null, 'bundle_id' => null, 'amount_minor' => $body['amount_minor'] ?? null, 'currency' => $body['currency'] ?? null,
                 'reference' => (string) $body['paystack_reference'], 'period_ends_at' => $periodEnd, 'occurred_at' => $occurred,
-                'outcome' => $change === null ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(),
+                'outcome' => $change === null ? PlatformPaymentConfirmation::IGNORED : PlatformPaymentConfirmation::APPLIED, 'created_at' => now(), 'test_mode' => PlatformPaymentConfirmation::isTest($body),
             ]);
 
             if ($inserted === 0) {
@@ -102,6 +105,15 @@ class LicenceBatchEvents
 
             // R-76 P4: a Dot partner earns their share of a paid licence payment of a business they set up (and loses it on a refund).
             app(PartnerProgramme::class)->onLicenceEvent($type, $team, $batch, (int) ($body['amount_minor'] ?? 0), $eventId);
+
+            // C5: the owner and administrators are told, once the change is committed (held back to test addresses until InfoDot is live).
+            DB::afterCommit(function () use ($type, $team, $batch, $body, $eventId) {
+                try {
+                    app(BillingNotices::class)->onBatchEvent($type, $team, $batch->fresh() ?? $batch, isset($body['amount_minor']) ? (int) $body['amount_minor'] : null, $eventId);
+                } catch (Throwable $e) {
+                    Log::error('billing.message_failed', ['category' => 'mail', 'team' => $team->id, 'event' => $type, 'reason' => class_basename($e)]);
+                }
+            });
 
             return self::APPLIED;
         });
@@ -138,7 +150,7 @@ class LicenceBatchEvents
     private function change(string $type, array $body, LicenceBatch $batch, ?CarbonImmutable $periodStart, ?CarbonImmutable $periodEnd): ?array
     {
         $status = $batch->status;
-        $graceDays = max(1, (int) config('licensing.grace_days', 14));
+        $graceDays = app(CommercialSettings::class)->graceDays();
 
         switch ($type) {
             case PlatformPaymentConfirmation::PAID:

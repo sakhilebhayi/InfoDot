@@ -131,7 +131,7 @@ class AdminCompaniesTest extends AdminCentreTestCase
         $this->entitlements()->suspend($team, 'hr', $admin, self::WHY);
 
         $page = $this->actingAs($admin)->get('/admin/platforms/companies/'.$team->uuid.'?platform=hr')->assertOk();
-        $page->assertSee('The free core')->assertSee('Restore Dot.HR')->assertDontSee('Suspend Dot.HR')->assertSee('Grant complimentary access')->assertSee('Start the trial');
+        $page->assertSee('The core platforms. Every company has them')->assertSee('Restore Dot.HR')->assertDontSee('Suspend Dot.HR')->assertSee('Grant complimentary access')->assertSee('Start the trial');
 
         // A platform the company does not hold cannot be selected for managing.
         $this->actingAs($admin)->get('/admin/platforms/companies/'.$team->uuid.'?platform=forms')->assertOk()->assertDontSee('id="manage"', false);

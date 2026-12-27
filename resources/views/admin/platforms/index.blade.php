@@ -12,11 +12,15 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Catalogue</h1>
-            <p class="ix-lede">Every platform in the ecosystem: whether it is working, whether businesses are shown it, and the plans it is sold on. {{ $unpriced }} {{ $unpriced === 1 ? 'platform has' : 'platforms have' }} no approved price, so {{ $unpriced === 1 ? 'it is' : 'they are' }} free for a company to switch on until one is approved.</p>
+            <p class="ix-lede">Every platform in the ecosystem: whether it is working, whether businesses are shown it, and the plans it is sold on. {{ $unpriced }} {{ $unpriced === 1 ? 'platform has' : 'platforms have' }} no approved price, so a company can switch {{ $unpriced === 1 ? 'it' : 'them' }} on without a charge until one is approved.</p>
         </div>
     </div>
 
     @include('admin.platforms._flash')
+
+    @if (auth()->user()?->isOfficialAccount())
+        @include('admin.platforms._more-pages')
+    @endif
 
     <section class="ix-panel ix-panel--clip" aria-label="Platforms">
         <div class="ix-tablewrap">

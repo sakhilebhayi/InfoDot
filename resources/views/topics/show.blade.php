@@ -14,10 +14,10 @@
 
     <div class="ix-state-bar">
         <div class="ix-readouts" aria-label="Public counts for this topic">
-            <div class="ix-readout" style="border-left: 0;"><x-ix.figure :value="$counts['questions']" /><span class="block text-xs" style="color: var(--ix-text-3);">Public questions</span></div>
-            <div class="ix-readout"><x-ix.figure :value="$counts['answered']" /><span class="block text-xs" style="color: var(--ix-text-3);">Answered</span></div>
-            <div class="ix-readout"><x-ix.figure :value="$counts['unanswered']" /><span class="block text-xs" style="color: var(--ix-text-3);">Unanswered</span></div>
-            <div class="ix-readout"><x-ix.figure :value="$counts['solutions']" /><span class="block text-xs" style="color: var(--ix-text-3);">Public solutions</span></div>
+            <div class="ix-readout ix-u-border-left-0"><x-ix.figure :value="$counts['questions']" /><span class="block text-xs ix-u-ink-3">Public questions</span></div>
+            <div class="ix-readout"><x-ix.figure :value="$counts['answered']" /><span class="block text-xs ix-u-ink-3">Answered</span></div>
+            <div class="ix-readout"><x-ix.figure :value="$counts['unanswered']" /><span class="block text-xs ix-u-ink-3">Unanswered</span></div>
+            <div class="ix-readout"><x-ix.figure :value="$counts['solutions']" /><span class="block text-xs ix-u-ink-3">Public solutions</span></div>
         </div>
     </div>
     @if ($questionTotal > $counts['questions'] || $solutionTotal > $counts['solutions'])
@@ -27,7 +27,7 @@
     <section class="mb-8" aria-labelledby="topic-questions">
         <h2 id="topic-questions" class="ix-topich2">Questions</h2>
         @if ($questions->isEmpty())
-            <div class="ix-panel ix-panel__body" style="color: var(--ix-text-2);">Nothing has been asked under this topic yet.@if ($topic->active) <a href="{{ route('seek', ['topic' => $topic->slug]) }}" style="color: var(--ix-text); text-decoration: underline;">Ask the first question</a>@endif</div>
+            <div class="ix-panel ix-panel__body ix-u-ink-2">Nothing has been asked under this topic yet.@if ($topic->active) <a class="ix-u-ink ix-u-underline" href="{{ route('seek', ['topic' => $topic->slug]) }}">Ask the first question</a>@endif</div>
         @else
             <ul class="ix-qlist">
                 @foreach ($questions as $question)
@@ -59,7 +59,7 @@
     <section aria-labelledby="topic-solutions">
         <h2 id="topic-solutions" class="ix-topich2">Solutions</h2>
         @if ($solutions->isEmpty())
-            <div class="ix-panel ix-panel__body" style="color: var(--ix-text-2);">No solution has been written under this topic yet.@if ($topic->active) <a href="{{ route('add', ['topic' => $topic->slug]) }}" style="color: var(--ix-text); text-decoration: underline;">Write one</a>@endif</div>
+            <div class="ix-panel ix-panel__body ix-u-ink-2">No solution has been written under this topic yet.@if ($topic->active) <a class="ix-u-ink ix-u-underline" href="{{ route('add', ['topic' => $topic->slug]) }}">Write one</a>@endif</div>
         @else
             <ul class="ix-library">
                 @foreach ($solutions as $solution)

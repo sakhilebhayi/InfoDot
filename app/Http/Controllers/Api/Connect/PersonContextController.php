@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Api\Connect;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attachment;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\JourneySetup;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\Input;
 use App\Support\Platforms;
 use App\Support\PlatformSecret;
+use App\Support\Processes\ProcessShape;
 use App\Support\TeamRoles;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,6 +31,8 @@ use Illuminate\Support\Str;
  */
 class PersonContextController extends Controller
 {
+    public function __construct(private JourneySetup $journey) {}
+
     public function __invoke(Request $request, string $uuid, PlatformAccess $access): JsonResponse
     {
         abort_unless((bool) config('connect.enabled'), 404);
@@ -61,23 +66,7 @@ class PersonContextController extends Controller
 
         $openable = array_values(array_filter(array_keys(Platforms::visible()), fn (string $key) => $key !== 'infodot'));
 
-        $companies = $person->allTeams()->values()->map(function (Team $team) use ($person, $caller, $access, $openable) {
-            $decision = $access->decideFor($person, $team, $caller);
-
-            return [
-                'uuid' => $team->uuid,
-                'name' => $team->name,
-                'personal' => (bool) $team->personal_team,
-                ...TeamRoles::payload($person->ownsTeam($team) ? TeamRoles::OWNER : ($person->teamRole($team)?->key)),
-                // Whether this person may use the calling platform for this company, and the reason when not.
-                'access' => ['allowed' => $decision->allowed, 'reason' => $decision->allowed ? null : $decision->reason],
-                ...($decision->allowed ? [
-                    'profile' => $this->profile($team),
-                    // The company's platforms this person may open, for the switcher and "open in" menus.
-                    'platforms' => array_values(array_filter($openable, fn (string $key) => $key === $caller || $access->decideFor($person, $team, $key)->allowed)),
-                ] : []),
-            ];
-        });
+        $companies = $person->allTeams()->values()->map(fn (Team $team) => $this->company($person, $team, $caller, $access, $openable));
 
         $active = $person->currentTeam;
 
@@ -100,16 +89,49 @@ class PersonContextController extends Controller
     }
 
     /**
-     * The business profile a company fills in once, so no platform asks for it again. Identity and contact details
-     * only: nothing commercial, no members, no discovery answers.
+     * One of the person's companies as the calling platform sees it: who they are there, whether they may use the
+     * calling platform for it, and only when they may, its profile and the platforms they may open for it.
      *
-     * @return array<string, string|null>
+     * @param  list<string>  $openable
+     * @return array<string, mixed>
+     */
+    private function company(User $person, Team $team, string $caller, PlatformAccess $access, array $openable): array
+    {
+        $decision = $access->decideFor($person, $team, $caller);
+
+        return [
+            'uuid' => $team->uuid,
+            'name' => $team->name,
+            'personal' => (bool) $team->personal_team,
+            ...TeamRoles::payload($person->ownsTeam($team) ? TeamRoles::OWNER : ($person->teamRole($team)?->key)),
+            // Whether this person may use the calling platform for this company, and the reason when not.
+            'access' => ['allowed' => $decision->allowed, 'reason' => $decision->allowed ? null : $decision->reason],
+            ...($decision->allowed ? [
+                'profile' => $this->profile($team),
+                // The company's platforms this person may open, for the switcher and "open in" menus.
+                'platforms' => array_values(array_filter($openable, fn (string $key) => $key === $caller || $access->decideFor($person, $team, $key)->allowed)),
+            ] : []),
+        ];
+    }
+
+    /**
+     * The business profile a company fills in once, so no platform asks for it again. Identity and contact details
+     * only: nothing commercial, no members, no discovery answers. `description` and `logo` (actionable workflows W3) let a
+     * platform fill the company's brand kit and templates; the logo itself is read from CompanyLogoController.
+     *
+     * @return array<string, mixed>
      */
     private function profile(Team $team): array
     {
         $profile = $team->profile;
+        $logo = $team->logo;
+        $description = trim((string) $profile?->description);
 
         return [
+            'description' => $description === '' ? null : mb_substr($description, 0, 1000),
+            'logo' => $logo instanceof Attachment && in_array($logo->mime, CompanyLogoController::MIMES, true)
+                ? ['updated_at' => $logo->updated_at?->toIso8601String()]
+                : null,
             'trading_name' => $profile?->trading_name,
             'business_type' => $profile?->business_type,
             'industry' => $profile?->industry,
@@ -121,6 +143,27 @@ class PersonContextController extends Controller
             'website' => $profile?->website,
             'contact_email' => $profile?->contact_email,
             'contact_phone' => $profile?->contact_phone,
+            'journey' => $this->journey($team),
+        ];
+    }
+
+    /**
+     * Where the company is on its business journey (connected template library, owner decision 13 December 2026), so a platform
+     * can put the templates for that stage first, with a one-line reason. The level is the one the business desk shows: the owner's
+     * chosen level, or the one the company's answers point to. The stage is the level's, one of Start, Manage and Grow.
+     *
+     * @return array{stage: string, stage_name: string, level: int, level_name: string}
+     */
+    private function journey(Team $team): array
+    {
+        $level = $this->journey->currentLevel($team);
+        $stage = ProcessShape::JOURNEY_LEVELS[$level]['stage'];
+
+        return [
+            'stage' => $stage,
+            'stage_name' => ProcessShape::STAGES[$stage]['name'],
+            'level' => $level,
+            'level_name' => ProcessShape::JOURNEY_LEVELS[$level]['name'],
         ];
     }
 

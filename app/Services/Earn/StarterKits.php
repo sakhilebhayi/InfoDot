@@ -67,7 +67,7 @@ class StarterKits
         ];
 
         if ($this->features->available('bookings')) {
-            $steps[] = ['key' => 'bookings', 'title' => 'Take bookings', 'body' => 'Publish times when customers can book you, such as a free first chat.', 'url' => route('business.booking.types', $team), 'action' => 'Set up bookings',
+            $steps[] = ['key' => 'bookings', 'title' => 'Take bookings', 'body' => 'Publish times when customers can book you, such as a first consultation.', 'url' => route('business.booking.types', $team), 'action' => 'Set up bookings',
                 'done' => $team->appointmentTypes()->exists(), 'manual' => false];
         }
 

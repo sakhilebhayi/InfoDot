@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Symfony\Component\Finder\Finder;
+use Tests\Support\ShellCss;
 use Tests\TestCase;
 
 /**
@@ -43,6 +44,11 @@ class R52ShellTest extends TestCase
 
     // ---- Roboto and the head --------------------------------------------------------------------------------------
 
+    private function fingerprint(string $file): string
+    {
+        return substr((string) hash_file('sha256', public_path($file)), 0, 12);
+    }
+
     public function test_every_layout_is_roboto_from_this_site_and_links_the_minified_dot_ui_first(): void
     {
         $user = $this->member();
@@ -56,7 +62,10 @@ class R52ShellTest extends TestCase
             $this->assertStringContainsString('/dot-ui/js/dot-ui-core.min.js', $html, $path);
             // The shared stylesheet is the FIRST stylesheet, ahead of the product's own.
             $first = strpos($html, '<link rel="stylesheet"');
-            $this->assertSame($first, strpos($html, '<link rel="stylesheet" href="'.url('/dot-ui/css/dot-ui.min.css').'">'), $path.': dot-ui is not the first stylesheet');
+            // Each address carries a fingerprint of the file, so a changed file is fetched at once rather than after the week browsers
+            // keep it (it is served with max-age 7 days). Without it, a deploy that changed dot-ui showed old styles until a hard refresh.
+            $this->assertSame($first, strpos($html, '<link rel="stylesheet" href="'.url('/dot-ui/css/dot-ui.min.css').'?v='.$this->fingerprint('dot-ui/css/dot-ui.min.css').'">'), $path.': dot-ui is not the first stylesheet, or has no fingerprint');
+            $this->assertStringContainsString(url('/dot-ui/js/dot-ui-core.min.js').'?v='.$this->fingerprint('dot-ui/js/dot-ui-core.min.js').'"', $html, $path);
             $this->assertStringNotContainsString('fonts.googleapis', $html, $path);
             $this->assertStringNotContainsString('fonts.gstatic', $html, $path);
             $this->assertStringNotContainsString('Archivo', $html, $path);
@@ -92,7 +101,7 @@ class R52ShellTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('#class="dh-search".*?\sstyle=#s', substr($html, (int) strpos($html, 'class="dh-search"'), 3000), 'the search pill carries no inline style');
 
         // The two dot-ui tags in <head> are external files, and the script carries the page's CSP nonce.
-        $this->assertMatchesRegularExpression('#<script src="[^"]*/dot-ui/js/dot-ui-core\.min\.js" defer nonce="[^"]*"></script>#', $html);
+        $this->assertMatchesRegularExpression('#<script src="[^"]*/dot-ui/js/dot-ui-core\.min\.js\?v=[0-9a-f]{12}" defer nonce="[^"]*"></script>#', $html);
     }
 
     // ---- the header ------------------------------------------------------------------------------------------------
@@ -289,7 +298,7 @@ class R52ShellTest extends TestCase
 
         // The drawer lists every place, the account section is inside it, and the bell stays in the 52px bar (always).
         preg_match('#<div class="dh-drawer".*?</section>#s', $html, $drawer);
-        foreach (['Home', 'Knowledge', 'Questions', 'Seminars', 'Network', 'Businesses', 'People', 'Platforms', 'All platforms', 'Analytics', 'Alice Acme', 'Profile', 'Log out'] as $label) {
+        foreach (['Home', 'Knowledge', 'Questions', 'Network', 'Business Network', 'People', 'Platforms', 'All platforms', 'Analytics', 'Alice Acme', 'Profile', 'Log out'] as $label) {
             $this->assertStringContainsString($label, $drawer[0] ?? '', $label.' is in the drawer');
         }
         $this->assertStringContainsString('dh-bell--always', $html);
@@ -298,7 +307,7 @@ class R52ShellTest extends TestCase
 
     public function test_dot_apps_is_a_bottom_sheet_on_a_phone_and_keeps_its_own_entitlement_logic(): void
     {
-        $css = (string) file_get_contents(resource_path('css/shell.css'));
+        $css = ShellCss::source();
         $this->assertStringContainsString('.ix-yardscrim', $css);
         $this->assertMatchesRegularExpression('#@media \(max-width: 639px\)\s*\{[^@]*\.ix-yardmap\s*\{[^}]*position:\s*fixed#s', $css, 'a bottom sheet under 640px');
 

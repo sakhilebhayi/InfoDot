@@ -10,6 +10,7 @@ use App\Services\Platforms\EntitlementOutbox;
 use App\Support\EcosystemHandoff;
 use App\Support\Platforms;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -30,14 +31,7 @@ class InfrastructureController extends Controller
         $people = DB::table('sso_platform_sessions')->selectRaw('dot_platform_id, count(*) as n')->groupBy('dot_platform_id')->pluck('n', 'dot_platform_id');
         $changed = PlatformCatalogueEvent::query()->where('subject_type', 'platform')->selectRaw('subject_key, max(created_at) as at')->groupBy('subject_key')->pluck('at', 'subject_key');
 
-        $outbox = DB::table('entitlement_outbox')->selectRaw(
-            'platform_key,'
-            .' sum(case when sent_at is null and failed_at is null then 1 else 0 end) as waiting,'
-            .' sum(case when sent_at is null and failed_at is not null then 1 else 0 end) as parked,'
-            .' sum(case when sent_at is not null and last_error is null then 1 else 0 end) as accepted,'
-            .' sum(case when sent_at is not null and last_error is not null then 1 else 0 end) as unbuilt,'
-            .' max(case when sent_at is not null and last_error is null then sent_at end) as last_accepted_at'
-        )->groupBy('platform_key')->get()->keyBy('platform_key');
+        $outbox = $this->outbox();
 
         // The newest undelivered row per platform says what the platform answered last time it was tried.
         $stuck = DB::table('entitlement_outbox')->whereNull('sent_at')->whereNotNull('last_error')->orderBy('id')->pluck('last_error', 'platform_key');
@@ -53,12 +47,7 @@ class InfrastructureController extends Controller
             return [
                 'entry' => $entry,
                 'changed_at' => $at($changed->get($key)),
-                'registry' => match (true) {
-                    $registered === null => 'missing',
-                    ($registered['active'] ?? true) === false => 'off',
-                    EcosystemHandoff::endpointFor($registered) === null => 'untrusted',
-                    default => 'live',
-                },
+                'registry' => $this->registryState($registered),
                 'internal' => $registered !== null && Platforms::isInternal($key, $registered),
                 'own_sign_in' => $ownSignIn,
                 // Only whether a secret is configured: its value is never read into a page.
@@ -82,5 +71,38 @@ class InfrastructureController extends Controller
             'uncatalogued' => collect($registry)->keys()->map(fn ($key) => (string) $key)
                 ->reject(fn (string $key) => $key === 'infodot' || $rows->contains(fn (array $row) => $row['entry']->key === $key))->values(),
         ]);
+    }
+
+    /**
+     * Each platform's delivery queue counted by state: waiting, parked after failing, accepted, accepted by a platform
+     * that has not built the receiver yet, and when the last one was accepted.
+     *
+     * @return Collection<int|string, \stdClass>
+     */
+    private function outbox(): Collection
+    {
+        return DB::table('entitlement_outbox')->selectRaw(
+            'platform_key,'
+            .' sum(case when sent_at is null and failed_at is null then 1 else 0 end) as waiting,'
+            .' sum(case when sent_at is null and failed_at is not null then 1 else 0 end) as parked,'
+            .' sum(case when sent_at is not null and last_error is null then 1 else 0 end) as accepted,'
+            .' sum(case when sent_at is not null and last_error is not null then 1 else 0 end) as unbuilt,'
+            .' max(case when sent_at is not null and last_error is null then sent_at end) as last_accepted_at'
+        )->groupBy('platform_key')->get()->keyBy('platform_key');
+    }
+
+    /**
+     * Where the registry stands for a platform: missing, switched off, on an untrusted address, or live.
+     *
+     * @param  array<string, mixed>|null  $registered
+     */
+    private function registryState(?array $registered): string
+    {
+        return match (true) {
+            $registered === null => 'missing',
+            ($registered['active'] ?? true) === false => 'off',
+            EcosystemHandoff::endpointFor($registered) === null => 'untrusted',
+            default => 'live',
+        };
     }
 }

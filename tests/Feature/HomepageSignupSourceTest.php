@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Growth\OnboardingFunnel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Jetstream\Jetstream;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -16,6 +17,7 @@ use Tests\TestCase;
 class HomepageSignupSourceTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function signUp(string $email): User
     {
@@ -40,14 +42,11 @@ class HomepageSignupSourceTest extends TestCase
 
         $this->assertStringContainsString('href="'.route('register', ['from' => 'hero']).'"', $html);
         $this->assertStringContainsString('href="'.route('register', ['from' => 'close']).'"', $html);
-        // R-74: InfoDot's card on the Start tab has its own button and its own source, so the join call is still made only twice.
-        $this->assertStringContainsString('href="'.route('register', ['from' => 'start']).'"', $html);
-        $this->assertStringContainsString('Start with InfoDot', $html);
-        // R-80 (owner wording): the two join calls are now "Let's move your business forward" at the top and "Start building with InfoDot" at the close.
-        // The hero's call is repeated once, in the join bar a phone keeps at the bottom of the screen (owner 2026-12-06), with the hero's source.
-        $this->assertSame(2, substr_count(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5), "Let's move your business forward"));
+        // Owner, 2026-12-12: "Set up your office" at the top and "Join InfoDot" at the close. The hero's call is repeated once, in the
+        // join bar a phone keeps at the bottom of the screen, with the hero's source.
+        $this->assertSame(2, substr_count(strip_tags($html), 'Set up your office'));
         $this->assertSame(2, substr_count($html, 'href="'.route('register', ['from' => 'hero']).'"'));
-        $this->assertSame(1, substr_count(strip_tags($html), 'Start building with InfoDot'));
+        $this->assertSame(1, substr_count(strip_tags($html), 'Join InfoDot'));
     }
 
     public function test_the_source_is_stored_with_the_new_account_and_anything_else_is_ignored(): void

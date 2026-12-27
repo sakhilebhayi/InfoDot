@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Services\Identity\IdentityProtection;
 use App\Services\Verification\VerificationService;
+use App\Support\Capture\Country;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -29,6 +30,9 @@ use Illuminate\Support\Carbon;
  * @property string|null $registration_country
  * @property Carbon|null $established_on
  * @property string|null $size
+ * @property string|null $size_band
+ * @property int|null $employee_count
+ * @property string|null $business_model
  * @property array|null $links
  * @property string $visibility
  * @property string|null $business_type
@@ -40,7 +44,13 @@ use Illuminate\Support\Carbon;
 class TeamProfile extends Model
 {
     /** The social/professional link slots the profile form offers. */
-    public const LINK_KEYS = ['linkedin', 'facebook', 'instagram', 'x', 'youtube'];
+    public const LINK_KEYS = ['linkedin', 'facebook', 'instagram', 'x', 'youtube', 'tiktok', 'whatsapp'];
+
+    /** The country a phone number typed without a country code is read in: where the business is registered or billed, else the home country. */
+    public function phoneCountry(): string
+    {
+        return Country::code($this->registration_country) ?? Country::code($this->billing_country) ?? Country::HOME;
+    }
 
     /** R-72 (F-04): the business sizes a profile can choose, so the directory's size filter stays consistent. */
     public const SIZE_BANDS = ['Just me', '2 to 10 people', '11 to 50 people', '51 to 200 people', '201 to 500 people', 'More than 500 people'];
@@ -56,9 +66,9 @@ class TeamProfile extends Model
     public const PRIVATE = 'private';
 
     public const VISIBILITY = [
-        self::PUBLIC => 'Anyone — listed in the directory, and the page opens without signing in',
-        self::MEMBERS => 'InfoDot users — listed for people signed in to InfoDot',
-        self::PRIVATE => 'Only this business — not listed; the page is for people in your company',
+        self::PUBLIC => 'Anyone: listed in the directory, and the page opens without signing in',
+        self::MEMBERS => 'InfoDot users: listed for people signed in to InfoDot',
+        self::PRIVATE => 'Only this business: not listed, and the page is for people in your company',
     ];
 
     public const BUSINESS_TYPES = [
@@ -75,7 +85,7 @@ class TeamProfile extends Model
         'trading_name', 'description', 'industry', 'category', 'business_type', 'visibility', 'products_services', 'industries_served',
         'location', 'regions', 'website', 'contact_email', 'contact_phone',
         'registration_number', 'registration_country', 'established_on', 'size', 'links',
-        'objectives', 'stage', 'size_band', 'offering', 'challenges', 'billing_country', 'vat_number', 'field_sources',
+        'objectives', 'stage', 'size_band', 'employee_count', 'business_model', 'offering', 'challenges', 'billing_country', 'vat_number', 'field_sources',
     ];
 
     /** Fields a verification vouched for: changing one sends a verified business back for review (R-29 §13). */
@@ -99,6 +109,7 @@ class TeamProfile extends Model
     {
         return [
             'established_on' => 'date',
+            'employee_count' => 'integer',
             'links' => 'array',
             'objectives' => 'array',
             'challenges' => 'array',

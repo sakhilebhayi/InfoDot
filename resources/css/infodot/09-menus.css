@@ -1,0 +1,61 @@
+/* ---------------------------------------------------------------- menus */
+
+.ix-pop {
+    position: relative;
+}
+
+.ix-pop__panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 60;
+    min-width: 220px;
+    background: var(--ix-panel);
+    color: var(--ix-text);
+    border: 1px solid var(--ix-rule);
+    border-radius: var(--ix-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    padding: 4px;
+}
+
+.ix-pop__head {
+    padding: 8px 10px 4px;
+    font-weight: 600;
+    font-size: var(--dot-text-caption-size);
+    color: var(--ix-text-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ix-pop__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    background: none;
+    border: 0;
+    border-radius: var(--ix-radius-sm);
+    color: var(--ix-text);
+    font: 500 var(--dot-text-body-sm-size)/1.4 var(--ix-font);
+    text-align: left;
+    cursor: pointer;
+}
+
+.ix-pop__item .material-symbols-rounded {
+    color: var(--ix-text-3);
+}
+
+.ix-pop__item:hover,
+.ix-pop__item:focus-visible {
+    background: var(--ix-hover);
+    outline-offset: -2px;
+}
+
+.ix-pop__rule {
+    height: 1px;
+    background: var(--ix-rule);
+    margin: 4px 0;
+}
+

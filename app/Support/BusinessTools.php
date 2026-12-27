@@ -2,7 +2,10 @@
 
 namespace App\Support;
 
+use App\Models\PlatformCatalogue;
 use App\Models\PlatformFeature;
+use App\Models\ProcessTemplate;
+use App\Support\Processes\ProcessShape;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -47,7 +50,7 @@ final class BusinessTools
     /**
      * Everything the page needs.
      *
-     * @return array{pillars: array<string, array<string, string>>, groups: list<array<string, mixed>>, needs: list<array<string, mixed>>, tools: array<string, array<string, mixed>>}
+     * @return array{pillars: array<string, array<string, string>>, groups: list<array<string, mixed>>, needs: list<array<string, mixed>>, tools: array<string, array<string, mixed>>, processes: array<string, mixed>}
      */
     public static function page(): array
     {
@@ -86,7 +89,7 @@ final class BusinessTools
             }
         }
 
-        return ['pillars' => (array) $copy['pillars'], 'groups' => $groups, 'needs' => $needs, 'tools' => $tools];
+        return ['pillars' => (array) $copy['pillars'], 'groups' => $groups, 'needs' => $needs, 'tools' => $tools, 'processes' => self::processUse()];
     }
 
     /**
@@ -109,7 +112,9 @@ final class BusinessTools
                 }
             }
             // R-76: an item that needs an InfoDot feature (R-61) shows only while that feature is available.
-            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => ! isset($item['feature']) || self::featureAvailable((string) $item['feature']));
+            // Owner, 2026-12-11: an item about seminars shows only while seminars are listed.
+            $items = array_filter((array) ($stage['infodot'] ?? []), fn (array $item): bool => (! isset($item['feature']) || self::featureAvailable((string) $item['feature']))
+                && (empty($item['seminars']) || config('seminars.listed')));
             $infodot = array_values(array_map(fn (array $item): array => [
                 'title' => (string) $item['title'],
                 'body' => (string) $item['body'],
@@ -152,6 +157,58 @@ final class BusinessTools
         return $stages;
     }
 
+    /** The most example processes one platform names. */
+    public const MAX_EXAMPLES = 3;
+
+    /**
+     * How the published business processes use the platforms (owner, 2026-12-15: the tools page says what InfoDot is now, an office
+     * whose processes send each step to the platform that does it). Read from the processes themselves, never typed in: each
+     * template names its platforms. Per platform: how many processes name it and a few of them; per stage (start, manage, grow):
+     * how many processes it holds and which platforms they name most.
+     *
+     * @return array{total: int, tools: array<string, array{count: int, examples: list<array{slug: string, title: string}>}>, stages: array<string, array{name: string, about: string, count: int, tools: list<string>}>}
+     */
+    public static function processUse(): array
+    {
+        return once(function (): array {
+            $templates = ProcessTemplate::published()->orderBy('title')->get(['slug', 'title', 'maturity', 'stage', 'platforms']);
+            $tools = [];
+            $stages = collect(ProcessShape::STAGES)->map(fn (array $stage): array => ['name' => $stage['name'], 'about' => $stage['about'], 'count' => 0, 'use' => []])->all();
+
+            foreach ($templates as $template) {
+                $stage = $template->stageKey();
+                $stages[$stage]['count']++;
+                foreach (array_unique((array) $template->platforms) as $key) {
+                    $key = (string) $key;
+                    $tools[$key] ??= ['count' => 0, 'examples' => []];
+                    $tools[$key]['count']++;
+                    if (count($tools[$key]['examples']) < self::MAX_EXAMPLES) {
+                        $tools[$key]['examples'][] = ['slug' => (string) $template->slug, 'title' => (string) $template->title];
+                    }
+                    $stages[$stage]['use'][$key] = ($stages[$stage]['use'][$key] ?? 0) + 1;
+                }
+            }
+
+            foreach ($stages as $key => $stage) {
+                arsort($stage['use']);
+                $stages[$key]['tools'] = array_map('strval', array_keys($stage['use']));
+                unset($stages[$key]['use']);
+            }
+
+            return ['total' => $templates->count(), 'tools' => $tools, 'stages' => $stages];
+        });
+    }
+
+    /**
+     * The platforms the catalogue holds as not open yet (being got ready, or not launched), read once per request.
+     *
+     * @return list<string>
+     */
+    public static function gettingReady(): array
+    {
+        return once(fn (): array => PlatformCatalogue::query()->whereIn('operational_status', [PlatformCatalogue::DEVELOPMENT, PlatformCatalogue::NOT_LAUNCHED])->pluck('key')->map(fn ($key): string => (string) $key)->values()->all());
+    }
+
     /** Whether an InfoDot feature row (R-61) is available. A missing row is not: features open only when an administrator opens them. */
     public static function featureAvailable(string $key): bool
     {
@@ -176,6 +233,8 @@ final class BusinessTools
                 'name' => (string) (self::catalogue()[$other]['name'] ?? 'Dot.'.ucfirst($other)),
             ], (array) ($entry['connects_with'] ?? [])))),
             'core' => (bool) ($entry['is_core'] ?? false),
+            // Owner, 2026-12-11: a platform still being got ready (catalogue status development or not launched) is shown, never offered.
+            'ready' => ! in_array($key, self::gettingReady(), true),
             'logo' => Vite::asset('resources/img/landing/platforms/'.$key.'.png'),
             'screen' => [
                 'src' => route('branding.asset', ['slug' => $key, 'file' => 'hero-960.webp']),
