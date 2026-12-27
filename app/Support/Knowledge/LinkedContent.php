@@ -2,6 +2,7 @@
 
 namespace App\Support\Knowledge;
 
+use App\Models\ContentLink;
 use App\Models\ProcessTemplate;
 use App\Models\Questions;
 use App\Models\Solutions;
@@ -14,7 +15,7 @@ use Illuminate\Support\Collection;
 /**
  * Business navigation N1: the questions, guides, business processes and Dot platforms the library itself connects, for the pages a signed-in
  * person reads. A visitor has seen a question's links since the topic pages opened (PublicTopics::besides); these are the same links, and
- * the same links read the other way: from a guide or a process back to the questions that name it.
+ * the same links read the other way, from the record of links (N2): from a guide or a process back to the questions that name it.
  *
  * Only what the library states is used, never word matching, and only what everyone may open: a process still in review, a guide not yet
  * published and a company's own item never appear.
@@ -37,7 +38,7 @@ final class LinkedContent
             'processes' => $named['processes']->take(self::LIMIT),
             'solutions' => $named['solutions']->take(self::LIMIT),
             'questions' => $named['questions'],
-            'platforms' => $this->platformKeys((array) ($question->library['platforms'] ?? [])),
+            'platforms' => array_slice(self::platformKeys((array) ($question->library['platforms'] ?? [])), 0, self::LIMIT),
         ];
     }
 
@@ -51,9 +52,10 @@ final class LinkedContent
         }
 
         return [
-            'processes' => ProcessTemplate::published()->where('based_on', 'like', '%'.$key.'%')->orderBy('id')->get(['id', 'slug', 'title', 'based_on'])
-                ->filter(fn (ProcessTemplate $p): bool => in_array($key, self::guideKeys($p), true))->take(self::LIMIT)->values(),
-            'questions' => $this->naming('solutions', $key),
+            'processes' => ProcessTemplate::published()
+                ->whereIn('slug', ContentLink::query()->stands()->where(['from_type' => ContentLink::GUIDE, 'from_key' => $key, 'relation' => ContentLink::SUPPORTS])->select('to_key'))
+                ->orderBy('id')->limit(self::LIMIT)->get(['id', 'slug', 'title'])->toBase(),
+            'questions' => $this->naming(ContentLink::GUIDE, $key),
         ];
     }
 
@@ -66,7 +68,7 @@ final class LinkedContent
             'solutions' => $guides === [] ? collect() : $this->public->solutions()->whereIn('solutions.seed_key', $guides)
                 ->get(['solutions.id', 'solutions.solution_title', 'solutions.seed_key'])
                 ->sortBy(fn (Solutions $s) => array_search($s->getAttribute('seed_key'), $guides, true))->take(self::LIMIT)->values(),
-            'questions' => $this->naming('processes', $template->slug),
+            'questions' => $this->naming(ContentLink::PROCESS, $template->slug),
         ];
     }
 
@@ -115,19 +117,20 @@ final class LinkedContent
      *
      * @return Collection<int, Questions>
      */
-    private function naming(string $list, string $key): Collection
+    private function naming(string $type, string $key): Collection
     {
-        return $this->public->questions()->whereJsonContains('questions.library->'.$list, $key)->orderBy('questions.id')
-            ->get(['questions.id', 'questions.question', 'questions.library'])
-            ->sortBy(fn (Questions $q) => array_search($key, array_values((array) ($q->library[$list] ?? [])), true))
-            ->take(self::LIMIT)->values()->toBase();
+        return $this->public->questions()
+            ->join('content_links', fn ($join) => $join->on('content_links.from_key', '=', 'questions.seed_key')
+                ->where(['content_links.from_type' => ContentLink::QUESTION, 'content_links.relation' => ContentLink::ANSWERS, 'content_links.to_type' => $type, 'content_links.to_key' => $key])
+                ->whereNull('content_links.removed_at'))
+            ->orderBy('content_links.position')->orderBy('questions.id')->limit(self::LIMIT)->get(['questions.id', 'questions.question'])->toBase();
     }
 
     /**
      * @param  array<mixed>  $names  as the library writes them: "Dot.Files"
      * @return list<string>
      */
-    private function platformKeys(array $names): array
+    public static function platformKeys(array $names): array
     {
         $keys = [];
         foreach ((array) config('ecosystem.platforms', []) as $key => $platform) {
@@ -137,7 +140,7 @@ final class LinkedContent
         }
         ksort($keys);
 
-        return array_values(array_slice($keys, 0, self::LIMIT));
+        return array_values($keys);
     }
 
     private static function business(?User $user): ?Team

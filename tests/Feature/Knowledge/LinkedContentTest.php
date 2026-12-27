@@ -8,6 +8,7 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Knowledge\LinkRecord;
 use App\Services\Processes\ProcessService;
 use App\Support\Knowledge\LinkedContent;
 use App\Support\Processes\TemplateDrafts;
@@ -53,6 +54,8 @@ class LinkedContentTest extends TestCase
         $guide = $this->solution($this->person(), $visibility, 'Get paid on time');
         $guide->forceFill(['seed_key' => 'getting-paid-on-time'])->save();
 
+        app(LinkRecord::class)->rebuild();
+
         return $guide;
     }
 
@@ -61,6 +64,8 @@ class LinkedContentTest extends TestCase
     {
         $question = $this->question($this->person(), $visibility, $title);
         $question->forceFill(['seed_key' => $key, 'library' => $library])->save();
+
+        app(LinkRecord::class)->rebuild();
 
         return $question;
     }

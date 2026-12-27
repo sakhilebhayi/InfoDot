@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\Knowledge\LinkRecord;
 use App\Services\Knowledge\QuestionLibrary;
 use Illuminate\Console\Command;
 
@@ -72,6 +73,9 @@ class SeedLibraryQuestions extends Command
             $skipped += str_starts_with($outcome, 'skipped') ? 1 : 0;
             $this->line(sprintf('%-50s %s', $entry['key'], $outcome));
         }
+
+        // The links these questions name go into the record at once, not at the next deploy.
+        app(LinkRecord::class)->rebuild();
 
         $this->info(sprintf('%d questions processed as %s (#%d), %d skipped.', count($entries), $official->name, $official->id, $skipped));
 
