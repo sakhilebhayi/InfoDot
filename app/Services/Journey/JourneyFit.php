@@ -78,6 +78,18 @@ class JourneyFit
         return $own;
     }
 
+    /**
+     * The kinds of this business that InfoDot has a process for which is still being checked, so the page can say so. Nothing of it is shown.
+     *
+     * @return list<string>
+     */
+    public function waiting(Team $team): array
+    {
+        $published = ProcessTemplate::published()->whereIn('slug', array_keys($this->own($team)))->pluck('slug')->all();
+
+        return array_column(array_filter(BusinessKinds::of($team), fn (array $kind): bool => $kind['start'] !== null && ! in_array($kind['start'], $published, true)), 'name');
+    }
+
     /** @return list<string> the industries of this business: the one on its profile and those of its kinds */
     public function industries(Team $team): array
     {

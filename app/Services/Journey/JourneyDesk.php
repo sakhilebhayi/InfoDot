@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
+use App\Support\BusinessKinds;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
@@ -40,7 +41,7 @@ class JourneyDesk
     /**
      * Everything the desk shows for one company and person.
      *
-     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool, fits: bool}
+     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool, fits: bool, kinds: list<string>, earlier: int}
      */
     public function for(Team $team, User $user): array
     {
@@ -75,6 +76,8 @@ class JourneyDesk
             'counted' => $counted,
             'can_start' => $this->access->drafts($user, $team),
             'fits' => $this->fit->on(),
+            'kinds' => $this->fit->on() ? array_column(BusinessKinds::of($team), 'name') : [],
+            'earlier' => $this->setup->earlier($team)->count(),
         ];
     }
 

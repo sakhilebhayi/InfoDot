@@ -9,6 +9,7 @@ use App\Services\Knowledge\LinkRecord;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Knowledge\Concerns\MakesCommunity;
+use Tests\Support\OfficialSources;
 use Tests\TestCase;
 
 /** Business navigation N2: the links file is sound, and the record follows it without undoing a moderator. */
@@ -16,8 +17,6 @@ class LinkRecordTest extends TestCase
 {
     use MakesCommunity;
     use RefreshDatabase;
-
-    private const OFFICIAL = ['gov.za', 'cipc.co.za', 'inforegulator.org.za', 'ccma.org.za', 'nhbrc.org.za', 'sacpcmp.org.za'];
 
     /** @return array<string, array<string, array<int|string, mixed>>> */
     private function file(): array
@@ -92,8 +91,7 @@ class LinkRecordTest extends TestCase
                     $this->assertContains($requirement, ['law', 'practice', 'optional'], $where);
                     if ($requirement === 'law') {
                         $laws++;
-                        $host = (string) parse_url($link['source'] ?? '', PHP_URL_HOST);
-                        $this->assertTrue(collect(self::OFFICIAL)->contains(fn (string $o): bool => $host === $o || str_ends_with($host, '.'.$o)), $where.' needs an official source');
+                        $this->assertTrue(OfficialSources::has($link['source'] ?? null), $where.' needs an official source');
                     }
                 }
             }

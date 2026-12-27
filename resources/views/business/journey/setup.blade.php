@@ -1,6 +1,7 @@
 @php
     use App\Models\JourneyAnswer;
     use App\Models\JourneySetting;
+    use App\Services\Journey\JourneyFit;
     $levelInfo = $levels[$level];
     $currentName = $current.'. '.$levels[$current]['name'];
 @endphp
@@ -15,12 +16,33 @@
 
     @include('business.processes._flash')
 
-    <section class="ix-jset__top ix-vgap" aria-labelledby="jset-level-h">
+    <section class="ix-jset__top ix-vgap" aria-labelledby="{{ $kinds !== null ? 'jset-kind-h' : 'jset-level-h' }}">
+        @if ($kinds !== null)
+            <div data-journey-kind>
+                <h2 class="ix-procsec" id="jset-kind-h">Kind of business</h2>
+                @if ($kinds !== [])
+                    <p><b>{{ implode(', ', array_column($kinds, 'name')) }}</b></p>
+                    @foreach (array_filter(array_column($kinds, 'restricted')) as $restricted)<p class="ix-hint">{{ $restricted }}</p>@endforeach
+                    @if ($waiting !== [])<p class="ix-hint">InfoDot's own process for {{ implode(' and ', array_map(\App\Support\SentenceStart::lower(...), $waiting)) }} is still being checked. Until then you have the general processes that fit this work.</p>@endif
+                    @if (array_filter(array_column($kinds, 'start')) === [])<p class="ix-hint">InfoDot has no process written only for {{ count($kinds) === 1 ? 'this kind of business' : 'these kinds of business' }} yet. The general ones below were chosen for {{ count($kinds) === 1 ? 'it' : 'them' }}.</p>@endif
+                @elseif ($words)
+                    <p><b>{{ $words }}</b></p>
+                    <p class="ix-hint">Not in the list yet, so this is the general journey.</p>
+                @else
+                    <p class="ix-hint">Not said yet, so this is the general journey. Once InfoDot knows, it leaves out what does not apply.</p>
+                @endif
+                @if ($canAnswer)<a class="ix-btn ix-btn--ghost ix-btn--sm" href="{{ route('business.journey.kind', $team) }}">{{ $kinds === [] ? 'Say what kind it is' : 'Change' }}</a>@endif
+            </div>
+        @endif
         <div>
             <h2 class="ix-procsec" id="jset-level-h">Your level</h2>
             <p class="ix-hint">
                 @if ($settings->chosen_level !== null && $settings->chosen_level === $current)
                     Chosen by the owner. Your answers point to level {{ $suggested }}, {{ $levels[$suggested]['name'] }}.
+                @elseif ($kinds !== null && $stage !== null)
+                    You said: “{{ config('onboarding.stages.'.$stage) }}”. From there, your answers decide.
+                @elseif ($kinds !== null)
+                    From your answers. <a href="{{ route('journey.discovery') }}#ask-stage">Say where the business is now</a> to start at the right level.
                 @else
                     From your answers: the first level with a process that is not yet in place.
                 @endif
@@ -62,6 +84,31 @@
         </div>
     </section>
 
+    {{-- Guided onboarding G1: a business that starts further on is asked about what it must have from the levels before, all at once. --}}
+    @if ($earlier->isNotEmpty())
+        <section class="ix-vgap" aria-labelledby="jset-early-h" data-journey-earlier>
+            <h2 class="ix-procsec" id="jset-early-h">Check these first</h2>
+            <p class="ix-hint">You start at level {{ $current }}. {{ $earlier->count() === 1 ? 'This one is' : 'These '.$earlier->count().' are' }} from earlier levels, and a business like yours needs {{ $earlier->count() === 1 ? 'it' : 'them' }}. Untick anything that is not in place, then save.</p>
+            <form method="POST" action="{{ route('business.journey.setup.earlier', $team) }}">
+                @csrf
+                <ul class="ix-jset">
+                    @foreach ($earlier as $item)
+                        <li class="ix-jearly">
+                            @if ($canAnswer)<input type="checkbox" id="early-{{ $item['template']->id }}" name="in_place[]" value="{{ $item['template']->id }}" checked>@endif
+                            <div class="ix-jset__what">
+                                <label class="ix-jset__name" for="early-{{ $item['template']->id }}">{{ $item['template']->title }}</label>
+                                <x-journey.why :fit="$item" />
+                            </div>
+                            <a class="ix-hint" href="{{ route('business.processes.template', [$team, $item['template']]) }}">Open<span class="ix-sr"> {{ $item['template']->title }}</span></a>
+                        </li>
+                    @endforeach
+                </ul>
+                @error('in_place')<p class="ix-error">{{ $message }}</p>@enderror
+                @if ($canAnswer)<div class="ix-actions"><button type="submit" class="ix-btn ix-btn--primary"><span class="material-symbols-rounded" aria-hidden="true">check</span>These are in place</button></div>@endif
+            </form>
+        </section>
+    @endif
+
     <nav class="ix-filters ix-vgap" aria-label="Journey levels">
         @foreach ($levels as $n => $lv)
             <a class="ix-pill" href="{{ route('business.journey.setup', [$team, 'level' => $n]) }}" @if ($n === $level) aria-current="page" @endif>
@@ -89,7 +136,12 @@
                         <li class="ix-jset__row">
                             <div class="ix-jset__what">
                                 <a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a>
-                                <span class="ix-jset__area">{{ $t->functionName() }}</span>
+                                @if ($fit = $fits[$t->id] ?? null)
+                                    <span class="ix-jset__label" data-fit="{{ $fit['label'] }}">{{ $fit['label'] === JourneyFit::LEFT_OUT ? JourneyFit::LABELS[JourneyFit::OPTIONAL] : JourneyFit::LABELS[$fit['label']] }}</span>
+                                    <x-journey.why :fit="$fit" />
+                                @else
+                                    <span class="ix-jset__area">{{ $t->functionName() }}</span>
+                                @endif
                             </div>
                             <fieldset class="ix-jset__answers">
                                 <legend class="ix-sr">{{ $t->title }}</legend>
@@ -114,7 +166,12 @@
                     <li class="ix-jset__row">
                         <div class="ix-jset__what">
                             <a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a>
-                            <span class="ix-jset__area">{{ $t->functionName() }}</span>
+                            @if ($fit = $fits[$t->id] ?? null)
+                                <span class="ix-jset__label" data-fit="{{ $fit['label'] }}">{{ $fit['label'] === JourneyFit::LEFT_OUT ? JourneyFit::LABELS[JourneyFit::OPTIONAL] : JourneyFit::LABELS[$fit['label']] }}</span>
+                                <x-journey.why :fit="$fit" />
+                            @else
+                                <span class="ix-jset__area">{{ $t->functionName() }}</span>
+                            @endif
                         </div>
                         <p class="ix-jset__said">{{ $mine ? JourneyAnswer::ANSWERS[$mine->answer] : 'Not answered yet' }}@if ($mine?->reason): {{ $mine->reason }}@endif</p>
                     </li>
@@ -122,5 +179,27 @@
             </ol>
             <p class="ix-hint">The owner and administrators give these answers.</p>
         @endif
+
+        @if ($leftOut->isNotEmpty())
+            <details class="ix-jdesk__aside" data-journey-left-out>
+                <summary>Left out for this business ({{ $leftOut->count() }})</summary>
+                <ul class="ix-kinds">
+                    @foreach ($leftOut as $t)
+                        <li>
+                            <span class="ix-jset__what"><a class="ix-jset__name" href="{{ route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a><x-journey.why :fit="$fits[$t->id]" /></span>
+                            @if ($canAnswer)
+                                <form method="POST" action="{{ route('business.journey.setup.answer', [$team, $level]) }}">
+                                    @csrf
+                                    <input type="hidden" name="answers[{{ $t->id }}]" value="{{ JourneyAnswer::NOT_YET }}">
+                                    <button type="submit" class="ix-btn ix-btn--ghost ix-btn--sm">Bring back<span class="ix-sr"> {{ $t->title }}</span></button>
+                                </form>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </details>
+        @endif
     </section>
+
+    @if ($kinds !== null)<x-guidance.note class="ix-vgap" />@endif
 </x-app-layout>

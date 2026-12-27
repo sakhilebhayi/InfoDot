@@ -7,6 +7,9 @@
     $shown = $items->where('state', '!=', 'not_for_us');
     $notForUs = $items->where('state', 'not_for_us');
     $access = app(\App\Services\Processes\ProcessAccess::class);
+    // Where the journey follows the kind of business, the ledger is read in the order it matters: must, should, then what is optional.
+    $groups = $desk['fits'] ? $shown->groupBy(fn (array $i) => $i['fit']['label']) : collect(['' => $shown]);
+    [$leftOut, $setAside] = $notForUs->partition(fn (array $i) => $i['answer'] === null);
 @endphp
 {{-- Business journey, Phase C2: the journey on the desk, behind the journey desk switch. The current level first, one step up next, and
      every process of the level in a ledger with where the company stands on it. --}}
@@ -16,6 +19,9 @@
             <div>
                 <h2 class="ix-h2" id="jdesk-h">Your business journey</h2>
                 <p class="ix-hint">Level {{ $desk['current'] }} of {{ count(ProcessShape::JOURNEY_LEVELS) }}: {{ $level['about'] }}</p>
+                @if ($desk['fits'])
+                    <p class="ix-hint" data-journey-fits>@if ($desk['kinds'] !== [])Fitted to: {{ implode(', ', $desk['kinds']) }}.@else This is the general journey. <a href="{{ route('business.journey.setup', $team) }}">Say what kind of business it is</a> and it leaves out what does not apply.@endif</p>
+                @endif
             </div>
             <p class="ix-proctally"><b>{{ $desk['current'] }}</b> {{ $level['name'] }}</p>
         </div>
@@ -57,18 +63,26 @@
             </div>
         @endif
 
+        @if ($desk['earlier'] > 0)
+            <p class="ix-jdesk__early"><a href="{{ route('business.journey.setup', $team) }}#jset-early-h">Check {{ $desk['earlier'] }} {{ \Illuminate\Support\Str::plural('thing', $desk['earlier']) }} from earlier levels</a> that a business like yours needs.</p>
+        @endif
+
         @if ($items->isEmpty())
             <p class="ix-jdesk__empty">No processes for this level are published in the library yet. <a href="{{ route('business.journey.setup', $team) }}">Choose another level</a>.</p>
         @elseif ($shown->isEmpty())
             <p class="ix-jdesk__empty">Every process of this level is set aside as not for you. <a href="{{ route('business.journey.setup', $team) }}">Check where you stand</a> to move on.</p>
         @else
-            <ol class="ix-jdesk__list">
-                @foreach ($shown as $item)
+            @foreach ($groups as $label => $group)
+            @if ($label !== '')
+                @if ($label === \App\Services\Journey\JourneyFit::OPTIONAL)<details class="ix-jdesk__more"><summary>@else<h3 class="ix-jdesk__group">@endif{{ \App\Services\Journey\JourneyFit::LABELS[$label] }} <span class="ix-count">{{ $group->count() }}</span>@if ($label === \App\Services\Journey\JourneyFit::OPTIONAL)</summary>@else</h3>@endif
+            @endif
+            <ol class="ix-jdesk__list" @if ($label !== '') data-fit="{{ $label }}" @endif>
+                @foreach ($group as $item)
                     @php $t = $item['template']; $p = $item['process']; @endphp
                     <li class="ix-jdesk__row" data-journey-item="{{ $t->slug }}" data-state="{{ $item['state'] }}">
                         <div class="ix-jdesk__what">
                             <a class="ix-jdesk__name" href="{{ $p ? route('business.processes.show', [$team, $p]) : route('business.processes.template', [$team, $t]) }}">{{ $t->title }}</a>
-                            <span class="ix-jdesk__area">{{ $t->functionName() }}</span>
+                            @if ($item['fit'])<x-journey.why :fit="$item['fit']" />@else<span class="ix-jdesk__area">{{ $t->functionName() }}</span>@endif
                         </div>
                         <div class="ix-jdesk__state">
                             @if ($item['state'] === 'done')
@@ -98,13 +112,27 @@
                     </li>
                 @endforeach
             </ol>
+            @if ($label === \App\Services\Journey\JourneyFit::OPTIONAL)</details>@endif
+            @endforeach
         @endif
 
-        @if ($notForUs->isNotEmpty())
-            <details class="ix-jdesk__aside">
-                <summary>Not for this business ({{ $notForUs->count() }})</summary>
+        @if ($leftOut->isNotEmpty())
+            <details class="ix-jdesk__aside" data-journey-left-out>
+                <summary>Left out for this business ({{ $leftOut->count() }})</summary>
                 <ul>
-                    @foreach ($notForUs as $item)
+                    @foreach ($leftOut as $item)
+                        <li>{{ $item['template']->title }}: {{ $item['fit']['reason'] }}</li>
+                    @endforeach
+                </ul>
+                <p class="ix-hint"><a href="{{ route('business.journey.setup', $team) }}">Bring one back</a></p>
+            </details>
+        @endif
+
+        @if ($setAside->isNotEmpty())
+            <details class="ix-jdesk__aside">
+                <summary>Not for this business ({{ $setAside->count() }})</summary>
+                <ul>
+                    @foreach ($setAside as $item)
                         <li>{{ $item['template']->title }}@if ($item['answer']?->reason): {{ $item['answer']->reason }}@endif</li>
                     @endforeach
                 </ul>
@@ -120,5 +148,6 @@
             @endforeach
         </ol>
         <p class="ix-hint"><a href="{{ route('business.journey.progress', $team) }}" data-progress-link>How far the business has come</a>, level by level. <a href="{{ route('business.journey.setup', $team) }}">Where we stand</a>: change what is already in place, or choose another level.</p>
+        @if ($desk['fits'])<x-guidance.note />@endif
     </div>
 </section>
