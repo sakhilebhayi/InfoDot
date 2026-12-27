@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyFacts;
 use App\Services\Journey\JourneyFit;
+use App\Services\Journey\JourneyMailer;
 use App\Services\Journey\JourneySetup;
 use App\Services\Processes\ProcessService;
 use App\Services\Workspace\Progress;
@@ -275,6 +276,9 @@ class JourneyFitTest extends TestCase
         $this->is('consulting', ['stage' => 'running', 'business_type' => 'company'], JourneySetting::NONE);
         $next = JourneyDesk::nextToStart(collect(app(JourneyDesk::class)->for($this->team, $this->owner)['items']));
         $this->assertSame(JourneyFit::MUST, $next['fit']['label'] ?? null);
+        $email = (new \ReflectionMethod(JourneyMailer::class, 'deskNext'))->invoke(app(JourneyMailer::class), $this->owner->refresh());
+        $this->assertSame('desk_start_'.$next['template']->slug, $email['stage']);
+        $this->actingAs($this->owner)->get('/home')->assertOk()->assertSee('Start '.$next['template']->title);
 
         // A chosen level with nothing left but offers has no next process, rather than an optional one.
         app(JourneySetup::class)->chooseLevel($this->team, $this->owner, 6);
@@ -286,6 +290,7 @@ class JourneyFitTest extends TestCase
         $items = collect(app(JourneyDesk::class)->for($this->team->refresh(), $this->owner)['items']);
         $this->assertNotEmpty($items->filter(JourneyDesk::isOffer(...)));
         $this->assertNull(JourneyDesk::nextToStart($items));
+        $this->assertNull((new \ReflectionMethod(JourneyMailer::class, 'deskNext'))->invoke(app(JourneyMailer::class), $this->owner));
     }
 
     /** @return array<string, mixed> */
@@ -397,6 +402,18 @@ class JourneyFitTest extends TestCase
         $stock = $this->template('monthly-stock-count');
         $this->post(route('business.journey.setup.answer', [$this->team, 3]), ['answers' => [$stock->id => JourneyAnswer::NOT_YET]])->assertSessionHasNoErrors();
         $this->assertSame('todo', $this->items()['monthly-stock-count']['state']);
+    }
+
+    public function test_the_guidance_note_is_there_while_a_library_process_is_followed(): void
+    {
+        $service = app(ProcessService::class);
+        $process = $service->createFromTemplate($this->team, $this->owner, $this->template('monthly-bookkeeping-close'), null);
+        $service->submit($process->refresh()->draft, $this->owner);
+        $service->approve($process->refresh()->draft, $this->owner);
+        $run = $service->startRun($process->refresh(), $this->owner, null, []);
+        $this->actingAs($this->owner)->get(route('business.processes.run', [$this->team, $run]))->assertOk()->assertSee('data-guidance-note', false);
+        $this->switch('journey_fit', 'development');
+        $this->get(route('business.processes.run', [$this->team, $run]))->assertOk()->assertDontSee('data-guidance-note', false);
     }
 
     public function test_a_retired_process_does_not_bring_back_what_was_left_out(): void
