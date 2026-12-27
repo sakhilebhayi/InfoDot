@@ -154,7 +154,7 @@ Insurers: many use a list of approved plumbers. Each has its own conditions. See
 Builders: ask for the drawings, the payment dates and how much money is held back until the end, called retention. Start with one small job.
 Government: register on the Central Supplier Database, look for notices on eTenders, and register with CIDB in class SO for construction contracts.
 Do not buy a tender document or pay an agent who promises a contract.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later.
+Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. This is section 16 of the Consumer Protection Act: https://www.acts.co.za/consumer-protection-act-2008/16_consumer_s_right_to_cooling_off_period_after_direct_marketing.php
 Done when: ten possible customers have received a quote, and you know why each said yes or no.
 
 ## Do the work and run the week
