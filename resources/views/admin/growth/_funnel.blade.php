@@ -33,7 +33,7 @@
         {{-- R-73: which homepage button people signed up from, and whether they then got going. People, not clicks. --}}
         <section class="ix-panel ix-panel--clip ix-vgap" aria-label="Sign-ups by homepage button">
             <div class="ix-panel__head"><h2>Sign-ups by homepage button</h2></div>
-            <div class="ix-tablewrap">
+            <div class="ix-tablewrap" tabindex="0" role="region" aria-label="Sign-ups by homepage button, scrolls sideways">
                 <table class="ix-table ix-adm__table">
                     <thead><tr><th scope="col">Came from</th><th scope="col" class="num">Accounts</th>@foreach (\App\Services\Growth\OnboardingFunnel::SOURCE_STEPS as $step)<th scope="col" class="num">{{ config('onboarding.steps.'.$step) }}</th>@endforeach</tr></thead>
                     <tbody>
