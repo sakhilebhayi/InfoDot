@@ -1,0 +1,134 @@
+/* ===== The next step page (owner brief, 2026-12-27; imagery added and decluttered the same day): the hero of the seventh homepage. The brand's
+   yellow with ink on it, one photograph to the screen's edge, and under the photograph one plate with the visitor's next step. Class
+   prefix: nx. Colours, type and timing come from The Yard's tokens; the ink on the yellow is fixed (#14181a, 9:1) and the plate is fixed
+   graphite, because neither ground changes with the scheme. ===== */
+.nx { --nx-slide: 9s; --nx-ink: #14181a; --nx-gutter: max(24px, calc((100vw - 1232px) / 2 + 24px)); display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); grid-template-rows: 1fr auto auto; overflow: clip; background: var(--ix-stencil); color: var(--nx-ink); }
+.nx ::selection { background: var(--nx-ink); color: var(--ix-stencil); }
+.nx__text { grid-area: 1 / 1 / 3; align-self: center; padding: clamp(40px, 5vw, 76px) clamp(28px, 4.4vw, 68px) clamp(40px, 5vw, 76px) var(--nx-gutter); }
+/* The six titles share one cell, as the descriptions and the steps do, so each keeps the height of the longest and nothing moves. */
+.nx__title, .nx__lead, .nx-next { display: grid; }
+.nx [data-nx-for] { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.nx__title { margin: 0; color: var(--nx-ink); font-weight: 800; font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.02; letter-spacing: -0.035em; align-items: end; text-wrap: balance; overflow-wrap: break-word; }
+.nx__lead { margin: 20px 0 0; max-width: 50ch; font-size: var(--dot-text-body-lg-size); line-height: 1.5; text-wrap: pretty; }
+.nx__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.nx__calm { margin: 14px 0 0; max-width: 52ch; font-size: var(--dot-text-body-sm-size); line-height: 1.45; text-wrap: pretty; }
+
+.ix-btn.nx-btn { min-height: 52px; padding: 0 24px; border-color: var(--nx-ink); font-size: var(--dot-text-body-size); }
+.ix-btn.nx-btn--ink { background: var(--nx-ink); color: #fff; }
+.ix-btn.nx-btn--ink:hover { background: #000; color: #fff; }
+.ix-btn.nx-btn--line { background: transparent; color: var(--nx-ink); }
+.ix-btn.nx-btn--line:hover { background: rgb(20 24 26 / 0.1); color: var(--nx-ink); }
+.nx .ix-btn:focus-visible { outline: 3px solid var(--nx-ink); outline-offset: 3px; }
+
+.nx__media { grid-area: 1 / 2; position: relative; overflow: hidden; min-height: clamp(340px, 37vw, 540px); background: #1b2124; }
+.nx__media picture { display: none; }
+.nx__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.nx:has([value='starting']:checked) [data-nx-for='starting'],
+.nx:has([value='operations']:checked) [data-nx-for='operations'],
+.nx:has([value='growth']:checked) [data-nx-for='growth'],
+.nx:has([value='knowledge']:checked) [data-nx-for='knowledge'],
+.nx:has([value='team']:checked) [data-nx-for='team'],
+.nx:has([value='opportunities']:checked) [data-nx-for='opportunities'],
+.nx--one [data-nx-for] { visibility: visible; opacity: 1; transition: opacity var(--ix-dur-base) var(--ix-ease-out); }
+.nx:has([value='starting']:checked) [data-nx-photo='starting'],
+.nx:has([value='operations']:checked) [data-nx-photo='operations'],
+.nx:has([value='growth']:checked) [data-nx-photo='growth'],
+.nx:has([value='knowledge']:checked) [data-nx-photo='knowledge'],
+.nx:has([value='team']:checked) [data-nx-photo='team'],
+.nx:has([value='opportunities']:checked) [data-nx-photo='opportunities'],
+.nx--one .nx__media picture { display: block; }
+
+/* Once the page has loaded every photograph is in place, and the next one fades in over the last. */
+.nx.is-ready .nx__media picture { display: block; position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity step-end var(--ix-dur-scene-slow), visibility step-end var(--ix-dur-scene-slow); }
+.nx.is-ready:has([value='starting']:checked) .nx__media [data-nx-photo='starting'],
+.nx.is-ready:has([value='operations']:checked) .nx__media [data-nx-photo='operations'],
+.nx.is-ready:has([value='growth']:checked) .nx__media [data-nx-photo='growth'],
+.nx.is-ready:has([value='knowledge']:checked) .nx__media [data-nx-photo='knowledge'],
+.nx.is-ready:has([value='team']:checked) .nx__media [data-nx-photo='team'],
+.nx.is-ready:has([value='opportunities']:checked) .nx__media [data-nx-photo='opportunities'] { z-index: 1; visibility: visible; opacity: 1; transition: opacity var(--ix-dur-scene-slow) var(--ix-ease-out); }
+
+/* The next step: one plate under the photograph, never over it. */
+.nx-next { grid-area: 2 / 2; }
+.nx-next__one { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; align-content: center; align-items: end; padding: 18px 28px 20px; background: #1b2124; color: #fff; text-decoration: none; }
+.nx-next__say { grid-column: 1 / -1; color: var(--ix-stencil); font-weight: 600; font-size: var(--dot-text-body-sm-size); }
+.nx-next__one strong { font-weight: 700; font-size: var(--dot-text-h3-size); line-height: 1.25; text-wrap: balance; }
+.nx-next__all { padding-bottom: 2px; font-weight: 600; font-size: var(--dot-text-body-sm-size); white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--ix-stencil); text-underline-offset: 5px; }
+.nx-next__one:hover .nx-next__all { text-decoration-color: currentColor; }
+.nx-next__one:focus-visible { outline: 3px solid var(--ix-stencil); outline-offset: -6px; }
+
+/* The six themes in one line under both halves. */
+.nx-where { grid-area: 3 / 1 / auto / -1; min-width: 0; margin: 0; padding: 0; border: 0; border-top: 2px solid var(--nx-ink); }
+.nx-where legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nx-where__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-inline: calc(var(--nx-gutter) - 24px); }
+.nx-where__one { position: relative; display: flex; align-items: center; justify-content: center; min-height: 68px; padding: 8px 12px; font-weight: 600; font-size: var(--dot-text-body-size); line-height: 1.2; text-align: center; cursor: pointer; transition: background-color var(--ix-dur-fast) var(--ix-ease-out), color var(--ix-dur-fast) var(--ix-ease-out); }
+.nx-where__one input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nx-where__one:hover { background: rgb(20 24 26 / 0.1); }
+.nx-where__one:has(input:checked) { background: var(--nx-ink); color: #fff; }
+.nx-where__one:has(input:focus-visible) { outline: 3px solid var(--nx-ink); outline-offset: -5px; }
+.nx-where__one:has(input:checked:focus-visible) { outline-color: var(--ix-stencil); }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The slides change by themselves: a line fills under the theme on show, and the script moves on when it is full. */
+    .nx.is-playing .nx-where__one:has(input:checked)::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: #fff; transform-origin: 0 50%; animation: nx-fill var(--nx-slide) linear both; }
+    .nx.is-playing.is-held .nx-where__one:has(input:checked)::after, .nx.is-playing:has(.nx-still input:checked) .nx-where__one:has(input:checked)::after { animation-play-state: paused; }
+    @keyframes nx-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    /* Each photograph drifts like a slow camera (owner, 2026-12-27): in, or out, or along, there and back. The scale always covers the drift,
+       so no edge shows, and it turns about the part that matters. The pause control stops it. */
+    .nx__media img { will-change: transform; animation: nx-drift 26s ease-in-out infinite alternate; }
+    .nx:has(.nx-still input:checked) .nx__media img { animation-play-state: paused; }
+    @keyframes nx-drift { from { transform: var(--nx-from); } to { transform: var(--nx-to); } }
+}
+.nx__media { --nx-from: scale(1.01); --nx-to: scale(1.14); }
+.nx__media [data-nx-photo='starting'] img { transform-origin: 62% 32%; }
+.nx__media [data-nx-photo='operations'] { --nx-from: scale(1.12) translateX(3.5%); --nx-to: scale(1.12) translateX(-3.5%); }
+.nx__media [data-nx-photo='growth'] { --nx-from: scale(1.15); --nx-to: scale(1.01); }
+.nx__media [data-nx-photo='growth'] img { transform-origin: 54% 40%; }
+.nx__media [data-nx-photo='knowledge'] img { transform-origin: 56% 36%; }
+.nx__media [data-nx-photo='team'] { --nx-from: scale(1.12) translateX(-3%); --nx-to: scale(1.12) translateX(3%); }
+.nx__media [data-nx-photo='team'] img { transform-origin: 50% 25%; }
+.nx__media [data-nx-photo='opportunities'] { --nx-from: scale(1.14) translateX(-4%); --nx-to: scale(1.14) translateX(4%); }
+
+.nx-still { grid-area: 1 / 2; place-self: end; position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; color: #fff; cursor: pointer; }
+.nx-still::before { content: ''; grid-area: 1 / 1; width: 30px; height: 30px; border-radius: var(--ix-radius); background: #1b2124; }
+.nx-still input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nx-still svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: currentColor; pointer-events: none; }
+.nx-still:has(input:focus-visible)::before { outline: 3px solid var(--ix-stencil); }
+.nx-still__play, .nx-still:has(input:checked) .nx-still__stop { display: none; }
+.nx-still:has(input:checked) .nx-still__play { display: block; }
+@media (prefers-reduced-motion: reduce) { .nx-still { display: none; } }
+
+@media (max-width: 900px) {
+    .nx { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .nx__media { grid-area: 1 / 1; min-height: 0; height: clamp(190px, 50vw, 400px); }
+    /* The strip is shallow on a phone, so the part that matters is kept. */
+    .nx__media [data-nx-photo='starting'] img, .nx__media [data-nx-photo='team'] img { object-position: 50% 18%; }
+    .nx__media [data-nx-photo='growth'] img { object-position: 50% 30%; }
+    .nx__media [data-nx-photo='knowledge'] img { object-position: 50% 38%; }
+    .nx-still { grid-area: 1 / 1; }
+    .nx__text { grid-area: 2 / 1; padding: 26px 24px 28px; }
+    .nx__title { align-items: start; font-size: clamp(1.9rem, 8.6vw, 3.25rem); }
+    .nx__lead { margin-top: 14px; }
+    .nx__actions { margin-top: 20px; }
+    .nx-where { grid-area: 3 / 1; }
+    .nx-where legend { position: static; width: auto; height: auto; clip-path: none; padding: 20px 24px 12px; font-weight: 700; font-size: var(--dot-text-body-size); }
+    .nx-where { border-top: 0; }
+    .nx-where__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 24px 20px; }
+    .nx-where__one { min-height: 48px; justify-content: flex-start; text-align: left; border: 1.5px solid rgb(20 24 26 / 0.5); border-radius: var(--ix-radius); }
+    .nx-where__one:has(input:checked) { border-color: var(--nx-ink); }
+    .nx-next { grid-area: 4 / 1; }
+    .nx-next__one { padding-inline: 24px; }
+}
+@media (max-width: 560px) {
+    .nx__media { height: 43vw; }
+    .nx__text { padding: 22px 16px 14px; }
+    .nx__lead { font-size: var(--dot-text-body-size); }
+    .nx__actions { flex-wrap: nowrap; }
+    .ix-btn.nx-btn { flex: 0 1 auto; padding: 0 18px; }
+    .ix-btn.nx-btn--ink { flex: 1 1 auto; }
+    .nx-where legend { padding-inline: 16px; }
+    .nx-where__row { padding-inline: 16px; }
+    .nx-where__one { padding-inline: 10px; font-size: var(--dot-text-body-sm-size); }
+    .nx-next__one { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+    .nx-next__all { justify-self: start; padding-top: 8px; }
+}

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -16,8 +17,11 @@ final class HomepageVersions
 
     private const CACHE_KEY = 'site.homepage';
 
+    /** The request attribute and session key that hold the homepage a visitor was shown. */
+    public const SEEN = 'home.seen';
+
     /**
-     * @var array<string, array{name: string, live: string, about: string, view: string}>
+     * @var array<string, array{name: string, live: ?string, about: string, view: string}> `live` is null for a page visitors have not seen yet
      */
     public const VERSIONS = [
         'search' => [
@@ -56,6 +60,12 @@ final class HomepageVersions
             'about' => '"Your business gets an office." Where you are in the journey, the step-by-step processes, and the Dot platforms that do the work.',
             'view' => 'welcome',
         ],
+        'next' => [
+            'name' => 'The next step page',
+            'live' => 'From 27 December 2026',
+            'about' => 'Six titles, from starting a business to winning bigger work: "What if your business idea could become your next source of income?" One hero with six slides that change by themselves, each with a photograph and the first step of a real process. The visitor can also pick one.',
+            'view' => 'home.next.page',
+        ],
     ];
 
     public static function current(): string
@@ -80,6 +90,30 @@ final class HomepageVersions
     {
         DB::table('site_settings')->updateOrInsert(['key' => 'homepage'], ['value' => $key, 'updated_by' => $userId, 'updated_at' => now(), 'created_at' => now()]);
         Cache::forget(self::CACHE_KEY);
+    }
+
+    /**
+     * Notes which homepage a visitor who is not signed in was shown, so what people do next can be compared between them (owner brief, 2026-12-27). The page
+     * reads it from the request to count presses; the session a visitor already has carries it to sign-up or sign-in. A look from the switch
+     * page is never noted, so it is never counted.
+     */
+    public static function shown(Request $request, string $key): void
+    {
+        if ($request->user() !== null) {
+            return;
+        }
+        $request->attributes->set(self::SEEN, $key);
+        if ($request->hasSession()) {
+            $request->session()->put(self::SEEN, $key);
+        }
+    }
+
+    /** The homepage this visitor saw before signing up or in, once; null when they came another way. */
+    public static function takeSeen(): ?string
+    {
+        $key = request()->hasSession() ? request()->session()->pull(self::SEEN) : null;
+
+        return is_string($key) && array_key_exists($key, self::VERSIONS) ? $key : null;
     }
 
     /**

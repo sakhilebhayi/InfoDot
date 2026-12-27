@@ -122,6 +122,6 @@ class HomepageVersionsTest extends TestCase
             $this->assertStringContainsString('alt="The first screen of '.e(Str::lower($version['name'])).'"', $html);
         }
         $this->assertStringContainsString('ix-band__code">CTRL', $html, 'the switch page sits in the admin area, with its margins');
-        $this->assertSame(6, count(HomepageVersions::VERSIONS));
+        $this->assertSame(7, count(HomepageVersions::VERSIONS));
     }
 }
