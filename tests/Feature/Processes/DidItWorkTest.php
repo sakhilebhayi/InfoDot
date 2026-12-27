@@ -13,6 +13,7 @@ use App\Models\SolutionConfirmation;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Models\UserNotice;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\JourneySetup;
 use App\Services\Processes\ProcessService;
@@ -181,7 +182,7 @@ class DidItWorkTest extends TestCase
         $this->assertNull($said->offered);
     }
 
-    public function test_a_saved_guide_is_asked_about_on_a_later_day_and_only_it_worked_is_public(): void
+    public function test_a_saved_guide_is_asked_about_on_a_later_day_and_the_answer_is_seen_by_nobody_else(): void
     {
         $solution = $this->solution();
         DB::table('solutions_step')->insert(['user_id' => $solution->user_id, 'solution_id' => $solution->id, 'solution_heading' => 'Count a shelf', 'solution_body' => 'One a day', 'created_at' => now()]);
@@ -192,7 +193,7 @@ class DidItWorkTest extends TestCase
         $this->assertSame(0, GuidanceResult::count(), 'opening a guide records nothing');
 
         $this->travel(1)->days();
-        $page()->assertSee('data-did-it-work', false)->assertSee('where everyone can see it')->assertSee('Not tried yet')->assertDontSee('Which step was the trouble?');
+        $page()->assertSee('data-did-it-work', false)->assertSee('Only you see your answer.')->assertDontSee('Your name is added')->assertSee('Not tried yet')->assertDontSee('Which step was the trouble?');
         $say = fn (string $result): TestResponse => $this->actingAs($this->owner)->post(route('solutions.worked', $solution->id), ['result' => $result, 'problem' => 'No time'])->assertRedirect();
 
         $say('failed');
@@ -202,27 +203,22 @@ class DidItWorkTest extends TestCase
         $this->assertStringNotContainsString($solution->solution_title, $this->history($this->manager));
 
         $say('worked');
-        $this->assertSame(1, SolutionConfirmation::count());
+        $this->assertSame(0, SolutionConfirmation::count(), 'no name and no count on the page');
+        $this->assertSame(0, UserNotice::where('kind', UserNotice::SOLUTION_CONFIRMED)->count(), 'the author is not told who it was');
+        $this->actingAs($this->member)->get(route('solutions.view', ['id' => $solution->id]))->assertOk()->assertDontSee($this->owner->name);
         $say('partly');
-        $this->assertSame(0, SolutionConfirmation::count());
         $this->assertSame(1, GuidanceResult::count());
     }
 
-    public function test_an_author_never_confirms_their_own_guide_in_public(): void
-    {
-        $solution = $this->solution($this->owner);
-
-        $this->actingAs($this->owner)->post(route('solutions.worked', $solution->id), ['result' => 'worked'])->assertRedirect();
-        $this->assertSame(0, SolutionConfirmation::count());
-    }
-
-    public function test_a_confirmation_made_on_the_page_itself_is_not_taken_away_by_a_first_answer(): void
+    public function test_the_public_button_stays_a_choice_of_its_own(): void
     {
         $solution = $this->solution();
         SolutionConfirmation::create(['solution_id' => $solution->id, 'user_id' => $this->owner->id]);
 
-        $this->actingAs($this->owner)->post(route('solutions.worked', $solution->id), ['result' => 'not_yet']);
-        $this->assertSame(1, SolutionConfirmation::count());
+        foreach (['worked', 'failed', 'not_yet'] as $result) {
+            $this->actingAs($this->owner)->post(route('solutions.worked', $solution->id), ['result' => $result])->assertRedirect();
+            $this->assertSame(1, SolutionConfirmation::count(), 'what a person said in public changes only with the public button');
+        }
     }
 
     public function test_milestones_say_how_they_are_known_and_go_when_the_business_takes_its_word_back(): void

@@ -27,7 +27,7 @@
     @include('business.processes._flash')
 
     @if ($worked && $worked['may'])
-        @include('results._ask', ['said' => $worked['said'], 'action' => route('business.processes.run.worked', [$team, $run]), 'public' => false, 'steps' => $run->steps])
+        @include('results._ask', ['said' => $worked['said'], 'action' => route('business.processes.run.worked', [$team, $run]), 'onlyMe' => false, 'steps' => $run->steps])
     @elseif ($worked && $worked['said'])
         <p class="ix-hint">{{ $worked['said']->words() }}, the business said on {{ $worked['said']->updated_at->format('j F Y') }}.</p>
     @endif

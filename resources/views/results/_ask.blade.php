@@ -1,6 +1,6 @@
 {{--
     Guided onboarding G5: did it work, and the help at once when it did not. $said is the answer so far or null, $action where the form goes,
-    $public whether "it worked" is also shown to everyone, $steps the steps of a finished run to choose from (or none).
+    $onlyMe whether nobody else sees the answer (a guide) or the business does (a run), $steps the steps of a finished run to choose from (or none).
 --}}
 @php
     use App\Models\GuidanceResult;
@@ -32,7 +32,7 @@
                     <legend class="ix-sr">Did it work?</legend>
                     @foreach (GuidanceResult::RESULTS as $value => $words)
                         <label class="ix-worked__o"><input type="radio" name="result" value="{{ $value }}" required x-model="result" @checked($chosen === $value)>
-                            <span>{{ $value === GuidanceResult::NOT_YET ? $notYet : $words }}@if ($value === GuidanceResult::WORKED && $public)<small>Your name is added under “Tried in practice” on this page, where everyone can see it.</small>@endif</span></label>
+                            <span>{{ $value === GuidanceResult::NOT_YET ? $notYet : $words }}</span></label>
                     @endforeach
                 </fieldset>
                 @error('result')<p class="ix-error">{{ $message }}</p>@enderror
@@ -54,7 +54,7 @@
                 </div>
                 <div class="ix-actions">
                     <button type="submit" class="ix-btn ix-btn--primary ix-btn--sm">Save the answer</button>
-                    <span class="ix-hint">{{ $public ? 'Any other answer is seen only by you.' : 'Seen only in your business.' }}</span>
+                    <span class="ix-hint">{{ $onlyMe ? 'Only you see your answer.' : 'Seen only in your business.' }}</span>
                 </div>
             </form>
         </details>

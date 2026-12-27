@@ -9,7 +9,6 @@ use App\Models\SavedSolution;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
-use App\Services\Knowledge\Confirmations;
 use App\Services\Processes\ProcessAccess;
 use App\Support\Processes\Rhythm;
 use Illuminate\Support\Facades\DB;
@@ -17,12 +16,12 @@ use Illuminate\Support\Str;
 
 /**
  * Guided onboarding G5: keeps what people say about whether something worked. An answer about a finished process is the business's, given by
- * its owner, an administrator or a manager. An answer about a solution is one person's: only "it worked" is public, as the confirmation the
- * solution page already had. Every write first forgets answers older than 24 months.
+ * its owner, an administrator or a manager. An answer about a solution is one person's and nobody else sees it (owner, 2026-12-27): it adds
+ * no name or count to the solution's page and tells the author nothing. Every write first forgets answers older than 24 months.
  */
 class Results
 {
-    public function __construct(private ProcessAccess $access, private HelpNow $help, private Milestones $milestones, private Confirmations $confirmations) {}
+    public function __construct(private ProcessAccess $access, private HelpNow $help, private Milestones $milestones) {}
 
     public function maySay(User $user, ProcessRun $run): bool
     {
@@ -47,19 +46,9 @@ class Results
     {
         $this->forgetOld();
         $team = $user->currentTeam;
-        $before = $this->aboutSolution($solution, $user)?->result;
 
-        $row = $this->write(['solution_id' => $solution->id, 'user_id' => $user->id], ['said_by' => $user->id, 'team_id' => $team instanceof Team && ! $team->personal_team ? $team->id : null],
+        return $this->write(['solution_id' => $solution->id, 'user_id' => $user->id], ['said_by' => $user->id, 'team_id' => $team instanceof Team && ! $team->personal_team ? $team->id : null],
             $result, $problem, fn (): array => $this->help->forSolution($solution, $user));
-
-        if ($result === GuidanceResult::WORKED) {
-            $this->confirmations->add($solution, $user);
-        } elseif ($before === GuidanceResult::WORKED) {
-            // They said here that it worked and now say otherwise, so the public line goes too.
-            $this->confirmations->remove($solution, $user);
-        }
-
-        return $row;
     }
 
     public function aboutRun(ProcessRun $run): ?GuidanceResult
