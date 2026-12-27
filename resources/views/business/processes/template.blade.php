@@ -68,9 +68,15 @@
         @include('business.processes._ledger', ['version' => $template, 'steps' => $steps, 'showLevels' => true])
     </section>
 
+    @include('knowledge._about-process', ['linked' => $linked])
+
     <section class="ix-vgap" aria-labelledby="sources-h">
         <h2 class="ix-procsec" id="sources-h">Sources</h2>
-        <p class="ix-hint">Rules, fees and deadlines change. Check the source before you rely on a figure.</p>
+        @if (app(\App\Services\Journey\JourneyFit::class)->on())
+            <x-guidance.note :template="$template" />
+        @else
+            <p class="ix-hint">Rules, fees and deadlines change. Check the source before you rely on a figure.</p>
+        @endif
         <ul class="ix-proctpl__sources">
             @foreach ($template->sourceLinks() as $source)
                 <li>

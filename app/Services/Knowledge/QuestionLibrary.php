@@ -262,7 +262,7 @@ class QuestionLibrary
         if (preg_match('/[\x{2013}\x{2014}]/u', $prose)) {
             $errors[] = $name.': has a long dash (use a comma, a colon or a full stop).';
         }
-        if (preg_match('/\bfree\b/i', $prose)) {
+        if (preg_match('/\bfree\b(?! State\b)/i', $prose)) {
             $errors[] = $name.': uses the word "free" (owner rule: no price talk).';
         }
         if (preg_match('/\bteams?\b/i', $prose)) {

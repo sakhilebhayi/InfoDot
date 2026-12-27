@@ -108,7 +108,7 @@ final class AttachmentAccess
         $enquiry = $message instanceof EnquiryMessage ? $message->enquiry : null;
 
         return $enquiry !== null
-            && ($enquiry->isHandler($user) || ($message->isPublic() && $enquiry->isCustomer($user)));
+            && ($user->can('handle', $enquiry) || ($message->isPublic() && $enquiry->isCustomer($user)));
     }
 
     /** Reports about businesses (R-33 Phase 4a): the person who reported, and reviewers outside the business. */

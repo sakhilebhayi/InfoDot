@@ -97,7 +97,7 @@ final class Journey
             // Whether anyone writes is not in the owner's hands, so it is not the test.
             'customers' => $business !== null && (
                 ($profile?->visibility === TeamProfile::PUBLIC && (bool) ($profile->accepts_enquiries ?? false))
-                || Enquiry::query()->where('team_id', $business->id)->exists()
+                || Enquiry::query()->where('team_id', $business->id)->received()->exists()
             ),
         ];
     }

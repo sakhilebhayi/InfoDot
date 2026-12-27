@@ -123,6 +123,42 @@ MD;
         $this->assertSame(0, Solutions::withoutGlobalScopes()->count(), 'fail closed: a bad file means nothing is written');
     }
 
+    public function test_only_the_named_guides_are_published(): void
+    {
+        $this->entry();
+        $this->entry('still-being-read', 'A guide that is still being read');
+
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir, '--only' => 'pay-yourself-first,not-a-key'])
+            ->expectsOutputToContain('No guide file has this key: not-a-key. Nothing was written.')
+            ->assertFailed();
+        $this->assertSame(0, Solutions::withoutGlobalScopes()->count());
+
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir, '--only' => 'pay-yourself-first', '--dry' => true])
+            ->expectsOutputToContain('1 entries parse and validate.')
+            ->assertSuccessful();
+        $this->assertSame(0, Solutions::withoutGlobalScopes()->count());
+
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir, '--only' => 'pay-yourself-first'])->assertSuccessful();
+        $this->assertSame(['pay-yourself-first'], Solutions::withoutGlobalScopes()->pluck('seed_key')->all());
+    }
+
+    public function test_publishing_named_guides_leaves_the_accounts_other_guides_as_they_are(): void
+    {
+        $this->entry();
+        $this->entry('still-being-read', 'A guide that is still being read');
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir])->assertSuccessful();
+
+        $held = Solutions::withoutGlobalScopes()->where('seed_key', 'still-being-read')->firstOrFail();
+        $held->visibility = Solutions::VISIBILITY_COMPANY;
+        $held->save();
+
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir, '--only' => 'pay-yourself-first'])->assertSuccessful();
+        $this->assertSame(Solutions::VISIBILITY_COMPANY, $held->fresh()->visibility);
+
+        $this->artisan('knowledge:seed', ['--dir' => $this->dir])->assertSuccessful();
+        $this->assertSame(Solutions::VISIBILITY_PUBLIC, $held->fresh()->visibility);
+    }
+
     public function test_a_community_solution_with_the_same_title_is_skipped_unless_forced(): void
     {
         $member = User::factory()->withPersonalTeam()->create();

@@ -29,7 +29,7 @@
                             <span class="hv-bay__text">
                                 <span class="hv-bay__plate" aria-hidden="true">{{ $loop->iteration }}</span>
                                 <span class="hv-bay__name">{{ $version['name'] }}</span>
-                                <span class="hv-bay__live">Live {{ \Illuminate\Support\Str::lcfirst($version['live']) }}</span>
+                                <span class="hv-bay__live">{{ $version['live'] === null ? 'New, not shown to visitors yet' : 'Live '.\Illuminate\Support\Str::lcfirst($version['live']) }}</span>
                                 <span class="hv-bay__about">{{ $version['about'] }}</span>
                             </span>
                         </label>

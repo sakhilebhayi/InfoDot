@@ -242,7 +242,7 @@ class JourneyMailer
 
         $desk = app(JourneyDesk::class)->for($business, $user);
         $step = $desk['next'];
-        $todo = collect($desk['items'])->firstWhere('state', 'todo');
+        $todo = JourneyDesk::nextToStart(collect($desk['items']));
 
         return match (true) {
             $step !== null => ['stage' => 'desk_step_'.$step->id, 'title' => $step->title.' ('.$step->run->process->name.')', 'why' => 'It is the next step in your business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],

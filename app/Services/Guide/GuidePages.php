@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Booking\BookingFeature;
 use App\Services\Decisions\DecisionsFeature;
 use App\Services\Departments\DepartmentsFeature;
+use App\Services\Enquiries\SalesPipelineFeature;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\InsightsFeature;
@@ -137,6 +138,10 @@ class GuidePages
                 'can' => fn (User $u, ?Team $t): bool => $t !== null && ! $t->personal_team && $u->belongsToTeam($t),
                 'purpose' => 'Messages and appointment requests customers sent to the business.',
                 'words' => 'business inbox customer messages enquiries front desk'],
+            'sales' => ['route' => 'business.inbox.sales', 'business' => true, 'title' => 'Sales',
+                'can' => fn (User $u, ?Team $t): bool => $member($u, $t) && app(SalesPipelineFeature::class)->available(),
+                'purpose' => 'Possible sales by stage, with what each may be worth, and people who asked by phone or in person.',
+                'words' => 'sales pipeline leads quotes won lost deals prospects expected value'],
             'business-insights' => ['route' => 'business.insights', 'business' => true, 'title' => 'Business insights', 'can' => $profile,
                 'purpose' => 'How many people found and contacted the business through InfoDot.',
                 'words' => 'insights views visitors statistics how many people found us'],

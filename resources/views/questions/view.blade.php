@@ -49,11 +49,13 @@
                 </dl>
             </section>
 
+            @include('knowledge._put-to-work', ['linked' => $linked])
+
             @include('topics._rail', ['item' => $question, 'choices' => $topicChoices, 'action' => route('questions.topics', ['qid' => $question->id]), 'kind' => 'question'])
 
             @if ($related->isNotEmpty())
                 <section class="ix-related">
-                    <h2>More like this</h2>
+                    <h2>{{ $linked['questions']->isNotEmpty() ? 'Related questions' : 'More like this' }}</h2>
                     <ul>
                         @foreach ($related as $other)
                             <li>

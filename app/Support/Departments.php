@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Support\Processes\IndustryLibrary;
+
 /** The list of departments a business can have (config/departments.php). */
 final class Departments
 {
@@ -25,6 +27,6 @@ final class Departments
             }
         }
 
-        return null;
+        return IndustryPacks::departmentOf($slug) ?? IndustryLibrary::departmentOf($slug);
     }
 }

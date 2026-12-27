@@ -13,6 +13,7 @@ use App\Http\Responses\VerifiedEmailResponse;
 use App\Models\User;
 use App\Services\Accounts\AccountSuspension;
 use App\Support\AccountLimitKey;
+use App\Support\NextSteps;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
@@ -103,6 +104,10 @@ class FortifyServiceProvider extends ServiceProvider
             $from = request()->query('from');
             if (is_string($from) && in_array($from, CreateNewUser::SIGNUP_SOURCES, true)) {
                 session()->put('signup.from', $from);
+            }
+            // The situation chosen in the next step page's hero, filled in on the company form for the person to check or change.
+            if (($stage = NextSteps::stage(request()->query('stage'))) !== null) {
+                session()->put('signup.stage', $stage);
             }
 
             return view('auth.register');

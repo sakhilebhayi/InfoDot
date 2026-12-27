@@ -45,7 +45,7 @@ class SendNoticeEmail implements ShouldQueue
         $category = UserNotice::categoryOf($kind);
 
         return $category === 'security' || $category === 'gigs'
-            || ($category === 'business' && ! in_array($kind, [UserNotice::ENQUIRY_RECEIVED, UserNotice::ENQUIRY_REPLY, UserNotice::ENQUIRY_ASSIGNED, UserNotice::ENQUIRY_FOLLOW_UP], true));
+            || ($category === 'business' && ! in_array($kind, [UserNotice::ENQUIRY_RECEIVED, UserNotice::ENQUIRY_REPLY, UserNotice::ENQUIRY_ASSIGNED, UserNotice::ENQUIRY_FOLLOW_UP, UserNotice::ENQUIRY_RESOLVED], true));
     }
 
     public function handle(InAppNotices $notices, NotificationPreferences $preferences): void

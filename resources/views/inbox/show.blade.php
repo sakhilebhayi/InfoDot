@@ -9,7 +9,7 @@
         <dl class="ix-convhead__meta">
             <div><dt>With</dt><dd><a href="{{ route('business.show', $enquiry->team) }}">{{ $enquiry->team->name }}</a></dd></div>
             <div><dt>About</dt><dd>{{ $enquiry->categoryLabel() }}</dd></div>
-            <div><dt>Opened</dt><dd>{{ $enquiry->created_at->format('j M Y') }}</dd></div>
+            <div><dt>Opened</dt><dd>{{ $enquiry->created_at->copy()->timezone((string) config('app.display_timezone'))->format('j M Y') }}</dd></div>
         </dl>
     </header>
 
@@ -20,6 +20,8 @@
         @include('inbox._appointment')
 
         @include('inbox._thread', ['side' => 'customer'])
+
+        @include('inbox._solved')
 
         @if ($enquiry->isClosed())
             <p class="ix-conv__closed" role="note"><span class="material-symbols-rounded" aria-hidden="true">info</span><span>{{ $enquiry->team->name }} closed this enquiry. If you need more, <a href="{{ route('business.message', $enquiry->team) }}">send a new one</a>.</span></p>

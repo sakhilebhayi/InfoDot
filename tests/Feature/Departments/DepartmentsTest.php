@@ -23,7 +23,8 @@ use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessService;
 use App\Support\Departments;
-use App\Support\Processes\CreativeIndustries;
+use App\Support\IndustryPacks;
+use App\Support\Processes\IndustryLibrary;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -49,8 +50,8 @@ class DepartmentsTest extends TestCase
     public function test_every_general_library_process_has_exactly_one_department(): void
     {
         $this->buildPrivateDepartment();
-        $listed = collect(Departments::all())->pluck('processes')->flatten();
-        $general = ProcessTemplate::where('function', '!=', CreativeIndustries::AREA)->pluck('slug');
+        $listed = collect(Departments::all())->pluck('processes')->flatten()->concat(collect(IndustryPacks::all())->flatMap(fn (array $pack) => array_keys($pack['processes'])));
+        $general = ProcessTemplate::whereNotIn('function', IndustryLibrary::areas())->pluck('slug');
 
         $this->assertCount(13, Departments::all());
         $this->assertSame([], $listed->duplicates()->values()->all());
