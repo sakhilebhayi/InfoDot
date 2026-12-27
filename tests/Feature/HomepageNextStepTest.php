@@ -181,7 +181,7 @@ class HomepageNextStepTest extends TestCase
         $official = User::factory()->create(['email' => config('knowledge.official.email'), 'email_verified_at' => now(), 'is_platform_admin' => true]);
 
         $this->actingAs($official)->get(route('admin.homepage.preview', 'next'))->assertOk()->assertDontSee('data-home-shown', false);
-        $this->actingAs($official)->get(route('admin.homepage'))->assertOk()->assertSee('The next step page')->assertSee('New, not shown to visitors yet');
+        $this->actingAs($official)->get(route('admin.homepage'))->assertOk()->assertSee('The next step page')->assertSee('Live from 27 December 2026');
         $this->view('admin.growth._funnel', [
             'dropOffs' => [], 'funnel' => [], 'sources' => [], 'homepage' => HomepageEventController::totals(), 'capture' => [], 'insights' => null,
             'homepages' => array_replace_recursive(HomepageEventController::byVersion(), app(OnboardingFunnel::class)->byHomepage()),
