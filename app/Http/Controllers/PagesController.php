@@ -16,6 +16,7 @@ use App\Support\BusinessTools;
 use App\Support\Input;
 use App\Support\Knowledge\ContributionStats;
 use App\Support\Knowledge\ModerationStatus;
+use App\Support\KnowledgeCentre;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -103,6 +104,20 @@ class PagesController extends Controller
         $topic = $topicSlug !== '' ? Topic::where('slug', $topicSlug)->first() : null;
         $textSearch = trim($search_term) !== '';
 
+        // ?stage=starting|running|growing lists the researched library for one stage of a business.
+        $stage = (string) request()->query('stage', '');
+        $stage = array_key_exists($stage, KnowledgeCentre::STAGES) ? $stage : '';
+
+        // Nothing typed, chosen or paged: the knowledge centre, not an unfiltered list (owner brief 2026-12-13, s7).
+        if (! $textSearch && $topicSlug === '' && $stage === '' && request()->query('qpage') === null && request()->query('spage') === null) {
+            return view('search_results', [
+                'centre' => app(KnowledgeCentre::class)->data(),
+                'searchTerm' => '',
+                'topicSlug' => '',
+                'stage' => '',
+            ]);
+        }
+
         $solutions = Solutions::query();
         $questions = Questions::query();
 
@@ -144,6 +159,11 @@ class PagesController extends Controller
             $topic ? $questions->inTopic($topic) : $questions->whereRaw('0 = 1');
         }
 
+        if ($stage !== '') {
+            $questions->whereNotNull('questions.seed_key')->where('questions.library->audience', $stage);
+            $solutions->whereRaw('0 = 1');
+        }
+
         $results = [
             'questions' => $questions->with('user:id,name')->withCount(['comments', 'answers'])->orderBy('id', 'DESC')->paginate(10, ['*'], 'qpage')->withQueryString(),
             'solutions' => $solutions->with('user:id,name')->orderBy('id', 'DESC')->paginate(10, ['*'], 'spage')->withQueryString(),
@@ -179,6 +199,7 @@ class PagesController extends Controller
             'topicSlug' => $topicSlug,
             'topicChoices' => Topic::active()->ordered()->get(),
             'activeTopic' => $topic,
+            'stage' => $stage,
         ]);
 
     }
