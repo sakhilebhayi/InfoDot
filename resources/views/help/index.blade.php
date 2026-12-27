@@ -7,13 +7,12 @@
         <a class="ix-btn ix-btn--primary" href="{{ route('contact') }}">Contact us</a>
     </div>
 
-    <form class="ix-helpsearch" method="get" action="{{ route('help') }}" role="search">
-        <label class="ix-label" for="help-q">Search the help centre</label>
-        <div class="ix-helpsearch__row">
-            <input class="ix-input" id="help-q" name="q" type="search" value="{{ $q }}" maxlength="80" placeholder="For example: password, invitation, upload, payment" autocomplete="off">
-            <button class="ix-btn" type="submit">Search</button>
-        </div>
-    </form>
+    {{-- Every search box is the top bar's pill (owner, 2026-12-15). --}}
+    <div class="ix-helpsearch">
+        <p class="ix-label" aria-hidden="true">Search the help centre</p>
+        <x-dot.search :page="true" id="help-q" name="q" :value="$q" :action="route('help')" label="Search the help centre"
+                      placeholder="For example: password, invitation, upload, payment" maxlength="80" />
+    </div>
 
     @if ($q !== '')
         <p class="ix-hint" role="status">{{ $found }} {{ \Illuminate\Support\Str::plural('answer', $found) }} for “{{ $q }}”. <a href="{{ route('help') }}">Show all</a></p>

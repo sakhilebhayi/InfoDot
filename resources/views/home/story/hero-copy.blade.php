@@ -9,12 +9,8 @@
                 <p class="lp-hero__what" data-hero>InfoDot: business answers, connected tools and the Business Network.</p>
             @endif
 
-            <form class="lp-search" action="{{ route('solution_search_results') }}" method="GET" role="search" data-hero>
-                <label for="lp-q" class="ix-sr">Search practical business solutions</label>
-                <span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span>
-                <input id="lp-q" class="lp-search__input" type="search" name="search" placeholder="How do I register a business?" autocomplete="off" data-examples="{{ json_encode($examples) }}">
-                <button type="submit" class="lp-search__go" aria-label="Search"><x-ix.arrow /></button>
-            </form>
+            <x-dot.search :page="true" id="lp-q" name="search" :action="route('solution_search_results')" label="Search practical business solutions"
+                          placeholder="How do I register a business?" :data-examples="json_encode($examples)" :root-attributes="['data-hero' => '']" />
 
             <div class="hp-hero__actions" data-hero>
                 @auth

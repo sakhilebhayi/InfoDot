@@ -1591,6 +1591,13 @@ a.ix-topic:focus-visible {
     max-width: 100%;
 }
 
+/* The words box is the top bar's pill (owner, 2026-12-15): it takes the room the row has, up to a reading width. */
+.ix-topicbar .dsr-filter {
+    flex: 1 1 260px;
+    width: auto;
+    max-width: 520px;
+}
+
 .ix-topicbar__clear,
 .ix-topicbar__all {
     color: var(--ix-text-2);
@@ -2311,9 +2318,10 @@ a.ix-notices__text:hover {
         margin-top: 8px;
     }
 
-    .ix-topicbar .ix-input, .ix-topicbar .ix-select,
+    .ix-topicbar .ix-input, .ix-topicbar .ix-select, .ix-topicbar .dsr-filter,
     .ix-topicbar .ix-btn {
         width: 100%;
+        max-width: none;
     }
 
     .ix-topicbar .ix-btn {
