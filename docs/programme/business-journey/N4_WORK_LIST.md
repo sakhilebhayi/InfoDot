@@ -1,6 +1,6 @@
 # One list of work (business navigation N4)
 
-Built 2026-12-27, switched off (`platform_features`: `infodot` / `work_list`, state `development`). While it is on, and the journey desk and the
+Built and switched on 2026-12-27 (`platform_features`: `infodot` / `work_list`). While it is on, and the journey desk and the
 workspace are on, the list takes the place of "Your next steps" on the workspace home.
 
 ## The order
@@ -27,13 +27,9 @@ Each thing shows once, with its reason. Three lines show first. With nothing to 
 A decision somebody waits for can be moved to a date but not refused. The facts compared are: the date, being late, being on hold, who it was given
 to, a sign-off asked for, a version sent again, a finished process it follows, and becoming a must. A fact that goes away brings nothing back.
 
-## Before it is switched on
+## Privacy
 
-The owner approves this wording for the Privacy Policy (decision D8 of the guided onboarding plan):
-
-> **Your list of next steps.** When you move a line on your list to a later date, put it first or say it is not for you, we keep that choice, the
-> reason you typed and the date, so the list stays the way you left it. Only you see your own choices. When an owner or administrator says
-> something is not for the business, everyone in the business can see that choice, the reason and who made it. We remove choices after 12 months
-> without a change, and your own choices are deleted with your account.
+The wording is section 6 of the Privacy Policy (`resources/markdown/policy.md`); the owner approved its first paragraph on 2026-12-27. Answers about a process of the
+journey are kept in `journey_answers` until someone changes them, so the section says so.
 
 As with the Business Guide's questions, choices older than 12 months stop counting at once and are deleted the next time anybody makes a choice.
