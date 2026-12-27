@@ -62,7 +62,10 @@ class HomepageNextStepTest extends TestCase
         $hero = substr($html, (int) strpos($html, '<section class="nx"'), (int) strpos($html, 'class="ho-chain"') - (int) strpos($html, '<section class="nx"'));
 
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('Every business has a next step. <span>Find yours.</span></h1>', $hero);
+        foreach ((array) config('homepage.next_steps') as $key => $situation) {
+            $this->assertStringContainsString('<span data-nx-for="'.$key.'">'.e($situation['headline']).'</span>', $hero);
+            $this->assertStringContainsString(e($situation['answer']), $hero);
+        }
         $this->assertStringContainsString('step-by-step business processes, researched answers and connected tools', $hero);
         $this->assertStringContainsString('href="'.route('register', ['from' => 'hero']).'"', $hero);
         $this->assertStringContainsString('href="'.route('login').'"', $hero);
@@ -79,7 +82,7 @@ class HomepageNextStepTest extends TestCase
         $this->assertSame(array_keys((array) config('homepage.next_steps')), array_column($situations, 'key'));
         foreach ($situations as $situation) {
             $template = ProcessTemplate::published()->where('slug', $situation['slug'])->sole();
-            $this->assertNotNull(NextSteps::stage($situation['stage']), $situation['key'].' names a stage the company form offers');
+            $this->assertSame(config('homepage.next_steps.'.$situation['key'].'.stage'), $situation['stage'], $situation['key'].' names a stage the company form offers, or none');
             $this->assertStringContainsString($situation['says'], $html);
             $this->assertStringContainsString('href="'.route('process-library.show', $situation['slug']).'"', $html);
             $this->assertStringContainsString('Read all '.count($template->steps).' steps', $html);
@@ -88,8 +91,7 @@ class HomepageNextStepTest extends TestCase
                 $this->assertSame($template->steps[$step['number'] - 1]['title'], $step['title']);
             }
         }
-        $running = collect($situations)->firstWhere('key', 'running');
-        $this->assertSame('finance', $running['steps'][2]['opens'], 'the invoice step opens Dot.Finance');
+        $this->assertContains('sheet', array_column(collect($situations)->firstWhere('key', 'begin')['steps'], 'opens'), 'a step that opens a tool is among those shown');
     }
 
     /** The stylesheet shows a sheet by its situation's key, so a new situation needs its line there. */
@@ -101,7 +103,7 @@ class HomepageNextStepTest extends TestCase
             $questions .= substr((string) file_get_contents($file), 0, 200)."\n";
         }
         foreach ((array) config('homepage.next_steps') as $key => $situation) {
-            $this->assertStringContainsString("[value='$key']:checked) #nx-$key", $css);
+            $this->assertStringContainsString(".nx:has([value='$key']:checked) [data-nx-for='$key']", $css);
             $this->assertStringContainsString('key: '.$situation['question']."\n", $questions);
         }
     }
@@ -109,9 +111,9 @@ class HomepageNextStepTest extends TestCase
     public function test_a_process_that_is_not_published_is_left_out(): void
     {
         $this->publish();
-        ProcessTemplate::where('slug', 'registering-the-business')->update(['status' => ProcessTemplate::IN_REVIEW, 'updated_at' => now()->addMinute()]);
+        ProcessTemplate::where('slug', 'writing-standard-operating-procedures')->update(['status' => ProcessTemplate::IN_REVIEW, 'updated_at' => now()->addMinute()]);
 
-        $this->get('/')->assertOk()->assertDontSee('id="nx-starting"', false)->assertSee('id="nx-idea"', false);
+        $this->get('/')->assertOk()->assertDontSee('id="nx-systems"', false)->assertSee('id="nx-begin"', false);
     }
 
     public function test_without_a_library_the_hero_still_stands(): void

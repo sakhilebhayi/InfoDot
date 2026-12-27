@@ -11,8 +11,22 @@
     <section class="nx" id="next" data-hq data-nx data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
         <div class="nx__in">
             <div class="nx__head">
-                <h1 id="hero-title" class="nx__title">Every business has a next step. <span>Find yours.</span></h1>
+                {{-- One heading: each situation has its own title in the same place, and only the chosen one is shown or read out. --}}
+                <h1 id="hero-title" class="nx__title">
+                    @forelse ($situations as $s)
+                        <span data-nx-for="{{ $s['key'] }}">{{ $s['headline'] }}</span>
+                    @empty
+                        Every business has a next step. Find yours.
+                    @endforelse
+                </h1>
                 <div class="nx__pitch">
+                    @if ($situations !== [])
+                        <p class="nx__answer">
+                            @foreach ($situations as $s)
+                                <span data-nx-for="{{ $s['key'] }}">{{ $s['answer'] }}</span>
+                            @endforeach
+                        </p>
+                    @endif
                     <p class="nx__lead">InfoDot gives you step-by-step business processes, researched answers and connected tools, so you can start, run and grow without working it all out alone.</p>
                     <div class="nx__actions">
                         @auth
@@ -32,7 +46,7 @@
             @if ($situations !== [])
                 <div class="nx-board">
                     <fieldset class="nx-where">
-                        <legend>Where are you now?</legend>
+                        <legend>Which one sounds like you?</legend>
                         @foreach ($situations as $s)
                             <label class="nx-where__one">
                                 <input type="radio" name="nx-where" value="{{ $s['key'] }}" data-stage="{{ $s['stage'] }}" aria-controls="nx-{{ $s['key'] }}" @checked($loop->first)>
@@ -42,7 +56,7 @@
                     </fieldset>
                     <div class="nx-sheets">
                         @foreach ($situations as $s)
-                            <article class="nx-sheet" id="nx-{{ $s['key'] }}" data-nx-sheet aria-labelledby="nx-{{ $s['key'] }}-h">
+                            <article class="nx-sheet" id="nx-{{ $s['key'] }}" data-nx-for="{{ $s['key'] }}" data-nx-sheet aria-labelledby="nx-{{ $s['key'] }}-h">
                                 <div class="nx-sheet__plan">
                                     <h2 id="nx-{{ $s['key'] }}-h" class="nx-sheet__title">{{ $s['title'] }}</h2>
                                     <ol class="nx-steps" role="list">

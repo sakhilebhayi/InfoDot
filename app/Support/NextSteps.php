@@ -18,7 +18,7 @@ final class NextSteps
     private const FIRST = 4;
 
     /**
-     * @return list<array{key: string, says: string, stage: string, title: string, slug: string, total: int, steps: list<array{number: int, title: string, opens: ?string}>, tools: list<string>, question: ?array{id: int, title: string}}>
+     * @return list<array{key: string, says: string, headline: string, answer: string, stage: ?string, title: string, slug: string, total: int, steps: list<array{number: int, title: string, opens: ?string}>, tools: list<string>, question: ?array{id: int, title: string}}>
      */
     public static function get(): array
     {
@@ -52,7 +52,9 @@ final class NextSteps
             $out[] = [
                 'key' => (string) $key,
                 'says' => (string) $situation['says'],
-                'stage' => (string) $situation['stage'],
+                'headline' => (string) $situation['headline'],
+                'answer' => (string) $situation['answer'],
+                'stage' => self::stage($situation['stage']),
                 'title' => $template->title,
                 'slug' => $template->slug,
                 'total' => count($template->steps),

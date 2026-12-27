@@ -227,7 +227,8 @@ if (nx) {
     const carry = (stage) => {
         if (!join) return;
         const url = new URL(join.href);
-        url.searchParams.set('stage', stage);
+        if (stage) url.searchParams.set('stage', stage);
+        else url.searchParams.delete('stage');
         join.href = url.toString();
     };
     nx.addEventListener('change', (e) => {

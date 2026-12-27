@@ -63,7 +63,7 @@ final class HomepageVersions
         'next' => [
             'name' => 'The next step page',
             'live' => null,
-            'about' => '"Every business has a next step. Find yours." The visitor says where they are and sees a real process, its first steps, the tools that do the work and an answered question.',
+            'about' => 'Six everyday business worries, each with its own title: "You have the idea. Where do you begin?" The visitor picks the one that sounds like them and sees the answer, a real process and its first step.',
             'view' => 'home.next.page',
         ],
     ];
