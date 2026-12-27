@@ -47,9 +47,9 @@
         <p class="ix-hint">Recorded from the homepage's join buttons since R-73. "Anywhere else" is every other way people signed up.</p>
 
         {{-- Owner brief, 2026-12-27: the homepages beside each other. Presses are counts; accounts are people. --}}
-        <section class="ix-panel ix-panel--clip ix-vgap" aria-label="Homepages compared" data-homepages-compared>
+        <section class="ix-panel ix-panel--clip ix-vgap" data-homepages-compared>
             <div class="ix-panel__head"><h2>Homepages compared</h2></div>
-            <div class="ix-tablewrap">
+            <div class="ix-tablewrap" tabindex="0" role="region" aria-label="Homepages compared, scrolls sideways">
                 <table class="ix-table ix-adm__table">
                     <thead><tr><th scope="col">Homepage</th><th scope="col" class="num">Times shown</th><th scope="col" class="num">Create account pressed</th><th scope="col" class="num">Accounts created</th><th scope="col" class="num">Accounts per 100 shown</th><th scope="col" class="num">Email confirmed</th><th scope="col" class="num">Business created</th><th scope="col" class="num">Sign in pressed</th><th scope="col" class="num">Signed in</th></tr></thead>
                     <tbody>
