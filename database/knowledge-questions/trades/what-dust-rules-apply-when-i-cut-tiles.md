@@ -17,7 +17,7 @@ Your helper cuts porcelain with a grinder on the veranda. Everything is white wi
 In short
 Tile, concrete and screed dust can contain silica, and the law treats it as a hazardous chemical. Whether you employ people or work alone, you must have the exposure assessed and recorded, and you must protect yourself and the people around you. Water or extraction at the blade comes first, and a mask comes last. An employer must also train people and, where the assessment shows it, arrange air tests and medical checks.
 
-Why silica is different. The most dangerous part is too fine to see. It goes deep into the lungs and the damage does not heal. The Hazardous Chemical Agents Regulations of 2021 list quartz, the common form of silica, as a cause of cancer. The table sets a maximum of 0.1 milligrams in each cubic metre of air for the finest dust, averaged over eight hours. A clear-looking room can still be over it. A silica notice of 28 March 2025 changed the rules for mines, not for tilers. The aim is as far below the maximum as you reasonably can.
+Why silica is different. The most dangerous part is too fine to see. It goes deep into the lungs and the damage does not heal. The Hazardous Chemical Agents Regulations of 2020 list quartz, the common form of silica, as a cause of cancer. The table sets a maximum of 0.1 milligrams in each cubic metre of air for the finest dust, averaged over eight hours. A clear-looking room can still be over it. A silica notice of 28 March 2025 changed the rules for mines, not for tilers. The aim is as far below the maximum as you reasonably can.
 
 What the regulations ask
 - Assess: a written assessment at the start, and again at intervals of no more than two years, or sooner when the work changes.
@@ -57,7 +57,7 @@ Take a photograph of how you cut tiles now. Send it to an approved inspection au
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Regulations for Hazardous Chemical Agents, 2021, Government Gazette 44348 (limits in Annexure 2, Table 2): https://www.gov.za/sites/default/files/gcis_document/202103/44348rg11263gon280.pdf
+Regulations for Hazardous Chemical Agents, 2020, Government Gazette 44348 (limits in Annexure 2, Table 2): https://www.gov.za/sites/default/files/gcis_document/202103/44348rg11263gon280.pdf
 Regulation 2 (who is covered), Acts Online: https://www.acts.co.za/occupational-health-and-safety-act-1993/r280_2__scope_of_application.php
 Regulation 5 (assessment), Acts Online: https://www.acts.co.za/occupational-health-and-safety-act-1993/r280_5__assessment_of_exposure.php
 Regulation 6 (air monitoring), Acts Online: https://www.acts.co.za/occupational-health-and-safety-act-1993/r280_6__air_monitoring.php

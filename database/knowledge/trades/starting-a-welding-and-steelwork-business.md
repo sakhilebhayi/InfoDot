@@ -158,7 +158,7 @@ Property people: offer managing agents one yearly check of gates and balustrades
 Builders: ask for drawings, payment dates and how much is held back until the end, called retention. Start with one small job.
 Farms and factories: offer a fixed call-out fee and a clear list of what you do not weld.
 Government: register on the Central Supplier Database and with CIDB. Class SL covers structural steelwork, SQ covers steel and precast fencing, and carports are listed under GB, general building. CIDB grade 1 has no qualifying criteria and the fee is R450. CIDB says subcontractors do not yet need to register.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026, until December 2026, and says that failing to register may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the agreement or the delivery, whichever is later.
+Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the agreement or the delivery, whichever is later.
 Done when: ten people have received a quote, and you know why each said yes or no.
 
 ## Do the work and run the week

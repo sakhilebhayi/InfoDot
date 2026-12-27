@@ -161,7 +161,7 @@ Renovators: give plumbers, tilers and bathroom builders one clear promise, for e
 Agents and insurers: offer a call-out fee, a response time and a photograph report for broken panes.
 Shops and builders: ask for drawings, the window schedule, payment dates, the money held back until the end, called retention, and who signs the glass.
 Government: register on the Central Supplier Database and with CIDB. Class SG covers glazing, curtain walls and shopfronts. CIDB grade 1 has no qualifying criteria and the fee is R450. CIDB says subcontractors do not yet need to register.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026, until December 2026, and says that failing to register may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the agreement or the delivery, whichever is later. That is a real risk with made to order windows, so ask an attorney about your terms.
+Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the agreement or the delivery, whichever is later. That is a real risk with made to order windows, so ask an attorney about your terms.
 Done when: ten people have received a quote, and you know why each said yes or no.
 
 ## Do the work and run the week
