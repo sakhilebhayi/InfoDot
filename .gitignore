@@ -37,3 +37,5 @@ yarn-error.log
 /tests/Browser/playwright-report/
 /test-results/
 /playwright-report/
+# Put there on the server by the deploy, from tools/web/dot-ui.htaccess
+/public/dot-ui/.htaccess

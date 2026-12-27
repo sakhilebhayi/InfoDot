@@ -4,10 +4,8 @@
 .ix-dir__head { display: grid; gap: 14px; margin-bottom: 24px; }
 .ix-dir__head .ix-lede { margin: 0; max-width: 64ch; }
 .ix-dir__form { display: grid; gap: 12px; }
-.ix-dir__bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; max-width: 880px; }
-.ix-dir__bar > .material-symbols-rounded { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--ix-text-3); pointer-events: none; }
-.ix-dir__bar .ix-input, .ix-dir__bar .ix-select { height: 56px; padding-left: 50px; font-size: var(--dot-text-body-lg-size); background: var(--ix-panel); border-color: var(--ix-rule-strong); }
-.ix-dir__bar .ix-btn { height: 56px; padding: 0 26px; font-size: var(--dot-text-body-size); }
+/* The directory's search is the top bar's pill (owner, 2026-12-15); its arrow submits the filters too. */
+.ix-dir__bar { max-width: 880px; }
 .ix-dir__filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 12px; }
 .ix-dir__filter { display: grid; gap: 4px; min-width: 0; font-size: var(--dot-text-body-sm-size); font-weight: 600; color: var(--ix-text-3); }
 .ix-dir__filter .ix-input, .ix-dir__filter .ix-select { width: auto; min-width: 150px; max-width: 100%; height: 36px; }
@@ -135,9 +133,6 @@
     .ix-dir__more > summary::-webkit-details-marker { display: none; }
     .ix-dir__more[open] > summary { margin-bottom: 10px; }
     .ix-dir__more .ix-hint { margin: 0; }
-    .ix-dir__bar { grid-template-columns: minmax(0, 1fr); }
-    .ix-dir__bar .ix-btn { width: 100%; }
-    .ix-dir__bar > .material-symbols-rounded { top: 28px; }
     .ix-dir__filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .ix-dir__filter .ix-input { width: 100%; min-width: 0; }
     .ix-dir__filters .ix-btn { grid-column: 1 / -1; }

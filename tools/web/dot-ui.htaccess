@@ -1,0 +1,10 @@
+# Copied beside the live dot-ui files by the deploy (deploy.yml, "dot-ui"): how long a browser keeps the shared header's files.
+# It is InfoDot's own, so it is not kept in public/dot-ui, which holds only what the shared package put there.
+#
+# The page links the stylesheet and script with a fingerprint of their contents (dot-ui.min.css?v=ca0b9342fa63), so a changed
+# file has a new address and the old one can be kept for a year. Fonts and logos have no fingerprint: seven days.
+# "set", not "always set": a missing file must not be remembered as missing.
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=604800"  "expr=%{REQUEST_URI} =~ m#\.(woff2|png|svg|webp)$#"
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ m#^v=[0-9a-f]{12}$#"
+</IfModule>

@@ -8,12 +8,8 @@
         <h1 class="ix-h1 pg-title">What do you know how to do?</h1>
         <p class="ix-lede">Type a skill you have, a tool you use or a problem you solve. See the businesses it can become, and how to build each one.</p>
 
-        <form class="lp-search sk-search" action="{{ route('skills') }}" method="GET" role="search">
-            <label for="sk-q" class="ix-sr">What you know how to do</label>
-            <span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span>
-            <input id="sk-q" type="search" name="q" class="lp-search__input" value="{{ $words }}" maxlength="120" placeholder="I know how to…" autocomplete="off" required>
-            <button type="submit" class="lp-search__go" aria-label="Find businesses"><x-ix.arrow /></button>
-        </form>
+        <x-dot.search :page="true" id="sk-q" name="q" :action="route('skills')" label="What you know how to do" :value="$words" placeholder="I know how to…"
+                      maxlength="120" required :root-attributes="['class' => 'sk-search']" />
 
         @if ($words !== '')
             <section class="pl-stage" aria-labelledby="found-h">
