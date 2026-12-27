@@ -12,13 +12,13 @@
         <h2 id="work-h">Put it to work</h2>
         <ul>
             @foreach ($guides as $guide)
-                <li><a href="{{ route('solutions.view', ['id' => $guide->id]) }}">{{ $guide->solution_title }}</a><span class="ix-hint">Step by step guide</span></li>
+                <li><a href="{{ route('solutions.view', ['id' => $guide->id]) }}">{{ $guide->solution_title }}</a><div class="ix-hint">Step by step guide</div></li>
             @endforeach
             @foreach ($processes as $process)
-                <li><a href="{{ \App\Support\Knowledge\LinkedContent::processUrl($process, auth()->user()) }}">{{ $process->title }}</a><span class="ix-hint">Business process</span></li>
+                <li><a href="{{ \App\Support\Knowledge\LinkedContent::processUrl($process, auth()->user()) }}">{{ $process->title }}</a><div class="ix-hint">Business process</div></li>
             @endforeach
             @foreach ($platforms as $platform)
-                <li><a href="{{ $platform['url'] }}">{{ $platform['name'] }}</a><span class="ix-hint">{{ $platform['held'] ? 'Open it for your business' : 'See what it does' }}</span></li>
+                <li><a href="{{ $platform['url'] }}">{{ $platform['name'] }}</a><div class="ix-hint">{{ $platform['held'] ? 'Open it for your business' : 'See what it does' }}</div></li>
             @endforeach
         </ul>
     </section>
