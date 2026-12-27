@@ -138,7 +138,7 @@
                 <p class="ix-hint">Nothing is chosen for you.</p>
             </fieldset>
 
-            <details @if (old('stage') || old('size_band') || old('objectives')) open @endif>
+            <details @if (old('stage', $chosenStage ?? null) || old('size_band') || old('objectives')) open @endif>
                 <summary class="ix-btn ix-btn--ghost">Tell us more (optional)</summary>
                 <p class="ix-hint">This only helps us suggest the platforms that fit. Skip it if you like.</p>
 
@@ -147,9 +147,10 @@
                     <select id="stage" name="stage" class="ix-select">
                         <option value="">Prefer not to say</option>
                         @foreach ($stages as $key => $label)
-                            <option value="{{ $key }}" @selected(old('stage') === $key)>{{ $label }}</option>
+                            <option value="{{ $key }}" @selected(old('stage', $chosenStage ?? null) === $key)>{{ $label }}</option>
                         @endforeach
                     </select>
+                    @if ($chosenStage ?? null)<p class="ix-hint">From what you chose on the homepage. Change it if it isn't right.</p>@endif
                 </div>
 
                 <div class="ix-field">

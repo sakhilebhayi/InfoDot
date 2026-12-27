@@ -30,8 +30,13 @@
     // Owner, 2026-12-12: real businesses from the Business Network, the named ones first, then the most complete profiles the viewer may see.
     $network = \App\Support\NetworkShowcase::for(auth()->user());
     $maxLaw = max([1, ...array_values($lib['laws'])]);
+    // The next step page (home/next/page) is this page with its own hero, description and join words, and without the picker its hero already is.
+    $hero ??= 'partials.home-hero';
+    $joinWords ??= 'Set up your office';
+    $picksInHero ??= false;
+    $pageDescription ??= 'InfoDot is a digital office for building, managing and growing a business: '.($lib['count'] > 0 ? $lib['count'].' ' : '').'step-by-step business processes, the Dot platforms that do the work, and a place to track progress.';
 @endphp
-<x-public-layout landing title="InfoDot" description="InfoDot is a digital office for building, managing and growing a business: {{ $lib['count'] > 0 ? $lib['count'].' ' : '' }}step-by-step business processes, the Dot platforms that do the work, and a place to track progress.">
+<x-public-layout landing title="InfoDot" :description="$pageDescription">
     {{-- Who publishes this site, for search engines (R-17 §13.3). Facts only: name, address, contact page. --}}
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org',
@@ -41,8 +46,10 @@
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
-    @include('partials.home-hero')
+    @include($hero)
 
+    {{-- The next step page's hero ends in a row of six themes, so the index is left out under it (owner, 2026-12-27: declutter). --}}
+    @unless ($picksInHero)
     {{-- The chain the brief puts at the centre (know, learn, get the tools, do, track, improve), doubling as the page's own index. --}}
     <nav class="ho-chain" aria-label="How InfoDot works">
         <ol class="ho-wrap ho-chain__list" role="list">
@@ -55,6 +62,7 @@
             <li><a href="#different"><strong>Improve</strong><span>Measures on every process</span></a></li>
         </ol>
     </nav>
+    @endunless
 
     {{-- The owner's line (2026-12-24): said once, right under the page's index, in the owner's own words. --}}
     <section class="ho-promise" aria-label="What InfoDot is for">
@@ -63,6 +71,7 @@
         </div>
     </section>
 
+    @unless ($picksInHero)
     {{-- Know what to do: where the business is today, with the real processes at that level. Without the script every level is shown. --}}
     <section class="ho-sec" id="where" aria-labelledby="where-title" data-hp-reach="where">
         <div class="ho-wrap">
@@ -109,6 +118,8 @@
             @endif
         </div>
     </section>
+
+    @endunless
 
     {{-- Learn how: the library itself. Anyone can read the titles; opening one is for a business (ProcessLibraryController). --}}
     <section class="ho-sec ho-sec--rule" id="library" aria-labelledby="library-title" data-hp-reach="library">
@@ -425,7 +436,7 @@
     {{-- On a phone, the join button stays in reach between the hero and the close (landing.js shows and hides it). --}}
     @guest
         <div class="hs-bar" data-hs-bar hidden>
-            <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">Set up your office</a>
+            <a href="{{ route('register', ['from' => 'hero']) }}" class="ix-btn ix-btn--primary">{{ $joinWords }}</a>
             <span><a href="{{ route('login') }}">Sign in</a></span>
         </div>
     @endguest

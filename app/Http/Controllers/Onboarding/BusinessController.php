@@ -20,6 +20,7 @@ use App\Services\Web\FetchFailed;
 use App\Services\Web\UnsafeUrl;
 use App\Support\Capture\Capture;
 use App\Support\Industry;
+use App\Support\NextSteps;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -269,6 +270,7 @@ class BusinessController extends Controller
             'industries' => Industry::options(),
             'visibility' => TeamProfile::VISIBILITY,
             'stages' => config('onboarding.stages'),
+            'chosenStage' => $another ? null : NextSteps::stage(session('signup.stage')),
             'sizeBands' => config('onboarding.size_bands'),
             'objectives' => config('onboarding.objectives'),
             'maxObjectives' => (int) config('onboarding.max_objectives'),

@@ -219,6 +219,54 @@ if (picker) {
     choose('1');
 }
 
+// The next step page: the situation chosen in the hero goes with the visitor to sign-up, so they are not asked it again. The sheets
+// themselves change with CSS alone.
+const nx = document.querySelector('[data-nx]');
+if (nx) {
+    const join = nx.querySelector('[data-nx-join]');
+    const carry = (stage) => {
+        if (!join) return;
+        const url = new URL(join.href);
+        if (stage) url.searchParams.set('stage', stage);
+        else url.searchParams.delete('stage');
+        join.href = url.toString();
+    };
+    nx.addEventListener('change', (e) => {
+        if (e.target.name !== 'nx-where') return;
+        nx.classList.remove('is-playing'); // the visitor has chosen, so the slides wait
+        carry(e.target.dataset.stage);
+    });
+    // The other photographs are fetched once the page has loaded, so a choice shows its picture at once.
+    // Then the slides start changing by themselves. A slide the visitor did not choose is not counted as a choice and is not carried to sign-up.
+    const slides = [...nx.querySelectorAll('input[name="nx-where"]')];
+    const still = nx.querySelector('.nx-still input');
+    const begin = () => {
+        nx.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+        nx.classList.add('is-ready');
+        if (slides.length > 1 && (slides[0].checked || !slides.some((s) => s.checked))) nx.classList.add('is-playing');
+    };
+    if (document.readyState === 'complete') begin();
+    else window.addEventListener('load', begin);
+    nx.addEventListener('animationend', (e) => {
+        if (e.animationName !== 'nx-fill') return;
+        slides[(slides.findIndex((s) => s.checked) + 1) % slides.length].checked = true;
+    });
+    // Nobody loses what they are reading or about to press: the slides wait while the pointer or the keyboard is on the words.
+    const waits = { pointer: false, keyboard: false };
+    const wait = (why, on) => { waits[why] = on; nx.classList.toggle('is-held', waits.pointer || waits.keyboard); };
+    nx.querySelectorAll('.nx__text, .nx-next').forEach((part) => {
+        part.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wait('pointer', true); });
+        part.addEventListener('pointerleave', () => wait('pointer', false));
+    });
+    nx.addEventListener('focusin', (e) => wait('keyboard', e.target !== still && e.target.matches(':focus-visible')));
+    nx.addEventListener('focusout', () => wait('keyboard', false));
+    // Pressing play again also restarts slides that stopped because the visitor chose one.
+    still?.addEventListener('change', () => { if (!still.checked) nx.classList.add('is-playing'); });
+    // A browser that restores the page may restore another choice than the first.
+    const chosen = nx.querySelector('input[type="radio"]:checked');
+    if (chosen && !chosen.defaultChecked) carry(chosen.dataset.stage);
+}
+
 // Finding a process by its title, from the titles already on the page. Without the script the field stays hidden and the list is there.
 document.querySelectorAll('[data-ho-find]').forEach((finder) => {
     const field = finder.querySelector('[data-ho-find-input]');
@@ -253,7 +301,7 @@ document.querySelectorAll('[data-ho-find]').forEach((finder) => {
 
 // R-80: what the homepage is doing for its visitors, as counts only. A click on a marked button and the first time each part of the story
 // comes into view are each sent once, with nothing about the visitor: no cookie, no identifier. The page works the same if nothing arrives.
-const trackBase = document.querySelector('[data-hp-track]')?.dataset.hpTrack;
+const trackBase = document.querySelector('[data-hp-track]')?.dataset.hpTrack ?? document.body.dataset.homeTrack;
 const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
 if (trackBase && csrf && navigator.sendBeacon) {
     const sent = new Set();
@@ -270,6 +318,17 @@ if (trackBase && csrf && navigator.sendBeacon) {
         // The hero's main button also says which question was showing when it was pressed.
         send(link.dataset.hpEvent === 'hero_cta' ? `hero_cta_q${hqCurrent + 1}` : link.dataset.hpEvent);
     });
+    // Which homepage was shown, and whether "Create account" or "Sign in" was pressed anywhere on it, header included (owner brief, 2026-12-27).
+    const shown = document.body.dataset.homeShown;
+    if (shown) {
+        send(`shown_${shown}`);
+        document.addEventListener('click', (e) => {
+            const path = e.target.closest('a[href]')?.pathname;
+            if (path === '/register') send(`join_${shown}`);
+            if (path === '/login') send(`signin_${shown}`);
+        });
+    }
+    document.querySelector('[data-nx]')?.addEventListener('change', (e) => { if (e.target.name === 'nx-where') send(`pick_${e.target.value}`); });
     if ('IntersectionObserver' in window) {
         const seen = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {

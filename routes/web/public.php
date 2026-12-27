@@ -30,6 +30,7 @@ use App\Http\Middleware\VerifyCsrfToken;
 use App\Services\Sso\PlatformContext;
 use App\Support\HomepageVersions;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Http\Request;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
@@ -43,8 +44,11 @@ use Laravel\Jetstream\Http\Middleware\AuthenticateSession;
 Route::post('/csp-report', CspReportController::class)->middleware('throttle:60,1,csp-report')->name('csp.report');
 Route::get('/ready', ReadinessController::class)->middleware('throttle:60,1,ready')->name('ready');
 // Owner, 2026-12-26: the official account chooses which homepage visitors see (App\Support\HomepageVersions, /admin/homepage).
-Route::get('/', function () {
-    return view(HomepageVersions::view());
+Route::get('/', function (Request $request) {
+    $version = HomepageVersions::current();
+    HomepageVersions::shown($request, $version);
+
+    return view(HomepageVersions::view($version));
 })->name('welcome');
 
 // R-80: the homepage reports what it is doing as counts (button presses, how far the story is read). Nothing about the visitor is kept.
