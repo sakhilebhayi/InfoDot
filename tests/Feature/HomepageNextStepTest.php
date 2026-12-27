@@ -111,7 +111,7 @@ class HomepageNextStepTest extends TestCase
     public function test_a_process_that_is_not_published_is_left_out(): void
     {
         $this->publish();
-        ProcessTemplate::where('slug', 'writing-standard-operating-procedures')->update(['status' => ProcessTemplate::IN_REVIEW, 'updated_at' => now()->addMinute()]);
+        ProcessTemplate::where('slug', 'setting-up-departments-as-the-business-grows')->update(['status' => ProcessTemplate::IN_REVIEW, 'updated_at' => now()->addMinute()]);
 
         $this->get('/')->assertOk()->assertDontSee('id="nx-systems"', false)->assertSee('id="nx-begin"', false);
     }

@@ -22,28 +22,28 @@ return [
     */
     'next_steps' => [
         'begin' => [
-            'says' => "I don't know where to begin",
-            'headline' => 'You have the idea. Where do you begin?',
-            'answer' => 'Start by testing it, before you spend money on it.',
+            'says' => "I have an idea I haven't started",
+            'headline' => 'How long has it been just an idea?',
+            'answer' => 'Get it onto one page, then test it before you spend money on it.',
             'process' => 'testing-a-business-idea', 'question' => 'how-to-know-if-a-business-idea-is-viable', 'stage' => 'idea',
         ],
         'systems' => [
-            'says' => 'Everything depends on me',
-            'headline' => 'Would your business run for a week without you?',
-            'answer' => 'Write down how the work is done, and other people can do it too.',
-            'process' => 'writing-standard-operating-procedures', 'question' => 'how-to-build-systems-that-work-without-me', 'stage' => 'running',
+            'says' => 'I have no proper systems',
+            'headline' => 'Still running your business without systems?',
+            'answer' => 'Use systems from InfoDot, to build yours by department or trade skill.',
+            'process' => 'setting-up-departments-as-the-business-grows', 'question' => 'how-to-build-systems-that-work-without-me', 'stage' => 'running',
         ],
         'next' => [
-            'says' => "I don't know what to do next",
-            'headline' => 'Busy every day, but what should you do next?',
-            'answer' => "Choose the year's goals, and let them decide what comes first.",
+            'says' => "I can't tell what matters most",
+            'headline' => 'Everything feels urgent. What matters most?',
+            'answer' => 'Choose three to five goals for the year, and work on those first.',
             'process' => 'setting-yearly-goals-and-reviewing-them-monthly', 'question' => 'how-to-plan-my-week-as-a-business-owner', 'stage' => 'running',
         ],
         // Somebody at any stage looks for guidance, so this one carries none.
         'guidance' => [
-            'says' => "I can't find advice I trust",
-            'headline' => "Who do you ask when you're not sure?",
-            'answer' => 'Read researched answers that name their sources, then follow the steps.',
+            'says' => 'Everyone tells me something different',
+            'headline' => 'Everyone has advice. Whose can you trust?',
+            'answer' => 'Read researched answers that name their sources, and check them yourself.',
             'process' => 'setting-prices-that-cover-your-costs', 'question' => 'how-do-i-know-if-my-prices-are-too-low', 'stage' => null,
         ],
         'alone' => [
