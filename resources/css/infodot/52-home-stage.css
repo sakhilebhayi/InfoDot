@@ -61,9 +61,9 @@
 .ix-hs-path a:hover { text-decoration: underline; }
 
 .ix-hs-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-.ix-hs-days > li { min-width: 0; padding: 10px 10px 8px; border-top: 3px solid var(--ix-rule); border-radius: 0 0 8px 8px; }
+.ix-hs-days > li { min-width: 0; padding: 10px 10px 8px; border-top: 3px solid var(--ix-rule); }
 .ix-hs-weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.ix-hs-weeks > li { min-width: 0; padding: 10px 12px; border-top: 3px solid var(--ix-rule); border-radius: 0 0 8px 8px; }
+.ix-hs-weeks > li { min-width: 0; padding: 10px 12px; border-top: 3px solid var(--ix-rule); }
 .ix-hs-days > li.is-today, .ix-hs-weeks > li.is-today { background: var(--ix-sunken); border-top-color: var(--ix-stencil); }
 .ix-hs-days > .is-today .ix-hs-none, .ix-hs-weeks > .is-today .ix-hs-none { color: var(--ix-text-2); }
 .ix-hs-days h3, .ix-hs-weeks h3 { margin: 0; }
