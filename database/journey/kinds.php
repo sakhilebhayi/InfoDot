@@ -24,8 +24,8 @@
 return [
     'kinds' => [
         // Shops
-        'shop' => ['name' => 'Shop', 'industry' => 'retail', 'words' => ['store', 'retail shop', 'general dealer', 'gift shop', 'convenience store'], 'question' => null, 'traits' => ['stock', 'premises']],
-        'spaza-shop' => ['name' => 'Spaza or tuck shop', 'industry' => 'retail', 'words' => ['spaza', 'tuck shop', 'tuckshop', 'house shop'], 'question' => 'how-to-start-a-spaza-shop-or-tuck-shop', 'traits' => ['stock', 'premises', 'food']],
+        'shop' => ['name' => 'Shop', 'industry' => 'retail', 'words' => ['store', 'retail shop', 'gift shop'], 'question' => null, 'traits' => ['stock', 'premises']],
+        'spaza-shop' => ['name' => 'Spaza, tuck shop or convenience store', 'industry' => 'retail', 'words' => ['spaza', 'tuck shop', 'tuckshop', 'house shop', 'general dealer', 'grocery'], 'question' => 'how-to-start-a-spaza-shop-or-tuck-shop', 'traits' => ['stock', 'premises', 'food']],
         'clothing-shop' => ['name' => 'Clothing shop or boutique', 'industry' => 'retail', 'words' => ['clothes', 'fashion shop', 'boutique', 'shoes'], 'question' => 'how-to-start-a-clothing-shop-or-boutique', 'traits' => ['stock', 'premises']],
         'hardware-store' => ['name' => 'Hardware store', 'industry' => 'retail', 'words' => ['tools', 'paint shop', 'building supplies'], 'question' => 'how-to-start-a-hardware-store', 'traits' => ['stock', 'premises']],
         'online-shop' => ['name' => 'Online shop', 'industry' => 'retail', 'words' => ['e-commerce', 'ecommerce', 'selling online', 'web shop'], 'question' => 'how-to-start-an-online-shop', 'traits' => ['stock']],
@@ -35,7 +35,7 @@ return [
         'bakery' => ['name' => 'Bakery', 'industry' => 'hospitality', 'words' => ['baker', 'baking', 'cakes', 'bread', 'confectionery'], 'question' => 'how-to-start-a-bakery', 'traits' => ['stock', 'premises', 'equipment', 'food']],
         'catering' => ['name' => 'Catering', 'industry' => 'hospitality', 'words' => ['caterer', 'cooking for events', 'function food'], 'question' => 'how-to-start-a-catering-business', 'traits' => ['jobs', 'equipment', 'food']],
         'food-truck' => ['name' => 'Food truck or food stall', 'industry' => 'hospitality', 'words' => ['mobile food', 'street food', 'food trailer', 'market stall'], 'question' => 'how-to-start-a-food-truck-or-mobile-food-stall', 'traits' => ['stock', 'equipment', 'food']],
-        'guest-house' => ['name' => 'Guest house or B&B', 'industry' => 'hospitality', 'words' => ['bed and breakfast', 'bnb', 'accommodation', 'lodge', 'rooms'], 'question' => 'how-to-start-a-guest-house-or-bnb', 'traits' => ['premises', 'food']],
+        'guest-house' => ['name' => 'Guest house or B&B', 'industry' => 'hospitality', 'words' => ['bed and breakfast', 'bnb', 'accommodation', 'lodge', 'rooms'], 'question' => 'how-to-start-a-guest-house-or-bnb', 'traits' => ['premises']],
 
         // Building and repairs
         'builder' => ['name' => 'Building contractor', 'industry' => 'construction', 'words' => ['builder', 'building', 'construction', 'bricklayer', 'houses'], 'question' => 'how-to-start-a-building-or-construction-business', 'traits' => ['jobs', 'equipment']],

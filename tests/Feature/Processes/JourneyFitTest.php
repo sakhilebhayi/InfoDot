@@ -195,6 +195,24 @@ class JourneyFitTest extends TestCase
         $this->assertSame(JourneyFit::LEFT_OUT, $this->label('preparing-the-employment-equity-plan-and-report'));
     }
 
+    public function test_the_second_reading_of_the_rules_holds(): void
+    {
+        // Somebody selling food alone needs the training too, and still keeps food to sell when they call it a service.
+        $this->is('food-truck', ['stage' => 'running', 'business_type' => 'informal', 'offering' => 'services'], JourneySetting::NONE);
+        $this->assertSame(JourneyFit::MUST, $this->label('training-food-handlers-and-keeping-the-records'));
+        $this->assertSame(JourneyFit::MUST, $this->label('paying-provisional-tax'));
+        $this->assertSame(JourneyFit::SHOULD, $this->label('monthly-stock-count'));
+
+        // A guest house may serve no food, so it is not told that the law applies.
+        $this->is('guest-house', ['stage' => 'running']);
+        $this->assertSame(JourneyFit::OPTIONAL, $this->label('doing-the-daily-food-safety-checks'));
+
+        $this->is('vegetable-farm', ['stage' => 'running', 'business_type' => 'cooperative', 'employee_count' => 3]);
+        $this->assertSame(JourneyFit::MUST, $this->label('filing-the-company-annual-return'));
+        $this->assertSame(JourneyFit::MUST, $this->label('approving-and-recording-leave'));
+        $this->assertSame(JourneyFit::SHOULD, $this->label('keeping-working-time-and-overtime-records'));
+    }
+
     public function test_what_the_business_says_it_sells_comes_before_what_its_kind_usually_sells(): void
     {
         $this->is('consulting', ['stage' => 'running', 'offering' => 'products']);

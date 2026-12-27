@@ -18,11 +18,13 @@
  */
 
 $trading = ['starting', 'running', 'growing', 'established'];
-$own = ['sole_proprietor', 'partnership'];
+$own = ['sole_proprietor', 'partnership', 'informal'];
 $happens = 'Only when it happens. Knowing where it is saves time on the day.';
 $food = 'https://www.health.gov.za/wp-content/uploads/2024/10/Regulations-governing-general-hygiene-requirements-for-food-premises-the-transport-of-food-and-related-matters-R638-of-2018.pdf';
 $bcea = 'https://admin.labour.gov.za/DocumentCenter/Acts/Basic%20Conditions%20of%20Employment/Act%20-%20Basic%20Conditions%20of%20Employment.pdf';
-$ohsa = 'https://www.gov.za/documents/occupational-health-and-safety-act';
+$ohsa = 'https://www.labour.gov.za/DocumentCenter/Acts/Occupational%20Health%20and%20Safety/Occupational%20Health%20and%20Safety%20Act,%201993.pdf';
+$provisional = 'https://www.sars.gov.za/types-of-tax/provisional-tax/';
+$companyTax = 'https://www.sars.gov.za/types-of-tax/corporate-income-tax/';
 
 return [
     'default' => 'Good practice for most businesses.',
@@ -30,7 +32,7 @@ return [
     'rules' => [
         // ---------------------------------------------------------------- 1. Business foundations
         'testing-a-business-idea' => [
-            ['label' => 'must', 'when' => ['stage' => ['idea']], 'before' => 'working-out-start-up-costs-and-a-first-budget', 'reason' => 'Find out whether people will pay before you work out what it costs to start.'],
+            ['label' => 'should', 'when' => ['stage' => ['idea']], 'reason' => 'Find out whether people will pay before you spend money on starting.'],
             ['label' => 'optional', 'when' => ['stage' => ['running', 'growing', 'established']], 'reason' => 'The business already sells. Use it again for a new idea.'],
         ],
         'defining-what-you-sell-and-to-whom' => [
@@ -57,6 +59,7 @@ return [
         ],
         'registering-the-business' => [
             ['label' => 'left_out', 'when' => ['registered' => true], 'reason' => 'The business already has a registration number.'],
+            ['label' => 'should', 'when' => ['legal' => ['company', 'cooperative']], 'reason' => 'You said this is a registered business. Add its registration number to your business details, or register it here.'],
             ['label' => 'optional', 'when' => ['legal' => $own], 'reason' => 'You trade in your own name, so there is no company to register. Use this if you decide to form one.'],
             ['label' => 'should', 'when' => [], 'reason' => 'You may trade in your own name, but many customers and lenders ask for a registered company.'],
         ],
@@ -65,19 +68,21 @@ return [
         ],
         'registering-for-income-tax-and-provisional-tax' => [
             ['label' => 'must', 'when' => ['legal' => ['company'], 'stage' => $trading], 'before' => 'filing-the-company-income-tax-return', 'reason' => 'SARS usually gives a new company its tax number by itself. You need that number, and access to eFiling, before the company can file.'],
-            ['label' => 'must', 'when' => ['legal' => $own, 'stage' => $trading], 'source' => 'https://www.sars.gov.za/types-of-tax/provisional-tax/', 'reason' => 'What the business earns is your own income for tax, and someone who earns business income pays tax during the year.'],
+            ['label' => 'must', 'when' => ['legal' => $own, 'stage' => $trading], 'source' => $provisional, 'reason' => 'What the business earns is your own income for tax, and SARS expects a return and an estimate during the year from anyone who earns business income.'],
+            ['label' => 'should', 'when' => [], 'reason' => 'If the business earns money, the law probably requires this. Say what the business is in law to see what applies.'],
         ],
         'getting-a-trading-licence-and-zoning-approval' => [
-            ['label' => 'must', 'when' => ['food' => true, 'stage' => $trading], 'source' => $food, 'reason' => 'A place where food is handled for the public needs a Certificate of Acceptability. Selling meals can also need a business licence.'],
-            ['label' => 'should', 'when' => [], 'reason' => 'Some work needs a licence, and your municipality decides what may be done where, even at home. Check before you spend.'],
+            ['label' => 'must', 'when' => ['food' => true, 'stage' => $trading], 'source' => $food, 'reason' => 'A place where food is made, kept or sold needs a Certificate of Acceptability, even a stall or a home kitchen. Selling meals can also need a business licence.'],
+            ['label' => 'should', 'when' => [], 'reason' => 'Some work needs a licence, and your municipality decides what may be done where, even at home. If you sell or serve any food, you also need a Certificate of Acceptability.'],
         ],
         'opening-the-business-bank-account' => [
-            ['label' => 'must', 'when' => ['stage' => $trading], 'before' => 'monthly-bookkeeping-close', 'reason' => 'The monthly books start from the business bank statement.'],
+            ['label' => 'must', 'when' => ['legal' => ['company'], 'stage' => $trading], 'before' => 'monthly-bookkeeping-close', 'reason' => 'The company\'s money is separate from yours, and its monthly books start from its own bank statement.'],
+            ['label' => 'should', 'when' => [], 'reason' => 'A separate account keeps business money apart from your own and makes the books much easier.'],
         ],
 
         // ---------------------------------------------------------------- 2. Setting up the business
         'setting-up-bookkeeping-from-day-one' => [
-            ['label' => 'must', 'when' => ['stage' => $trading], 'source' => 'https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/record-keeping/', 'reason' => 'A business must keep records that show what it earned and spent, and SARS may ask to see them.'],
+            ['label' => 'must', 'when' => ['stage' => $trading], 'source' => 'https://www.sars.gov.za/client-segments/record-keeping/', 'reason' => 'A business must keep records that show what it earned and spent, and SARS may ask to see them.'],
         ],
         'writing-a-privacy-notice-and-meeting-popia-basics' => [
             ['label' => 'must', 'when' => ['stage' => $trading], 'source' => 'https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf', 'reason' => 'POPIA applies to every business that keeps names, numbers or other details of people.'],
@@ -109,19 +114,24 @@ return [
         // ---------------------------------------------------------------- 3. Running the business
         'filing-the-company-annual-return' => [
             ['label' => 'must', 'when' => ['legal' => ['company'], 'stage' => $trading], 'source' => 'https://annualreturns.cipc.co.za/docs/FAQ_Annual_Returns.pdf', 'reason' => 'Every company files a return with CIPC each year, even when it did not trade.'],
-            ['label' => 'left_out', 'when' => ['legal' => $own], 'reason' => 'Only companies and close corporations file this.'],
-            ['label' => 'optional', 'when' => [], 'reason' => 'Only if the business is a registered company. If it is, the law requires it.'],
+            ['label' => 'must', 'when' => ['legal' => ['cooperative'], 'stage' => $trading], 'source' => 'https://www.cipc.co.za/?p=21705', 'reason' => 'A cooperative files a return with CIPC each year. This process is written for companies, so follow the steps CIPC gives for cooperatives.'],
+            ['label' => 'left_out', 'when' => ['legal' => $own], 'reason' => 'Companies, close corporations and cooperatives file this. You trade in your own name.'],
+            ['label' => 'optional', 'when' => ['legal' => ['non_profit']], 'reason' => 'If your organisation is a registered non-profit company, the law requires this.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only if the business is registered with CIPC. If it is, the law requires it.'],
         ],
         'filing-the-company-income-tax-return' => [
-            ['label' => 'must', 'when' => ['legal' => ['company'], 'stage' => $trading], 'source' => 'https://www.sars.gov.za/faq/faq-when-must-the-itr14-return-be-submitted-to-sars/', 'reason' => 'A company sends SARS its own income tax return every year.'],
+            ['label' => 'must', 'when' => ['legal' => ['company'], 'stage' => $trading], 'source' => $companyTax, 'reason' => 'A company that trades sends SARS its own income tax return every year.'],
+            ['label' => 'must', 'when' => ['legal' => ['cooperative'], 'stage' => $trading], 'source' => $companyTax, 'reason' => 'A cooperative that trades sends SARS its own income tax return every year, as a company does.'],
             ['label' => 'left_out', 'when' => ['legal' => $own], 'reason' => 'You declare what the business earns in your own tax return.'],
-            ['label' => 'optional', 'when' => [], 'reason' => 'Only if the business is a registered company. If it is, the law requires it.'],
+            ['label' => 'optional', 'when' => ['legal' => ['non_profit']], 'reason' => 'If your organisation is a registered non-profit company, the law requires this.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only if the business is registered with CIPC. If it is, the law requires it.'],
         ],
         'year-end-and-the-annual-financial-statements' => [
             ['label' => 'must', 'when' => ['legal' => ['company'], 'stage' => $trading], 'before' => 'filing-the-company-income-tax-return', 'reason' => 'The company tax return is prepared from the financial statements.'],
         ],
         'paying-provisional-tax' => [
-            ['label' => 'must', 'when' => ['legal' => ['company', ...$own], 'stage' => $trading], 'source' => 'https://www.sars.gov.za/types-of-tax/provisional-tax/', 'reason' => 'Companies, and people who earn business income, pay income tax during the year. A business registered for turnover tax uses that instead.'],
+            ['label' => 'must', 'when' => ['legal' => ['company', ...$own], 'stage' => $trading], 'source' => $provisional, 'reason' => 'Companies, and people who earn business income, send SARS an estimate during the year and pay any tax due. If you are registered for turnover tax, you use that instead.'],
+            ['label' => 'should', 'when' => [], 'reason' => 'If the business earns money, the law probably requires this. Say what the business is in law to see what applies.'],
         ],
         'submitting-the-vat-return' => [
             ['label' => 'optional', 'when' => [], 'reason' => 'Only if the business is registered for VAT. If it is, the law requires a return for every tax period.'],
@@ -133,6 +143,7 @@ return [
         'answering-a-legal-claim-or-letter-of-demand' => [['label' => 'optional', 'when' => [], 'reason' => $happens]],
         'handling-returns-and-refunds' => [
             ['label' => 'left_out', 'when' => ['stock' => false], 'reason' => 'You do not usually sell goods that people bring back.'],
+            ['label' => 'should', 'when' => ['stock' => true], 'reason' => 'Customers have a legal right to return faulty goods, so decide now how you will handle it.'],
         ],
         'keeping-a-fixed-asset-register' => [
             ['label' => 'should', 'when' => ['equipment' => true], 'reason' => 'You depend on equipment, and the list helps with tax and insurance.'],
@@ -195,27 +206,35 @@ return [
         'writing-a-job-description-and-advert' => [['label' => 'optional', 'when' => [], 'reason' => 'Only when you are hiring.']],
         'interviewing-and-choosing-a-candidate' => [['label' => 'optional', 'when' => [], 'reason' => 'Only when you are hiring.']],
         'hiring-and-onboarding-an-employee' => [
-            ['label' => 'must', 'when' => ['employs' => ['yes']], 'source' => $bcea, 'reason' => 'An employee must be given the terms of the job in writing when they start.'],
-            ['label' => 'should', 'when' => [], 'reason' => 'You plan to hire. Read it before the first person starts.'],
+            ['label' => 'must', 'when' => ['employs' => ['yes']], 'source' => $bcea, 'reason' => 'Anyone who works for you 24 hours a month or more must get the terms of the job in writing when they start, even if they are your only employee.'],
+            ['label' => 'should', 'when' => ['employs' => ['planning']], 'reason' => 'You plan to hire. Read it before the first person starts.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only once you decide to employ someone.'],
         ],
         'monthly-payroll-and-emp201' => [
-            ['label' => 'must', 'when' => ['employs' => ['yes']], 'source' => 'https://www.sars.gov.za/types-of-tax/pay-as-you-earn/', 'reason' => 'An employer takes tax off pay where it is due and pays it to SARS every month.'],
+            ['label' => 'must', 'when' => ['employs' => ['yes']], 'source' => 'https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/', 'reason' => 'If you pay staff, you usually owe UIF for them every month, even when nobody earns enough to pay tax. Where tax is due, you take it off their pay and send it to SARS.'],
             ['label' => 'optional', 'when' => [], 'reason' => 'Only once you employ someone.'],
         ],
         'workplace-health-and-safety-basics' => [
             ['label' => 'must', 'when' => ['employs' => ['yes']], 'source' => $ohsa, 'reason' => 'Every employer must keep the workplace as safe as is reasonably possible.'],
+            ['label' => 'should', 'when' => [], 'reason' => 'Even when you work alone, you must not put customers or the public in danger.'],
         ],
         'keeping-working-time-and-overtime-records' => [
             ['label' => 'must', 'when' => ['employees' => 5], 'source' => $bcea, 'reason' => 'An employer with five or more people must keep a record of the time each one worked and what they were paid.'],
-            ['label' => 'should', 'when' => [], 'reason' => 'Pay is only right when the hours are.'],
+            ['label' => 'left_out', 'when' => ['employs' => ['none']], 'reason' => 'You said you employ nobody.'],
+            ['label' => 'should', 'when' => ['employs' => ['yes']], 'reason' => 'The law asks this from five employees. With fewer, it is still your proof of what was worked and paid.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only once you employ someone.'],
+        ],
+        'approving-and-recording-leave' => [
+            ['label' => 'must', 'when' => ['employs' => ['yes']], 'source' => $bcea, 'reason' => 'Employees who work 24 hours a month or more have a right to paid leave, so record what is taken.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only once you employ someone.'],
         ],
         'preparing-the-employment-equity-plan-and-report' => [
-            ['label' => 'must', 'when' => ['employees' => 50], 'source' => 'https://www.gov.za/sites/default/files/gcis_document/202304/48418employment-equity-amendment-act42022.pdf', 'reason' => 'An employer of 50 people or more must have an employment equity plan and report on it every year.'],
+            ['label' => 'must', 'when' => ['employees' => 50], 'source' => 'https://ee.labour.gov.za/DMISO/Employment%20Equity%20Regulations.pdf', 'reason' => 'An employer of 50 people or more must have an employment equity plan and report on it every year.'],
             ['label' => 'left_out', 'when' => ['employees_below' => 50], 'reason' => 'It applies from 50 employees.'],
             ['label' => 'optional', 'when' => [], 'reason' => 'Only from 50 employees.'],
         ],
         'running-health-and-safety-representatives-and-the-committee' => [
-            ['label' => 'must', 'when' => ['employees' => 21], 'source' => $ohsa, 'reason' => 'A workplace with more than 20 employees must appoint health and safety representatives in writing.'],
+            ['label' => 'must', 'when' => ['employees' => 21], 'source' => $ohsa, 'reason' => 'Any one workplace with more than 20 employees must have health and safety representatives, chosen in writing.'],
             ['label' => 'left_out', 'when' => ['employees_below' => 21], 'reason' => 'It applies to a workplace with more than 20 employees.'],
             ['label' => 'optional', 'when' => [], 'reason' => 'Only for a workplace with more than 20 employees.'],
         ],
@@ -287,13 +306,17 @@ return [
 
         // ---------------------------------------------------------------- Written for one industry (config/industry_packs.php)
         'doing-the-daily-food-safety-checks' => [
-            ['label' => 'must', 'when' => ['food' => true, 'stage' => $trading], 'source' => $food, 'reason' => 'The person in charge of a food business must keep the premises, the equipment and the food safe every day.'],
+            ['label' => 'must', 'when' => ['food' => true, 'stage' => $trading], 'source' => $food, 'reason' => 'The law makes the person in charge keep the premises, equipment and food safe at all times. A daily check is the simplest way to do it.'],
+            ['label' => 'should', 'when' => ['food' => true], 'reason' => 'The law asks this of you from the first day you sell food.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only if you sell or serve food. If you do, the law requires it.'],
         ],
         'training-food-handlers-and-keeping-the-records' => [
-            ['label' => 'must', 'when' => ['food' => true, 'employs' => ['yes']], 'source' => $food, 'reason' => 'Everyone who handles food must be trained in food safety.'],
+            ['label' => 'must', 'when' => ['food' => true, 'stage' => $trading], 'source' => $food, 'reason' => 'The person in charge and everyone who works with the food must be trained in food safety, even if that is only you.'],
+            ['label' => 'should', 'when' => ['food' => true], 'reason' => 'The law asks this of you from the first day you sell food.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'Only if you sell or serve food. If you do, the law requires it.'],
         ],
         'opening-a-building-site-with-its-safety-file' => [
-            ['label' => 'must', 'when' => ['industry' => ['construction'], 'employs' => ['yes']], 'source' => 'https://www.gov.za/sites/default/files/gcis_document/201409/37305rg10113gon84.pdf', 'reason' => 'A contractor must have a health and safety plan and file for the site before work starts.'],
+            ['label' => 'must', 'when' => ['industry' => ['construction'], 'employs' => ['yes']], 'source' => 'https://www.gov.za/sites/default/files/gcis_document/201409/37305rg10113gon84.pdf', 'reason' => 'If you employ people and build, repair or renovate, the law asks for a health and safety plan and a file on site before work starts. This covers small jobs too.'],
         ],
     ],
 ];

@@ -63,7 +63,8 @@ class JourneyFacts
             // What the business says it sells comes before what its kind usually sells.
             'stock' => match ($offering) {
                 'products', 'both' => true,
-                'services' => false,
+                // A restaurant may well say it sells a service: it still keeps food to sell.
+                'services' => $traits['food'] === true,
                 default => $traits['stock'],
             },
         ];
