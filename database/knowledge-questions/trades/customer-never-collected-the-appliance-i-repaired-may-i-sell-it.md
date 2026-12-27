@@ -63,7 +63,7 @@ Consumer Protection Act, section 65 (care of a customer's property), Acts Online
 Consumer Protection Act, section 51 (terms that are not allowed), Acts Online: https://www.acts.co.za/consumer-protection-act-2008/51_prohibited_transactions_agreements_terms_or_conditions.php
 Consumer Protection Act, section 25 (reconditioned goods), Acts Online: https://www.acts.co.za/consumer-protection-act-2008/25_disclosure_of_reconditioned_or_gray_market_goods.php
 Supreme Court of Appeal, Pheiffer v Van Wyk, 30 May 2014 (a case about a farm that explains the right to hold property until paid): https://www.supremecourtofappeal.org.za/index.php/component/jdownloads/send/29-judgments-2014/2551-pheiffer-v-van-wyk-267-13-2014-zasca-87-30-may-2014?Itemid=0
-FAnews, 2025, motor body repairers on Nedbank v Salvage Genie and vehicles that are not collected (another trade, and we did not read the judgment): https://www.fanews.co.za/article/non-life/15/motor/1023/mbrs-face-mounting-storage-challenges-following-landmark-court-ruling/42214
+FAnews, 2025, motor body repairers on a High Court case about vehicles that are not collected (another trade, and we did not read the judgment): https://www.fanews.co.za/article/non-life/15/motor/1023/mbrs-face-mounting-storage-challenges-following-landmark-court-ruling/42214
 Small Claims Courts Act, section 7 (who may claim), Acts Online: https://www.acts.co.za/small-claims-courts-act-1984/7__parties_who_may_appear_in_c.php
 Department of Justice, Small Claims Court limit of R30 000 from 1 August 2026: https://justice.gov.za/m_statements/2026/20260722-SCC-Monetary-Jurisdiction-R30000.html
 Second-Hand Goods Act, section 2 (registration), Acts Online: https://www.acts.co.za/second-hand-goods-act-2009/2_obligation_to_register.php

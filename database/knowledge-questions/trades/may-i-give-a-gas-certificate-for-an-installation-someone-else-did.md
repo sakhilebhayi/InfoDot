@@ -23,7 +23,7 @@ When is a certificate needed? The regulations say that an authorised person or a
 - A new tenant: neither text uses the word. We read a tenant as a new user, but that is our reading and not a ruling.
 The careful choice is a new inspection and certificate for every sale and every new tenant. If a landlord or seller disputes it, ask SAQCC Gas or the Department of Employment and Labour for a written answer, and do not tell them that the law is clear.
 
-How long does it last? The regulations we read set no end date. An article on Private Property says five years, without naming a rule, and insurers or buyers may set their own limit. Do not quote five years as the law. Tell the customer what the law says, and tell them to ask the insurer and the conveyancer what they want.
+How long does it last? The regulations we read set no end date. You may hear five years, but we found no rule that says so, and insurers or buyers may set their own limit. Do not quote five years as the law. Tell the customer what the law says, and tell them to ask the insurer and the conveyancer what they want.
 
 Work you did not do. The form asks for your registration number, the type and quantity of gas, and your declaration. It does not say that you must have built the installation. But you now stand behind it. So look at all of it and not only at the appliance in the kitchen. If a pipe is hidden and nobody can show where it runs, that is a fact to write down and solve before you sign. The current standard and your training decide what is enough. This answer does not.
 
@@ -67,7 +67,6 @@ Pressure Equipment Regulations, 2009, Annexure 1 (certificate of conformity), Ac
 SAQCC Gas, search for an authorised person: https://www.saqccgas.co.za/
 SAQCC Gas, end of paper certificates, 24 February 2023: https://saqccgas.co.za/wp-content/uploads/2023/04/End-of-Paper-CoC-Notice-1-1.pdf
 Consumer Protection Act, section 15 (pre-authorisation of repair or maintenance services), Acts Online: https://www.acts.co.za/consumer-protection/15_pre_authorisation_of_repair_or_maintenance_services
-Private Property, gas certificates and insurance, no date (not an official source): https://www.privateproperty.co.za/advice/property-advice/articles/gas-installations-what-homeowners-need-to-know/8180
 Everything Property, gas certificates, 1 September 2022 (not an official source): https://everythingproperty.co.za/gas-compliance-certificate/
 Kandua, gas installation prices, no date (one marketplace's figures): https://kandua.com/-/cost/gas-installation
 Last reviewed: 2026-12-27

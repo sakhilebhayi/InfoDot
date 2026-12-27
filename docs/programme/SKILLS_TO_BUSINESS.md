@@ -65,6 +65,8 @@ Status on 27 December 2026. Nothing here is published. Templates load into the r
 
 ## Before publishing
 
+The library workflow's `publish` mode publishes every guide in the repository, read or not. Do not run it while trade guides wait for their readers. Questions are published by name, and processes one at a time from the review queue.
+
 Every reader also reads that trade's entry in `database/skills/catalogue.php`: the skills page shows its registration notice, the work it lists and the problems.
 
 | Business | Who should read it | What |
@@ -118,20 +120,18 @@ Every reader also reads that trade's entry in `database/skills/catalogue.php`: t
 |---|---|
 | After December 2026 | Registration period for direct marketers ends (every guide) |
 | 30 December 2026 | Last enrolment for the older plumber certificate, SAQA 91782 |
-| 4 January 2027 | SABS store reopens: remove the closing dates in the aluminium guide and its starting process |
-| 4 January 2027 | SABS store reopens: the solar guide says it is closed until then |
+| 4 January 2027 | SABS store reopens: remove the closing dates in the aluminium guide and its starting process, and in the solar guide |
 | 11 January 2027 | Cape building council reopens: ask for the wage table from 1 November 2026 |
 | 28 February 2027 | Electrical bargaining council wages |
 | 1 March 2027 | National minimum wage usually changes |
-| 1 April 2027 | ICASA and PSIRA fees may change (fibre, electric fences) |
-| 31 March 2027 | PSIRA fees; ICASA fees; Cape furniture agreement (last full pay week) |
+| 31 March 2027 | PSIRA fees (cameras, electric fences); ICASA fees (networks, fibre); Cape furniture agreement (last full pay week) |
 | May 2027 | Furniture council wages and levies |
 | 9 May 2027 | SAQA recognition of PIRB |
 | About 17 May 2027 | Metal industries council: administration, dispute, pension and provident agreements |
-| 1 July 2027 | Johannesburg Roads Agency wayleave fees |
 | 30 June 2027 | KwaZulu-Natal furniture agreement |
 | 30 June 2027 | Metal industries council main agreement |
 | 1 July 2027 | Cape Town water tariffs |
+| 1 July 2027 | Johannesburg Roads Agency wayleave fees |
 | 31 August 2027 | Motor industry wages |
 | 1 September 2027 | Civil engineering council (BCCEI) wages |
 | 1 November 2027 | Cape building council wages |

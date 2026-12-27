@@ -61,7 +61,7 @@ Questions customers ask:
 - The home is being sold. Is a new one needed? The sources do not say the same thing. The regulation asks for a certificate after a change of owner. The Department's guidance notes say that the existing certificate passes to the new owner, except for "domestic or commercial entities servicing the public", and that the seller must get a certificate where one is relevant. Property writers say that every sale needs a new one. The careful choice is a new inspection and certificate for each sale.
 - A new tenant moves in. Is a new one needed? The regulation says "user" and never mentions tenants. We read a tenant as a new user, but that is our reading. The careful choice is the same. If somebody disputes it, ask SAQCC Gas or the Department in writing.
 - A restaurant or guest house changes hands or gets a new operator. The guidance notes say that a new certificate is issued.
-- Does it expire? The regulations give no end date. An article on Private Property says five years, without naming a rule. Insurers, landlords and buyers may ask for a newer one. Ask them, and do not present five years as the law.
+- Does it expire? The regulations give no end date. You may hear five years, but we found no rule that says so. Insurers, landlords and buyers may ask for a newer one. Ask them, and do not present five years as the law.
 - Is it paper or electronic? Electronic. SAQCC Gas gave notice that a certificate issued on paper is not considered valid from 1 April 2023. A registered practitioner issues it through the SAQCC Gas app. Set up your own login before your first job, and never share it.
 - Does a loose heater on wheels need one? The website Everything Property says that movable heaters and braais do not. The regulations speak of an appliance and a gas system without making that clear. Ask SAQCC Gas for its answer in writing.
 - Is it the same as the electrical certificate? No. A home may need both.
@@ -281,7 +281,6 @@ City of Cape Town, gas safety: https://www.capetown.gov.za/Family%20and%20home/s
 City of Cape Town, checking an installer, 2 April 2023: https://www.capetown.gov.za/Media-and-news/City%20takes%20the%20%27guess%27%20out%20of%20gas
 eThekwini, Fire By-law, 2022, sections 37, 38 and 48: https://openbylaws.org.za/akn/za-eth/act/by-law/2022/fire/eng@2022-10-27
 Johannesburg, Emergency Services By-laws, sections 35 to 38 and Schedule 2: https://openbylaws.org.za/akn/za-jhb/act/by-law/2004/emergency-services/eng@2011-08-31
-Private Property, gas certificates and insurance, no date: https://www.privateproperty.co.za/advice/property-advice/articles/gas-installations-what-homeowners-need-to-know/8180
 Everything Property, gas certificates, 1 September 2022: https://everythingproperty.co.za/gas-compliance-certificate/
 National Building Regulations, A18 (control of plumbers): https://www.acts.co.za/national-building-regulations-and-building-standards-act-1977/r2378_a18__control_of_plumbers.php
 Electrical Installation Regulations, 6 (contractors): https://www.acts.co.za/occupational-health-and-safety-act-1993/ei2009_nr242_6__electrical_contractor.php
