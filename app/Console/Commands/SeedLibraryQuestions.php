@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Services\Knowledge\LinkRecord;
 use App\Services\Knowledge\QuestionLibrary;
+use App\Support\KnowledgeCentre;
 use Illuminate\Console\Command;
 
 /**
@@ -73,6 +74,9 @@ class SeedLibraryQuestions extends Command
             $skipped += str_starts_with($outcome, 'skipped') ? 1 : 0;
             $this->line(sprintf('%-50s %s', $entry['key'], $outcome));
         }
+
+        // The knowledge centre lists the library; it is rebuilt from what was just published.
+        KnowledgeCentre::forget();
 
         // The links these questions name go into the record at once, not at the next deploy.
         app(LinkRecord::class)->rebuild();

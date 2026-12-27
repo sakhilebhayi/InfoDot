@@ -1,0 +1,9 @@
+# Copied to public/build/assets/.htaccess by the deploy (deploy.yml, "Build the frontend").
+#
+# Every file in this folder carries a fingerprint of its contents in its name (app-Cbg-utI0.css), so a changed file always
+# has a new address and a browser never needs to ask about one it already has. Without this the web server sent no
+# instruction, and a returning visitor asked about each file again: one round trip each to London.
+# "set", not "always set": a missing file must not be remembered as missing.
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

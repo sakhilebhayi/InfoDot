@@ -76,8 +76,6 @@
 
 /* The help centre and the platform status page. */
 .ix-helpsearch { max-width: 40rem; margin: 0 0 24px; display: grid; gap: 6px; }
-.ix-helpsearch__row { display: flex; gap: 8px; }
-.ix-helpsearch__row .ix-input { flex: 1; min-width: 0; }
 .ix-helpgroup { margin: 0 0 32px; max-width: 52rem; }
 .ix-helplist { margin: 12px 0 0; padding: 0; list-style: none; border-top: 3px solid var(--area); }
 .ix-helplist li { border-bottom: 1px solid var(--ix-rule); }
