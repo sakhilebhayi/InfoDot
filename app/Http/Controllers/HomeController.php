@@ -7,6 +7,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Digest\DigestConsent;
+use App\Services\Journey\ContinueFeature;
 use App\Services\Journey\Journey;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
@@ -113,6 +114,12 @@ class HomeController extends Controller
         $work = $desk !== null && app(WorkListFeature::class)->available() ? app(WorkList::class)->for($team, $user, $desk) : null;
         $shown = $work === null ? array_column($nextSteps, 'url') : $work['lines']->concat($work['aside'])->pluck('url')->all();
 
+        // Guided onboarding G3: where the person stopped is the first thing on the page, and then not a second time in the list.
+        $continue = $work === null || ! app(ContinueFeature::class)->available() ? null : $work['lines']->firstWhere('kind', 'stopped');
+        if ($work !== null && $continue !== null) {
+            $work['lines'] = $work['lines']->reject(fn (array $line): bool => $line['key'] === $continue['key'])->values();
+        }
+
         $today = $workspace->today($team, $user, $shown);
         $office = app(Office::class)->for($team, $user, $manages, $company['rows'], $today);
         $yard = app(Yard::class);
@@ -126,6 +133,7 @@ class HomeController extends Controller
             'desk' => $desk,
             'nextSteps' => $nextSteps,
             'work' => $work,
+            'continue' => $continue,
             'company' => $company,
             'today' => $today,
             'customers' => $workspace->customers($team, $user),
