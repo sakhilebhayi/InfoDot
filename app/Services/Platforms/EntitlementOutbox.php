@@ -25,8 +25,8 @@ use Illuminate\Support\Facades\Log;
  * 2 min, 10 min, 30 min, 1 h, then every 6 h, 25 attempts at most); 401/403 mean the shared secret is wrong, an
  * operator problem, retried slowly and logged as errors; 409 and 425 are retried like an outage; any other 4xx is a
  * bad event and is parked as failed. Two differences, both about platforms that are not ready: a platform with no
- * secret or no trusted address here is retried slowly like a wrong secret, and a platform that answers 404 has not
- * built the receiver yet, so after three attempts the event is recorded as delivered-not-implemented instead of
+ * secret or no trusted address here is retried slowly like a wrong secret, and a platform that answers 404 (or 405,
+ * when a page of its own catches every address, as on Dot.Emall) has not built the receiver yet, so after three attempts the event is recorded as delivered-not-implemented instead of
  * being retried for days. That loses nothing: every platform also reads `entitled` when a person signs in.
  *
  * Order per company and platform: an event waits while an earlier one about the same pair is still undelivered.
@@ -171,12 +171,12 @@ class EntitlementOutbox
             return true;
         }
 
-        if ($response->status() === 404) {
+        if (in_array($response->status(), [404, 405], true)) {
             // The platform has no receiver yet. Three tries, then it is written down as delivered-not-implemented.
             if ($row->attempts + 1 >= self::NOT_IMPLEMENTED_AFTER) {
                 DB::table('entitlement_outbox')->where('id', $row->id)->update(['attempts' => $row->attempts + 1, 'sent_at' => now(), 'last_error' => self::NOT_IMPLEMENTED, 'updated_at' => now()]);
             } else {
-                $this->retryLater($row, 'HTTP 404');
+                $this->retryLater($row, 'HTTP '.$response->status());
             }
         } elseif ($response->serverError() || in_array($response->status(), [409, 425, 429], true)) {
             $this->retryLater($row, 'HTTP '.$response->status());

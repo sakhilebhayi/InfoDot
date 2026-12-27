@@ -34,7 +34,7 @@ class JourneySetupController extends Controller
 
         $counts = [];
         foreach (array_keys($levels) as $n) {
-            $ids = $this->setup->templates($n)->pluck('id');
+            $ids = $this->setup->templates($team, $n)->pluck('id');
             $counts[$n] = ['total' => $ids->count(), 'answered' => $ids->filter(fn ($id) => $answers->has($id))->count()];
         }
 
@@ -45,7 +45,7 @@ class JourneySetupController extends Controller
             'level' => $level,
             'current' => $current,
             'suggested' => $this->setup->suggestedLevel($team),
-            'templates' => $this->setup->templates($level),
+            'templates' => $this->setup->templates($team, $level),
             'answers' => $answers,
             'counts' => $counts,
             'canAnswer' => $this->access->approves($user, $team),

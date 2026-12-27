@@ -29,7 +29,7 @@ class BusinessInsightsController extends Controller
             'team' => $team,
             'r' => $report,
             'enquiries' => $enquiries->stats($team),
-            'enquiriesInRange' => $team->enquiries()->where('created_at', '>=', now()->subDays($days))->count(),
+            'enquiriesInRange' => $team->enquiries()->received()->where('created_at', '>=', now()->subDays($days))->count(),
             'serviceNames' => BusinessService::where('team_id', $team->id)->whereIn('id', collect($report['services'])->pluck('id'))->pluck('name', 'id'),
         ]);
     }

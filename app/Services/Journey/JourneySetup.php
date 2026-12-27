@@ -2,11 +2,13 @@
 
 namespace App\Services\Journey;
 
+use App\Models\BusinessProcess;
 use App\Models\JourneyAnswer;
 use App\Models\JourneySetting;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\IndustryPacks;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -42,16 +44,38 @@ class JourneySetup
     }
 
     /**
-     * The published templates of one level, in the order of the levels file.
+     * The published templates of one level that are for this company, in the order of the levels file.
      *
      * @return Collection<int, ProcessTemplate>
      */
-    public function templates(int $level): Collection
+    public function templates(Team $team, int $level): Collection
     {
         $order = array_flip(array_keys(ProcessShape::journeyLevelsBySlug()));
 
-        return ProcessTemplate::published()->where('journey_level', $level)->get()
+        return $this->suited($team, ProcessTemplate::published()->where('journey_level', $level)->get())
             ->sortBy(fn (ProcessTemplate $t) => $order[$t->slug] ?? PHP_INT_MAX)->values();
+    }
+
+    /**
+     * Of these templates, the ones for this company: a process written for one kind of business (config/industry_packs.php) is only for
+     * companies of that kind, so a consultant is never told to do food safety checks. One the company already made its own stays, even
+     * after it changes what it does. The order is kept.
+     *
+     * @param  Collection<int, ProcessTemplate>  $templates
+     * @return Collection<int, ProcessTemplate>
+     */
+    public function suited(Team $team, Collection $templates): Collection
+    {
+        $others = $templates->filter(fn (ProcessTemplate $t): bool => ! in_array(IndustryPacks::industryOf($t->slug), [null, $team->industry], true));
+
+        if ($others->isEmpty()) {
+            return $templates->values();
+        }
+
+        $own = BusinessProcess::where('team_id', $team->id)->where('status', '!=', BusinessProcess::RETIRED)
+            ->whereIn('source_template_id', $others->pluck('id'))->pluck('source_template_id');
+
+        return $templates->reject(fn (ProcessTemplate $t): bool => $others->contains('id', $t->id) && ! $own->contains($t->id))->values();
     }
 
     /** @return Collection<int, JourneyAnswer> the company's answers, by template id */
@@ -70,7 +94,7 @@ class JourneySetup
         $levels = array_keys($this->levels($team));
 
         foreach ($levels as $level) {
-            foreach ($this->templates($level) as $template) {
+            foreach ($this->templates($team, $level) as $template) {
                 if (in_array($answers->get($template->id)?->answer, [null, JourneyAnswer::NOT_YET], true)) {
                     return $level;
                 }
@@ -78,7 +102,7 @@ class JourneySetup
         }
 
         // With nothing published anywhere there is nothing to have done yet: start at the first level, not the last.
-        $anyPublished = collect($levels)->contains(fn (int $level) => $this->templates($level)->isNotEmpty());
+        $anyPublished = collect($levels)->contains(fn (int $level) => $this->templates($team, $level)->isNotEmpty());
 
         return (int) ($anyPublished ? end($levels) : reset($levels));
     }
@@ -119,7 +143,7 @@ class JourneySetup
      */
     public function answerLevel(Team $team, User $user, int $level, array $answers, array $reasons): int
     {
-        $templates = $this->templates($level)->keyBy('id');
+        $templates = $this->templates($team, $level)->keyBy('id');
         $errors = [];
         $rows = [];
 

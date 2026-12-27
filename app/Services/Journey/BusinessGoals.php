@@ -10,6 +10,7 @@ use App\Models\ProcessRunStep;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use Illuminate\Support\Carbon;
@@ -29,7 +30,7 @@ use Illuminate\Validation\ValidationException;
  */
 class BusinessGoals
 {
-    public function __construct(private ProcessAccess $access, private ProcessService $processes) {}
+    public function __construct(private ProcessAccess $access, private ProcessService $processes, private DepartmentAccess $departments) {}
 
     public function canSet(User $user, Team $team): bool
     {
@@ -72,7 +73,7 @@ class BusinessGoals
     }
 
     /**
-     * @param  array{title: string, starter: ?string, unit: string, start_value: float|string, target_value: float|string, due_on: string, owner_id?: ?int, templates?: list<int|string|null>}  $data
+     * @param  array{title: string, starter: ?string, unit: string, start_value: float|string, target_value: float|string, due_on: string, owner_id?: ?int, department?: ?string, templates?: list<int|string|null>}  $data
      */
     public function create(Team $team, User $by, array $data): BusinessGoal
     {
@@ -89,6 +90,7 @@ class BusinessGoals
                 'target_value' => $data['target_value'],
                 'due_on' => $data['due_on'],
                 'owner_id' => $owner?->id,
+                'department' => $data['department'] ?? null,
                 'status' => BusinessGoal::OPEN,
                 'created_by' => $by->id,
             ]);
@@ -162,12 +164,12 @@ class BusinessGoals
     }
 
     /**
-     * What InfoDot knows itself about each linked process, for this business: its own copy (if adopted, and whether approved), runs
+     * What InfoDot knows itself about each linked process, for this business (a process the reader may not see is left out): its own copy (if adopted, and whether approved), runs
      * finished since the goal was set and how many of them with every dated step done by its date, and steps late now.
      *
      * @return list<array{template: ProcessTemplate, process: ?BusinessProcess, adopted: bool, finished: int, on_time: int, late_steps: int}>
      */
-    public function facts(BusinessGoal $goal): array
+    public function facts(BusinessGoal $goal, User $reader): array
     {
         $templates = $goal->templates;
 
@@ -181,7 +183,7 @@ class BusinessGoals
             ->with(['runs' => fn ($q) => $q->where('status', '!=', ProcessRun::CANCELLED)->with('steps')])
             ->oldest('id')->get()->unique('source_template_id')->keyBy('source_template_id');
 
-        return $templates->map(function (ProcessTemplate $t) use ($processes, $since) {
+        return $templates->reject(fn (ProcessTemplate $t) => ($p = $processes->get($t->id)) !== null && ! $this->departments->seesAll($reader, $p))->map(function (ProcessTemplate $t) use ($processes, $since) {
             /** @var BusinessProcess|null $process */
             $process = $processes->get($t->id);
             $runs = $process === null ? collect() : $process->runs;

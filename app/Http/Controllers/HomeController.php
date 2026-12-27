@@ -6,10 +6,13 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Digest\DigestConsent;
 use App\Services\Journey\Journey;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\NextSteps;
+use App\Services\Journey\WorkList;
+use App\Services\Journey\WorkListFeature;
 use App\Services\Knowledge\FieldQuestions;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
@@ -106,7 +109,11 @@ class HomeController extends Controller
             $desk['next_steps'] = $nextSteps;
         }
 
-        $today = $workspace->today($team, $user, array_column($nextSteps, 'url'));
+        // Business navigation N4: while its switch is on, the one list of work takes the place of the next steps here.
+        $work = $desk !== null && app(WorkListFeature::class)->available() ? app(WorkList::class)->for($team, $user, $desk) : null;
+        $shown = $work === null ? array_column($nextSteps, 'url') : $work['lines']->concat($work['aside'])->pluck('url')->all();
+
+        $today = $workspace->today($team, $user, $shown);
         $office = app(Office::class)->for($team, $user, $manages, $company['rows'], $today);
         $yard = app(Yard::class);
 
@@ -118,6 +125,7 @@ class HomeController extends Controller
             'manages' => $manages,
             'desk' => $desk,
             'nextSteps' => $nextSteps,
+            'work' => $work,
             'company' => $company,
             'today' => $today,
             'customers' => $workspace->customers($team, $user),
@@ -133,6 +141,8 @@ class HomeController extends Controller
             // Market brief (owner 2026-12-15): questions in the business's field that no business has shared its experience on yet.
             'fieldQuestions' => app(FieldQuestions::class)->for($team),
             'field' => app(FieldQuestions::class)->field($team),
+            // Business Growth Digest D2 (owner, 2026-12-15): asked once, inside InfoDot, never by email.
+            'digestInvite' => app(DigestConsent::class)->shouldInvite($user),
         ]);
     }
 

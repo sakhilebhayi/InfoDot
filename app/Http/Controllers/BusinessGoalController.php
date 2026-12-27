@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BusinessDepartment;
 use App\Models\BusinessGoal;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
+use App\Services\Departments\DepartmentMeasures;
+use App\Services\Departments\DepartmentRecords;
+use App\Services\Departments\DepartmentsFeature;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
+use App\Support\Departments;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -22,12 +28,12 @@ class BusinessGoalController extends Controller
     /** The largest figure a goal takes, either way. */
     private const MAX = 999999999999;
 
-    public function __construct(private BusinessGoals $goals) {}
+    public function __construct(private BusinessGoals $goals, private DepartmentAccess $departments, private DepartmentsFeature $departmentsFeature, private DepartmentRecords $departmentRecords) {}
 
     public function index(Request $request, Team $team): View
     {
         $user = $this->reader($request, $team);
-        $goals = BusinessGoal::where('team_id', $team->id)->with(['owner:id,name', 'entries'])->orderByRaw("case when status = 'open' then 0 else 1 end")->orderBy('due_on')->get();
+        $goals = $this->departments->goals(BusinessGoal::where('team_id', $team->id), $user, $team)->with(['owner:id,name', 'entries'])->orderByRaw("case when status = 'open' then 0 else 1 end")->orderBy('due_on')->get();
 
         return view('business.goals.index', [
             'team' => $team,
@@ -43,8 +49,16 @@ class BusinessGoalController extends Controller
         abort_unless($this->goals->canSet($user, $team), 403);
         $starters = $this->goals->starters();
         $starter = $request->query('starter');
+        $departments = $this->placeable($team);
+        $department = $request->query('department');
+        $department = is_string($department) && isset($departments[$department]) ? $department : null;
+        $measure = $request->query('measure');
+        $measure = $department !== null && is_string($measure) ? (DepartmentMeasures::catalogue()[$department]['suggested'][$measure] ?? null) : null;
 
         return view('business.goals.create', [
+            'departments' => $departments,
+            'department' => $department,
+            'measure' => $measure,
             'team' => $team,
             'starters' => $starters,
             'starter' => is_string($starter) && isset($starters[$starter]) ? $starter : null,
@@ -65,6 +79,7 @@ class BusinessGoalController extends Controller
             'target_value' => ['required', 'numeric', 'between:-'.self::MAX.','.self::MAX],
             'due_on' => ['required', 'date_format:Y-m-d', 'after:today', 'before:+11 years'],
             'owner_id' => ['nullable', 'integer'],
+            'department' => ['nullable', 'string', Rule::in(array_keys($this->placeable($team)))],
             'templates' => ['nullable', 'array', 'max:20'],
             'templates.*' => ['nullable', 'integer'],
         ], [
@@ -73,6 +88,7 @@ class BusinessGoalController extends Controller
             'start_value.required' => 'Enter the figure today, so progress can be measured from it.',
             'target_value.required' => 'Enter the figure you are aiming for.',
             'due_on.after' => 'Choose a date after today.',
+            'department.in' => 'Choose a department that is switched on.',
         ]);
 
         $goal = $this->goals->create($team, $user, $data);
@@ -83,14 +99,14 @@ class BusinessGoalController extends Controller
     public function show(Request $request, Team $team, BusinessGoal $goal): View
     {
         $user = $this->reader($request, $team);
-        $this->mustBelong($team, $goal);
+        $this->mustSee($team, $goal, $user);
         $goal->load(['owner:id,name', 'closer:id,name', 'entries.enterer:id,name', 'templates']);
         $starter = $goal->starter !== null ? ($this->goals->starters()[$goal->starter] ?? null) : null;
 
         return view('business.goals.show', [
             'team' => $team,
             'goal' => $goal,
-            'facts' => $this->goals->facts($goal),
+            'facts' => $this->goals->facts($goal, $user),
             'suggested' => $starter === null ? collect() : $starter['templates']->reject(fn ($t) => $goal->templates->contains('id', $t->id))->values(),
             'platforms' => $starter['platforms'] ?? [],
             'library' => ProcessTemplate::published()->orderBy('title')->get(['id', 'title']),
@@ -125,7 +141,7 @@ class BusinessGoalController extends Controller
     public function record(Request $request, Team $team, BusinessGoal $goal): RedirectResponse
     {
         $user = $this->reader($request, $team);
-        $this->mustBelong($team, $goal);
+        $this->mustSee($team, $goal, $user);
         abort_unless($this->goals->canRecord($user, $team), 403);
         $data = $request->validate([
             'value' => ['required', 'numeric', 'between:-'.self::MAX.','.self::MAX],
@@ -158,6 +174,22 @@ class BusinessGoalController extends Controller
         return back()->with('status', 'Goal reopened.');
     }
 
+    /**
+     * The departments a goal can belong to, in the order of the list; none while departments are switched off.
+     *
+     * @return array<string, string> key to what the business calls it
+     */
+    private function placeable(Team $team): array
+    {
+        if (! $this->departmentsFeature->available()) {
+            return [];
+        }
+
+        $on = $this->departmentRecords->of($team)->filter(fn (BusinessDepartment $d) => $d->enabled);
+
+        return collect(Departments::all())->intersectByKeys($on)->map(fn (array $listed, string $key) => $on[$key]->label())->all();
+    }
+
     private function reader(Request $request, Team $team): User
     {
         abort_unless(app(GoalsFeature::class)->available(), 404);
@@ -170,14 +202,14 @@ class BusinessGoalController extends Controller
     private function setter(Request $request, Team $team, BusinessGoal $goal): User
     {
         $user = $this->reader($request, $team);
-        $this->mustBelong($team, $goal);
+        $this->mustSee($team, $goal, $user);
         abort_unless($this->goals->canSet($user, $team), 403);
 
         return $user;
     }
 
-    private function mustBelong(Team $team, BusinessGoal $goal): void
+    private function mustSee(Team $team, BusinessGoal $goal, User $user): void
     {
-        abort_unless($goal->team_id === $team->id, 404);
+        abort_unless($goal->team_id === $team->id && $this->departments->seesGoal($user, $goal), 404);
     }
 }

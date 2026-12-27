@@ -23,6 +23,7 @@ use Illuminate\Support\Str;
  * @property string $start_value
  * @property string $target_value
  * @property Carbon $due_on
+ * @property string|null $department
  * @property int|null $owner_id
  * @property string $status
  * @property Carbon|null $closed_at

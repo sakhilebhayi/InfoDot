@@ -45,6 +45,12 @@
                 </label>
             @endif
 
+            {{-- Business Growth Digest D2 (owner, 2026-12-15): opt-in only, never ticked in advance. --}}
+            <label for="digest" class="ix-entry__check">
+                <x-jet-checkbox name="digest" id="digest" value="1" :checked="old('digest') === '1'" />
+                <span>Send me the InfoDot Business Growth Digest: four short editions a week with practical business answers, processes and what is new. Stop it any time.</span>
+            </label>
+
             <x-auth.submit :label="$platformBranding?->ctaRegister ?? 'Create account'" busy="Creating your account…" />
         </form>
 

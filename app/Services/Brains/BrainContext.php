@@ -7,6 +7,7 @@ use App\Models\ProcessTemplate;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneySetup;
@@ -34,6 +35,7 @@ final class BrainContext
         private JourneySetup $setup,
         private BusinessGoals $goals,
         private PlatformAccess $access,
+        private DepartmentAccess $departments,
     ) {}
 
     /** @return array<string, mixed> */
@@ -42,7 +44,7 @@ final class BrainContext
         $profile = $company->profile()->first();
         $facts = $this->recommendations->facts($company);
         $level = $this->setup->currentLevel($company);
-        $items = $this->desk->levelItems($company);
+        $items = $this->desk->levelItems($company, $person);
 
         return [
             'contract' => 1,
@@ -63,7 +65,7 @@ final class BrainContext
                 'objectives' => array_map(fn (string $k) => (string) config('onboarding.objectives.'.$k.'.label', $k), $facts['objectives'] ?? []),
                 'challenges' => array_map(fn (string $k) => (string) config('journey.challenges.'.$k, $k), $facts['challenges'] ?? []),
             ],
-            'goals' => $this->goals->canRead($person, $company) ? $this->openGoals($company) : [],
+            'goals' => $this->goals->canRead($person, $company) ? $this->openGoals($company, $person) : [],
             'processes' => $this->processes($items),
             'journey' => ['level' => ProcessShape::JOURNEY_LEVELS[$level]['name'] ?? null],
             'templates' => $this->templates($items, $level),
@@ -92,9 +94,9 @@ final class BrainContext
     }
 
     /** @return list<array<string, string|null>> */
-    private function openGoals(Team $company): array
+    private function openGoals(Team $company, User $person): array
     {
-        return BusinessGoal::where('team_id', $company->id)->where('status', BusinessGoal::OPEN)->with(['entries' => fn ($q) => $q->latest('recorded_on')->limit(1)])
+        return $this->departments->goals(BusinessGoal::where('team_id', $company->id)->where('status', BusinessGoal::OPEN), $person, $company)->with(['entries' => fn ($q) => $q->latest('recorded_on')->limit(1)])
             ->orderBy('due_on')->limit(10)->get()
             ->map(fn (BusinessGoal $g) => [
                 'title' => $g->title,

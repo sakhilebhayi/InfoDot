@@ -12,7 +12,7 @@ test.describe('A. A new user', () => {
         await expect(page.getByRole('heading', { level: 1, name: 'Questions people ask' })).toBeVisible();
         await page.getByRole('navigation', { name: 'About InfoDot' }).getByRole('link', { name: 'Browse public answers' }).click();
         await expect(page).toHaveURL(/\/solution-results/);
-        for (const [link, heading] of [['What it does', 'What InfoDot does'], ['About', 'About InfoDot'], ['Contact', 'Tell us what you need.']] as const) {
+        for (const [link, heading] of [['What it does', 'What InfoDot does'], ['About', 'About InfoDot'], ['Contact', 'Tell us how we can help.']] as const) {
             await page.getByRole('contentinfo').getByRole('link', { name: link, exact: true }).click();
             await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
         }
@@ -48,7 +48,7 @@ test.describe('A. A new user', () => {
 
         // The signed-in areas, through the top navigation.
         // (R-52: Home is a link; the others are items inside the bar's groups, which `goTo` opens.)
-        for (const [tab, group, heading] of [['Questions', 'Knowledge', 'Questions'], ['Library', 'Knowledge', 'Verified library'], ['Seminars', 'Knowledge', 'Seminars'], ['All platforms', 'Platforms', 'Platforms'], ['Business Network', 'Network', 'Business Network'], ['People', 'Network', 'People'], ['Analytics', 'Platforms', /.+/], ['Home', undefined, /.+/]] as const) {
+        for (const [tab, group, heading] of [['Questions', 'Knowledge', 'Questions'], ['Library', 'Knowledge', 'Verified library'], ['All platforms', 'Platforms', 'Platforms'], ['Business Network', 'Network', 'Business Network'], ['People', 'Network', 'People'], ['Analytics', 'Platforms', /.+/], ['Home', undefined, /.+/]] as const) {
             await goTo(page, tab, group);
             await expect(page.locator('header.dh [aria-current="page"]').first()).toBeAttached();
             await expect(page.getByRole('heading', { level: 1, name: heading }).first()).toBeVisible();

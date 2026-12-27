@@ -73,6 +73,22 @@ class FieldQuestionsTest extends TestCase
         $this->assertSame('Finance and accounting', app(FieldQuestions::class)->field($this->team));
     }
 
+    public function test_own_industry_comes_first_then_everyday_general_questions_without_trade_guides_or_compliance(): void
+    {
+        $this->team->categories()->detach();
+        $general = $this->ask($this->official, 'How do I find my first customers?', 'running-the-business');
+        $this->ask($this->official, 'How do I start a business that mills maize?', 'running-the-business');
+        $this->ask($this->official, 'What rules apply if I sell maize meal?', 'running-the-business')->topics()->attach(Topic::where('slug', 'legal-and-compliance')->value('id'));
+        $newer = $this->ask($this->official, 'How do I deal with an angry customer?', 'running-the-business');
+
+        $this->assertSame([$general->id, $newer->id], app(FieldQuestions::class)->for($this->team)->pluck('id')->all());
+
+        $this->team->categories()->attach(BusinessCategory::where('slug', 'finance-and-accounting')->value('id'));
+        $own = $this->ask($this->official, 'How much cash should a small business keep?', 'money-and-cash-flow');
+
+        $this->assertSame([$own->id, $general->id, $newer->id], app(FieldQuestions::class)->for($this->team)->pluck('id')->all());
+    }
+
     public function test_a_business_without_a_category_still_gets_the_general_topics(): void
     {
         $this->team->categories()->detach();
@@ -111,6 +127,7 @@ class FieldQuestionsTest extends TestCase
 
         Mail::assertSent(JourneyMail::class, 1);
         Mail::assertSent(JourneyMail::class, fn (JourneyMail $m) => $m->hasTo($this->owner->email)
+            && $m->copy['subject'] === 'Your experience could help other business owners on InfoDot'
             && in_array('How much cash should a small business keep?', $m->copy['lines'], true)
             && $m->unsubscribeUrl !== null);
     }

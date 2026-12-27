@@ -46,8 +46,8 @@ Today, write down your monthly visitors or viewers for the last three months and
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Appendix K Social Media Code: https://www.arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
-Advertising Regulatory Board, The Codes: https://www.arb.org.za/The_Codes/
+Advertising Regulatory Board, Appendix K Social Media Code: https://www.arb.org.za/
+Advertising Regulatory Board, The Codes: https://www.arb.org.za/
 Advertising Regulatory Board, home page: https://www.arb.org.za/
 Acts Online, Consumer Protection Act 68 of 2008, section 41, False, misleading or deceptive representations: https://www.acts.co.za/consumer-protection/41_false_misleading_or_deceptive_representations
 SARS, GEN-REG-01-G06 Taxation of Income Received by Social Media Influencers and Content Creators, External Guide: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf

@@ -10,8 +10,9 @@ use Tests\TestCase;
 
 /**
  * R-49. The host sends mail inside the request. With the mail server down, asking for a password reset link or for
- * the verification email again answered 500. Both now return to their form and say the email did not go; a reset
- * token that was never delivered is not kept, so the person can ask again without waiting.
+ * the verification email again answered 500. The verification page now says the email did not go. "Forgot password" gives
+ * its usual answer, because an error only for real accounts would show who has one; a reset token that was never
+ * delivered is not kept, so the person can ask again without waiting.
  */
 class AccountMailFailureTest extends TestCase
 {
@@ -24,14 +25,15 @@ class AccountMailFailureTest extends TestCase
         Log::spy();
     }
 
-    public function test_a_reset_link_that_cannot_be_emailed_returns_to_the_form_with_a_message(): void
+    public function test_a_reset_link_that_cannot_be_emailed_gives_the_usual_answer_and_is_not_kept(): void
     {
         $user = User::factory()->create();
 
         $response = $this->from('/forgot-password')->post('/forgot-password', ['email' => $user->email]);
 
         $response->assertRedirect('/forgot-password');
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasNoErrors();
+        $response->assertSessionHas('status', trans('passwords.sent'));
         $this->assertSame(0, DB::table(config('auth.passwords.users.table'))->where('email', $user->email)->count());
         Log::shouldHaveReceived('error')->withArgs(fn ($message) => $message === 'account.password_reset_mail_failed')->once();
     }

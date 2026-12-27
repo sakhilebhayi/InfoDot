@@ -6,6 +6,7 @@ use App\Models\Team;
 use App\Models\TeamProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -15,6 +16,7 @@ use Tests\TestCase;
 class R75OwnerFixesTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function text(string $url): string
     {

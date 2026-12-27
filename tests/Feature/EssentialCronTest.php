@@ -38,6 +38,21 @@ class EssentialCronTest extends TestCase
         $this->assertNotEmpty(EssentialCron::needles());
     }
 
+    /** Paused on 2026-11-27 by omission: 38 access changes waited from 1 December without a single attempt. Deliveries to the platforms keep running. */
+    public function test_deliveries_to_the_platforms_run_while_essential_only_is_on(): void
+    {
+        config(['dot_cron.essential_only' => true]);
+        $schedule = app(Schedule::class);
+        EssentialCron::apply($schedule);
+
+        foreach (['platforms:flush-outbox', 'connect:flush-events'] as $command) {
+            $events = collect($schedule->events())->filter(fn ($event) => str_contains((string) $event->command, $command));
+
+            $this->assertCount(1, $events, $command.' is scheduled once.');
+            $this->assertTrue($events->first()->filtersPass($this->app), $command.' must keep running.');
+        }
+    }
+
     public function test_the_status_command_reports_the_switch(): void
     {
         config(['dot_cron.essential_only' => false]);

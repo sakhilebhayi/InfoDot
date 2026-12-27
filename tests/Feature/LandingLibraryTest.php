@@ -6,12 +6,14 @@ use App\Models\Solutions;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /** R-10/R-24: the landing page shows the REAL researched library — rows from the database, or nothing at all. */
 class LandingLibraryTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     public function test_without_library_entries_the_section_does_not_render(): void
     {
@@ -34,11 +36,11 @@ evidence: Industry-recognised best practice from official sources.
 ---
 A short summary of the method.
 
-## Step one — Open the books
+## Step one: Open the books
 Write down what came in and what went out, every week.
 
 ## Sources and further reading
-Cash guidance — Example Publisher — https://example.org/cash — 1 January 2026.
+Cash guidance: Example Publisher: https://example.org/cash (1 January 2026).
 Last reviewed: 2026-10-31.
 MD);
 
@@ -72,11 +74,11 @@ evidence: Industry-recognised best practice from official sources.
 ---
 A short summary of the method.
 
-## Step 1 — List what only you know
+## Step 1: List what only you know
 Note the contacts, the dates and the places.
 
 ## Sources and further reading
-Hand-over guidance — Example Publisher — https://example.org/handover — 1 January 2026.
+Hand-over guidance: Example Publisher: https://example.org/handover (1 January 2026).
 Last reviewed: 2026-10-31.
 MD);
 

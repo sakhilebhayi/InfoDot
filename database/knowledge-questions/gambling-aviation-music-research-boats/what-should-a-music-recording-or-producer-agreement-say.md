@@ -7,7 +7,7 @@ level: experienced
 jurisdiction: South Africa
 specialist_review: yes
 processes: writing-and-sending-a-quote | running-a-customer-contract-and-its-renewal
-platforms: Dot.docs | Dot.Engage
+platforms: Dot.docs | Dot.Files
 solutions: contracts-and-recovering-unpaid-debts
 related: who-owns-a-song-written-by-several-people | what-public-funding-is-there-for-musicians-and-performers | who-owns-content-i-make-for-a-brand-or-client | how-to-make-money-from-my-music
 ---
@@ -29,7 +29,7 @@ What the agreement should cover. List the songs and number of recordings, delive
 
 What to do
 1. Before booking, decide whether the artist or the producer will own the master.
-2. Agree the fee, any income share and how it is calculated, and put it in a signed agreement, for example drafted in Dot.docs and signed through Dot.Engage.
+2. Agree the fee, any income share and how it is calculated, and put it in a signed agreement, for example drafted in Dot.docs. Where the agreement transfers copyright or grants an exclusive licence, sign it in ink and keep a scan in Dot.Files. The law itself asks for that signature, so an ordinary electronic signature may not be enough: ask a lawyer which electronic method is safe.
 3. Sign a separate split sheet for the song if the producer is writing music.
 4. Get signed consent and payment notes from every session performer.
 5. Ask the producer to list any samples or loops used and their licences.
@@ -52,4 +52,5 @@ Acts Online, Copyright Act 98 of 1978, section 21 (ownership, commissioned sound
 Acts Online, Copyright Act 98 of 1978, section 22 (assignment and exclusive licence in writing and signed): https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
 Acts Online, Performers' Protection Act 11 of 1967, section 5 (consent and royalties): https://www.acts.co.za/performers-protection-act-1967/5__restrictions_on_use_of_perf.php
 Acts Online, Performers' Protection Act 11 of 1967, section 13 (contracts with users of a performance): https://www.acts.co.za/performers-protection-act-1967/13__contracts_in_respect_of_us.php
-Last reviewed: 2026-12-13
+Acts Online, Electronic Communications and Transactions Act 25 of 2002, section 13 (signature): https://www.acts.co.za/electronic-communications-and-transactions-act-2002/13__signature.php
+Last reviewed: 2026-12-25

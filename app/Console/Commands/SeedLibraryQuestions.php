@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\Knowledge\LinkRecord;
 use App\Services\Knowledge\QuestionLibrary;
 use App\Support\KnowledgeCentre;
 use Illuminate\Console\Command;
@@ -16,6 +17,7 @@ class SeedLibraryQuestions extends Command
     protected $signature = 'knowledge:questions
         {--dry : Parse and check only; write nothing}
         {--dir= : Read entries from this folder instead of database/knowledge-questions}
+        {--only= : Publish only these questions: their keys, with commas between them}
         {--force : Publish a new question even when a community question already asks the same}';
 
     protected $description = 'Publish the researched library questions in database/knowledge-questions under the official InfoDot account';
@@ -43,6 +45,18 @@ class SeedLibraryQuestions extends Command
             return self::FAILURE;
         }
 
+        // Answers still waiting for a professional reader sit in the same folder, so a correction names what it publishes.
+        $only = array_filter(array_map(trim(...), explode(',', (string) $this->option('only'))));
+        if ($only !== []) {
+            $unknown = array_diff($only, array_column($entries, 'key'));
+            if ($unknown !== []) {
+                $this->error('No question file has this key: '.implode(', ', $unknown).'. Nothing was written.');
+
+                return self::FAILURE;
+            }
+            $entries = array_filter($entries, static fn (array $entry): bool => in_array($entry['key'], $only, true));
+        }
+
         if ($this->option('dry')) {
             foreach ($entries as $entry) {
                 $this->line(sprintf('ok  %-50s %s', $entry['key'], QuestionLibrary::describe($entry)));
@@ -63,6 +77,9 @@ class SeedLibraryQuestions extends Command
 
         // The knowledge centre lists the library; it is rebuilt from what was just published.
         KnowledgeCentre::forget();
+
+        // The links these questions name go into the record at once, not at the next deploy.
+        app(LinkRecord::class)->rebuild();
 
         $this->info(sprintf('%d questions processed as %s (#%d), %d skipped.', count($entries), $official->name, $official->id, $skipped));
 

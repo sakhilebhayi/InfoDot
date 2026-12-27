@@ -43,9 +43,9 @@ Today, read the comparative advertising, disparagement and goodwill clauses in S
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Code of Advertising Practice, Section I Introduction (clause 4.1, definition of advertisement, version 2026-04-07): https://arb.org.za/code-file-downloads/Section_I_Introduction-v2026-04-07.pdf
-Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clauses 6 to 9, version 2026-04-07): https://arb.org.za/code-file-downloads/Section_II_General_Principles-v2026-04-07.pdf
-Advertising Regulatory Board, Procedural Guide (clauses 13 and 14, version 2026-09-23): https://arb.org.za/ARB_codes_2026_versioned/Sections_versioned_2026/Procedural_Guide_v2026-09-23.pdf
-Advertising Regulatory Board, The Codes: https://www.arb.org.za/The_Codes/
+Advertising Regulatory Board, Code of Advertising Practice, Section I Introduction (clause 4.1, definition of advertisement, version 2026-04-07): https://www.arb.org.za/
+Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clauses 6 to 9, version 2026-04-07): https://www.arb.org.za/
+Advertising Regulatory Board, Procedural Guide (clauses 13 and 14, version 2026-09-23): https://www.arb.org.za/
+Advertising Regulatory Board, The Codes: https://www.arb.org.za/
 Trade Marks Act 194 of 1993, section 34 (infringement), Acts Online: https://www.acts.co.za/trade-marks-act-1993/34_infringement_of_registered_trade_mark_.php
 Last reviewed: 2026-12-13

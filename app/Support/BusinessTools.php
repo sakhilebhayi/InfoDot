@@ -4,6 +4,8 @@ namespace App\Support;
 
 use App\Models\PlatformCatalogue;
 use App\Models\PlatformFeature;
+use App\Models\ProcessTemplate;
+use App\Support\Processes\ProcessShape;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -48,7 +50,7 @@ final class BusinessTools
     /**
      * Everything the page needs.
      *
-     * @return array{pillars: array<string, array<string, string>>, groups: list<array<string, mixed>>, needs: list<array<string, mixed>>, tools: array<string, array<string, mixed>>}
+     * @return array{pillars: array<string, array<string, string>>, groups: list<array<string, mixed>>, needs: list<array<string, mixed>>, tools: array<string, array<string, mixed>>, processes: array<string, mixed>}
      */
     public static function page(): array
     {
@@ -87,7 +89,7 @@ final class BusinessTools
             }
         }
 
-        return ['pillars' => (array) $copy['pillars'], 'groups' => $groups, 'needs' => $needs, 'tools' => $tools];
+        return ['pillars' => (array) $copy['pillars'], 'groups' => $groups, 'needs' => $needs, 'tools' => $tools, 'processes' => self::processUse()];
     }
 
     /**
@@ -153,6 +155,48 @@ final class BusinessTools
         }
 
         return $stages;
+    }
+
+    /** The most example processes one platform names. */
+    public const MAX_EXAMPLES = 3;
+
+    /**
+     * How the published business processes use the platforms (owner, 2026-12-15: the tools page says what InfoDot is now, an office
+     * whose processes send each step to the platform that does it). Read from the processes themselves, never typed in: each
+     * template names its platforms. Per platform: how many processes name it and a few of them; per stage (start, manage, grow):
+     * how many processes it holds and which platforms they name most.
+     *
+     * @return array{total: int, tools: array<string, array{count: int, examples: list<array{slug: string, title: string}>}>, stages: array<string, array{name: string, about: string, count: int, tools: list<string>}>}
+     */
+    public static function processUse(): array
+    {
+        return once(function (): array {
+            $templates = ProcessTemplate::published()->orderBy('title')->get(['slug', 'title', 'maturity', 'stage', 'platforms']);
+            $tools = [];
+            $stages = collect(ProcessShape::STAGES)->map(fn (array $stage): array => ['name' => $stage['name'], 'about' => $stage['about'], 'count' => 0, 'use' => []])->all();
+
+            foreach ($templates as $template) {
+                $stage = $template->stageKey();
+                $stages[$stage]['count']++;
+                foreach (array_unique((array) $template->platforms) as $key) {
+                    $key = (string) $key;
+                    $tools[$key] ??= ['count' => 0, 'examples' => []];
+                    $tools[$key]['count']++;
+                    if (count($tools[$key]['examples']) < self::MAX_EXAMPLES) {
+                        $tools[$key]['examples'][] = ['slug' => (string) $template->slug, 'title' => (string) $template->title];
+                    }
+                    $stages[$stage]['use'][$key] = ($stages[$stage]['use'][$key] ?? 0) + 1;
+                }
+            }
+
+            foreach ($stages as $key => $stage) {
+                arsort($stage['use']);
+                $stages[$key]['tools'] = array_map('strval', array_keys($stage['use']));
+                unset($stages[$key]['use']);
+            }
+
+            return ['total' => $templates->count(), 'tools' => $tools, 'stages' => $stages];
+        });
     }
 
     /**

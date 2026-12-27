@@ -6,7 +6,11 @@
     $tools = $page['tools'];
     $groups = $page['groups'];
     $needs = $page['needs'];
-    $pillars = $page['pillars'];
+    $processes = $page['processes'];
+    $processTotal = $processes['total'];
+    $library = route('process-library');
+    // Each stage borrows the colour of the pillar it replaced (owner, 2026-12-15: the page now follows InfoDot's processes).
+    $stageTone = ['start' => 'discover', 'manage' => 'manage', 'grow' => 'grow'];
     $signedIn = auth()->check();
     $join = route('register');
     $open = $signedIn ? route('ecosystem.widget') : $join;
@@ -44,13 +48,13 @@
         return [route('register'), ($tool['core'] ? 'Get started with ' : 'Explore ').$tool['name']];
     };
 @endphp
-<x-public-layout title="Business tools" motion="tools" description="Discover the connected business tools that help you start, manage and grow: finance, people, projects, documents, sales and more, from one InfoDot account.">
+<x-public-layout title="Business tools" motion="tools" description="The Dot platforms behind InfoDot's step by step business processes: money, people, tasks, files, documents, forms, sales and more, all opened from one InfoDot account.">
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'CollectionPage',
         'name' => 'Business tools',
         'url' => route('business-tools'),
-        'description' => 'The connected business platforms that help you start, manage and grow, from one InfoDot account.',
+        'description' => 'The Dot platforms behind InfoDot\'s step by step business processes, all opened from one InfoDot account.',
         'mainEntity' => [
             '@type' => 'ItemList',
             'itemListElement' => collect($tools)->values()->map(fn ($tool, $i) => [
@@ -59,19 +63,25 @@
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
-    {{-- 1. The opening: one ecosystem, shown as real product screens around one gate. --}}
+    {{-- 1. The opening (owner, 2026-12-15): the platforms are where the steps of InfoDot's processes get done, shown as real product screens around one gate. --}}
     <div class="bt-band">
     <section class="bt-hero" aria-labelledby="bt-title">
         <div class="bt-hero__copy">
-            <h1 id="bt-title" class="bt-hero__title" data-bt-hero>Your business deserves more than disconnected tools.</h1>
-            <p class="bt-hero__lead" data-bt-hero>Meet the connected business platforms that help you start, manage and grow.</p>
-            <p class="bt-hero__desc" data-bt-hero>From managing your finances and people to understanding performance, organising projects and discovering new opportunities, InfoDot brings together the digital tools your business needs to move forward.</p>
+            <h1 id="bt-title" class="bt-hero__title" data-bt-hero>The tools behind every step of your business.</h1>
+            <p class="bt-hero__lead" data-bt-hero>
+                @if ($processTotal > 0)
+                    InfoDot gives your business an office and {{ $processTotal }} step by step processes. When a step needs real work done, it names the Dot platform that does it.
+                @else
+                    InfoDot gives your business an office and step by step processes. When a step needs real work done, it names the Dot platform that does it.
+                @endif
+            </p>
+            <p class="bt-hero__desc" data-bt-hero>Send the invoice in Dot.Finance. Keep the certificate in Dot.Files. Give the reminder to someone in Dot.Tasks. Every platform opens from your one InfoDot account, so you never have to work out which app to use for what.</p>
             <div class="bt-hero__actions" data-bt-hero>
-                <a href="#platforms" class="ix-btn ix-btn--primary lp-btn">Explore the Platforms</a>
+                <a href="#platforms" class="ix-btn ix-btn--primary lp-btn">See the platforms</a>
                 @if ($signedIn)
                     <a href="{{ $open }}" class="ix-btn lp-btn">Open your platforms</a>
                 @else
-                    <a href="{{ $join }}" class="ix-btn lp-btn">Join InfoDot</a>
+                    <a href="{{ $library }}" class="ix-btn lp-btn">Browse the processes</a>
                 @endif
             </div>
         </div>
@@ -94,24 +104,40 @@
     </section>
     </div>
 
-    {{-- 2. The bigger picture. Discover, Manage and Grow are the frame; each lists the platforms that serve it. --}}
+    {{-- 2. Where the tools fit: InfoDot's order of work, then the three stages of the process library and the platforms each stage leans on most.
+         The counts and the platforms are read from the published processes (BusinessTools::processUse), never typed in. --}}
     <section class="bt-picture" id="ecosystem" aria-labelledby="picture-title">
         <div class="bt-picture__intro">
-            <h2 id="picture-title" data-reveal>Everything works better when your business is connected.</h2>
-            <p class="lp-lede" data-reveal>Running a business means managing many different things. Finance, people, projects, operations, communication and decision-making all need attention.</p>
-            <p class="lp-lede" data-reveal>Instead of navigating disconnected tools, InfoDot brings these business needs together through a growing ecosystem of specialised platforms.</p>
+            <h2 id="picture-title" data-reveal>Know what to do. Learn how. Then do it in the right tool.</h2>
+            <p class="lp-lede" data-reveal>InfoDot works in one order. Your office shows where your business is and what to work on next. A process breaks the job into steps. Each step points to the platform that gets it done, and the process keeps track of what you have finished.</p>
+            <ol class="bt-chain" role="list" data-reveal>
+                <li>Know what to do</li>
+                <li>Learn how</li>
+                <li class="is-here">Get the tools</li>
+                <li class="is-here">Do the work</li>
+                <li>Track progress</li>
+                <li>Improve</li>
+            </ol>
         </div>
         <div class="bt-pillars">
-            @foreach ($pillars as $pillarKey => $pillar)
-                <article class="bt-pillar bt-pillar--{{ $pillarKey }}" data-pillar aria-labelledby="bt-{{ $pillarKey }}-h">
-                    <h3 id="bt-{{ $pillarKey }}-h" class="bt-pillar__word">{{ $pillar['title'] }}</h3>
+            @foreach ($processes['stages'] as $stageKey => $stage)
+                @php
+                    $stageTools = collect($stage['tools'])->filter(fn ($key) => isset($tools[$key]))->take(5);
+                @endphp
+                <article class="bt-pillar bt-pillar--{{ $stageTone[$stageKey] ?? 'manage' }}" data-pillar aria-labelledby="bt-{{ $stageKey }}-h">
+                    <h3 id="bt-{{ $stageKey }}-h" class="bt-pillar__word">{{ $stage['name'] }}</h3>
                     <div class="bt-pillar__body">
-                        <p class="bt-pillar__line" data-reveal>{{ $pillar['line'] }}</p>
-                        <ul class="bt-pillar__tools" data-reveal>
-                            @foreach (collect($tools)->filter(fn ($tool) => in_array($pillarKey, $tool['pillars'], true)) as $tool)
-                                <li><a href="#tool-{{ $tool['key'] }}">{{ $tool['name'] }}</a></li>
-                            @endforeach
-                        </ul>
+                        <p class="bt-pillar__line" data-reveal>{{ $stage['about'] }}</p>
+                        @if ($stage['count'] > 0)
+                            <p class="bt-pillar__count" data-reveal><a href="{{ $library }}#stage-{{ $stageKey }}">{{ $stage['count'] }} {{ Str::plural('process', $stage['count']) }}</a>@if ($stageTools->isNotEmpty()), most often done in:@endif</p>
+                        @endif
+                        @if ($stageTools->isNotEmpty())
+                            <ul class="bt-pillar__tools" data-reveal>
+                                @foreach ($stageTools as $key)
+                                    <li><a href="#tool-{{ $key }}">{{ $tools[$key]['name'] }}</a></li>
+                                @endforeach
+                            </ul>
+                        @endif
                     </div>
                 </article>
             @endforeach
@@ -141,8 +167,8 @@
     {{-- 4. The platforms, by what a business is trying to do. Every live platform has its own showcase. --}}
     <section class="bt-platforms" id="platforms" aria-labelledby="platforms-title">
         <div class="bt-platforms__head">
-            <h2 id="platforms-title" data-reveal>Find the tools your business needs.</h2>
-            <p class="lp-lede" data-reveal>Each group starts with the problem it addresses. Each platform in it says what it does, why a business needs it and how it helps the business grow.</p>
+            <h2 id="platforms-title" data-reveal>Every platform, and the processes that use it.</h2>
+            <p class="lp-lede" data-reveal>Each group starts with the problem it solves. Each platform says what it does, why a business needs it, and which InfoDot processes send their steps to it.</p>
         </div>
 
         <div class="bt-platforms__layout">
@@ -188,6 +214,15 @@
                                             <div><dt>The everyday problem</dt><dd>{{ $tool['problem'] }}</dd></div>
                                             <div><dt>Why your business needs it</dt><dd>{{ $tool['why'] }}</dd></div>
                                         </dl>
+
+                                        @if (($used = $processes['tools'][$key] ?? null) !== null)
+                                            @php
+                                                $examples = collect($used['examples'])->map(fn ($p) => '<a href="'.e(route('process-library.show', $p['slug'])).'">'.e($p['title']).'</a>')->all();
+                                                $lastExample = array_pop($examples);
+                                                $examplesHtml = $examples === [] ? $lastExample : implode(', ', $examples).' and '.$lastExample;
+                                            @endphp
+                                            <p class="bt-tool__used">Used in <a href="{{ $library }}">{{ $used['count'] }} {{ Str::plural('business process', $used['count']) }}</a>, such as {!! $examplesHtml !!}.</p>
+                                        @endif
 
                                         <div class="bt-more">
                                             <input type="checkbox" id="more-{{ $key }}" class="bt-more__check">
@@ -238,17 +273,17 @@
         </div>
     </section>
 
-    {{-- 5. How access works: one account, and what decides what you can open. --}}
+    {{-- 5. How it works with an account: one account, one office, each step in its tool, and what decides what you can open. --}}
     <section class="bt-access" id="access" aria-labelledby="access-title">
         <div class="bt-access__head">
-            <h2 id="access-title" data-reveal>One account. A connected business ecosystem.</h2>
-            <p class="lp-lede" data-reveal>InfoDot is the starting point for discovering and opening the Dot platforms. You register once, here, and you never need a separate sign-up for each tool.</p>
+            <h2 id="access-title" data-reveal>One account. One office. Every tool in its place.</h2>
+            <p class="lp-lede" data-reveal>You register once, here. There is no separate sign up for each platform, and the process tells you which one each step needs.</p>
         </div>
         <ol class="bt-access__steps" role="list" data-journey>
-            <li data-stage><h3>Register through InfoDot.</h3><p>One account is the way in to every platform. Nothing else is created behind your back.</p></li>
-            <li data-stage><h3>Discover the tools that fit.</h3><p>Look at what your business needs and see the platforms that cover it. Looking does not switch anything on.</p></li>
-            <li data-stage><h3>Access depends on your arrangements.</h3><p>What you can open depends on your business, who you are and how access to each platform is arranged. Not every tool comes with every account.</p></li>
-            <li data-stage><h3>Add more as you grow.</h3><p>Start with what you need today. As your business changes, you can discover and add other tools from the same account.</p></li>
+            <li data-stage><h3>Create your InfoDot account.</h3><p>One account is the way in to your office and to every platform. Nothing else is created behind your back.</p></li>
+            <li data-stage><h3>Your office shows where you are.</h3><p>Tell InfoDot about your business and your office suggests what to work on next, from registering to hiring to growing.</p></li>
+            <li data-stage><h3>Follow a process, step by step.</h3><p>Pick a process, or the one your office suggests. Each step says what to do, who does it and which platform does the work.</p></li>
+            <li data-stage><h3>Add tools as your business grows.</h3><p>What you can open depends on your business and how access to each platform is arranged. Start with what today's steps need, and add more later.</p></li>
         </ol>
     </section>
 
@@ -258,15 +293,15 @@
 
     <section class="ix-pubcta bt-cta" aria-labelledby="bt-cta-title">
         <div class="ix-pubcta__inner">
-            <h2 id="bt-cta-title" data-cta-title>Your business has room to grow. Give it the tools to get there.</h2>
-            <p class="hp-cta__lede" data-reveal>Discover a connected ecosystem of business solutions designed to help you organise your operations, make better decisions and build for the future.</p>
+            <h2 id="bt-cta-title" data-cta-title>Start with the step in front of you.</h2>
+            <p class="hp-cta__lede" data-reveal>Pick a process, follow its steps, and do each one in the platform it points to. Your office keeps track while you work.</p>
             <div class="ix-pubhero__actions" data-reveal>
                 @if ($signedIn)
                     <a href="{{ $open }}" class="ix-btn ix-btn--primary">Open your platforms</a>
                 @else
                     <a href="{{ $join }}" class="ix-btn ix-btn--primary">Join InfoDot</a>
                 @endif
-                <a href="#platforms" class="ix-btn">Explore All Platforms</a>
+                <a href="{{ $library }}" class="ix-btn">Browse the processes</a>
             </div>
             <p class="hp-cta__support" data-reveal>Start small. Add tools as your needs change.</p>
         </div>

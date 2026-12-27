@@ -16,11 +16,11 @@
                             @endif
                         </p>
                     </td>
-                    <td class="muted">{{ $g->owner?->name ?? 'Nobody yet' }}</td>
-                    <td class="num">{{ \App\Models\BusinessGoal::figure($g->start_value) }}</td>
-                    <td class="num">{{ $latest ? \App\Models\BusinessGoal::figure($latest->value) : 'None yet' }}</td>
-                    <td class="num">{{ \App\Models\BusinessGoal::figure($g->target_value) }}</td>
-                    <td class="muted">{{ $g->due_on->format('j M Y') }}</td>
+                    <td class="muted" data-label="Owner">{{ $g->owner?->name ?? 'Nobody yet' }}</td>
+                    <td class="num" data-label="Started at">{{ \App\Models\BusinessGoal::figure($g->start_value) }}</td>
+                    <td class="num" data-label="Latest">{{ $latest ? \App\Models\BusinessGoal::figure($latest->value) : 'None yet' }}</td>
+                    <td class="num" data-label="Target">{{ \App\Models\BusinessGoal::figure($g->target_value) }}</td>
+                    <td class="muted" data-label="Due">{{ $g->due_on->format('j M Y') }}</td>
                 </tr>
             @endforeach
         </tbody>

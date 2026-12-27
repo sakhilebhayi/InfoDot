@@ -7,6 +7,7 @@ use App\Models\PlatformEntitlement;
 use App\Models\ProcessRun;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Processes\StepWork;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Http;
@@ -82,6 +83,24 @@ class FinanceStepWorkTest extends TestCase
         $this->assertSame('bill', $process->currentVersion->steps[0]['tool_kind']);
         $this->actingAs($this->owner)->get(route('business.processes.version', [$this->team, $process, $process->currentVersion->number]))
             ->assertOk()->assertSee('Done as a supplier bill in Dot.Finance');
+    }
+
+    public function test_a_purchase_request_is_offered_only_when_switched_on_and_goes_as_its_own_kind(): void
+    {
+        $this->actingAs($this->owner)->get(route('business.processes.create', $this->team))->assertOk()->assertDontSee('As a purchase request in Dot.Finance');
+        $this->assertNotContains('finance:purchase_request', StepWork::choiceKeys());
+
+        config(['connect.work_kinds.finance' => ['expense_claim', 'invoice', 'bill', 'purchase_request']]);
+        $this->actingAs($this->owner)->get(route('business.processes.create', $this->team))->assertOk()->assertSee('As a purchase request in Dot.Finance');
+
+        $this->fakeFinance();
+        $process = $this->approvedProcess('finance:purchase_request');
+        $this->actingAs($this->owner)->post(route('business.processes.runs.start', [$this->team, $process]), ['assignees' => [null, null]])
+            ->assertSessionHasErrors(['assignees.0' => 'Choose the person who asks for it: this step starts a purchase request in Dot.Finance.']);
+        $this->actingAs($this->owner)->post(route('business.processes.runs.start', [$this->team, $process]), ['assignees' => [$this->starter->id, null]])->assertRedirect();
+
+        Http::assertSent(fn (HttpRequest $r) => $r['kind'] === 'purchase_request');
+        $this->actingAs($this->owner)->get(route('business.processes.run', [$this->team, ProcessRun::firstOrFail()]))->assertOk()->assertSee('A purchase request in Dot.Finance');
     }
 
     public function test_a_run_must_name_who_does_it(): void

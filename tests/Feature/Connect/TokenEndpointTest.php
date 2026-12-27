@@ -276,6 +276,7 @@ class TokenEndpointTest extends PlatformTestCase
         $platforms = collect($this->flushHeaders()->withHeaders(['Authorization' => 'Bearer '.self::SHEET, 'X-Dot-Platform' => 'sheet'])->getJson('/api/connect/v1/registry')->assertOk()->json('platforms'))->keyBy('key');
 
         $this->assertSame(['files' => ['documents.read', 'documents.write'], 'finance' => ['records.read', 'records.import']], $platforms['sheet']['calls']);
+        $this->assertSame(['finance' => ['records.read']], $platforms['assets']['calls'], 'Dot.Assets reads delivered equipment and writes nothing');
         $this->assertSame([], $platforms['hr']['calls']);
     }
 

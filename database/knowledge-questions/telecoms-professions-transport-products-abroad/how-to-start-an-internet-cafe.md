@@ -23,7 +23,7 @@ Your customers bring identity documents, payslips, CVs and passwords for job sit
 
 A few licensing rules may apply. The Businesses Act lists businesses that need a municipal business licence, including keeping three or more machines or devices that people pay to use for games or amusement, and selling meals or perishable food. If you plan paid gaming on several computers or consoles, or you sell food, ask your municipality which licence you need and check zoning for the premises. Under the National Gambling Act no one may make an interactive game, meaning online gambling, available unless it is authorised under that Act or another national law, or allow premises they control to be used for unlicensed gambling. Do not let your computers be used for online betting or similar games.
 
-Selling internet access to people on their own phones and laptops is different from letting them use your computers. If you want to sell wifi vouchers as well, the licence exemption rules of the Independent Communications Authority of South Africa (ICASA) for resellers apply, and your internet package must allow resale. If customers play games or watch films on your machines for payment, ask the Film and Publication Board whether you count as an exhibitor.
+Selling internet access to people on their own phones and laptops is different from letting them use your computers. If you want to sell wifi vouchers as well, the licence exemption rules of the Independent Communications Authority of South Africa (ICASA) for resellers apply, and your internet package must allow resale. If customers pay to play games or watch films on your machines, the law on exhibitors may apply: register with the Film and Publication Board and show only classified titles. Ask the Board in writing. On 29 July 2026 its Enforcement Committee fined a VR venue in a mall R650,000 plus costs for not registering and for unclassified games.
 
 What to do
 1. Survey the area: what documents people need, what nearby shops charge, and when foot traffic is highest.
@@ -51,4 +51,5 @@ National Gambling Act 7 of 2004, section 10 (unlicensed use of premises), Acts O
 National Gambling Act 7 of 2004 (original text, hosted by the Western Cape Gambling and Racing Board), section 11 (unauthorised interactive gaming): https://www.wcgrb.co.za/wp-content/uploads/2019/08/National-Gambling-Act-7-of-2004.pdf
 ICASA, Services Licensing (licence exemptions for resellers): https://www.icasa.org.za/pages/services-licencing
 Films and Publications Act 65 of 1996, section 18 (distributors and exhibitors of films and games), Acts Online: https://www.acts.co.za/films-and-publications-act-1996/18__classification_of_films_and_games.php
-Last reviewed: 2026-12-13
+Film and Publication Board, Enforcement Committee decision of 29 July 2026: https://fpb.org.za/wp-content/uploads/2026/07/6._FPB_v_Trendy_VR_Worlds1.pdf
+Last reviewed: 2026-12-25

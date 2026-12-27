@@ -24,7 +24,7 @@ VAT on bets. SARS Interpretation Note 84 explains that a vendor who takes a bet 
 
 Gambling taxes and levies. On top of national taxes, licensed operators pay gambling taxes and levies to their province, set by provincial law. The Western Cape Gambling and Racing Board, for example, publishes its tax collections by sector and says its financial audits check that amounts due to the provincial fiscus are correctly calculated and paid on time. The National Gambling Board reports these taxes and levies nationally for each sector.
 
-Normal business taxes. A gambling business also registers for and pays income tax, provisional tax and, as an employer, employees' tax like any other business.
+Normal business taxes. A gambling business also registers for income tax, pays provisional tax and, as an employer, employees' tax like any other business.
 
 What to do
 1. Keep winnings records apart from business income, and note where any prize came from and who won it.
@@ -51,4 +51,5 @@ SARS, Interpretation Note 84: the VAT treatment of bets: https://www.sars.gov.za
 Western Cape Gambling and Racing Board, Tax collection statistics: https://www.wcgrb.co.za/tax-collection-statistics-2/
 Western Cape Gambling and Racing Board, About us (financial audits of amounts due to the province): https://www.wcgrb.co.za/about-us/
 National Gambling Board, Betting sector (gross gambling revenue and taxes and levies): https://www.ngb.org.za/industry-performance/sectors/betting/
-Last reviewed: 2026-12-13
+SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
+Last reviewed: 2026-12-25

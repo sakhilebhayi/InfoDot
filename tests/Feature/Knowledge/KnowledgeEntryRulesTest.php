@@ -38,7 +38,7 @@ class KnowledgeEntryRulesTest extends TestCase
         'evidence' => 'Best practice.',
     ];
 
-    private const BODY = "A summary of the entry.\n\n## Open an account\nTake your documents to the bank.\n\n## Sources and further reading\nSARS - https://www.sars.gov.za/ - Last reviewed: 2026-10-30.\n";
+    private const BODY = "A summary of the entry.\n\n## Open an account\nTake your documents to the bank.\n\n## Sources and further reading\nSARS: https://www.sars.gov.za/. Last reviewed: 2026-10-30.\n";
 
     /** @param array<string, string|null> $fields null leaves the field out */
     private function write(array $fields = [], string $body = self::BODY, string $file = 'good-entry'): string
@@ -152,6 +152,15 @@ class KnowledgeEntryRulesTest extends TestCase
             'last section not the sources' => [[], "S.\n\n## A\nB.\n\n## Reading\nhttps://x Last reviewed: 1.\n", 'good-entry', ['good-entry.md: the last section must be the sources (heading starting with "Sources").']],
             'sources without a link' => [[], "S.\n\n## A\nB.\n\n## Sources\nNone. Last reviewed: 1.\n", 'good-entry', ['good-entry.md: the sources section has no link.']],
             'sources without a review date' => [[], "S.\n\n## A\nB.\n\n## Sources\nhttps://x\n", 'good-entry', ['good-entry.md: the sources section must say when the entry was last reviewed ("Last reviewed: ...").']],
+            'a long dash' => [[], "S.\n\n## A\nPay on time \u{2014} or else.\n\n## Sources\nhttps://x Last reviewed: 1.\n", 'good-entry', ['good-entry.md: has a long dash (use a comma, a colon or a full stop).']],
+            'a short long dash in a range' => [['title' => "Pay in 1\u{2013}3 days"], self::BODY, 'good-entry', ['good-entry.md: has a long dash (use a comma, a colon or a full stop).']],
+            'a hyphen as a dash' => [[], "S.\n\n## A\nPay on time - or else.\n\n## Sources\nhttps://x Last reviewed: 1.\n", 'good-entry', ['good-entry.md: has a hyphen used as a dash (use a comma, a colon or a full stop).']],
+            'the word free' => [['tags' => 'Toll-FREE numbers'], self::BODY, 'good-entry', ['good-entry.md: uses the word "free" (owner rule: no price talk).']],
+            'all three wording rules' => [[], "S \u{2014} free.\n\n## A\nB - c.\n\n## Sources\nhttps://x Last reviewed: 1.\n", 'good-entry', [
+                'good-entry.md: has a long dash (use a comma, a colon or a full stop).',
+                'good-entry.md: has a hyphen used as a dash (use a comma, a colon or a full stop).',
+                'good-entry.md: uses the word "free" (owner rule: no price talk).',
+            ]],
             'several at once, in order' => [['title' => 'Hi', 'duration' => '0', 'duration_type' => 'aeons'], "S.\n\n## Sources\nhttps://x Last reviewed: 1.\n", 'good-entry', [
                 'good-entry.md: title must be 3-255 characters.',
                 'good-entry.md: duration must be a whole number from 1 to 10000.',
@@ -172,6 +181,15 @@ class KnowledgeEntryRulesTest extends TestCase
 
         $this->assertNull($entry);
         $this->assertSame($expected, $errors);
+    }
+
+    public function test_links_and_list_bullets_and_words_that_only_contain_free_pass_the_wording_rules(): void
+    {
+        $body = "A freelancer keeps freedom of choice.\n\n## Steps\n- first item\n- well-known second item\n\n## Sources\nGuide: https://example.org/free-tools\u{2014}2026 Last reviewed: 1.\n";
+        [$entry, $errors] = $this->parse($this->write([], $body));
+
+        $this->assertNotNull($entry);
+        $this->assertSame([], $errors);
     }
 
     public function test_errors_from_earlier_files_are_kept_and_only_this_files_own_refuse_it(): void

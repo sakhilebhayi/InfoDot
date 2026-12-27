@@ -10,6 +10,7 @@ use App\Models\ProcessRunStep;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use Illuminate\Support\Collection;
@@ -32,7 +33,7 @@ class JourneyDesk
 {
     public const COUNTED_DONE = ['in_place', 'done'];
 
-    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes) {}
+    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes, private DepartmentAccess $departments) {}
 
     /**
      * Everything the desk shows for one company and person.
@@ -47,7 +48,7 @@ class JourneyDesk
         $counted = 0;
         $published = 0;
         $items = [];
-        foreach ($this->levelItems($team) as $n => ['level' => $level, 'items' => $levelItems]) {
+        foreach ($this->levelItems($team, $user) as $n => ['level' => $level, 'items' => $levelItems]) {
             $published += $levelItems->count();
             $levelCounted = $levelItems->where('state', '!=', 'not_for_us')->count();
             $levelDone = $levelItems->whereIn('state', self::COUNTED_DONE)->count();
@@ -74,18 +75,20 @@ class JourneyDesk
 
     /**
      * Every level shown to this company with where it stands on each published process of the level (W2's progress page reads all of them;
-     * the desk shows the current one).
+     * the desk shows the current one). For a reader, a process of theirs to see only: one kept in a private department is left out.
      *
      * @return array<int, array{level: array{name: string, about: string, stage: string}, items: Collection<int, array<string, mixed>>}>
      */
-    public function levelItems(Team $team): array
+    public function levelItems(Team $team, ?User $reader = null): array
     {
         $processes = $this->processes($team);
         $answers = $this->setup->answers($team);
         $out = [];
 
         foreach ($this->setup->levels($team) as $n => $level) {
-            $out[$n] = ['level' => $level, 'items' => $this->setup->templates($n)->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)))];
+            $out[$n] = ['level' => $level, 'items' => $this->setup->templates($team, $n)
+                ->reject(fn (ProcessTemplate $t) => $reader !== null && ($p = $processes->get($t->id)) !== null && ! $this->departments->seesAll($reader, $p->setRelation('team', $team)))->values()
+                ->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id)))];
         }
 
         return $out;
@@ -102,6 +105,10 @@ class JourneyDesk
         $existing = $this->processes($team)->get($template->id);
 
         if ($existing !== null) {
+            if (! $this->access->canView($user, $existing->setRelation('team', $team))) {
+                throw ValidationException::withMessages(['process' => 'Your business already has this process and keeps it to one department. Ask the owner or an administrator.']);
+            }
+
             return ['process' => $existing, 'run' => null, 'status' => 'You already have this process.'];
         }
 
@@ -124,6 +131,23 @@ class JourneyDesk
         }
 
         return ['process' => $process, 'run' => $run, 'status' => 'Started. Work through the steps here or on the desk.'];
+    }
+
+    /**
+     * Of these templates, the ones with nothing yet: no process of the company's own, no answer that it is in place or not for them, and not
+     * a level the company does not see or a process for another kind of business. The order is kept.
+     *
+     * @param  Collection<int, ProcessTemplate>  $templates
+     * @return Collection<int, ProcessTemplate>
+     */
+    public function stillToDo(Team $team, Collection $templates): Collection
+    {
+        $processes = $this->processes($team);
+        $answers = $this->setup->answers($team);
+        $levels = $this->setup->levels($team);
+
+        return $this->setup->suited($team, $templates)->filter(fn (ProcessTemplate $t): bool => ($t->journey_level === null || isset($levels[$t->journey_level]))
+            && $this->item($t, $answers->get($t->id), $processes->get($t->id))['state'] === 'todo')->values();
     }
 
     /** @return Collection<int, BusinessProcess> the company's processes copied from library templates, by template id (not retired) */

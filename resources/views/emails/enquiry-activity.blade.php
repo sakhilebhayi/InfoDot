@@ -1,7 +1,9 @@
 @component('mail::message')
 Hello {{ $name }},
 
-@if ($toCustomer)
+@if ($kind === \App\Models\UserNotice::ENQUIRY_RESOLVED)
+**{{ $business }}** marked your request “{{ $subject }}” as resolved. Open it to say whether it was.
+@elseif ($toCustomer)
 **{{ $business }}** replied to your enquiry “{{ $subject }}”.
 @elseif ($kind === \App\Models\UserNotice::ENQUIRY_RECEIVED)
 **{{ $customer ?? 'Someone' }}** sent **{{ $business }}** an enquiry on InfoDot: “{{ $subject }}”.

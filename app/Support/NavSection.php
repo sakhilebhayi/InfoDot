@@ -10,6 +10,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\Topic;
 use App\Models\User;
+use App\Services\Departments\DepartmentRecords;
 
 /**
  * Where in the signed-in area the current request is: the page title and the
@@ -50,7 +51,7 @@ class NavSection
         [['analytics.*'], ['analytics', 'DATA']],
         [['people'], ['people', 'CREW']],
         [['business.*', 'businesses.*'], ['people', 'BUSINESSES']],
-        [['admin.platforms*', 'admin.growth*'], ['platforms', 'CTRL']],
+        [['admin.platforms*', 'admin.growth*', 'admin.homepage*'], ['platforms', 'CTRL']],
         [['referrals.*'], ['people', 'REFR']],
         [['onboarding.recommendations*'], ['people', 'START']],
         [['moderation*'], ['people', 'MODR']],
@@ -160,6 +161,7 @@ class NavSection
             [['people'], fn () => [['People', null]]],
             [['admin.platforms'], fn () => [['Platform admin', null]]],
             [['admin.growth*'], fn () => [$admin, ['Growth Centre', null]]],
+            [['admin.homepage*'], fn () => [['Homepage', null]]],
             [['referrals.*'], fn () => [$businesses, ['Refer a business', null]]],
             [['onboarding.recommendations*'], fn () => [$businesses, ['Where to start', null]]],
             [['admin.platforms.*'], fn () => [$admin, [self::firstMatch(self::ADMIN_PAGES, 'Audit trail'), null]]],
@@ -190,12 +192,18 @@ class NavSection
             [['businesses.featured'], fn () => [$businesses, ['How featuring works', null]]],
             [['business.processes'], fn () => self::business(['Processes', null])],
             [['business.processes.*'], fn () => self::business(['Processes', route('business.processes', request()->route('team'))], [self::firstMatch(self::PROCESS_PAGES, 'Process'), null])],
+            [['business.departments'], fn () => self::business(['Departments', null])],
+            [['business.departments.settings'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), route('business.departments.show', [request()->route('team'), request()->route('key')])], ['Settings', null])],
+            [['business.departments.*'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), null])],
+            [['business.decisions'], fn () => self::business(['Decisions', null])],
             [['business.insights'], fn () => self::business(['Insights', null])],
             [['inbox.*'], fn () => [['Inbox', route('inbox')], ['Enquiry', null]]],
             [['business.report*'], fn () => self::business(['Report', null])],
             [['business.standing', 'business.appeal'], fn () => self::business(['Standing and appeals', null])],
             [['business.message*'], fn () => self::business(['Message', null])],
             [['business.inbox'], fn () => self::business(['Inbox', null])],
+            [['business.inbox.sales'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Sales', null])],
+            [['business.inbox.sales.*'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Sales', route('business.inbox.sales', request()->route('team'))], ['Add someone', null])],
             [['business.inbox.*'], fn () => self::business(['Inbox', route('business.inbox', request()->route('team'))], ['Enquiry', null])],
             [['business.book*'], fn () => self::business(['Book an appointment', null])],
             [['my-bookings*'], fn () => [['My bookings', null]]],
@@ -255,6 +263,14 @@ class NavSection
     private static function business(array ...$rest): array
     {
         return [['Business Network', route('businesses.index')], [self::teamName(), route('business.show', request()->route('team'))], ...$rest];
+    }
+
+    private static function departmentName(): string
+    {
+        $team = request()->route('team');
+        $key = (string) request()->route('key');
+
+        return $team instanceof Team ? app(DepartmentRecords::class)->of($team)->get($key)?->label() ?? 'Department' : 'Department';
     }
 
     private static function teamName(): string

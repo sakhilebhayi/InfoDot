@@ -5,9 +5,11 @@ namespace App\Actions\Fortify;
 use App\Models\Team;
 use App\Models\User;
 use App\Rules\DeliverableEmailDomain;
+use App\Services\Digest\DigestConsent;
 use App\Services\Growth\Acquisition;
 use App\Services\Growth\OnboardingEvents;
 use App\Services\Growth\Referrals;
+use App\Support\HomepageVersions;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -62,8 +64,16 @@ class CreateNewUser implements CreatesNewUsers
 
             // R-73: the homepage button the person came from, when they came from one.
             $from = session()->pull('signup.from');
-            app(OnboardingEvents::class)->record($user, 'account_created', null, in_array($from, self::SIGNUP_SOURCES, true) ? ['from' => $from] : []);
+            app(OnboardingEvents::class)->record($user, 'account_created', null, array_filter([
+                'from' => in_array($from, self::SIGNUP_SOURCES, true) ? $from : null,
+                // Which homepage they saw first, so the versions can be compared by the accounts they lead to.
+                'home' => HomepageVersions::takeSeen(),
+            ]));
             app(Referrals::class)->attribute($user);
+
+            // Business Growth Digest D2: only a ticked box subscribes. Asking at sign-up counts as the one time InfoDot asks.
+            $digest = app(DigestConsent::class);
+            filter_var($input['digest'] ?? false, FILTER_VALIDATE_BOOLEAN) ? $digest->optIn($user, 'signup') : $digest->declined($user, 'signup');
 
             return $user;
         } catch (UniqueConstraintViolationException) {

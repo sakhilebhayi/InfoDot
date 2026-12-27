@@ -62,7 +62,7 @@ class RemoveTeamMember implements RemovesTeamMembers
      */
     protected function ensureUserDoesNotOwnTeam($teamMember, $team)
     {
-        if ($teamMember->id === $team->owner->id) {
+        if ((int) $teamMember->id === (int) $team->user_id) {
             throw ValidationException::withMessages([
                 'team' => [__('You cannot leave a company you own. Transfer its ownership first.')],
             ])->errorBag('removeTeamMember');
