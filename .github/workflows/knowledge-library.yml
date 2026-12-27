@@ -11,9 +11,9 @@ name: Knowledge Library
 # demo-content.yml; the commands to read it are in server-logs.yml's header). The job log shows the mode, the exit
 # status and the size of the output.
 #
-# The one value a person types that reaches the host is `only`: question keys, checked to be small letters, digits,
-# hyphens and commas before anything is sent. It names the questions to publish, because answers still waiting for a
-# professional reader are in the same folder. `publish` has no such choice: it publishes every guide.
+# The one value a person types that reaches the host is `only`: guide or question keys, checked to be small letters,
+# digits, hyphens and commas before anything is sent. It names what to publish, because guides and answers still
+# waiting for a professional reader are in the same folders. Both publish modes refuse to run without it.
 #
 # publish changes the live site: run the Backups workflow (mode run, keys infodot) first, and run `status` before it.
 
@@ -31,7 +31,7 @@ on:
         required: false
         default: ''
       only:
-        description: 'questions-status and questions-publish: the keys of the questions, with commas between them. questions-publish needs this; type all to publish every file, also those still waiting for a professional reader'
+        description: 'the keys of the guides (status, publish) or questions (questions-status, questions-publish), with commas between them. Both publish modes need this; type all to publish every file, also those still waiting for a professional reader'
         required: false
         default: ''
 
@@ -61,6 +61,9 @@ jobs:
           fi
           if [ "$MODE" = questions-publish ] && [ "$CONFIRM" != questions-publish ]; then
             echo '::error::questions-publish needs confirm=questions-publish'; exit 1
+          fi
+          if [ "$MODE" = publish ] && [ -z "$ONLY" ]; then
+            echo '::error::publish needs only: the keys to publish, or all'; exit 1
           fi
           if [ "$MODE" = questions-publish ] && [ -z "$ONLY" ]; then
             echo '::error::questions-publish needs only: the keys to publish, or all'; exit 1
@@ -120,8 +123,8 @@ jobs:
           PHP_BIN="$(command -v php || true)"
           [ -x /opt/alt/php84/usr/bin/php ] && PHP_BIN=/opt/alt/php84/usr/bin/php
           case "$MODE" in
-            status)  "$PHP_BIN" artisan knowledge:seed --dry --no-interaction ;;
-            publish) "$PHP_BIN" artisan knowledge:seed --no-interaction ;;
+            status)  "$PHP_BIN" artisan knowledge:seed --dry --only="$ONLY" --no-interaction ;;
+            publish) "$PHP_BIN" artisan knowledge:seed --only="$ONLY" --no-interaction ;;
             questions-status) "$PHP_BIN" artisan knowledge:questions --dry --only="$ONLY" --no-interaction ;;
             questions-publish) "$PHP_BIN" artisan knowledge:questions --only="$ONLY" --no-interaction ;;
             consolidate-dry) "$PHP_BIN" artisan knowledge:consolidate-account --dry --no-interaction ;;
