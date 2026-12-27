@@ -88,7 +88,7 @@ class PublicDesignR57Test extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, 'id="hero-title"'), 'the words appear once');
-        $this->assertSame(1, substr_count($html, 'class="lp-search"'), 'one search box');
+        $this->assertSame(1, substr_count($html, 'id="lp-q"'), 'one question search box');
         // Owner, 2026-12-12: the repositioned hero asks one question beside an example office; nothing in it changes by itself.
         $this->assertSame(0, substr_count($html, 'data-hq-slide '));
         $this->assertStringNotContainsString('data-hq-pause', $html);

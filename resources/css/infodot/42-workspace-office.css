@@ -521,7 +521,7 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 @media (prefers-reduced-motion: reduce) {
     .hs-how__biz { transition: none; }
 }
-.hs-how__body > .lp-search { margin: 0 0 18px; max-width: 560px; }
+.hs-how__body > .dsr.dsr--page { margin: 0 0 18px; --dsr-page-w: 560px; }
 .hs-how__note { margin: 10px 0 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); }
 .hs-how__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -611,7 +611,7 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .ix-prose.sk-page { max-width: 1080px; white-space: normal; }
 .sk-page .pg-title { font-size: var(--dot-text-h1-size); font-weight: 700; line-height: 1.06; letter-spacing: -0.02em; }
 .sk-page > .ix-lede { margin-top: 16px; max-width: 58ch; }
-.sk-page > .sk-search { margin: 32px 0 0; max-width: 760px; }
+.sk-page > .sk-search { margin: 32px 0 0; --dsr-page-w: 760px; }
 .sk-page .pl-stage { margin-top: 56px; }
 .sk-page .pl-stage h2 { flex-wrap: wrap; margin: 0; font-size: var(--dot-text-h3-size); line-height: 1.2; overflow-wrap: anywhere; }
 .sk-page .pl-stage > p,
@@ -644,7 +644,6 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
     .sk-page .sk-biz { grid-template-columns: minmax(0, 1fr); padding: 24px 0 28px; }
     .sk-industry { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }
     .sk-page .sk-industry .pl-industry { padding: 0 0 10px; border-top: 0; }
-    .sk-page .lp-search { padding-left: 16px; }
 }
 .ix-yard__other { margin: 14px 0 0; }
 .ix-yard__other a { color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }

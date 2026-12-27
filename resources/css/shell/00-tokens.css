@@ -9,6 +9,8 @@
     --dsr-text-2: var(--ix-text-2);
     --dsr-text-3: var(--ix-text-3);
     --dsr-icon: #aeb8bc;
+    /* a search pill in a page is no wider than the top bar's (owner, 2026-12-15: every search box looks like the navbar's) */
+    --dsr-page-w: 640px;
     /* the bar is InfoDot's graphite, its accent the owner gold; the logo is the 64x26 mark */
     --dh-bg: var(--ix-top);
     --dh-accent: var(--ix-stencil);

@@ -570,21 +570,21 @@ body {
 }
 
 /* The Tailwind forms plugin draws a blue border and a blue 1px ring on every focused input[type=search]. Search fields here never show it: the field
-   keeps its own look, and the hero box carries the focus (it lifts and darkens its border). The header pill (.dsr-input, dot-ui) is left out: it draws
+   keeps its own look, and the hero box carries the focus (it lifts and darkens its border). The pill (.dsr-input, .dsr-filter, dot-ui) is left out: it draws
    its own gold ring, which this rule's weight would otherwise remove (R-52). */
-.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus,
-.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus-visible {
+.ix input[type='search']:not(.dsr-input):not(.dsr-filter):not(.lp-search__input):focus,
+.ix input[type='search']:not(.dsr-input):not(.dsr-filter):not(.lp-search__input):focus-visible {
     border-color: var(--ix-text);
     box-shadow: none;
     --tw-ring-shadow: 0 0 #0000;
     --tw-ring-color: transparent;
 }
 
-.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus:not(:focus-visible) {
+.ix input[type='search']:not(.dsr-input):not(.dsr-filter):not(.lp-search__input):focus:not(:focus-visible) {
     outline: none;
 }
 
-.ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus-visible {
+.ix input[type='search']:not(.dsr-input):not(.dsr-filter):not(.lp-search__input):focus-visible {
     outline: 2px solid var(--ix-ring);
     outline-offset: 0;
 }
