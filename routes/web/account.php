@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Analytics\AnalyticsController;
 use App\Http\Controllers\ConnectedPlatformsController;
+use App\Http\Controllers\DidItWorkController;
 use App\Http\Controllers\Guide\GuideController;
 use App\Http\Controllers\Onboarding\BusinessController;
 use App\Http\Controllers\Onboarding\DiscoveryController;
@@ -63,6 +64,7 @@ Route::get('/journey/growth', [GrowthController::class, 'dashboard'])->middlewar
 Route::get('/journey/customers', [GrowthController::class, 'customers'])->middleware('throttle:60,1,journey.customers')->name('journey.customers');
 Route::get('/journey/knowledge', [KnowledgeController::class, 'index'])->name('journey.knowledge');
 Route::post('/solution/{id}/save', [KnowledgeController::class, 'toggle'])->whereNumber('id')->middleware('throttle:60,1,solutions.save')->name('solutions.save');
+Route::post('/solution/{id}/did-it-work', [DidItWorkController::class, 'solution'])->whereNumber('id')->middleware('throttle:30,1,solutions.worked')->name('solutions.worked');
 Route::post('/solution/{id}/save/done', [KnowledgeController::class, 'done'])->whereNumber('id')->middleware('throttle:60,1,solutions.save.done')->name('solutions.save.done');
 Route::get('/journey/discovery', [DiscoveryController::class, 'show'])->name('journey.discovery');
 Route::post('/journey/discovery', [DiscoveryController::class, 'update'])->middleware('throttle:20,1,journey.discovery')->name('journey.discovery.update');

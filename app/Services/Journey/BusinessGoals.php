@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
+use App\Services\Results\Milestones;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -152,6 +153,7 @@ class BusinessGoals
             'closed_by' => $by->id,
             'closed_note' => $note !== null && trim($note) !== '' ? Str::limit(trim($note), 500, '') : null,
         ]);
+        app(Milestones::class)->goalClosed($goal, $by);
     }
 
     public function reopen(BusinessGoal $goal): void
@@ -161,6 +163,7 @@ class BusinessGoals
         }
 
         $goal->update(['status' => BusinessGoal::OPEN, 'closed_at' => null, 'closed_by' => null, 'closed_note' => null]);
+        app(Milestones::class)->goalReopened($goal);
     }
 
     /**

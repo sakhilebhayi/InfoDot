@@ -29,6 +29,7 @@ use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\CompanyActivityController;
 use App\Http\Controllers\DecisionsController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\DidItWorkController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JourneyDeskController;
@@ -195,6 +196,7 @@ Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->gr
     // Business journey, Phase F: how the processes run, behind the process insights switch.
     Route::get('/insights', [ProcessInsightsController::class, 'show'])->middleware('throttle:30,1,business.processes.insights')->name('.insights');
     Route::get('/runs/{run}', [ProcessRunController::class, 'show'])->name('.run');
+    Route::post('/runs/{run}/did-it-work', [DidItWorkController::class, 'run'])->middleware('throttle:30,1,business.processes.run')->name('.run.worked');
     Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
     Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
     Route::post('/runs/{run}/steps/{step}/reopen', [ProcessRunController::class, 'reopen'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.reopen');

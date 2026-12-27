@@ -4,9 +4,8 @@ namespace App\Livewire;
 
 use App\Models\SolutionConfirmation;
 use App\Models\Solutions;
-use App\Models\UserNotice;
 use App\Services\Knowledge\AnswerService;
-use App\Services\Knowledge\InAppNotices;
+use App\Services\Knowledge\Confirmations;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
@@ -90,19 +89,8 @@ class SolutionConfirmations extends Component
             return;
         }
 
-        SolutionConfirmation::firstOrCreate(['solution_id' => $solution->id, 'user_id' => Auth::id()]);
+        app(Confirmations::class)->add($solution, Auth::user());
         $this->showFeedback = true;
-
-        // The author hears that someone tried their work and it worked — once per person, however often the button is
-        // toggled. Never able to fail the confirmation itself.
-        try {
-            $ref = 'infodot:tried:'.$solution->id.':'.Auth::id();
-            if (! UserNotice::where('user_id', $solution->user_id)->where('kind', UserNotice::SOLUTION_CONFIRMED)->where('ref', $ref)->exists()) {
-                app(InAppNotices::class)->record(UserNotice::SOLUTION_CONFIRMED, $solution->user, 'solution', $solution->id, $ref, Auth::user());
-            }
-        } catch (\Throwable $e) {
-            report($e);
-        }
     }
 
     public function saveFeedback(): void

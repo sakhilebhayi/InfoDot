@@ -4,8 +4,8 @@
 // rather than offered. On a phone the panel is the whole screen, so the page behind it is made inert while it is open.
 // Registered on alpine:init, like the other widgets, so it works whether Livewire or app.js starts Alpine.
 
-const CODES = { page: 'PAGE', platform: 'PLTF', process: 'PROC', help: 'HELP' };
-const NAMES = { page: 'InfoDot page', platform: 'Dot platform', process: 'Business process', help: 'Help article' };
+const CODES = { page: 'PAGE', platform: 'PLTF', process: 'PROC', help: 'HELP', answer: 'ANSW', guide: 'GUID', ask: 'ASK' };
+const NAMES = { page: 'InfoDot page', platform: 'Dot platform', process: 'Business process', help: 'Help article', answer: 'Written answer', guide: 'Guide', ask: 'Ask other businesses' };
 const FULL_SCREEN = '(max-width: 640px)';
 
 const post = async (url, body) => {

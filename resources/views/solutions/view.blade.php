@@ -101,6 +101,12 @@
                 </ol>
             </section>
 
+            @if (auth()->check() && app(\App\Services\Results\DidItWorkFeature::class)->available())
+                @php($didItWork = app(\App\Services\Results\Results::class))
+                @if ($didItWork->asksAbout($savedRow, $saidRow = $didItWork->aboutSolution($solution, auth()->user())))
+                    @include('results._ask', ['said' => $saidRow, 'action' => route('solutions.worked', $solution->id), 'public' => (int) $solution->user_id !== (int) auth()->id(), 'steps' => collect()])
+                @endif
+            @endif
             <livewire:solution-confirmations :solution-id="$solution->id" />
 
             <livewire:solution-improvements :solution-id="$solution->id" />
