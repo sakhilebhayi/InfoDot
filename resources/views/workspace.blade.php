@@ -27,6 +27,9 @@
             <p class="ix-alert" role="status">{{ session('status') }}</p>
         @endif
 
+        @if ($home && $home['notice'])
+            @include('workspace.home._notice')
+        @endif
         @if ($stages)
             <p class="ix-hs-office-back">This is the whole office. <a href="{{ route('dashboard') }}">Back to your homepage</a></p>
         @endif
@@ -274,5 +277,8 @@
                 @include('workspace._board')
             </aside>
         </div>
+        @if ($home)
+            <footer class="ix-hs-foot">@include('workspace.home._choose')</footer>
+        @endif
     </div>
 </x-app-layout>

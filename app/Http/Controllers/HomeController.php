@@ -139,7 +139,7 @@ class HomeController extends Controller
 
         // Guided onboarding G6: the page that follows where the business is, unless the whole office was asked for or chosen.
         $stages = $work !== null && app(HomeStagesFeature::class)->available();
-        $home = $stages && ! $wantsOffice ? app(HomeStage::class)->for($team, $people->count(), $manages) : null;
+        $home = $stages ? app(HomeStage::class)->for($team, $people->count(), $manages) : null;
         $staff = $manages ? $yard->people($team, $people->take(12)->values()) : [];
         $data = [
             'team' => $team,
@@ -172,11 +172,12 @@ class HomeController extends Controller
             // Business Growth Digest D2 (owner, 2026-12-15): asked once, inside InfoDot, never by email.
             'digestInvite' => app(DigestConsent::class)->shouldInvite($user),
             // The way back from the office, for whoever has a homepage by stage to go back to.
-            'stages' => $stages && ($home === null || $home['view'] !== HomeStage::OFFICE),
+            'stages' => $home !== null && $home['view'] !== HomeStage::OFFICE,
         ];
 
-        if ($home === null || $home['view'] === HomeStage::OFFICE) {
-            return view('workspace', $data + ['home' => $home]);
+        if ($home === null || $wantsOffice || $home['view'] === HomeStage::OFFICE) {
+            // Where the office is the chosen homepage it carries the choice itself, so there is always a way back.
+            return view('workspace', $data + ['home' => $home !== null && $home['view'] === HomeStage::OFFICE ? $home : null]);
         }
 
         return view('workspace.home.show', $data + ['home' => $home, 'rooms' => Office::rooms($office, $data['customers'], $today)] + $this->panels($team, $user, $home, $staff, $manages));

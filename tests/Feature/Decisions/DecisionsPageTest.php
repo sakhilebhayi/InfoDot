@@ -228,7 +228,7 @@ class DecisionsPageTest extends TestCase
         $this->assertStringNotContainsString('4 waiting', $this->page($this->member));
 
         $this->travel(3)->days();
-        $this->assertStringContainsString('Last reported 20 Nov 2026, 10:00', $this->page($this->owner));
+        $this->assertStringContainsString('Last reported 20 Nov 2026, 12:00', $this->page($this->owner));
     }
 
     public function test_spending_limits_stay_in_finance_and_only_the_people_who_set_them_get_the_link(): void

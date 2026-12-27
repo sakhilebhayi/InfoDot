@@ -4,7 +4,7 @@
     // Until the business says what it has, the start of the journey waits under "something else".
     $after = ($unasked ? $rest->where('kind', '!=', 'journey') : $rest)->take(2)->values();
     $more = $rest->whereNotIn('key', $after->pluck('key'))->values();
-    $heading = $view === \App\Services\Workspace\HomeStage::SKILL ? 'Do this today' : ($people ? ($manages ? 'Needs you' : 'Your work') : 'What to do next');
+    $heading = $continue ? 'Continue where you stopped' : ($view === \App\Services\Workspace\HomeStage::SKILL ? 'Do this today' : ($people ? ($manages ? 'Needs you' : 'Your work') : 'What to do next'));
 @endphp
 <section class="ix-hs-lead ix-yd-work" id="work" aria-labelledby="hs-lead-h" data-work>
     <div class="ix-hs-lead__one" @if ($lead) data-work-line="{{ $lead['key'] }}" @endif>

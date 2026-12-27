@@ -79,7 +79,9 @@
         @endif
 
         <div class="ix-hs-grid">
-            @include('workspace.home._grow')
+            @if ($manages)
+                @include('workspace.home._grow')
+            @endif
             @if ($view === HomeStage::SKILL)
                 <section class="ix-hs-p" aria-labelledby="hs-later-h">
                     <h2 id="hs-later-h">Leave these for later</h2>
@@ -93,7 +95,9 @@
                     <a class="ix-hs-more" href="{{ route('seek') }}">Ask a question</a>
                 </section>
             @else
-                @include('workspace.home._office')
+                @if ($manages)
+                    @include('workspace.home._office')
+                @endif
                 @include('workspace._board')
             @endif
             @include('workspace._digest')
@@ -101,22 +105,7 @@
         </div>
 
         <footer class="ix-hs-foot">
-            @if ($manages)
-                <details>
-                    <summary>Choose another homepage</summary>
-                    <form method="POST" action="{{ route('business.home.view', $team) }}">
-                        @csrf
-                        <fieldset>
-                            <legend>What everyone who manages {{ $team->name }} sees first</legend>
-                            <label><input type="radio" name="view" value="follow" @checked(! $home['chosen'])> Follow the business. Now: {{ Str::lcfirst(HomeStage::VIEWS[$home['stage']]) }}</label>
-                            @foreach (HomeStage::VIEWS as $key => $label)
-                                <label><input type="radio" name="view" value="{{ $key }}" @checked($home['chosen'] && $view === $key)> {{ $label }}</label>
-                            @endforeach
-                        </fieldset>
-                        <button type="submit" class="ix-btn ix-btn--primary">Use this one</button>
-                    </form>
-                </details>
-            @endif
+            @include('workspace.home._choose')
             <a href="{{ route('dashboard', ['view' => HomeStage::OFFICE]) }}">Open the whole office</a>
         </footer>
     </div>

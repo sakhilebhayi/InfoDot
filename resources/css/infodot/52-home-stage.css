@@ -30,7 +30,7 @@
 .ix-hs-lead ol { margin: 0; padding: 0; list-style: none; }
 .ix-hs-lead li { border-bottom: 1px solid rgb(255 255 255 / 0.14); }
 .ix-hs-lead li:last-child { border-bottom: 0; }
-.ix-hs-lead li > a { color: var(--ix-top-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ix-hs-lead li > a { display: inline-block; padding: 4px 0; color: var(--ix-top-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .ix-hs-tray .ix-yd-room { grid-column: auto; grid-row: auto; }
 .ix-hs-p { min-width: 0; padding: 20px 24px; border-radius: 14px; background: var(--ix-panel); display: flex; flex-direction: column; gap: 10px; }
@@ -112,7 +112,7 @@
     .ix-hs-lead { grid-template-columns: minmax(0, 1fr); }
     .ix-hs-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 768px) { .ix-hs-steps a, .ix-hs-rooms a { padding-block: 8px; } .ix-hs-rooms li { align-items: center; } .ix-hs-ask summary, .ix-hs-foot summary, .ix-hs-foot label, .ix-hs-foot > a { min-height: 44px; } }
+@media (max-width: 768px) { .ix-hs-lead li > a { padding: 11px 0; } .ix-hs-days ul a, .ix-hs-weeks ul a { padding-block: 4px; } .ix-hs-steps a, .ix-hs-rooms a, .ix-hs-path a, .ix-hs-more, .ix-hs-grid .ix-yd-box a { padding-block: 12px; } .ix-hs-grid .ix-yd-box a:not(.ix-btn), .ix-hs-more { display: inline-block; } .ix-hs-steps li, .ix-hs-rooms li { padding-block: 0; } .ix-hs-rooms li { align-items: center; } .ix-hs-ask summary, .ix-hs-foot summary, .ix-hs-foot label, .ix-hs-foot > a { min-height: 44px; } }
 @media (max-width: 640px) {
     .ix-yd.ix-hs { padding: 16px 12px 40px; gap: 12px; }
     .ix-hs-lead, .ix-hs-p, .ix-hs-grid .ix-yd-box { padding: 18px 16px; }

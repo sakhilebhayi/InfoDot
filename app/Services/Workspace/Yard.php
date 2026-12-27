@@ -2,6 +2,7 @@
 
 namespace App\Services\Workspace;
 
+use App\Models\BookingSetting;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Platforms\CompanyCatalogue;
@@ -61,9 +62,10 @@ class Yard
         }
 
         $away = $this->feed->awayIn($team);
+        $zone = BookingSetting::forTeam($team)->zone();
 
-        return $people->map(function (User $person) use ($team, $seen, $away) {
-            $at = isset($seen[$person->id]) ? Carbon::createFromTimestamp((int) $seen[$person->id]) : null;
+        return $people->map(function (User $person) use ($team, $seen, $away, $zone) {
+            $at = isset($seen[$person->id]) ? Carbon::createFromTimestamp((int) $seen[$person->id], $zone) : null;
 
             return [
                 'user' => $person,

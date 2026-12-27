@@ -158,7 +158,9 @@ class HomeStageTest extends TestCase
         $this->says(['stage' => 'idea']);
         $this->home();
         $this->post(route('business.home.view', $this->team), ['view' => 'office'])->assertRedirect(route('dashboard'));
-        $this->home()->assertSee('Building directory')->assertDontSee('data-home-stage', false);
+        // The office is now the homepage, and still offers the way back.
+        $this->home()->assertSee('Building directory')->assertDontSee('data-home-stage', false)->assertDontSee('Back to your homepage')
+            ->assertSee('Choose another homepage')->assertSee('value="follow"', false);
         $this->post(route('business.home.view', $this->team), ['view' => 'next']);
         $this->home()->assertSee('data-home-stage="next"', false);
 
@@ -256,7 +258,7 @@ class HomeStageTest extends TestCase
 
         $this->home($thabo)->assertSee('Your work')->assertSee('Your next seven days')->assertSee($mine->title)
             ->assertDontSee('A step that is only Naledi’s')->assertDontSee('Zanele Mokoena')->assertDontSee('Naledi Khumalo')
-            ->assertDontSee('data-home-people', false)->assertDontSee('Choose another homepage')->assertDontSee('data-home-ask', false)->assertDontSee('data-home-notice', false);
+            ->assertDontSee('data-home-people', false)->assertDontSee('Growing the business')->assertDontSee('data-home-office', false)->assertDontSee('Choose another homepage')->assertDontSee('data-home-ask', false)->assertDontSee('data-home-notice', false);
         $this->assertNull(JourneySetting::where('team_id', $this->team->id)->value('home_stage'), 'A member looking at the page changes nothing for the business.');
     }
 
@@ -266,6 +268,15 @@ class HomeStageTest extends TestCase
         DB::table('platform_entitlements')->insertOrIgnore(['team_id' => $this->team->id, 'platform_key' => 'tasks', 'status' => 'active', 'source' => 'free', 'access_mode' => 'everyone', 'created_at' => now(), 'updated_at' => now()]);
         app(PlatformActivityFeed::class)->receive('tasks', $this->team, [['id' => 't1', 'title' => 'Order the compost', 'what' => 'Overdue since 9 Jan', 'url' => 'https://tasks.example.test/t/1', 'kind' => 'overdue', 'due' => '2027-01-09', 'priority' => 'high', 'at' => now()->toIso8601String()]], [], true);
         $this->home()->assertSeeInOrder(['What to do next', 'In tray', 'Order the compost', 'The next seven days']);
+    }
+
+    public function test_an_owner_who_keeps_the_office_is_still_told_when_the_business_moves_on(): void
+    {
+        $this->says(['stage' => 'idea']);
+        $this->home();
+        $this->post(route('business.home.view', $this->team), ['view' => 'office']);
+        $this->says(['stage' => 'running']);
+        $this->home()->assertSee('Building directory')->assertSee('You chose to keep the page you have')->assertSee('Show me the new page');
     }
 
     public function test_every_way_and_view_is_named(): void
