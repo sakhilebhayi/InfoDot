@@ -86,8 +86,9 @@ class ProcessRecommendationsPinTest extends TestCase
     {
         $facts = $this->engine()->facts($this->team->fresh());
 
-        $this->assertSame(['industry', 'stage', 'offering', 'model', 'size', 'employees', 'challenges', 'objectives', 'holds'], array_keys($facts));
-        $this->assertSame(['industry' => null, 'stage' => null, 'offering' => null, 'model' => null, 'size' => null, 'employees' => null, 'challenges' => null, 'objectives' => null], array_slice($facts, 0, 8));
+        // The last eight came with guided onboarding G1 (the journey's own rules read them); the recommendations use the others.
+        $this->assertEqualsCanonicalizing(['industry', 'stage', 'offering', 'model', 'size', 'employees', 'challenges', 'objectives', 'holds', 'employs', 'legal', 'registered', 'stock', 'premises', 'jobs', 'equipment', 'food'], array_keys($facts));
+        $this->assertSame([], array_filter($facts, fn (mixed $fact, string $key): bool => $key !== 'holds' && $fact !== null, ARRAY_FILTER_USE_BOTH));
         $this->assertSame([], $facts['holds']);
     }
 
