@@ -4,6 +4,7 @@ namespace App\Services\Guide;
 
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Results\StepHelp;
 use Illuminate\Support\Str;
 
 /**
@@ -52,7 +53,7 @@ class GuideSuggestions
     /** Used to fill up to four when the page's own questions are fewer, or not open to this person. */
     private const DEFAULT = ['Where do I create an invoice?', 'How do I add another employee?', 'Where can I see my outstanding steps?', 'How do I ask a question?', 'How do I hire an employee?', 'Where do I keep documents?'];
 
-    public function __construct(private GuidePages $pages) {}
+    public function __construct(private GuidePages $pages, private StepHelp $stepHelp) {}
 
     /** @return list<string> */
     public function for(User $user, ?Team $team, ?string $routeName): array
@@ -60,7 +61,7 @@ class GuideSuggestions
         $open = $this->pages->for($user, $team);
         $offered = fn (string $question): bool => (self::QUESTIONS[$question] ?? null) === null || isset($open[self::QUESTIONS[$question]]);
 
-        $picked = [];
+        $picked = $this->stepHelp->offered($routeName) ? [StepHelp::QUESTION] : [];
         foreach (array_merge($this->forPage($routeName), self::DEFAULT) as $question) {
             if (! in_array($question, $picked, true) && $offered($question)) {
                 $picked[] = $question;

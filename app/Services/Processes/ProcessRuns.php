@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
+use App\Services\Results\Milestones;
 use App\Support\Processes\PlatformActions;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -61,6 +62,11 @@ final class ProcessRuns
                     $this->notices->record(UserNotice::PROCESS_STEP_ASSIGNED, $assignee, 'process', $process->id, "ps:{$step->id}:{$assignee->id}", $user);
                     $this->reminders->assigned($step->setRelation('run', $run->setRelation('process', $process)), $assignee, $user);
                 }
+            }
+
+            // Guided onboarding G4: whatever started it, this is the one that was due.
+            if ($process->isDueAgain()) {
+                $process->moveOn();
             }
 
             BusinessProcessEvent::record($process, $user, 'run_started', ['version' => $version->number, 'label' => $run->label], $run);
@@ -266,6 +272,7 @@ final class ProcessRuns
         if (! $run->steps()->whereNull('done_at')->exists()) {
             $run->update(['status' => ProcessRun::DONE, 'completed_at' => now()]);
             BusinessProcessEvent::record($run->process, $user, 'run_done', null, $run);
+            app(Milestones::class)->runFinished($run, $user);
         }
     }
 

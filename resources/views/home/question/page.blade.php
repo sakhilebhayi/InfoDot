@@ -268,12 +268,8 @@
                 <div class="hs-solve__does">
                     <h3>Answers already worked out</h3>
                     <p>The problem in front of you has usually been solved by someone already. Look it up before you start from scratch. Solutions are written as steps, and the researched ones name their sources.</p>
-                    <form class="lp-search" action="{{ route('solution_search_results') }}" method="GET" role="search">
-                        <label for="lp-q" class="ix-sr">Search practical business solutions</label>
-                        <span class="material-symbols-rounded lp-search__icon" aria-hidden="true">search</span>
-                        <input id="lp-q" class="lp-search__input" type="search" name="search" placeholder="How do I register a business?" autocomplete="off" data-examples="{{ json_encode($examples) }}">
-                        <button type="submit" class="lp-search__go" aria-label="Search"><x-ix.arrow /></button>
-                    </form>
+                    <x-dot.search :page="true" id="lp-q" name="search" :action="route('solution_search_results')" label="Search practical business solutions"
+                                  placeholder="How do I register a business?" :data-examples="json_encode($examples)" />
                 </div>
                 @include('home.question.hero-panel')
             </li>

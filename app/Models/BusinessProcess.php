@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -38,6 +39,11 @@ use Illuminate\Support\Str;
  * @property string|null $start_form_id
  * @property string|null $start_form_title
  * @property int|null $start_form_linked_by
+ * @property string|null $repeats
+ * @property Carbon|null $repeats_from
+ * @property Carbon|null $repeats_next_on
+ * @property bool $repeats_start
+ * @property int|null $repeats_by
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read Team $team
@@ -67,7 +73,21 @@ class BusinessProcess extends Model
 
     protected function casts(): array
     {
-        return ['next_review_on' => 'date', 'retired_at' => 'datetime'];
+        return ['next_review_on' => 'date', 'retired_at' => 'datetime', 'repeats_from' => 'date', 'repeats_next_on' => 'date', 'repeats_start' => 'boolean'];
+    }
+
+    /** Guided onboarding G4: it comes round, and its next date is here or has gone by. */
+    public function isDueAgain(): bool
+    {
+        return $this->repeats !== null && $this->repeats_next_on !== null && $this->repeats_next_on->toDateString() <= Rhythm::today()->toDateString();
+    }
+
+    /** To the first date after today, passing over every one that went by. */
+    public function moveOn(): void
+    {
+        if ($this->repeats !== null && $this->repeats_from !== null) {
+            $this->update(['repeats_next_on' => Rhythm::next($this->repeats, $this->repeats_from, Rhythm::today())]);
+        }
     }
 
     public function getRouteKeyName(): string

@@ -81,6 +81,21 @@
             </section>
         @endif
 
+        @if ($milestones !== null)
+            <section aria-labelledby="jprog-milestones-h" data-milestones>
+                <h2 class="ix-procsec" id="jprog-milestones-h">Milestones <a class="ix-hint" href="{{ route('business.activity', $team) }}">Whole history</a></h2>
+                @if ($milestones->isEmpty())
+                    <p class="ix-hint">None yet. The first time you finish a process, confirm that one worked, reach a goal or finish a level, it is kept here.</p>
+                @else
+                    <ul class="ix-ws-list">
+                        @foreach ($milestones->take(8) as $m)
+                            <li data-known="{{ $m->known }}"><span class="ix-ws-list__name">{{ $m->title }}</span><span class="ix-ws-list__why">{{ \App\Models\BusinessMilestone::KNOWN[$m->known] }}, <time datetime="{{ $m->reached_at->toDateString() }}">{{ $m->reached_at->format('j F Y') }}</time></span></li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
+        @endif
+
         <section aria-labelledby="jprog-levels-h">
             <h2 class="ix-procsec" id="jprog-levels-h">Level by level</h2>
             <ol class="ix-jprog__levels">
@@ -92,6 +107,15 @@
                                 <span class="ix-jprog__tally">{{ count($level['established']) }} established, {{ count($level['working']) }} in progress, {{ count($level['outstanding']) }} outstanding{{ $level['set_aside'] > 0 ? ', '.$level['set_aside'].' set aside' : '' }}{{ $level['optional'] > 0 ? ', '.$level['optional'].' optional' : '' }}</span>
                             </summary>
                             <p class="ix-hint">{{ $level['about'] }}</p>
+                            @if ($s = $standing[$n] ?? null)
+                                <p data-level-standing>
+                                    @if ($s['finished'])
+                                        <strong>This level is finished.</strong> Everything it needs is settled, and you confirmed that it worked.@if ($n === $p['current'] && isset($p['levels'][$n + 1])) <a href="{{ route('business.journey.setup', $team) }}">Move to level {{ $n + 1 }}, {{ $p['levels'][$n + 1]['name'] }}</a> when you are ready.@endif
+                                    @else
+                                        To finish this level: {{ implode(', and ', $s['asks']) }}.
+                                    @endif
+                                </p>
+                            @endif
                             <div class="ix-jprog__cols">
                                 @foreach (['established' => 'Established', 'working' => 'Working on', 'outstanding' => 'Outstanding'] as $key => $label)
                                     <div>

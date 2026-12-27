@@ -60,6 +60,9 @@ class BusinessProcessEvent extends Model
         'run_started_by_form' => 'A form copy started a run',
         'run_started_by_enquiry' => 'Started a run from a customer enquiry',
         'form_start_refused' => 'A form copy could not start a run',
+        'repeat_set' => 'Set how often it comes round',
+        'repeat_stopped' => 'Stopped it coming round',
+        'repeat_skipped' => 'Skipped it this time',
         'run_done' => 'Finished a run',
         'run_cancelled' => 'Cancelled a run',
     ];

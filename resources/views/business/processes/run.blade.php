@@ -26,6 +26,19 @@
 
     @include('business.processes._flash')
 
+    @if ($worked && $worked['may'])
+        @include('results._ask', ['said' => $worked['said'], 'action' => route('business.processes.run.worked', [$team, $run]), 'onlyMe' => false, 'steps' => $run->steps])
+    @elseif ($worked && $worked['said'])
+        <p class="ix-hint">{{ $worked['said']->words() }}, the business said on {{ $worked['said']->updated_at->format('j F Y') }}.</p>
+    @endif
+    @if ($run->status === 'done' && app(\App\Services\Week\WeekFeature::class)->available())
+        @if ($process->repeats)
+            <p class="ix-hint ix-u-mb-24">It comes round {{ \App\Support\Processes\Rhythm::LABELS[$process->repeats] }}. The next one is on {{ $process->repeats_next_on->format('j F Y') }}.</p>
+        @elseif ($process->isApproved() && $access->approves($me, $team) && ($usual = \App\Services\Week\Repeats::suggestion($process)))
+            <p class="ix-alert">This usually comes round {{ \App\Support\Processes\Rhythm::LABELS[$usual['rhythm']] }}. <a href="{{ route('business.processes.show', [$team, $process]) }}#repeat">Set the next date</a> and it is offered again when it is due.</p>
+        @endif
+    @endif
+
     @if ($next !== null)
         @include('business.processes._next', ['next' => $next])
     @endif

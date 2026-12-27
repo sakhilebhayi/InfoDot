@@ -2,6 +2,7 @@
 
 namespace App\Services\Journey;
 
+use App\Models\BusinessProcess;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\ProcessTemplate;
@@ -10,6 +11,8 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\WorkChoice;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Week\Repeats;
+use App\Services\Week\WeekFeature;
 use App\Support\CompanyEssentials;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -17,12 +20,12 @@ use Illuminate\Support\Str;
 
 /**
  * Business navigation N4: the one list of work for a person in a business. It gathers what the existing pieces already find, removes repeats
- * and puts it in one order: someone is waiting or something is late; the step they were last busy with and the steps given to them; what
- * follows what they just finished; then the next processes of the journey, the musts first. Every line says why it is here and nothing is made
+ * and puts it in one order: someone is waiting or something is late; the step they were last busy with and the steps given to them; work
+ * that comes round again; what follows what they just finished; then the next processes of the journey, the musts first. Every line says why it is here and nothing is made
  * up to fill it. A line can be moved to a date, put first or set aside, and returns only when a fact behind it changes, saying which.
  *
- * @phpstan-type Found array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate}
- * @phpstan-type Line array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, step: ProcessRunStep|null, back?: string, pinned?: bool, choice?: WorkChoice}
+ * @phpstan-type Found array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string}
+ * @phpstan-type Line array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string, step: ProcessRunStep|null, back?: string, pinned?: bool, choice?: WorkChoice}
  */
 class WorkList
 {
@@ -94,13 +97,14 @@ class WorkList
     }
 
     /**
-     * Whether a person may say this line is not for them: not when somebody waits for their decision.
+     * Whether a person may say this line is not for them: not when somebody waits for their decision, and one that
+     * comes round is skipped this time or stopped on its own page.
      *
      * @param  array<string, mixed>  $line
      */
     public function mayRefuse(array $line): bool
     {
-        return ! in_array($line['kind'], ['approval', 'blocked'], true);
+        return ! in_array($line['kind'], ['approval', 'blocked', 'repeat'], true);
     }
 
     /**
@@ -134,15 +138,20 @@ class WorkList
     {
         $given = $this->steps->given($team, $user, self::LIMIT)->map(fn (array $l) => [...$l, 'group' => $l['facts']['late'] ? 1 : 2]);
 
+        $stopped = $this->stoppedAt($team, $user);
+
         return $this->steps->waiting($team, $user, self::LIMIT)->map(fn (array $l) => [...$l, 'group' => 1])
             ->concat($given->where('group', 1))
-            ->concat($this->stoppedAt($team, $user))
+            ->concat($stopped)
             ->concat($given->where('group', 2))
             ->concat($this->journeyStep($team, $user, $desk))
+            ->concat(app(WeekFeature::class)->available() ? app(Repeats::class)->lines($team, $user) : [])
             ->concat($this->follows($team, $user))
             ->concat($this->processes($team, $user, $desk))
             ->concat($this->profile($team, $user))
-            ->unique('key')->values();
+            ->unique('key')
+            // A step that is late or given to them can also be the one they stopped at: it keeps its own reason, and this one beside it.
+            ->map(fn (array $l): array => $l['kind'] !== 'stopped' && $l['key'] === ($stopped->first()['key'] ?? null) ? [...$l, 'stopped' => $stopped->first()['why']] : $l)->values();
     }
 
     /**

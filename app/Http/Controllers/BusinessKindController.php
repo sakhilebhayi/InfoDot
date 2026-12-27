@@ -8,12 +8,10 @@ use App\Models\User;
 use App\Services\Journey\JourneyFit;
 use App\Services\Processes\ProcessAccess;
 use App\Support\BusinessKinds;
-use App\Support\Industry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
@@ -22,8 +20,6 @@ use Illuminate\View\View;
  */
 class BusinessKindController extends Controller
 {
-    private const MOST = 3;
-
     public function __construct(private JourneyFit $fit, private ProcessAccess $access) {}
 
     public function show(Request $request, Team $team): View
@@ -37,7 +33,7 @@ class BusinessKindController extends Controller
             'found' => $typed === '' ? BusinessKinds::all() : BusinessKinds::search($typed),
             'chosen' => BusinessKinds::of($team),
             'words' => BusinessKind::where('team_id', $team->id)->whereNull('kind')->value('words'),
-            'full' => count(BusinessKinds::of($team)) >= self::MOST,
+            'full' => count(BusinessKinds::of($team)) >= BusinessKind::MOST,
         ]);
     }
 
@@ -50,28 +46,12 @@ class BusinessKindController extends Controller
         ], ['words.required_without' => 'Say what the business does.']);
 
         if (! isset($data['kind'])) {
-            BusinessKind::updateOrCreate(['team_id' => $team->id, 'kind' => null], ['words' => trim((string) $data['words']), 'chosen_by' => $user->id]);
+            BusinessKind::keepWords($team, $user, (string) $data['words']);
 
             return redirect()->route('business.journey.setup', $team)->with('status', 'Saved in your words. You have the general journey for now.');
         }
 
-        DB::transaction(function () use ($team, $user, $data): void {
-            Team::whereKey($team->id)->lockForUpdate()->first();
-            $has = BusinessKinds::of($team);
-
-            if (! isset($has[$data['kind']]) && count($has) >= self::MOST) {
-                throw ValidationException::withMessages(['kind' => 'Choose at most three. Remove one first.']);
-            }
-
-            BusinessKind::firstOrCreate(['team_id' => $team->id, 'kind' => $data['kind']], ['main' => $has === [], 'chosen_by' => $user->id]);
-            BusinessKind::where('team_id', $team->id)->whereNull('kind')->delete();
-
-            // The industry decides what the rest of InfoDot suggests. One the business gave itself is never changed.
-            $industry = BusinessKinds::find($data['kind'])['industry'] ?? null;
-            if ($industry !== null && in_array($team->industry, [null, '', Industry::FALLBACK], true)) {
-                $team->forceFill(['industry' => $industry])->save();
-            }
-        });
+        BusinessKind::choose($team, $user, $data['kind']);
 
         return redirect()->route('business.journey.setup', $team)->with('status', 'Your journey now fits: '.implode(', ', array_column(BusinessKinds::of($team), 'name')).'.');
     }

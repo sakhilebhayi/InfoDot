@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DidItWorkController;
 use App\Http\Controllers\ExpertiseSharingController;
 use App\Http\Controllers\LibraryEntryController;
 use App\Http\Controllers\PointsController;
@@ -34,6 +35,7 @@ Route::post('/points/topic-suggestions', [TopicSuggestionsController::class, 'up
 // -------------------------------------------------------
 Route::get('/moderation', ModerationQueue::class)->middleware('moderator')->name('moderation');
 Route::get('/moderation/friction', [UxFrictionController::class, 'index'])->middleware(['moderator', 'throttle:30,1,moderation.friction'])->name('moderation.friction');
+Route::get('/moderation/results', [DidItWorkController::class, 'totals'])->middleware(['moderator', 'throttle:30,1,moderation.results'])->name('moderation.results');
 Route::get('/moderation/topics', ModerationTopics::class)->middleware('moderator')->name('moderation.topics');
 // The Verified library desk: Dot.Brain's recommendations, the entries, and adding one by reference.
 Route::get('/moderation/library', ModerationLibrary::class)->middleware('moderator')->name('moderation.library');

@@ -12,6 +12,9 @@
     <a href="{{ route('process-templates.review') }}">Process templates</a>
     <a href="{{ route('moderation.seminars') }}" @if (($current ?? null) === 'seminars') aria-current="page" @endif>Seminars</a>
     <a href="{{ route('moderation.friction') }}" @if ($current === 'friction') aria-current="page" @endif>Where people struggle</a>
+    @if (app(\App\Services\Results\DidItWorkFeature::class)->available())
+        <a href="{{ route('moderation.results') }}" @if ($current === 'results') aria-current="page" @endif>Did it work?</a>
+    @endif
     @if (config('reputation.enabled'))
         <a href="{{ route('moderation.rings') }}" @if (($current ?? null) === 'rings') aria-current="page" @endif>Account rings</a>
     @endif

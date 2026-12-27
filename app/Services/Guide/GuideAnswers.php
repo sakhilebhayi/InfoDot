@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\Platforms\AccessDecision;
 use App\Services\Platforms\PlatformAccess;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Results\StepHelp;
 use App\Support\BusinessTools;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -47,13 +48,19 @@ class GuideAnswers
     /** Least score for an answer to be offered: one question word in its name or its search words, or two in its description. */
     private const FLOOR = 2;
 
-    public function __construct(private GuidePages $pages, private PlatformAccess $platforms, private ProcessAccess $processes) {}
+    public function __construct(private GuidePages $pages, private PlatformAccess $platforms, private ProcessAccess $processes, private StepHelp $stepHelp) {}
 
     /**
      * @return array{found: bool, results: list<array{kind: string, title: string, text: string, url: string, action: string, here?: bool}>, help: array{centre: string, contact: string}}
      */
     public function answer(User $user, ?Team $team, string $question, ?string $currentUrl = null): array
     {
+        // Guided onboarding G5: stuck on the step in front of them, a person gets help with that step rather than a search.
+        $results = $this->stepHelp->for($user, $question, $currentUrl);
+        if ($results !== []) {
+            return ['found' => true, 'results' => $results, 'help' => ['centre' => route('help'), 'contact' => route('contact')]];
+        }
+
         $terms = $this->expand($this->terms($question));
         $scored = [];
 

@@ -35,6 +35,18 @@ class ProcessRecommendations
     }
 
     /**
+     * The first recommendation that answers one challenge the business named, other than a process it is already shown; null when none does.
+     *
+     * @return array{template: ProcessTemplate, level: int, priority: string, priority_label: string, reason: string, url: string}|null
+     */
+    public function forChallenge(Team $team, string $challenge, ?ProcessTemplate $besides = null): ?array
+    {
+        $answers = array_column(array_filter((array) config('process_recommendations.rules', []), fn (array $rule): bool => in_array($challenge, (array) ($rule['when']['challenges'] ?? []), true)), 'process');
+
+        return array_find($this->for($team)['items'], fn (array $item): bool => in_array($item['template']->slug, $answers, true) && $item['template']->id !== $besides?->id);
+    }
+
+    /**
      * The recommendations for this business, do first before can wait before later, and the questions that would let more rules decide.
      *
      * @return array{items: list<array{template: ProcessTemplate, level: int, priority: string, priority_label: string, reason: string, url: string}>, questions: list<array{fact: string, ask: string, where: string, for: list<string>, for_words: string}>}

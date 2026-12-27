@@ -1,28 +1,46 @@
+@php
+    $money = fn (int $c) => \App\Models\Gig::money($c);
+    $canApply = $gig->status === 'open' && ! $manages && ! ($mine && $mine->status === 'pending');
+@endphp
 <x-app-layout :title="$gig->title">
-    @php($money = fn (int $c) => \App\Models\Gig::money($c))
-    <div class="ix-pagehead">
-        <div>
-            <h1 class="ix-h1">{{ $gig->title }}</h1>
-            <div class="ix-meta">
-                <span>Posted by <b>{{ $gig->team->name }}</b>, a verified business</span>
-                <span>{{ $gig->categoryWords() }}</span>
-                <span>Due {{ $gig->due_on->format('j M Y') }}</span>
-                @include('gigs._status')
-            </div>
+    <header class="ix-yard ix-yard--pack ix-yard--gig">
+        <div class="ix-yard__say">
+            <p class="ix-yard__back"><a href="{{ route('gigs.index') }}"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>All open gigs</a></p>
+            <h1 class="ix-yard__h">{{ $gig->title }}</h1>
+            <p class="ix-lede">Posted by <b>{{ $gig->team->name }}</b>, a verified business. @include('gigs._status')</p>
         </div>
-    </div>
+        <div class="ix-yard__go">
+            @if ($canApply)
+                @guest
+                    <a class="ix-btn ix-btn--primary" href="{{ route('login') }}"><span class="material-symbols-rounded" aria-hidden="true">person</span>Sign in to apply</a>
+                @else
+                    <a class="ix-btn ix-btn--primary" href="#apply"><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>{{ $whyNotEarner ? 'See what you need to apply' : 'Apply for this gig' }}</a>
+                @endguest
+            @endif
+            <a class="ix-btn" href="#track"><span class="material-symbols-rounded" aria-hidden="true">payments</span>See where the money is</a>
+        </div>
+    </header>
+    <dl class="ix-packfacts">
+        <div><dt>Pays</dt><dd><b>{{ $money($gig->price_cents) }}</b> in full</dd></div>
+        <div><dt>Kind of work</dt><dd>{{ trim(explode(':', $gig->categoryWords())[0]) }}</dd></div>
+        <div><dt>Due</dt><dd><time datetime="{{ $gig->due_on->toDateString() }}">{{ $gig->due_on->format('j M Y') }}</time></dd></div>
+        <div><dt>Payment</dt><dd>Held until the work is accepted</dd></div>
+    </dl>
 
     @if (session('status'))<p class="ix-alert" role="status">{{ session('status') }}</p>@endif
     @if ($errors->any())<p class="ix-error" role="alert">{{ $errors->first() }}</p>@endif
 
-    <div class="ix-detail">
+    <div class="ix-detail ix-gigpage">
         <div class="ix-detail__main">
-            <p class="ix-gig__pay"><span class="ix-gig__amount">{{ $money($gig->price_cents) }}</span> paid to the person who does it, in full.</p>
-            <p class="ix-gig__brief">{{ $gig->brief }}</p>
+            <section class="ix-chap" aria-labelledby="brief-h">
+                <h2 class="ix-chap__h" id="brief-h"><span class="material-symbols-rounded" aria-hidden="true">description</span>The work</h2>
+                <p class="ix-gig__brief">{{ $gig->brief }}</p>
+                <p class="ix-gig__pay"><b>{{ $money($gig->price_cents) }}</b> is paid to the person who does it, in full.</p>
+            </section>
 
             {{-- ----------------------------------------------------------------- the earner's side --}}
             @if ($gig->status === 'open' && ! $manages)
-                <section class="ix-gig__act" aria-labelledby="apply-h">
+                <section class="ix-gig__act" id="apply" aria-labelledby="apply-h">
                     <h2 class="ix-h2" id="apply-h">Apply</h2>
                     @if ($mine && $mine->status === 'pending')
                         <p>You applied. The business will choose someone; you will be told either way.</p>
@@ -191,7 +209,7 @@
             @endauth
         </div>
 
-        <aside class="ix-detail__rail" aria-labelledby="track-h">
+        <aside class="ix-detail__rail" id="track" aria-labelledby="track-h">
             @include('gigs._track')
         </aside>
     </div>

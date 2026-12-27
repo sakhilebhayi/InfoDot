@@ -6,11 +6,16 @@ use App\Models\BusinessGoal;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
+use App\Services\Journey\ContinueFeature;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\ProcessRecommendations;
 use App\Services\Journey\RecommendationsFeature;
+use App\Services\Journey\WorkList;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Results\BusinessHistory;
+use App\Services\Results\DidItWorkFeature;
+use App\Services\Results\Milestones;
 use App\Services\Workspace\Progress;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -28,15 +33,28 @@ class JourneyProgressController extends Controller
         $user = $request->user();
         abort_unless($user instanceof User && $access->isMember($user, $team), 404);
 
+        $standing = $progress->for($team, $user);
+
+        // Guided onboarding G3: with the one list of work on, the next process here is the one the list puts first, without what was moved
+        // to a later date or set aside.
+        if (app(ContinueFeature::class)->available()) {
+            $line = app(WorkList::class)->for($team, $user)['lines']->first(fn (array $line): bool => isset($standing['levels'][$line['template']->journey_level ?? 0]));
+            $standing['focus'] = $line === null || ! $access->drafts($user, $team) ? $standing['focus']
+                : ['title' => $line['template']->title, 'url' => $line['url'], 'level' => $standing['levels'][$line['template']->journey_level]['name']];
+        }
+
         return view('business.journey.progress', [
             'team' => $team,
-            'progress' => $progress->for($team, $user),
+            'progress' => $standing,
             'canManage' => $access->approves($user, $team),
             // Phase E, behind its own switch: the business's open goals, with the latest figure entered for each.
             'goals' => app(GoalsFeature::class)->available()
                 ? app(DepartmentAccess::class)->goals(BusinessGoal::where('team_id', $team->id)->where('status', BusinessGoal::OPEN), $user, $team)->with('entries')->orderBy('due_on')->get()
                 : null,
             // Phase D, behind its own switch: library processes recommended from what the business said about itself.
+            // Guided onboarding G5, behind its own switch: what each level still asks before it is finished.
+            'milestones' => app(DidItWorkFeature::class)->available() ? app(BusinessHistory::class)->milestones($team, $user) : null,
+            'standing' => app(DidItWorkFeature::class)->available() ? app(Milestones::class)->standing($team) : [],
             'recommended' => app(RecommendationsFeature::class)->available() ? $recommendations->for($team) : null,
         ]);
     }

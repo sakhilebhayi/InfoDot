@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Onboarding;
 
 use App\Http\Controllers\Controller;
+use App\Models\Team;
 use App\Services\Growth\OnboardingEvents;
 use App\Support\GettingStarted;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +20,7 @@ class DiscoveryController extends Controller
 {
     public function show(Request $request): View|RedirectResponse
     {
-        $team = GettingStarted::managedBusiness($request->user());
+        $team = $this->business($request);
 
         if ($team === null) {
             return redirect()->route('onboarding.business');
@@ -50,7 +51,7 @@ class DiscoveryController extends Controller
     public function update(Request $request, OnboardingEvents $events): RedirectResponse
     {
         $user = $request->user();
-        $team = GettingStarted::managedBusiness($user);
+        $team = $this->business($request);
         abort_if($team === null, 404);
 
         $data = $request->validate([
@@ -88,5 +89,23 @@ class DiscoveryController extends Controller
         }
 
         return redirect()->route('dashboard')->with('status', 'Thank you. Your answers are saved and you can change them here at any time.');
+    }
+
+    /**
+     * The business the questions are about: the one named by the page, so answers never land on another business because the person switched
+     * in a second tab; otherwise the one they run.
+     */
+    private function business(Request $request): ?Team
+    {
+        $named = $request->input('business');
+
+        if ($named === null) {
+            return GettingStarted::managedBusiness($request->user());
+        }
+
+        $team = is_string($named) ? Team::where('uuid', $named)->where('personal_team', false)->first() : null;
+        abort_if($team === null || ! ($request->user()->ownsTeam($team) || $request->user()->hasTeamRole($team, 'admin')), 404);
+
+        return $team;
     }
 }

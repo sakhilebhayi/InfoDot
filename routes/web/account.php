@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Analytics\AnalyticsController;
 use App\Http\Controllers\ConnectedPlatformsController;
+use App\Http\Controllers\DidItWorkController;
 use App\Http\Controllers\Guide\GuideController;
 use App\Http\Controllers\Onboarding\BusinessController;
 use App\Http\Controllers\Onboarding\DiscoveryController;
 use App\Http\Controllers\Onboarding\GrowthController;
+use App\Http\Controllers\Onboarding\JoinController;
 use App\Http\Controllers\Onboarding\JourneyStepController;
 use App\Http\Controllers\Onboarding\KnowledgeController;
 use App\Http\Controllers\Onboarding\RecommendationsController;
@@ -42,6 +44,19 @@ Route::post('/onboarding/business/website', [BusinessController::class, 'readWeb
 Route::post('/onboarding/business/document', [BusinessController::class, 'readDocument'])->middleware('throttle:6,1,onboarding.document')->name('onboarding.business.document');
 Route::post('/onboarding/business', [BusinessController::class, 'store'])->middleware('throttle:10,1,onboarding.business')->name('onboarding.business.store');
 
+// Guided onboarding G2: joining in five short screens, behind the joining switch.
+Route::prefix('/onboarding/join')->name('joining.')->group(function () {
+    Route::get('/', [JoinController::class, 'situation'])->middleware('throttle:60,1,join')->name('situation');
+    Route::post('/', [JoinController::class, 'saveSituation'])->middleware('throttle:30,1,join.write')->name('situation.save');
+    Route::get('/kind', [JoinController::class, 'kind'])->middleware('throttle:60,1,join')->name('kind');
+    Route::post('/kind', [JoinController::class, 'saveKind'])->middleware('throttle:30,1,join.write')->name('kind.save');
+    Route::get('/name', [JoinController::class, 'name'])->middleware('throttle:60,1,join')->name('name');
+    Route::post('/name', [JoinController::class, 'saveName'])->middleware('throttle:10,1,onboarding.business')->name('name.save');
+    Route::get('/{team:uuid}/now', [JoinController::class, 'now'])->middleware('throttle:60,1,join')->name('now');
+    Route::post('/{team:uuid}/now', [JoinController::class, 'saveNow'])->middleware('throttle:30,1,join.write')->name('now.save');
+    Route::get('/{team:uuid}/first', [JoinController::class, 'first'])->middleware('throttle:60,1,join')->name('first');
+});
+
 // R-59 Phase 1B: the platforms that fit what the business told us, each with the reason it was chosen.
 Route::post('/journey/steps/{stage}/skip', [JourneyStepController::class, 'skip'])->middleware('throttle:30,1,journey.skip')->name('journey.skip');
 Route::post('/journey/steps/{stage}/restore', [JourneyStepController::class, 'restore'])->middleware('throttle:30,1,journey.skip')->name('journey.restore');
@@ -49,6 +64,7 @@ Route::get('/journey/growth', [GrowthController::class, 'dashboard'])->middlewar
 Route::get('/journey/customers', [GrowthController::class, 'customers'])->middleware('throttle:60,1,journey.customers')->name('journey.customers');
 Route::get('/journey/knowledge', [KnowledgeController::class, 'index'])->name('journey.knowledge');
 Route::post('/solution/{id}/save', [KnowledgeController::class, 'toggle'])->whereNumber('id')->middleware('throttle:60,1,solutions.save')->name('solutions.save');
+Route::post('/solution/{id}/did-it-work', [DidItWorkController::class, 'solution'])->whereNumber('id')->middleware('throttle:30,1,solutions.worked')->name('solutions.worked');
 Route::post('/solution/{id}/save/done', [KnowledgeController::class, 'done'])->whereNumber('id')->middleware('throttle:60,1,solutions.save.done')->name('solutions.save.done');
 Route::get('/journey/discovery', [DiscoveryController::class, 'show'])->name('journey.discovery');
 Route::post('/journey/discovery', [DiscoveryController::class, 'update'])->middleware('throttle:20,1,journey.discovery')->name('journey.discovery.update');

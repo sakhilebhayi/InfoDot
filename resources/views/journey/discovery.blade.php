@@ -12,6 +12,7 @@
 
     <form method="POST" action="{{ route('journey.discovery.update') }}" class="ix-panel" data-discovery>
         @csrf
+        <input type="hidden" name="business" value="{{ $team->uuid }}">
         <div class="ix-panel__body">
             <fieldset class="ix-choice" id="ask-stage">
                 <legend class="ix-label">What stage is your business at?</legend>
