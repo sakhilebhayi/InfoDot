@@ -65,7 +65,7 @@ Status on 27 December 2026. Nothing here is published. Templates load into the r
 
 ## Before publishing
 
-The library workflow's `publish` mode publishes every guide in the repository, read or not. Do not run it while trade guides wait for their readers. Questions are published by name, and processes one at a time from the review queue.
+Guides and questions are published by name: the library workflow's `publish` and `questions-publish` modes need their keys in `only` (guides since #736). Never type `all` while trade guides or answers wait for their readers, because it publishes every file, read or not. Processes are published one at a time from the review queue.
 
 Every reader also reads that trade's entry in `database/skills/catalogue.php`: the skills page shows its registration notice, the work it lists and the problems.
 
