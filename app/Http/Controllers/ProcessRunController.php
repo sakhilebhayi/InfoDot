@@ -12,6 +12,8 @@ use App\Services\Journey\NextProcesses;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
+use App\Services\Results\DidItWorkFeature;
+use App\Services\Results\Results;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -72,6 +74,8 @@ class ProcessRunController extends Controller
             'enquiry' => app(EnquiryProcesses::class)->enquiryFor($run, $user),
             'roleNames' => BusinessProcessController::roles(),
             'next' => app(NextProcesses::class)->after($run),
+            // Guided onboarding G5: the business's answer to whether it worked, behind its own switch.
+            'worked' => app(DidItWorkFeature::class)->available() && $run->status === ProcessRun::DONE ? ['said' => app(Results::class)->aboutRun($run), 'may' => app(Results::class)->maySay($user, $run)] : null,
         ]);
     }
 

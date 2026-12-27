@@ -9,6 +9,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Results\Milestones;
 use App\Support\IndustryPacks;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Support\Collection;
@@ -235,7 +236,7 @@ class JourneySetup
             throw ValidationException::withMessages($errors);
         }
 
-        return DB::transaction(function () use ($team, $user, $rows) {
+        $changed = DB::transaction(function () use ($team, $user, $rows) {
             $existing = JourneyAnswer::where('team_id', $team->id)->whereIn('process_template_id', array_keys($rows))->lockForUpdate()->get()->keyBy('process_template_id');
             $changed = 0;
 
@@ -252,5 +253,12 @@ class JourneySetup
 
             return $changed;
         });
+
+        // Guided onboarding G5: setting the last must aside, or saying it is in place, can finish a level.
+        if ($changed > 0) {
+            app(Milestones::class)->levels($team, $user);
+        }
+
+        return $changed;
     }
 }

@@ -13,6 +13,7 @@ use App\Models\UserNotice;
 use App\Services\Departments\DepartmentAccess;
 use App\Services\Knowledge\InAppNotices;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Results\BusinessHistory;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
@@ -52,16 +53,20 @@ class CompanyActivity
     /** Process events that ask someone for something. */
     private const PROCESS_HIGH = ['submitted', 'form_start_refused'];
 
-    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private PlatformActivityFeed $platforms, private DepartmentAccess $departments) {}
+    public function __construct(private ProcessAccess $access, private InAppNotices $notices, private PlatformActivityFeed $platforms, private DepartmentAccess $departments, private BusinessHistory $history) {}
 
     /**
+     * @param  int  $page  how many spans of 30 days back, 0 for the last
      * @return list<array{key: string, title: string, what: string, who: ?string, at: CarbonInterface, url: ?string, priority: string, more: int}>
      */
-    public function for(Team $team, User $user, int $limit = 8, ?string $priority = null): array
+    public function for(Team $team, User $user, int $limit = 8, ?string $priority = null, int $page = 0): array
     {
-        $since = now()->subDays(self::DAYS);
+        $until = now()->addSecond()->subDays(self::DAYS * $page);
+        $since = now()->subDays(self::DAYS * ($page + 1));
 
-        $entries = collect([...$this->processEvents($team, $user, $since), ...$this->bookingEvents($team, $user, $since), ...$this->notices($team, $user, $since), ...$this->platforms->for($team, $user, $this->access->approves($user, $team), $since)])
+        $entries = collect([...$this->processEvents($team, $user, $since, $until), ...$this->bookingEvents($team, $user, $since, $until), ...$this->notices($team, $user, $since, $until),
+            ...$this->platforms->for($team, $user, $this->access->approves($user, $team), $since), ...$this->history->entries($team, $user, $since, $until)])
+            ->filter(fn (array $e): bool => $e['at'] < $until)
             ->sortByDesc(fn (array $e) => $e['at']->getTimestamp());
 
         $order = array_keys(UserNotice::PRIORITIES);
@@ -84,9 +89,9 @@ class CompanyActivity
     }
 
     /** @return list<Entry> */
-    private function processEvents(Team $team, User $user, Carbon $since): array
+    private function processEvents(Team $team, User $user, Carbon $since, Carbon $until): array
     {
-        $events = BusinessProcessEvent::where('team_id', $team->id)->where('created_at', '>=', $since)
+        $events = BusinessProcessEvent::where('team_id', $team->id)->where('created_at', '>=', $since)->where('created_at', '<', $until)
             ->with(['user:id,name', 'run:id,uuid,process_id,status'])->latest('id')->limit(200)->get();
         $processes = BusinessProcess::whereIn('id', $events->pluck('process_id')->unique())->get()->keyBy('id')
             ->filter(fn (BusinessProcess $p) => $this->access->canView($user, $p->setRelation('team', $team)));
@@ -110,9 +115,9 @@ class CompanyActivity
     }
 
     /** @return list<Entry> */
-    private function bookingEvents(Team $team, User $user, Carbon $since): array
+    private function bookingEvents(Team $team, User $user, Carbon $since, Carbon $until): array
     {
-        $query = BookingEvent::where('team_id', $team->id)->where('created_at', '>=', $since)->whereNotNull('booking_id')
+        $query = BookingEvent::where('team_id', $team->id)->where('created_at', '>=', $since)->where('created_at', '<', $until)->whereNotNull('booking_id')
             ->whereIn('type', array_keys(self::BOOKING_LABELS));
 
         if (! Gate::forUser($user)->allows('manageBookings', $team)) {
@@ -147,9 +152,9 @@ class CompanyActivity
      *
      * @return list<Entry>
      */
-    private function notices(Team $team, User $user, Carbon $since): array
+    private function notices(Team $team, User $user, Carbon $since, Carbon $until): array
     {
-        return UserNotice::where('user_id', $user->id)->where('team_id', $team->id)->whereNull('archived_at')->where('created_at', '>=', $since)
+        return UserNotice::where('user_id', $user->id)->where('team_id', $team->id)->whereNull('archived_at')->where('created_at', '>=', $since)->where('created_at', '<', $until)
             ->latest('id')->limit(100)->get()
             ->map(function (UserNotice $n) {
                 $said = $this->notices->describe($n);

@@ -13,6 +13,9 @@ use App\Services\Journey\ProcessRecommendations;
 use App\Services\Journey\RecommendationsFeature;
 use App\Services\Journey\WorkList;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Results\BusinessHistory;
+use App\Services\Results\DidItWorkFeature;
+use App\Services\Results\Milestones;
 use App\Services\Workspace\Progress;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -49,6 +52,9 @@ class JourneyProgressController extends Controller
                 ? app(DepartmentAccess::class)->goals(BusinessGoal::where('team_id', $team->id)->where('status', BusinessGoal::OPEN), $user, $team)->with('entries')->orderBy('due_on')->get()
                 : null,
             // Phase D, behind its own switch: library processes recommended from what the business said about itself.
+            // Guided onboarding G5, behind its own switch: what each level still asks before it is finished.
+            'milestones' => app(DidItWorkFeature::class)->available() ? app(BusinessHistory::class)->milestones($team, $user) : null,
+            'standing' => app(DidItWorkFeature::class)->available() ? app(Milestones::class)->standing($team) : [],
             'recommended' => app(RecommendationsFeature::class)->available() ? $recommendations->for($team) : null,
         ]);
     }

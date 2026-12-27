@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
+use App\Services\Results\Milestones;
 use App\Support\Processes\PlatformActions;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -271,6 +272,7 @@ final class ProcessRuns
         if (! $run->steps()->whereNull('done_at')->exists()) {
             $run->update(['status' => ProcessRun::DONE, 'completed_at' => now()]);
             BusinessProcessEvent::record($run->process, $user, 'run_done', null, $run);
+            app(Milestones::class)->runFinished($run, $user);
         }
     }
 
