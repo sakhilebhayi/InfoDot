@@ -67,6 +67,7 @@ class QuestionsController extends Controller
         return view('questions.seek', [
             'stuckStep' => $step,
             'stuckDraft' => $step ? app(StuckQuestions::class)->draft($step) : null,
+            'stuckWritten' => $step ? app(StuckQuestions::class)->written($step) : collect(),
             'industry' => Industry::for(auth()->user()->currentTeam),
             'topicChoices' => $choices,
             'preselectedTopic' => $preselected?->id,

@@ -133,6 +133,23 @@ class JourneyDesk
         return ['process' => $process, 'run' => $run, 'status' => 'Started. Work through the steps here or on the desk.'];
     }
 
+    /**
+     * Of these templates, the ones with nothing yet: no process of the company's own, no answer that it is in place or not for them, and not
+     * a level the company does not see. The order is kept.
+     *
+     * @param  Collection<int, ProcessTemplate>  $templates
+     * @return Collection<int, ProcessTemplate>
+     */
+    public function stillToDo(Team $team, Collection $templates): Collection
+    {
+        $processes = $this->processes($team);
+        $answers = $this->setup->answers($team);
+        $levels = $this->setup->levels($team);
+
+        return $templates->filter(fn (ProcessTemplate $t): bool => ($t->journey_level === null || isset($levels[$t->journey_level]))
+            && $this->item($t, $answers->get($t->id), $processes->get($t->id))['state'] === 'todo')->values();
+    }
+
     /** @return Collection<int, BusinessProcess> the company's processes copied from library templates, by template id (not retired) */
     private function processes(Team $team): Collection
     {

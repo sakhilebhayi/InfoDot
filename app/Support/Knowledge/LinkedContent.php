@@ -72,6 +72,12 @@ final class LinkedContent
         ];
     }
 
+    /** @return Collection<int, Questions> every public question the library links to this process */
+    public function questionsAbout(ProcessTemplate $template): Collection
+    {
+        return $this->naming(ContentLink::PROCESS, $template->slug, null);
+    }
+
     /** Where a process opens: inside the business this person works in, where it can be used, otherwise its public page. */
     public static function processUrl(ProcessTemplate $template, ?User $user): string
     {
@@ -117,13 +123,13 @@ final class LinkedContent
      *
      * @return Collection<int, Questions>
      */
-    private function naming(string $type, string $key): Collection
+    private function naming(string $type, string $key, ?int $limit = self::LIMIT): Collection
     {
         return $this->public->questions()
             ->join('content_links', fn ($join) => $join->on('content_links.from_key', '=', 'questions.seed_key')
                 ->where(['content_links.from_type' => ContentLink::QUESTION, 'content_links.relation' => ContentLink::ANSWERS, 'content_links.to_type' => $type, 'content_links.to_key' => $key])
                 ->whereNull('content_links.removed_at'))
-            ->orderBy('content_links.position')->orderBy('questions.id')->limit(self::LIMIT)->get(['questions.id', 'questions.question'])->toBase();
+            ->orderBy('content_links.position')->orderBy('questions.id')->when($limit !== null, fn ($q) => $q->limit($limit))->get(['questions.id', 'questions.question'])->toBase();
     }
 
     /**
