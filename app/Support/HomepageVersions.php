@@ -62,7 +62,7 @@ final class HomepageVersions
         ],
         'next' => [
             'name' => 'The next step page',
-            'live' => null,
+            'live' => 'From 27 December 2026',
             'about' => 'Six titles, from starting a business to winning bigger work: "What if your business idea could become your next source of income?" One hero with six slides that change by themselves, each with a photograph and the first step of a real process. The visitor can also pick one.',
             'view' => 'home.next.page',
         ],
