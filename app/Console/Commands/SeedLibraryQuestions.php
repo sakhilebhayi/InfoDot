@@ -15,6 +15,7 @@ class SeedLibraryQuestions extends Command
     protected $signature = 'knowledge:questions
         {--dry : Parse and check only; write nothing}
         {--dir= : Read entries from this folder instead of database/knowledge-questions}
+        {--only= : Publish only these questions: their keys, with commas between them}
         {--force : Publish a new question even when a community question already asks the same}';
 
     protected $description = 'Publish the researched library questions in database/knowledge-questions under the official InfoDot account';
@@ -40,6 +41,18 @@ class SeedLibraryQuestions extends Command
             $this->error(count($errors).' problem(s). Nothing was written.');
 
             return self::FAILURE;
+        }
+
+        // Answers still waiting for a professional reader sit in the same folder, so a correction names what it publishes.
+        $only = array_filter(array_map(trim(...), explode(',', (string) $this->option('only'))));
+        if ($only !== []) {
+            $unknown = array_diff($only, array_column($entries, 'key'));
+            if ($unknown !== []) {
+                $this->error('No question file has this key: '.implode(', ', $unknown).'. Nothing was written.');
+
+                return self::FAILURE;
+            }
+            $entries = array_filter($entries, static fn (array $entry): bool => in_array($entry['key'], $only, true));
         }
 
         if ($this->option('dry')) {

@@ -21,7 +21,11 @@ When you supply materials, section 56 of the Consumer Protection Act gives the c
 
 The surface decides the result. Cracked or uneven screeds, damp slabs, new plaster that has not cured, and wet areas with no waterproofing under the tiles all cause hollow tiles, cracking or lifting that customers will blame on you. Record moisture, level and cracks with photographs, and price any repairs to the surface as separate items the customer must approve.
 
-Tiling inside a building is renovation or repair work, which the Construction Regulations define as construction work. When you employ people, regulation 9 requires a competent person to assess the risks before work starts and to train your staff on how they are controlled. For tilers the risks include dust from cutting, adhesives and solvents, and heavy lifting and kneeling, which are the kind of ergonomic hazards regulation 9 says must be addressed. Cutting tiles wet or outdoors, using extraction where you can, and giving staff masks and knee pads reduce them.
+Tiling inside a building is renovation or repair work, which the Construction Regulations define as construction work. When you employ people, regulation 9 requires a competent person to assess the risks before work starts and to train your staff on how they are controlled. For tilers the risks include adhesives and solvents, and heavy lifting and kneeling, which are the kind of ergonomic hazards regulation 9 says must be addressed. Knee pads and help with heavy boxes reduce them.
+
+Dust needs its own plan. Cutting tiles, screed or concrete can release silica dust, which the Hazardous Chemical Agents Regulations of 2021 list as a cause of cancer. Employers and self-employed people must have the exposure assessed, keep a record of it, and repeat it at least every two years. Cut wet or with extraction first; a suitable respirator is the last step, not the first. Employers must also train staff and, where the assessment shows exposure, arrange air tests and medical checks.
+
+Old floors can hide asbestos. Do not lift, sand or cover old vinyl tiles or sheeting until they have been checked. Since 12 July 2024 nobody may fit anything onto material that contains asbestos, and we read that as including a new floor.
 
 Price per square metre, with separate rates for floors, walls, small rooms, patterns and large-format tiles, then add adhesive, grout, trims, spacers and a wastage allowance. Diagonal and herringbone patterns waste more tiles, so tell the customer how many extra boxes to buy if they supply.
 
@@ -38,6 +42,7 @@ Mistakes to avoid
 - Tiling over a cracked or damp surface without telling the customer in writing.
 - Opening and laying mixed batches, then arguing about shade differences.
 - Leaving out wastage, trims and surface preparation from the quote.
+- Cutting tiles dry in a closed room and relying on a mask.
 - Tiling a shower or wet area with no waterproofing underneath.
 
 Next step
@@ -50,5 +55,8 @@ Acts Online, Consumer Protection Act 68 of 2008, section 54 (right to demand qua
 Acts Online, Consumer Protection Act 68 of 2008, section 56 (implied warranty of quality): https://www.acts.co.za/consumer-protection-act-/56_implied_warranty_of_quality.php
 Acts Online, Consumer Protection Act 68 of 2008, section 61 (liability for damage caused by goods): https://www.acts.co.za/consumer-protection-act-2008/61_liability_for_damage_caused_by_goods.php
 Acts Online, Construction Regulations, 2014, regulation 1 (definition of construction work): https://www.acts.co.za/occupational-health-/cr2014_nr84_1__defintions.php
+Regulations for Hazardous Chemical Agents, 2021, Government Gazette 44348: https://www.gov.za/sites/default/files/gcis_document/202103/44348rg11263gon280.pdf
+Acts Online, Regulations for Hazardous Chemical Agents, 2021, regulation 5 (assessment of exposure): https://www.acts.co.za/occupational-health-and-safety-act-1993/r280_5__assessment_of_exposure.php
+Acts Online, Asbestos Abatement Regulations, 2020, regulation 24 (prohibitions, as changed in 2024): https://www.acts.co.za/occupational-health-and-safety-act-1993/r1196_24__prohibition.php
 Acts Online, Construction Regulations, 2014, regulation 9 (risk assessment for construction work): https://www.acts.co.za/occupational-health-/cr2014_nr84_9__risk_assessment_for_co.php
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-27
