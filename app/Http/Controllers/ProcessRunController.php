@@ -8,6 +8,7 @@ use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Services\Enquiries\EnquiryProcesses;
 use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Journey\NextProcesses;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Services\Processes\StepWork;
@@ -70,6 +71,7 @@ class ProcessRunController extends Controller
             'work' => $this->work,
             'enquiry' => app(EnquiryProcesses::class)->enquiryFor($run, $user),
             'roleNames' => BusinessProcessController::roles(),
+            'next' => app(NextProcesses::class)->after($run),
         ]);
     }
 
