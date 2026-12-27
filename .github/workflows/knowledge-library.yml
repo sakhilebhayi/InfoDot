@@ -11,6 +11,10 @@ name: Knowledge Library
 # demo-content.yml; the commands to read it are in server-logs.yml's header). The job log shows the mode, the exit
 # status and the size of the output.
 #
+# The one value a person types that reaches the host is `only`: question keys, checked to be small letters, digits,
+# hyphens and commas before anything is sent. It names the questions to publish, because answers still waiting for a
+# professional reader are in the same folder. `publish` has no such choice: it publishes every guide.
+#
 # publish changes the live site: run the Backups workflow (mode run, keys infodot) first, and run `status` before it.
 
 on:

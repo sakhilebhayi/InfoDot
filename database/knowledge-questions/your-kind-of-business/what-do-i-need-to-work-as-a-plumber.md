@@ -30,7 +30,7 @@ Geysers cause the most confusion. The Institute of Plumbing South Africa (IOPSA)
 Plumbing papers do not cover gas or electrical work for customers. Each of those needs its own registration.
 
 What to do
-1. Complete your trade test or a recognised plumber qualification, and keep certified copies of your certificates. The current occupational certificate is SAQA number 124445. The older one, number 91782, takes its last enrolments on 30 December 2026, so ask a college which one it offers before you pay.
+1. Complete your trade test or a recognised plumber qualification, and keep certified copies of your certificates. The current occupational certificate is SAQA number 124445. The older one, number 91782, does not take new enrolments after 30 December 2026, so ask a college which one it offers before you pay.
 2. If you are still training, work only under the control of a trained plumber.
 3. Read your municipality's water by-law and ask its water or building control office what it requires from plumbers.
 4. If your municipality keeps a plumbers register, apply to be listed before the first job that needs it, and decide whether to register with the PIRB.
