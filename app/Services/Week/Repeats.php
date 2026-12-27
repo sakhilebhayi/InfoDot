@@ -160,7 +160,10 @@ class Repeats
             ->whereHas('process', fn ($q) => $q->whereNotNull('repeats'))->with(['process.team', 'steps'])->oldest('id')->limit(self::LIMIT)->get()->toBase()
             ->map(fn (ProcessRun $run): ?array => $this->nextStep($team, $user, $run))->filter()->values();
 
-        return $due->concat($steps);
+        /** @var Collection<int, array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, repeat?: BusinessProcess}> $lines */
+        $lines = $due->concat($steps);
+
+        return $lines;
     }
 
     /** @return array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int}|null */
