@@ -9,6 +9,8 @@ return [
         'account_created' => 'Account created',
         'login_completed' => 'Signed in',
         'email_verified' => 'Email verified',
+        'situation_chosen' => 'Said what brings them here',
+        'kind_chosen' => 'Kind of business chosen',
         'business_created' => 'Business created',
         'profile_established' => 'Business described',
         'category_selected' => 'Category chosen',
@@ -19,6 +21,8 @@ return [
         'platforms_recommended' => 'Platforms recommended',
         'platform_activated' => 'First platform switched on',
         'platform_opened' => 'First platform opened',
+        'place_given' => 'Said where the business is now',
+        'first_process_started' => 'First business process started',
     ],
 
     // The step each one is measured against. Steps like a colleague invited or a platform opened do not depend on the step just before them
@@ -26,6 +30,8 @@ return [
     'parents' => [
         'login_completed' => 'account_created',
         'email_verified' => 'account_created',
+        'situation_chosen' => 'email_verified',
+        'kind_chosen' => 'situation_chosen',
         'business_created' => 'email_verified',
         'profile_established' => 'business_created',
         'category_selected' => 'business_created',
@@ -36,6 +42,8 @@ return [
         'platforms_recommended' => 'business_created',
         'platform_activated' => 'business_created',
         'platform_opened' => 'business_created',
+        'place_given' => 'business_created',
+        'first_process_started' => 'business_created',
     ],
 
     'stages' => [

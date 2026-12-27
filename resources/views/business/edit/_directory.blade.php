@@ -23,7 +23,7 @@
                         @foreach (\App\Models\TeamProfile::VISIBILITY as $value => $label)
                             <label class="ix-choice__opt">
                                 <input type="radio" name="visibility" value="{{ $value }}" @checked(old('visibility', $profile->visibility ?? \App\Models\TeamProfile::PRIVATE) === $value)>
-                                <span><b>{{ \Illuminate\Support\Str::before($label, ' — ') }}</b><span class="ix-hint">{{ \Illuminate\Support\Str::ucfirst(\Illuminate\Support\Str::after($label, ' — ')) }}</span></span>
+                                <span><b>{{ \Illuminate\Support\Str::before($label, ': ') }}</b><span class="ix-hint">{{ \Illuminate\Support\Str::ucfirst(\Illuminate\Support\Str::after($label, ': ')) }}</span></span>
                             </label>
                         @endforeach
                     </fieldset>

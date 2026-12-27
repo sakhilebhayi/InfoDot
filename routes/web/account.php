@@ -6,6 +6,7 @@ use App\Http\Controllers\Guide\GuideController;
 use App\Http\Controllers\Onboarding\BusinessController;
 use App\Http\Controllers\Onboarding\DiscoveryController;
 use App\Http\Controllers\Onboarding\GrowthController;
+use App\Http\Controllers\Onboarding\JoinController;
 use App\Http\Controllers\Onboarding\JourneyStepController;
 use App\Http\Controllers\Onboarding\KnowledgeController;
 use App\Http\Controllers\Onboarding\RecommendationsController;
@@ -41,6 +42,19 @@ Route::get('/onboarding/business', [BusinessController::class, 'show'])->name('o
 Route::post('/onboarding/business/website', [BusinessController::class, 'readWebsite'])->middleware('throttle:6,1,onboarding.website')->name('onboarding.business.website');
 Route::post('/onboarding/business/document', [BusinessController::class, 'readDocument'])->middleware('throttle:6,1,onboarding.document')->name('onboarding.business.document');
 Route::post('/onboarding/business', [BusinessController::class, 'store'])->middleware('throttle:10,1,onboarding.business')->name('onboarding.business.store');
+
+// Guided onboarding G2: joining in five short screens, behind the joining switch.
+Route::prefix('/onboarding/join')->name('joining.')->group(function () {
+    Route::get('/', [JoinController::class, 'situation'])->middleware('throttle:60,1,join')->name('situation');
+    Route::post('/', [JoinController::class, 'saveSituation'])->middleware('throttle:30,1,join.write')->name('situation.save');
+    Route::get('/kind', [JoinController::class, 'kind'])->middleware('throttle:60,1,join')->name('kind');
+    Route::post('/kind', [JoinController::class, 'saveKind'])->middleware('throttle:30,1,join.write')->name('kind.save');
+    Route::get('/name', [JoinController::class, 'name'])->middleware('throttle:60,1,join')->name('name');
+    Route::post('/name', [JoinController::class, 'saveName'])->middleware('throttle:10,1,onboarding.business')->name('name.save');
+    Route::get('/{team:uuid}/now', [JoinController::class, 'now'])->middleware('throttle:60,1,join')->name('now');
+    Route::post('/{team:uuid}/now', [JoinController::class, 'saveNow'])->middleware('throttle:30,1,join.write')->name('now.save');
+    Route::get('/{team:uuid}/first', [JoinController::class, 'first'])->middleware('throttle:60,1,join')->name('first');
+});
 
 // R-59 Phase 1B: the platforms that fit what the business told us, each with the reason it was chosen.
 Route::post('/journey/steps/{stage}/skip', [JourneyStepController::class, 'skip'])->middleware('throttle:30,1,journey.skip')->name('journey.skip');

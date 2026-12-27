@@ -125,3 +125,40 @@
 .ix-jdesk__name, .ix-jset__name { display: inline-block; min-height: 24px; }
 .ix-jdesk__aside summary, .ix-jdesk__more > summary { padding: 8px 0; }
 .ix-jdesk__area a, .ix-jdesk__early a, .ix-jdesk__aside > p a { display: inline-block; padding: 4px 0; }
+
+/* Guided onboarding G2: joining in five short screens. Each answer is one row and one tap. */
+.ix-join__bar { display: flex; justify-content: space-between; align-items: center; min-height: 32px; margin-bottom: 8px; }
+.ix-join__bar .ix-back { margin: 0; }
+.ix-join__count { margin-left: auto; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.ix-entry__card .ix-join__ok { margin: 0 0 16px; }
+.ix-join__list { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-join__list > li { border-bottom: 1px solid var(--ix-rule); }
+.ix-join__pick { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 8px; border: 0; background: transparent; color: var(--ix-text); font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ix-join__pick > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.ix-join__pick .ix-hint { margin: 0; }
+.ix-join__pick > .material-symbols-rounded { flex-shrink: 0; color: var(--ix-text-2); }
+.ix-join__pick:hover, .ix-join__pick[aria-current] { background: var(--ix-ground); }
+.ix-join__was { color: var(--ix-text); font-weight: 600; }
+.ix-entry__card .ix-join__h { margin: 24px 0 0; font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.ix-join__alt { border-color: var(--ix-rule-strong); background: transparent; }
+.ix-join__h + .ix-join__list, .ix-join__h + form .ix-join__list { margin-top: 8px; }
+.ix-join__h ~ form > .ix-entry__go { margin-top: 16px; }
+.ix-join__all { margin-top: 20px; }
+.ix-join__all > summary { display: flex; align-items: center; min-height: 44px; color: var(--ix-signal-text); cursor: pointer; }
+.ix-join__all .ix-join__list { max-height: 320px; margin-top: 4px; overflow-y: auto; }
+.ix-join__or { display: grid; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ix-rule); }
+.ix-join__or .ix-hint { margin: 0; }
+.ix-join__one { align-items: center; }
+.ix-join__one input { margin-top: 0; }
+.ix-join__note { margin: 16px 0 0; font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.ix-join__first { display: grid; gap: 12px; margin: 20px 0; padding-top: 20px; border-top: 1px solid var(--ix-rule); }
+.ix-entry__card .ix-join__first > h2 { margin: 0; font-weight: 600; font-size: var(--dot-text-h3-size); line-height: 1.3; text-wrap: balance; }
+.ix-join__first > p { margin: 0; line-height: 1.55; }
+.ix-join__step { display: grid; gap: 4px; }
+.ix-entry__links .ix-link { min-height: 32px; padding: 0; border: 0; background: none; color: var(--ix-signal-text); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ix-entry__card .ix-join__help { margin: 20px 0; }
+.ix-entry__card .ix-join__help > h2 { margin: 0; font-size: var(--dot-text-body-sm-size); }
+.ix-join__help > p { display: grid; gap: 2px; margin: 4px 0 0; }
+.ix-join__help .ix-hint { margin: 0; }
+.ix-join__help a, .ix-entry__card > .ix-hint a, .ix-join__first a { width: fit-content; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+.ix-entry__links:has(form) { align-items: center; }
