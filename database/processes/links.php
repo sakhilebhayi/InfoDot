@@ -1895,4 +1895,134 @@ return [
             'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
         ],
     ],
+    'starting-a-solar-and-inverter-business' => [
+        'next' => [
+            'running-solar-and-inverter-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-solar-and-inverter-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-generator-service-business' => [
+        'next' => [
+            'running-generator-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-generator-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-an-air-conditioning-and-refrigeration-business' => [
+        'next' => [
+            'running-air-conditioning-and-refrigeration-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-air-conditioning-and-refrigeration-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-an-appliance-repair-business' => [
+        'next' => [
+            'running-appliance-repair-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-appliance-repair-jobs' => [
+        'next' => [
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the repair is fresh in the customer\'s mind.'],
+            'monthly-stock-count' => ['why' => 'Count the spare parts, so the next repair does not wait for one.'],
+        ],
+    ],
+    'starting-an-electric-motor-and-pump-repair-business' => [
+        'next' => [
+            'running-motor-and-pump-repair-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-motor-and-pump-repair-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-an-automation-and-control-business' => [
+        'next' => [
+            'running-automation-and-control-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-automation-and-control-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-gas-installation-business' => [
+        'next' => [
+            'running-gas-installation-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-gas-installation-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-a-phone-and-computer-repair-business' => [
+        'next' => [
+            'running-phone-and-computer-repair-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-phone-and-computer-repair-jobs' => [
+        'next' => [
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the repair is fresh in the customer\'s mind.'],
+            'monthly-stock-count' => ['why' => 'Count the spare parts, so the next repair does not wait for one.'],
+        ],
+    ],
+    'starting-a-fibre-installation-business' => [
+        'next' => [
+            'running-fibre-installation-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-fibre-installation-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
+    'starting-an-electric-fence-and-gate-motor-business' => [
+        'next' => [
+            'running-electric-fence-and-gate-motor-jobs' => ['why' => 'The business is ready, so run each job the same careful way.'],
+            'finding-your-first-customers' => ['why' => 'The business is ready, so find the people who will pay for it.'],
+            'setting-up-bookkeeping-from-day-one' => ['why' => 'Record the money that comes in and goes out from the first job.'],
+        ],
+    ],
+    'running-electric-fence-and-gate-motor-jobs' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The job is signed off, so send the invoice.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
+        ],
+    ],
 ];
