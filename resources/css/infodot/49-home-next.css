@@ -39,8 +39,8 @@
 .nx:has([value='opportunities']:checked) [data-nx-photo='opportunities'],
 .nx--one .nx__media picture { display: block; }
 
-/* Once the page has loaded every photograph is in place, and the next one fades in over the last. */
-.nx.is-ready .nx__media picture { display: block; position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity step-end var(--ix-dur-scene-slow), visibility step-end var(--ix-dur-scene-slow); }
+/* A photograph that has arrived is in place, and fades in over the last. Until then the one on show stays. */
+.nx.is-ready .nx__media picture.is-in { display: block; position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity step-end var(--ix-dur-scene-slow), visibility step-end var(--ix-dur-scene-slow); }
 .nx.is-ready:has([value='starting']:checked) .nx__media [data-nx-photo='starting'],
 .nx.is-ready:has([value='operations']:checked) .nx__media [data-nx-photo='operations'],
 .nx.is-ready:has([value='growth']:checked) .nx__media [data-nx-photo='growth'],

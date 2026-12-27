@@ -187,4 +187,14 @@ class HomepageNextStepTest extends TestCase
             'homepages' => array_replace_recursive(HomepageEventController::byVersion(), app(OnboardingFunnel::class)->byHomepage()),
         ])->assertSee('Homepages compared')->assertSee('The next step page');
     }
+
+    /** Owner, 2026-12-27: the photographs must not take long on mobile data. A phone fetches the 640 copies. */
+    public function test_the_photographs_stay_light(): void
+    {
+        $sizes = fn (string $copies): array => array_map(filesize(...), glob(resource_path("img/pages/next-*-$copies.webp")) ?: []);
+
+        $this->assertCount(6, $sizes('640'), 'every slide has a copy for phones');
+        $this->assertLessThan(150_000, array_sum($sizes('640')), 'all six together, on a phone');
+        $this->assertLessThan(90_000, max($sizes('*')), 'no single copy is heavy');
+    }
 }

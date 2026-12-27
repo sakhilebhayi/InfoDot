@@ -9,8 +9,8 @@
         // Without a published library there is nothing to choose, so the first title stands alone.
         $titles = $situations !== [] ? collect($situations)->keyBy('key')->all() : array_slice((array) config('homepage.next_steps'), 0, 1);
         $photo = fn (string $file): string => \Illuminate\Support\Facades\Vite::asset('resources/img/pages/next-'.$file);
-        // The width of each photograph's larger copy; the smaller is 800 for all.
-        $widths = ['starting' => 1400, 'operations' => 1400, 'growth' => 1400, 'knowledge' => 800, 'team' => 1297, 'opportunities' => 1400];
+        // Three copies of each photograph, light enough for mobile data (owner, 2026-12-27). The original of the fourth is only 800 wide.
+        $copies = fn (string $key): string => collect($key === 'knowledge' ? [640, 800] : [640, 800, 1120])->map(fn (int $w): string => $photo("$key-$w.webp")." {$w}w")->implode(', ');
     @endphp
     <section @class(['nx', 'nx--one' => $situations === []]) id="next" data-hq data-nx data-hp-track="{{ url('/home/track') }}" aria-labelledby="hero-title">
         <div class="nx__text">
@@ -37,11 +37,12 @@
             <p class="nx__calm">InfoDot gives you step-by-step business processes, researched answers and connected tools.</p>
         </div>
 
-        {{-- Only the chosen photograph is drawn; the script fetches the others once the page has loaded. --}}
+        {{-- Only the chosen photograph is fetched with the page; the script fetches the others one at a time afterwards. A phone is told a smaller size
+             than it draws, on purpose: the strip is shallow and the lighter copy is still sharp there. --}}
         <div class="nx__media" aria-hidden="true">
             @foreach ($titles as $key => $title)
                 <picture data-nx-photo="{{ $key }}">
-                    <source type="image/webp" srcset="{{ $widths[$key] > 800 ? $photo($key.'-800.webp').' 800w, ' : '' }}{{ $photo($key.'-'.$widths[$key].'.webp') }} {{ $widths[$key] }}w" sizes="(max-width: 900px) 100vw, 48vw">
+                    <source type="image/webp" srcset="{{ $copies($key) }}" sizes="(max-width: 600px) 48vw, (max-width: 900px) 80vw, 48vw">
                     <img src="{{ $photo($key.'-800.jpg') }}" alt="" width="800" height="686" decoding="async" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                 </picture>
             @endforeach
