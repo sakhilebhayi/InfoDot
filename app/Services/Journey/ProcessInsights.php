@@ -7,6 +7,8 @@ use App\Models\BusinessProcessEvent;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
+use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Support\SentenceStart;
 use Illuminate\Support\Collection;
 
@@ -20,6 +22,8 @@ use Illuminate\Support\Collection;
  */
 class ProcessInsights
 {
+    public function __construct(private DepartmentAccess $departments) {}
+
     /** Below this many finished runs a process shows no figures. */
     public const MIN_RUNS = 3;
 
@@ -32,9 +36,9 @@ class ProcessInsights
     /**
      * @return list<array{process: BusinessProcess, finished: int, enough: bool, counted: int, median_days: ?float, planned_days: ?float, on_time: int, cancelled: int, open: int, late_now: int, steps: list<array{position: int, title: string, late: int, held: int, set_aside: int, reasons: list<string>}>, suggestions: list<array{text: string, runs: list<ProcessRun>}>}>
      */
-    public function for(Team $team): array
+    public function for(Team $team, User $user): array
     {
-        $processes = BusinessProcess::where('team_id', $team->id)->whereNotNull('current_version_id')
+        $processes = $this->departments->processes(BusinessProcess::where('team_id', $team->id), $user, $team)->whereNotNull('current_version_id')
             ->where('status', '!=', BusinessProcess::RETIRED)->orderBy('name')->get();
 
         return $processes->map(fn (BusinessProcess $p) => $this->process($p))

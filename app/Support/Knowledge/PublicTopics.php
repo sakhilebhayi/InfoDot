@@ -96,11 +96,11 @@ final class PublicTopics
     /**
      * The questions, solutions and business processes the library names beside a question (its "related", "solutions" and
      * "processes" lists), then, to fill up, other public questions under the same first topic. Only what a visitor can open:
-     * a process only once it is published (its public page, #675).
+     * a process only once it is published (its public page, #675). With $fill off, only what the library names.
      *
      * @return array{questions: Collection<int, Questions>, solutions: Collection<int, Solutions>, processes: Collection<int, ProcessTemplate>}
      */
-    public function besides(Questions $question, int $limit = 6): array
+    public function besides(Questions $question, int $limit = 6, bool $fill = true): array
     {
         $library = is_array($question->library) ? $question->library : [];
         $relatedKeys = array_values(array_filter((array) ($library['related'] ?? []), 'is_string'));
@@ -112,7 +112,7 @@ final class PublicTopics
             ->sortBy(fn (Questions $q) => array_search($q->seed_key, $relatedKeys, true))->values();
 
         $first = $question->topics->sortBy(['sort_order', 'id'])->first();
-        if ($questions->count() < $limit && $first instanceof Topic) {
+        if ($fill && $questions->count() < $limit && $first instanceof Topic) {
             $more = $this->questions($first)->where('questions.id', '!=', $question->id)
                 ->whereNotIn('questions.id', $questions->pluck('id'))
                 ->orderByRaw('case when questions.id > ? then 0 else 1 end', [$question->id])->orderBy('questions.id')

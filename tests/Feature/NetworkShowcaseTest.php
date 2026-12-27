@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Support\NetworkShowcase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -17,6 +18,7 @@ use Tests\TestCase;
 class NetworkShowcaseTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function business(string $name, string $visibility, bool $complete, ?string $uuid = null): Team
     {

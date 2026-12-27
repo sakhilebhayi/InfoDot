@@ -32,7 +32,7 @@ class PlatformRecommendations
             'industry' => Industry::valid($team->industry) ? (string) $team->industry : null,
             // The owner and everyone who has joined. Invitations that were not accepted are not people yet.
             'members' => 1 + DB::table('team_user')->where('team_id', $id)->where('user_id', '!=', $team->user_id)->count(),
-            'enquiries' => DB::table('enquiries')->where('team_id', $id)->count(),
+            'enquiries' => DB::table('enquiries')->where('team_id', $id)->whereNull('lead_source')->count(),
             'services' => DB::table('business_services')->where('team_id', $id)->where('kind', 'service')->count(),
             'products' => DB::table('business_services')->where('team_id', $id)->where('kind', 'product')->count(),
             'showcase_projects' => DB::table('business_projects')->where('team_id', $id)->count(),

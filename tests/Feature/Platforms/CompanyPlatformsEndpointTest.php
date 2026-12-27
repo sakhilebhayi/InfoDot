@@ -286,9 +286,11 @@ class CompanyPlatformsEndpointTest extends PlatformTestCase
         $member = $this->memberOf($team, 'member');
         $admin = $this->memberOf($team, 'admin');
 
-        $this->readMember($team->uuid, $member->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor']);
-        $this->readMember($team->uuid, $admin->uuid)->assertOk()->assertJsonPath('member', ['role' => 'admin']);
-        $this->readMember($team->uuid, $team->owner->uuid)->assertOk()->assertJsonPath('member', ['role' => 'owner']);
+        $this->readMember($team->uuid, $member->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor', 'infodot_role' => 'member']);
+        $manager = $this->memberOf($team, 'manager');
+        $this->readMember($team->uuid, $manager->uuid)->assertOk()->assertJsonPath('member', ['role' => 'editor', 'infodot_role' => 'manager']);
+        $this->readMember($team->uuid, $admin->uuid)->assertOk()->assertJsonPath('member', ['role' => 'admin', 'infodot_role' => 'admin']);
+        $this->readMember($team->uuid, $team->owner->uuid)->assertOk()->assertJsonPath('member', ['role' => 'owner', 'infodot_role' => 'owner']);
     }
 
     public function test_someone_not_in_the_company_is_answered_with_null(): void

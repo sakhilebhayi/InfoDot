@@ -38,6 +38,8 @@ final class EnquiryService
     public function __construct(
         private readonly AttachmentService $attachments,
         private readonly InAppNotices $notices,
+        private readonly CustomerSupport $support,
+        private readonly SalesPipeline $sales,
     ) {}
 
     /** Why this person cannot open a new enquiry with this business, or null when they can. */
@@ -96,11 +98,13 @@ final class EnquiryService
                 $enquiry->appointment_state = Enquiry::APPOINTMENT_REQUESTED;
             }
             $enquiry->status = Enquiry::NEW;
+            $enquiry->sale_stage = $this->sales->firstStage($data['category']);
             $enquiry->last_customer_message_at = now();
             $enquiry->save();
 
             $this->write($enquiry, $customer, EnquiryMessage::CUSTOMER, $data['body'], $files);
             $this->markRead($enquiry, $customer);
+            $this->support->settle($enquiry);
 
             return $enquiry;
         });
@@ -140,6 +144,8 @@ final class EnquiryService
                 // The customer wrote back: whatever was settled is open again.
                 if (in_array($enquiry->status, [Enquiry::AWAITING, Enquiry::RESOLVED], true)) {
                     $enquiry->status = Enquiry::OPEN;
+                    // An earlier "yes, it is solved" no longer holds.
+                    $enquiry->solved = null;
                 }
             } elseif ($kind === EnquiryMessage::BUSINESS) {
                 $enquiry->last_business_message_at = now();
@@ -152,6 +158,7 @@ final class EnquiryService
             $enquiry->touch();
             $enquiry->save();
             $this->markRead($enquiry, $author);
+            $this->support->settle($enquiry);
 
             return $message;
         });
@@ -178,8 +185,66 @@ final class EnquiryService
             $from = Enquiry::STATUSES[$enquiry->status] ?? $enquiry->status;
             $enquiry->status = $status;
             $enquiry->closed_at = $status === Enquiry::CLOSED ? now() : null;
+            if ($status === Enquiry::RESOLVED && $this->support->isRequest($enquiry)) {
+                $enquiry->solved_asked_at = now();
+                $enquiry->solved = null;
+            }
             $enquiry->save();
+            $this->support->settle($enquiry);
             $this->event($enquiry, $actor, 'Status: '.$from.' → '.Enquiry::STATUSES[$status]);
+        });
+
+        if ($this->support->asks($enquiry) && $enquiry->customer !== null) {
+            $this->tell($enquiry->customer, $enquiry, UserNotice::ENQUIRY_RESOLVED, 'resolved:'.now()->getTimestamp(), $actor);
+        }
+    }
+
+    /** Someone who handles it says how soon this support request needs an answer. */
+    public function setPriority(Enquiry $enquiry, User $actor, string $priority): void
+    {
+        if (! $this->support->isRequest($enquiry) || ! array_key_exists($priority, Enquiry::PRIORITIES) || $priority === $enquiry->priority) {
+            return;
+        }
+
+        DB::transaction(function () use ($enquiry, $actor, $priority) {
+            $enquiry->priority = $priority;
+            $enquiry->save();
+            $this->support->settle($enquiry);
+            $this->event($enquiry, $actor, 'Priority: '.Enquiry::PRIORITIES[$priority]);
+        });
+    }
+
+    /** The customer chose another subject, but this is about something they bought. */
+    public function treatAsSupport(Enquiry $enquiry, User $actor): void
+    {
+        if (! $this->support->available() || $enquiry->category === Enquiry::SUPPORT || $enquiry->isAppointmentRequest() || $enquiry->isByHand()) {
+            return;
+        }
+
+        DB::transaction(function () use ($enquiry, $actor) {
+            $enquiry->category = Enquiry::SUPPORT;
+            $this->sales->leaveFor($enquiry);
+            $enquiry->save();
+            $this->support->settle($enquiry);
+            $this->event($enquiry, $actor, 'Made a support request');
+        });
+    }
+
+    /** The customer says whether it was solved. "Not yet" needs what is still wrong: it is their next message, so the request opens again. */
+    public function answerSolved(Enquiry $enquiry, User $customer, bool $solved, string $body = ''): void
+    {
+        if (! $this->support->asks($enquiry)) {
+            return;
+        }
+
+        if (! $solved) {
+            $this->reply($enquiry, $customer, $body);
+        }
+
+        DB::transaction(function () use ($enquiry, $customer, $solved) {
+            $enquiry->solved = $solved;
+            $enquiry->save();
+            $this->event($enquiry, $customer, $solved ? 'Said it is solved' : 'Said it is not solved yet');
         });
     }
 
@@ -315,7 +380,7 @@ final class EnquiryService
             ->where(fn ($q) => $q->whereNull('r.read_at')->orWhereColumn('last_business_message_at', '>', 'r.read_at'))
             ->count();
 
-        $asHandler = $this->handledQuery($user)
+        $asHandler = $this->handledQuery($user)->received()
             ->leftJoinSub($reads, 'r', 'r.enquiry_id', '=', 'enquiries.id')
             ->whereNotIn('status', [Enquiry::CLOSED])
             ->where(fn ($q) => $q->whereNull('r.read_at')->orWhereColumn('last_customer_message_at', '>', 'r.read_at'))
@@ -331,9 +396,9 @@ final class EnquiryService
      */
     public function stats(Team $team): array
     {
-        $byStatus = $team->enquiries()->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status')->map(fn ($n) => (int) $n)->all();
+        $byStatus = $team->enquiries()->received()->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status')->map(fn ($n) => (int) $n)->all();
 
-        $recent = $team->enquiries()->where('created_at', '>=', now()->subDays(90))->get(['created_at', 'first_response_at']);
+        $recent = $team->enquiries()->received()->where('created_at', '>=', now()->subDays(90))->get(['created_at', 'first_response_at']);
         $hours = $recent->filter(fn (Enquiry $e) => $e->first_response_at !== null)
             ->map(fn (Enquiry $e) => $e->created_at->diffInMinutes($e->first_response_at) / 60)->sort()->values();
 
@@ -345,7 +410,7 @@ final class EnquiryService
 
         return [
             'by_status' => $byStatus,
-            'last_30_days' => $team->enquiries()->where('created_at', '>=', now()->subDays(30))->count(),
+            'last_30_days' => $team->enquiries()->received()->where('created_at', '>=', now()->subDays(30))->count(),
             'answered' => $hours->count(),
             'median_first_response_hours' => $median,
         ];
@@ -356,7 +421,8 @@ final class EnquiryService
     {
         $sent = 0;
 
-        Enquiry::query()->active()->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', now()->toDateString())
+        // While the sales list is switched off, nobody can open a lead added by hand, so nobody is reminded of one.
+        Enquiry::query()->active()->when(! $this->sales->available(), fn ($q) => $q->received())->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', now()->toDateString())
             ->whereNull('follow_up_notified_at')->with(['team', 'assignee'])->chunkById(100, function ($due) use (&$sent) {
                 foreach ($due as $enquiry) {
                     if ($enquiry->team === null) {

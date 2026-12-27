@@ -9,6 +9,7 @@ import './feedback';
 import './cookie-banner';
 import './load-more';
 import './brains-ask';
+import './guide';
 import Alpine from 'alpinejs';
 
 // The site logo, platform logos and landing photographs are emitted into the build (public/build is the one folder every host serves from),

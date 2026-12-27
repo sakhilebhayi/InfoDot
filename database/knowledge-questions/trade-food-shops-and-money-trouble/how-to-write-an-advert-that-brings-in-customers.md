@@ -44,5 +44,5 @@ Today, take your current advert or flyer and check that it has one goal, a custo
 ## Sources
 nibusinessinfo.co.uk (Invest Northern Ireland), How to write an advertisement: https://www.nibusinessinfo.co.uk/content/how-write-advertisement
 Business Gateway (Scotland), Advertising basics: https://www.bgateway.com/resources/marketing-and-sales/advertising-the-basics
-Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clause 4.1 substantiation, version 2026-04-07): https://arb.org.za/code-file-downloads/Section_II_General_Principles-v2026-04-07.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clause 4.1 substantiation, version 2026-04-07): https://www.arb.org.za/
 Last reviewed: 2026-12-13

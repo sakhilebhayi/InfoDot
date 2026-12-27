@@ -245,6 +245,32 @@ class EntitlementOutboxPinTest extends TestCase
         $this->assertSame('not implemented by the platform (HTTP 404)', EntitlementOutbox::NOT_IMPLEMENTED);
     }
 
+    /** Dot.Emall answers every address it does not know with 405: two updates were parked as refused, though nothing there could receive them. */
+    public function test_a_405_means_no_receiver_yet_like_a_404(): void
+    {
+        $this->answerWith(405);
+        $first = $this->outboxRow('forms');
+        $third = $this->outboxRow('tasks', 'team-a', ['attempts' => 2]);
+
+        $this->assertSame(0, $this->outbox()->flush());
+
+        $this->assertSame(['HTTP 405', 1, null], [$this->rowById($first)->last_error, (int) $this->rowById($first)->attempts, $this->rowById($first)->failed_at]);
+        $this->assertSame([EntitlementOutbox::NOT_IMPLEMENTED, self::NOW, null], [$this->rowById($third)->last_error, $this->rowById($third)->sent_at, $this->rowById($third)->failed_at]);
+    }
+
+    public function test_updates_parked_on_a_405_go_back_in_the_queue_and_other_refusals_stay_parked(): void
+    {
+        $wrong = $this->outboxRow('emall', 'team-a', ['failed_at' => now()->subDay(), 'last_error' => 'HTTP 405']);
+        $bad = $this->outboxRow('forms', 'team-a', ['failed_at' => now()->subDay(), 'last_error' => 'HTTP 422']);
+        $sent = $this->outboxRow('hr', 'team-a', ['sent_at' => now()->subDay()]);
+
+        (require database_path('migrations/2027_01_05_100000_send_access_updates_answered_405_again.php'))->up();
+
+        $this->assertSame([null, self::NOW], [$this->rowById($wrong)->failed_at, $this->rowById($wrong)->next_attempt_at]);
+        $this->assertNotNull($this->rowById($bad)->failed_at);
+        $this->assertNotNull($this->rowById($sent)->sent_at);
+    }
+
     public function test_a_platform_without_a_secret_is_retried_in_an_hour_and_nothing_is_sent(): void
     {
         Http::fake();

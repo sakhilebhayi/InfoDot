@@ -105,9 +105,17 @@ class FortifyServiceProviderPinTest extends TestCase
         $limits = RateLimiter::limiter('login')($request);
 
         $this->assertCount(3, $limits);
-        $this->assertSame(['a@example.org10.0.0.9', 'login-address:10.0.0.9', 'login-account:'.sha1('a@example.org')], array_map(fn ($l) => $l->key, $limits));
+        $this->assertSame(['login:email:'.sha1('a@example.org').'|10.0.0.9', 'login-address:10.0.0.9', 'login-account:email:'.sha1('a@example.org')], array_map(fn ($l) => $l->key, $limits));
         $this->assertSame([5, 30, 20], array_map(fn ($l) => $l->maxAttempts, $limits));
         $this->assertSame([60, 60, 900], array_map(fn ($l) => $l->decaySeconds, $limits));
+    }
+
+    public function test_the_login_limiter_counts_an_existing_account_by_its_id(): void
+    {
+        $user = User::factory()->create(['email' => 'a@example.org']);
+        $limits = RateLimiter::limiter('login')(Request::create('/login', 'POST', ['email' => ' A@Example.org'], server: ['REMOTE_ADDR' => '10.0.0.9']));
+
+        $this->assertSame(['login:user:'.$user->id.'|10.0.0.9', 'login-address:10.0.0.9', 'login-account:user:'.$user->id], array_map(fn ($l) => $l->key, $limits));
     }
 
     public function test_the_two_factor_limiter_is_five_a_minute_per_pending_sign_in(): void

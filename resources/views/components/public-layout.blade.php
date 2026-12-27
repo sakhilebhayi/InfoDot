@@ -36,7 +36,7 @@
     @livewireStyles
 </head>
 {{-- The shell for pages a visitor who is not signed in may open: the same top bar, band and footer as the app, without the company and the app tabs. --}}
-<body class="ix" data-area="{{ $landing ? 'home' : ($motion ? 'platforms' : 'knowledge') }}">
+<body class="ix" data-area="{{ $landing ? 'home' : ($motion ? 'platforms' : 'knowledge') }}" @if ($homeSeen = request()->attributes->get(\App\Support\HomepageVersions::SEEN)) data-home-shown="{{ $homeSeen }}" data-home-track="{{ url('/home/track') }}" @endif>
     <a href="#main" class="ix-skip">Skip to content</a>
 
     <div class="ix-shell">
@@ -67,6 +67,12 @@
             <x-ix.toasts :flash="\App\Support\Toast::fromSession()" :url="route('notices.arrivals')" :last="app(\App\Services\Knowledge\InAppNotices::class)->bellSummary(auth()->user())['latest']" />
         @endif
 
+        {{-- A signed-in person reading a public page still has the Business Guide. --}}
+        @auth
+            @if (app(\App\Services\Guide\GuideFeature::class)->available())
+                <x-ix.guide />
+            @endif
+        @endauth
         @include('layouts.app-footer')
     </div>
 

@@ -16,6 +16,7 @@ use App\Http\Controllers\BusinessFeatureController;
 use App\Http\Controllers\BusinessGoalController;
 use App\Http\Controllers\BusinessInboxController;
 use App\Http\Controllers\BusinessInsightsController;
+use App\Http\Controllers\BusinessKindController;
 use App\Http\Controllers\BusinessProcessController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessRelationshipController;
@@ -26,6 +27,8 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\CompanyActivityController;
+use App\Http\Controllers\DecisionsController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JourneyDeskController;
@@ -35,7 +38,9 @@ use App\Http\Controllers\MyBookingsController;
 use App\Http\Controllers\ProcessInsightsController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
+use App\Http\Controllers\SalesPipelineController;
 use App\Http\Controllers\VerificationDeskController;
+use App\Http\Controllers\WorkChoiceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -123,15 +128,42 @@ Route::post('/business/{team:uuid}/ask/token', [BusinessAskController::class, 't
 // Business workspace, W3: the company's activity.
 Route::get('/business/{team:uuid}/activity', [CompanyActivityController::class, 'show'])->middleware('throttle:60,1,business.activity')->name('business.activity');
 
+// Business navigation N4: decisions about a line of the one list of work, behind its own switch.
+Route::post('/business/{team:uuid}/work', [WorkChoiceController::class, 'store'])->middleware('throttle:60,1,business.work')->name('business.work.choose');
+Route::post('/business/{team:uuid}/work/{choice}/back', [WorkChoiceController::class, 'bringBack'])->whereNumber('choice')->middleware('throttle:60,1,business.work')->name('business.work.back');
+
 // Business journey, Phase C1: the setup check, behind the journey desk switch.
 Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(function () {
     Route::get('/setup', [JourneySetupController::class, 'show'])->name('.setup');
     // Business workspace, W2: where the business stands.
     Route::get('/progress', [JourneyProgressController::class, 'show'])->middleware('throttle:60,1,business.journey.progress')->name('.progress');
+    // Guided onboarding G1: the kind of business, and what it must do from earlier levels, behind the journey fit switch.
+    Route::get('/kind', [BusinessKindController::class, 'show'])->middleware('throttle:60,1,business.journey.kind')->name('.kind');
+    Route::post('/kind', [BusinessKindController::class, 'store'])->middleware('throttle:30,1,business.journey.write')->name('.kind.store');
+    Route::delete('/kind/{kind}', [BusinessKindController::class, 'destroy'])->middleware('throttle:30,1,business.journey.write')->name('.kind.destroy');
+    Route::post('/setup/earlier', [JourneySetupController::class, 'earlier'])->middleware('throttle:30,1,business.journey.write')->name('.setup.earlier');
     Route::post('/setup/employs', [JourneySetupController::class, 'employs'])->middleware('throttle:30,1,business.journey.write')->name('.setup.employs');
     Route::post('/setup/level', [JourneySetupController::class, 'chooseLevel'])->middleware('throttle:30,1,business.journey.write')->name('.setup.level');
     Route::post('/templates/{template}/start', [JourneyDeskController::class, 'start'])->middleware('throttle:10,1,business.processes.write')->name('.start');
     Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
+});
+
+// Business Operating System R5: what waits for this person's decision, behind the decisions switch.
+Route::get('/business/{team:uuid}/decisions', [DecisionsController::class, 'show'])->middleware('throttle:60,1,business.decisions')->name('business.decisions');
+
+// Business Operating System R1 and R2: the business's departments, behind the departments switch. Everyone in the business reads the list and
+// each department's page (a private one only its own people); the owner and administrators set them up.
+Route::prefix('/business/{team:uuid}/departments')->name('business.departments')->controller(DepartmentController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('/place', 'place')->middleware('throttle:30,1,business.departments.write')->name('.place');
+    Route::post('/start', 'start')->middleware('throttle:30,1,business.departments.write')->name('.start');
+    Route::get('/{key}', 'show')->name('.show');
+    Route::get('/{key}/settings', 'settings')->name('.settings');
+    Route::post('/{key}', 'update')->middleware('throttle:60,1,business.departments.write')->name('.update');
+    Route::post('/{key}/on', 'enable')->middleware('throttle:60,1,business.departments.write')->name('.enable');
+    Route::post('/{key}/off', 'disable')->middleware('throttle:60,1,business.departments.write')->name('.disable');
+    Route::post('/{key}/people', 'person')->middleware('throttle:60,1,business.departments.write')->name('.person');
+    Route::delete('/{key}/people/{person}', 'removePerson')->whereNumber('person')->middleware('throttle:60,1,business.departments.write')->name('.person.remove');
 });
 
 // Knowledge to execution, Phase 1: a business's processes, their versions and the runs that follow them.
@@ -204,11 +236,22 @@ Route::post('/business/{team:uuid}/inbox/{enquiry:uuid}/appointment', [Appointme
 Route::get('/inbox', [EnquiryController::class, 'index'])->name('inbox');
 Route::get('/inbox/{enquiry:uuid}', [EnquiryController::class, 'show'])->name('inbox.show');
 Route::post('/inbox/{enquiry:uuid}/reply', [EnquiryController::class, 'reply'])->middleware('throttle:20,1,enquiry.reply')->name('inbox.reply');
+Route::post('/inbox/{enquiry:uuid}/solved', [EnquiryController::class, 'solved'])->middleware('throttle:20,1,enquiry.reply')->name('inbox.solved');
 Route::prefix('/business/{team:uuid}/inbox')->name('business.inbox')->controller(BusinessInboxController::class)->group(function () {
     Route::get('/', 'index');
+    // Before /{enquiry}, so none of these is read as one.
+    Route::controller(SalesPipelineController::class)->group(function () {
+        Route::get('/sales', 'index')->name('.sales');
+        Route::get('/sales/add', 'create')->name('.sales.add');
+        Route::post('/sales', 'store')->middleware('throttle:30,1,enquiry.sales')->name('.sales.store');
+        Route::post('/{enquiry:uuid}/sale', 'update')->middleware('throttle:30,1,enquiry.sales')->name('.sale');
+        Route::post('/{enquiry:uuid}/clear', 'clear')->middleware('throttle:20,1,enquiry.sales')->name('.clear');
+    });
+    Route::post('/answer-times', 'answerTimes')->middleware('throttle:20,1,enquiry.update')->name('.answer-times');
     Route::get('/{enquiry:uuid}', 'show')->name('.show');
     Route::post('/{enquiry:uuid}/reply', 'reply')->middleware('throttle:30,1,enquiry.business.reply')->name('.reply');
     Route::post('/{enquiry:uuid}', 'update')->middleware('throttle:30,1,enquiry.update')->name('.update');
+    Route::post('/{enquiry:uuid}/process', 'startProcess')->middleware('throttle:20,1,enquiry.process')->name('.process');
     Route::post('/{enquiry:uuid}/block', 'block')->middleware('throttle:10,1,enquiry.block')->name('.block');
 });
 

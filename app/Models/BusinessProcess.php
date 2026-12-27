@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
  * @property int $team_id
  * @property string $name
  * @property string|null $category
+ * @property string|null $department
  * @property int|null $owner_id
  * @property string $status
  * @property int|null $current_version_id

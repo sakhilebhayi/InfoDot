@@ -7,6 +7,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Decisions\InfoDotDecisions;
 use App\Services\Processes\ProcessAccess;
 use Illuminate\Support\Collection;
 
@@ -20,21 +21,17 @@ class NextSteps
 {
     public const LIMIT = 5;
 
-    public function __construct(private ProcessAccess $access, private JourneyDesk $desk) {}
+    public function __construct(private ProcessAccess $access, private JourneyDesk $desk, private InfoDotDecisions $decisions) {}
 
     /**
      * @param  array<string, mixed>|null  $desk  the journey desk already worked out for this company and person, if any
-     * @return list<array{kind: string, title: string, why: string, url: string}>
+     * @return list<array{kind: string, title: string, why: string, url: string, key?: string, facts?: array<string, scalar|null>}>
      */
     public function for(Team $team, User $user, ?array $desk = null): array
     {
         $items = collect();
 
-        if ($this->access->approves($user, $team)) {
-            $items = $items->merge($this->approvals($team, $user));
-        }
-
-        $items = $items->merge($this->mine($team, $user));
+        $items = $items->merge($this->waiting($team, $user, self::LIMIT))->merge($this->given($team, $user, self::LIMIT));
 
         $desk ??= $this->desk->for($team, $user);
         $journey = $this->journey($team, $desk);
@@ -45,31 +42,46 @@ class NextSteps
         return $items->take(self::LIMIT)->values()->all();
     }
 
-    /** @return Collection<int, array{kind: string, title: string, why: string, url: string}> */
-    private function approvals(Team $team, User $user): Collection
+    /**
+     * What waits for this person as an owner or administrator; nothing for anybody else. N4: each line carries a key that names it and the
+     * facts behind it, so the one list of work (WorkList) can tell when a line set aside has changed.
+     *
+     * @return Collection<int, array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>}>
+     */
+    public function waiting(Team $team, User $user, int $limit): Collection
     {
-        $drafts = BusinessProcessVersion::where('status', BusinessProcessVersion::DRAFT)->whereNotNull('submitted_at')
-            ->whereHas('process', fn ($q) => $q->where('team_id', $team->id))->with('process:id,team_id,uuid,name')->oldest('submitted_at')->limit(self::LIMIT)->get()
-            ->map(fn (BusinessProcessVersion $v) => ['kind' => 'approval', 'title' => 'Approve '.$v->name, 'why' => 'Sent for your approval', 'url' => route('business.processes.draft', [$team, $v->process])]);
+        if (! $this->access->approves($user, $team)) {
+            return collect();
+        }
 
-        $signOffs = ProcessRunStep::whereNull('done_at')->whereNotNull('sign_off_asked_at')->where(fn ($q) => $q->whereNull('sign_off_asked_by')->orWhere('sign_off_asked_by', '!=', $user->id))
-            ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')->oldest('sign_off_asked_at')->limit(self::LIMIT)->get()
-            ->map(fn (ProcessRunStep $s) => ['kind' => 'approval', 'title' => 'Sign off '.$s->title, 'why' => 'Ready for your sign-off in '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position]);
+        $drafts = $this->decisions->drafts($team)->limit($limit)->get()
+            ->map(fn (BusinessProcessVersion $v) => ['kind' => 'approval', 'title' => 'Approve '.$v->name, 'why' => 'Sent for your approval', 'url' => route('business.processes.draft', [$team, $v->process]),
+                'key' => 'draft:'.$v->id, 'facts' => ['sent' => $v->submitted_at?->toDateTimeString()]]);
+
+        $signOffs = $this->decisions->signOffs($team)->where(fn ($q) => $q->whereNull('sign_off_asked_by')->orWhere('sign_off_asked_by', '!=', $user->id))
+            ->with('run.process:id,name')->limit($limit)->get()
+            ->map(fn (ProcessRunStep $s) => ['kind' => 'approval', 'title' => 'Sign off '.$s->title, 'why' => 'Ready for your sign-off in '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position,
+                'key' => 'step:'.$s->id, 'facts' => self::facts($s)]);
 
         // W5: a blocked step needs someone who can clear the way; the person who said it is blocked already knows.
         $blocked = ProcessRunStep::whereNull('done_at')->where('hold', ProcessRunStep::BLOCKED)->where(fn ($q) => $q->whereNull('held_by')->orWhere('held_by', '!=', $user->id))
-            ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')->oldest('held_at')->limit(self::LIMIT)->get()
-            ->map(fn (ProcessRunStep $s) => ['kind' => 'blocked', 'title' => 'Unblock '.$s->title, 'why' => 'Blocked: '.$s->hold_reason.' In '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position]);
+            ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')->oldest('held_at')->limit($limit)->get()
+            ->map(fn (ProcessRunStep $s) => ['kind' => 'blocked', 'title' => 'Unblock '.$s->title, 'why' => 'Blocked: '.$s->hold_reason.' In '.$s->run->process->name, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position,
+                'key' => 'step:'.$s->id, 'facts' => self::facts($s)]);
 
         return $drafts->concat($signOffs)->concat($blocked);
     }
 
-    /** @return Collection<int, array{kind: string, title: string, why: string, url: string}> */
-    private function mine(Team $team, User $user): Collection
+    /**
+     * The open steps given to this person: overdue first, those on hold last.
+     *
+     * @return Collection<int, array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>}>
+     */
+    public function given(Team $team, User $user, int $limit): Collection
     {
         return ProcessRunStep::whereNull('done_at')->where('assignee_id', $user->id)
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process:id,name')
-            ->orderByRaw('hold is not null')->orderByRaw('due_on is null')->orderBy('due_on')->orderBy('id')->limit(self::LIMIT)->get()
+            ->orderByRaw('hold is not null')->orderByRaw('due_on is null')->orderBy('due_on')->orderBy('id')->limit($limit)->get()
             ->map(fn (ProcessRunStep $s) => [
                 'kind' => 'mine',
                 'title' => $s->title,
@@ -77,7 +89,21 @@ class NextSteps
                     ? ProcessRunStep::HOLDS[$s->hold].': '.rtrim((string) $s->hold_reason, '.')
                     : ($s->isOverdue() ? 'Overdue since '.$s->due_on->format('j M') : ($s->due_on ? 'Due '.$s->due_on->format('j M') : 'Given to you'))).', in '.$s->run->process->name,
                 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position,
+                'key' => 'step:'.$s->id,
+                'facts' => self::facts($s),
             ]);
+    }
+
+    /** @return array<string, scalar|null> what a person knew about a step when they set it aside */
+    public static function facts(ProcessRunStep $step): array
+    {
+        return [
+            'due' => $step->due_on?->toDateString(),
+            'late' => $step->isOverdue() ?: null,
+            'hold' => $step->hold,
+            'given' => $step->assignee_id,
+            'sign_off' => $step->sign_off_asked_at?->toDateTimeString(),
+        ];
     }
 
     /**
@@ -91,7 +117,7 @@ class NextSteps
             return ['kind' => 'journey', 'title' => $next->title, 'why' => 'Next in your business journey: '.$next->run->process->name, 'url' => route('business.processes.run', [$team, $next->run]).'#step-'.$next->position];
         }
 
-        $todo = collect($desk['items'])->firstWhere('state', 'todo');
+        $todo = JourneyDesk::nextToStart(collect($desk['items']));
         if ($todo !== null) {
             return ['kind' => 'journey', 'title' => 'Start '.$todo['template']->title, 'why' => 'Next in your business journey, level '.$desk['current'], 'url' => route('business.processes.template', [$team, $todo['template']])];
         }

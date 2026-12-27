@@ -53,6 +53,8 @@ class ProcessTemplate extends Model
         'continuity' => 'Keeping the business running',
         'performance' => 'Performance',
         'succession' => 'Succession and growth',
+        'creative' => 'Entertainment and creative industries',
+        'trade' => 'Trades and technical services',
     ];
 
     public const MATURITY = [

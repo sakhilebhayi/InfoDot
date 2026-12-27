@@ -68,6 +68,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('growth:weekly-numbers')->weeklyOn(1, '06:00')->withoutOverlapping(30)->onOneServer();
         $schedule->command('notices:digest')->dailyAt('07:30')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:retention')->dailyAt('03:40')->withoutOverlapping(30)->onOneServer();
+        $schedule->command('enquiries:clear-old-leads')->dailyAt('03:45')->withoutOverlapping(30)->onOneServer();
         $schedule->command('booking:expire-pending')->everyFifteenMinutes()->withoutOverlapping(30)->onOneServer();
         $schedule->command('seminars:award-hosts')->everyThirtyMinutes()->withoutOverlapping(30)->onOneServer();
         // Company invitations live 14 days; one that has been expired for 30 more is removed.

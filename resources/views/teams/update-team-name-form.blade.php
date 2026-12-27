@@ -12,6 +12,7 @@
         <div class="col-span-6">
             <x-jet-label value="{{ __('Company owner') }}" />
 
+            @if ($team->owner)
             <div class="flex items-center gap-3">
                 <x-ix.avatar :user="$team->owner" :size="40" :alt="$team->owner->name" />
 
@@ -20,6 +21,9 @@
                     <div class="text-sm" style="color: var(--ix-text-2);">{{ $team->owner->email }}</div>
                 </div>
             </div>
+            @else
+            <p style="color: var(--ix-text-2);">{{ __('The owner\'s account no longer exists.') }}</p>
+            @endif
         </div>
 
         <!-- Team Name -->

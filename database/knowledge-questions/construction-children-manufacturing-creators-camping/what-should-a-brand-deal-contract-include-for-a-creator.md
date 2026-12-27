@@ -31,7 +31,7 @@ What to do
 5. Exclusivity: any period in which you may not work with competitors, kept narrow in time and product category.
 6. Disclosure and claims: how the post will be labelled as advertising, and a list of claims the brand has approved and can prove.
 7. Ending the deal: notice, what happens to posts already live, and how disputes are handled.
-8. Draft or check the agreement in Dot.docs and sign it through Dot.Engage, then store the signed copy.
+8. Draft or check the agreement in Dot.docs and sign it, for example through Dot.Engage, then store the signed copy. If it transfers copyright or gives the brand an exclusive licence, sign it in ink, or ask a lawyer which electronic signature is safe.
 
 For a business that is already established
 Keep a standard creator agreement with your rate card attached, and send it first so brands start from your terms. Record every deal's usage end dates and exclusivity periods in one list so you can renew usage or take on competing brands at the right time.
@@ -48,7 +48,7 @@ Today, take the last brand brief you received and check it against steps 1 to 7,
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Code of Advertising Practice, Appendix K Social Media Code (clause 6): https://www.arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Appendix K Social Media Code (clause 6): https://www.arb.org.za/
 Acts Online, Copyright Act 98 of 1978, section 21 (ownership of copyright): https://www.acts.co.za/copyright-act-1978/21_ownership_of_copyright.php
 Acts Online, Copyright Act 98 of 1978, section 22 (assignment and licences): https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
 SARS, GEN-REG-01-G06 Taxation of Income Received by Social Media Influencers and Content Creators, External Guide (effective 20 October 2026): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf

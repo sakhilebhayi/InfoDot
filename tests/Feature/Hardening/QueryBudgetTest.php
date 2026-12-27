@@ -99,7 +99,8 @@ class QueryBudgetTest extends TestCase
 
         $n = $this->queries(fn () => $this->actingAs($owner->fresh())->get('/analytics')->assertOk()->assertSee('Member 1'));
 
-        $this->assertLessThan(40, $n, "26 members took $n queries; it must not be one per member");
+        // 41: the Business Guide switch (one fixed query on every signed-in page, 2026-12-23). The point is that 26 members do not add 26.
+        $this->assertLessThan(41, $n, "26 members took $n queries; it must not be one per member");
     }
 
     public function test_the_overnight_recalculation_works_in_slices_and_resumes_where_it_stopped(): void

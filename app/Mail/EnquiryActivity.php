@@ -53,6 +53,7 @@ class EnquiryActivity extends Mailable implements ShouldQueue
         $business = $this->enquiry->team->name;
 
         return new Envelope(subject: match (true) {
+            $this->kind === UserNotice::ENQUIRY_RESOLVED => $business.' marked your request as resolved',
             $this->toCustomer => $business.' replied to your enquiry',
             $this->kind === UserNotice::ENQUIRY_RECEIVED => 'New enquiry for '.$business,
             $this->kind === UserNotice::ENQUIRY_ASSIGNED => 'An enquiry for '.$business.' is now yours',

@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\Support\InfodotCss;
 use Tests\TestCase;
 
@@ -17,6 +18,7 @@ use Tests\TestCase;
 class PublicPagesTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     public function test_the_landing_page_says_what_infodot_is_and_what_it_does_today(): void
     {

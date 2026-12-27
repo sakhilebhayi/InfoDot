@@ -104,7 +104,7 @@ class DigestConsentTest extends TestCase
         app(DigestConsent::class)->optIn($user, 'settings');
         $url = URL::signedRoute('digest.unsubscribe', ['user' => $user->id]);
 
-        $this->get($url)->assertOk()->assertSee('Stop the Business Growth Digest?');
+        $this->followingRedirects()->get($url)->assertOk()->assertSee('Stop the Business Growth Digest?');
         $this->assertNotNull($user->fresh()->digest_opted_in_at);
         $this->post('/digest/unsubscribe/'.$user->id)->assertForbidden();
         $this->post($url)->assertOk()->assertSee('You will not get the digest');
@@ -124,5 +124,19 @@ class DigestConsentTest extends TestCase
         $html = $mail->render();
         $this->assertStringContainsString('Stop the digest', $html);
         $this->assertStringContainsString('Account and security emails are not affected', $html);
+    }
+
+    public function test_the_privacy_policy_explains_the_digest(): void
+    {
+        foreach (['/policy', '/privacy-policy'] as $url) {
+            $text = html_entity_decode(strip_tags((string) $this->followingRedirects()->get($url)->assertOk()->getContent()), ENT_QUOTES | ENT_HTML5);
+
+            $this->assertStringContainsString('send you the InfoDot Business Growth Digest', $text);
+            $this->assertStringContainsString('4. The Business Growth Digest', $text);
+            $this->assertStringContainsString('The box is never ticked for you, and we ask only once.', $text);
+            $this->assertStringContainsString('for one year after you stop the digest or close your account', $text);
+            // The digest does not read a business's stage or industry, so the policy does not say it does.
+            $this->assertStringNotContainsString('stage and industry', $text);
+        }
     }
 }

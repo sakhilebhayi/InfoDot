@@ -91,11 +91,21 @@ export function fixture(name: string): string {
     return path.join(dataDir, 'fixtures', name);
 }
 
-/**
- * The verification link the app emailed to this address. MAIL_MAILER=log writes the whole message to the log, so the
- * test reads the newest link for the address and opens it, exactly as the person would from their inbox.
- */
+/** The verification link the app emailed to this address. */
 export function verificationLink(email: string): string {
+    return emailedLink(email, /https?:\/\/[^\s"'<>\]]+\/email\/verify\/\d+\/[a-f0-9]+\?[^\s"'<>\]]+/);
+}
+
+/** The link for choosing a new password that the app emailed to this address. */
+export function resetLink(email: string): string {
+    return emailedLink(email, /https?:\/\/[^\s"'<>\]]+\/reset-password\/[a-f0-9]{64}\?[^\s"'<>\]]+/);
+}
+
+/**
+ * MAIL_MAILER=log writes the whole message to the log, so the test reads the newest message to the address and opens its
+ * link, exactly as the person would from their inbox.
+ */
+function emailedLink(email: string, pattern: RegExp): string {
     const log = fs.readFileSync(logFile, 'utf8');
     const at = log.lastIndexOf(`To: ${email}`);
     if (at === -1) {
@@ -104,9 +114,9 @@ export function verificationLink(email: string): string {
 
     // The message body is quoted-printable: undo the soft line breaks and the =3D escapes before looking for the link.
     const message = log.slice(at, at + 20000).replace(/=\r?\n/g, '').replace(/=3D/g, '=').replace(/&amp;/g, '&');
-    const match = message.match(/https?:\/\/[^\s"'<>\]]+\/email\/verify\/\d+\/[a-f0-9]+\?[^\s"'<>\]]+/);
+    const match = message.match(pattern);
     if (!match) {
-        throw new Error(`The mail to ${email} has no verification link`);
+        throw new Error(`The mail to ${email} has no link of the expected kind`);
     }
 
     return match[0];

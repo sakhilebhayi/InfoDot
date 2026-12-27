@@ -25,7 +25,7 @@ Thresholds you can check. The sector affidavit templates on the Commission's aff
 Tourism: an exempted micro enterprise (EME) has annual total revenue of R5 million or less, and a qualifying small enterprise (QSE) between R5 million and R45 million.
 Construction: the EME affidavit applies below R1.8 million for built environment professionals and below R3 million for contractors and suppliers. Above that, the template says an EME certificate must come from a SANAS-accredited verification agency.
 Property: the EME limits depend on the kind of business, such as annual turnover under R10 million for service-based businesses, under R2.5 million for valuation businesses, and net assets under R80 million for asset-based businesses.
-ICT, financial, MAC and AgriBEE: R10 million or less for an EME, and R10 million to R50 million for a QSE.
+ICT, financial, MAC and AgriBEE: R10 million or less for an EME, and R10 million to R50 million for a QSE. One caution for public relations firms: the copy of the MAC code published by the government communication service gives them a lower limit of R5 million, while the Commission's MAC affidavit shows only R10 million. If that affects you, ask the B-BBEE Commission or a verification agency in writing before you sign.
 
 Transport is different. The Commission's Practice Guide 01 of 2022 says the integrated transport code has not been aligned with the amended generic Codes, so transport EMEs may choose an accounting officer's letter or a verification certificate.
 
@@ -57,4 +57,5 @@ B-BBEE Commission, Construction EME affidavit template: https://www.bbbeecommiss
 B-BBEE Commission, Property EME affidavit template: https://www.bbbeecommission.co.za/wp-content/uploads/2026/06/Property-EME-Affidavit-Template.pdf
 B-BBEE Commission, Phase 2 Codes of Good Practice, Statement 003, Government Gazette 38766, 6 May 2015: https://www.bbbeecommission.co.za/wp-content/uploads/2017/12/Phase-2-38766_6-5_TradeInd.pdf
 B-BBEE Commission, Practice Guide 01 of 2022: https://www.bbbeecommission.co.za/wp-content/uploads/2023/09/Practice-Guide-01-of-2022-Determining-validity-of-a-B-BBEE-CertificateSworn-AffidavitCIPC-Certificate-19-Oct-2022-002.pdf
-Last reviewed: 2026-12-13
+Government Communication and Information System, MAC sector code: https://www.gcis.gov.za/sites/default/files/images/MACSACharterSectorCode.pdf
+Last reviewed: 2026-12-25

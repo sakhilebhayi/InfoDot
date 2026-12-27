@@ -8,6 +8,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Departments\DepartmentAccess;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneySetup;
 use App\Services\Platforms\CompanyCatalogue;
@@ -27,12 +28,12 @@ class Progress
 
     public const WORKING = ['running', 'ready', 'draft'];
 
-    public function __construct(private JourneyDesk $desk, private JourneySetup $setup, private ProcessAccess $access) {}
+    public function __construct(private JourneyDesk $desk, private JourneySetup $setup, private ProcessAccess $access, private DepartmentAccess $departments) {}
 
     /**
      * @return array{
      *     current: int,
-     *     levels: array<int, array{name: string, about: string, established: list<array{title: string, url: string}>, working: list<array{title: string, url: string, note: string}>, outstanding: list<array{title: string, url: string}>, set_aside: int, counted: int}>,
+     *     levels: array<int, array{name: string, about: string, established: list<array{title: string, url: string}>, working: list<array{title: string, url: string, note: string}>, outstanding: list<array{title: string, url: string}>, set_aside: int, optional: int, counted: int}>,
      *     established: int, counted: int,
      *     attention: list<array{title: string, why: string, url: string}>,
      *     essentials: array<string, bool>,
@@ -49,8 +50,8 @@ class Progress
         $counted = 0;
         $focus = null;
 
-        foreach ($this->desk->levelItems($team) as $n => ['level' => $level, 'items' => $items]) {
-            $row = ['name' => (string) $level['name'], 'about' => (string) $level['about'], 'established' => [], 'working' => [], 'outstanding' => [], 'set_aside' => 0, 'counted' => 0];
+        foreach ($this->desk->levelItems($team, $user) as $n => ['level' => $level, 'items' => $items]) {
+            $row = ['name' => (string) $level['name'], 'about' => (string) $level['about'], 'established' => [], 'working' => [], 'outstanding' => [], 'set_aside' => 0, 'optional' => 0, 'counted' => 0];
 
             foreach ($items as $item) {
                 $title = (string) $item['template']->title;
@@ -62,6 +63,7 @@ class Progress
                     $item['state'] === 'not_for_us' => $row['set_aside']++,
                     in_array($item['state'], self::ESTABLISHED, true) => $row['established'][] = ['title' => $title, 'url' => $url],
                     in_array($item['state'], self::WORKING, true) => $row['working'][] = ['title' => $title, 'url' => $url, 'note' => $this->note($item)],
+                    JourneyDesk::isOffer($item) => $row['optional']++,
                     default => $row['outstanding'][] = ['title' => $title, 'url' => $url],
                 };
             }
@@ -113,13 +115,13 @@ class Progress
     {
         $out = [];
 
-        $overdue = ProcessRunStep::whereNull('done_at')->whereNotNull('due_on')->whereDate('due_on', '<', today())
+        $overdue = $this->departments->steps(ProcessRunStep::whereNull('done_at'), $user, $team)->whereNotNull('due_on')->whereDate('due_on', '<', today())
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->count();
         if ($overdue > 0) {
             $out[] = ['title' => $overdue.' overdue '.str('step')->plural($overdue), 'why' => 'Steps past their due date in running processes', 'url' => route('business.processes', $team)];
         }
 
-        BusinessProcess::where('team_id', $team->id)->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')->whereDate('next_review_on', '<=', today())
+        $this->departments->processes(BusinessProcess::where('team_id', $team->id), $user, $team)->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')->whereDate('next_review_on', '<=', today())
             ->orderBy('next_review_on')->limit(5)->get()
             ->each(function (BusinessProcess $p) use (&$out, $team) {
                 $out[] = ['title' => 'Review '.$p->name, 'why' => 'Review was due '.$p->next_review_on->format('j M Y'), 'url' => route('business.processes.show', [$team, $p])];

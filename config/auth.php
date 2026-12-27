@@ -118,6 +118,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Least time of a failed sign-in, in microseconds
+    |--------------------------------------------------------------------------
+    |
+    | A wrong password for a real account takes one password check; an address without an account takes none. Both wait until this much time
+    | has passed, so the answer does not say which it was (GHSA-72pr-vgpx-x986). Keep it well above one check at the cost in config/hashing.php:
+    | the framework's own 200 ms can be less than a check takes on the server. A right password does not wait.
+    |
+    */
+
+    'timebox_duration' => (int) env('AUTH_TIMEBOX_MICROSECONDS', 500_000),
+
+    /*
+    |--------------------------------------------------------------------------
     | Block reserved email domains
     |--------------------------------------------------------------------------
     |

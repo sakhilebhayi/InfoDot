@@ -23,12 +23,12 @@ Products and experiences count too. SARS says that goods, services, trips or oth
 
 Money from platforms and brands outside South Africa is not exempt. South African residents are taxed on their worldwide income, and SARS says payment for work you physically do in South Africa is generally South African income even when the brand or the platform is overseas. You declare the rand value.
 
-Because no employer deducts tax from this income, you will probably need to register for provisional tax, which means paying tax on the expected income in two instalments during the year. You may deduct costs that you spend to earn the income, but private costs are not deductible, and items used both privately and for the business, such as a phone, clothing or travel, must be split.
+Because no employer deducts tax from this income, you are probably a provisional taxpayer, which means paying tax on the expected income in two instalments during the year. SARS has no separate registration for this: you request and send in the IRP6 return on eFiling. You may deduct costs that you spend to earn the income, but private costs are not deductible, and items used both privately and for the business, such as a phone, clothing or travel, must be split.
 
 At the time of writing, SARS's guide says VAT registration becomes compulsory once your taxable supplies pass R2.3 million in any 12 months, and voluntary registration is possible above R120 000. SARS has applied these figures since 1 April 2026, although its Budget 2026 FAQ says the law making the change had not yet been promulgated. Taxable supplies here means your total sales and fees before costs, not your profit. Turnover tax, a simplified tax for small businesses, is an option for some creators, but SARS warns it is not the right choice for everyone.
 
 What to do
-1. Register with SARS for income tax if you are not already registered, and ask whether you must register for provisional tax.
+1. Register with SARS for income tax if you are not already registered, and work out whether you are a provisional taxpayer who must send in the IRP6 return.
 2. Open a separate bank account for your content income and use it for every payment you receive.
 3. Keep a monthly record of all income, including platform payouts and brand fees, in rand, for example in Dot.Sheet.
 4. Keep a separate list of products, trips and services you receive, with their value and the post they relate to.
@@ -41,7 +41,7 @@ Mistakes to avoid
 - Leaving products and trips out because no money changed hands.
 - Ignoring payouts from overseas platforms because they were paid in dollars.
 - Claiming your whole phone, wardrobe or holiday as a business cost.
-- Waiting for SARS to contact you before registering for provisional tax.
+- Waiting for SARS to contact you before you send in your first IRP6 return.
 
 Next step
 Today, list every payment and every product you received for content in the last twelve months, with its source and value.
@@ -53,4 +53,5 @@ SARS, Social media influencers and content creators: https://www.sars.gov.za/bus
 SARS, Guide to Taxation of Income Received by Social Media Influencers and Content Creators: https://www.sars.gov.za/guide-to-taxation-of-income-received-by-social-media-influencers-and-content-creators/
 SARS, GEN-REG-01-G06 Taxation of Income Received by Social Media Influencers and Content Creators, External Guide: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-REG-01-G06-Taxation-of-Income-Received-By-Social-Media-Influencers-And-Content-Creators-External-Guide.pdf
 SARS, Budget 2026 Frequently Asked Questions (updated 12 August 2026): https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/
-Last reviewed: 2026-12-14
+SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
+Last reviewed: 2026-12-25

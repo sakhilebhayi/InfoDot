@@ -8,6 +8,7 @@ use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\JourneySetup;
+use App\Support\IndustryPacks;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -62,7 +63,8 @@ class JourneyProgressTest extends TestCase
     {
         $this->open();
         [$a, $b, $c] = ProcessTemplate::published()->where('journey_level', 1)->orderBy('id')->limit(3)->get()->all();
-        $total = ProcessTemplate::published()->count();
+        // The business has said nothing about its industry, so the processes written for one kind of business are not in its journey.
+        $total = ProcessTemplate::published()->get()->reject(fn (ProcessTemplate $t) => IndustryPacks::industryOf($t->slug) !== null)->count();
         app(JourneySetup::class)->answerLevel($this->team, $this->owner, 1, [
             $a->id => JourneyAnswer::IN_PLACE,
             $b->id => JourneyAnswer::NOT_FOR_US,

@@ -9,4 +9,10 @@
     @if (app(\App\Services\Journey\JourneyDeskFeature::class)->available())
         <a class="ix-pill" href="{{ route('business.journey.setup', $team) }}">Where we stand</a>
     @endif
+    @if (app(\App\Services\Decisions\DecisionsFeature::class)->available())
+        <a class="ix-pill" href="{{ route('business.decisions', $team) }}">Decisions</a>
+    @endif
+    @if (auth()->user() && app(\App\Services\Departments\DepartmentPage::class)->listed(auth()->user(), $team))
+        <a class="ix-pill" href="{{ route('business.departments', $team) }}" @if ($here === 'departments') aria-current="page" @endif>Departments</a>
+    @endif
 </nav>

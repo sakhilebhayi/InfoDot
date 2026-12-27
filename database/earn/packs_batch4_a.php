@@ -78,8 +78,8 @@ How to give, edit or remove Facebook Page access: Meta: https://www.facebook.com
 Give a Partner Access to Business Assets in Your Business Portfolio: Meta: https://www.facebook.com/business/help/1717412048538897: read 2 December 2026
 Request access to a Page in Meta Business Suite: Meta: https://www.facebook.com/business/help/183277585892925: read 2 December 2026
 Connect an Instagram account on the Meta Business Suite mobile app: Meta: https://www.facebook.com/business/help/205428387437406: read 2 December 2026
-Appendix K Social Media Code: Advertising Regulatory Board: https://arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf: v2026-02
-Code of Advertising Practice Section II General Principles: Advertising Regulatory Board: https://arb.org.za/code-file-downloads/Section_II_General_Principles-v2026-04-07.pdf: v2026-04-07
+Appendix K Social Media Code: Advertising Regulatory Board: https://www.arb.org.za/: v2026-02
+Code of Advertising Practice Section II General Principles: Advertising Regulatory Board: https://www.arb.org.za/: v2026-04-07
 Consumer Protection Act 68 of 2008: Government of South Africa: https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf: undated
 Protection of Personal Information Act 4 of 2013: Government of South Africa: https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf: undated
 Rates of tax for individuals: SARS: https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/: updated 28 October 2026

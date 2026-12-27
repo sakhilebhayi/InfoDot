@@ -3,6 +3,7 @@
 namespace App\Services\Growth;
 
 use App\Models\OnboardingEvent;
+use App\Support\HomepageVersions;
 use Carbon\CarbonInterface;
 
 /**
@@ -55,6 +56,32 @@ class OnboardingFunnel
     {
         return collect($rows)->filter(fn ($r) => ($r['lost'] ?? 0) > 0)->sortByDesc('lost')->take($limit)
             ->map(fn ($r) => ['label' => $r['label'], 'parent' => (string) $r['parent'], 'lost' => (int) $r['lost'], 'of_parent' => $r['of_parent']])->values()->all();
+    }
+
+    /**
+     * Accounts created in the period by people who saw a homepage earlier in the same visit, by homepage, and how many of them confirmed their
+     * email and set up a business. Recorded since the owner's brief of 2026-12-27; earlier accounts name no homepage and are left out.
+     *
+     * @return array<string, array{accounts: int, verified: int, business: int}>
+     */
+    public function byHomepage(?CarbonInterface $from = null, ?CarbonInterface $to = null): array
+    {
+        $groups = OnboardingEvent::query()->where('step', 'account_created')
+            ->when($from, fn ($q) => $q->where('occurred_at', '>=', $from))
+            ->when($to, fn ($q) => $q->where('occurred_at', '<=', $to))
+            ->get(['user_id', 'meta'])
+            ->filter(fn (OnboardingEvent $event): bool => is_string($event->meta['home'] ?? null))
+            ->groupBy(fn (OnboardingEvent $event): string => (string) $event->meta['home']);
+
+        $out = [];
+        foreach (HomepageVersions::keys() as $key) {
+            $ids = $groups->get($key)?->pluck('user_id')->unique()->all() ?? [];
+            $reached = $ids === [] ? collect() : OnboardingEvent::query()->whereIn('user_id', $ids)->whereIn('step', ['email_verified', 'business_created'])
+                ->selectRaw('step, count(distinct user_id) as people')->groupBy('step')->pluck('people', 'step');
+            $out[$key] = ['accounts' => count($ids), 'verified' => (int) ($reached['email_verified'] ?? 0), 'business' => (int) ($reached['business_created'] ?? 0)];
+        }
+
+        return $out;
     }
 
     /** R-73: where a sign-up came from on the homepage, and the steps after it that mean the person actually got going. */

@@ -310,6 +310,21 @@
 .ix-yd-grow__list h3 { margin: 0 0 6px; font-size: var(--dot-text-body-sm-size); font-weight: 500; color: var(--ix-top-ink-2); }
 .ix-yd-grow__list ol, .ix-yd-grow__runs { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: var(--dot-text-body-sm-size); }
 .ix-yd-grow__list li, .ix-yd-grow__runs li { padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+/* One list of work (navigation N4): each line, why it is there, and what can be done with it. */
+.ix-yd-work li { display: grid; gap: 4px; padding: 12px 0; }
+.ix-yd-work li > a { justify-self: start; font-weight: 500; text-decoration: underline; }
+.ix-yd-work__p { margin: 0; color: var(--ix-top-ink-2); font-size: var(--dot-text-caption-size); overflow-wrap: break-word; }
+.ix-yd-work__p--back { color: var(--ix-stencil); }
+.ix-yd-work__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.ix-yd-work__acts form { margin: 0; }
+.ix-yd-work__acts > details[open] { flex-basis: 100%; }
+.ix-yd-work__b, .ix-yd-work summary { display: inline-flex; align-items: center; min-height: 36px; padding: 0; border: 0; background: none; color: var(--ix-top-ink-2); font: inherit; font-size: var(--dot-text-caption-size); text-decoration: none; text-underline-offset: 3px; cursor: pointer; }
+.ix-yd-work .ix-yd-work__b { color: var(--ix-top-ink-2); }
+.ix-yd-work .ix-yd-work__b:hover, .ix-yd-work summary:hover, .ix-yd-work details[open] > summary { color: var(--ix-top-ink); text-decoration: underline; }
+.ix-yd-work__form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 4px 0 8px; }
+.ix-yd-work__form label { display: grid; gap: 4px; flex: 1 1 200px; font-size: var(--dot-text-caption-size); color: var(--ix-top-ink-2); }
+.ix-yd-work__form .ix-input { min-height: 36px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; background: transparent; color: var(--ix-top-ink); font: inherit; font-size: var(--dot-text-body-sm-size); color-scheme: dark; min-width: 0; }
+.ix-yd-work__more { margin-top: 8px; }
 .ix-yd-grow a { color: var(--ix-top-ink); text-underline-offset: 3px; }
 .ix-yd-grow li span { color: var(--ix-top-ink-2); font-size: var(--dot-text-caption-size); }
 .ix-yd-grow__figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
@@ -481,6 +496,9 @@
 .pl-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
 .pl-list__title { font-weight: 600; }
 .pl-list__area { color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); text-align: right; }
+.pl-stage[id] { scroll-margin-top: 96px; }
+.pl-stage .pl-industry { margin: 32px 0 0; font-size: var(--dot-text-body-size); line-height: 1.4; }
+.pl-industry + .pl-list { margin-top: 8px; border-top-width: 1px; }
 a.pl-list__title { color: var(--ix-text); text-decoration: none; }
 a.pl-list__title:hover { text-decoration: underline; text-underline-offset: 3px; }
 a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offset: 2px; }
@@ -583,3 +601,50 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .ix-yd-digest { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .dg-ways { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
 .dg-ways legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+
+/* Decisions (R5): the notes under the list, and the way to it from the In tray. */
+.ix-decide-more { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-decide-more a, .ix-decide-who a, .ix-yd-tray__all a { color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-yd-tray__all { margin: 14px 0 0; font-size: var(--dot-text-body-sm-size); }
+/* The skills page: the search spans the page, then every business found is a ledger entry with its name in the margin and, before anything
+   else about it, what the law asks. */
+.ix-prose.sk-page { max-width: 1080px; white-space: normal; }
+.sk-page .pg-title { font-size: var(--dot-text-h1-size); font-weight: 700; line-height: 1.06; letter-spacing: -0.02em; }
+.sk-page > .ix-lede { margin-top: 16px; max-width: 58ch; }
+.sk-page > .sk-search { margin: 32px 0 0; max-width: 760px; }
+.sk-page .pl-stage { margin-top: 56px; }
+.sk-page .pl-stage h2 { flex-wrap: wrap; margin: 0; font-size: var(--dot-text-h3-size); line-height: 1.2; overflow-wrap: anywhere; }
+.sk-page .pl-stage > p,
+.sk-page .pl-open > p { margin: 14px 0 0; max-width: 68ch; }
+.ix-prose.sk-page .pl-list,
+.ix-prose.sk-page .sk-list,
+.ix-prose.sk-page .sk-biz__next { padding: 0; }
+.ix-prose.sk-page .pl-stage > .pl-list { margin: 20px 0 0; }
+.sk-page .sk-list { margin: 20px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ix-text); }
+.sk-page .sk-biz { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px 48px; margin: 0; padding: 28px 0 32px; border-bottom: 1px solid var(--ix-rule); }
+.sk-page .sk-biz__name { margin: 0; font-size: var(--dot-text-h4-size); line-height: 1.25; text-wrap: balance; }
+.sk-page .sk-biz__industry { margin: 6px 0 0; color: var(--ix-text-3); font-size: var(--dot-text-body-sm-size); line-height: 1.4; }
+.sk-biz__body { max-width: 68ch; }
+.sk-page .sk-biz__body > * { margin: 20px 0 0; }
+.sk-page .sk-biz__body > :first-child { margin-top: 0; }
+.sk-page .sk-biz__law { padding: 12px 0 14px; border-top: 3px solid var(--ix-warn); border-bottom: 1px solid var(--ix-rule); }
+.sk-biz__facts { display: grid; gap: 14px; }
+.sk-page .sk-biz__facts dt { margin: 0; font-weight: 600; }
+.sk-page .sk-biz__facts dd { margin: 2px 0 0; color: var(--ix-text-2); }
+.sk-page .sk-biz__next { padding: 0; list-style: none; }
+.sk-page .sk-biz__next li { margin: 0; padding: 8px 0; }
+.sk-page .sk-biz__next span { color: var(--ix-text-2); }
+.sk-industry { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 8px 48px; margin-top: 20px; }
+.sk-page .sk-industry .pl-industry { margin: 0; padding-top: 14px; border-top: 1px solid var(--ix-rule-strong); }
+.sk-page .sk-industry .pl-list { margin: 0; border-top: 1px solid var(--ix-rule-strong); }
+.sk-page .sk-industry .pl-list li { margin: 0; }
+.sk-page .sk-industry .pl-list li:last-child { border-bottom: 0; }
+.sk-empty { margin-top: 32px; }
+@media (max-width: 900px) {
+    .sk-page .sk-biz { grid-template-columns: minmax(0, 1fr); padding: 24px 0 28px; }
+    .sk-industry { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }
+    .sk-page .sk-industry .pl-industry { padding: 0 0 10px; border-top: 0; }
+    .sk-page .lp-search { padding-left: 16px; }
+}
+.ix-yard__other { margin: 14px 0 0; }
+.ix-yard__other a { color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }
