@@ -133,7 +133,7 @@
 .ix-entry__card .ix-join__ok { margin: 0 0 16px; }
 .ix-join__list { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
 .ix-join__list > li { border-bottom: 1px solid var(--ix-rule); }
-.ix-join__pick { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 8px; border: 0; background: transparent; color: var(--ix-text); font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ix-join__pick { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 8px; border: 0; background: transparent; color: var(--ix-text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--ix-dur-base) var(--ix-ease-out); }
 .ix-join__pick > span:first-child { display: grid; gap: 2px; min-width: 0; }
 .ix-join__pick .ix-hint { margin: 0; }
 .ix-join__pick > .material-symbols-rounded { flex-shrink: 0; color: var(--ix-text-2); }
