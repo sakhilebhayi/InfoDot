@@ -33,7 +33,7 @@ class Progress
     /**
      * @return array{
      *     current: int,
-     *     levels: array<int, array{name: string, about: string, established: list<array{title: string, url: string}>, working: list<array{title: string, url: string, note: string}>, outstanding: list<array{title: string, url: string}>, set_aside: int, counted: int}>,
+     *     levels: array<int, array{name: string, about: string, established: list<array{title: string, url: string}>, working: list<array{title: string, url: string, note: string}>, outstanding: list<array{title: string, url: string}>, set_aside: int, optional: int, counted: int}>,
      *     established: int, counted: int,
      *     attention: list<array{title: string, why: string, url: string}>,
      *     essentials: array<string, bool>,
@@ -51,7 +51,7 @@ class Progress
         $focus = null;
 
         foreach ($this->desk->levelItems($team, $user) as $n => ['level' => $level, 'items' => $items]) {
-            $row = ['name' => (string) $level['name'], 'about' => (string) $level['about'], 'established' => [], 'working' => [], 'outstanding' => [], 'set_aside' => 0, 'counted' => 0];
+            $row = ['name' => (string) $level['name'], 'about' => (string) $level['about'], 'established' => [], 'working' => [], 'outstanding' => [], 'set_aside' => 0, 'optional' => 0, 'counted' => 0];
 
             foreach ($items as $item) {
                 $title = (string) $item['template']->title;
@@ -63,6 +63,7 @@ class Progress
                     $item['state'] === 'not_for_us' => $row['set_aside']++,
                     in_array($item['state'], self::ESTABLISHED, true) => $row['established'][] = ['title' => $title, 'url' => $url],
                     in_array($item['state'], self::WORKING, true) => $row['working'][] = ['title' => $title, 'url' => $url, 'note' => $this->note($item)],
+                    JourneyDesk::isOffer($item) => $row['optional']++,
                     default => $row['outstanding'][] = ['title' => $title, 'url' => $url],
                 };
             }

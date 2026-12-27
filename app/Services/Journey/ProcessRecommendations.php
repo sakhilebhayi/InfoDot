@@ -2,13 +2,11 @@
 
 namespace App\Services\Journey;
 
-use App\Models\JourneySetting;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Support\Industry;
 use App\Support\SentenceStart;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
@@ -24,44 +22,16 @@ class ProcessRecommendations
     /** How each stage reads after "is". */
     private const STAGE_WORDS = ['idea' => 'still an idea', 'starting' => 'just starting', 'running' => 'up and running', 'growing' => 'growing', 'established' => 'established'];
 
-    /** How each offering reads after "You sell". */
-    private const OFFERING_WORDS = ['products' => 'products', 'services' => 'services', 'both' => 'products and services'];
-
-    public function __construct(private JourneyDesk $desk, private JourneySetup $setup) {}
+    public function __construct(private JourneyDesk $desk, private JourneyFacts $facts) {}
 
     /**
-     * What InfoDot knows about the business, each fact null while the business has not said.
+     * What InfoDot knows about the business, each fact null while the business has not said (JourneyFacts).
      *
-     * @return array{industry: ?string, stage: ?string, offering: ?string, model: ?string, size: ?string, employees: ?int, challenges: ?list<string>, objectives: ?list<string>, holds: list<string>}
+     * @return array<string, mixed>
      */
     public function facts(Team $team): array
     {
-        $profile = $team->profile()->first();
-        $known = fn (?string $value, array $options): ?string => $value !== null && array_key_exists($value, $options) ? $value : null;
-        $list = function (mixed $values, array $options): ?array {
-            $values = array_values(array_filter((array) ($values ?? []), fn ($v) => is_string($v) && array_key_exists($v, $options)));
-
-            return $values === [] ? null : $values;
-        };
-
-        // The employee count when the business gave one; none when it says it employs nobody and has no plan to; otherwise not known.
-        $employees = $profile?->employee_count;
-        if ($employees === null && $this->setup->settings($team)->employs === JourneySetting::NONE) {
-            $employees = 0;
-        }
-
-        return [
-            'industry' => Industry::valid($team->industry) ? (string) $team->industry : null,
-            'stage' => $known($profile?->stage, (array) config('onboarding.stages')),
-            'offering' => $known($profile?->offering, self::OFFERING_WORDS),
-            'model' => $known($profile?->business_model, (array) config('journey.business_models')),
-            'size' => $known($profile?->size_band, (array) config('onboarding.size_bands')),
-            'employees' => $employees,
-            'challenges' => $list($profile?->challenges, (array) config('journey.challenges')),
-            'objectives' => $list($profile?->objectives, (array) config('onboarding.objectives')),
-            'holds' => DB::table('platform_entitlements')->where('team_id', $team->id)->whereIn('status', ['active', 'trial'])
-                ->distinct()->pluck('platform_key')->map(fn ($k) => (string) $k)->all(),
-        ];
+        return $this->facts->for($team);
     }
 
     /**
@@ -136,42 +106,7 @@ class ProcessRecommendations
      */
     public function holds(array $when, array $facts): bool|array
     {
-        if ($when === []) {
-            return false;
-        }
-
-        $missing = [];
-
-        foreach ($when as $condition => $wanted) {
-            $fact = match ($condition) {
-                'industry', 'stage', 'offering', 'model', 'size', 'employees', 'challenges', 'objectives' => $facts[$condition] ?? null,
-                'lacks' => $facts['holds'] ?? [],
-                default => false,
-            };
-
-            if ($fact === false) {
-                return false;
-            }
-
-            if ($fact === null) {
-                $missing[] = (string) $condition;
-
-                continue;
-            }
-
-            $ok = match ($condition) {
-                'industry', 'stage', 'offering', 'model', 'size' => in_array($fact, (array) $wanted, true),
-                'employees' => (int) $fact >= max(1, (int) $wanted),
-                'challenges', 'objectives' => array_intersect((array) $fact, (array) $wanted) !== [],
-                'lacks' => array_intersect((array) $fact, (array) $wanted) === [],
-            };
-
-            if (! $ok) {
-                return false;
-            }
-        }
-
-        return $missing === [] ? true : $missing;
+        return $when === [] ? false : $this->facts->holds($when, $facts);
     }
 
     /**
@@ -232,7 +167,7 @@ class ProcessRecommendations
             ':company' => (string) $team->name,
             ':industry' => mb_strtolower((string) (Industry::options()[$facts['industry'] ?? ''] ?? '')),
             ':stage' => self::STAGE_WORDS[$facts['stage'] ?? ''] ?? '',
-            ':offering' => self::OFFERING_WORDS[$facts['offering'] ?? ''] ?? '',
+            ':offering' => JourneyFacts::OFFERING_WORDS[$facts['offering'] ?? ''] ?? '',
             ':model' => mb_strtolower((string) (config('journey.business_models')[$facts['model'] ?? ''] ?? '')),
             ':size' => mb_strtolower((string) (config('onboarding.size_bands')[$facts['size'] ?? ''] ?? '')),
             ':employees' => $employees.' '.Str::plural('person', $employees),

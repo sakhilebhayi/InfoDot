@@ -116,7 +116,8 @@ final class BrainContext
 
         foreach ($items as $n => $level) {
             foreach ($level['items'] as $item) {
-                if ($item['state'] === 'todo') {
+                // What a rule left out says nothing the business said itself.
+                if ($item['state'] === 'todo' || ($item['state'] === 'not_for_us' && $item['answer'] === null)) {
                     continue;
                 }
 
@@ -139,7 +140,7 @@ final class BrainContext
         $out = [];
 
         foreach ([$level, $level + 1] as $n) {
-            foreach (($items[$n]['items'] ?? collect())->where('state', 'todo') as $item) {
+            foreach (($items[$n]['items'] ?? collect())->filter(fn (array $i): bool => $i['state'] === 'todo' && ! JourneyDesk::isOffer($i)) as $item) {
                 /** @var ProcessTemplate $t */
                 $t = $item['template'];
                 $platform = ((array) $t->platforms)[0] ?? null;
