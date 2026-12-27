@@ -6,10 +6,12 @@ use App\Models\BusinessGoal;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
+use App\Services\Journey\ContinueFeature;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\ProcessRecommendations;
 use App\Services\Journey\RecommendationsFeature;
+use App\Services\Journey\WorkList;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Workspace\Progress;
 use Illuminate\Http\Request;
@@ -28,9 +30,19 @@ class JourneyProgressController extends Controller
         $user = $request->user();
         abort_unless($user instanceof User && $access->isMember($user, $team), 404);
 
+        $standing = $progress->for($team, $user);
+
+        // Guided onboarding G3: with the one list of work on, the next process here is the one the list puts first, without what was moved
+        // to a later date or set aside.
+        if (app(ContinueFeature::class)->available()) {
+            $line = app(WorkList::class)->for($team, $user)['lines']->first(fn (array $line): bool => isset($standing['levels'][$line['template']->journey_level ?? 0]));
+            $standing['focus'] = $line === null || ! $access->drafts($user, $team) ? $standing['focus']
+                : ['title' => $line['template']->title, 'url' => $line['url'], 'level' => $standing['levels'][$line['template']->journey_level]['name']];
+        }
+
         return view('business.journey.progress', [
             'team' => $team,
-            'progress' => $progress->for($team, $user),
+            'progress' => $standing,
             'canManage' => $access->approves($user, $team),
             // Phase E, behind its own switch: the business's open goals, with the latest figure entered for each.
             'goals' => app(GoalsFeature::class)->available()

@@ -11,6 +11,7 @@ use App\Support\GettingStarted;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 
 /**
  * Decides who is due which journey email, and sends it. Event-driven: every run re-reads the person's real situation (Journey facts), so an
@@ -201,7 +202,10 @@ class JourneyMailer
     /** @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null */
     private function stalled(User $user, array $journey, CarbonInterface $now, int $idleDays): ?array
     {
-        $next = $this->deskNext($user) ?? $journey['next'];
+        // Guided onboarding G3: with the one list of work on, the email says what the list says. Somebody who moved or set aside everything on
+        // it has decided, and is not reminded of something else instead.
+        $listed = $this->listed($user);
+        $next = $listed === null ? $this->deskNext($user) ?? $journey['next'] : ($listed['next'] ?? null);
         $active = $user->last_active_at;
 
         if ($next === null || $active === null || $user->email_verified_at === null) {
@@ -224,6 +228,29 @@ class JourneyMailer
             'url' => $next['url'],
             'extra' => [],
         ];
+    }
+
+    /**
+     * The first line of the person's list of work in the business they run; null while the list is off or they run none, and without `next`
+     * when nothing is on it.
+     *
+     * @return array{next?: array{stage: string, title: string, why: string, action: string, url: string}}|null
+     */
+    private function listed(User $user): ?array
+    {
+        $business = GettingStarted::managedBusiness($user);
+
+        if ($business === null || ! app(ContinueFeature::class)->available()) {
+            return null;
+        }
+
+        $line = app(WorkList::class)->for($business, $user)['lines']->first();
+
+        // The same names as before the list, so nobody is reminded twice of one thing.
+        return $line === null ? [] : ['next' => [
+            'stage' => str_replace(['step:', 'process:', ':'], ['desk_step_', 'desk_start_', '_'], $line['key']),
+            'title' => lcfirst($line['title']), 'why' => Str::finish($line['why'], '.'), 'action' => 'Open your business desk', 'url' => route('dashboard'),
+        ]];
     }
 
     /**

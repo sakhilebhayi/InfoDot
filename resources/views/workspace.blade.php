@@ -65,6 +65,13 @@
             </aside>
 
             <div class="ix-yd__main">
+                @if ($continue)
+                    {{-- Guided onboarding G3: the last thing this person did here, and the step that follows from it. --}}
+                    <section class="ix-yd-cont" aria-labelledby="yd-cont-h" data-continue>
+                        <h2 id="yd-cont-h">Continue where you stopped</h2>
+                        <ol class="ix-yd-work">@include('workspace._work-line', ['line' => $continue])</ol>
+                    </section>
+                @endif
                 {{-- This week: the figures that move, and what falls due on each day. --}}
                 <section class="ix-yd-week" aria-labelledby="yd-week-h">
                     <h2 id="yd-week-h">This week, {{ $week['from']->format('j') }} to {{ $week['to']->format('j F') }}</h2>

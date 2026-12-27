@@ -13,7 +13,7 @@
         <p class="ix-yd-work__p ix-yd-work__p--back" role="alert">{{ $errors->first() }}</p>
     @endif
     @if ($first->isEmpty())
-        <p class="ix-yd-work__p">Nothing needs you right now.</p>
+        <p class="ix-yd-work__p">{{ ($continue ?? null) ? 'Nothing else needs you right now.' : 'Nothing needs you right now.' }}</p>
     @else
         <ol>@foreach ($first as $line) @include('workspace._work-line', ['line' => $line]) @endforeach</ol>
     @endif

@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\WorkChoice;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
+use App\Services\Journey\JourneyMailer;
 use App\Services\Journey\WorkChoices;
 use App\Services\Journey\WorkList;
 use App\Services\Journey\WorkListFeature;
@@ -335,5 +336,53 @@ class WorkListTest extends TestCase
         $this->assertSame('Good practice. You employ people.', $lines[1]['why']);
         $this->assertNotContains('process:'.$todo[0]['template']->slug, $lines->pluck('key'));
         $this->assertNotContains('process:'.$todo[3]['template']->slug, $lines->pluck('key'));
+    }
+
+    private function continues(): void
+    {
+        DB::table('platform_features')->where('key', 'continue')->update(['state' => 'available']);
+    }
+
+    public function test_the_desk_opens_on_where_the_person_stopped_and_shows_it_once(): void
+    {
+        $run = $this->runOf('testing-a-business-idea', $this->owner);
+        $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertDontSee('Continue where you stopped');
+        $this->continues();
+        app(ProcessService::class)->tick($step = $run->steps()->orderBy('position')->first(), $this->owner, null);
+        $next = $run->steps()->whereNull('done_at')->orderBy('position')->first();
+
+        $page = $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertSee('Continue where you stopped')->assertSee('you finished “'.$step->title.'”');
+        $this->assertSame(1, substr_count((string) $page->getContent(), 'data-work-line="step:'.$next->id.'"'));
+
+        // Moved to a later date, it is not put in front of the person any more.
+        $this->choose($this->owner, 'step:'.$next->id, 'later', ['until' => today()->addWeek()->toDateString()])->assertRedirect();
+        $this->actingAs($this->owner->fresh())->get(route('dashboard'))->assertOk()->assertDontSee('data-work-line="step:'.$next->id.'"', false);
+    }
+
+    public function test_the_quiet_week_email_and_the_progress_page_follow_the_list(): void
+    {
+        $listed = fn (): ?array => (new \ReflectionMethod(JourneyMailer::class, 'listed'))->invoke(app(JourneyMailer::class), $this->owner->fresh());
+        $this->assertNull($listed());
+        $this->continues();
+        $first = $this->firstProcess($this->owner);
+        $this->assertSame('desk_start_'.substr($first, 8), $listed()['next']['stage']);
+
+        $this->choose($this->owner, $first, 'later', ['until' => today()->addWeek()->toDateString()]);
+        $second = $this->firstProcess($this->owner);
+        $this->assertNotSame($first, $second);
+        $this->assertSame('desk_start_'.substr($second, 8), $listed()['next']['stage']);
+        $this->actingAs($this->owner->fresh())->get(route('business.journey.progress', $this->team))->assertOk()
+            ->assertSeeInOrder(['data-progress-focus', ProcessTemplate::where('slug', substr($second, 8))->value('title')], false);
+
+        // Everything moved or set aside is a decision: the email has nothing to add. With the list off it is as before.
+        $user = $this->owner->fresh();
+        foreach (range(1, 4) as $round) {
+            foreach ($this->lines($user) as $line) {
+                app(WorkChoices::class)->choose($this->team, $user, $line, WorkChoice::LATER, today()->addMonth(), null);
+            }
+        }
+        $this->assertSame([], $listed());
+        $this->turn('development');
+        $this->assertNull($listed());
     }
 }
