@@ -9,7 +9,7 @@ use App\Support\Processes\ProcessShape;
 use Illuminate\Support\Str;
 
 /**
- * Skills to business (owner brief 2026-12-26), pilot: the same checks as every batch, plus the rules of its own. Every trade has a process
+ * Skills to business (owner brief 2026-12-26): the same checks as every batch, plus the rules of its own. Every trade has a process
  * for starting the business and one for running the work, each in an industry; none is put on every business's desk.
  */
 class ProcessTemplateTradeTest extends ProcessTemplateBatchTwoTest
@@ -29,6 +29,26 @@ class ProcessTemplateTradeTest extends ProcessTemplateBatchTwoTest
         'running-motor-repair-workshop-jobs',
         'starting-a-furniture-making-business',
         'running-furniture-orders-from-design-to-delivery',
+        'starting-a-plumbing-business',
+        'running-plumbing-jobs',
+        'starting-a-waterproofing-business',
+        'running-waterproofing-jobs',
+        'starting-a-small-building-business',
+        'running-building-jobs',
+        'starting-a-roofing-business',
+        'running-roofing-jobs',
+        'starting-a-painting-business',
+        'running-painting-jobs',
+        'starting-a-tiling-and-flooring-business',
+        'running-tiling-and-flooring-jobs',
+        'starting-a-ceiling-and-drywall-business',
+        'running-ceiling-and-drywall-jobs',
+        'starting-a-paving-and-landscaping-business',
+        'running-paving-and-landscaping-jobs',
+        'starting-a-welding-and-steelwork-business',
+        'running-welding-and-steelwork-jobs',
+        'starting-an-aluminium-and-glass-business',
+        'running-aluminium-and-glass-jobs',
     ];
 
     public function test_every_trade_has_a_start_and_a_running_process_in_one_industry_with_its_own_guide(): void

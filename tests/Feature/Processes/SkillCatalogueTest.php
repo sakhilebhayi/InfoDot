@@ -36,7 +36,7 @@ class SkillCatalogueTest extends TestCase
 
     public function test_work_the_law_restricts_says_so(): void
     {
-        foreach (['electrical-contracting', 'cctv-and-access-control'] as $key) {
+        foreach (['electrical-contracting', 'cctv-and-access-control', 'plumbing', 'small-building'] as $key) {
             $this->assertNotEmpty(SkillCatalogue::all()[$key]['restricted'], $key);
         }
     }
@@ -57,6 +57,19 @@ class SkillCatalogueTest extends TestCase
             'wifi' => ['installing wifi for offices', 'network-installation'],
             'electrical' => ['I am a qualified electrician', 'electrical-contracting'],
             'wood' => ['fixing broken tables', 'furniture-making'],
+            'plumbing' => ['I fix geysers and burst pipes', 'plumbing'],
+            'building' => ['I lay bricks and plaster walls', 'small-building'],
+            'roof sheets' => ['I replace roof sheets and tiles on a roof', 'roofing'],
+            'flat roofs' => ['I waterproof flat roofs', 'waterproofing'],
+            'damp' => ['I treat damp walls', 'waterproofing'],
+            'painting' => ['I paint houses', 'painting'],
+            'tiling' => ['I can tile bathroom floors', 'tiling'],
+            'ceilings' => ['I put up ceilings and drywall', 'ceilings-and-drywall'],
+            'paving' => ['I pave driveways', 'paving-and-landscaping'],
+            'gardens' => ['I look after gardens', 'paving-and-landscaping'],
+            'welding' => ['I weld gates and burglar bars', 'welding-and-steelwork'],
+            'gates' => ['I install gates', 'welding-and-steelwork'],
+            'windows' => ['I fit aluminium windows', 'aluminium-and-glass'],
         ];
     }
 
@@ -64,6 +77,7 @@ class SkillCatalogueTest extends TestCase
     {
         $this->assertSame([], SkillCatalogue::find('I am good at baking cakes'));
         $this->assertSame([], SkillCatalogue::find('I can fix and install'));
+        $this->assertSame([], SkillCatalogue::find('I can sew'), 'sewing is not sewers');
         $this->assertSame([], SkillCatalogue::find(''));
     }
 }

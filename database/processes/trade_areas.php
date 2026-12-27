@@ -3,6 +3,7 @@
 // Skills to business (owner brief 2026-12-26): the industry each trade process is listed under, and the industries in reading order.
 return [
     'areas' => [
+        'construction' => 'Building and construction',
         'electrical' => 'Electrical',
         'technology' => 'Networks and information technology',
         'security' => 'Security systems',
@@ -20,5 +21,25 @@ return [
         'running-motor-repair-workshop-jobs' => 'motor',
         'starting-a-furniture-making-business' => 'making',
         'running-furniture-orders-from-design-to-delivery' => 'making',
+        'starting-a-plumbing-business' => 'construction',
+        'running-plumbing-jobs' => 'construction',
+        'starting-a-waterproofing-business' => 'construction',
+        'running-waterproofing-jobs' => 'construction',
+        'starting-a-small-building-business' => 'construction',
+        'running-building-jobs' => 'construction',
+        'starting-a-roofing-business' => 'construction',
+        'running-roofing-jobs' => 'construction',
+        'starting-a-painting-business' => 'construction',
+        'running-painting-jobs' => 'construction',
+        'starting-a-tiling-and-flooring-business' => 'construction',
+        'running-tiling-and-flooring-jobs' => 'construction',
+        'starting-a-ceiling-and-drywall-business' => 'construction',
+        'running-ceiling-and-drywall-jobs' => 'construction',
+        'starting-a-paving-and-landscaping-business' => 'construction',
+        'running-paving-and-landscaping-jobs' => 'construction',
+        'starting-a-welding-and-steelwork-business' => 'construction',
+        'running-welding-and-steelwork-jobs' => 'construction',
+        'starting-an-aluminium-and-glass-business' => 'construction',
+        'running-aluminium-and-glass-jobs' => 'construction',
     ],
 ];
