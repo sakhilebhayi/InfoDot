@@ -76,3 +76,26 @@
 .ix-makeproc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
 .ix-makeproc .ix-hint { margin: 0; flex: 1 1 260px; }
 
+
+/* Departments (Business Operating System R1 and R2): the register, one department at work, and its settings. */
+.ix-depts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.ix-depts > * { margin: 0; }
+.ix-depts .ix-hint + form { margin-top: 12px; }
+.ix-deptpage .ix-procpage__main { max-width: none; }
+.ix-deptpage .ix-prochistory .ix-hint { margin: 0; }
+.ix-depts .ix-hint > a, .ix-depts .sub > a { text-decoration: underline; text-underline-offset: 3px; }
+.ix-measures .sub { overflow: visible; white-space: normal; text-wrap: pretty; }
+.ix-measures td { vertical-align: top; }
+.ix-measures td.num, .ix-measures th.num, .ix-measures td.muted { white-space: nowrap; }
+.ix-measures__amount { display: block; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.ix-depts__do { width: 1%; white-space: nowrap; }
+.ix-depts__do .ix-actions { flex-wrap: nowrap; }
+
+@media (max-width: 767px) {
+    .ix-depts td[data-label]::before { content: attr(data-label) ': '; color: var(--ix-text-2); }
+    .ix-depts td.muted { white-space: normal; }
+    .ix-measures td.num, .ix-measures td.muted { display: block; margin: 0; white-space: normal; }
+    .ix-measures__amount { display: inline; margin-left: 8px; }
+    .ix-depts__do { width: auto; }
+    .ix-depts td.ix-depts__do { padding-top: 8px; }
+}

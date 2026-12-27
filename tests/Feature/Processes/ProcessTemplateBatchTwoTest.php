@@ -24,6 +24,9 @@ class ProcessTemplateBatchTwoTest extends TestCase
     /** The lifecycle stage every template in the batch belongs to. */
     protected const STAGE = 'start';
 
+    /** The stages allowed when a batch has more than one, instead of STAGE. */
+    protected const STAGES = [];
+
     /** The ten titles approved in docs/programme/business-journey/CATALOGUE.md, numbers 1 to 10. */
     protected const SLUGS = [
         'testing-a-business-idea',
@@ -46,7 +49,7 @@ class ProcessTemplateBatchTwoTest extends TestCase
         $this->library = User::factory()->create(['email' => (string) config('knowledge.official.email')]);
     }
 
-    private function load(): int
+    protected function load(): int
     {
         $added = 0;
         foreach ((array) glob(database_path('processes/'.static::BATCH.'*.php')) as $path) {
@@ -72,8 +75,8 @@ class ProcessTemplateBatchTwoTest extends TestCase
         $platforms = array_keys(ProcessShape::platformChoices());
 
         foreach (ProcessTemplate::all() as $t) {
-            $this->assertSame(static::STAGE, $t->stage, $t->slug);
-            $this->assertSame(array_search(static::STAGE, ProcessShape::STAGE_OF_MATURITY, true), $t->maturity, $t->slug);
+            $this->assertContains($t->stage, static::STAGES ?: [static::STAGE], $t->slug);
+            $this->assertSame(array_search($t->stage, ProcessShape::STAGE_OF_MATURITY, true), $t->maturity, $t->slug);
             $this->assertArrayHasKey($t->function, ProcessTemplate::FUNCTIONS, $t->slug);
 
             foreach (ProcessShape::SECTIONS as $field => $rule) {
@@ -129,7 +132,11 @@ class ProcessTemplateBatchTwoTest extends TestCase
         $owner = User::factory()->create();
         $team = Team::factory()->create(['user_id' => $owner->id, 'personal_team' => false]);
 
-        foreach (ProcessTemplate::all() as $t) {
+        foreach (ProcessTemplate::all() as $i => $t) {
+            if ($i > 0 && $i % 25 === 0) {
+                // Publishing one at a time is limited to 30 a minute; the creative library has more than that.
+                $this->travel(61)->seconds();
+            }
             $this->actingAs($moderator)->get(route('process-templates.review.edit', $t))->assertOk()->assertSee('Common mistakes');
             $this->actingAs($moderator)->post(route('process-templates.review.publish', $t))->assertRedirect(route('process-templates.review'));
 

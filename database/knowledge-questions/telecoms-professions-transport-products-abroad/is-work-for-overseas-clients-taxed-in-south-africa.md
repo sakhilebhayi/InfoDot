@@ -25,7 +25,7 @@ Where the work is done still matters. SARS's Interpretation Note 18 explains tha
 
 What to do
 1. Confirm your tax residence, and your company's, using the tests on SARS's page on tax and non-residents.
-2. Register for income tax, and for provisional tax if you earn income that no employer taxes.
+2. Register for income tax, and send in the provisional tax return (IRP6) on eFiling if you earn income that no employer taxes.
 3. Record every foreign invoice and payment in rand, for example in Dot.Finance, so your income figure is complete.
 4. Keep proof of where you did the work, such as your travel dates, if you work abroad for part of a job.
 5. Include the foreign fees in your provisional tax estimates, not only in the final return.
@@ -53,4 +53,4 @@ SARS, Interpretation Note 18 (Issue 5, 9 December 2022), Rebate and deduction fo
 SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
 SARS, Foreign employment income exemption: https://www.sars.gov.za/types-of-tax/foreign-employment-income/
 SARS, Double taxation agreements and protocols: https://www.sars.gov.za/legal-counsel/international-treaties-agreements/double-taxation-agreements-protocols/
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

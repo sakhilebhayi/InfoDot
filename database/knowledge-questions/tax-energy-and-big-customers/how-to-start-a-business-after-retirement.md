@@ -29,7 +29,7 @@ What to do
 3. Test it with a few paying customers before you buy equipment, rent premises or sign long contracts.
 4. Write a start-up budget and a monthly plan of costs and income, for example in Dot.Sheet.
 5. Before you take any lump sum from a retirement fund, ask an FSCA-authorised financial adviser to show you the tax and what is left for your living costs.
-6. Register for provisional tax and set aside part of each month's profit for tax.
+6. Check whether you are a provisional taxpayer, request the IRP6 return on eFiling if you are, and set aside part of each month's profit for tax.
 7. Keep business and personal money in separate accounts.
 
 Mistakes to avoid
@@ -48,4 +48,4 @@ SARS, Tax and retirement: https://www.sars.gov.za/individuals/tax-during-all-lif
 SARS, Rates of tax for individuals (tax thresholds and rebates, 2027 tax year): https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/
 SARS, Provisional tax: https://www.sars.gov.za/types-of-tax/provisional-tax/
 SASSA, Older person's grant: https://sassa.gov.za/social-grants/older-person-grants
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

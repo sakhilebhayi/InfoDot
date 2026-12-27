@@ -25,7 +25,7 @@ Shops, malls and other private places. A shop, restaurant or mall is private pro
 
 Performers. If you film a busker, band, dancer or other performer, the Performers' Protection Act says you may not record or broadcast their performance without consent, with narrow exceptions such as short excerpts for reporting current events.
 
-Filming permits for commercial shoots in public places are a separate municipal question, covered in InfoDot's answer on film permits.
+Filming permits for commercial shoots in public places are a separate municipal question, covered in InfoDot's answer on film permits. In Cape Town the filming by-law also counts recording on public property with a phone or handheld camera for social media when it is for commercial gain, so ask the Film Permit Office before a paid shoot.
 
 What to do
 1. Decide who will be the focus of each video and ask them on camera or in writing whether they agree to appear and be published.
@@ -55,4 +55,5 @@ Acts Online, Protection of Personal Information Act 4 of 2013, section 7 (journa
 Acts Online, Protection of Personal Information Act 4 of 2013, section 11 (consent, justification and objection): https://www.acts.co.za/protection-of-personal-information-act-2013/11__consent__justification_and.php
 Acts Online, Performers' Protection Act 11 of 1967, section 5 (restrictions on use of performances): https://www.acts.co.za/performers-protection-act-1967/5__restrictions_on_use_of_perf.php
 Acts Online, Performers' Protection Act 11 of 1967, section 8 (exceptions): https://www.acts.co.za/performers-protection-act-1967/8__exceptions_from_prohibition.php
-Last reviewed: 2026-12-13
+City of Cape Town, Filming By-law: https://capetown.gov.za/media/s5tbezkv/filming-by-law.pdf
+Last reviewed: 2026-12-25

@@ -22,7 +22,7 @@ Annual Project Funding: an annual invitation to individuals, organisations and i
 Arts Organisation Support Funding: multi-year support for arts organisations that have existed for at least three years with a record of sound management and governance, opened about once every three years.
 Presidential Employment Stimulus Programme (PESP): open calls for initiatives that create or keep jobs for artists and cultural workers.
 Bursaries: local postgraduate and international bursaries for arts study, and block bursaries that institutions apply for on behalf of undergraduate students. Students achieving less than 65% are not considered for postgraduate bursaries.
-The NAC's latest calls page lists calls for Annual Project Funding for 2026 to 2027, PESP 7 and arts organisation support. Applications are made through the NAC's online grant management portal.
+The NAC's latest calls page lists calls for Annual Project Funding for 2026 to 2027, PESP 7 and arts organisation support. Applications are made through the NAC's online grant management portal. The Minister dissolved the NAC's council in May 2026, an interim court order put it back on 31 July 2026, and no 2027/28 project funding call was listed on 25 December 2026, so check before you plan on it.
 
 Mzansi Golden Economy. DSAC runs the MGE as a competitive grant programme, and its 2023 statement says no applicant is automatically entitled to funding. That call covered cultural events, touring ventures and public art, and was open to cultural and creative organisations. DSAC's statement of 30 January 2026 extended the 2026/27 MGE call to close on 1 February 2026 at 16:00, with enquiries to mge@dsac.gov.za. InfoDot found no announcement of a 2027/28 call at the time of writing, so check DSAC's statements on gov.za.
 
@@ -50,6 +50,7 @@ This is general information, not legal, tax or accounting advice. For your own s
 ## Sources
 National Arts Council, Types of funding: https://www.nac.org.za/funding-news/types-of-funding/
 National Arts Council, Latest funding calls: https://www.nac.org.za/latest-funding-calls/
+TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 Department of Sport, Arts and Culture, statement extending the 2026/27 Mzansi Golden Economy open call (30 January 2026): https://www.gov.za/news/media-statements/sport-arts-and-culture-extends-open-call-mzansi-golden-economy-funding
 Department of Sport, Arts and Culture, statement opening the Mzansi Golden Economy open call (5 October 2023): https://www.gov.za/news/media-statements/sport-arts-and-culture-announces-opening-mzansi-golden-economy-open-call
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-25

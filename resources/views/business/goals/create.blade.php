@@ -1,5 +1,5 @@
 <x-app-layout :title="'New goal: '.$team->name">
-    @php($chosen = $starter !== null ? $starters[$starter] : null)
+    @php($chosen = $starter !== null ? $starters[$starter] : $measure)
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Set a goal</h1>
@@ -29,7 +29,7 @@
                     <div class="ix-field">
                         <label class="ix-label" for="g-start">The figure today</label>
                         <input class="ix-input ix-input--narrow" id="g-start" name="start_value" type="number" step="0.01" required value="{{ old('start_value') }}" inputmode="decimal">
-                        <p class="ix-hint">Where the business is now, from your own records.</p>
+                        <p class="ix-hint">{{ $measure !== null && $starter === null ? $measure['how'] : 'Where the business is now, from your own records.' }}</p>
                         @error('start_value')<p class="ix-error">{{ $message }}</p>@enderror
                     </div>
                     <div class="ix-field">
@@ -53,7 +53,20 @@
                         </select>
                         @error('owner_id')<p class="ix-error">{{ $message }}</p>@enderror
                     </div>
-                    @if ($chosen && $chosen['templates']->isNotEmpty())
+                    @if ($departments !== [])
+                        <div class="ix-field">
+                            <label class="ix-label" for="g-department">Department</label>
+                            <select class="ix-select" id="g-department" name="department">
+                                <option value="">The whole business</option>
+                                @foreach ($departments as $key => $name)
+                                    <option value="{{ $key }}" @selected((string) old('department', $department) === $key)>{{ $name }}</option>
+                                @endforeach
+                            </select>
+                            <p class="ix-hint">Everyone who can open the department sees the goal.</p>
+                            @error('department')<p class="ix-error">{{ $message }}</p>@enderror
+                        </div>
+                    @endif
+                    @if ($starter !== null && $chosen['templates']->isNotEmpty())
                         <fieldset class="ix-field">
                             <legend class="ix-label">Processes that support it</legend>
                             <p class="ix-hint">From the library. Tick the ones to link; you can change them later.</p>
@@ -74,12 +87,12 @@
             <ul class="ix-ws-list">
                 @foreach ($starters as $key => $s)
                     <li>
-                        <a class="ix-ws-list__name" href="{{ route('business.goals.create', [$team, 'starter' => $key]) }}" @if ($key === $starter) aria-current="true" @endif>{{ $s['title'] }}</a>
+                        <a class="ix-ws-list__name" href="{{ route('business.goals.create', [$team, 'starter' => $key, 'department' => $department]) }}" @if ($key === $starter) aria-current="true" @endif>{{ $s['title'] }}</a>
                         <span class="ix-ws-list__why">Measured in {{ $s['unit'] }}@if ($s['platforms'] !== []). Work done in {{ \Illuminate\Support\Arr::join($s['platforms'], ', ', ' and ') }}@endif.</span>
                     </li>
                 @endforeach
             </ul>
-            @if ($starter !== null)<p class="ix-hint"><a href="{{ route('business.goals.create', $team) }}">Write your own instead</a></p>@endif
+            @if ($chosen !== null)<p class="ix-hint"><a href="{{ route('business.goals.create', [$team, 'department' => $department]) }}">Write your own instead</a></p>@endif
         </aside>
     </div>
 </x-app-layout>

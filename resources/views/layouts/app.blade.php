@@ -80,6 +80,9 @@
 
         <main id="main" class="ix-page" @if($area === 'home') style="padding-top:0;max-width:none;padding-left:0;padding-right:0" @endif>{{ $slot }}</main>
         @auth
+            @if (app(\App\Services\Guide\GuideFeature::class)->available())
+                <x-ix.guide />
+            @endif
             <x-ix.toasts :flash="\App\Support\Toast::fromSession($errors->any() ? (string) $errors->first() : null)" :url="route('notices.arrivals')" :last="app(\App\Services\Knowledge\InAppNotices::class)->bellSummary(auth()->user())['latest']" />
         @endauth
 

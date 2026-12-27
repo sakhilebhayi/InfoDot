@@ -49,8 +49,8 @@ Today, write down the two services you will sell first and the type of business 
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, The Codes: https://www.arb.org.za/The_Codes/
-Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clauses 11 and 12): https://arb.org.za/code-file-downloads/Section_II_General_Principles-v2026-04-07.pdf
+Advertising Regulatory Board, The Codes: https://www.arb.org.za/
+Advertising Regulatory Board, Code of Advertising Practice, Section II General Principles (clauses 11 and 12): https://www.arb.org.za/
 Protection of Personal Information Act 4 of 2013, section 69 (direct marketing by electronic communication), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_.php
 Consumer Protection Act 68 of 2008, section 11 (right to restrict unwanted direct marketing), Acts Online: https://www.acts.co.za/consumer-protection-act-2008/11_right_to_restrict_unwanted_direct_marketing.php
 Copyright Act 98 of 1978, section 21 (ownership of copyright), Acts Online: https://www.acts.co.za/copyright-act-1978/21_ownership_of_copyright.php

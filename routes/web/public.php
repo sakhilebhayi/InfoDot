@@ -9,6 +9,8 @@ use App\Http\Controllers\BusinessFeatureController;
 use App\Http\Controllers\BusinessInsightsController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\CspReportController;
+use App\Http\Controllers\DigestArchiveController;
+use App\Http\Controllers\DigestConsentController;
 use App\Http\Controllers\Earn\CopyAndChallengeController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PartnerController;
@@ -20,12 +22,15 @@ use App\Http\Controllers\ProcessLibraryController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SkillsController;
 use App\Http\Controllers\WebManifestController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\EndSuspendedSession;
 use App\Http\Middleware\VerifyCsrfToken;
 use App\Services\Sso\PlatformContext;
+use App\Support\HomepageVersions;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Http\Request;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
@@ -38,8 +43,12 @@ use Laravel\Jetstream\Http\Middleware\AuthenticateSession;
 
 Route::post('/csp-report', CspReportController::class)->middleware('throttle:60,1,csp-report')->name('csp.report');
 Route::get('/ready', ReadinessController::class)->middleware('throttle:60,1,ready')->name('ready');
-Route::get('/', function () {
-    return view('welcome');
+// Owner, 2026-12-26: the official account chooses which homepage visitors see (App\Support\HomepageVersions, /admin/homepage).
+Route::get('/', function (Request $request) {
+    $version = HomepageVersions::current();
+    HomepageVersions::shown($request, $version);
+
+    return view(HomepageVersions::view($version));
 })->name('welcome');
 
 // R-80: the homepage reports what it is doing as counts (button presses, how far the story is read). Nothing about the visitor is kept.
@@ -51,6 +60,17 @@ Route::post('/home/track/{event}', HomepageEventController::class)->whereIn('eve
 // The public list of process templates, titles only (owner, 2026-12-11).
 Route::get('/business-processes', ProcessLibraryController::class)->middleware('throttle:120,1,process-library')->name('process-library');
 Route::get('/business-processes/{template}', [ProcessLibraryController::class, 'show'])->middleware('throttle:120,1,process-library')->name('process-library.show');
+
+// "What do you know how to do?" (owner brief 2026-12-26, skills to business): from a skill to the businesses it can become.
+Route::get('/skills', SkillsController::class)->middleware('throttle:60,1,skills')->name('skills');
+
+// The Business Growth Digest (owner brief 2026-12-15): published editions and their Atom feeds.
+Route::get('/digest/unsubscribe/{user}', [DigestConsentController::class, 'unsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,digest.unsubscribe'])->name('digest.unsubscribe');
+Route::post('/digest/unsubscribe/{user}', [DigestConsentController::class, 'confirm'])->whereNumber('user')->middleware(['signed', 'throttle:120,1,digest.unsubscribe.confirm']);
+Route::get('/digest', [DigestArchiveController::class, 'index'])->middleware('throttle:120,1,digest')->name('digest.index');
+Route::get('/digest/feed', [DigestArchiveController::class, 'feed'])->middleware('throttle:120,1,digest')->name('digest.feed');
+Route::get('/digest/feed/{theme}', [DigestArchiveController::class, 'feed'])->where('theme', '[a-z_]+')->middleware('throttle:120,1,digest')->name('digest.feed.theme');
+Route::get('/digest/{edition}', [DigestArchiveController::class, 'show'])->middleware('throttle:120,1,digest')->name('digest.show');
 Route::get('/businesses', [BusinessDirectoryController::class, 'index'])->middleware('throttle:120,1,businesses')->name('businesses.index');
 Route::get('/businesses/featured', [BusinessFeatureController::class, 'rules'])->middleware('throttle:60,1,businesses.featured')->name('businesses.featured');
 // Contact actions on a business page, and passing the page on, are counted for the business's insights (R-33 §9): a count, nothing about the visitor.

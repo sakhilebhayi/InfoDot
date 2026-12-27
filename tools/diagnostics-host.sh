@@ -142,12 +142,13 @@ $q = [
   'failed_job_reasons' => fn () => DB::table('failed_jobs')->orderByDesc('id')->limit(5)->pluck('exception')->map(fn ($e) => substr(strtok((string) $e, "\n"), 0, 300)),
   'queued_jobs_waiting' => fn () => DB::table('jobs')->count(),
   'sessions' => fn () => DB::table('sessions')->count(),
+  'access_updates_by_state' => fn () => DB::table('entitlement_outbox')->selectRaw("platform_key, case when failed_at is not null then 'gave up' when sent_at is not null then 'sent' else 'waiting' end state, last_error, count(*) c, min(attempts) least_attempts, max(attempts) most_attempts, min(date(created_at)) oldest, max(date(created_at)) newest, max(date(updated_at)) last_touched")->groupBy('platform_key', 'state', 'last_error')->orderBy('platform_key')->get(),
   'sso_platforms' => fn () => DB::table('dot_platforms')->selectRaw('status, count(*) c')->groupBy('status')->get(),
 ];
 $o = [];
 foreach ($q as $k => $f) { try { $o[$k] = $f(); } catch (\Throwable $e) { $o[$k] = 'ERROR: '.substr($e->getMessage(), 0, 160); } }
 echo json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), "\n";
 PHP
-"$PHP_BIN" artisan tinker --execute="$PHP_COUNTS" 2>&1 | tail -220
+"$PHP_BIN" artisan tinker --execute="$PHP_COUNTS" 2>&1 | tail -700
 
 sec "end"

@@ -53,6 +53,20 @@
             </div>
         </section>
 
+        {{-- Business Growth Digest D2 (owner, 2026-12-15): opt-in only. Turning it off changes nothing else. --}}
+        <section class="ix-panel" aria-labelledby="digest-h" data-digest-settings>
+            <div class="ix-panel__body">
+                <h2 class="ix-h2" id="digest-h">Business Growth Digest</h2>
+                <x-form.switch name="digest" id="digest" label="Send me the Business Growth Digest" :checked="$digest['on']" hint="Four short editions a week: the week ahead on Monday, a business problem solved on Wednesday, what is new on Friday and the next opportunity on Sunday. Account and security emails are not affected." />
+                <fieldset class="dg-ways">
+                    <legend>How it reaches you</legend>
+                    <label class="ix-check" for="digest-email"><input type="hidden" name="digest_email" value="0"><input type="checkbox" id="digest-email" name="digest_email" value="1" @checked($digest['email'])><span class="ix-check__text">By email</span></label>
+                    <label class="ix-check" for="digest-in-app"><input type="hidden" name="digest_in_app" value="0"><input type="checkbox" id="digest-in-app" name="digest_in_app" value="1" @checked($digest['in_app'])><span class="ix-check__text">Inside InfoDot</span></label>
+                </fieldset>
+                <p class="ix-hint"><a href="{{ route('digest.index') }}">Read earlier editions</a></p>
+            </div>
+        </section>
+
         <p class="ix-hint">The daily summary arrives once a day (about 07:30 South African time), only when there is something new, and every summary has a link to stop it.</p>
         <button type="submit" class="ix-btn ix-btn--primary">Save my settings</button>
     </form>

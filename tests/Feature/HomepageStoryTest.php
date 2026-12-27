@@ -11,6 +11,7 @@ use App\Support\HomeLibrary;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -23,6 +24,7 @@ use Tests\TestCase;
 class HomepageStoryTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function html(): string
     {

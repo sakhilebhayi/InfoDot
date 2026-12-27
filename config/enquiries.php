@@ -19,6 +19,9 @@ return [
     // At most one email per person per conversation in this many minutes; the bell still shows each message.
     'email_quiet_minutes' => 30,
 
+    // A lead a business added by hand: what identifies the person is removed this many months after it last changed. The same as for old bookings.
+    'lead_months' => 24,
+
     'categories' => [
         'general' => 'A general question',
         'quote' => 'A quote or pricing',

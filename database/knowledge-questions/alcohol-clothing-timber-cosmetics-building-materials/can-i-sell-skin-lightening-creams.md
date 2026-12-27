@@ -52,5 +52,5 @@ SAHPRA, Consolidated Schedules (July 2026): https://www.sahpra.org.za/document/c
 Acts Online, Regulations for the Management of Mercury in South Africa, Annexure A (cosmetics above 1 ppm mercury, phase-out 1 April 2025): https://www.acts.co.za/national-environmental-management-act-1998/n6073_annexure_a_mercury-added.php
 Government Gazette 52424, Notice 6073 of 31 March 2025, Regulations for the Management of Mercury in South Africa: https://www.gov.za/sites/default/files/gcis_document/202504/52424gon6073.pdf
 South African Government, Border Management Authority intercepts harmful products and unregistered medicine at ORTIA, 8 December 2023: https://www.gov.za/news/media-statements/border-management-authority-intercepts-harmful-products-and-unregistered
-Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clause 6.1): https://www.arb.org.za/code-file-downloads/Appendix_Cosmetics%202026.pdf
+Advertising Regulatory Board, Cosmetic Advertising Code of Practice 2026, Appendix B (clause 6.1): https://www.arb.org.za/
 Last reviewed: 2026-12-15

@@ -23,7 +23,7 @@ Ownership of the work. Under the Copyright Act, work an employee makes in the co
 
 Personal information. If the freelancer will handle your customers' or staff's personal information, for example a bookkeeper, payroll helper or website developer, POPIA says you must have a written contract requiring them to keep it secure, and they must tell you immediately if it may have been accessed by someone unauthorised.
 
-Safety and the Compensation Fund. If the freelancer brings their own workers onto your premises or job, the Compensation Fund says you should get the contractor's Letter of Good Standing and verify it, or you may become responsible for the assessment for those workers.
+Safety and the Compensation Fund. If the freelancer uses their own employees to do part of your work, they must register with the Compensation Fund and pay the assessments for those employees. If they do not, the law treats those employees as yours and you must pay, although you may recover the money from the freelancer. Ask for a Letter of Good Standing, which is the usual proof, and verify it before work starts.
 
 What to do
 1. Describe the deliverable in plain words: what will be handed over, in what form, and by what date.
@@ -53,6 +53,6 @@ This is general information, not legal, tax or accounting advice. For your own s
 Acts Online, Copyright Act 98 of 1978, section 21 (ownership of copyright): https://www.acts.co.za/copyright-act-1978/21_ownership_of_copyright
 Acts Online, Copyright Act 98 of 1978, section 22 (assignments and licences in writing): https://www.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright
 Government of South Africa, Protection of Personal Information Act 4 of 2013 (section 21, operators): https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013popi.pdf
-Department of Employment and Labour, Compensation Fund service booklet (contractors, section 89): https://www.labour.gov.za/DocumentCenter/Publications/Compensation%20for%20Occupational%20Injuries%20and%20Diseases/COIDA_SERVICE_BOOK_VERSION_23.pdf
+Acts Online, Compensation for Occupational Injuries and Diseases Act, section 89 (contractors and sub-contractors, as substituted in 2023, in effect from 23 January 2026): https://www.acts.co.za/compensation-for-occupational-injuries-and-diseases-act-1993/89__contractors_and_sub__contractors.php
 Government of South Africa, Code of Good Practice: Who is an Employee: https://www.gov.za/sites/default/files/gcis_document/201409/294450.pdf
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-26

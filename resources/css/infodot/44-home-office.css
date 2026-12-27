@@ -80,6 +80,10 @@
 .ho-chain a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 
 /* Sections */
+/* The owner's line, under the index: one sentence, set large, with the stencil yellow as its rule. */
+.ho-promise { padding: clamp(40px, 6vw, 72px) 0; border-bottom: 1px solid var(--ix-rule); }
+.ho-promise__line { margin: 0; max-width: 22ch; padding-left: clamp(16px, 2vw, 24px); border-left: 6px solid var(--ix-stencil); font-weight: 800; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: break-word; min-width: 0; }
+
 .ho-sec { padding: clamp(56px, 8vw, 104px) 0; }
 .ho-sec--rule { border-top: 1px solid var(--ix-rule); }
 .ho-sec--tight { padding-top: 0; }

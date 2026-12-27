@@ -44,7 +44,7 @@ Today, go through your posts from the last three months and add a clear advertis
 This is general information, not legal, tax or accounting advice. For your own situation, speak to a qualified professional.
 
 ## Sources
-Advertising Regulatory Board, Code of Advertising Practice, Appendix K Social Media Code (clauses 2 to 6): https://www.arb.org.za/code-file-downloads/Appendix_Social_Media_v2026-02.pdf
-Advertising Regulatory Board, Directorate decision, Volvo Car South Africa, 28 June 2019: https://www.arb.org.za/assets/volvo--amanda-du-preez.pdf
+Advertising Regulatory Board, Code of Advertising Practice, Appendix K Social Media Code (clauses 2 to 6): https://www.arb.org.za/
+Advertising Regulatory Board, Directorate decision, Volvo Car South Africa, 28 June 2019: https://www.arb.org.za/
 Acts Online, Consumer Protection Act 68 of 2008, section 41 (false, misleading or deceptive representations): https://www.acts.co.za/consumer-protection-act-2008/41_false_misleading_or_deceptive_representations.php
 Last reviewed: 2026-12-13

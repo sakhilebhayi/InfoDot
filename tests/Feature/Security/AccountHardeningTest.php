@@ -57,7 +57,7 @@ class AccountHardeningTest extends TestCase
 
         foreach ([$known, $unknown] as $response) {
             $response->assertRedirect('/forgot-password')->assertSessionHasNoErrors()
-                ->assertSessionHas('status', 'If an InfoDot account uses that address, we have emailed it a link to choose a new password. The link works for an hour.');
+                ->assertSessionHas('status', 'If an InfoDot account uses that address, we are emailing it a link to choose a new password. The link works for an hour. If it does not arrive in a few minutes, please ask again.');
         }
 
         // Asking again at once (the broker's own throttle) still gives nothing away.

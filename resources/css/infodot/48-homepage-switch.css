@@ -1,0 +1,58 @@
+/* The official account's homepage switch (/admin/homepage, owner 2026-12-26): one bay per homepage, its first screen as the picture,
+   oldest first. The whole bay is the choice; the chosen one carries the area colour and a tick, the one visitors see now a plate. */
+.hv-switch__set { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hv-bays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin: 8px 0 0; padding: 0; list-style: none; }
+.hv-bay { display: grid; gap: 10px; align-content: start; min-width: 0; }
+
+.hv-bay__pick { position: relative; display: grid; gap: 14px; padding: 8px 8px 14px; border: 1px solid var(--ix-rule); border-radius: var(--ix-radius); background: var(--ix-panel); color: var(--ix-text); cursor: pointer; transition: border-color var(--ix-dur-fast) var(--ix-ease), box-shadow var(--ix-dur-base) var(--ix-ease); }
+.hv-bay__pick:hover { border-color: var(--ix-rule-strong); box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35); }
+.hv-bay__pick:has(.hv-bay__radio:checked) { border-color: var(--area); box-shadow: 0 0 0 1px var(--area), 0 10px 24px -14px rgb(0 0 0 / 0.45); }
+.hv-bay__pick:has(.hv-bay__radio:focus-visible) { outline: 3px solid var(--ix-ring); outline-offset: 3px; }
+.hv-bay__radio { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+
+.hv-bay__shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--ix-radius-sm); background: var(--ix-sunken); }
+.hv-bay__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform var(--ix-dur-scene) var(--ix-ease-out); }
+.hv-bay__pick:hover .hv-bay__shot img { transform: scale(1.02); }
+.hv-bay__now { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: var(--ix-radius-sm); background: var(--ix-top); color: var(--ix-stencil); font-size: var(--dot-text-label-size); font-weight: 700; }
+.hv-bay__icon-tick { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--area); color: #fff; font-size: 22px; opacity: 0; transform: scale(0.8); transition: opacity var(--ix-dur-fast) var(--ix-ease), transform var(--ix-dur-base) var(--ix-ease-out); }
+.hv-bay__pick:has(.hv-bay__radio:checked) .hv-bay__icon-tick { opacity: 1; transform: scale(1); }
+
+.hv-bay__text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 0 6px; }
+.hv-bay__plate { grid-row: span 3; align-self: start; min-width: 34px; padding: 4px 0; border-radius: var(--ix-radius-sm); background: var(--ix-top); color: var(--ix-stencil); font-family: var(--ix-stencil-font); font-size: var(--dot-text-h3-size); font-weight: 700; line-height: 1; text-align: center; }
+.hv-bay__name { font-size: var(--dot-text-h3-size); font-weight: 600; line-height: 1.25; }
+.hv-bay__live { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.hv-bay__about { margin-top: 6px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+
+.hv-bay__look { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 32px; padding: 0 6px; color: var(--ix-text); font-size: var(--dot-text-body-sm-size); font-weight: 600; text-underline-offset: 3px; }
+.hv-bay__look .material-symbols-rounded { font-size: 18px; }
+.hv-bay__look:focus-visible { outline: 3px solid var(--ix-ring); outline-offset: 2px; border-radius: var(--ix-radius-sm); }
+
+/* The action stays in reach while the owner scrolls the pictures; it sits on the left, clear of the Business Guide button. */
+.hv-switch__bar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px 20px; margin: 28px 0 0; padding: 14px 0; border-top: 1px solid var(--ix-rule); background: var(--ix-bg); }
+.hv-switch__hint { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+
+@media (max-width: 1100px) { .hv-bays { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+    .hv-bays { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    /* On a phone the Business Guide button sits at the bottom corner, so the bar stays in the page instead of sticking. */
+    .hv-switch__bar { position: static; }
+    .hv-switch__bar .ix-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hv-bay__pick, .hv-bay__shot img, .hv-bay__icon-tick { transition: none; }
+    .hv-bay__pick:hover .hv-bay__shot img { transform: none; }
+}
+
+/* "More admin pages" on the platform admin catalogue: pages with no other link, shown to the official account only. */
+.hv-more { margin: 0 0 28px; padding: 18px 20px 20px; border: 1px solid var(--ix-rule); border-top: 3px solid var(--area); border-radius: var(--ix-radius); background: var(--ix-panel); }
+.hv-more__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.hv-more__head h2 { margin: 0; font-size: var(--dot-text-h3-size); }
+.hv-more__note { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.hv-more__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.hv-more__item { display: grid; gap: 3px; align-content: start; padding: 12px 0; border-top: 1px solid var(--ix-rule); }
+.hv-more__link, .hv-more__name { font-weight: 600; }
+.hv-more__link { justify-self: start; color: var(--ix-text); text-decoration: underline; text-decoration-color: var(--area); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hv-more__link:hover { text-decoration-color: currentColor; }
+.hv-more__link:focus-visible { outline: 3px solid var(--ix-ring); outline-offset: 2px; border-radius: var(--ix-radius-sm); }
+.hv-more__about, .hv-more__needs { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.45; }
+.hv-more__needs { font-style: normal; color: var(--ix-text-3); }

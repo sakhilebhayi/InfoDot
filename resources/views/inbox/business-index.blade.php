@@ -10,7 +10,10 @@
                 @endif
             </p>
         </div>
-        <a href="{{ route('business.show', $team) }}" class="ix-btn"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Business page</a>
+        <div class="ix-inhead__go">
+            @if ($sales)<a href="{{ route('business.inbox.sales', $team) }}" class="ix-btn">Sales</a>@endif
+            <a href="{{ route('business.show', $team) }}" class="ix-btn"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Business page</a>
+        </div>
     </header>
 
     @if ($stats)
@@ -22,12 +25,17 @@
         @endphp
         <dl class="ix-inboxstats" aria-label="The inbox in numbers">
             <div @class(['is-alert' => $waiting > 0])><dt>Not yet answered</dt><dd>{{ $waiting }}</dd></div>
+            @if ($support)<div @class(['is-alert' => $late > 0])><dt>Late support requests</dt><dd>{{ $late }}</dd></div>@endif
             <div><dt>Not yet resolved</dt><dd>{{ $active }}</dd></div>
             <div><dt>Received, last 30 days</dt><dd>{{ $stats['last_30_days'] }}</dd></div>
             <div><dt>Typical first reply, last 90 days</dt><dd>{{ match (true) { $hours === null => 'None yet', $hours < 1 => max(1, (int) round($hours * 60)).' min', default => $hours.' h' } }}</dd></div>
         </dl>
         @if ($stats['answered'] > 0)<p class="ix-hint ix-inboxstats__note">The typical first reply is the middle value of {{ $stats['answered'] }} answered {{ \Illuminate\Support\Str::plural('enquiry', $stats['answered']) }}, measured from when each arrived.</p>@endif
+        @if ($said)<p class="ix-hint ix-inboxstats__note">{{ $said['yes'] }} of {{ $said['answers'] }} {{ \Illuminate\Support\Str::plural('customer answer', $said['answers']) }} in the last 90 days said the support request was solved.</p>@endif
     @endif
+
+    @if (session('status'))<p class="ix-alert" role="status">{{ session('status') }}</p>@endif
+    @if ($errors->any())<div class="ix-error" role="alert"><p>{{ $errors->first() }}</p></div>@endif
 
     <section class="ix-inbox" aria-labelledby="list-h">
         <div class="ix-inbox__bar">
@@ -36,10 +44,19 @@
                 <label class="ix-dir__filter"><span>Status</span>
                     <select class="ix-select" name="status">
                         <option value="active" @selected($f['status'] === 'active')>Not resolved</option>
+                        @if ($support)<option value="late" @selected($f['status'] === 'late')>Late support requests ({{ $late }})</option>@endif
                         <option value="all" @selected($f['status'] === 'all')>All</option>
                         @foreach (\App\Models\Enquiry::STATUSES as $value => $label)<option value="{{ $value }}" @selected($f['status'] === $value)>{{ $label }}</option>@endforeach
                     </select>
                 </label>
+                @if ($support)
+                    <label class="ix-dir__filter"><span>About</span>
+                        <select class="ix-select" name="about">
+                            <option value="">Anything</option>
+                            <option value="support" @selected(($f['about'] ?? null) === 'support')>Support requests</option>
+                        </select>
+                    </label>
+                @endif
                 @if ($manager)
                     <label class="ix-dir__filter"><span>Who has it</span>
                         <select class="ix-select" name="who">
@@ -57,10 +74,14 @@
         @if ($enquiries->isEmpty())
             <div class="ix-inbox__empty">
                 <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
-                @if ($f['status'] === 'active' && empty($f['who']) && empty($f['q']))
+                @if ($f['status'] === 'active' && empty($f['who']) && empty($f['q']) && empty($f['about']))
                     <h3>No open enquiries</h3>
                     <p>When someone messages {{ $team->name }} from its page, it arrives here and the owner and administrators are told.</p>
                     <a href="{{ route('business.show', $team) }}" class="ix-btn">See the page people message from</a>
+                @elseif ($f['status'] === 'late' && empty($f['who']) && empty($f['q']))
+                    <h3>No late support requests</h3>
+                    <p>{{ $times && collect(array_keys(\App\Models\Enquiry::PRIORITIES))->every(fn ($p) => $times->getAttribute($p) === null) ? 'Nothing can be late until you set answer times below.' : 'Everything with an answer time was answered, or still has time.' }}</p>
+                    <a href="{{ route('business.inbox', $team) }}" class="ix-btn">Show open enquiries</a>
                 @else
                     <h3>Nothing matches these filters</h3>
                     <p>Try another status, or clear the subject.</p>
@@ -76,6 +97,9 @@
                         'who' => ($e->customer?->name ?? 'Former InfoDot user').($e->customerTeam ? ' ('.$e->customerTeam->name.')' : ''),
                         'meta' => array_values(array_filter([
                             mb_strtolower($e->categoryLabel()),
+                            $support?->isRequest($e) && $e->priority !== 'normal' ? $e->priority.' priority' : null,
+                            $support?->answerByLabel($e) ? 'answer by '.$support->answerByLabel($e) : null,
+                            $sales && $e->sale_stage ? 'sale: '.mb_strtolower(\App\Models\Enquiry::SALE_STAGES[$e->sale_stage]) : null,
                             $e->assignee ? 'with '.$e->assignee->name : null,
                             $e->follow_up_on ? 'follow up '.$e->follow_up_on->format('j M') : null,
                         ])),
@@ -90,10 +114,12 @@
                         'previewPrefix' => 'Replied:',
                         'updated' => $e->updated_at,
                         'of' => $e,
+                        'late' => $support?->isLate($e) ?? false,
                     ])
                 @endforeach
             </ul>
         @endif
     </section>
     @include('partials.pager', ['pager' => $enquiries, 'label' => 'Enquiries'])
+    @if ($times)@include('inbox._answer-times')@endif
 </x-app-layout>

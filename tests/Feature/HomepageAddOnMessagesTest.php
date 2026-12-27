@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\ShowsTheOfficeHomepage;
 use Tests\TestCase;
 
 /**
@@ -12,6 +13,7 @@ use Tests\TestCase;
 class HomepageAddOnMessagesTest extends TestCase
 {
     use RefreshDatabase;
+    use ShowsTheOfficeHomepage;
 
     private function html(): string
     {
@@ -25,6 +27,13 @@ class HomepageAddOnMessagesTest extends TestCase
         $this->assertSame(1, substr_count(strip_tags($html), 'Somewhere to work, something to work towards, and the tools to make progress'));
         $this->assertStringNotContainsString('A better and connected way to build business.', $html);
         $this->assertStringNotContainsString("It's one account", $html);
+    }
+
+    public function test_the_owners_line_is_said_once(): void
+    {
+        $html = $this->html();
+
+        $this->assertSame(1, substr_count(strip_tags($html), 'A better, more connected way to build business.'));
     }
 
     public function test_someone_who_does_not_know_where_to_start_has_a_path(): void

@@ -21,7 +21,7 @@ In your accounts, the yearly charge appears as an expense on the income statemen
 
 The simplest method is straight-line: take the cost, subtract what you expect to get for the asset at the end, and divide by the number of years you expect to use it. Accounting textbooks also describe methods that charge more in the early years. Your accountant chooses a method that fits how the asset is used and applies the accounting standard your business follows.
 
-Tax works separately. SARS's small business guide explains that a wear-and-tear allowance may be claimed on machinery, equipment and similar assets that you own and use in your trade. At the time of writing, the same guide says small items costing less than R7 000 may be written off in full in the year you buy them. For larger items, SARS publishes accepted write-off periods in Interpretation Note 47. InfoDot's solution on business tax deductions covers those periods and the records SARS expects. If you later sell an asset for more than its remaining tax value, part of the allowance can be added back to your income.
+Tax works separately. SARS's small business guide explains that a wear-and-tear allowance may be claimed on machinery, equipment and similar assets that you own and use in your trade. At the time of writing, the same guide says small items costing less than R7 000 may be written off in full in the year you buy them. SARS says this does not apply to things you buy to hire out, which must be written off over their useful lives. For larger items, SARS publishes accepted write-off periods in Interpretation Note 47. InfoDot's solution on business tax deductions covers those periods and the records SARS expects. If you later sell an asset for more than its remaining tax value, part of the allowance can be added back to your income.
 
 Depreciation matters for decisions as well as tax. A business that ignores it can look more profitable than it is, and then has no money set aside when equipment must be replaced.
 
@@ -51,4 +51,5 @@ This is general information, not legal, tax or accounting advice. For your own s
 SARS, Tax Guide for Small Businesses 2025/2026 (section 11(e) wear-and-tear allowance, small items): https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-Gen09-Tax-Guide-for-Small-Businesses.pdf
 SARS, Interpretation Note 47, Wear-and-Tear or Depreciation Allowance: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-47-Wear-And-Tear-Depreciation-Allowance.pdf
 OpenStax, Principles of Accounting Volume 1, section 11.3 (depreciation methods): https://openstax.org/books/principles-financial-accounting/pages/11-3-explain-and-apply-depreciation-methods-to-allocate-capitalized-costs
-Last reviewed: 2026-12-13
+SARS, Interpretation Note 47, wear-and-tear allowance (small items, paragraph 4.3.5): https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-47-Wear-and-Tear-Depreciation-Allowance.pdf
+Last reviewed: 2026-12-25

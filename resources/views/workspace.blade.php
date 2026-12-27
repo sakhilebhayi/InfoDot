@@ -155,14 +155,16 @@
                                     <li @class(['is-now' => $n === $desk['current'], 'is-past' => $n < $desk['current']])><i aria-hidden="true"></i><span>{{ $l['name'] }}</span></li>
                                 @endforeach
                             </ol>
-                            @if ($next = $desk['next'])
+                            @if ($work === null && ($next = $desk['next']))
                                 <div class="ix-yd-grow__next" data-journey-next>
                                     <p class="ix-yd-grow__step">Up next: {{ $next->title }}</p>
                                     <p class="ix-yd-grow__k">Step {{ $next->position }} of {{ $next->run->process->name }}{{ $next->assignee_id === auth()->id() ? ', given to you' : '' }}.</p>
                                 </div>
                             @endif
                         @endif
-                        @if ($nextSteps !== [])
+                        @if ($work !== null)
+                            @include('workspace._work', ['work' => $work])
+                        @elseif ($nextSteps !== [])
                             <div class="ix-yd-grow__list">
                                 <h3>Your next steps</h3>
                                 <ol>
@@ -186,7 +188,7 @@
                             </ol>
                         @endif
                         <div class="ix-yd-grow__acts">
-                            @if ($desk && ($next = $desk['next']))
+                            @if ($work === null && $desk && ($next = $desk['next']))
                                 @if (app(\App\Services\Processes\ProcessAccess::class)->canTick(auth()->user(), $next))
                                     <form method="POST" action="{{ route('business.processes.step.done', [$team, $next->run, $next]) }}">
                                         @csrf
@@ -254,6 +256,20 @@
                         @endif
                         <p class="ix-yd-box__note">Online comes from InfoDot sign-ins{{ $company && collect($company['platforms'])->contains('key', 'hr') ? ', leave from Dot.HR' : '' }}.</p>
                         <a class="ix-yd-box__more" href="{{ route('teams.show', $team) }}">Invite and manage people</a>
+                    </section>
+                @endif
+
+                @if ($digestInvite ?? false)
+                    {{-- Business Growth Digest D2 (owner, 2026-12-15): the one time InfoDot asks an existing member. Either answer hides it. --}}
+                    <section class="ix-yd-box" aria-labelledby="yd-digest-h" data-digest-invite>
+                        <div class="ix-yd-box__head"><h2 id="yd-digest-h">Business Growth Digest</h2></div>
+                        <p class="ix-yd-box__note">Four short editions a week: planning for the week, a business problem solved, what is new on InfoDot and the next opportunity. By email and here. Stop it any time.</p>
+                        <form method="POST" action="{{ route('digest.answer') }}" class="ix-yd-digest">
+                            @csrf
+                            <button class="ix-btn ix-btn--primary" name="answer" value="yes">Yes, send it to me</button>
+                            <button class="ix-btn ix-btn--ghost" name="answer" value="no">No thanks</button>
+                        </form>
+                        <a class="ix-yd-box__more" href="{{ route('digest.index') }}">Read an edition first</a>
                     </section>
                 @endif
 
