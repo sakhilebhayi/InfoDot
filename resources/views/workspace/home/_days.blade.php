@@ -6,6 +6,7 @@
     $today = collect($days)->firstWhere('today', true);
     $mine = $people && ! $manages;
     $word = $mine ? 'Your' : 'The';
+    $strip = $works === 'appointments' ? array_slice($days, 1) : $days;
 @endphp
 @if ($works === 'projects')
     <section class="ix-hs-p ix-hs-wide" id="days" aria-labelledby="hs-days-h" data-home-weeks>
@@ -27,7 +28,7 @@
     </section>
 @else
     <section class="ix-hs-p ix-hs-wide" id="days" aria-labelledby="hs-days-h" data-home-week>
-        <div class="ix-hs-h"><h2 id="hs-days-h">{{ $works === 'appointments' ? 'Today, '.$now->format('l j F') : $word.' week' }}</h2><p>What has a date on InfoDot: appointments, steps and customers to follow up.</p></div>
+        <div class="ix-hs-h"><h2 id="hs-days-h">{{ $works === 'appointments' ? 'Today, '.$now->format('l j F') : $word.' next seven days' }}</h2><p>What has a date on InfoDot: appointments, steps and customers to follow up.</p></div>
         @if ($works === 'appointments')
             @if ($today['entries']->isEmpty())
                 <p class="ix-hs-none">Nothing is booked or due today.</p>
@@ -39,14 +40,12 @@
                 </ol>
             @endif
         @endif
-        <ol class="ix-hs-days" aria-label="This week, day by day">
-            @foreach ($days as $d)
-                <li @class(['is-today' => $d['today'], 'is-past' => $d['past'], 'is-empty' => $d['entries']->isEmpty()])>
+        <ol class="ix-hs-days" aria-label="Day by day">
+            @foreach ($strip as $d)
+                <li @class(['is-today' => $d['today'], 'is-empty' => $d['entries']->isEmpty()])>
                     <h3>{{ $d['today'] ? 'Today, ' : '' }}{{ $d['date']->format('D j') }}</h3>
                     @if ($d['entries']->isEmpty())
-                        <p class="ix-hs-none">{{ $d['past'] ? 'Nothing left' : 'Open' }}</p>
-                    @elseif ($works === 'appointments' && $d['today'])
-                        <p class="ix-hs-none">{{ $d['entries']->count() }} above</p>
+                        <p class="ix-hs-none">Nothing yet</p>
                     @else
                         <ul>@foreach ($d['entries']->take(HomePanels::SHOWN) as $e) @include('workspace.home._entry', ['e' => $e]) @endforeach</ul>
                         @if ($d['entries']->count() > HomePanels::SHOWN)<p class="ix-hs-none">And {{ $d['entries']->count() - HomePanels::SHOWN }} more</p>@endif

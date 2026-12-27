@@ -36,12 +36,16 @@
 .ix-hs-p { min-width: 0; padding: 20px 24px; border-radius: 14px; background: var(--ix-panel); display: flex; flex-direction: column; gap: 10px; }
 .ix-hs-p > p { margin: 0; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); line-height: 1.5; }
 .ix-hs-p a { color: var(--ix-text); text-underline-offset: 3px; }
+.ix-hs-p > p a, .ix-hs-more, .ix-hs-foot > a, .ix-hs-office-back a { text-decoration: underline; }
+.ix-yd .ix-yd-tray__logo.ix-office__plate { color: var(--ix-stencil); }
 .ix-hs-p h3 { margin-top: 6px; }
 .ix-hs-more { margin-top: auto; padding-top: 6px; font-size: var(--dot-text-body-sm-size); font-weight: 600; }
 .ix-hs-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; }
 .ix-hs-h p, .ix-hs-p .ix-hs-none { margin: 0; font-size: var(--dot-text-caption-size); color: var(--ix-text-3); }
 .ix-hs .is-late > span, .ix-hs p.is-late, .ix-hs span.is-late { color: var(--ix-danger); font-weight: 500; }
-.ix-hs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ix-hs-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.ix-hs-grid > * { flex: 1 1 340px; min-width: 0; margin: 0; }
+.ix-hs-grid .ix-yd-box { padding: 20px 24px; }
 
 .ix-hs-steps, .ix-hs-rooms, .ix-hs-crew, .ix-hs-days, .ix-hs-days ul, .ix-hs-weeks, .ix-hs-weeks ul, .ix-hs-hours, .ix-hs-path, .ix-hs-levels { margin: 0; padding: 0; list-style: none; }
 .ix-hs-steps li, .ix-hs-days ul li, .ix-hs-weeks ul li { display: grid; gap: 1px; padding: 6px 0; min-width: 0; font-size: var(--dot-text-body-sm-size); line-height: 1.4; }
@@ -56,7 +60,7 @@
 .ix-hs-path a { font-size: var(--dot-text-body-sm-size); font-weight: 600; text-decoration: none; }
 .ix-hs-path a:hover { text-decoration: underline; }
 
-.ix-hs-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.ix-hs-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
 .ix-hs-days > li { min-width: 0; padding: 10px 10px 8px; border-top: 3px solid var(--ix-rule); border-radius: 0 0 8px 8px; }
 .ix-hs-weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .ix-hs-weeks > li { min-width: 0; padding: 10px 12px; border-top: 3px solid var(--ix-rule); border-radius: 0 0 8px 8px; }
@@ -91,7 +95,7 @@
 .ix-hs-ask > p { margin: 2px 0 10px; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); }
 .ix-hs-ask summary, .ix-hs-foot summary { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .ix-hs-ask form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 0; }
-.ix-hs-ask button { display: grid; gap: 2px; align-content: start; min-height: 60px; padding: 10px 14px; border: 1px solid var(--ix-rule-strong); border-radius: 8px; background: transparent; color: var(--ix-text); font: inherit; font-size: var(--dot-text-body-sm-size); text-align: left; cursor: pointer; transition: background-color 160ms ease-out; }
+.ix-hs-ask button { display: grid; gap: 2px; align-content: start; min-height: 60px; padding: 10px 14px; border: 1px solid var(--ix-rule-strong); border-radius: 8px; background: transparent; color: var(--ix-text); font: inherit; font-size: var(--dot-text-body-sm-size); text-align: left; cursor: pointer; transition: background-color var(--ix-dur-fast) var(--ix-ease); }
 .ix-hs-ask button b { font-weight: 600; }
 .ix-hs-ask button span { font-size: var(--dot-text-caption-size); color: var(--ix-text-2); }
 .ix-hs-ask button:hover, .ix-hs-ask button[aria-pressed="true"] { background: var(--ix-sunken); }
@@ -103,15 +107,16 @@
 .ix-hs-foot legend { padding: 0 0 6px; font-weight: 600; }
 .ix-hs-foot label { display: flex; align-items: center; gap: 10px; min-height: 36px; }
 
-@media (max-width: 1100px) { .ix-hs-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .ix-hs-days { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 960px) {
-    .ix-hs-lead, .ix-hs-grid { grid-template-columns: minmax(0, 1fr); }
+    .ix-hs-lead { grid-template-columns: minmax(0, 1fr); }
     .ix-hs-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 768px) { .ix-hs-ask summary, .ix-hs-foot summary, .ix-hs-foot label, .ix-hs-foot > a { min-height: 44px; } }
+@media (max-width: 768px) { .ix-hs-steps a, .ix-hs-rooms a { padding-block: 8px; } .ix-hs-rooms li { align-items: center; } .ix-hs-ask summary, .ix-hs-foot summary, .ix-hs-foot label, .ix-hs-foot > a { min-height: 44px; } }
 @media (max-width: 640px) {
     .ix-yd.ix-hs { padding: 16px 12px 40px; gap: 12px; }
-    .ix-hs-lead, .ix-hs-p { padding: 18px 16px; }
+    .ix-hs-lead, .ix-hs-p, .ix-hs-grid .ix-yd-box { padding: 18px 16px; }
+    .ix-hs-grid > * { flex-basis: 100%; }
     .ix-hs-head h1 { font-size: var(--dot-text-h2-size); }
     .ix-hs-head .ix-hs-code { font-size: var(--dot-text-h2-size); }
     .ix-hs-days, .ix-hs-weeks, .ix-hs-path, .ix-hs-crew > li, .ix-hs-crew .ix-hs-steps { grid-template-columns: minmax(0, 1fr); }

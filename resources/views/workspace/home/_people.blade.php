@@ -21,7 +21,7 @@
                     <p @class(['is-late' => $p['late'] > 0])>
                         @if ($p['away'])On leave until {{ $p['away']->format('j M') }}@if ($p['open'] > 0), with {{ $p['open'] }} {{ Str::plural('step', $p['open']) }} open @endif
                         @elseif ($p['open'] + $p['today'] === 0)Nothing given yet
-                        @else{{ collect([$p['late'] > 0 ? $p['late'].' late' : null, $p['open'] > 0 ? $p['open'].' '.Str::plural('step', $p['open']).' open' : null, $p['today'] > 0 ? $p['today'].' '.Str::plural('appointment', $p['today']).' today' : null])->filter()->implode(', ') }}
+                        @else{{ collect([$p['open'] > 0 ? $p['open'].' '.Str::plural('step', $p['open']).' open' : null, $p['late'] > 0 ? $p['late'].' late' : null, $p['today'] > 0 ? $p['today'].' '.Str::plural('appointment', $p['today']).' today' : null])->filter()->implode(', ') }}
                         @endif
                     </p>
                 </div>

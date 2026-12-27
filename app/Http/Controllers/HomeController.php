@@ -197,6 +197,7 @@ class HomeController extends Controller
 
         return [
             'now' => $panels->now($team),
+            'unasked' => ! $skill && $manages && $panels->unasked($team),
             'path' => $skill ? $panels->path($team, $user) : [],
             'days' => $skill || $projects ? [] : $panels->week($team, $user),
             'weeks' => $projects ? $panels->weeks($team, $user) : [],

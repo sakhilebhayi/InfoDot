@@ -1,4 +1,5 @@
 @use('Illuminate\Support\Str')
+@use('App\Services\Workspace\HomePanels')
 @use('App\Services\Workspace\HomeStage')
 {{--
     Guided onboarding G6: the homepage that changes with the business. One page, three views ($home['view']): starting from a skill, what to do
@@ -22,7 +23,12 @@
         } else {
             $step = null;
         }
+        // A business that never said what it already does is asked that first, not told to start at the very beginning.
+        $ask = $unasked && ($lead === null || $lead['kind'] === 'journey');
+        $lead = $ask ? null : $lead;
         $rest = $lead === null ? $lines : $lines->reject(fn (array $l): bool => $l['key'] === $lead['key'])->values();
+        // The way to the first paid job shows its own steps, so the list beside it does not repeat them.
+        $rest = $view === HomeStage::SKILL ? $rest->reject(fn (array $l): bool => $l['kind'] === 'journey' && isset(HomePanels::FIRST_JOB[$l['template']->slug ?? '']))->values() : $rest;
         $people = $view === HomeStage::PEOPLE;
     @endphp
 

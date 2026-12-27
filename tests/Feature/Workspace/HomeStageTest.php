@@ -192,6 +192,16 @@ class HomeStageTest extends TestCase
         $this->assertSame(2, substr_count($page->getContent(), 'class="is-done"'));
     }
 
+    public function test_a_registered_business_is_asked_what_it_already_does_before_it_is_told_to_start(): void
+    {
+        $this->says(['stage' => 'running']);
+        $this->home()->assertSee('Say what the business already does')->assertSee(route('business.journey.setup', $this->team), false)
+            ->assertSee('InfoDot does not know yet what Dube Gardens has in place')->assertDontSee('Not in place yet')
+            ->assertSeeInOrder(['Show me something else', 'Start Testing a business idea']);
+        JourneyAnswer::create(['team_id' => $this->team->id, 'process_template_id' => ProcessTemplate::where('slug', 'testing-a-business-idea')->value('id'), 'answer' => JourneyAnswer::IN_PLACE, 'answered_by' => $this->owner->id]);
+        $this->home()->assertDontSee('Say what the business already does')->assertSee('See the steps');
+    }
+
     public function test_something_late_comes_before_the_way_to_a_first_job(): void
     {
         $this->says(['stage' => 'idea']);
@@ -244,7 +254,7 @@ class HomeStageTest extends TestCase
         $theirs->update(['due_on' => '2027-01-13', 'title' => 'A step that is only Naledi’s']);
         $this->booking('2027-01-13 09:00:00', $other);
 
-        $this->home($thabo)->assertSee('Your work')->assertSee('Your week')->assertSee($mine->title)
+        $this->home($thabo)->assertSee('Your work')->assertSee('Your next seven days')->assertSee($mine->title)
             ->assertDontSee('A step that is only Naledi’s')->assertDontSee('Zanele Mokoena')->assertDontSee('Naledi Khumalo')
             ->assertDontSee('data-home-people', false)->assertDontSee('Choose another homepage')->assertDontSee('data-home-ask', false)->assertDontSee('data-home-notice', false);
         $this->assertNull(JourneySetting::where('team_id', $this->team->id)->value('home_stage'), 'A member looking at the page changes nothing for the business.');
@@ -255,7 +265,7 @@ class HomeStageTest extends TestCase
         config(['ecosystem.platforms.tasks.url' => 'https://tasks.example.test', 'ecosystem.trusted_domains' => ['example.test']]);
         DB::table('platform_entitlements')->insertOrIgnore(['team_id' => $this->team->id, 'platform_key' => 'tasks', 'status' => 'active', 'source' => 'free', 'access_mode' => 'everyone', 'created_at' => now(), 'updated_at' => now()]);
         app(PlatformActivityFeed::class)->receive('tasks', $this->team, [['id' => 't1', 'title' => 'Order the compost', 'what' => 'Overdue since 9 Jan', 'url' => 'https://tasks.example.test/t/1', 'kind' => 'overdue', 'due' => '2027-01-09', 'priority' => 'high', 'at' => now()->toIso8601String()]], [], true);
-        $this->home()->assertSeeInOrder(['What to do next', 'In tray', 'Order the compost', 'The week']);
+        $this->home()->assertSeeInOrder(['What to do next', 'In tray', 'Order the compost', 'The next seven days']);
     }
 
     public function test_every_way_and_view_is_named(): void

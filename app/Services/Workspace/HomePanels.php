@@ -5,6 +5,8 @@ namespace App\Services\Workspace;
 use App\Models\Booking;
 use App\Models\BookingProvider;
 use App\Models\BookingSetting;
+use App\Models\JourneyAnswer;
+use App\Models\JourneySetting;
 use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
@@ -88,21 +90,26 @@ class HomePanels
         return $item !== null && $item['state'] === 'todo' ? route('business.processes.template', [$team, $item['template']]) : null;
     }
 
+    /** Whether the business has never said what it already has in place, so its journey can only start at the beginning. */
+    public function unasked(Team $team): bool
+    {
+        return JourneySetting::where('team_id', $team->id)->value('chosen_level') === null && JourneyAnswer::where('team_id', $team->id)->doesntExist();
+    }
+
     /**
-     * Monday to Sunday of this week.
+     * Today and the six days after it. What is late leads the page instead, so nothing is lost by not looking back.
      *
-     * @return list<array{date: CarbonImmutable, today: bool, past: bool, entries: Collection<int, Entry>}>
+     * @return list<array{date: CarbonImmutable, today: bool, entries: Collection<int, Entry>}>
      */
     public function week(Team $team, User $user): array
     {
-        $now = $this->now($team);
-        $monday = $now->startOfWeek(Carbon::MONDAY);
-        $entries = $this->entries($team, $user, $monday, $monday->addDays(6)->endOfDay());
+        $today = $this->now($team)->startOfDay();
+        $entries = $this->entries($team, $user, $today, $today->addDays(6)->endOfDay());
 
-        return array_map(function (int $i) use ($monday, $now, $entries): array {
-            $day = $monday->addDays($i);
+        return array_map(function (int $i) use ($today, $entries): array {
+            $day = $today->addDays($i);
 
-            return ['date' => $day, 'today' => $day->isSameDay($now), 'past' => $day->lt($now->startOfDay()), 'entries' => $entries->filter(fn (array $e): bool => $e['at']->isSameDay($day))->values()];
+            return ['date' => $day, 'today' => $i === 0, 'entries' => $entries->filter(fn (array $e): bool => $e['at']->isSameDay($day))->values()];
         }, range(0, 6));
     }
 
