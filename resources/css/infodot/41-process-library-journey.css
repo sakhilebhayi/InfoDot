@@ -105,3 +105,23 @@
 .ix-jnext__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
 .ix-jnext__list li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--ix-rule); min-width: 0; }
 
+
+/* Guided onboarding G1: a journey that fits the kind of business. The ledger is grouped by what the business must, should and may do, each
+   line with its reason; the kinds of business are ruled rows, two abreast where there is room. */
+.ix-jdesk__group, .ix-jdesk__more > summary { margin: 28px 0 4px; font-size: var(--dot-text-body-lg-size); font-weight: 700; }
+.ix-jdesk__more > summary { cursor: pointer; }
+.ix-jdesk__more > summary:focus-visible { outline: 2px solid var(--ix-focus); outline-offset: 2px; }
+.ix-jdesk__area a, .ix-jdesk__early a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ix-jdesk__early { margin: 16px 0; }
+.ix-jearly { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-jearly > input[type='checkbox'] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ix-signal); }
+.ix-kinds { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ix-rule); }
+.ix-kinds > li { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; min-width: 0; padding: 8px 0; border-bottom: 1px solid var(--ix-rule); }
+.ix-kinds > li > span { min-width: 0; overflow-wrap: break-word; }
+.ix-jdesk__aside .ix-kinds { padding-left: 0; }
+.ix-kinds--all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 40px; }
+.ix-kinds__q { width: min(100%, 360px); }
+.ix-gnote { max-width: 72ch; }
+.ix-jdesk__name, .ix-jset__name { display: inline-block; min-height: 24px; }
+.ix-jdesk__aside summary, .ix-jdesk__more > summary { padding: 8px 0; }
+.ix-jdesk__area a, .ix-jdesk__early a, .ix-jdesk__aside > p a { display: inline-block; padding: 4px 0; }

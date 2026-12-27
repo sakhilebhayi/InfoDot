@@ -190,6 +190,9 @@
         @endforeach
     </ol>
 
+    {{-- Guided onboarding G1: a process that came from InfoDot's library says how far to trust it while it is being followed. --}}
+    @if ($process->source_template_id !== null && app(\App\Services\Journey\JourneyFit::class)->on())<x-guidance.note class="ix-vgap" />@endif
+
     @if ($canManage)
         <form method="POST" action="{{ route('business.processes.run.cancel', [$team, $run]) }}" class="ix-procdanger" data-confirm="Cancel this run? Its steps and history are kept." data-confirm-label="Cancel the run" data-cancel-label="Keep it open">
             @csrf
