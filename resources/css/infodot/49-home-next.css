@@ -29,14 +29,14 @@
 .nx:has([value='growth']:checked) [data-nx-for='growth'],
 .nx:has([value='knowledge']:checked) [data-nx-for='knowledge'],
 .nx:has([value='team']:checked) [data-nx-for='team'],
-.nx:has([value='funding']:checked) [data-nx-for='funding'],
+.nx:has([value='opportunities']:checked) [data-nx-for='opportunities'],
 .nx--one [data-nx-for] { visibility: visible; opacity: 1; transition: opacity var(--ix-dur-base) var(--ix-ease-out); }
 .nx:has([value='starting']:checked) [data-nx-photo='starting'],
 .nx:has([value='operations']:checked) [data-nx-photo='operations'],
 .nx:has([value='growth']:checked) [data-nx-photo='growth'],
 .nx:has([value='knowledge']:checked) [data-nx-photo='knowledge'],
 .nx:has([value='team']:checked) [data-nx-photo='team'],
-.nx:has([value='funding']:checked) [data-nx-photo='funding'],
+.nx:has([value='opportunities']:checked) [data-nx-photo='opportunities'],
 .nx--one .nx__media picture { display: block; }
 
 /* The next step: one plate along the photograph's foot. */
@@ -84,13 +84,15 @@
     .nx-next__one { padding-inline: 24px; }
 }
 @media (max-width: 560px) {
-    .nx__text { padding-inline: 16px; }
+    .nx__media { height: 43vw; }
+    .nx__text { padding: 22px 16px 14px; }
     .nx__lead { font-size: var(--dot-text-body-size); }
     .nx__actions { flex-wrap: nowrap; }
     .ix-btn.nx-btn { flex: 0 1 auto; padding: 0 18px; }
     .ix-btn.nx-btn--ink { flex: 1 1 auto; }
     .nx-where legend { padding-inline: 16px; }
     .nx-where__row { padding-inline: 16px; }
+    .nx-where__one { padding-inline: 10px; font-size: var(--dot-text-body-sm-size); }
     .nx-next__one { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
     .nx-next__all { justify-self: start; padding-top: 8px; }
 }

@@ -39,7 +39,7 @@ return [
             'description' => 'Discover ways to attract more customers, increase sales, explore new opportunities and turn your business ambitions into measurable progress.',
             'process' => 'planning-and-running-a-marketing-campaign', 'stage' => 'growing',
         ],
-        // People at any stage look for answers or funding, so these two carry no stage.
+        // People at any stage look for answers or contracts, so these two carry no stage.
         'knowledge' => [
             'says' => 'Business knowledge',
             'headline' => "Making business decisions shouldn't feel like guesswork.",
@@ -52,11 +52,11 @@ return [
             'description' => 'Find out how to identify the skills you need, define responsibilities and build a team that can help your business do more using the tools and connected business systems available on InfoDot.',
             'process' => 'drawing-the-first-organisation-chart-and-roles', 'stage' => 'running',
         ],
-        'funding' => [
-            'says' => 'Business funding',
-            'headline' => 'Ready to take your business further? Start with funding readiness.',
-            'description' => 'Understand funding requirements, explore available opportunities and prepare the documents and business information funders expect.',
-            'process' => 'getting-ready-for-investors-or-a-loan', 'stage' => null,
+        'opportunities' => [
+            'says' => 'Business opportunities',
+            'headline' => 'Is your business ready for bigger opportunities?',
+            'description' => 'Build a business that is ready to compete. Get your documentation, registrations, compliance and business tools in order so you can pursue contracts, partnerships and new markets with confidence.',
+            'process' => 'bidding-for-a-government-tender', 'stage' => null,
         ],
     ],
 ];
