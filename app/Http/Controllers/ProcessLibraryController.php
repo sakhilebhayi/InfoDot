@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Services\Skills\SkillFinder;
+use App\Support\Knowledge\LinkedContent;
 use App\Support\Processes\IndustryLibrary;
 use App\Support\Processes\ProcessShape;
 use Illuminate\Contracts\View\View;
@@ -64,6 +65,7 @@ class ProcessLibraryController extends Controller
             'steps' => $template->stepsForLevel($level),
             'roleNames' => BusinessProcessController::roles(),
             'related' => $related,
+            'linked' => app(LinkedContent::class)->process($template),
             'team' => $this->team(),
         ]);
     }

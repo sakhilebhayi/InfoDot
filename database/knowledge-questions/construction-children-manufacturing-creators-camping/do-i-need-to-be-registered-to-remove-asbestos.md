@@ -23,7 +23,11 @@ Notice is needed for every type. The provincial office of the Department of Empl
 
 A registered contractor carries extra duties on every type 2 or type 3 job. The customer, called the asbestos client, must give you an inventory of the asbestos in the building and appoint an approved inspection authority (an independent body approved to inspect asbestos work). You must prepare a plan of work that sets out the removal method, protective equipment, decontamination, air monitoring, waste disposal and emergency steps, and the plan must be signed by you, the client and the inspection authority and sent to the provincial office at least 7 days before work. You must appoint an asbestos removal supervisor in writing for each site, keep training and medical records on site, and keep a record of each job's address and the people exposed for at least 50 years. When the work is finished, the inspection authority checks the area and the air before a clearance certificate is issued.
 
-Some methods are banned outright, even for small jobs: angle grinders and other fast power tools on asbestos material, compressed air to clean dust, cleaning or preparing asbestos cement surfaces, and selling, reusing or recycling asbestos material. Waste must be covered and stored safely, for no longer than three months after the removal is finished, and taken to a site designated for asbestos disposal.
+Some things are banned outright, even for small jobs: angle grinders and other fast power tools on asbestos material, compressed air to clean dust, cleaning or preparing asbestos cement surfaces, and selling, reusing or recycling asbestos material. Slow-moving tools may be used only when that is part of removing the asbestos for final disposal.
+
+Fitting anything onto asbestos is banned too. Since a change published on 12 July 2024, nobody may make any installation or fitting on or onto material that contains asbestos. The regulations do not explain the words further. We read them as covering solar panels, geysers, brackets and new roof sheets fixed to an old asbestos roof, and new boards fixed to an old asbestos ceiling. If a customer wants any of these, the asbestos comes off first, or you ask the Department in writing before you quote.
+
+Waste must be covered and stored safely, for no longer than three months after the removal is finished, and taken to a site designated for asbestos disposal.
 
 What to do
 1. Decide whether you will register for type 2 or type 3 work or subcontract removals to a registered asbestos contractor.
@@ -35,7 +39,8 @@ What to do
 
 Mistakes to avoid
 - Treating a whole roof as type 1 work by splitting it into small removals.
-- Cutting or drilling asbestos sheets with power tools.
+- Cutting or drilling asbestos sheets with power tools, or drilling them by hand to fix something to them.
+- Quoting to fit solar panels, a geyser or new sheets onto an old roof before checking whether it contains asbestos.
 - Tipping asbestos waste with ordinary building rubble.
 - Starting before the plan of work has been signed and sent.
 
@@ -51,5 +56,6 @@ Acts Online, Asbestos Abatement Regulations, 2020, regulation 11 (duties of asbe
 Acts Online, Asbestos Abatement Regulations, 2020, regulation 12 (duties of registered asbestos contractor): https://www.acts.co.za/occupational-health-and-safety-act-1993/r1196_12__duties_of_registered.php
 Acts Online, Asbestos Abatement Regulations, 2020, regulation 15 (plan of work): https://www.acts.co.za/occupational-health-and-safety-act-1993/r1196_15__plan_of_work.php
 Acts Online, Asbestos Abatement Regulations, 2020, regulation 22 (asbestos clearance certificate): https://www.acts.co.za/occupational-health-and-safety-act-1993/r1196_22__asbestos_clearance_c.php
-Acts Online, Asbestos Abatement Regulations, 2020, regulation 24 (prohibitions): https://www.acts.co.za/occupational-health-and-safety-act-1993/r1196_24__prohibition.php
-Last reviewed: 2026-12-13
+Government Gazette 50930, Notice R. 5042 of 12 July 2024 (change to regulation 24): https://www.gov.za/sites/default/files/gcis_document/202407/50930reg11718gon5042.pdf
+Acts Online, Asbestos Abatement Regulations, 2020, regulation 24 (prohibitions, as changed in 2024): https://www.acts.co.za/occupational-health-and-safety-act-1993/r1196_24__prohibition.php
+Last reviewed: 2026-12-27

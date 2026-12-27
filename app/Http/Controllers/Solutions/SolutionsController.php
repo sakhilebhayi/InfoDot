@@ -13,6 +13,7 @@ use App\Services\Attachments\AttachmentService;
 use App\Services\Knowledge\TopicService;
 use App\Support\Industry;
 use App\Support\Input;
+use App\Support\Knowledge\LinkedContent;
 use App\Support\KnowledgePreview;
 use App\Support\Related;
 use Illuminate\Http\Request;
@@ -153,6 +154,7 @@ class SolutionsController extends Controller
             'solution' => $solution,
             'improvers' => $improvers,
             'steps' => Steps::where('solution_id', $solution->id)->with('attachments')->get(),
+            'linked' => app(LinkedContent::class)->solution($solution),
             'related' => Related::solutions($solution),
             // Only a moderator who may correct this one is given the list to pick from.
             'topicChoices' => $reader !== null && $topics->canCorrect($solution, $reader) ? $topics->choicesFor($solution) : null,

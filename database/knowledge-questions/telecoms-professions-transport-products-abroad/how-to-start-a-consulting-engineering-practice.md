@@ -21,7 +21,9 @@ The Engineering Profession Act 46 of 2000, section 18, sets out four professiona
 
 The government's service page says ECSA registration is a statutory requirement if you perform consulting engineering work, take responsibility for engineering work, or perform functions laid down in certain laws such as the National Building Regulations. ECSA describes the route to Professional Engineer as an accredited qualification, a structured period of training, training and experience reports, an experience appraisal and a professional review interview.
 
-Section 26 of the Act provides for the identification of engineering work, meaning work that may only be done by people registered in particular categories, identified by the Council for the Built Environment. ECSA published the Identification of Engineering Work Regulations as Board Notice 21 of 2021. They set out the identified work for each category and engineering discipline, along with rules on special consent and cross-disciplinary work. Read the part for your discipline, check with ECSA for any later revision, and stay within your own competence.
+Section 26 of the Act provides for the identification of engineering work, meaning work that may only be done by people registered in particular categories, identified by the Council for the Built Environment. The current list is in the Identification of Engineering Work Rules, Board Notice 892 of 2026. They took effect on 13 March 2026 and replace the version gazetted on 26 March 2021, so do not rely on older copies. They set out the identified work for each category and engineering discipline, along with rules on special consent. Read the part for your discipline, and stay within your own competence.
+
+The rules give a person who is not registered, but now has to be, 36 months from that date to apply. That is a time limit for applying. We do not read it as permission to consult in the meantime, because section 18 of the Act still applies. If this is your position, ask ECSA in writing and apply early.
 
 The business side is the same as any practice: a structure, CIPC and SARS registration, a business bank account, insurance and written client agreements.
 
@@ -55,5 +57,5 @@ Engineering Profession Act 46 of 2000, section 18 (categories of registration), 
 Engineering Profession Act 46 of 2000, section 26 (identification of work), Acts Online: https://www.acts.co.za/engineering-profession-act-2000/26__identification_of_work.php
 South African Government, Register as a professional engineer: https://www.gov.za/services/professional-registration/register-professional-engineer
 ECSA, Professional Engineer registration: https://www.ecsa.co.za/ecsa-registration/professional-engineer/
-ECSA, Identification of Engineering Work Regulations, Board Notice 21 of 2021, Government Gazette 44333 (26 March 2021): https://www.gov.za/sites/default/files/gcis_document/202103/44333bn21.pdf
-Last reviewed: 2026-12-13
+ECSA, Identification of Engineering Work Rules, Board Notice 892 of 2026, Government Gazette 54319 (13 March 2026): https://www.gov.za/sites/default/files/gcis_document/202603/54319-bn892.pdf
+Last reviewed: 2026-12-27
