@@ -1,4 +1,5 @@
-# InfoDot's own file, not part of the shared dot-ui package: how long a browser keeps the shared header's files.
+# Copied beside the live dot-ui files by the deploy (deploy.yml, "dot-ui"): how long a browser keeps the shared header's files.
+# It is InfoDot's own, so it is not kept in public/dot-ui, which holds only what the shared package put there.
 #
 # The page links the stylesheet and script with a fingerprint of their contents (dot-ui.min.css?v=ca0b9342fa63), so a changed
 # file has a new address and the old one can be kept for a year. Fonts and logos have no fingerprint: seven days.

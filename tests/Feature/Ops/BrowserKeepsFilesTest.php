@@ -30,9 +30,16 @@ class BrowserKeepsFilesTest extends TestCase
 
     public function test_the_shared_header_files_are_kept_for_a_year_only_with_their_fingerprint(): void
     {
-        $path = public_path('dot-ui/.htaccess');
-        $this->assertFileExists($path, 'a dot-ui sync must not remove it: it belongs to InfoDot');
-        $rule = (string) file_get_contents($path);
+        $deploy = (string) file_get_contents(base_path('.github/workflows/deploy.yml'));
+        $rule = (string) file_get_contents(base_path('tools/web/dot-ui.htaccess'));
+
+        $mirror = strpos($deploy, 'rsync -a --delete public/dot-ui/ "$DOTUI/"');
+        $copy = strpos($deploy, 'cp -f tools/web/dot-ui.htaccess "$DOTUI/.htaccess"');
+        $open = strpos($deploy, '$PHP artisan up'."\n");
+        $this->assertNotFalse($mirror);
+        $this->assertNotFalse($copy);
+        $this->assertNotFalse($open);
+        $this->assertTrue($mirror < $copy && $copy < $open, 'files in place, then the rule, before visitors return');
 
         $this->assertSame(1, preg_match('/immutable" "expr=%\{QUERY_STRING\} =~ m#(.+?)#"/', $rule, $m));
         $this->assertDoesNotMatchRegularExpression('/^\s*Header always/m', $rule);
