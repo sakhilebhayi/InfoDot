@@ -132,7 +132,7 @@
                 @foreach ($visibility as $value => $label)
                     <label class="ix-choice__opt">
                         <input type="radio" name="visibility" value="{{ $value }}" @checked(old('visibility') === $value) required>
-                        <span><b>{{ \Illuminate\Support\Str::before($label, ' — ') }}</b><span class="ix-hint">{{ \Illuminate\Support\Str::ucfirst(\Illuminate\Support\Str::after($label, ' — ')) }}</span></span>
+                        <span><b>{{ \Illuminate\Support\Str::before($label, ': ') }}</b><span class="ix-hint">{{ \Illuminate\Support\Str::ucfirst(\Illuminate\Support\Str::after($label, ': ')) }}</span></span>
                     </label>
                 @endforeach
                 <p class="ix-hint">Nothing is chosen for you.</p>

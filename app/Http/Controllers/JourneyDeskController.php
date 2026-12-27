@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Growth\OnboardingEvents;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Processes\ProcessAccess;
@@ -32,6 +33,9 @@ class JourneyDeskController extends Controller
         $started = $this->desk->start($team, $user, $template, $level);
 
         if ($started['run'] !== null) {
+            // Written once: the first process this person started for this business, whichever way they joined.
+            app(OnboardingEvents::class)->record($user, 'first_process_started', $team);
+
             return redirect()->route('business.processes.run', [$team, $started['run']])->with('status', $started['status']);
         }
 

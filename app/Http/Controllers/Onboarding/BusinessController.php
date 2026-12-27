@@ -13,6 +13,7 @@ use App\Services\Onboarding\CompanyCapture;
 use App\Services\Onboarding\DocumentExtractor;
 use App\Services\Onboarding\DocumentRejected;
 use App\Services\Onboarding\DuplicateCompanyFound;
+use App\Services\Onboarding\Joining;
 use App\Services\Onboarding\WebsiteExtractor;
 use App\Services\Sso\BusinessOnboarding;
 use App\Services\Sso\PlatformContext;
@@ -39,7 +40,7 @@ use Laravel\Jetstream\Jetstream;
  */
 class BusinessController extends Controller
 {
-    public function __construct(private readonly BusinessOnboarding $onboarding, private readonly PlatformContext $context) {}
+    public function __construct(private readonly BusinessOnboarding $onboarding, private readonly PlatformContext $context, private readonly Joining $joining) {}
 
     public function show(Request $request): View|RedirectResponse
     {
@@ -47,6 +48,12 @@ class BusinessController extends Controller
 
         if ($leave = $this->leaveIfDone($request, $another)) {
             return $leave;
+        }
+
+        // Guided onboarding G2: a new person joins in five short screens. A platform's own sign-in, a further company, an import and somebody
+        // who asked for the whole form keep this page.
+        if ($this->joining->on() && ! $another && $this->context->pendingUrl() === null && ! $request->hasAny(['form', 'import']) && ! $request->session()->has('errors')) {
+            return redirect()->route('joining.situation', $request->only('verified'));
         }
 
         return view('onboarding.business', $this->formData($another) + $this->prefill($request));
@@ -249,6 +256,13 @@ class BusinessController extends Controller
         }
 
         $pending = $this->context->pendingUrl();
+
+        // Somebody who answered the first screens and then chose the whole form goes on to where the business is now.
+        if ($pending === null && $this->joining->on() && $this->joining->situation() !== null) {
+            $this->joining->settle($user, $team);
+
+            return redirect()->route('joining.now', $team);
+        }
 
         return $pending !== null
             ? redirect($pending)
