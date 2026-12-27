@@ -432,7 +432,7 @@ if (root.classList.contains('has-motion') && !reduce && !shownAlready) {
             ['.lp-hero__title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.1],
             ['.lp-hero__sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.3],
             ['.lp-hero__what', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.38],
-            ['.lp-search', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.45],
+            ['.lp-hero .dsr--page', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.45],
             ['.lp-chips', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.75],
             ['.lp-chips li', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07 }, 0.75],
             ['.hp-hero__actions', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8 }, 0.75],

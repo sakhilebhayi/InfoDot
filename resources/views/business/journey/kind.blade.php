@@ -31,7 +31,7 @@
         <h2 class="ix-procsec" id="kind-find-h">{{ $chosen === [] ? 'Find it' : 'Add another' }}</h2>
         <form method="GET" action="{{ route('business.journey.kind', $team) }}" role="search" class="ix-procgive">
             <label class="ix-label" for="kind-q">What the business does, or what you can do</label>
-            <input class="ix-input ix-kinds__q" id="kind-q" name="q" type="search" maxlength="120" value="{{ $typed }}" placeholder="Hair salon, or I install cameras">
+            <input class="dsr-filter ix-kinds__q" id="kind-q" name="q" type="search" maxlength="120" value="{{ $typed }}" placeholder="Hair salon, or I install cameras">
             <button type="submit" class="ix-btn ix-btn--ghost"><span class="material-symbols-rounded" aria-hidden="true">search</span>Search</button>
         </form>
         @error('kind')<p class="ix-error">{{ $message }}</p>@enderror
@@ -65,7 +65,7 @@
             <form method="POST" action="{{ route('business.journey.kind.store', $team) }}" class="ix-procgive">
                 @csrf
                 <label class="ix-label" for="kind-words">What the business does</label>
-                <input class="ix-input ix-kinds__q" id="kind-words" name="words" type="text" maxlength="120" value="{{ old('words', $words ?? $typed) }}" required>
+                <input class="dsr-filter ix-kinds__q" id="kind-words" name="words" type="text" maxlength="120" value="{{ old('words', $words ?? $typed) }}" required>
                 <button type="submit" class="ix-btn ix-btn--ghost">Keep my words</button>
                 @error('words')<p class="ix-error">{{ $message }}</p>@enderror
             </form>

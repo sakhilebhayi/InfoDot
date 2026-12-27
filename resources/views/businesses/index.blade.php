@@ -34,11 +34,10 @@
         @endauth
 
         <form class="ix-dir__form" method="get" action="{{ route('businesses.index') }}" role="search" aria-label="Search businesses">
+            {{-- The top bar's pill (owner, 2026-12-15); its arrow submits this form with the filters below. --}}
             <div class="ix-dir__bar">
-                <span class="material-symbols-rounded" aria-hidden="true">search</span>
-                <label class="sr-only" for="dir-q">What do you need, and where?</label>
-                <input class="ix-input" type="search" id="dir-q" name="q" maxlength="120" value="{{ $f['q'] ?? '' }}" placeholder="What do you need, and where?" autocomplete="off" @if(! $searching) autofocus @endif>
-                <button type="submit" class="ix-btn ix-btn--primary">Search</button>
+                <x-dot.search :page="true" :form="false" id="dir-q" name="q" :value="$f['q'] ?? ''" label="What do you need, and where?"
+                              placeholder="What do you need, and where?" maxlength="120" :autofocus="! $searching" />
             </div>
 
             @php

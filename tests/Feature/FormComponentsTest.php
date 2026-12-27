@@ -124,6 +124,6 @@ class FormComponentsTest extends TestCase
     {
         $css = InfodotCss::source();
 
-        $this->assertStringContainsString(".ix input[type='search']:not(.dsr-input):not(.lp-search__input):focus-visible {\n    outline: 2px solid var(--ix-ring);", $css);
+        $this->assertStringContainsString(".ix input[type='search']:not(.dsr-input):not(.dsr-filter):not(.lp-search__input):focus-visible {\n    outline: 2px solid var(--ix-ring);", $css);
     }
 }
