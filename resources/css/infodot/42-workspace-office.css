@@ -310,6 +310,21 @@
 .ix-yd-grow__list h3 { margin: 0 0 6px; font-size: var(--dot-text-body-sm-size); font-weight: 500; color: var(--ix-top-ink-2); }
 .ix-yd-grow__list ol, .ix-yd-grow__runs { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: var(--dot-text-body-sm-size); }
 .ix-yd-grow__list li, .ix-yd-grow__runs li { padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+/* One list of work (navigation N4): each line, why it is there, and what can be done with it. */
+.ix-yd-work li { display: grid; gap: 4px; padding: 12px 0; }
+.ix-yd-work li > a { justify-self: start; font-weight: 500; text-decoration: underline; }
+.ix-yd-work__p { margin: 0; color: var(--ix-top-ink-2); font-size: var(--dot-text-caption-size); overflow-wrap: break-word; }
+.ix-yd-work__p--back { color: var(--ix-stencil); }
+.ix-yd-work__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.ix-yd-work__acts form { margin: 0; }
+.ix-yd-work__acts > details[open] { flex-basis: 100%; }
+.ix-yd-work__b, .ix-yd-work summary { display: inline-flex; align-items: center; min-height: 36px; padding: 0; border: 0; background: none; color: var(--ix-top-ink-2); font: inherit; font-size: var(--dot-text-caption-size); text-decoration: none; text-underline-offset: 3px; cursor: pointer; }
+.ix-yd-work .ix-yd-work__b { color: var(--ix-top-ink-2); }
+.ix-yd-work .ix-yd-work__b:hover, .ix-yd-work summary:hover, .ix-yd-work details[open] > summary { color: var(--ix-top-ink); text-decoration: underline; }
+.ix-yd-work__form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 4px 0 8px; }
+.ix-yd-work__form label { display: grid; gap: 4px; flex: 1 1 200px; font-size: var(--dot-text-caption-size); color: var(--ix-top-ink-2); }
+.ix-yd-work__form .ix-input { min-height: 36px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; background: transparent; color: var(--ix-top-ink); font: inherit; font-size: var(--dot-text-body-sm-size); color-scheme: dark; min-width: 0; }
+.ix-yd-work__more { margin-top: 8px; }
 .ix-yd-grow a { color: var(--ix-top-ink); text-underline-offset: 3px; }
 .ix-yd-grow li span { color: var(--ix-top-ink-2); font-size: var(--dot-text-caption-size); }
 .ix-yd-grow__figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); }

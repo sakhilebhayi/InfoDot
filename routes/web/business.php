@@ -39,6 +39,7 @@ use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\SalesPipelineController;
 use App\Http\Controllers\VerificationDeskController;
+use App\Http\Controllers\WorkChoiceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -125,6 +126,10 @@ Route::post('/business/{team:uuid}/ask/token', [BusinessAskController::class, 't
 
 // Business workspace, W3: the company's activity.
 Route::get('/business/{team:uuid}/activity', [CompanyActivityController::class, 'show'])->middleware('throttle:60,1,business.activity')->name('business.activity');
+
+// Business navigation N4: decisions about a line of the one list of work, behind its own switch.
+Route::post('/business/{team:uuid}/work', [WorkChoiceController::class, 'store'])->middleware('throttle:60,1,business.work')->name('business.work.choose');
+Route::post('/business/{team:uuid}/work/{choice}/back', [WorkChoiceController::class, 'bringBack'])->whereNumber('choice')->middleware('throttle:60,1,business.work')->name('business.work.back');
 
 // Business journey, Phase C1: the setup check, behind the journey desk switch.
 Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(function () {
