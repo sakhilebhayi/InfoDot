@@ -31,6 +31,7 @@ use App\Http\Controllers\DecisionsController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DidItWorkController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\HomeStageController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JourneyDeskController;
 use App\Http\Controllers\JourneyProgressController;
@@ -135,6 +136,13 @@ Route::post('/business/{team:uuid}/work', [WorkChoiceController::class, 'store']
 Route::post('/business/{team:uuid}/work/{choice}/back', [WorkChoiceController::class, 'bringBack'])->whereNumber('choice')->middleware('throttle:60,1,business.work')->name('business.work.back');
 // Guided onboarding G4: the week's review, behind the week switch.
 Route::post('/business/{team:uuid}/week/close', [WeekController::class, 'closeReview'])->middleware('throttle:30,1,business.week')->name('business.week.close');
+
+// Guided onboarding G6: the homepage by stage, behind its own switch.
+Route::prefix('/business/{team:uuid}/home')->name('business.home')->controller(HomeStageController::class)->middleware('throttle:30,1,business.home')->group(function () {
+    Route::post('/view', 'view')->name('.view');
+    Route::post('/told', 'told')->name('.told');
+    Route::post('/works', 'works')->name('.works');
+});
 
 // Business journey, Phase C1: the setup check, behind the journey desk switch.
 Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(function () {

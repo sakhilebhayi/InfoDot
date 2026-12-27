@@ -5,6 +5,7 @@ namespace App\Services\Workspace;
 use App\Models\Booking;
 use App\Models\BookingEvent;
 use App\Models\BookingProvider;
+use App\Models\BookingSetting;
 use App\Models\BusinessProcess;
 use App\Models\BusinessProcessEvent;
 use App\Models\Team;
@@ -131,12 +132,14 @@ class CompanyActivity
         $events = $query->with('actor:id,name')->latest('id')->limit(200)->get();
         $bookings = Booking::whereIn('id', $events->pluck('booking_id')->unique())->get(['id', 'team_id', 'customer_name', 'starts_at'])->keyBy('id');
 
-        return $events->filter(fn (BookingEvent $e) => $bookings->has($e->booking_id))->map(function (BookingEvent $e) use ($bookings, $team) {
+        $zone = BookingSetting::forTeam($team)->zone();
+
+        return $events->filter(fn (BookingEvent $e) => $bookings->has($e->booking_id))->map(function (BookingEvent $e) use ($bookings, $team, $zone) {
             $booking = $bookings->get($e->booking_id);
 
             return [
                 'key' => 'booking:'.$booking->id,
-                'title' => 'Appointment with '.$booking->customer_name.', '.$booking->starts_at->format('j M H:i'),
+                'title' => 'Appointment with '.$booking->customer_name.', '.$booking->starts_at->copy()->setTimezone($zone)->format('j M H:i'),
                 'what' => self::BOOKING_LABELS[$e->type],
                 'who' => $e->actor?->name,
                 'at' => $e->created_at,

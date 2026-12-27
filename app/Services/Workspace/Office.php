@@ -124,6 +124,37 @@ class Office
     }
 
     /**
+     * The departments as rooms: each counts what waits in it for this person, and says whether any of it is late. People with nothing to show
+     * is left out.
+     *
+     * @param  array{attention: list<array<string, mixed>>, attention_total: int, sources: list<string>, departments: list<array<string, mixed>>}  $office  the answer of for()
+     * @param  array{items: list<array<string, mixed>>, total: int}  $customers  Workspace::customers()
+     * @param  list<array<string, mixed>>  $today  Workspace::today()
+     * @return list<array<string, mixed>>
+     */
+    public static function rooms(array $office, array $customers, array $today): array
+    {
+        $attention = collect($office['attention']);
+        $rooms = [];
+
+        foreach ($office['departments'] as $d) {
+            if ($d['key'] === 'people' && $d['cards'] === [] && $d['idle'] === []) {
+                continue;
+            }
+
+            $platforms = $d['key'] === 'other'
+                ? collect($d['cards'])->pluck('platform')->concat(collect($d['idle'])->pluck('platform'))->all()
+                : (self::DEPARTMENTS[$d['key']]['platforms'] ?? []);
+            $lines = $attention->whereIn('platform', $platforms);
+            $need = $lines->count() + ($d['key'] === 'customers' ? $customers['total'] + collect($today)->where('urgent', true)->count() : 0);
+            $over = $lines->where('overdue', true)->count() > 0 || $lines->where('priority', 'critical')->count() > 0;
+            $rooms[] = [...$d, 'need' => $need, 'tone' => $over ? 'over' : ($need > 0 ? 'wait' : 'calm')];
+        }
+
+        return $rooms;
+    }
+
+    /**
      * A link that opens the record on its platform, signed in and in this company. The feed only keeps links on the platform's own https
      * host, so only the path travels; the platform's own permissions decide again when it opens.
      */

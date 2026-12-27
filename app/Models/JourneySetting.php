@@ -14,6 +14,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $employs
  * @property int|null $chosen_level
  * @property int|null $updated_by
+ * @property string|null $works how the business works, a key of HomeStage::WAYS
+ * @property string|null $home_stage the furthest homepage stage it has reached
+ * @property string|null $home_told the stage its owner has been told about
+ * @property string|null $home_view the view its owner chose instead
  */
 class JourneySetting extends Model
 {

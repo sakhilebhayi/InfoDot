@@ -21,6 +21,9 @@ use App\Services\Week\Repeats;
 use App\Services\Week\WeekFeature;
 use App\Services\Week\WeeklyReview;
 use App\Services\Workspace\CompanyActivity;
+use App\Services\Workspace\HomePanels;
+use App\Services\Workspace\HomeStage;
+use App\Services\Workspace\HomeStagesFeature;
 use App\Services\Workspace\Office;
 use App\Services\Workspace\PlatformActivityFeed;
 use App\Services\Workspace\Workspace;
@@ -43,13 +46,13 @@ class HomeController extends Controller
         $this->middleware(['auth', 'verified']);
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
         $user = auth()->user();
         $team = $user->currentTeam;
 
         if ($team instanceof Team && ! $team->personal_team && app(WorkspaceFeature::class)->available() && app(ProcessAccess::class)->isMember($user, $team)) {
-            return $this->workspace($user, $team);
+            return $this->workspace($user, $team, $request->query('view') === HomeStage::OFFICE);
         }
 
         return view('home', [
@@ -95,7 +98,7 @@ class HomeController extends Controller
      * company), never another one the person manages. The older journey panel and "Getting started" are not shown here: the journey desk and
      * the next steps replace them.
      */
-    private function workspace(User $user, Team $team): View
+    private function workspace(User $user, Team $team, bool $wantsOffice): View
     {
         $workspace = app(Workspace::class);
         $access = app(ProcessAccess::class);
@@ -134,7 +137,11 @@ class HomeController extends Controller
         $office = app(Office::class)->for($team, $user, $manages, $company['rows'], $today);
         $yard = app(Yard::class);
 
-        return view('workspace', [
+        // Guided onboarding G6: the page that follows where the business is, unless the whole office was asked for or chosen.
+        $stages = $work !== null && app(HomeStagesFeature::class)->available();
+        $home = $stages && ! $wantsOffice ? app(HomeStage::class)->for($team, $people->count(), $manages) : null;
+        $staff = $manages ? $yard->people($team, $people->take(12)->values()) : [];
+        $data = [
             'team' => $team,
             'role' => $user->ownsTeam($team) ? 'Owner' : $user->teamRole($team)?->name,
             'memberCount' => $people->count(),
@@ -156,7 +163,7 @@ class HomeController extends Controller
             // Digital office, B28: the week, who is in, how fresh each platform is, and the rooms the business could add.
             'week' => $yard->week($office['attention']),
             'booked' => $workspace->bookedThisWeek($team, $user),
-            'staff' => $manages ? $yard->people($team, $people->take(12)->values()) : [],
+            'staff' => $staff,
             'freshness' => app(PlatformActivityFeed::class)->freshness($team),
             'suggestions' => $company['can_manage'] ? $yard->suggestions($company['rows']) : [],
             // Market brief (owner 2026-12-15): questions in the business's field that no business has shared its experience on yet.
@@ -164,7 +171,38 @@ class HomeController extends Controller
             'field' => app(FieldQuestions::class)->field($team),
             // Business Growth Digest D2 (owner, 2026-12-15): asked once, inside InfoDot, never by email.
             'digestInvite' => app(DigestConsent::class)->shouldInvite($user),
-        ]);
+            // The way back from the office, for whoever has a homepage by stage to go back to.
+            'stages' => $stages && ($home === null || $home['view'] !== HomeStage::OFFICE),
+        ];
+
+        if ($home === null || $home['view'] === HomeStage::OFFICE) {
+            return view('workspace', $data + ['home' => $home]);
+        }
+
+        return view('workspace.home.show', $data + ['home' => $home, 'rooms' => Office::rooms($office, $data['customers'], $today)] + $this->panels($team, $user, $home, $staff, $manages));
+    }
+
+    /**
+     * Guided onboarding G6: only the panels this view shows are worked out.
+     *
+     * @param  array{view: string, stage: string, chosen: bool, notice: ?string, works: ?string}  $home
+     * @param  list<array<string, mixed>>  $staff
+     * @return array<string, mixed>
+     */
+    private function panels(Team $team, User $user, array $home, array $staff, bool $manages): array
+    {
+        $panels = app(HomePanels::class);
+        $skill = $home['view'] === HomeStage::SKILL;
+        $projects = ! $skill && $home['works'] === 'projects';
+
+        return [
+            'now' => $panels->now($team),
+            'path' => $skill ? $panels->path($team, $user) : [],
+            'days' => $skill || $projects ? [] : $panels->week($team, $user),
+            'weeks' => $projects ? $panels->weeks($team, $user) : [],
+            'crew' => $home['view'] === HomeStage::PEOPLE && $manages ? $panels->people($team, $user, $staff) : null,
+            'dailyList' => ! $skill && $manages && $home['works'] === 'counter' ? $panels->dailyList($team, $user) : null,
+        ];
     }
 
     /** Puts the "Getting started" block away for good. The steps themselves are never stored, only this choice. */
