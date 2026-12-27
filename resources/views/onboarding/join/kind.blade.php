@@ -10,7 +10,7 @@
     <form method="GET" action="{{ route('joining.kind') }}" role="search" class="ix-entry__form">
         <div class="ix-field">
             <label class="ix-label" for="join-q">{{ $label }}</label>
-            <input class="ix-input" id="join-q" name="q" type="search" maxlength="120" value="{{ $typed !== '' ? $typed : $chosen['words'] }}" placeholder="{{ $example }}" autocomplete="off" @if ($typed === '') autofocus @endif>
+            <input class="dsr-filter" id="join-q" name="q" type="search" maxlength="120" value="{{ $typed !== '' ? $typed : $chosen['words'] }}" placeholder="{{ $example }}" autocomplete="off" @if ($typed === '') autofocus @endif>
         </div>
         <button type="submit" class="ix-btn {{ $typed === '' ? 'ix-btn--primary' : 'ix-join__alt' }} ix-entry__go">Find it</button>
     </form>
