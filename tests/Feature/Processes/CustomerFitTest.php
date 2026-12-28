@@ -233,6 +233,7 @@ class CustomerFitTest extends TestCase
 
     public function test_setting_aside_is_closed_with_the_page(): void
     {
+        PlatformFeature::where('platform_key', 'infodot')->where('key', 'find_customers')->sole()->update(['state' => PlatformFeature::DEVELOPMENT]);
         [$owner, $team] = $this->business();
 
         $this->actingAs($owner)->post(route('business.customer-methods.set-aside', [$team, 'getting-found-on-google-maps']))->assertNotFound();
