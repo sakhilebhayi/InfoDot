@@ -27,6 +27,9 @@ class ProcessTemplateBatchTwoTest extends TestCase
     /** The stages allowed when a batch has more than one, instead of STAGE. */
     protected const STAGES = [];
 
+    /** Whether the batch also has the four sections of a way of finding customers. */
+    protected const EXTRA = false;
+
     /** The ten titles approved in docs/programme/business-journey/CATALOGUE.md, numbers 1 to 10. */
     protected const SLUGS = [
         'testing-a-business-idea',
@@ -80,6 +83,12 @@ class ProcessTemplateBatchTwoTest extends TestCase
             $this->assertArrayHasKey($t->function, ProcessTemplate::FUNCTIONS, $t->slug);
 
             foreach (ProcessShape::SECTIONS as $field => $rule) {
+                // The four sections of a way of finding customers are for those only (ProcessTemplateCustomerMethodsTest).
+                if (in_array($field, ProcessShape::EXTRA_SECTIONS, true) && ! static::EXTRA) {
+                    $this->assertNull($t->{$field}, $t->slug.' '.$field);
+
+                    continue;
+                }
                 $this->assertNotEmpty(trim((string) $t->{$field}), $t->slug.' has no '.$field);
                 $this->assertLessThanOrEqual($rule['max'], mb_strlen((string) $t->{$field}), $t->slug.' '.$field.' is too long');
             }
@@ -155,7 +164,7 @@ class ProcessTemplateBatchTwoTest extends TestCase
         foreach (ProcessTemplate::all() as $t) {
             $words = json_encode($t->only([
                 'title', 'summary', 'purpose', 'trigger', 'involved', 'resources', 'documents', 'dot_tools', 'expected_outcome', 'measures', 'steps',
-                'prerequisites', 'required_information', 'approvers', 'duration', 'common_mistakes', 'completion_criteria', 'indicators',
+                'prerequisites', 'required_information', 'approvers', 'duration', 'common_mistakes', 'completion_criteria', 'indicators', ...ProcessShape::EXTRA_SECTIONS,
             ]), JSON_UNESCAPED_UNICODE);
             $this->assertDoesNotMatchRegularExpression('/[\x{2013}\x{2014}]/u', $words, $t->slug.' has a dash');
             $this->assertDoesNotMatchRegularExpression('/\b(crucial|seamless|robust|leverage|streamline|empower|journey|unlock|delve)\b/i', $words, $t->slug);

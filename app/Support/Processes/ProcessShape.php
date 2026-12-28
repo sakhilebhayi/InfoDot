@@ -88,7 +88,19 @@ final class ProcessShape
         'completion_criteria' => ['label' => 'When it is complete', 'max' => 1000, 'hint' => 'How anyone can tell it is finished'],
         'measures' => ['label' => 'How you check it went well', 'max' => 1000, 'hint' => ''],
         'common_mistakes' => ['label' => 'Common mistakes', 'max' => 1000, 'hint' => 'What usually goes wrong, and how to avoid it'],
+        'examples' => ['label' => 'Examples', 'max' => 2000, 'hint' => 'How different businesses do it'],
+        'scripts' => ['label' => 'Words you can use', 'max' => 2000, 'hint' => 'What to say or write'],
+        'troubleshooting' => ['label' => 'If it is not working', 'max' => 2000, 'hint' => 'What you see, and what to change'],
+        'improvement' => ['label' => 'How to do it better', 'max' => 2000, 'hint' => 'What to try once it works'],
     ];
+
+    /**
+     * The sections a way of finding customers has on top of the others (customer acquisition C1). Any process may use them; most do not, so
+     * the editor offers them only where they are filled in, and a page shows them after the steps.
+     *
+     * @var list<string>
+     */
+    public const EXTRA_SECTIONS = ['examples', 'scripts', 'troubleshooting', 'improvement'];
 
     /** At most this many success indicators on one process. */
     public const MAX_INDICATORS = 8;

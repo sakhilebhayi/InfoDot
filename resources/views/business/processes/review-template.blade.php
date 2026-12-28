@@ -1,7 +1,7 @@
 @php
     $steps = array_values(array_filter(old('steps', $template->steps), fn ($s) => is_array($s)));
     $statusNames = ['in_review' => 'Waiting for review', 'published' => 'Published', 'withdrawn' => 'Withdrawn'];
-    $wide = ['purpose', 'prerequisites', 'required_information', 'involved', 'resources', 'documents', 'expected_outcome', 'completion_criteria', 'measures', 'common_mistakes', 'sources'];
+    $wide = ['purpose', 'prerequisites', 'required_information', 'involved', 'resources', 'documents', 'expected_outcome', 'completion_criteria', 'measures', 'common_mistakes', ...\App\Support\Processes\ProcessShape::EXTRA_SECTIONS, 'sources'];
 @endphp
 <x-app-layout :title="'Review: '.$template->title">
     <a class="ix-back" href="{{ route('process-templates.review') }}"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Process templates</a>
@@ -66,7 +66,7 @@
                 <div class="ix-field">
                     <label class="ix-label" for="t-{{ $field }}">{{ $label }}</label>
                     @if (in_array($field, $wide, true))
-                        <textarea class="ix-textarea" id="t-{{ $field }}" name="{{ $field }}" rows="4" maxlength="{{ $field === 'sources' ? 4000 : 1000 }}" @required($field === 'sources')>{{ old($field, $template->getAttribute($field)) }}</textarea>
+                        <textarea class="ix-textarea" id="t-{{ $field }}" name="{{ $field }}" rows="4" maxlength="{{ $field === 'sources' ? 4000 : \App\Support\Processes\ProcessShape::SECTIONS[$field]['max'] }}" @required($field === 'sources')>{{ old($field, $template->getAttribute($field)) }}</textarea>
                         @if ($field === 'sources')<p class="ix-hint">One source per line, written as the page's name, a colon, then its address.</p>@endif
                     @else
                         <input class="ix-input" id="t-{{ $field }}" name="{{ $field }}" type="text" maxlength="{{ $field === 'dot_tools' ? 500 : (\App\Support\Processes\ProcessShape::SECTIONS[$field]['max'] ?? 255) }}" value="{{ old($field, $template->getAttribute($field)) }}">

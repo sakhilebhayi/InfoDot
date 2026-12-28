@@ -14,6 +14,7 @@ use App\Http\Controllers\DigestConsentController;
 use App\Http\Controllers\Earn\CopyAndChallengeController;
 use App\Http\Controllers\Earn\EarnController;
 use App\Http\Controllers\Earn\PartnerController;
+use App\Http\Controllers\FindCustomersController;
 use App\Http\Controllers\Gigs\GigsController;
 use App\Http\Controllers\HomepageEventController;
 use App\Http\Controllers\JoinLinkController;
@@ -63,6 +64,9 @@ Route::get('/business-processes/{template}', [ProcessLibraryController::class, '
 
 // "What do you know how to do?" (owner brief 2026-12-26, skills to business): from a skill to the businesses it can become.
 Route::get('/skills', SkillsController::class)->middleware('throttle:60,1,skills')->name('skills');
+
+// "Find your customers" (owner brief 2026-12-27, customer acquisition C1): the ways of finding customers, behind the find_customers switch.
+Route::get('/find-your-customers', FindCustomersController::class)->middleware('throttle:60,1,find-customers')->name('find-customers');
 
 // The Business Growth Digest (owner brief 2026-12-15): published editions and their Atom feeds.
 Route::get('/digest/unsubscribe/{user}', [DigestConsentController::class, 'unsubscribe'])->whereNumber('user')->middleware(['signed', 'throttle:30,1,digest.unsubscribe'])->name('digest.unsubscribe');

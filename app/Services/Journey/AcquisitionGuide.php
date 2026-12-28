@@ -34,6 +34,7 @@ final class AcquisitionGuide
             ['key' => 'find', 'title' => 'Be easy to find', 'intro' => 'Give customers a page to land on and a way to reach you.', 'items' => [
                 ['title' => 'Make your business page public', 'detail' => 'A public page is listed in the directory and opens without signing in.', 'done' => $f['public'], 'url' => $edit, 'action' => 'Choose who can see it'],
                 ['title' => 'Accept enquiries', 'detail' => 'Switch this on so a visitor can write to you from your page.', 'done' => $f['accepts'], 'url' => $edit, 'action' => 'Allow enquiries'],
+                ...(app(FindCustomersFeature::class)->available() ? [['title' => 'Choose a way to find customers', 'detail' => 'Each one has the steps, the words to use and what to change when it is not working.', 'done' => null, 'url' => route('find-customers'), 'action' => 'See the ways']] : []),
                 ['title' => 'Read about marketing and sales', 'detail' => 'Practical ways other businesses found their first customers.', 'done' => null, 'url' => $read('marketing-and-sales'), 'action' => 'Open the topic'],
             ]],
             ['key' => 'convert', 'title' => 'Turn interest into sales', 'intro' => 'Answer quickly and follow up.', 'items' => [

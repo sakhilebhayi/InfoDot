@@ -28,7 +28,7 @@ class LinkRecordTest extends TestCase
     private function slugs(): array
     {
         $slugs = [];
-        foreach ([...(array) glob(database_path('processes/templates_*.php')), ...(array) glob(database_path('processes/industry_*.php'))] as $path) {
+        foreach ([...(array) glob(database_path('processes/templates_*.php')), ...(array) glob(database_path('processes/industry_*.php')), ...(array) glob(database_path('processes/method_*.php'))] as $path) {
             $slugs = [...$slugs, ...array_keys(require $path)];
         }
 

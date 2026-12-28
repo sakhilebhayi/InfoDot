@@ -123,6 +123,11 @@
                     @endforeach
                 </div>
             @endforeach
+            {{-- Written in the library for a way of finding customers: offered where there is something to edit. --}}
+            @foreach ($shape::EXTRA_SECTIONS as $field)
+                @continue(blank(old($field, $source?->getAttribute($field))))
+                @include('business.processes._section-field', ['field' => $field, 'value' => old($field, $source?->getAttribute($field))])
+            @endforeach
 
             @include('business.processes._measures-platforms', ['indicators' => $indicators, 'chosenPlatforms' => $chosenPlatforms])
         </fieldset>
