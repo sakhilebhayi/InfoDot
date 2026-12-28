@@ -11,7 +11,7 @@ BluePin Inc is the responsible party for the personal information InfoDot proces
 We collect the information you give us directly, and a small amount generated automatically by using the platform:
 
 - **Account information** — your name, email address, password (stored as a salted hash, never in plain text), and optionally a profile photo.
-- **Team information** — if you create or join a Team, the team's name and its membership list.
+- **Team information** — if you create or join a Team, the team's name and its membership list. If the business uses departments, also which ones you are in and whether you lead one, which people in the business can see.
 - **Content you post** — Questions, Solutions, Steps, comments, and likes are public by design and are visible to every InfoDot user and, where a Solution or Question is shared, to visitors browsing that content.
 - **Associates** — your connections to other members, tracked in both directions (who you're connected to, and who is connected to you).
 - **Files you upload** — if your team uses InfoDot's file storage, the files and folders you or your teammates upload.
@@ -66,15 +66,26 @@ We delete answers older than 24 months the next time anyone saves an answer, so 
 
 We also keep the business's milestones, such as the first time it finished a process or a goal it reached, for as long as the business is on InfoDot.
 
-## 8. Ecosystem single sign-on
+## 8. When you ask a business for something
+
+When you send a business an enquiry through InfoDot, the business keeps the conversation in its inbox. It can also keep notes for itself that you do not see:
+
+- **If you want to buy something:** how far the sale is, what it may be worth, when, and why it did not go ahead.
+- **If you need help with something you bought:** how urgent it is and when to answer by. When the business marks it as solved, we ask you whether it was, and the business sees your answer.
+
+The business's owner and administrators see these notes, and so does the person the enquiry was given to.
+
+When you ask a business about buying something by phone, in person or another way, that business may record your name, how to reach you and what you asked for in its InfoDot sales list, so that it can answer you. Only its owner, its administrators and the person handling your request can see it. InfoDot does not contact you or use these details for anything else. They are removed when the business removes them, or 24 months after the last change. To have them removed sooner, ask the business, or contact us.
+
+## 9. Ecosystem single sign-on
 
 When you use InfoDot to sign in to another Dot Ecosystem platform, InfoDot issues that platform a short-lived, single-use authentication token (valid for a few minutes, scoped to a single permission, and deleted immediately after use). This token lets the connected platform confirm who you are without you re-entering a password — it does not hand your password to the connected platform, and every connected platform is itself a Dot Ecosystem product bound by this same Privacy Policy.
 
-## 9. Cookies
+## 10. Cookies
 
 InfoDot uses a small number of strictly necessary cookies to keep you signed in and to protect your account and forms from cross-site attacks, and one optional first-party cookie that remembers a referral code or campaign tag for up to 30 days when you arrive through a tagged link. See our [Cookie Policy](/cookies) for the full list and what each one does.
 
-## 10. How long we keep your information
+## 11. How long we keep your information
 
 We keep your account information for as long as your account is active. If you delete your account, we remove your personal account information; content you posted publicly (Questions, Solutions, comments) may be retained in de-identified or attributed-to-a-deleted-account form so that discussions other members relied on remain intact, unless you specifically ask us to remove individual posts as well.
 
@@ -82,11 +93,11 @@ We keep the record of your digest choices for as long as you have an account, an
 
 We keep questions asked of the Business Guide linked to your account for 30 days, then keep them without any link to you.
 
-## 11. How we protect your information
+## 12. How we protect your information
 
 Passwords are hashed, never stored in plain text. Ecosystem sign-on tokens are short-lived and single-use. We apply reasonable technical and organisational security measures appropriate to the information we hold, and we expect the same of every platform in the Dot Ecosystem. No system is completely secure, and we can't guarantee absolute security.
 
-## 12. Your rights under POPIA
+## 13. Your rights under POPIA
 
 As a data subject under POPIA, you have the right to:
 
@@ -99,14 +110,14 @@ As a data subject under POPIA, you have the right to:
 
 To exercise any of these rights, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
 
-## 13. Children
+## 14. Children
 
 InfoDot is not directed at children, and we do not knowingly collect personal information from children without the consent of a parent or guardian as required by POPIA. If you believe a child has provided us with personal information, please contact us and we will act promptly.
 
-## 14. Changes to this policy
+## 15. Changes to this policy
 
 We may update this Privacy Policy from time to time. We'll change the "Last updated" date above when we do, and for material changes we'll take reasonable steps to let you know before they take effect.
 
-## 15. Contact us
+## 16. Contact us
 
 Questions about this Privacy Policy or how we handle your personal information can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za), or via our [Contact page](/contact).
