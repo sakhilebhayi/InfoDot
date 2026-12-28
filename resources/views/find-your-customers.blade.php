@@ -16,6 +16,17 @@
             <p class="ix-alert" role="status">{{ session('status') }}</p>
         @endif
 
+        @if ($running->isNotEmpty())
+            <section class="fc-now" aria-labelledby="now-h">
+                <h2 id="now-h">You are trying</h2>
+                <ul role="list">
+                    @foreach ($running as $run)
+                        <li><a href="{{ route('business.processes.run', [$team, $run]) }}#customer-try">{{ $run->process->name }}</a>@if ($run->customerTry?->until) <span>until {{ $run->customerTry->until->format('j F') }}</span>@endif</li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+
         @if ($total > 0)
             <form class="fc-ask" method="GET" action="{{ route('find-customers') }}" aria-label="What suits your business">
                 <div class="ix-field">

@@ -7,6 +7,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Services\Enquiries\EnquiryProcesses;
+use App\Services\Journey\CustomerTries;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\NextProcesses;
 use App\Services\Processes\ProcessAccess;
@@ -38,6 +39,10 @@ class ProcessRunController extends Controller
             'assignees.*' => ['nullable', 'integer'],
         ]);
 
+        // Customer acquisition C3: a way of finding customers can start with a plan.
+        $tries = app(CustomerTries::class);
+        $plan = $tries->isWay($process) ? CustomerTries::plan($request) : null;
+
         $members = $this->processes->members($team);
         foreach ($data['assignees'] ?? [] as $i => $id) {
             if ($id !== null && ! $members->has((int) $id)) {
@@ -46,6 +51,9 @@ class ProcessRunController extends Controller
         }
 
         $run = $this->processes->startRun($process, $request->user(), $data['label'] ?? null, array_map(fn ($v) => $v === null ? null : (int) $v, $data['assignees'] ?? []));
+        if ($plan !== null) {
+            $tries->savePlan($run, $plan);
+        }
         $this->work->sendSoon($run);
 
         $sending = $this->work->sendable($run)->count();
@@ -73,6 +81,7 @@ class ProcessRunController extends Controller
             'work' => $this->work,
             'enquiry' => app(EnquiryProcesses::class)->enquiryFor($run, $user),
             'roleNames' => BusinessProcessController::roles(),
+            'trying' => app(CustomerTries::class)->card($run, $user),
             'next' => app(NextProcesses::class)->after($run),
             // Guided onboarding G5: the business's answer to whether it worked, behind its own switch. A list that
             // comes round most days is not asked about.

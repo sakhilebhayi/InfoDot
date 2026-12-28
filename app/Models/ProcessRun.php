@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -31,6 +32,7 @@ use Illuminate\Support\Str;
  * @property-read BusinessProcessVersion $version
  * @property-read User|null $starter
  * @property-read Collection<int, ProcessRunStep> $steps
+ * @property-read CustomerTry|null $customerTry
  */
 class ProcessRun extends Model
 {
@@ -79,6 +81,12 @@ class ProcessRun extends Model
     public function steps(): HasMany
     {
         return $this->hasMany(ProcessRunStep::class, 'run_id')->orderBy('position');
+    }
+
+    /** @return HasOne<CustomerTry, $this> set when the process is a way of finding customers */
+    public function customerTry(): HasOne
+    {
+        return $this->hasOne(CustomerTry::class, 'run_id');
     }
 
     public function isOpen(): bool
