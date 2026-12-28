@@ -287,6 +287,46 @@ return [
             ['label' => 'later', 'when' => $new, 'reason' => 'You need customers first. Then ask what else they need.'],
             ['label' => 'fits', 'when' => [], 'rank' => 44, 'reason' => 'They know how you work. Many may not know what else you do.'],
         ],
+        // C6, second batch.
+        'giving-talks-and-workshops' => [
+            ['label' => 'unlikely', 'when' => ['stock' => true, 'buyers' => ['passers_by']], 'reason' => 'A talk takes hours, and a small sale leaves little. A display in the shop may do more.'],
+            ['label' => 'fits', 'when' => ['buyers' => ['businesses', 'government']], 'rank' => 52, 'reason' => 'People who hire you want to know how you think. A talk shows them.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 69, 'reason' => 'Useful if customers ask the same question again and again.'],
+        ],
+        'demonstrating-what-you-sell' => [
+            ['label' => 'fits', 'when' => ['stock' => true], 'rank' => 47, 'reason' => 'You have something people can hold and try before they pay.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 71, 'reason' => 'For something people doubt until they see it work.'],
+        ],
+        'exhibiting-at-a-trade-show' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'A stand costs a lot. First find out what sells and what a customer is worth.'],
+            ['label' => 'fits', 'when' => ['buyers' => ['businesses']], 'rank' => 76, 'reason' => 'Buyers from one industry come to one hall. Visit the show before you book.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => ['homes', 'passers_by', 'online', 'government']], 'reason' => 'Trade shows are for selling to businesses. A market or a home show is closer to your buyers.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 86, 'reason' => 'Only if other businesses buy from you.'],
+        ],
+        'making-short-videos-to-find-customers' => [
+            ['label' => 'fits', 'when' => ['buyers' => $public], 'rank' => 56, 'reason' => 'People can watch you work, or see the goods in use, before they know you.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 74, 'reason' => 'Good for answering questions. A business buyer takes longer to act on one.'],
+        ],
+        'advertising-with-flyers-and-local-media' => [
+            ['label' => 'fits', 'when' => ['buyers' => ['homes', 'passers_by']], 'rank' => 63, 'reason' => 'Your customers live close by, so you can choose the streets.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => ['businesses', 'government', 'online']], 'reason' => 'You would pay to reach many people who do not need this.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 80, 'reason' => 'For something people in one area can use this month.'],
+        ],
+        'selling-through-resellers-and-agents' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'First sell it yourself, so that you know the costs and the questions.'],
+            ['label' => 'unlikely', 'when' => ['jobs' => true], 'reason' => 'Your work depends on you. Partners who pass on your name fit better.'],
+            ['label' => 'fits', 'when' => ['stock' => true, 'buyers' => ['online', 'businesses']], 'rank' => 59, 'reason' => 'A shop or agent can offer your goods where you have nobody.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 83, 'reason' => 'For something others can explain, with enough left to share.'],
+        ],
+        'joining-an-industry-association' => [
+            ['label' => 'fits', 'when' => ['jobs' => true, 'buyers' => ['businesses', 'government']], 'rank' => 57, 'reason' => 'Some buyers look for a member of a trade body before they choose.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => $public], 'reason' => 'People who shop for themselves rarely look at a list of members.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 81, 'reason' => 'Useful if your buyers ask which body you belong to.'],
+        ],
+        'winning-back-past-customers' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'Nobody has left yet. Keep a record of who buys, so that you notice.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 49, 'reason' => 'They bought before. Find out why they stopped.'],
+        ],
     ],
 
     'by_hand' => [
