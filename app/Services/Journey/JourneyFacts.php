@@ -86,7 +86,7 @@ class JourneyFacts
             $fact = match (true) {
                 $condition === 'lacks' => $facts['holds'] ?? [],
                 $condition === 'employees_below' => $facts['employees'] ?? null,
-                in_array($condition, ['employees', 'challenges', 'objectives', ...self::ONE_OF, ...self::YES_OR_NO], true) => $facts[$condition] ?? null,
+                in_array($condition, ['employees', 'challenges', 'objectives', 'buyers', ...self::ONE_OF, ...self::YES_OR_NO], true) => $facts[$condition] ?? null,
                 default => false,
             };
 
@@ -101,7 +101,7 @@ class JourneyFacts
                 in_array($condition, self::YES_OR_NO, true) => $fact === $wanted,
                 $condition === 'employees' => (int) $fact >= max(1, (int) $wanted),
                 $condition === 'employees_below' => (int) $fact < (int) $wanted,
-                $condition === 'challenges', $condition === 'objectives' => array_intersect((array) $fact, (array) $wanted) !== [],
+                $condition === 'challenges', $condition === 'objectives', $condition === 'buyers' => array_intersect((array) $fact, (array) $wanted) !== [],
                 $condition === 'lacks' => array_intersect((array) $fact, (array) $wanted) === [],
                 default => false,
             };

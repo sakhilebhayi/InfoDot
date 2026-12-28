@@ -1,14 +1,61 @@
-{{-- "Find your customers" (owner brief 2026-12-27, customer acquisition C1). Each way is a published process of the library
-     (App\Support\Processes\CustomerMethods). Inside a business a way opens there, ready to use; for a visitor it opens the public page. --}}
+{{-- "Find your customers" (owner brief 2026-12-27, customer acquisition C1 and C2). Each way is a published process of the library
+     (App\Support\Processes\CustomerMethods). Inside a business a way opens there, ready to use; for a visitor it opens the public page.
+     With answers, the ways are in the order that suits them (App\Services\Journey\CustomerFit): a view of the same page, so it is not indexed. --}}
 @php
     $open = fn (\App\Models\ProcessTemplate $way): string => $team ? route('business.processes.template', [$team, $way]) : route('process-library.show', $way);
 @endphp
 <x-public-layout title="Find your customers" band="PROCESSES" crumb="Find your customers" :trail="[['Business process templates', route('process-library')]]" description="Practical ways for a South African business to find customers and win their business, each with the steps, the words to use and what the law asks first.">
+    @if ($asked || $order !== null)
+        @push('meta')<meta name="robots" content="noindex">@endpush
+    @endif
     <article class="ix-prose pl-page sk-page fc-page">
         <h1 class="ix-h1 pg-title">Find your customers</h1>
         <p class="ix-lede">Choose one way, do it properly for a few weeks and write down what it brings. Then keep it, change it or try another.</p>
 
-        @if ($starts->isNotEmpty())
+        @if (session('status'))
+            <p class="ix-alert" role="status">{{ session('status') }}</p>
+        @endif
+
+        @if ($total > 0)
+            <form class="fc-ask" method="GET" action="{{ route('find-customers') }}" aria-label="What suits your business">
+                <div class="ix-field">
+                    <label class="ix-label" for="fc-kind">What kind of business?</label>
+                    <select class="ix-select" id="fc-kind" name="kind">
+                        <option value="">Choose one</option>
+                        @foreach ($kinds as $key => $kind)<option value="{{ $key }}" @selected($answers['kind'] === $key)>{{ $kind['name'] }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="ix-field">
+                    <label class="ix-label" for="fc-have">Do you have customers yet?</label>
+                    <select class="ix-select" id="fc-have" name="have">
+                        <option value="">Choose one</option>
+                        @foreach (\App\Services\Journey\CustomerFit::HAVE as $key => $label)<option value="{{ $key }}" @selected($answers['have'] === $key)>{{ $label }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="ix-field">
+                    <label class="ix-label" for="fc-spend">Can you spend money on it now?</label>
+                    <select class="ix-select" id="fc-spend" name="spend">
+                        <option value="yes" @selected($answers['spend'])>Yes, or not sure</option>
+                        <option value="no" @selected(! $answers['spend'])>No</option>
+                    </select>
+                </div>
+                <button type="submit" class="ix-btn ix-btn--primary">Show what suits me</button>
+            </form>
+            @if ($team && ! $asked && $answers['kind'] === null && Route::has('business.journey.kind') && app(\App\Services\Journey\JourneyFitFeature::class)->available())
+                <p class="fc-note">InfoDot does not know what kind of business {{ $team->name }} is. <a href="{{ route('business.journey.kind', $team) }}">Say it once</a> and this page fills in by itself.</p>
+            @elseif ($asked && $order === null)
+                <p class="fc-note" role="status">Choose the kind of business, or say whether you have customers, to see what suits you.</p>
+            @elseif ($order !== null)
+                <p class="fc-note">@if ($team && ! $asked)Filled in from what {{ $team->name }} told InfoDot. @endif<a href="{{ route('find-customers', ['all' => 1]) }}">See all the ways by group</a></p>
+            @endif
+        @endif
+
+        @if ($order !== null)
+            @include('_find-customers-order')
+        @endif
+
+        @if ($groups->isNotEmpty())
+            @if ($starts->isNotEmpty())
             <section class="pl-stage" aria-labelledby="starts-h">
                 <h2 id="starts-h">Where are you now?</h2>
                 <ul class="fc-starts" role="list">
@@ -27,6 +74,7 @@
                     @endforeach
                 </ul>
             </section>
+            @endif
 
             <section class="pl-stage" aria-labelledby="ways-h">
                 <h2 id="ways-h">All the ways <span class="pl-stage__count">{{ $total }}</span></h2>
@@ -51,7 +99,7 @@
                     </div>
                 @endforeach
             </section>
-        @else
+        @elseif ($order === null)
             <p class="sk-empty">The first ways are being checked before they are published. Until then, the <a href="{{ route('topics.show', 'marketing-and-sales') }}">answers on marketing and sales</a> can help.</p>
         @endif
 

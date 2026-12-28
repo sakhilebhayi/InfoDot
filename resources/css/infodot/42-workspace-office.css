@@ -655,9 +655,26 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .fc-group .pl-list li p { margin: 4px 0 0; }
 .fc-page .fc-takes { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
 .fc-takes strong { display: block; color: var(--ix-warn); font-weight: 600; }
+/* C2: three questions, then the ways in the order that suits the answers. The first three are set larger; the last two lists stay quiet. */
+.fc-ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 16px; align-items: end; margin: 32px 0 0; }
+.fc-ask .ix-field { margin: 0; }
+.fc-page .fc-note { margin: 12px 0 0; color: var(--ix-text-2); }
+.fc-order .pl-list li { grid-template-columns: minmax(0, 1fr) 190px; align-items: start; }
+.fc-order .pl-list li p { margin: 4px 0 0; }
+.fc-order .fc-takes > p { margin: 0; font-size: inherit; }
+.fc-order--start .pl-list { border-top: 2px solid var(--ix-text); }
+.fc-order--start .pl-list li { padding-block: 18px; }
+.fc-order--start .pl-list__title { font-size: var(--dot-text-h4-size); line-height: 1.35; }
+.fc-aside { margin: 2px 0 0; padding: 4px 0; border: 0; background: none; color: var(--ix-text-2); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fc-aside:hover { color: var(--ix-text); }
+.fc-aside:active { opacity: .7; }
 @media (max-width: 768px) {
     .fc-starts > li,
+    .fc-order .pl-list li,
+    .fc-ask,
     .fc-group .pl-list li { grid-template-columns: minmax(0, 1fr); }
+    .fc-ask .ix-btn { width: 100%; margin: 0; }
+    .fc-aside { padding: 10px 0; }
     .fc-page .fc-starts li li a { padding: 10px 0; }
     .fc-page .fc-takes { margin-top: 6px; }
     .fc-group > div > p { margin-bottom: 12px; }

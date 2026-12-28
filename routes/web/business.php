@@ -31,6 +31,7 @@ use App\Http\Controllers\DecisionsController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DidItWorkController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\FindCustomersController;
 use App\Http\Controllers\HomeStageController;
 use App\Http\Controllers\IdentityDeskController;
 use App\Http\Controllers\JourneyDeskController;
@@ -168,6 +169,12 @@ Route::prefix('/business/{team:uuid}/journey')->name('business.journey')->group(
     Route::post('/setup/level', [JourneySetupController::class, 'chooseLevel'])->middleware('throttle:30,1,business.journey.write')->name('.setup.level');
     Route::post('/templates/{template}/start', [JourneyDeskController::class, 'start'])->middleware('throttle:10,1,business.processes.write')->name('.start');
     Route::post('/setup/levels/{level}', [JourneySetupController::class, 'answer'])->whereNumber('level')->middleware('throttle:30,1,business.journey.write')->name('.setup.answer');
+});
+
+// Customer acquisition C2: a way of finding customers the business does not want suggested, behind the find_customers switch.
+Route::prefix('/business/{team:uuid}/customer-methods/{slug}')->name('business.customer-methods')->controller(FindCustomersController::class)->middleware('throttle:30,1,business.customer-methods')->group(function () {
+    Route::post('/set-aside', 'setAside')->name('.set-aside');
+    Route::post('/bring-back', 'bringBack')->name('.bring-back');
 });
 
 // Business Operating System R5: what waits for this person's decision, behind the decisions switch.
