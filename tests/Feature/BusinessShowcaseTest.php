@@ -7,6 +7,7 @@ use App\Models\BusinessAnnouncement;
 use App\Models\BusinessProfileEvent;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -217,5 +218,15 @@ class BusinessShowcaseTest extends TestCase
 
         $this->get($this->url('/edit'))->assertSee('Recent changes')->assertSee('added an offering: Borehole drilling');
         $this->actingAs($this->editor)->get($this->url('/edit'))->assertForbidden();
+    }
+
+    public function test_just_after_midnight_an_announcement_ends_tomorrow_at_the_earliest_in_south_africa(): void
+    {
+        $this->travelTo('2026-12-28 22:49:00'); // 29 December, 00:49, in South Africa
+        $post = fn (string $day) => $this->actingAs($this->owner)->post($this->url('/announcements'), ['title' => 'Closed for stocktake', 'body' => 'We are back the day after.', 'ends_at' => $day]);
+
+        $post('2026-12-29')->assertSessionHasErrors('ends_at');
+        $post('2026-12-30')->assertSessionHasNoErrors();
+        $this->assertSame('2026-12-29', Rhythm::today()->toDateString());
     }
 }

@@ -15,6 +15,7 @@ use App\Services\Knowledge\InAppNotices;
 use App\Support\Departments;
 use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
+use App\Support\Processes\Rhythm;
 use App\Support\TeamRoles;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -238,7 +239,7 @@ final class ProcessDrafts
                 'status' => BusinessProcess::APPROVED,
                 'current_version_id' => $draft->id,
                 'name' => $draft->name,
-                'next_review_on' => $process->review_months ? today()->addMonthsNoOverflow($process->review_months) : $process->next_review_on,
+                'next_review_on' => $process->review_months ? Rhythm::today()->addMonthsNoOverflow($process->review_months) : $process->next_review_on,
             ]);
 
             BusinessProcessEvent::record($process, $user, 'approved', ['version' => $draft->number]);

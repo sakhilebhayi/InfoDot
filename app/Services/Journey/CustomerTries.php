@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Enquiries\SalesPipeline;
 use App\Services\Processes\ProcessAccess;
 use App\Support\Processes\CustomerMethods;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -39,7 +40,7 @@ class CustomerTries
         $data = $request->validate([
             'who' => ['nullable', 'string', 'max:160'],
             'target' => ['nullable', 'integer', 'min:1', 'max:1000000'],
-            'until' => ['nullable', 'date', 'after_or_equal:today'],
+            'until' => ['nullable', 'date', 'after_or_equal:'.Rhythm::today()->toDateString()],
             'budget' => ['nullable', 'integer', 'min:0', 'max:999999999'],
             'changing' => ['nullable', 'string', 'max:300'],
         ], ['until.after_or_equal' => 'Choose today or a later date.'], ['who' => 'who it is for', 'target' => 'how many people', 'until' => 'the date', 'budget' => 'what you will spend', 'changing' => 'what you will change']);

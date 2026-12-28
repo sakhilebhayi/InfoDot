@@ -43,7 +43,7 @@
                 </div>
                 <div class="ix-field">
                     <label class="ix-label" for="due_on">Needed by</label>
-                    <input class="ix-input" id="due_on" name="due_on" type="date" min="{{ now()->addDay()->toDateString() }}" value="{{ old('due_on') }}" required>
+                    <input class="ix-input" id="due_on" name="due_on" type="date" min="{{ \App\Support\Processes\Rhythm::today()->addDay()->toDateString() }}" value="{{ old('due_on') }}" required>
                     @error('due_on')<p class="ix-error" role="alert">{{ $message }}</p>@enderror
                 </div>
                 <div class="ix-actions"><button class="ix-btn ix-btn--primary" type="submit">Post the gig</button></div>

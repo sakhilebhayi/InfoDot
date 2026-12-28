@@ -241,7 +241,7 @@ class BusinessProcessTest extends TestCase
     {
         $process = $this->approvedProcess();
         $this->actingAs($this->owner)->post(route('business.processes.settings', [$this->team, $process]), ['owner_id' => $this->manager->id, 'review_months' => 6])->assertRedirect();
-        $this->assertTrue($process->fresh()->next_review_on->isSameDay(today()->addMonthsNoOverflow(6)));
+        $this->assertTrue($process->fresh()->next_review_on->isSameDay(Rhythm::today()->addMonthsNoOverflow(6)));
 
         Carbon::setTestNow(now()->addMonths(6)->addDay());
         $service = app(ProcessService::class);
@@ -250,7 +250,7 @@ class BusinessProcessTest extends TestCase
         $this->assertTrue(UserNotice::where(['user_id' => $this->manager->id, 'kind' => UserNotice::PROCESS_REVIEW_DUE])->exists());
 
         $this->actingAs($this->manager)->post(route('business.processes.reviewed', [$this->team, $process]))->assertRedirect();
-        $this->assertTrue($process->fresh()->next_review_on->isAfter(today()));
+        $this->assertTrue($process->fresh()->next_review_on->isAfter(Rhythm::today()));
         Carbon::setTestNow();
     }
 

@@ -15,6 +15,7 @@ use App\Services\Gigs\GigFeature;
 use App\Services\Gigs\GigPayments;
 use App\Services\Gigs\GigRefused;
 use App\Services\Privacy\GigDataExporter;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -169,7 +170,7 @@ class GigsController extends Controller
             'brief' => ['required', 'string', 'min:30', 'max:3000'],
             'category' => ['required', Rule::in(array_keys(config('gigs.categories')))],
             'price' => ['required', 'numeric', "min:$min", "max:$max"],
-            'due_on' => ['required', 'date', 'after_or_equal:tomorrow', 'before:'.now()->addMonths(3)->toDateString()],
+            'due_on' => ['required', 'date', 'after_or_equal:'.Rhythm::today()->addDay()->toDateString(), 'before:'.Rhythm::today()->addMonths(3)->toDateString()],
         ], [
             'brief.min' => 'Say what you need in a little more detail, at least 30 characters, so people know exactly what to deliver.',
             'price.min' => "The smallest gig is R$min.",

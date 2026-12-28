@@ -131,7 +131,7 @@
                     </div>
                     <div class="ix-field">
                         <label class="ix-label" for="grant-until">Last day (optional)</label>
-                        <input id="grant-until" name="until" type="date" class="ix-input" min="{{ now()->addDay()->toDateString() }}" value="{{ $form === 'grant' ? old('until') : '' }}">
+                        <input id="grant-until" name="until" type="date" class="ix-input" min="{{ \App\Support\Processes\Rhythm::today()->addDay()->toDateString() }}" value="{{ $form === 'grant' ? old('until') : '' }}">
                     </div>
                 </div>
                 @include('admin.platforms._reason', ['id' => 'grant-reason', 'sticky' => $form === 'grant'])
