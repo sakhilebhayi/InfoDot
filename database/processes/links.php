@@ -2107,6 +2107,54 @@ return [
             'setting-prices-that-cover-your-costs' => ['why' => 'You counted what the day left you, so check your prices.'],
         ],
     ],
+    'giving-talks-and-workshops' => [
+        'next' => [
+            'asking-permission-to-send-marketing-messages' => ['why' => 'Some people want to hear more, so get their agreement in the right way.'],
+            'making-short-videos-to-find-customers' => ['why' => 'The questions from the room can each become a short video.'],
+        ],
+    ],
+    'exhibiting-at-a-trade-show' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'Visitors asked for a price, so send it while they remember you.'],
+            'reviewing-the-sales-pipeline-each-week' => ['why' => 'You came home with many open talks. Look at them every week.'],
+        ],
+    ],
+    'making-short-videos-to-find-customers' => [
+        'next' => [
+            'winning-customers-on-whatsapp' => ['why' => 'People who saw a video send a message, so be ready to answer.'],
+            'posting-on-social-media-every-week' => ['why' => 'A fixed day each week keeps the videos coming.'],
+        ],
+    ],
+    'advertising-with-flyers-and-local-media' => [
+        'next' => [
+            'answering-a-customer-enquiry' => ['why' => 'People will phone, so agree how each call is answered.'],
+            'planning-and-running-a-marketing-campaign' => ['why' => 'One small test worked, so plan the next one with a budget.'],
+        ],
+    ],
+    'demonstrating-what-you-sell' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'They have seen it work, so put the price in writing.'],
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'You wrote down what stopped people. Use it.'],
+        ],
+    ],
+    'selling-through-resellers-and-agents' => [
+        'next' => [
+            'running-a-customer-contract-and-its-renewal' => ['why' => 'You signed an agreement, so watch its dates and terms.'],
+            'reviewing-doubtful-debts-and-writing-off-bad-debts' => ['why' => 'Partners pay later than people at a till, so watch what is open.'],
+        ],
+    ],
+    'joining-an-industry-association' => [
+        'next' => [
+            'networking-to-find-customers' => ['why' => 'The meetings help only when you talk to people and follow up.'],
+            'working-with-referral-partners' => ['why' => 'A member who passes on work can become a steady partner.'],
+        ],
+    ],
+    'winning-back-past-customers' => [
+        'next' => [
+            'keeping-customers-coming-back' => ['why' => 'They are back, so look after them before they go quiet again.'],
+            'handling-a-customer-complaint' => ['why' => 'Some left after a problem. Deal with the next one sooner.'],
+        ],
+    ],
     'selling-on-an-online-marketplace' => [
         'next' => [
             'setting-prices-that-cover-your-costs' => ['why' => 'You know the real fees now, so check your prices again.'],

@@ -37,6 +37,14 @@ class ProcessTemplateCustomerMethodsTest extends ProcessTemplateBatchTwoTest
         'subcontracting-for-larger-businesses',
         'getting-on-the-supplier-list-of-a-large-company',
         'selling-more-to-customers-you-have',
+        'giving-talks-and-workshops',
+        'demonstrating-what-you-sell',
+        'exhibiting-at-a-trade-show',
+        'joining-an-industry-association',
+        'making-short-videos-to-find-customers',
+        'advertising-with-flyers-and-local-media',
+        'selling-through-resellers-and-agents',
+        'winning-back-past-customers',
     ];
 
     /** The kinds of business the owner chose to begin with (decision D7). */
@@ -151,5 +159,32 @@ class ProcessTemplateCustomerMethodsTest extends ProcessTemplateBatchTwoTest
         foreach (['winning-customers-on-linkedin', 'advertising-on-google-search', 'advertising-on-facebook-and-instagram', 'selling-on-an-online-marketplace'] as $slug) {
             $this->assertDoesNotMatchRegularExpression('/\bR ?\d/', $words($slug), $slug.' states an amount');
         }
+    }
+
+    public function test_the_ways_of_the_third_batch_keep_to_the_law_and_send_offers_only_to_people_who_agreed(): void
+    {
+        $this->load();
+        $words = fn (string $slug): string => str_replace("\\'", "'", (string) json_encode(ProcessTemplate::where('slug', $slug)->sole()->toArray(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
+        foreach ([
+            'giving-talks-and-workshops' => ['Coming to a talk is not agreement to receive offers', 'their own written yes', 'music licences'],
+            'exhibiting-at-a-trade-show' => ['A visitor who bought nothing is not a customer yet', 'need their written agreement', 'what you pay when you cancel'],
+            'making-short-videos-to-find-customers' => ['get the yes in writing', 'ask a parent or guardian', 'often not allowed for a business', 'promotes your own business'],
+            'advertising-with-flyers-and-local-media' => ['Phone the municipality before', 'You may not ask more than the price you show', 'say how many'],
+            'demonstrating-what-you-sell' => ['must match what you showed', 'within ten business days', 'within five business days', 'does not have to pay'],
+            'selling-through-resellers-and-agents' => ['You may not set the lowest price', 'within six months', 'may be an employee in law', 'can be a franchise'],
+            'joining-an-industry-association' => ['does not replace a registration the law requires', 'may not agree on prices, divide customers or areas'],
+            'winning-back-past-customers' => ['Leave out everybody who said stop', 'they could refuse then and can refuse each time', 'products like the ones they bought', '31 January 2027', 'between 08:00 and 20:00', 'Silence is not a yes'],
+        ] as $slug => $rules) {
+            foreach ($rules as $rule) {
+                $this->assertStringContainsString($rule, $words($slug), $slug);
+            }
+        }
+
+        // Fees and commissions differ and InfoDot has no figures, so none is ever stated. R60 is the price in a script, not a fee.
+        foreach (['exhibiting-at-a-trade-show', 'joining-an-industry-association', 'advertising-with-flyers-and-local-media', 'giving-talks-and-workshops'] as $slug) {
+            $this->assertDoesNotMatchRegularExpression('/\bR ?\d/', $words($slug), $slug.' states an amount');
+        }
+        $this->assertDoesNotMatchRegularExpression('/\d+ ?%/', $words('selling-through-resellers-and-agents'));
     }
 }
