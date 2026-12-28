@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0a459833ec03ba2b108edfc68f4fd6e4",
+    "content-hash": "a2762f29d17404d031da633a8191afb9",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1728,16 +1728,16 @@
         },
         {
             "name": "jeremy379/laravel-openid-connect",
-            "version": "3.3.0",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jeremy379/laravel-openid-connect.git",
-                "reference": "5b996ee3eab90ce4714b347a3c4741bca27ef9d0"
+                "reference": "e53722462e028a5d9648f6bd62cef16c16031755"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jeremy379/laravel-openid-connect/zipball/5b996ee3eab90ce4714b347a3c4741bca27ef9d0",
-                "reference": "5b996ee3eab90ce4714b347a3c4741bca27ef9d0",
+                "url": "https://api.github.com/repos/jeremy379/laravel-openid-connect/zipball/e53722462e028a5d9648f6bd62cef16c16031755",
+                "reference": "e53722462e028a5d9648f6bd62cef16c16031755",
                 "shasum": ""
             },
             "require": {
@@ -1752,9 +1752,12 @@
             "require-dev": {
                 "guzzlehttp/psr7": "^1.7|^2.7.0",
                 "http-interop/http-factory-guzzle": "^1.0",
+                "infection/infection": "^0.29.14|^0.35.15",
                 "league/oauth2-client": "^2.6",
-                "overtrue/phplint": "^9.0",
-                "phpunit/phpunit": "^10.5.0",
+                "mockery/mockery": "^1.6",
+                "orchestra/testbench-core": "^10.0|^11.0",
+                "overtrue/phplint": "^9.8.4",
+                "phpunit/phpunit": "^11.5.50",
                 "slevomat/coding-standard": "^6.4.1|^8.28",
                 "slim/slim": "4.*",
                 "symplify/easy-coding-standard": "^9.2|^13.0"
@@ -1798,9 +1801,9 @@
             ],
             "support": {
                 "issues": "https://github.com/jeremy379/laravel-openid-connect/issues",
-                "source": "https://github.com/jeremy379/laravel-openid-connect/tree/3.3.0"
+                "source": "https://github.com/jeremy379/laravel-openid-connect/tree/4.0.0"
             },
-            "time": "2026-06-30T18:20:03+00:00"
+            "time": "2026-12-08T10:43:26+00:00"
         },
         {
             "name": "laravel/fortify",
@@ -2225,16 +2228,16 @@
         },
         {
             "name": "laravel/passport",
-            "version": "v13.14.0",
+            "version": "v13.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/passport.git",
-                "reference": "4c7b4545b675a6120b19924ba706726559f3e69f"
+                "reference": "7cda164b7879d05797eea87bcedd440ae8da83c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/passport/zipball/4c7b4545b675a6120b19924ba706726559f3e69f",
-                "reference": "4c7b4545b675a6120b19924ba706726559f3e69f",
+                "url": "https://api.github.com/repos/laravel/passport/zipball/7cda164b7879d05797eea87bcedd440ae8da83c5",
+                "reference": "7cda164b7879d05797eea87bcedd440ae8da83c5",
                 "shasum": ""
             },
             "require": {
@@ -2298,7 +2301,7 @@
                 "issues": "https://github.com/laravel/passport/issues",
                 "source": "https://github.com/laravel/passport"
             },
-            "time": "2026-12-14T15:22:56+00:00"
+            "time": "2026-12-27T02:21:42+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -3913,16 +3916,16 @@
         },
         {
             "name": "nette/utils",
-            "version": "v4.1.6",
+            "version": "v4.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01"
+                "reference": "08d394957db169a7295fcd455f63af200721610d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/6bf24518accf32cf845bca305e0b92078700fd01",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01",
+                "url": "https://api.github.com/repos/nette/utils/zipball/08d394957db169a7295fcd455f63af200721610d",
+                "reference": "08d394957db169a7295fcd455f63af200721610d",
                 "shasum": ""
             },
             "require": {
@@ -3972,35 +3975,28 @@
                 {
                     "name": "David Grudl",
                     "homepage": "https://davidgrudl.com"
-                },
-                {
-                    "name": "Nette Community",
-                    "homepage": "https://nette.org/contributors"
                 }
             ],
-            "description": "🛠  Nette Utils: lightweight utilities for string & array manipulation, image handling, safe JSON encoding/decoding, validation, slug or strong password generating etc.",
-            "homepage": "https://nette.org",
+            "description": "🛠 Nette Utils: small, well-tested helpers you would otherwise write yourself. Strings and arrays with UTF-8 in mind, safe JSON, images, validators, the file system and more.",
+            "homepage": "https://doc.nette.org/utils",
             "keywords": [
-                "array",
-                "core",
-                "datetime",
+                "arrays",
+                "filesystem",
+                "helpers",
                 "images",
                 "json",
                 "nette",
-                "paginator",
-                "password",
-                "slugify",
-                "string",
-                "unicode",
+                "slug",
+                "strings",
                 "utf-8",
-                "utility",
+                "utilities",
                 "validation"
             ],
             "support": {
                 "issues": "https://github.com/nette/utils/issues",
-                "source": "https://github.com/nette/utils/tree/v4.1.6"
+                "source": "https://github.com/nette/utils/tree/v4.1.7"
             },
-            "time": "2026-10-20T17:07:56+00:00"
+            "time": "2026-12-26T19:58:23+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -10626,16 +10622,16 @@
         },
         {
             "name": "voku/portable-ascii",
-            "version": "2.1.1",
+            "version": "2.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-ascii.git",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f"
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/8e1051fe39379367aecf014f41744ce7539a856f",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f",
+                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/50c513ec5ab7a47b81b6fce04a61eba791f37f55",
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55",
                 "shasum": ""
             },
             "require": {
@@ -10672,7 +10668,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/portable-ascii/issues",
-                "source": "https://github.com/voku/portable-ascii/tree/2.1.1"
+                "source": "https://github.com/voku/portable-ascii/tree/2.1.2"
             },
             "funding": [
                 {
@@ -10696,7 +10692,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-26T05:33:54+00:00"
+            "time": "2026-12-27T14:30:30+00:00"
         },
         {
             "name": "web-auth/cose-lib",
