@@ -668,10 +668,29 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .fc-aside { margin: 2px 0 0; padding: 4px 0; border: 0; background: none; color: var(--ix-text-2); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .fc-aside:hover { color: var(--ix-text); }
 .fc-aside:active { opacity: .7; }
+/* C3: what a business is trying, its plan and what came of it. */
+.fc-now { margin: 28px 0 0; }
+.fc-page .fc-now h2 { margin: 0 0 4px; font-size: var(--dot-text-body-size); font-weight: 600; }
+.fc-now ul { margin: 0; padding: 0; list-style: none; }
+.fc-now li { padding: 4px 0; }
+.fc-now span { margin-inline-start: 8px; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.fc-plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.fc-plan .ix-field { margin: 0; }
+.fc-plan__who { grid-column: 1 / -1; }
+.fc-try { margin-block: 24px; }
+.fc-try p { margin: 0 0 12px; max-width: 65ch; }
+.fc-try a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fc-try__figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 0 0 12px; }
+.fc-try__figures dt { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.fc-try__figures dd { margin: 2px 0 0; font-size: var(--dot-text-h4-size); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fc-try__form { margin: 0 0 12px; }
+.fc-try__form form { margin: 16px 0 8px; }
+.fc-try__form .ix-actions { margin-top: 16px; }
 @media (max-width: 768px) {
     .fc-starts > li,
     .fc-order .pl-list li,
     .fc-ask,
+    .fc-plan,
     .fc-group .pl-list li { grid-template-columns: minmax(0, 1fr); }
     .fc-ask .ix-btn { width: 100%; margin: 0; }
     .fc-aside { padding: 10px 0; }

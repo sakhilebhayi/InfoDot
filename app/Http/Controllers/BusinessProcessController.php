@@ -8,6 +8,7 @@ use App\Models\Solutions;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
+use App\Services\Journey\CustomerTries;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessDocuments;
 use App\Services\Processes\ProcessFormStarts;
@@ -110,6 +111,7 @@ class BusinessProcessController extends Controller
             'owners' => $this->processes->members($team)->filter(fn (User $u) => $this->access->drafts($u, $team))->sortBy('name'),
             'approves' => $this->access->approves($user, $team),
             'canStartRun' => $this->access->canStartRun($user, $process),
+            'isWay' => app(CustomerTries::class)->isWay($process),
             'canStartVersion' => $this->access->canStartVersion($user, $process),
             'access' => $this->access,
             'roleNames' => self::roles(),

@@ -26,6 +26,10 @@
 
     @include('business.processes._flash')
 
+    @if ($trying)
+        @include('business.processes._try')
+    @endif
+
     @if ($worked && $worked['may'])
         @include('results._ask', ['said' => $worked['said'], 'action' => route('business.processes.run.worked', [$team, $run]), 'onlyMe' => false, 'steps' => $run->steps])
     @elseif ($worked && $worked['said'])

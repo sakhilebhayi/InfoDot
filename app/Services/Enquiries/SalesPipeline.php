@@ -72,7 +72,7 @@ final class SalesPipeline
     /**
      * Someone who asked in another way. Whoever adds them has them, so a member can always see the ones they added.
      *
-     * @param  array{name: string, phone: ?string, email: ?string, source: string, subject: string, category: string, value: ?int, month: ?string, note: ?string}  $data
+     * @param  array{name: string, phone: ?string, email: ?string, source: string, subject: string, category: string, value: ?int, month: ?string, note: ?string, way?: ?int}  $data
      */
     public function add(Team $team, User $user, array $data): Enquiry
     {
@@ -81,7 +81,7 @@ final class SalesPipeline
             $lead->forceFill([
                 'team_id' => $team->id, 'assigned_to' => $user->id, 'status' => Enquiry::OPEN, 'sale_stage' => Enquiry::SALE_NEW,
                 'sale_value' => $data['value'], 'sale_month' => $data['month'] !== null ? Carbon::parse($data['month'].'-01') : null,
-                'lead_source' => $data['source'], 'lead_name' => $data['name'], 'lead_phone' => $data['phone'], 'lead_email' => $data['email'],
+                'lead_source' => $data['source'], 'lead_name' => $data['name'], 'lead_phone' => $data['phone'], 'lead_email' => $data['email'], 'brought_by_run_id' => $data['way'] ?? null,
             ])->save();
             $this->event($lead, $user, 'Added by hand');
             if (filled($data['note'])) {
@@ -92,18 +92,22 @@ final class SalesPipeline
         });
     }
 
-    /** Puts an enquiry in the list, moves it, or takes it out (stage null). Only what changed is written in the thread. */
-    public function set(Enquiry $enquiry, User $actor, ?string $stage, ?int $value, ?string $month, ?string $reason): void
+    /**
+     * Puts an enquiry in the list, moves it, or takes it out (stage null). Only what changed is written in the thread. $way is the run of a way
+     * of finding customers that brought it (CustomerTries).
+     */
+    public function set(Enquiry $enquiry, User $actor, ?string $stage, ?int $value, ?string $month, ?string $reason, ?int $way): void
     {
         $was = $enquiry->sale_stage;
         $settled = in_array($stage, [Enquiry::SALE_WON, Enquiry::SALE_LOST], true);
 
-        DB::transaction(function () use ($enquiry, $actor, $stage, $value, $month, $reason, $was, $settled) {
+        DB::transaction(function () use ($enquiry, $actor, $stage, $value, $month, $reason, $way, $was, $settled) {
             $enquiry->forceFill([
                 'sale_stage' => $stage,
                 'sale_value' => $stage === null ? null : $value,
                 'sale_month' => $stage === null || $month === null ? null : Carbon::parse($month.'-01'),
                 'sale_lost_reason' => $stage === Enquiry::SALE_LOST ? $reason : null,
+                'brought_by_run_id' => $stage === null ? null : $way,
                 'sale_settled_at' => $settled ? ($stage === $was ? $enquiry->sale_settled_at : now()) : null,
             ]);
             // A lead added by hand has no conversation, so its status follows the sale: once it is won or lost, nothing more is waited for.
@@ -128,7 +132,7 @@ final class SalesPipeline
     public function leaveFor(Enquiry $enquiry): void
     {
         if (in_array($enquiry->sale_stage, Enquiry::SALE_OPEN, true)) {
-            $enquiry->forceFill(['sale_stage' => null, 'sale_value' => null, 'sale_month' => null]);
+            $enquiry->forceFill(['sale_stage' => null, 'sale_value' => null, 'sale_month' => null, 'brought_by_run_id' => null]);
         }
     }
 

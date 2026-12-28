@@ -51,6 +51,7 @@ use Illuminate\Support\Str;
  * @property string|null $lead_phone
  * @property string|null $lead_email
  * @property Carbon|null $lead_cleared_at
+ * @property int|null $brought_by_run_id
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */

@@ -27,6 +27,7 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\CompanyActivityController;
+use App\Http\Controllers\CustomerTryController;
 use App\Http\Controllers\DecisionsController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DidItWorkController;
@@ -225,6 +226,9 @@ Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->gr
     Route::get('/insights', [ProcessInsightsController::class, 'show'])->middleware('throttle:30,1,business.processes.insights')->name('.insights');
     Route::get('/runs/{run}', [ProcessRunController::class, 'show'])->name('.run');
     Route::post('/runs/{run}/did-it-work', [DidItWorkController::class, 'run'])->middleware('throttle:30,1,business.processes.run')->name('.run.worked');
+    // Customer acquisition C3: the plan for a way of finding customers and what came of it, behind the find_customers switch.
+    Route::post('/runs/{run}/plan', [CustomerTryController::class, 'plan'])->middleware('throttle:30,1,business.processes.run')->name('.run.try-plan');
+    Route::post('/runs/{run}/figures', [CustomerTryController::class, 'figures'])->middleware('throttle:30,1,business.processes.run')->name('.run.try-figures');
     Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
     Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
     Route::post('/runs/{run}/steps/{step}/reopen', [ProcessRunController::class, 'reopen'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.reopen');

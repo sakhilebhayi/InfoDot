@@ -31,7 +31,7 @@
                 @foreach (\App\Services\Enquiries\SalesPipeline::KINDS as $key)<option value="{{ $key }}" @selected(old('category', 'quote') === $key)>{{ config('enquiries.categories.'.$key) }}</option>@endforeach
             </select>
         </div>
-        @include('inbox._sale-figures', ['value' => null, 'month' => null, 'row' => 'ix-form__row'])
+        @include('inbox._sale-figures', ['value' => null, 'month' => null, 'way' => null, 'row' => 'ix-form__row'])
         <div class="ix-form__row"><label class="ix-label" for="note">Note <span class="ix-hint">optional</span></label><textarea class="ix-textarea" id="note" name="note" rows="4" maxlength="{{ config('enquiries.max_length') }}">{{ old('note') }}</textarea></div>
         <p class="ix-hint">Add only people who asked you themselves, and tell them you are keeping their details to answer them. Do not write ID numbers, card numbers or health details. Only you, the owner, administrators and anyone it is given to can see this. InfoDot removes the person's details {{ config('enquiries.lead_months') }} months after the last change.</p>
         <div><button type="submit" class="ix-btn ix-btn--primary">Add to sales</button></div>

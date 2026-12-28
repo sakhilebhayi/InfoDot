@@ -31,7 +31,7 @@
                     @foreach ($E::SALE_LOST_REASONS as $value => $label)<option value="{{ $value }}" @selected(old('reason', $enquiry->sale_lost_reason) === $value)>{{ $label }}</option>@endforeach
                 </select>
             </div>
-            @include('inbox._sale-figures', ['value' => $enquiry->sale_value, 'month' => $enquiry->sale_month?->format('Y-m')])
+            @include('inbox._sale-figures', ['value' => $enquiry->sale_value, 'month' => $enquiry->sale_month?->format('Y-m'), 'way' => $enquiry->brought_by_run_id])
             <button type="submit" class="ix-btn">Save sale</button>
         </form>
         @unless ($enquiry->isByHand())<p class="ix-hint">The customer does not see this.</p>@endunless

@@ -6,6 +6,7 @@ use App\Models\CustomerMethodSetAside;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\CustomerFit;
+use App\Services\Journey\CustomerTries;
 use App\Services\Journey\FindCustomersFeature;
 use App\Services\Processes\ProcessAccess;
 use App\Support\BusinessKinds;
@@ -48,6 +49,7 @@ class FindCustomersController extends Controller
             'kinds' => BusinessKinds::all(),
             'total' => $published->count(),
             'team' => $team,
+            'running' => $team !== null && $user instanceof User ? app(CustomerTries::class)->running($team, $user) : collect(),
             'canSetAside' => $team !== null && $user instanceof User && $this->access->approves($user, $team),
         ]);
     }

@@ -6,6 +6,7 @@ use App\Models\Enquiry;
 use App\Models\Team;
 use App\Rules\PhoneNumber;
 use App\Services\Enquiries\SalesPipeline;
+use App\Services\Journey\CustomerTries;
 use App\Support\Capture\Country;
 use App\Support\Capture\Phone;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +22,7 @@ use Illuminate\View\View;
  */
 class SalesPipelineController extends Controller
 {
-    public function __construct(private SalesPipeline $sales) {}
+    public function __construct(private SalesPipeline $sales, private CustomerTries $tries) {}
 
     public function index(Request $request, Team $team): View
     {
@@ -54,7 +55,7 @@ class SalesPipelineController extends Controller
     {
         $this->open($request, $team);
 
-        return view('inbox.sales-add', ['team' => $team, 'months' => SalesPipeline::months()]);
+        return view('inbox.sales-add', ['team' => $team, 'months' => SalesPipeline::months(), 'ways' => $this->tries->choices($team, $request->user())]);
     }
 
     public function store(Request $request, Team $team): RedirectResponse
@@ -70,6 +71,7 @@ class SalesPipelineController extends Controller
             'category' => ['required', Rule::in(SalesPipeline::KINDS)],
             'note' => ['nullable', 'string', 'max:'.config('enquiries.max_length')],
             ...$this->figures(),
+            'way' => ['nullable', Rule::in($this->tries->choices($team, $request->user())->keys())],
         ], [
             'phone.required_without' => 'Give a phone number or an email address, so someone can get back to them.',
             'email.required_without' => 'Give a phone number or an email address, so someone can get back to them.',
@@ -78,7 +80,7 @@ class SalesPipelineController extends Controller
         $lead = $this->sales->add($team, $request->user(), [
             'name' => $data['name'], 'phone' => filled($data['phone'] ?? null) ? Phone::resolve($data['phone'], $country)->value : null, 'email' => $data['email'] ?? null,
             'source' => $data['source'], 'subject' => $data['subject'], 'category' => $data['category'],
-            'value' => isset($data['value']) ? (int) $data['value'] : null, 'month' => $data['month'] ?? null, 'note' => $data['note'] ?? null,
+            'value' => isset($data['value']) ? (int) $data['value'] : null, 'month' => $data['month'] ?? null, 'note' => $data['note'] ?? null, 'way' => isset($data['way']) ? (int) $data['way'] : null,
         ]);
 
         return redirect()->route('business.inbox.show', [$team, $lead])->with('status', 'Added. It is yours until someone gives it to another person.');
@@ -92,13 +94,16 @@ class SalesPipelineController extends Controller
             'stage' => [$enquiry->isByHand() ? 'required' : 'nullable', Rule::in(array_keys(Enquiry::SALE_STAGES))],
             'reason' => ['nullable', 'required_if:stage,'.Enquiry::SALE_LOST, Rule::in(array_keys(Enquiry::SALE_LOST_REASONS))],
             ...$this->figures($enquiry),
+            'way' => ['nullable', Rule::in([...$this->tries->choices($team, $request->user())->keys(), $enquiry->brought_by_run_id])],
         ], ['reason.required_if' => 'Choose why it was lost.']);
 
         if ($enquiry->lead_cleared_at !== null) {
             throw ValidationException::withMessages(['stage' => 'The details of this lead were removed, so it can no longer change.']);
         }
 
-        $this->sales->set($enquiry, $request->user(), $data['stage'] ?? null, isset($data['value']) ? (int) $data['value'] : null, $data['month'] ?? null, $data['reason'] ?? null);
+        $this->sales->set($enquiry, $request->user(), $data['stage'] ?? null, isset($data['value']) ? (int) $data['value'] : null, $data['month'] ?? null, $data['reason'] ?? null,
+            // Left out of the form for somebody who may not see that work, so it stays as it is.
+            $request->has('way') ? (isset($data['way']) ? (int) $data['way'] : null) : $enquiry->brought_by_run_id);
 
         return redirect()->route('business.inbox.show', [$team, $enquiry])->with('status', 'Sale saved.');
     }

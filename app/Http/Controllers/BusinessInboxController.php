@@ -12,6 +12,7 @@ use App\Services\Enquiries\CustomerSupport;
 use App\Services\Enquiries\EnquiryProcesses;
 use App\Services\Enquiries\EnquiryService;
 use App\Services\Enquiries\SalesPipeline;
+use App\Services\Journey\CustomerTries;
 use App\Services\Processes\ProcessAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -94,6 +95,7 @@ class BusinessInboxController extends Controller
             'support' => $this->support->available() ? $this->support : null,
             'sales' => $this->sales->available(),
             'months' => SalesPipeline::months($enquiry->sale_month),
+            'ways' => $this->sales->available() ? app(CustomerTries::class)->choices($team, $user) : collect(),
             'blocked' => $enquiry->user_id !== null && EnquiryBlock::where('team_id', $team->id)->where('user_id', $enquiry->user_id)->exists(),
         ]);
     }
