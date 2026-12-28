@@ -98,6 +98,7 @@
 .ix-jstuck p { margin: 0 0 8px; max-width: 72ch; }
 .ix-jasked { margin: 8px 0 0; padding-left: 1.2em; font-size: var(--dot-text-body-sm-size); }
 .ix-jasked li + li { margin-top: 4px; }
+.ix-jasked a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Business journey, Phase C5: "Your next steps", at most five, above the journey's progress. */
 .ix-jnext { margin: 4px 0 20px; }
