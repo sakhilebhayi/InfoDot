@@ -2,8 +2,8 @@
     // One list drives both the visible page and the FAQPage structured data (R-17 §13.3), so the
     // markup search engines read can never say something the visitor does not see.
     $faqs = [
-        ['What is InfoDot?', 'A place where a business writes down how it works, finds checked answers from other businesses, and opens the tools it runs on with one account. It brings together practical business knowledge, people who share what works, and digital tools that help you start, manage and grow.'],
-        ['What can I do with InfoDot?', 'Discover answers and solutions from other businesses, manage your business with connected tools, and grow with what you learn. Start with whichever you need today.'],
+        ['What is InfoDot?', 'A place where a business writes down how it works, finds practical answers written by InfoDot and by other businesses, and opens the tools it runs on with one account. It brings together practical business knowledge, people who share what works, and digital tools that help you start, manage and grow.'],
+        ['What can I do with InfoDot?', 'Discover answers and guides from InfoDot and from other businesses, manage your business with connected tools, and grow with what you learn. Start with whichever you need today.'],
         ['I don\'t know what I need yet. Where do I start?', 'Start small. Search the public answers in plain words and see what other businesses asked first. If you are at the very beginning, read the getting-started steps. If you run a business already, Business Tools shows what each platform does and what it needs. You do not need everything figured out before you join.'],
         ['Who is it for?', 'Anyone with a business idea, a new business or an established one, and the people who work for them. You do not need a company, a plan or any experience to join.'],
         ['Do I need an account?', 'You can search the public questions and solutions without one. To open a result in full, ask, answer, see your company\'s work or open other platforms, you need an account.'],

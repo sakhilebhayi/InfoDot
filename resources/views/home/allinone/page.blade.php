@@ -58,12 +58,12 @@
             <article class="hp-pillar hp-pillar--discover" id="discover" data-pillar aria-labelledby="discover-title">
                 <h3 id="discover-title" class="hp-pillar__plate hv-pillar--discover"><span class="hp-pillar__word">Discover</span><span class="hp-pillar__tag">Learn what works</span></h3>
                 <div class="hp-pillar__body">
-                    <p class="hp-pillar__lede" data-reveal>Find practical answers, business guides, proven solutions and experiences shared by other entrepreneurs and businesses.</p>
+                    <p class="hp-pillar__lede" data-reveal>Find practical answers and business guides, and experiences shared by other entrepreneurs and businesses.</p>
                     <ul class="lp-checks hp-pillar__list">
                         <li>Ask business-related questions.</li>
                         <li>Find answers to common business challenges.</li>
                         <li>Learn from other businesses' experiences.</li>
-                        <li>Discover verified solutions and practical guidance.</li>
+                        <li>Discover practical guides and solutions.</li>
                         <li>Share knowledge and contribute solutions.</li>
                     </ul>
                     <p class="hp-pillar__actions" data-reveal><a href="{{ route('solution_search_results') }}" class="ix-btn lp-btn">Search business solutions</a><a href="{{ route('seek') }}" class="hp-textlink">Ask a question</a></p>
