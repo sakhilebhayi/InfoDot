@@ -289,7 +289,7 @@ class ProcessDocuments
             array_push($lines, ...$this->step($i + 1, $step, $roles));
         }
 
-        array_push($lines, ...$this->sections($version, ['expected_outcome', 'completion_criteria', 'measures', 'common_mistakes']));
+        array_push($lines, ...$this->sections($version, ['expected_outcome', 'completion_criteria', 'measures', 'common_mistakes', ...ProcessShape::EXTRA_SECTIONS]));
         array_push($lines, ...$this->indicators($version), ...$this->platforms($version));
 
         array_push($lines, '', 'This document is saved from InfoDot each time a version is approved. Change the process in InfoDot, not here:',

@@ -82,6 +82,10 @@ class ProcessTemplate extends Model
         'completion_criteria' => 'When it is complete',
         'measures' => 'How to tell it is working',
         'common_mistakes' => 'Common mistakes',
+        'examples' => 'Examples',
+        'scripts' => 'Words you can use',
+        'troubleshooting' => 'If it is not working',
+        'improvement' => 'How to do it better',
         'sources' => 'Sources',
     ];
 

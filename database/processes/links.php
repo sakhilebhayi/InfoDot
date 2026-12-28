@@ -2025,4 +2025,60 @@ return [
             'collecting-and-acting-on-customer-feedback' => ['why' => 'Ask while the job is fresh in the customer\'s mind.'],
         ],
     ],
+
+    // Customer acquisition C1: the ways of finding customers.
+    'asking-customers-for-introductions' => [
+        'next' => [
+            'answering-a-customer-enquiry' => ['why' => 'Somebody new contacts you, so answer well and fast.'],
+            'working-with-referral-partners' => ['why' => 'Customers now send people, so ask other businesses to do the same.'],
+        ],
+    ],
+    'getting-found-on-google-maps' => [
+        'next' => [
+            'earning-customer-reviews' => ['why' => 'People can find you, so give them a reason to trust you.'],
+            'answering-a-customer-enquiry' => ['why' => 'Calls come in from the profile, so answer them the same careful way.'],
+        ],
+    ],
+    'earning-customer-reviews' => [
+        'next' => [
+            'collecting-and-acting-on-customer-feedback' => ['why' => 'Reviews show what to fix, so change one thing at a time.'],
+            'asking-customers-for-introductions' => ['why' => 'A customer who praised your work may know somebody with the same need.'],
+        ],
+    ],
+    'winning-customers-on-whatsapp' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'A chat becomes a job when the price is in writing.'],
+            'keeping-customers-coming-back' => ['why' => 'People who bought through a chat are easy to look after there.'],
+        ],
+    ],
+    'networking-to-find-customers' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'Somebody you met wants a price, so send it while they remember you.'],
+            'working-with-referral-partners' => ['why' => 'Some people you met serve the same customers, so agree to recommend each other.'],
+        ],
+    ],
+    'working-with-referral-partners' => [
+        'next' => [
+            'answering-a-customer-enquiry' => ['why' => 'A partner sent somebody, so answer the same day.'],
+            'forming-a-partnership-or-joint-venture' => ['why' => 'A partner who works well with you may be ready for larger work together.'],
+        ],
+    ],
+    'visiting-businesses-to-sell' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'A visit ended with interest, so send the price you promised.'],
+            'reviewing-the-sales-pipeline-each-week' => ['why' => 'You now have several possible sales, so go through them every week.'],
+        ],
+    ],
+    'asking-permission-to-send-marketing-messages' => [
+        'next' => [
+            'phoning-people-who-agreed-to-a-call' => ['why' => 'Some people agreed to a call, so plan it well.'],
+            'planning-and-running-a-marketing-campaign' => ['why' => 'You have people who agreed to hear from you, so plan what to tell them.'],
+        ],
+    ],
+    'phoning-people-who-agreed-to-a-call' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'The call ended with interest, so send the price you promised.'],
+            'reviewing-the-sales-pipeline-each-week' => ['why' => 'You now have several possible sales, so go through them every week.'],
+        ],
+    ],
 ];
