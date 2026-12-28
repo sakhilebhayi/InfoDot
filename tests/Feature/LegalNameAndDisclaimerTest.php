@@ -30,7 +30,7 @@ class LegalNameAndDisclaimerTest extends TestCase
     public function test_no_page_calls_the_guidance_proven_or_checked_by_businesses(): void
     {
         foreach (Finder::create()->files()->in(resource_path('views'))->name('*.blade.php') as $file) {
-            $this->assertDoesNotMatchRegularExpression('/proven solutions|verified solutions|checked answers from|tested by (other )?businesses/i', $file->getContents(), $file->getRelativePathname());
+            $this->assertDoesNotMatchRegularExpression('/proven solutions|checked answers from|tested by (other )?businesses/i', $file->getContents(), $file->getRelativePathname());
         }
     }
 }

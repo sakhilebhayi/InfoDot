@@ -140,7 +140,7 @@
 
     <section class="ix-pubsec" aria-labelledby="how-title">
         <h2 id="how-title" data-reveal>What InfoDot does today</h2>
-        <p class="ix-pubsec__lede" data-reveal>InfoDot is a knowledge base for a business's questions and verified solutions, and it connects the platforms around it. Nothing on this page describes a feature that is not there.</p>
+        <p class="ix-pubsec__lede" data-reveal>InfoDot is a knowledge base for a business's questions and practical guides, and it connects the platforms around it. Nothing on this page describes a feature that is not there.</p>
         <div class="ix-pillars">
             <article class="ix-pillar" data-reveal>
                 <p class="ix-pillar__plate ix-pillar__plate--knowledge" aria-hidden="true">LEARN</p>
