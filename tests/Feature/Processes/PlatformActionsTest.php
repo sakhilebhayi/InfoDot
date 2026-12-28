@@ -47,11 +47,10 @@ class PlatformActionsTest extends PlatformTestCase
         app()->forgetInstance(JourneyDeskFeature::class);
     }
 
-    /** A published template whose first step opens a new spreadsheet, and a run of the company's copy of it. Not one that is only on offer, which never sets the level. */
+    /** A published template whose first step opens a new spreadsheet, and a run of the company's copy of it. One the business should have, so the desk is at its level. */
     private function runWithAction(string $action = 'sheet.new_spreadsheet'): ProcessRun
     {
-        $template = ProcessTemplate::where('slug', '!=', 'posting-on-social-media-every-week')->get()->first(fn (ProcessTemplate $t) => collect($t->steps)->every(fn ($s) => ! isset($s['tool_kind']) && ! $s['approval']))
-            ?? ProcessTemplate::firstOrFail();
+        $template = ProcessTemplate::where('slug', 'writing-and-sending-a-quote')->firstOrFail();
         $steps = $template->steps;
         $steps[0]['action'] = $action;
         $steps[0]['approval'] = false;

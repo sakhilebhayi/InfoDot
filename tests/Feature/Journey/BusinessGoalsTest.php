@@ -247,7 +247,7 @@ class BusinessGoalsTest extends TestCase
 
         $this->actingAs($this->member)->get(route('business.goals.show', [$this->team, $goal]))->assertOk()
             ->assertSee('1 run finished since the goal was set, 1 with every step done by its date.')
-            ->assertSee('There is no planned marketing campaign.')
+            ->assertSee('Not adopted yet.')
             ->assertSee('It shows the work done, not what caused the figures.');
     }
 

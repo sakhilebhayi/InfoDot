@@ -184,6 +184,19 @@ class GoalsFirstTest extends TestCase
         $this->assertStringContainsString('you have a goal it helps with', $found['back']);
     }
 
+    public function test_nothing_is_said_to_be_missing_that_the_business_was_never_asked(): void
+    {
+        $this->team->profile()->firstOrFail()->forceFill(['registration_number' => '2026/000001/07', 'stage' => 'starting'])->save();
+        $gaps = require database_path('journey/gaps.php');
+        $this->actingAs($this->owner);
+        foreach (['/home', route('business.journey.progress', $this->team)] as $page) {
+            $html = html_entity_decode((string) $this->get($page)->assertOk()->getContent(), ENT_QUOTES);
+            foreach ($gaps as $gap) {
+                $this->assertStringNotContainsString($gap, $html, $page);
+            }
+        }
+    }
+
     public function test_the_pages_say_what_is_missing_and_what_the_business_works_towards(): void
     {
         $this->actingAs($this->owner);
@@ -197,6 +210,11 @@ class GoalsFirstTest extends TestCase
         $this->assertMatchesRegularExpression('/name="templates\[\]" value="'.$template->id.'"\s+checked/', $page, 'What helps with a common goal is linked unless the person unticks it.');
 
         $goal = $this->goal('Hire my first employee', ['writing-a-job-description-and-advert', 'opening-a-second-location']);
+        // Never asked, so nothing is said to be missing.
+        $this->get(route('business.goals.show', [$this->team, $goal]))->assertOk()->assertSee('Not adopted yet.')->assertDontSee('There is no written job description');
+        foreach (['writing-a-job-description-and-advert', 'setting-the-yearly-budget'] as $slug) {
+            JourneyAnswer::create(['team_id' => $this->team->id, 'process_template_id' => $this->template($slug)->id, 'answer' => JourneyAnswer::NOT_YET, 'answered_by' => $this->owner->id]);
+        }
         JourneyAnswer::create(['team_id' => $this->team->id, 'process_template_id' => $this->template('opening-a-second-location')->id, 'answer' => JourneyAnswer::INFORMAL, 'answered_by' => $this->owner->id]);
         $this->get(route('business.goals.show', [$this->team, $goal]))->assertOk()
             ->assertSee('There is no written job description to hire from.')->assertSee('You do this, but not in a set way yet.');

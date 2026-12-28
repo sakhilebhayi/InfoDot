@@ -235,7 +235,8 @@ class JourneyDesk
     }
 
     /**
-     * What is missing while this item is not in place, in words. Null once the business has begun it, says it has it or set it aside.
+     * What is missing, in words, where the business itself said it is not in place. Nothing is said to be missing because it was never asked:
+     * a business that has not answered may well have it. Null too once it is begun, in place or set aside.
      *
      * @param  array<string, mixed>  $item
      */
@@ -245,11 +246,10 @@ class JourneyDesk
         static $gaps = null;
         $gaps ??= require database_path('journey/gaps.php');
 
-        return match (true) {
-            $item['state'] !== 'todo' => null,
-            // Someone who does it already is not told that it is missing.
-            ($item['answer'] ?? null)?->answer === JourneyAnswer::INFORMAL => 'You do this, but not in a set way yet',
-            default => $gaps[$item['template']->slug] ?? null,
+        return $item['state'] !== 'todo' ? null : match (($item['answer'] ?? null)?->answer) {
+            JourneyAnswer::NOT_YET => $gaps[$item['template']->slug] ?? null,
+            JourneyAnswer::INFORMAL => 'You do this, but not in a set way yet',
+            default => null,
         };
     }
 
