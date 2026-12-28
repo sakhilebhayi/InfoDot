@@ -26,6 +26,12 @@ class LegalNameAndDisclaimerTest extends TestCase
             ->assertSeeInOrder(['Please read this first', 'general information', 'not financial, investment, tax, legal, accounting', 'has not been tested in real businesses', 'registered professional', 'Consumer Protection Act']);
     }
 
+    public function test_the_terms_give_existing_members_fourteen_days(): void
+    {
+        $this->get(route('terms.show'))->assertOk()
+            ->assertSeeInOrder(['If you were already a member before 29 December 2026', '14 days after we email you', 'the previous version applies to you']);
+    }
+
     /** A page may not promise what the disclaimer says we do not promise. */
     public function test_no_page_calls_the_guidance_proven_or_checked_by_businesses(): void
     {

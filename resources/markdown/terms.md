@@ -1,5 +1,7 @@
 _Last updated: 29 December 2026_
 
+**If you were already a member before 29 December 2026,** this version applies to you 14 days after we email you about it. Until then, the previous version applies to you. Ask [support@infodot.co.za](mailto:support@infodot.co.za) for a copy.
+
 These Terms & Conditions ("Terms") govern your use of InfoDot and any connected Dot Ecosystem platform you sign in to through it. InfoDot is operated by **BluePin Media, trading as BluPin Inc** ("BluPin", "we", "us", "our"). By creating an account or using InfoDot, you agree to these Terms. If you don't agree to them, please don't use InfoDot.
 
 ## Please read this first: InfoDot gives general guidance, not advice
