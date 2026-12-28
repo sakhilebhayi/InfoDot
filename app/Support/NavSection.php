@@ -197,6 +197,7 @@ class NavSection
             [['business.departments.settings'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), route('business.departments.show', [request()->route('team'), request()->route('key')])], ['Settings', null])],
             [['business.departments.*'], fn () => self::business(['Departments', route('business.departments', request()->route('team'))], [self::departmentName(), null])],
             [['business.decisions'], fn () => self::business(['Decisions', null])],
+            [['business.customer-results'], fn () => self::business(['Find your customers', route('find-customers')], ['What each way brought you', null])],
             [['business.insights'], fn () => self::business(['Insights', null])],
             [['inbox.*'], fn () => [['Inbox', route('inbox')], ['Enquiry', null]]],
             [['business.report*'], fn () => self::business(['Report', null])],

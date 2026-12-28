@@ -27,6 +27,10 @@
             </section>
         @endif
 
+        @if ($results)
+            <p class="fc-note"><a href="{{ route('business.customer-results', $team) }}">See what each way brought you</a></p>
+        @endif
+
         @if ($total > 0)
             <form class="fc-ask" method="GET" action="{{ route('find-customers') }}" aria-label="What suits your business">
                 <div class="ix-field">
