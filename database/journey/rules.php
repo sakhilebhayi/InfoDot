@@ -318,5 +318,131 @@ return [
         'opening-a-building-site-with-its-safety-file' => [
             ['label' => 'must', 'when' => ['industry' => ['construction'], 'employs' => ['yes']], 'source' => 'https://www.gov.za/sites/default/files/gcis_document/201409/37305rg10113gon84.pdf', 'reason' => 'If you employ people and build, repair or renovate, the law asks for a health and safety plan and a file on site before work starts. This covers small jobs too.'],
         ],
+
+        // ---------------------------------------------------------------- Good practice, each with its own reason
+        'writing-a-one-page-business-plan' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'One page shows whether the parts fit together, and a bank or partner will ask for it.'],
+        ],
+        'choosing-and-protecting-the-business-name-and-brand' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A name somebody else already uses costs signs, stationery and customers later.'],
+        ],
+        'tracking-expenses-and-receipts' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Without the receipt, an expense is hard to claim and easy to forget.'],
+        ],
+        'setting-prices-that-cover-your-costs' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A price that leaves out a cost loses money on every sale.'],
+        ],
+        'writing-and-sending-a-quote' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A clear quote prevents arguments about what was agreed.'],
+        ],
+        'invoicing-and-following-up' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Work is only paid for once it is invoiced, and late payment needs following up.'],
+        ],
+        'answering-a-customer-enquiry' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'People often buy from whoever answers first and clearly.'],
+        ],
+        'taking-on-a-new-customer' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Agreeing the details at the start saves trouble at the end.'],
+        ],
+        'handling-a-customer-complaint' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A complaint handled well can keep the customer.'],
+        ],
+        'setting-up-a-website-and-online-presence' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Many customers look a business up before they call.'],
+        ],
+        'setting-up-business-records-and-a-filing-system' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'You will need these papers for tax, the bank and any dispute.'],
+        ],
+        'choosing-business-software-and-accounts' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Choosing once saves moving everything later.'],
+        ],
+        'writing-customer-terms-and-conditions' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Written terms settle payment, changes and cancellations before they are a problem.'],
+        ],
+        'getting-business-insurance' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'One fire, theft or claim can cost more than the business has.'],
+        ],
+        'monthly-bookkeeping-close' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A month closed on time shows mistakes while they are small.'],
+        ],
+        'running-the-yearly-compliance-calendar' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A missed date can mean a penalty.'],
+        ],
+        'keeping-the-business-running-through-a-power-cut-or-outage' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Deciding beforehand what must stay on keeps you working.'],
+        ],
+        'backing-up-business-data' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A lost phone or computer should not take the business with it.'],
+        ],
+        'keeping-customer-records-up-to-date' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'You can only quote, invoice and call back with the right details.'],
+        ],
+        'keeping-and-destroying-records-on-time' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Some records must be kept for years, and personal information should not be kept longer than needed.'],
+        ],
+        'forecasting-cash-flow-each-month' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'It shows a short month while there is still time to act.'],
+        ],
+        'paying-suppliers' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Paying the right amount, once and on time keeps suppliers and stops mistakes.'],
+        ],
+        'buying-from-a-supplier' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Comparing before you buy and checking what arrives saves money.'],
+        ],
+        'managing-passwords-and-system-access' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'People who leave should not be able to open your accounts.'],
+        ],
+        'posting-on-social-media-every-week' => [
+            ['label' => 'optional', 'when' => [], 'reason' => 'Useful if your customers look for you there.'],
+        ],
+        'drawing-the-first-organisation-chart-and-roles' => [
+            ['label' => 'should', 'when' => ['employees' => 2], 'reason' => 'With more people, each needs to know who decides what.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'For when there are more people in the business.'],
+        ],
+        'training-employees-and-keeping-training-records' => [
+            ['label' => 'should', 'when' => ['employs' => ['yes']], 'reason' => 'People do the work better when shown how, and a record proves they were.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'For when the business employs people.'],
+        ],
+        'reviewing-pay-once-a-year' => [
+            ['label' => 'should', 'when' => ['employs' => ['yes']], 'reason' => 'One set time for pay is fairer than whoever asks first.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'For when the business employs people.'],
+        ],
+        'reviewing-the-monthly-management-accounts' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'The figures only help when somebody reads them and decides.'],
+        ],
+        'setting-the-yearly-budget' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A budget shows early when spending runs ahead of sales.'],
+        ],
+        'checking-quality-before-work-goes-out' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A fault costs least before the customer sees it.'],
+        ],
+        'collecting-and-acting-on-customer-feedback' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Customers who are unhappy often leave without saying so.'],
+        ],
+        'keeping-customers-coming-back' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Selling again to someone who knows you takes less work than finding someone new.'],
+        ],
+        'building-a-monthly-performance-dashboard' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A few figures in one place show what needs attention.'],
+        ],
+        'setting-yearly-goals-and-reviewing-them-monthly' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A goal you go back to each month changes what gets done.'],
+        ],
+        'keeping-a-risk-register' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Listing what could go wrong lets you prepare for the worst of it.'],
+        ],
+        'preventing-fraud-and-checking-payment-details' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'A false change of bank details can empty an account in one payment.'],
+        ],
+        'writing-standard-operating-procedures' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Others can only do the work your way when it is written down.'],
+        ],
+        'running-the-yearly-strategy-review' => [
+            ['label' => 'should', 'when' => [], 'reason' => 'Once a year, look up from the daily work and decide where it should go.'],
+        ],
+        'planning-succession-for-key-people' => [
+            ['label' => 'should', 'when' => ['employees' => 5], 'reason' => 'If one person leaves, the business should be able to carry on.'],
+            ['label' => 'optional', 'when' => [], 'reason' => 'For when there are more people in the business.'],
+        ],
     ],
 ];

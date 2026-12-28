@@ -50,6 +50,7 @@
 .ix-hs-steps, .ix-hs-rooms, .ix-hs-crew, .ix-hs-days, .ix-hs-days ul, .ix-hs-weeks, .ix-hs-weeks ul, .ix-hs-hours, .ix-hs-path, .ix-hs-levels { margin: 0; padding: 0; list-style: none; }
 .ix-hs-steps li, .ix-hs-days ul li, .ix-hs-weeks ul li { display: grid; gap: 1px; padding: 6px 0; min-width: 0; font-size: var(--dot-text-body-sm-size); line-height: 1.4; }
 .ix-hs-steps span, .ix-hs-days ul span, .ix-hs-weeks ul span, .ix-hs-hours span { color: var(--ix-text-2); font-size: var(--dot-text-caption-size); overflow-wrap: anywhere; }
+.ix-hs-steps .ix-hs-gap { color: inherit; font-size: inherit; }
 .ix-hs-steps a, .ix-hs-days ul a, .ix-hs-weeks ul a, .ix-hs-hours a { font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
 .ix-hs-steps a:hover, .ix-hs-days ul a:hover, .ix-hs-weeks ul a:hover, .ix-hs-hours a:hover { text-decoration: underline; }
 

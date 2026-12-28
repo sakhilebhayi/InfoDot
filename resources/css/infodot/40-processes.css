@@ -100,3 +100,6 @@
     .ix-depts__do { width: auto; }
     .ix-depts td.ix-depts__do { padding-top: 8px; }
 }
+
+/* Goals: the fields of the form sit in the panel body, so the space between them is set there. */
+.ix-procpage .ix-form > .ix-panel__body { display: grid; gap: 18px; }

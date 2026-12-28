@@ -103,7 +103,7 @@
                                 @endif
                                 <span class="ix-ws-list__why">
                                     @if (! $f['process'])
-                                        Not adopted yet.
+                                        {{ $f['in_place'] ? 'You said this is in place.' : ($f['gap'] === null ? 'Not adopted yet.' : $f['gap'].'.') }}
                                     @elseif (! $f['adopted'])
                                         Adopted as a draft, not approved yet.
                                     @else

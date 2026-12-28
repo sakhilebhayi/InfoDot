@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\ProcessTemplate;
 use App\Models\Team;
+use App\Services\Journey\BusinessGoals;
+use App\Services\Journey\GoalsFeature;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Support\Knowledge\LinkedContent;
@@ -71,6 +73,8 @@ class ProcessTemplateController extends Controller
             'linked' => app(LinkedContent::class)->process($template),
             'roleNames' => BusinessProcessController::roles(),
             'canUse' => $this->access->drafts($request->user(), $team),
+            // Guided onboarding G7: a goal can be set from the process that helps with it.
+            'aims' => app(GoalsFeature::class)->available() && app(BusinessGoals::class)->canSet($request->user(), $team) ? BusinessGoals::helpedBy($template->slug) : [],
         ]);
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Services\Journey;
 
+use App\Models\BusinessGoal;
 use App\Models\BusinessProcess;
 use App\Models\BusinessProcessVersion;
 use App\Models\JourneyAnswer;
@@ -30,18 +31,21 @@ use Illuminate\Validation\ValidationException;
  * - running: a run is open; progress is its steps done (or not needed) out of all.
  * - done: a run of the company's process has finished.
  *
+ * `goal` is the open goal of the business it helps with, when the reader may see that goal (GoalOrder); such a process comes before other good
+ * practice, after what must be done.
+ *
  * Where the journey follows the kind of business, `fit` says whether it must, should or may be done and why (JourneyFit); otherwise null.
  */
 class JourneyDesk
 {
     public const COUNTED_DONE = ['in_place', 'done'];
 
-    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes, private DepartmentAccess $departments, private JourneyFit $fit) {}
+    public function __construct(private JourneySetup $setup, private ProcessAccess $access, private ProcessService $processes, private DepartmentAccess $departments, private JourneyFit $fit, private GoalOrder $goals) {}
 
     /**
      * Everything the desk shows for one company and person.
      *
-     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool, fits: bool, kinds: list<string>, earlier: int}
+     * @return array{current: int, levels: array<int, array{name: string, about: string, stage: string, done: int, counted: int}>, items: list<array<string, mixed>>, next: ?ProcessRunStep, done: int, published: int, counted: int, can_start: bool, fits: bool, kinds: list<string>, earlier: int, goals: ?Collection<int, BusinessGoal>, toward: Collection<int, array<string, mixed>>}
      */
     public function for(Team $team, User $user): array
     {
@@ -51,7 +55,8 @@ class JourneyDesk
         $counted = 0;
         $published = 0;
         $items = [];
-        foreach ($this->levelItems($team, $user) as $n => ['level' => $level, 'items' => $levelItems]) {
+        $goals = $this->goals->goals($team, $user);
+        foreach ($this->levelItems($team, $user, $goals) as $n => ['level' => $level, 'items' => $levelItems]) {
             $published += $levelItems->count();
             // Something optional only counts once the business has taken it up.
             $counts = $levelItems->reject(fn (array $i): bool => $i['state'] === 'not_for_us' || self::isOffer($i));
@@ -78,6 +83,8 @@ class JourneyDesk
             'fits' => $this->fit->on(),
             'kinds' => $this->fit->on() ? array_column(BusinessKinds::of($team), 'name') : [],
             'earlier' => $this->setup->earlier($team)->count(),
+            'goals' => $goals,
+            'toward' => $this->toward($team, GoalOrder::byTemplate($goals)),
         ];
     }
 
@@ -85,10 +92,12 @@ class JourneyDesk
      * Every level shown to this company with where it stands on each published process of the level (W2's progress page reads all of them;
      * the desk shows the current one). For a reader, a process of theirs to see only: one kept in a private department is left out.
      *
+     * @param  Collection<int, BusinessGoal>|null  $goals  the open goals this reader may see, when already read
      * @return array<int, array{level: array{name: string, about: string, stage: string}, items: Collection<int, array<string, mixed>>}>
      */
-    public function levelItems(Team $team, ?User $reader = null): array
+    public function levelItems(Team $team, ?User $reader = null, ?Collection $goals = null): array
     {
+        $toward = GoalOrder::byTemplate($goals ?? ($reader === null ? null : $this->goals->goals($team, $reader)));
         $processes = $this->processes($team);
         $answers = $this->setup->answers($team);
         $out = [];
@@ -100,8 +109,8 @@ class JourneyDesk
         foreach ($this->setup->levels($team) as $n => $level) {
             $out[$n] = ['level' => $level, 'items' => $all[$n]
                 ->reject(fn (ProcessTemplate $t) => $reader !== null && ($p = $processes->get($t->id)) !== null && ! $this->departments->seesAll($reader, $p->setRelation('team', $team)))->values()
-                ->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id), $fits[$t->id] ?? null))
-                ->sortBy(fn (array $i): int => $i['fit'] === null ? 0 : $order[$i['fit']['label']])->values()];
+                ->map(fn (ProcessTemplate $t) => $this->item($t, $answers->get($t->id), $processes->get($t->id), $fits[$t->id] ?? null, $toward[$t->id] ?? null))
+                ->sortBy(fn (array $i): int => ($label = $i['fit']['label'] ?? null) === JourneyFit::MUST ? -2 : ($i['goal'] !== null ? -1 : $order[$label] ?? 0))->values()];
         }
 
         return $out;
@@ -166,6 +175,30 @@ class JourneyDesk
             && $this->item($t, $answers->get($t->id), $processes->get($t->id), $fits[$t->id] ?? null)['state'] === 'todo')->values();
     }
 
+    /**
+     * What the open goals still need: their processes with nothing yet, in the order of the goals. A process the business linked to its goal is
+     * one it asked for, so its level does not matter and neither does a rule that would leave it out; one for another kind of business stays out.
+     *
+     * @param  array<int, BusinessGoal>  $toward
+     * @return Collection<int, array<string, mixed>>
+     */
+    private function toward(Team $team, array $toward): Collection
+    {
+        if ($toward === []) {
+            return collect();
+        }
+
+        $templates = $this->setup->suited($team, ProcessTemplate::published()->whereIn('id', array_keys($toward))->get());
+        $processes = $this->processes($team);
+        $answers = $this->setup->answers($team);
+        $fits = $this->fit->on() ? $this->fit->labels($team, $templates) : [];
+        $order = array_flip(array_keys($toward));
+
+        return $templates->sortBy(fn (ProcessTemplate $t): int => $order[(int) $t->id])->toBase()
+            ->map(fn (ProcessTemplate $t): array => $this->item($t, $answers->get($t->id), $processes->get($t->id), $fits[$t->id] ?? null, $toward[(int) $t->id]))
+            ->where('state', 'todo')->values();
+    }
+
     /** @return Collection<int, BusinessProcess> the company's processes copied from library templates, by template id (not retired) */
     private function processes(Team $team): Collection
     {
@@ -185,25 +218,54 @@ class JourneyDesk
     }
 
     /**
-     * The next process to start: the first one still to do that is not merely on offer.
+     * What to start, in order, read by every page that says what comes first: what must be done at the level the business is at, then what its
+     * open goals need whatever its level, then the rest of the level. Nothing optional or left out is put in front of a person, unless
+     * the business linked it to a goal.
      *
-     * @param  Collection<int, array<string, mixed>>  $items
-     * @return array<string, mixed>|null
+     * @param  array<string, mixed>  $desk  from for()
+     * @return Collection<int, array<string, mixed>>
      */
-    public static function nextToStart(Collection $items): ?array
+    public static function queue(array $desk): Collection
     {
-        return $items->first(fn (array $item): bool => $item['state'] === 'todo' && ! self::isOffer($item));
+        [$musts, $rest] = collect($desk['items'])->where('state', 'todo')
+            ->reject(fn (array $i): bool => in_array($i['fit']['label'] ?? null, [JourneyFit::OPTIONAL, JourneyFit::LEFT_OUT], true))
+            ->partition(fn (array $i): bool => ($i['fit']['label'] ?? null) === JourneyFit::MUST);
+
+        return $musts->concat($desk['toward'])->concat($rest)->unique(fn (array $i): int => (int) $i['template']->id)->values();
+    }
+
+    /**
+     * What is missing, in words, where the business itself said it is not in place. Nothing is said to be missing because it was never asked:
+     * a business that has not answered may well have it. Null too once it is begun, in place or set aside.
+     *
+     * @param  array<string, mixed>  $item
+     */
+    public static function gap(array $item): ?string
+    {
+        /** @var array<string, string>|null $gaps */
+        static $gaps = null;
+        $gaps ??= require database_path('journey/gaps.php');
+
+        return $item['state'] !== 'todo' ? null : match (($item['answer'] ?? null)?->answer) {
+            JourneyAnswer::NOT_YET => $gaps[$item['template']->slug] ?? null,
+            JourneyAnswer::INFORMAL => 'You do this, but not in a set way yet',
+            default => null,
+        };
     }
 
     /**
      * @param  array{label: string, reason: string, source: ?string, before: ?string}|null  $fit
      * @return array<string, mixed>
      */
-    private function item(ProcessTemplate $template, ?JourneyAnswer $answer, ?BusinessProcess $process, ?array $fit = null): array
+    private function item(ProcessTemplate $template, ?JourneyAnswer $answer, ?BusinessProcess $process, ?array $fit = null, ?BusinessGoal $goal = null): array
     {
-        $fit = $fit === null ? null : JourneyFit::unless($process !== null || $answer !== null, $fit);
+        $fit = $fit === null ? null : JourneyFit::unless($process !== null || $answer !== null || $goal !== null, $fit);
 
-        $item = ['fit' => $fit, 'template' => $template, 'answer' => $answer, 'process' => $process, 'run' => null, 'steps_done' => 0, 'steps_total' => 0];
+        if ($goal !== null && $fit !== null && $fit['label'] === JourneyFit::OPTIONAL) {
+            $fit['reason'] = 'It helps with a goal you set.';
+        }
+
+        $item = ['fit' => $fit, 'goal' => $goal, 'template' => $template, 'answer' => $answer, 'process' => $process, 'run' => null, 'steps_done' => 0, 'steps_total' => 0];
         $runs = $process === null ? collect() : $process->runs;
         $open = $runs->firstWhere('status', ProcessRun::OPEN);
 

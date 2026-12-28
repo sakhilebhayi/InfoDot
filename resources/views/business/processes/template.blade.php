@@ -44,7 +44,7 @@
     @if (! empty($template->indicators))
         <section class="ix-procind" aria-labelledby="ind-h">
             <h2 class="ix-procsec" id="ind-h">What to measure</h2>
-            <div class="ix-tablewrap">
+            <div class="ix-tablewrap" tabindex="0" role="region" aria-labelledby="ind-h">
                 <table class="ix-table">
                     <thead><tr><th scope="col">Measure</th><th scope="col">In</th><th scope="col">How it is measured</th></tr></thead>
                     <tbody>
@@ -67,6 +67,18 @@
         <p class="ix-hint">{{ \App\Support\Processes\ProcessShape::LEVELS[$level]['about'] }} You can move to another level later; it becomes a new version for approval.</p>
         @include('business.processes._ledger', ['version' => $template, 'steps' => $steps, 'showLevels' => true])
     </section>
+
+    @if ($aims !== [])
+        <section class="ix-vgap" aria-labelledby="aims-h" data-aims>
+            <h2 class="ix-procsec" id="aims-h">Goals this helps with</h2>
+            <p class="ix-hint">Set one, and the processes that help you reach it come first for {{ $team->name }}.</p>
+            <ul class="ix-ws-list">
+                @foreach ($aims as $key => $aim)
+                    <li><a class="ix-ws-list__name" href="{{ route('business.goals.create', [$team, 'starter' => $key]) }}">{{ $aim }}</a></li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
 
     @include('knowledge._about-process', ['linked' => $linked])
 

@@ -277,7 +277,7 @@ class JourneyFitTest extends TestCase
     public function test_the_next_step_and_the_weekly_email_never_name_something_optional_or_left_out(): void
     {
         $this->is('consulting', ['stage' => 'running', 'business_type' => 'company'], JourneySetting::NONE);
-        $next = JourneyDesk::nextToStart(collect(app(JourneyDesk::class)->for($this->team, $this->owner)['items']));
+        $next = JourneyDesk::queue(app(JourneyDesk::class)->for($this->team, $this->owner))->first();
         $this->assertSame(JourneyFit::MUST, $next['fit']['label'] ?? null);
         $email = (new \ReflectionMethod(JourneyMailer::class, 'deskNext'))->invoke(app(JourneyMailer::class), $this->owner->refresh());
         $this->assertSame('desk_start_'.$next['template']->slug, $email['stage']);
@@ -290,9 +290,9 @@ class JourneyFitTest extends TestCase
                 $this->answer($template->slug, JourneyAnswer::IN_PLACE);
             }
         }
-        $items = collect(app(JourneyDesk::class)->for($this->team->refresh(), $this->owner)['items']);
-        $this->assertNotEmpty($items->filter(JourneyDesk::isOffer(...)));
-        $this->assertNull(JourneyDesk::nextToStart($items));
+        $desk = app(JourneyDesk::class)->for($this->team->refresh(), $this->owner);
+        $this->assertNotEmpty(collect($desk['items'])->filter(JourneyDesk::isOffer(...)));
+        $this->assertNull(JourneyDesk::queue($desk)->first());
         $this->assertNull((new \ReflectionMethod(JourneyMailer::class, 'deskNext'))->invoke(app(JourneyMailer::class), $this->owner));
     }
 

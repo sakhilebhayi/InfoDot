@@ -33,13 +33,13 @@ class Progress
     /**
      * @return array{
      *     current: int,
-     *     levels: array<int, array{name: string, about: string, established: list<array{title: string, url: string}>, working: list<array{title: string, url: string, note: string}>, outstanding: list<array{title: string, url: string}>, set_aside: int, optional: int, counted: int}>,
+     *     levels: array<int, array{name: string, about: string, established: list<array{title: string, url: string}>, working: list<array{title: string, url: string, note: string}>, outstanding: list<array{title: string, url: string, note: string}>, set_aside: int, optional: int, counted: int}>,
      *     established: int, counted: int,
      *     attention: list<array{title: string, why: string, url: string}>,
      *     essentials: array<string, bool>,
      *     platforms: list<string>,
      *     people: int,
-     *     focus: ?array{title: string, url: string, level: string}
+     *     focus: ?array{title: string, url: string, note: string, level: string}
      * }
      */
     public function for(Team $team, User $user): array
@@ -64,7 +64,7 @@ class Progress
                     in_array($item['state'], self::ESTABLISHED, true) => $row['established'][] = ['title' => $title, 'url' => $url],
                     in_array($item['state'], self::WORKING, true) => $row['working'][] = ['title' => $title, 'url' => $url, 'note' => $this->note($item)],
                     JourneyDesk::isOffer($item) => $row['optional']++,
-                    default => $row['outstanding'][] = ['title' => $title, 'url' => $url],
+                    default => $row['outstanding'][] = ['title' => $title, 'url' => $url, 'note' => ($gap = JourneyDesk::gap($item)) === null ? '' : $gap.'.'],
                 };
             }
 

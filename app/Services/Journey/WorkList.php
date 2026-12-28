@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 /**
  * Business navigation N4: the one list of work for a person in a business. It gathers what the existing pieces already find, removes repeats
  * and puts it in one order: someone is waiting or something is late; the step they were last busy with and the steps given to them; work
- * that comes round again; what follows what they just finished; then the next processes of the journey, the musts first. Every line says why it is here and nothing is made
+ * that comes round again; what follows what they just finished; then the next processes of the journey: the musts, what an open goal needs, then the rest. Every line says why it is here and nothing is made
  * up to fill it. A line can be moved to a date, put first or set aside, and returns only when a fact behind it changes, saying which.
  *
  * @phpstan-type Found array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string}
@@ -48,6 +48,7 @@ class WorkList
         'sent' => 'it was sent for approval again',
         'after' => 'you finished something it follows',
         'must' => 'it is now a must for your business',
+        'goal' => 'you have a goal it helps with',
     ];
 
     public function __construct(private ProcessAccess $access, private NextSteps $steps, private NextProcesses $next, private JourneyDesk $desk) {}
@@ -243,8 +244,9 @@ class WorkList
     }
 
     /**
-     * The processes of the current level not yet started, the musts first. Whether one is a must for this kind of business is read from the
-     * desk when it says so (guided onboarding G1); an optional process or one that does not fit is never put in front of a person.
+     * The processes not yet started: what must be done at the current level, then what the open goals need whatever its level, then the rest of
+     * the level. Whether one is a must for this kind of business is read from the desk when it says so (guided onboarding G1); an optional
+     * process or one that does not fit is never put in front of a person, unless the business linked it to a goal.
      *
      * @param  array<string, mixed>  $desk
      * @return Collection<int, Found>
@@ -255,16 +257,20 @@ class WorkList
             return collect();
         }
 
-        return collect($desk['items'])->where('state', 'todo')->reject(fn (array $i) => in_array($i['fit']['label'] ?? null, ['optional', 'left_out'], true))
-            ->sortBy(fn (array $i): int => ($i['fit']['label'] ?? null) === 'must' ? 0 : 1)->values()
+        return JourneyDesk::queue($desk)
             ->map(function (array $i) use ($team, $desk): array {
                 $label = $i['fit']['label'] ?? null;
+                $goal = $i['goal'];
                 $reason = trim((string) ($i['fit']['reason'] ?? ''));
-                $why = match ($label) {
-                    'must' => 'Must do. ', 'should' => 'Good practice. ', default => ''
-                }.($reason !== '' ? Str::finish($reason, '.') : 'Next in your business journey, level '.$desk['current'].'.');
+                $why = match (true) {
+                    $goal !== null => ($label === 'must' ? 'Must do. '.($reason === '' ? '' : Str::finish($reason, '.').' ') : '').'It helps with your goal “'.$goal->title.'”.',
+                    $label === 'must' => 'Must do. '.Str::finish($reason, '.'),
+                    $label === 'should' && $reason !== '' => 'Good practice. '.Str::finish($reason, '.'),
+                    $label === 'should' => 'Good practice. Next in your business journey, level '.$desk['current'].'.',
+                    default => 'Next in your business journey, level '.$desk['current'].'.',
+                };
 
-                return $this->processLine($team, $i['template'], 'journey', 5, $why, ['must' => $label === 'must' ?: null]);
+                return $this->processLine($team, $i['template'], 'journey', 5, $why, ['must' => $label === 'must' ?: null, 'goal' => $goal?->id]);
             });
     }
 
