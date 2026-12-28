@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('terms_notices', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('user_id'); // users.id is an unsigned int
+            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
             $table->string('version', 20);
             $table->timestamp('emailed_at')->nullable();
             $table->date('applies_on');
