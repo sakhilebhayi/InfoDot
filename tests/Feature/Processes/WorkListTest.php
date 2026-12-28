@@ -41,6 +41,8 @@ class WorkListTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // What each page says before the switches of guided onboarding; what it says with all of them on is in GuidedOnboardingOpenTest.
+        DB::table('platform_features')->where('platform_key', 'infodot')->whereIn('key', ['journey_fit', 'continue', 'the_week', 'usual_week'])->update(['state' => 'development']);
         User::factory()->create(['email' => (string) config('knowledge.official.email')]);
         [$this->owner, $this->team] = $this->business();
         $this->manager = $this->join('manager');

@@ -34,6 +34,8 @@ class HomeStageTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // What each page says before the switches of guided onboarding; what it says with all of them on is in GuidedOnboardingOpenTest.
+        DB::table('platform_features')->where('platform_key', 'infodot')->whereIn('key', ['journey_fit', 'continue', 'the_week', 'usual_week'])->update(['state' => 'development']);
         $this->travelTo(now()->setDate(2027, 1, 12)->setTime(8, 0));
         User::factory()->create(['email' => (string) config('knowledge.official.email')]);
         $this->owner = User::factory()->create(['name' => 'Lindiwe Dube']);
