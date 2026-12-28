@@ -165,13 +165,13 @@ If a private owner hires you directly, the Consumer Protection Act may apply. It
 Done when: one rate list and one acceptance form are ready, for example in Dot.docs.
 
 ## Find customers
-- Send contractors a one-page profile: the part you do, your area, crew size, homes or joints per day, test equipment, safety papers and two references.
+- Take contractors a one-page profile: the part you do, your area, crew size, homes or joints per day, test equipment, safety papers and two references.
 - Offer a trial street. "Give us 20 homes. We hand in photographs and test results every day."
 - Tell jointers, electrical contractors and network installers what you do. They get asked.
 - Offer estates and campuses a yearly check and a call-out price.
 - For public work, register on the Central Supplier Database and watch eTenders.
 Never pay anyone for a promise of fibre work.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
 
 Done when: ten profiles are out, and one trial batch is agreed in writing.
 
@@ -283,5 +283,8 @@ Central Supplier Database: https://secure.csd.gov.za/
 NYDA: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA: https://www.sedfa.org.za/
 MICT SETA: https://mict.org.za/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-27.

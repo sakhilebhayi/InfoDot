@@ -171,7 +171,7 @@ Offices and shops: visit managing agents with one page: a sample price per squar
 Builders and shopfitters: ask for the drawings, the programme and the contract terms. Offer a sample room, so that the standard of finish is agreed early.
 Government: register on the Central Supplier Database, look for notices on eTenders, and register with CIDB. CIDB grade 1 has no experience requirement, and the administration fee is R450.
 Do not buy a tender document or pay an agent who promises a contract.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. This is section 16 of the Consumer Protection Act: https://www.acts.co.za/consumer-protection-act-2008/16_consumer_s_right_to_cooling_off_period_after_direct_marketing.php Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. This is section 16 of the Consumer Protection Act: https://www.acts.co.za/consumer-protection-act-2008/16_consumer_s_right_to_cooling_off_period_after_direct_marketing.php Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
 
 Done when: ten possible customers have received a quote, and you know why each said yes or no.
 
@@ -278,5 +278,8 @@ SARS, value-added tax: https://www.sars.gov.za/types-of-tax/value-added-tax/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA bridging loan: https://www.sedfa.org.za/bridging-loan/
 More sources are listed with the two InfoDot processes for this trade.
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-27.

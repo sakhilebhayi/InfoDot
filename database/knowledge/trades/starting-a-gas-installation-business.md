@@ -180,7 +180,7 @@ Where to check:
 Done when: no job starts without a signed quote, and a deposit that covers the materials.
 
 ## Find customers
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the contract or the delivery, whichever is later.
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the contract or the delivery, whichever is later.
 - Appliance shops and kitchen companies: offer a fixed visit fee and a set number of days. Leave a card with your registration number and the address of the public search.
 - Plumbers and electrical contractors: agree that each does their own part. Send them work too.
 - Estate agents: promise an inspection date and a written fault list, never a pass.
@@ -291,5 +291,8 @@ CPA, section 16 (direct marketing): https://www.acts.co.za/consumer-protection-a
 National Consumer Commission, direct marketing, 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
 Kandua, gas installation prices, no date: https://kandua.com/-/cost/gas-installation
 Kandua, LP gas appliance guide, no date: https://kandua.com/cost-guides/lpg-gas-appliance-installation-cost-in-sa-pricing-your-safe-compliant-setup
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-27.

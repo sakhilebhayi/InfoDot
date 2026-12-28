@@ -164,7 +164,7 @@ Factories: ask for the maintenance planner. Offer a register of motors with size
 Homes and body corporates: offer a clear price for booster and borehole pumps, and work with a registered electrician.
 Show your work: photographs of a burnt winding next to the finished one, and a sample test record.
 Government and water schemes: register on the Central Supplier Database and look on eTenders. Read the site and registration demands before you price.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. This is section 16 of the Consumer Protection Act: https://www.acts.co.za/consumer-protection-act-2008/16_consumer_s_right_to_cooling_off_period_after_direct_marketing.php
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. This is section 16 of the Consumer Protection Act: https://www.acts.co.za/consumer-protection-act-2008/16_consumer_s_right_to_cooling_off_period_after_direct_marketing.php
 
 Done when: five trade customers have sent you a machine, and two have sent a second.
 
@@ -292,5 +292,8 @@ SARS, registering for PAYE: https://www.sars.gov.za/types-of-tax/pay-as-you-earn
 Central Supplier Database: https://secure.csd.gov.za/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA: https://www.sedfa.org.za/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-27.
