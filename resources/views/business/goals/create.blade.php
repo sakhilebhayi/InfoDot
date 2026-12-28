@@ -3,7 +3,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Set a goal</h1>
-            <p class="ix-lede">Start from a common goal or write your own. The starting figure and the target stay fixed once set, so every figure entered later is measured the same way.</p>
+            <p class="ix-lede">Start from <a href="#starters-h">a common goal</a> or write your own. The starting figure and the target stay fixed once set, so every figure entered later is measured the same way.</p>
         </div>
         <div class="ix-actions"><a class="ix-btn" href="{{ route('business.goals', $team) }}">Back to goals</a></div>
     </div>

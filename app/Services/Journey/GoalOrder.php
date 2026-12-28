@@ -3,6 +3,7 @@
 namespace App\Services\Journey;
 
 use App\Models\BusinessGoal;
+use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Departments\DepartmentAccess;
@@ -22,7 +23,7 @@ class GoalOrder
     {
         return $this->feature->available()
             ? $this->departments->goals(BusinessGoal::where('team_id', $team->id)->where('status', BusinessGoal::OPEN), $user, $team)
-                ->with('templates:id')->orderBy('due_on')->orderBy('id')->get()
+                ->with('templates:id,slug')->orderBy('due_on')->orderBy('id')->get()
             : null;
     }
 
@@ -34,7 +35,9 @@ class GoalOrder
     {
         $out = [];
         foreach ($goals ?? [] as $goal) {
-            foreach ($goal->templates as $template) {
+            // A common goal lists its processes in the order the work is done.
+            $order = array_flip((array) config("goals.starters.{$goal->starter}.processes", []));
+            foreach ($goal->templates->sortBy(fn (ProcessTemplate $t): int => $order[$t->slug] ?? PHP_INT_MAX) as $template) {
                 $out[(int) $template->id] ??= $goal;
             }
         }

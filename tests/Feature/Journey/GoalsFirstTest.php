@@ -154,6 +154,14 @@ class GoalsFirstTest extends TestCase
         $this->assertSame($before, $this->queue());
     }
 
+    public function test_a_common_goal_is_worked_through_in_the_order_the_work_is_done(): void
+    {
+        $steps = (array) config('goals.starters.get-the-first-customer.processes');
+        $goal = $this->goal('Get my first customer', array_reverse($steps));
+        $goal->update(['starter' => 'get-the-first-customer']);
+        $this->assertSame($steps, $this->desk()['toward']->map(fn (array $i): string => $i['template']->slug)->all());
+    }
+
     public function test_the_goal_due_first_leads(): void
     {
         $this->goal('Later', ['writing-a-job-description-and-advert'], 90);

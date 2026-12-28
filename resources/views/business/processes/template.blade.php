@@ -44,7 +44,7 @@
     @if (! empty($template->indicators))
         <section class="ix-procind" aria-labelledby="ind-h">
             <h2 class="ix-procsec" id="ind-h">What to measure</h2>
-            <div class="ix-tablewrap">
+            <div class="ix-tablewrap" tabindex="0" role="region" aria-labelledby="ind-h">
                 <table class="ix-table">
                     <thead><tr><th scope="col">Measure</th><th scope="col">In</th><th scope="col">How it is measured</th></tr></thead>
                     <tbody>
