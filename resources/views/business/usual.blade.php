@@ -43,6 +43,7 @@
                         <ul>
                             @foreach ($t['run']->steps->sortBy('position') as $step)
                                 <li>
+                                    @if ($open && $step->isDone() && $t['may'][$step->position])<input type="hidden" name="was[]" value="{{ $step->position }}">@endif
                                     <label>
                                         <input type="checkbox" name="done[]" value="{{ $step->position }}" @checked($step->isDone()) @disabled(! $open || ! $t['may'][$step->position])>
                                         <span>{{ $step->title }}@if ($step->isDone() && $step->doer)<small>{{ $step->doer->is(auth()->user()) ? 'You' : $step->doer->name }}, {{ $step->done_at->copy()->setTimezone(config('app.display_timezone', 'Africa/Johannesburg'))->format('H:i') }}</small>@endif</span>
@@ -93,7 +94,7 @@
     @endif
 
     @if ($manages)
-        @foreach (['daily' => 'Every day', 'weekly' => 'Every week'] as $rhythm => $heading)
+        @foreach (['daily' => 'Lists for every day', 'weekly' => 'Lists for every week'] as $rhythm => $heading)
             @php $rows = array_filter($$rhythm, fn (array $r): bool => $r['process'] === null); @endphp
             @continue($rows === [])
             <section class="ix-uw-part" aria-labelledby="uw-{{ $rhythm }}-h">

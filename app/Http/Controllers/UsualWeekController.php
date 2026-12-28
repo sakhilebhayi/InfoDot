@@ -67,9 +67,10 @@ class UsualWeekController extends Controller
     {
         $user = $this->member($request, $team);
         abort_unless((int) $run->team_id === (int) $team->id && $run->process->usual !== null && $this->access->canViewRun($user, $run), 404);
-        $ticked = array_map(intval(...), $request->validate(['done' => ['nullable', 'array', 'max:50'], 'done.*' => ['integer']])['done'] ?? []);
+        $sent = $request->validate(['done' => ['nullable', 'array', 'max:50'], 'done.*' => ['integer'], 'was' => ['nullable', 'array', 'max:50'], 'was.*' => ['integer']]);
+        $positions = fn (string $field): array => array_values(array_map(intval(...), $sent[$field] ?? []));
 
-        $saved = $this->usual->save($run, $user, array_values($ticked));
+        $saved = $this->usual->save($run, $user, $positions('done'), $positions('was'));
 
         return redirect()->to(route('business.usual', $team).'#list-'.$run->process->uuid)->with('status', match (true) {
             ! $saved => 'This list was already finished, or a new one has taken its place. Nothing was changed.',

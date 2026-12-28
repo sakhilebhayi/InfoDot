@@ -217,7 +217,7 @@ class WorkList
     /** @return Found */
     private function stepLine(Team $team, ProcessRunStep $step, string $why, string $kind): array
     {
-        return ['kind' => $kind, 'title' => $step->title, 'why' => $why, 'url' => route('business.processes.run', [$team, $step->run]).'#step-'.$step->position,
+        return ['kind' => $kind, 'title' => $step->title, 'why' => $why, 'url' => Repeats::listUrl($team, $step->run->process) ?? route('business.processes.run', [$team, $step->run]).'#step-'.$step->position,
             'key' => 'step:'.$step->id, 'facts' => NextSteps::facts($step), 'group' => 2];
     }
 

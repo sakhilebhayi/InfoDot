@@ -83,8 +83,9 @@ class Repeats
         $run = DB::transaction(function () use ($process, $user): ?ProcessRun {
             $process = BusinessProcess::whereKey($process->id)->lockForUpdate()->firstOrFail();
 
+            // A list of the usual week is for whoever is on duty: given to a person, it would tell them again every day.
             // Starting any run moves the date on (ProcessRuns::startRun), so a second press finds nothing due.
-            return $process->isDueAgain() ? $this->processes->startRun($process, $user, null, $this->sameAsLast($process)) : null;
+            return $process->isDueAgain() ? $this->processes->startRun($process, $user, null, $process->usual === null ? $this->sameAsLast($process) : []) : null;
         });
 
         if ($run !== null) {
@@ -164,7 +165,7 @@ class Repeats
                     'kind' => 'repeat', 'title' => $p->name,
                     'why' => 'Comes round '.Rhythm::LABELS[$p->repeats].'. '.($on->isSameDay(Rhythm::today()) ? 'Due today.' : 'Due since '.$on->format('j M').'.')
                         .($open !== null ? ' The one started on '.$open->created_at->format('j M').' is still open.' : ($last?->completed_at !== null ? ' Last finished on '.$last->completed_at->format('j M').'.' : '')),
-                    'url' => $this->listUrl($team, $p) ?? route('business.processes.show', [$team, $p]),
+                    'url' => self::listUrl($team, $p) ?? route('business.processes.show', [$team, $p]),
                     // The date is part of the key, so a choice about one month never hides the next.
                     'key' => 'repeat:'.$p->id.':'.$on->toDateString(), 'facts' => [], 'group' => 3, 'repeat' => $p,
                 ];
@@ -191,11 +192,11 @@ class Repeats
         }
 
         return ['kind' => 'step', 'title' => $step->title, 'why' => 'Next in '.$run->process->name.', which comes round '.Rhythm::LABELS[$run->process->repeats].'.',
-            'url' => $this->listUrl($team, $run->process) ?? route('business.processes.run', [$team, $run]).'#step-'.$step->position, 'key' => 'step:'.$step->id, 'facts' => NextSteps::facts($step), 'group' => 3];
+            'url' => self::listUrl($team, $run->process) ?? route('business.processes.run', [$team, $run]).'#step-'.$step->position, 'key' => 'step:'.$step->id, 'facts' => NextSteps::facts($step), 'group' => 3];
     }
 
     /** Where a list of the usual week is ticked off, or null for any other process. */
-    private function listUrl(Team $team, BusinessProcess $process): ?string
+    public static function listUrl(Team $team, BusinessProcess $process): ?string
     {
         return $process->usual !== null && app(UsualWeekFeature::class)->available() ? route('business.usual', $team).'#list-'.$process->uuid : null;
     }

@@ -10,6 +10,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Journey\ProcessInsights;
 use App\Services\Journey\WorkList;
 use App\Services\Processes\ProcessService;
 use App\Services\Week\Repeats;
@@ -22,6 +23,8 @@ use App\Support\Processes\TemplateDrafts;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
@@ -99,10 +102,15 @@ class UsualWeekTest extends TestCase
         return $this->process($list)->runs()->where('status', ProcessRun::OPEN)->sole();
     }
 
-    /** @param  list<int>  $positions */
-    private function tick(ProcessRun $run, array $positions, ?User $as = null): TestResponse
+    /**
+     * Saves a page opened just now, or one that still showed `$shown` as ticked.
+     *
+     * @param  list<int>  $positions
+     * @param  list<int>|null  $shown
+     */
+    private function tick(ProcessRun $run, array $positions, ?User $as = null, ?array $shown = null): TestResponse
     {
-        return $this->actingAs($as ?? $this->owner)->post(route('business.usual.tick', [$this->team, $run]), ['done' => $positions]);
+        return $this->actingAs($as ?? $this->owner)->post(route('business.usual.tick', [$this->team, $run]), ['done' => $positions, 'was' => $shown ?? $run->steps()->whereNotNull('done_at')->pluck('position')->all()]);
     }
 
     public function test_every_kind_of_business_has_its_lists_and_every_list_is_used(): void
@@ -209,6 +217,41 @@ class UsualWeekTest extends TestCase
         $this->assertSame(6, $run->steps()->whereNotNull('done_at')->count());
     }
 
+    public function test_a_page_opened_earlier_never_undoes_a_colleagues_ticks(): void
+    {
+        $this->take('shop-open', 'daily');
+        $run = $this->openRun('shop-open');
+        $this->tick($run, [1, 2, 3], $this->member);
+        $this->page()->assertSee('name="was[]" value="3"', false)->assertDontSee('name="was[]" value="4"', false);
+
+        // The owner's page still showed nothing ticked.
+        $this->tick($run, [4], $this->owner, []);
+        $this->assertSame([1, 2, 3, 4], $run->steps()->whereNotNull('done_at')->orderBy('position')->pluck('position')->all());
+
+        // Someone took a tick back while this page still showed it: it stays open.
+        $this->tick($run, [2, 3, 4], $this->owner);
+        $this->tick($run, [1, 2, 3, 4, 5], $this->member, [1, 2, 3, 4]);
+        $this->assertSame([2, 3, 4, 5], $run->steps()->whereNotNull('done_at')->orderBy('position')->pluck('position')->all());
+    }
+
+    public function test_nobody_is_sent_anything_even_after_a_line_was_given_to_a_person(): void
+    {
+        $this->take('shop-open', 'daily');
+        $run = $this->openRun('shop-open');
+        app(ProcessService::class)->assign($run->steps()->first(), $this->owner, $this->member);
+        Mail::fake();
+        Notification::fake();
+        $before = DB::table('user_notices')->count();
+
+        $this->on('2027-01-14 08:00');
+        $this->assertSame(1, app(Repeats::class)->startDue($this->team));
+        $this->tick($this->openRun('shop-open'), [1, 2, 3, 4, 5, 6], $this->member);
+
+        Mail::assertNothingOutgoing();
+        Notification::assertNothingSent();
+        $this->assertSame($before, DB::table('user_notices')->count());
+    }
+
     public function test_a_new_day_brings_one_new_list_however_long_the_business_was_away(): void
     {
         $this->take('shop-open', 'daily');
@@ -241,7 +284,7 @@ class UsualWeekTest extends TestCase
     {
         foreach ([$this->member, $this->join('manager')] as $user) {
             $this->take('shop-open', 'daily', $user)->assertForbidden();
-            $this->page($user)->assertOk()->assertDontSee('Use this list')->assertDontSee('Every week');
+            $this->page($user)->assertOk()->assertDontSee('Use this list')->assertDontSee('Lists for every week');
         }
 
         $this->take('shop-open', 'daily', User::factory()->create())->assertNotFound();
@@ -271,6 +314,14 @@ class UsualWeekTest extends TestCase
 
         $this->assertStringContainsString('#list-'.$this->process('shop-open')->uuid, $line['url']);
         $this->assertNull(app(WorkList::class)->for($this->team, $this->owner)['lines']->firstWhere('kind', 'stopped'));
+
+        // Ticked by them, it is where they stopped: on the list's own page, and gone with the list the next day.
+        $this->tick($this->openRun('shop-open'), [1]);
+        $stopped = app(WorkList::class)->for($this->team, $this->owner)['lines']->first(fn (array $l): bool => $l['kind'] === 'stopped' || isset($l['stopped']));
+        $this->assertStringContainsString('#list-'.$this->process('shop-open')->uuid, $stopped['url']);
+        $this->on('2027-01-14 08:00');
+        app(Repeats::class)->startDue($this->team);
+        $this->assertNull(app(WorkList::class)->for($this->team, $this->owner)['lines']->first(fn (array $l): bool => $l['kind'] === 'stopped' || isset($l['stopped'])));
     }
 
     public function test_daily_lists_stay_one_line_in_the_review_and_the_activity(): void
@@ -300,6 +351,7 @@ class UsualWeekTest extends TestCase
     {
         $this->take('shop-open', 'daily');
         $this->assertSame([], app(Workspace::class)->processes($this->team, $this->owner));
+        $this->assertSame([], app(ProcessInsights::class)->for($this->team, $this->owner));
 
         $this->switches(['usual_week'], 'development');
         $this->assertSame(['Opening the shop'], array_column(app(Workspace::class)->processes($this->team, $this->owner), 'name'));
@@ -326,6 +378,26 @@ class UsualWeekTest extends TestCase
         app(ProcessService::class)->retire($process->fresh(), $this->owner);
         $this->take('shop-open', 'daily');
         $this->assertSame(2, BusinessProcess::where('usual', 'shop-open')->count());
+    }
+
+    public function test_the_homepage_asks_the_database_no_more_for_many_lists_than_for_one(): void
+    {
+        $this->homepage();
+        $count = function (): int {
+            app()->forgetScopedInstances();
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            app(UsualWeek::class)->summary($this->team->fresh(), $this->owner->fresh());
+
+            return count(DB::getQueryLog());
+        };
+        $this->take('shop-open', 'daily');
+        $one = $count();
+        $this->take('shop-close', 'daily');
+        $this->take('money-week', '3');
+
+        $this->assertSame($one, $count());
+        $this->assertLessThanOrEqual(8, $one);
     }
 
     public function test_the_homepage_points_to_the_lists_only_while_the_switch_is_on(): void

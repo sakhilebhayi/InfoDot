@@ -12,6 +12,7 @@ return new class extends Migration
     {
         Schema::table('business_processes', function (Blueprint $table) {
             $table->string('usual', 60)->nullable();
+            $table->index(['team_id', 'usual']);
         });
 
         DB::table('platform_features')->insertOrIgnore([
@@ -24,6 +25,9 @@ return new class extends Migration
     public function down(): void
     {
         DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'usual_week')->delete();
-        Schema::table('business_processes', fn (Blueprint $table) => $table->dropColumn('usual'));
+        Schema::table('business_processes', function (Blueprint $table) {
+            $table->dropIndex(['team_id', 'usual']);
+            $table->dropColumn('usual');
+        });
     }
 };

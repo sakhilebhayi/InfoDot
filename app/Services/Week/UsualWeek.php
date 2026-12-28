@@ -98,7 +98,7 @@ class UsualWeek
      */
     public function summary(Team $team, User $user): array
     {
-        $taken = $this->taken($team, $user);
+        $taken = $this->taken($team, $user, false);
 
         return ['taken' => $taken->count(), 'open' => $taken->filter(fn (BusinessProcess $p): bool => $p->runs->first()?->isOpen() ?? false)->count()];
     }
@@ -130,12 +130,13 @@ class UsualWeek
     }
 
     /**
-     * Saves a list as the person left it: what is ticked is done, what they took the tick off is open again. False when the list was finished or
-     * replaced in the meantime.
+     * Saves a list as the person left it: what is ticked is done, what they took the tick off is open again. A line someone else ticked after
+     * this person opened the page is left as it is. False when the list was finished or replaced in the meantime.
      *
      * @param  list<int>  $ticked  positions
+     * @param  list<int>  $shown  positions that were ticked when the page was opened
      */
-    public function save(ProcessRun $run, User $user, array $ticked): bool
+    public function save(ProcessRun $run, User $user, array $ticked, array $shown): bool
     {
         if (! $run->isOpen()) {
             return false;
@@ -144,19 +145,19 @@ class UsualWeek
         $steps = $run->steps()->orderBy('position')->get()->filter(fn (ProcessRunStep $s): bool => $this->access->canTick($user, $s->setRelation('run', $run)));
 
         // Opened again first, so a line taken off is never overtaken by the last tick that finishes the list.
-        $steps->filter(fn (ProcessRunStep $s): bool => $s->isDone() && ! in_array($s->position, $ticked, true))->each(fn (ProcessRunStep $s) => $this->processes->reopen($s, $user));
-        $steps->filter(fn (ProcessRunStep $s): bool => ! $s->isDone() && in_array($s->position, $ticked, true))->each(fn (ProcessRunStep $s) => $this->processes->tick($s, $user, null));
+        $steps->filter(fn (ProcessRunStep $s): bool => $s->isDone() && in_array($s->position, array_diff($shown, $ticked), true))->each(fn (ProcessRunStep $s) => $this->processes->reopen($s, $user));
+        $steps->filter(fn (ProcessRunStep $s): bool => ! $s->isDone() && in_array($s->position, array_diff($ticked, $shown), true))->each(fn (ProcessRunStep $s) => $this->processes->tick($s, $user, null));
 
         return true;
     }
 
     /** @return Collection<string, BusinessProcess> the lists the business uses and this person may see, by key, each with its last run */
-    private function taken(Team $team, User $user): Collection
+    private function taken(Team $team, User $user, bool $steps = true): Collection
     {
         $taken = BusinessProcess::where('team_id', $team->id)->whereNotNull('usual')->where('status', BusinessProcess::APPROVED)->oldest('id')->get()
             ->filter(fn (BusinessProcess $p): bool => $this->access->canView($user, $p->setRelation('team', $team)))->keyBy('usual');
         $last = ProcessRun::whereIn('id', ProcessRun::selectRaw('max(id)')->whereIn('process_id', $taken->pluck('id'))->where('status', '!=', ProcessRun::CANCELLED)->groupBy('process_id'))
-            ->with(['steps.doer:id,name'])->get()->keyBy('process_id');
+            ->when($steps, fn ($q) => $q->with('steps.doer:id,name'))->get()->keyBy('process_id');
 
         return $taken->each(fn (BusinessProcess $p) => $p->setRelation('runs', $last->has($p->id) ? collect([$last[$p->id]->setRelation('process', $p)]) : collect()))->toBase();
     }

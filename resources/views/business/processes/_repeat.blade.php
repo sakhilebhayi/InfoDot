@@ -6,7 +6,7 @@
 <section aria-labelledby="repeat" class="ix-vgap">
     <h2 class="ix-procsec" id="repeat">When it comes round</h2>
     @if ($process->repeats)
-        <p class="ix-hint">{{ \Illuminate\Support\Str::ucfirst(\App\Support\Processes\Rhythm::LABELS[$process->repeats]) }}, next on {{ $process->repeats_next_on->format('j F Y') }}. {{ $process->repeats_start ? 'It starts by itself once the last one is finished.' : 'It is offered on the business desk when it is due.' }}</p>
+        <p class="ix-hint">{{ \Illuminate\Support\Str::ucfirst(\App\Support\Processes\Rhythm::LABELS[$process->repeats]) }}, next on {{ $process->repeats_next_on->format('j F Y') }}. {{ $process->usual !== null && $process->repeats_start ? 'A new list starts by itself on its day, in place of the last one.' : ($process->repeats_start ? 'It starts by itself once the last one is finished.' : 'It is offered on the business desk when it is due.') }}</p>
     @elseif ($usual)
         <p class="ix-hint">This usually comes round {{ \App\Support\Processes\Rhythm::LABELS[$usual['rhythm']] }}. Choose the next date to confirm it. {{ $usual['note'] }}</p>
     @else
@@ -29,7 +29,7 @@
         </div>
         <label class="ix-check">
             <input type="checkbox" name="starts" value="1" @checked(old('starts', $process->repeats_start))>
-            <span class="ix-check__text">Start it by itself. Each step goes to the person who had it last time, and they are told.</span>
+            <span class="ix-check__text">{{ $process->usual !== null ? 'Start it by itself. Whoever is on duty ticks it off, and nobody is sent a message.' : 'Start it by itself. Each step goes to the person who had it last time, and they are told.' }}</span>
         </label>
         <div class="ix-actions"><button type="submit" class="ix-btn ix-btn--sm">Save</button></div>
     </form>
