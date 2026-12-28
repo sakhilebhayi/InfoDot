@@ -39,3 +39,4 @@ yarn-error.log
 /playwright-report/
 # Put there on the server by the deploy, from tools/web/dot-ui.htaccess
 /public/dot-ui/.htaccess
+/phpunit.mariadb.xml
