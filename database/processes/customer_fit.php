@@ -242,6 +242,51 @@ return [
             ['label' => 'fits', 'when' => ['stage' => ['growing', 'established']], 'rank' => 70, 'reason' => 'You have something that sells. Try it with new people.'],
             ['label' => 'later', 'when' => [], 'reason' => 'First do well with the customers and the area you have.'],
         ],
+        // C6, first batch.
+        'winning-customers-on-linkedin' => [
+            ['label' => 'fits', 'when' => ['buyers' => ['businesses', 'government']], 'rank' => 48, 'reason' => 'The people who buy for other businesses can see there who you are.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => $public], 'reason' => 'You sell to the public, and people do not go there to shop.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 73, 'reason' => 'Useful if other businesses buy from you.'],
+        ],
+        'advertising-on-google-search' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'First learn what a customer is worth to you. Then you know what an advert may cost.'],
+            ['label' => 'fits', 'when' => ['jobs' => true], 'rank' => 66, 'reason' => 'People search for this kind of work when they need it.'],
+            ['label' => 'fits', 'when' => ['buyers' => ['online']], 'rank' => 66, 'reason' => 'Your customers are on the internet already, and some search for what you sell.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => ['passers_by']], 'reason' => 'A click can cost more than a small sale leaves you.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 78, 'reason' => 'Only if people already search for what you do. Check that before you pay.'],
+        ],
+        'advertising-on-facebook-and-instagram' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'First post without paying, and see what people answer.'],
+            ['label' => 'fits', 'when' => ['buyers' => $public], 'rank' => 67, 'reason' => 'You can show a picture to people near you who are not looking for it yet.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => ['businesses', 'government']], 'reason' => 'A business buyer takes longer to decide, and rarely starts from a picture.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 79, 'reason' => 'For something that is easy to show in a picture.'],
+        ],
+        'selling-at-markets-and-pop-ups' => [
+            ['label' => 'fits', 'when' => ['stock' => true, 'buyers' => $public], 'rank' => 38, 'reason' => 'You have goods people can pick up, and a market brings the people.'],
+            ['label' => 'unlikely', 'when' => ['stock' => false], 'reason' => 'A market is for goods. For your work it is mainly a place to be seen.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 76, 'reason' => 'For goods people like to touch or taste before they buy.'],
+        ],
+        'selling-on-an-online-marketplace' => [
+            ['label' => 'unlikely', 'when' => ['stock' => false], 'reason' => 'A marketplace is for goods that can be packed and sent.'],
+            ['label' => 'later', 'when' => $new, 'reason' => 'First sell some by hand, so that you know your costs and what people like.'],
+            ['label' => 'fits', 'when' => ['stock' => true, 'buyers' => ['online']], 'rank' => 42, 'reason' => 'You already send goods to people, and buyers are there.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 82, 'reason' => 'For goods that travel well and leave you enough after the fees.'],
+        ],
+        'subcontracting-for-larger-businesses' => [
+            ['label' => 'fits', 'when' => ['jobs' => true, 'buyers' => ['businesses', 'government']], 'rank' => 46, 'reason' => 'Larger businesses win jobs with your kind of work in them.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => $public], 'reason' => 'You sell to the public, not one part of a larger job.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 77, 'reason' => 'For work that can be cut into parts. You need money to wait for the payment.'],
+        ],
+        'getting-on-the-supplier-list-of-a-large-company' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'A large company asks who else you supply. First finish smaller work.'],
+            ['label' => 'fits', 'when' => ['buyers' => ['businesses']], 'rank' => 64, 'reason' => 'Large companies buy from their own list. It takes months, so start beside other work.'],
+            ['label' => 'unlikely', 'when' => ['buyers' => ['homes', 'passers_by', 'online', 'government']], 'reason' => 'This is for selling to large companies.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 84, 'reason' => 'Only if large companies could use what you sell.'],
+        ],
+        'selling-more-to-customers-you-have' => [
+            ['label' => 'later', 'when' => $new, 'reason' => 'You need customers first. Then ask what else they need.'],
+            ['label' => 'fits', 'when' => [], 'rank' => 44, 'reason' => 'They know how you work. Many may not know what else you do.'],
+        ],
     ],
 
     'by_hand' => [
