@@ -1,8 +1,11 @@
+@use('App\Services\Journey\BusinessGoals')
+@use('App\Services\Journey\JourneyDesk')
 @use('App\Support\Processes\ProcessShape')
 {{-- Growing the business: the level, and what is not in place yet, each one opening the process that puts it there. --}}
 @php
     $level = $desk['levels'][$desk['current']];
-    $gaps = collect($desk['items'])->filter(fn (array $i): bool => $i['state'] === 'todo' && ! \App\Services\Journey\JourneyDesk::isOffer($i))->take(3);
+    $gaps = JourneyDesk::queue($desk)->take(3);
+    $aims = $desk['goals'];
 @endphp
 <section class="ix-hs-p" aria-labelledby="hs-grow-h" data-journey-desk>
     <h2 id="hs-grow-h">Growing the business</h2>
@@ -17,7 +20,14 @@
     @endif
     @if ($gaps->isNotEmpty() && ! $unasked)
         <h3>Not in place yet</h3>
-        <ul class="ix-hs-steps">@foreach ($gaps as $g)<li><a href="{{ route('business.processes.template', [$team, $g['template']]) }}">{{ $g['template']->title }}</a></li>@endforeach</ul>
+        <ul class="ix-hs-steps">@foreach ($gaps as $g)<li>@if ($gap = JourneyDesk::gap($g))<span class="ix-hs-gap">{{ $gap }}.</span>@endif<a href="{{ route('business.processes.template', [$team, $g['template']]) }}">{{ $g['template']->title }}</a></li>@endforeach</ul>
+    @endif
+    @if ($aims?->isNotEmpty())
+        <h3>Working towards</h3>
+        <ul class="ix-hs-steps" data-aims>@foreach ($aims->take(3) as $aim)<li><a href="{{ route('business.goals.show', [$team, $aim]) }}">{{ $aim->title }}</a><span>by {{ $aim->due_on->format('j F Y') }}</span></li>@endforeach</ul>
+    @elseif ($aims !== null && app(BusinessGoals::class)->canSet(auth()->user(), $team))
+        <h3>Working towards</h3>
+        <ul class="ix-hs-steps" data-aims><li><a href="{{ route('business.goals.create', $team) }}">Say what you want to reach</a><span>What helps you get there then comes first.</span></li></ul>
     @endif
     @if ($processes !== [])
         <h3>Under way</h3>

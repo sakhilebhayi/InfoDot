@@ -158,7 +158,7 @@ class JoinController extends Controller
     {
         $user = $this->owner($request, $team);
         $journey = $desk->for($team, $user);
-        $item = JourneyDesk::nextToStart(collect($journey['items']));
+        $item = JourneyDesk::queue($journey)->first();
         $asked = ((array) ($team->profile()->first()->challenges ?? []))[0] ?? null;
         $this->joining->finish();
 

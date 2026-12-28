@@ -68,6 +68,18 @@
         @include('business.processes._ledger', ['version' => $template, 'steps' => $steps, 'showLevels' => true])
     </section>
 
+    @if ($aims !== [])
+        <section class="ix-vgap" aria-labelledby="aims-h" data-aims>
+            <h2 class="ix-procsec" id="aims-h">Goals this helps with</h2>
+            <p class="ix-hint">Set one, and the processes that help you reach it come first for {{ $team->name }}.</p>
+            <ul class="ix-ws-list">
+                @foreach ($aims as $key => $aim)
+                    <li><a class="ix-ws-list__name" href="{{ route('business.goals.create', [$team, 'starter' => $key]) }}">{{ $aim }}</a></li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
     @include('knowledge._about-process', ['linked' => $linked])
 
     <section class="ix-vgap" aria-labelledby="sources-h">

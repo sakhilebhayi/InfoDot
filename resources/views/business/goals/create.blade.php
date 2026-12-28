@@ -28,13 +28,13 @@
                     </div>
                     <div class="ix-field">
                         <label class="ix-label" for="g-start">The figure today</label>
-                        <input class="ix-input ix-input--narrow" id="g-start" name="start_value" type="number" step="0.01" required value="{{ old('start_value') }}" inputmode="decimal">
+                        <input class="ix-input ix-input--narrow" id="g-start" name="start_value" type="number" step="0.01" required value="{{ old('start_value', $chosen['from'] ?? '') }}" inputmode="decimal">
                         <p class="ix-hint">{{ $measure !== null && $starter === null ? $measure['how'] : 'Where the business is now, from your own records.' }}</p>
                         @error('start_value')<p class="ix-error">{{ $message }}</p>@enderror
                     </div>
                     <div class="ix-field">
                         <label class="ix-label" for="g-target">The target</label>
-                        <input class="ix-input ix-input--narrow" id="g-target" name="target_value" type="number" step="0.01" required value="{{ old('target_value') }}" inputmode="decimal">
+                        <input class="ix-input ix-input--narrow" id="g-target" name="target_value" type="number" step="0.01" required value="{{ old('target_value', $chosen['to'] ?? '') }}" inputmode="decimal">
                         @if ($chosen)<p class="ix-hint">{{ $chosen['direction'] === 'down' ? 'For this goal a lower figure is better.' : 'For this goal a higher figure is better.' }}</p>@endif
                         @error('target_value')<p class="ix-error">{{ $message }}</p>@enderror
                     </div>
@@ -69,10 +69,10 @@
                     @if ($starter !== null && $chosen['templates']->isNotEmpty())
                         <fieldset class="ix-field">
                             <legend class="ix-label">Processes that support it</legend>
-                            <p class="ix-hint">From the library. Tick the ones to link; you can change them later.</p>
+                            <p class="ix-hint">From the library. The ones you link move up your list, after anything the law requires. You can change them later.</p>
                             @foreach ($chosen['templates'] as $t)
                                 <label class="ix-check">
-                                    <input type="checkbox" name="templates[]" value="{{ $t->id }}" @checked(in_array((string) $t->id, (array) old('templates', []), true))>
+                                    <input type="checkbox" name="templates[]" value="{{ $t->id }}" @checked(in_array((string) $t->id, (array) old('templates', old('_token') === null ? $chosen['templates']->pluck('id')->map(fn ($id) => (string) $id)->all() : []), true))>
                                     <span class="ix-check__text">{{ $t->title }}</span>
                                 </label>
                             @endforeach

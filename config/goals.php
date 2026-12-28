@@ -8,13 +8,102 @@
 | Starter goals a business can choose from, or it writes its own. Each starter says which way a good figure moves (`up` or `down`), the
 | unit it is measured in, the library processes that support it (template slugs, offered to link; the business chooses) and the Dot
 | platforms where the work is done. Nothing here promises an outcome: a goal is the business's own target, and its progress is the figure
-| the business enters.
+| the business enters. `from` and `to` fill in the figures of a goal that is reached once, such as a first customer.
 |
 */
 
 return [
 
     'starters' => [
+        'get-the-first-customer' => [
+            'title' => 'Get my first customer',
+            'unit' => 'customers who paid',
+            'direction' => 'up',
+            'from' => 0,
+            'to' => 1,
+            'processes' => ['defining-what-you-sell-and-to-whom', 'setting-prices-that-cover-your-costs', 'finding-your-first-customers', 'writing-and-sending-a-quote', 'invoicing-and-following-up'],
+            'platforms' => ['finance'],
+        ],
+        'register-the-business' => [
+            'title' => 'Register my business',
+            'unit' => 'registrations finished',
+            'direction' => 'up',
+            'from' => 0,
+            'to' => 1,
+            'processes' => ['choosing-a-legal-structure', 'choosing-and-protecting-the-business-name-and-brand', 'registering-the-business', 'registering-for-income-tax-and-provisional-tax', 'opening-the-business-bank-account'],
+            'platforms' => ['files'],
+        ],
+        'hire-the-first-employee' => [
+            'title' => 'Hire my first employee',
+            'unit' => 'employees',
+            'direction' => 'up',
+            'from' => 0,
+            'to' => 1,
+            'processes' => ['writing-a-job-description-and-advert', 'interviewing-and-choosing-a-candidate', 'hiring-and-onboarding-an-employee', 'monthly-payroll-and-emp201', 'workplace-health-and-safety-basics'],
+            'platforms' => ['hr'],
+        ],
+        'keep-the-books-up-to-date' => [
+            'title' => 'Keep my books up to date',
+            'unit' => 'months closed on time, in a row',
+            'direction' => 'up',
+            'processes' => ['setting-up-bookkeeping-from-day-one', 'tracking-expenses-and-receipts', 'monthly-bookkeeping-close', 'forecasting-cash-flow-each-month'],
+            'platforms' => ['finance', 'sheet'],
+        ],
+        'start-selling-online' => [
+            'title' => 'Start selling online',
+            'unit' => 'online orders a month',
+            'direction' => 'up',
+            'processes' => ['setting-up-a-website-and-online-presence', 'taking-and-fulfilling-a-customer-order', 'handling-returns-and-refunds', 'posting-on-social-media-every-week'],
+            'platforms' => ['emall', 'pulse'],
+        ],
+        'win-a-government-contract' => [
+            'title' => 'Win a government contract',
+            'unit' => 'contracts won',
+            'direction' => 'up',
+            'from' => 0,
+            'to' => 1,
+            'processes' => ['registering-on-the-central-supplier-database', 'getting-a-b-bbee-affidavit-or-certificate', 'bidding-for-a-government-tender', 'running-a-customer-contract-and-its-renewal'],
+            'platforms' => ['docs', 'engage'],
+        ],
+        'get-a-loan-or-an-investor' => [
+            'title' => 'Get a loan or an investor',
+            'unit' => 'rand received',
+            'direction' => 'up',
+            'processes' => ['writing-a-one-page-business-plan', 'reviewing-the-monthly-management-accounts', 'getting-ready-for-investors-or-a-loan', 'applying-for-a-government-grant-or-incentive'],
+            'platforms' => ['finance', 'docs'],
+        ],
+        'launch-something-new' => [
+            'title' => 'Launch a new product or service',
+            'unit' => 'launches',
+            'direction' => 'up',
+            'from' => 0,
+            'to' => 1,
+            'processes' => ['researching-customers-and-the-market', 'launching-a-new-product-or-service', 'setting-prices-that-cover-your-costs', 'planning-and-running-a-marketing-campaign'],
+            'platforms' => ['projects'],
+        ],
+        'open-a-second-location' => [
+            'title' => 'Open a second location',
+            'unit' => 'locations',
+            'direction' => 'up',
+            'from' => 1,
+            'to' => 2,
+            'processes' => ['opening-a-second-location', 'finding-and-leasing-premises', 'writing-standard-operating-procedures', 'appointing-a-manager-or-supervisor'],
+            'platforms' => ['projects'],
+        ],
+        'need-me-less' => [
+            'title' => 'Make the business need me less',
+            'unit' => 'days a month it runs without me',
+            'direction' => 'up',
+            'processes' => ['writing-standard-operating-procedures', 'drawing-the-first-organisation-chart-and-roles', 'appointing-a-manager-or-supervisor', 'running-the-weekly-staff-meeting'],
+            'platforms' => ['tasks', 'hr'],
+        ],
+        'bring-customers-back' => [
+            'title' => 'Get customers to come back',
+            'unit' => 'customers who bought again, a month',
+            'direction' => 'up',
+            'processes' => ['keeping-customers-coming-back', 'keeping-customer-records-up-to-date', 'collecting-and-acting-on-customer-feedback', 'handling-a-customer-complaint'],
+            'platforms' => ['forms'],
+        ],
         'increase-monthly-sales' => [
             'title' => 'Increase monthly sales',
             'unit' => 'rand a month',
