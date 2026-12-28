@@ -33,6 +33,10 @@ use LogicException;
  * @property string|null $duration
  * @property string|null $documents
  * @property string|null $common_mistakes
+ * @property string|null $examples
+ * @property string|null $scripts words to say or write
+ * @property string|null $troubleshooting
+ * @property string|null $improvement
  * @property string|null $completion_criteria
  * @property list<string>|null $platforms registry keys of the Dot platforms that help
  * @property list<array{name: string, unit: ?string, how: ?string}>|null $indicators
@@ -65,11 +69,12 @@ class BusinessProcessVersion extends Model
     /** The words and steps; an approved version refuses any change to them. */
     public const CONTENT = ['name', 'level', 'purpose', 'trigger', 'expected_outcome', 'measures', 'steps', 'change_summary', 'prerequisites',
         'required_information', 'resources', 'involved', 'approvers', 'duration', 'documents', 'common_mistakes', 'completion_criteria',
-        'platforms', 'indicators'];
+        ...ProcessShape::EXTRA_SECTIONS, 'platforms', 'indicators'];
 
     /** What a new version copies from the one before it: everything but the note of what changed. */
     public const CARRIED = ['name', 'level', 'purpose', 'trigger', 'expected_outcome', 'measures', 'steps', 'prerequisites', 'required_information',
-        'resources', 'involved', 'approvers', 'duration', 'documents', 'common_mistakes', 'completion_criteria', 'platforms', 'indicators'];
+        'resources', 'involved', 'approvers', 'duration', 'documents', 'common_mistakes', 'completion_criteria', ...ProcessShape::EXTRA_SECTIONS,
+        'platforms', 'indicators'];
 
     protected $guarded = ['id'];
 

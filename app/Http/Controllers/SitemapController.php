@@ -8,8 +8,10 @@ use App\Models\Questions;
 use App\Models\Solutions;
 use App\Models\Team;
 use App\Services\Demo\DemoRegistry;
+use App\Services\Journey\FindCustomersFeature;
 use App\Services\Skills\SkillFinder;
 use App\Support\Knowledge\PublicTopics;
+use App\Support\Processes\CustomerMethods;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -67,6 +69,11 @@ class SitemapController extends Controller
             // The skills page is worth finding only once it has a business to show.
             if (app(SkillFinder::class)->open()->isNotEmpty()) {
                 $lines[] = '  <url><loc>'.e(route('skills')).'</loc><changefreq>weekly</changefreq></url>';
+            }
+
+            // The page of ways to find customers, once it is switched on and has something to show.
+            if (app(FindCustomersFeature::class)->available() && CustomerMethods::published()->isNotEmpty()) {
+                $lines[] = '  <url><loc>'.e(route('find-customers')).'</loc><changefreq>weekly</changefreq></url>';
             }
 
             // Every published process template has a public page (owner, 2026-12-15).

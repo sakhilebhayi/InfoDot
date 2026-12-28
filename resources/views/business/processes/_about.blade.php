@@ -3,7 +3,7 @@
      Empty sections are left out. --}}
 @php
     $shape = \App\Support\Processes\ProcessShape::class;
-    $after = ['expected_outcome', 'completion_criteria', 'measures', 'common_mistakes'];
+    $after = ['expected_outcome', 'completion_criteria', 'measures', 'common_mistakes', ...$shape::EXTRA_SECTIONS];
     $filled = collect($shape::SECTIONS)->filter(fn ($s, $field) => filled($version->getAttribute($field)) && in_array($field, $after, true) === ($part === 'after'));
     $platformNames = $shape::platformChoices();
     $platforms = $part === 'after' ? collect($version->platforms ?? [])->filter(fn ($k) => isset($platformNames[$k])) : collect();

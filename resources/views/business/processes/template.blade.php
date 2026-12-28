@@ -31,7 +31,7 @@
 
     <dl class="ix-procabout">
         @foreach (\App\Models\ProcessTemplate::SECTIONS as $field => $label)
-            @continue($field === 'sources' || blank($template->getAttribute($field)))
+            @continue($field === 'sources' || in_array($field, \App\Support\Processes\ProcessShape::EXTRA_SECTIONS, true) || blank($template->getAttribute($field)))
             <div><dt>{{ $label }}</dt><dd class="ix-procpre">{{ $template->getAttribute($field) }}</dd></div>
         @endforeach
         @php($platformNames = \App\Support\Processes\ProcessShape::platformChoices())
@@ -67,6 +67,8 @@
         <p class="ix-hint">{{ \App\Support\Processes\ProcessShape::LEVELS[$level]['about'] }} You can move to another level later; it becomes a new version for approval.</p>
         @include('business.processes._ledger', ['version' => $template, 'steps' => $steps, 'showLevels' => true])
     </section>
+
+    @include('business.processes._extra-sections')
 
     @if ($aims !== [])
         <section class="ix-vgap" aria-labelledby="aims-h" data-aims>
