@@ -1,4 +1,12 @@
-{{-- Customer acquisition C3: the plan for a way of finding customers. $try (CustomerTry|null). Every field may stay empty. --}}
+{{-- Customer acquisition C3: the plan for a way of finding customers. $try (CustomerTry|null). Every field may stay empty.
+     $again (bool, optional): it follows on an earlier try, so it also asks what changes (C4). --}}
+@if (($again ?? false) || $try?->changing !== null)
+    <div class="ix-field fc-plan__who">
+        <label class="ix-label" for="try-changing">What you will change this time <span class="ix-hint">one thing, so you can tell whether it helped</span></label>
+        <input class="ix-input" id="try-changing" name="changing" type="text" maxlength="300" value="{{ old('changing', $try?->changing) }}">
+        @error('changing')<p class="ix-error">{{ $message }}</p>@enderror
+    </div>
+@endif
 <div class="ix-field fc-plan__who">
     <label class="ix-label" for="try-who">Who it is for <span class="ix-hint">a kind of customer, not a person’s name</span></label>
     <input class="ix-input" id="try-who" name="who" type="text" maxlength="160" value="{{ old('who', $try?->who) }}" placeholder="Guest houses in Mbombela">

@@ -25,6 +25,8 @@ use Illuminate\Support\Carbon;
  * @property float|null $hours
  * @property int|null $spent
  * @property int|null $revenue
+ * @property string|null $stopped_at what the business says held it back, a key of database/processes/customer_stops.php
+ * @property string|null $changing what is different from the time before
  * @property int|null $counted_by
  * @property Carbon|null $counted_at
  * @property-read ProcessRun $run
@@ -52,7 +54,7 @@ class CustomerTry extends Model
 
     public function hasPlan(): bool
     {
-        return $this->who !== null || $this->target !== null || $this->until !== null || $this->budget !== null;
+        return $this->who !== null || $this->target !== null || $this->until !== null || $this->budget !== null || $this->changing !== null;
     }
 
     /** @return BelongsTo<ProcessRun, $this> */

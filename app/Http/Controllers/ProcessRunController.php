@@ -7,6 +7,7 @@ use App\Models\ProcessRun;
 use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Services\Enquiries\EnquiryProcesses;
+use App\Services\Journey\CustomerStops;
 use App\Services\Journey\CustomerTries;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Journey\NextProcesses;
@@ -70,6 +71,10 @@ class ProcessRunController extends Controller
 
         $run->load(['process', 'version:id,number', 'starter:id,name', 'steps.assignee:id,name', 'steps.doer:id,name', 'steps.signOffAsker:id,name', 'steps.holder:id,name']);
 
+        // Guided onboarding G5: the business's answer to whether it worked, behind its own switch. A list that
+        // comes round most days is not asked about.
+        $worked = app(DidItWorkFeature::class)->available() && $run->status === ProcessRun::DONE && $run->process->usual === null ? ['said' => app(Results::class)->aboutRun($run), 'may' => app(Results::class)->maySay($user, $run)] : null;
+
         return view('business.processes.run', [
             'team' => $team,
             'run' => $run,
@@ -82,10 +87,9 @@ class ProcessRunController extends Controller
             'enquiry' => app(EnquiryProcesses::class)->enquiryFor($run, $user),
             'roleNames' => BusinessProcessController::roles(),
             'trying' => app(CustomerTries::class)->card($run, $user),
+            'stopped' => app(CustomerStops::class)->card($run, $user, $worked['said'] ?? null),
             'next' => app(NextProcesses::class)->after($run),
-            // Guided onboarding G5: the business's answer to whether it worked, behind its own switch. A list that
-            // comes round most days is not asked about.
-            'worked' => app(DidItWorkFeature::class)->available() && $run->status === ProcessRun::DONE && $run->process->usual === null ? ['said' => app(Results::class)->aboutRun($run), 'may' => app(Results::class)->maySay($user, $run)] : null,
+            'worked' => $worked,
         ]);
     }
 

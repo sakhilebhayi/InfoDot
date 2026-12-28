@@ -8,7 +8,7 @@
     $counted = $try?->counted_at !== null;
     // What the sales list knows fills an empty form; a figure someone gave is never replaced.
     $fill = fn (string $key) => $counted ? $try->{$key} : (($trying['fromSales'][$key] ?? 0) ?: null);
-    $planErrors = $errors->hasAny(['who', 'target', 'until', 'budget']);
+    $planErrors = $errors->hasAny(['who', 'target', 'until', 'budget', 'changing']);
     $figureErrors = $errors->hasAny([...array_keys(\App\Models\CustomerTry::FIGURES), 'revenue']);
 @endphp
 <section class="ix-panel fc-try" id="customer-try" aria-labelledby="customer-try-h">
@@ -21,6 +21,7 @@
                 @if ($try->target)Reach {{ number_format($try->target, 0, '.', ' ') }} {{ Str::plural('person', $try->target) }}{{ $try->until ? ' by '.$try->until->format('j F Y') : '' }}.@elseif ($try->until)Until {{ $try->until->format('j F Y') }}.@endif
                 @if ($try->budget !== null)Spend {{ $try->budget === 0 ? 'nothing' : 'up to '.$rand($try->budget) }}.@endif
             </p>
+            @if ($try->changing)<p>Different this time: {{ $try->changing }}</p>@endif
         @elseif ($run->isOpen() && $trying['mayPlan'])
             <p>Write down what you mean to do, so you can tell later whether it was worth it.</p>
         @endif

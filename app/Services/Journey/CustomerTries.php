@@ -13,6 +13,7 @@ use App\Services\Processes\ProcessAccess;
 use App\Support\Processes\CustomerMethods;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Customer acquisition C3 (owner brief 2026-12-27), behind the find_customers switch: what a business plans when it tries a way of finding
@@ -32,7 +33,7 @@ class CustomerTries
         return $this->feature->available() && in_array($process->sourceTemplate?->slug, CustomerMethods::slugs(), true);
     }
 
-    /** @return array{who: string|null, target: int|null, until: string|null, budget: int|null} */
+    /** @return array{who: string|null, target: int|null, until: string|null, budget: int|null, changing?: string|null} */
     public static function plan(Request $request): array
     {
         $data = $request->validate([
@@ -40,12 +41,15 @@ class CustomerTries
             'target' => ['nullable', 'integer', 'min:1', 'max:1000000'],
             'until' => ['nullable', 'date', 'after_or_equal:today'],
             'budget' => ['nullable', 'integer', 'min:0', 'max:999999999'],
-        ], ['until.after_or_equal' => 'Choose today or a later date.'], ['who' => 'who it is for', 'target' => 'how many people', 'until' => 'the date', 'budget' => 'what you will spend']);
+            'changing' => ['nullable', 'string', 'max:300'],
+        ], ['until.after_or_equal' => 'Choose today or a later date.'], ['who' => 'who it is for', 'target' => 'how many people', 'until' => 'the date', 'budget' => 'what you will spend', 'changing' => 'what you will change']);
 
-        return ['who' => filled($data['who'] ?? null) ? trim($data['who']) : null, 'target' => self::number($data['target'] ?? null), 'until' => $data['until'] ?? null, 'budget' => self::number($data['budget'] ?? null)];
+        return ['who' => filled($data['who'] ?? null) ? trim($data['who']) : null, 'target' => self::number($data['target'] ?? null), 'until' => $data['until'] ?? null, 'budget' => self::number($data['budget'] ?? null),
+            // Asked only when a way is tried again.
+            ...($request->has('changing') ? ['changing' => filled($data['changing'] ?? null) ? trim($data['changing']) : null] : [])];
     }
 
-    /** @param  array{who: string|null, target: int|null, until: string|null, budget: int|null}  $plan */
+    /** @param  array{who: string|null, target: int|null, until: string|null, budget: int|null, changing?: string|null}  $plan */
     public function savePlan(ProcessRun $run, array $plan): CustomerTry
     {
         return $this->write($run, $plan);
@@ -55,6 +59,23 @@ class CustomerTries
     public function saveFigures(ProcessRun $run, User $user, array $figures): CustomerTry
     {
         return $this->write($run, [...$figures, 'counted_by' => $user->id, 'counted_at' => now()]);
+    }
+
+    public function saveStop(ProcessRun $run, ?string $key): CustomerTry
+    {
+        return $this->write($run, ['stopped_at' => $key]);
+    }
+
+    /** The try a new run of this process follows on, when the address names one this person may see. Its date is over, so it is asked again. */
+    public function before(BusinessProcess $process, User $user, mixed $again): ?CustomerTry
+    {
+        $run = is_string($again) && Str::isUuid($again) && $this->isWay($process) ? (new ProcessRun)->resolveRouteBinding($again) : null;
+
+        if (! $run instanceof ProcessRun || (int) $run->process_id !== (int) $process->id || ! $this->access->canViewRun($user, $run)) {
+            return null;
+        }
+
+        return new CustomerTry($run->customerTry?->only(['who', 'target', 'budget']) ?? []);
     }
 
     /** Whoever works with the whole process, also after the run is finished: what came of it is often known later. */

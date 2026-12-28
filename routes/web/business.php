@@ -229,6 +229,7 @@ Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->gr
     // Customer acquisition C3: the plan for a way of finding customers and what came of it, behind the find_customers switch.
     Route::post('/runs/{run}/plan', [CustomerTryController::class, 'plan'])->middleware('throttle:30,1,business.processes.run')->name('.run.try-plan');
     Route::post('/runs/{run}/figures', [CustomerTryController::class, 'figures'])->middleware('throttle:30,1,business.processes.run')->name('.run.try-figures');
+    Route::post('/runs/{run}/stopped', [CustomerTryController::class, 'stopped'])->middleware('throttle:30,1,business.processes.run')->name('.run.try-stopped');
     Route::post('/runs/{run}/cancel', [ProcessRunController::class, 'cancel'])->middleware('throttle:30,1,business.processes.run')->name('.run.cancel');
     Route::post('/runs/{run}/steps/{step}/done', [ProcessRunController::class, 'tick'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.done');
     Route::post('/runs/{run}/steps/{step}/reopen', [ProcessRunController::class, 'reopen'])->whereNumber('step')->middleware('throttle:60,1,business.processes.run')->name('.step.reopen');
