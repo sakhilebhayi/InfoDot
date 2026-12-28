@@ -132,11 +132,14 @@ Done when: another engineer could run tomorrow's session from your checklist.
 Where they are: church music groups, open mics, dance crews, schools, community radio, video makers, event DJs, colleges, advertising agencies and publishers of audiobooks.
 What to do:
 1. Make three before-and-after clips of 30 seconds, with the artist's written consent.
-2. Send ten personal messages a week. "I heard your live clip from Sunday. The choir is strong but the lead voice is buried. I mixed 40 seconds to show you. Shall I send it?"
+2. Speak to ten people a week. "I heard your live clip from Sunday. The choir is strong but the lead voice is buried. I mixed 40 seconds to show you. Shall I play it?"
 3. Offer a clear first package at full price: two hours, one song, one mix, ready in five days.
 4. Visit two places a week. Leave a card with one track to hear, not a list of equipment.
-5. For companies, send a one-page quote: script length, languages, number of voices, changes, date and price.
-6. Ask each happy client for one name and one public review.
+5. For companies that ask, send a one-page quote: script length, languages, number of voices, changes, date and price.
+6. Ask each happy client for one introduction and one public review.
+
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+
 Partner with a video maker and a cover designer. Each sends the others work, and each invoices for their own part.
 Done when: forty people have been approached and ten jobs are booked.
 
@@ -204,4 +207,6 @@ PRBLMTiC Productions, guide to production costs: https://problematic.co.za/the-c
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

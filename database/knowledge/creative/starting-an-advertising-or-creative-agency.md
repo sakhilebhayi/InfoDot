@@ -119,11 +119,12 @@ Done when: you have two tested names per role and signed terms from each.
 
 ## Step 9: Find clients, and choose your pitches
 First places to look: former employers and colleagues, small businesses you can visit, printers and web developers who meet your clients, and larger agencies in busy months.
-Each week send ten personal messages about one thing you noticed. Example: "Your radio advert gives a website but no reason to visit it. I have three ideas that would take you 15 minutes to hear. Is Thursday good?"
+Each week meet ten possible clients, by visit or through an introduction, and say one thing you noticed. Example: "Your radio advert gives a website but no reason to visit it. I have three ideas that would take you 15 minutes to hear. Is Thursday good?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 A pitch is a contest in which agencies present ideas for an account. The Association for Communication and Advertising (ACA) code says a client should shortlist no more than five agencies, allow about 15 working days for a full creative pitch, pay reasonable costs, and leave ownership of the ideas with each agency. In December 2026 the ACA, the Advertising Media Forum and IAB South Africa, with the Marketing Association of South Africa's endorsement, announced a voluntary Agency Selection Charter with similar aims.
 Say yes only if you know the budget, the decision makers, the number of rivals and the date, and the account would suit you. Otherwise offer a paid workshop.
 Government: register on the Central Supplier Database and watch eTenders and the GCIS tender page. GCIS advertised panels of marketing agencies and of digital advertising agencies in the second half of 2026. Both have closed, so watch for new ones.
-Done when: 40 approaches are out, each with a follow-up date, and you have a written rule for accepting pitches.
+Done when: you have met 40 possible clients, each with a next date, and you have a written rule for accepting pitches.
 
 ## Step 10: Run every job the same way
 1. Brief: one page with the problem, the audience, the single message, the budget, the deadline and any legal limits. The client signs it.
@@ -188,4 +189,6 @@ Juicy Designs, 2026 guide to agency charges (one firm's figures, not a recommend
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

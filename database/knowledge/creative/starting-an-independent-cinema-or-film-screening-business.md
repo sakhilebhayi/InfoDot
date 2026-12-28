@@ -108,6 +108,7 @@ Sell in this order:
 2. Partners: the host's customers, schools, churches, clubs and local radio.
 3. Local social media groups with the date, price, rating, parking and a link.
 What to say to a host: "I bring a licensed film night for 150 people to your farm. You sell food and wine, I handle the screen, the licence and the safety plan. The hire price is on the page. Which Friday in March suits you?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Use online ticketing so you know numbers by Wednesday. State the rain and refund rule on the ticket.
 Check the licence before you use the poster or the film's name in public adverts.
 Done when: 60% of seats are sold three days before the show.
@@ -178,4 +179,6 @@ Bizcommunity, WIC community screening project: https://www.bizcommunity.com/arti
 City of Cape Town, event permits: https://www.capetown.gov.za/City-Connect/Apply/Licences-and-permits/Filming-and-events/Apply-for-an-event-permit
 SAMPRA, 2027 tariff 21 for cinema complexes: https://sampra.org.za/wp-content/uploads/2026/11/SAMPRA-2027-TARIFF-21-CINEMA-COMPLEXES.pdf
 NFVF, public screening funding call 2026/27: https://www.nfvf.co.za/the-national-film-and-video-foundation-nfvf-call-for-public-screening-funding-applications-for-cycle-1-2026-27-financial-year-is-open/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -150,12 +150,13 @@ Best places to start:
 1. Printers, sign makers and web developers. Offer to fix bad files. Agree on a rate or a referral fee and be open about it.
 2. Food and craft markets. Take one label and show the maker a clearer version on your phone.
 3. Accountants and company registration agents, who meet new businesses first.
-4. Agencies with too much work. Send five pieces and your day rate.
+4. Agencies with too much work. Take five pieces and your day rate.
 5. Schools and non-profits, two months before their annual report is due.
-Message example: "I bought your chilli sauce on Saturday. The heat level is hard to find on the shelf. I have mocked up a label that shows it. May I send you a picture?" Send ten a week and follow up once.
+What to say: "I bought your chilli sauce on Saturday. The heat level is hard to find on the shelf. I have mocked up a label that shows it. May I show you?" Meet ten a week.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 If someone wants to test you, offer a small paid task.
 Public work: design and layout often appears as a small quotation or inside a printing or communications tender. Register on the Central Supplier Database, watch eTenders, and phone the communications unit of your municipality. Check page counts, rounds, languages, print and delivery before pricing. Payment can be slow, so do not fund a big print run yourself.
-Done when: 40 approaches are out and three quotes have follow-up dates.
+Done when: you have met 40 buyers and three quotes have follow-up dates.
 
 ## Step 11: Deliver, get paid and grow
 Money: a deposit of half is common practice for small design jobs, not law. For longer jobs use thirds: start, concept approval, final files. Send watermarked previews until the last payment, then the final files and the signed transfer.
@@ -210,4 +211,6 @@ National Arts Council, 2026/27 annual project funding call: https://www.nac.org.
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

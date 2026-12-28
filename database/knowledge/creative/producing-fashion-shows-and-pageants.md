@@ -140,9 +140,12 @@ Done when: venue contract, municipal reply, music quotes and floor plan are in o
 ## Step 10: Sell sponsors and seats
 Sponsors give money for a result. Start with firms that already sell to your guests: salons, shoe shops, car dealers, malls, colleges, banks, hotels, fabric suppliers.
 1. Make one page: who comes, how many, what the sponsor gets and the price. Offer three levels.
-2. Send ten personal messages a week. Example: "On 30 May, 250 women aged 25 to 45 from Mbombela will watch eight local designers. We have one salon partner: your stylists backstage, ten seats and your booking code on every programme. It is R8,000. May I call on Tuesday?"
+2. Visit ten a week. Example: "On 30 May, 250 women aged 25 to 45 from Mbombela will watch eight local designers. We have one salon partner: your stylists backstage, ten seats and your booking code on every programme. It is R8,000. May I come back on Tuesday?"
 3. Put it in writing: amount, date, what each side does, and that judges are independent.
 4. After the event, send photographs and numbers within ten days.
+
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+
 Tickets: open sales eight weeks ahead with an early price. Give each designer a code so you can see who sells. Do not make contestants pay for unsold tickets. Read the ticketing company's payout date, because many pay after the event.
 Watch weekly sales against your go or cancel date.
 Done when: the main sponsor has paid and 60% of seats are sold two weeks before.
@@ -207,4 +210,6 @@ SAMPRA, 2027 tariff 23, ticketed events: https://sampra.org.za/wp-content/upload
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

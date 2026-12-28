@@ -159,15 +159,16 @@ If you design an original costume, copyright normally stays with you unless you 
 Done when: one school and one production have returned everything and booked again.
 
 ## Step 10: Find customers all year
-- Schools: write in January to the teacher who runs the play, with a page of photographs and package prices.
+- Schools: visit the teacher who runs the play in January, with a page of photographs and package prices.
 - Dance studios, choirs and churches: offer to store and hire out sets that they already own, for a share.
 - Theatres and film: list your stock types with crew and production services. Invite costume designers to visit. They remember a well-ordered store.
 - Companies: year-end themes, mascots and Heritage Day.
 - Photographers: share a styled shoot, with written permission to use the pictures.
-Message to a school: "I hire out costumes in Mbombela. I can dress a cast of 30 for a jungle play from R180 a learner for a week, cleaned and packed by name. May I bring five samples on Tuesday?" Use your own price.
-Message to a costume designer: "I have 60 pieces of 1980s menswear, sizes 32 to 44, in Pretoria. I can send numbered photographs in an hour. Which period are you short of?"
+What to say to a school: "I hire out costumes in Mbombela. I can dress a cast of 30 for a jungle play from R180 a learner for a week, cleaned and packed by name. May I bring five samples on Tuesday?" Use your own price.
+What to say to a costume designer: "I have 60 pieces of 1980s menswear, sizes 32 to 44, in Pretoria. I can send numbered photographs in an hour. Which period are you short of?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Record where each booking came from.
-Done when: you have ten approaches a week and bookings for the next quiet month.
+Done when: you visit ten people a week and have bookings for the next quiet month.
 
 ## Step 11: Get paid, then grow slowly
 Private hires: full payment and deposit before the costume leaves. Schools and churches: half on booking, the rest before collection. Film companies: a purchase order, meaning a written promise to pay, before the van is loaded, and an invoice on the day of return.
@@ -223,4 +224,6 @@ SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/
 National Arts Council, 2026/27 project funding call: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

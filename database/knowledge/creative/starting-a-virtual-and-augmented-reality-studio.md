@@ -128,6 +128,7 @@ Done when: the client has signed handover and a support agreement, and paid.
 Where they are: mining and safety events, training managers at large employers, property developers with projects under way, museums and heritage sites, university departments, and advertising agencies that need a specialist partner.
 What to say to a safety manager: "Good morning. Last month we watched forklift retraining at a warehouse in Deal Party. It stopped the site for a day. We made a ten-minute hazard check that a driver can do at shift change. May I bring one headset on Tuesday and let two of your drivers try it?"
 Bring the demo, a cleaned headset and a one-page price. Let the worker try it before the manager.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Offer a pilot with a measure agreed in advance, for example time, errors or enquiries. Charge for it.
 For tenders, watch the government tender portal and museum notices, and read the experience rules before you spend a week on a bid. Follow the Bidding for a government tender process in InfoDot.
 Done when: thirty demos have been given and one pilot is paid for.
@@ -193,4 +194,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 Electric South, African immersive work: https://electricsouth.org/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

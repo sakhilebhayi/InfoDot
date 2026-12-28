@@ -118,8 +118,9 @@ Selling takes most of the year. Start with those who signed a letter of interest
 Order of work: the three best-known names first, because others follow them. Then returning contacts. Then their competitors.
 What to say: "Good morning Ms Pillay. We are holding a packaging day for food makers in Pietermaritzburg on 17 June. Four hundred production managers are on our invitation list. Two machine suppliers have booked. A 9 square metre stand with walls, power and your name board is R25,200. Shall I hold stand 14 for you until Friday?"
 Only say numbers that are true.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Sponsorship is not a bigger stand. Sell one thing at a time: the registration desk, the lanyards, the coffee area, the talk stage. Write what the sponsor gets, when artwork is due and whether a rival may also sponsor.
-Track each lead: called, sent, promised, signed, paid. Only paid counts.
+Track each lead: met, sent, promised, signed, paid. Only paid counts.
 Set a decision day about five months before. If the paid stands are below your number, shrink the hall, join another show or postpone, while the cost of stopping is still small. Match that day to the venue's cancellation dates.
 Done when: 70% of the stands are signed, deposits are in, and the decision day has passed safely.
 
@@ -210,4 +211,6 @@ EXSA: https://www.exsa.co.za/
 dtic, EMIA questions and answers: https://www.thedtic.gov.za/frequently-asked-questions-on-the-export-marketing-and-assistance-emia-scheme/
 Business News South Africa, EMIA explained: https://businessnewssouthafrica.co.za/business/emia-export-marketing-investment-assistance-explained/
 National Convention Bureau, bid support: https://www.southafrica.net/gl/en/business/page/bidding-support
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

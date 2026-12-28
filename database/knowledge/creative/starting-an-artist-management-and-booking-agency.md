@@ -107,8 +107,8 @@ Done when: both sides have signed, each has a copy, and the artist can explain t
 Where the buyers are: festival programmers, municipal arts offices, casinos and hotels, corporate event agencies, wedding planners, universities, theatres, clubs, embassies and cultural institutes, and brand agencies. Industry meetings and showcases put many of them in one place.
 What to do:
 1. Set a minimum fee for each kind of show, with and without the band.
-2. Send ten personal messages a week. Example: "Your heritage event is on 24 September. I represent a five-piece maskandi group from Msinga that filled your sister town's hall in March. May I send a two-minute live clip and a fee for 45 minutes?"
-3. Telephone two days later. Offer one date and a second choice.
+2. Meet ten buyers a week, by visit, at showcases or through an introduction. Example: "Your heritage event is on 24 September. I represent a five-piece maskandi group from Msinga that filled your sister town's hall in March. May I send a two-minute live clip and a fee for 45 minutes?"
+3. Offer one date and a second choice. Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 4. Before you quote, ask for the date, place, crowd size, ticket price, set length, other acts, sound supplied and budget.
 5. Build routes. A Friday in Bloemfontein is worth more with a Saturday in Kimberley.
 For brand deals: ask how long the advert will run, where, and which competitors are barred. Price exclusivity separately. Paid posts must be clearly labelled as advertising.
@@ -202,4 +202,6 @@ National Arts Council, 2026/27 annual project funding: https://www.nac.org.za/ne
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

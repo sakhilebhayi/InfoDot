@@ -130,15 +130,17 @@ For sponsors:
 1. Make a one-page sponsor sheet: who listens, plays per episode in 30 days, what listeners do and buy, what a sponsor gets, the price and two example messages. Use true figures only.
 2. Start with the businesses from Step 1. Small local companies decide faster than big brands and their agencies.
 3. Offer a short package, such as four episodes with one message at the start, a mention in the show notes and two clips.
-4. Send ten personal messages a week. Example: "Your customers are home salon owners. My show reaches them every Tuesday. May I send you a two-minute sample with your message in it?" Follow up once after a week.
+4. Visit ten businesses a week. Example: "Your customers are home salon owners. My show reaches them every Tuesday. May I send you a two-minute sample with your message in it?"
 5. Say clearly in the episode and the notes that the message is paid. The Advertising Regulatory Board's Social Media Code says paid content must be easy to recognise as advertising.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+
 For production clients:
 1. Make one sample episode for the kind of client you want.
 2. Approach marketing managers, professional bodies, universities, churches and non-profits. Look for those already posting video or newsletters.
 3. Quote in writing: number of episodes, length, who writes, who records, how many rounds of changes, delivery dates, ownership, price and payment terms.
 4. Ask for a deposit before recording. Half up front is common practice for creative work, not a legal rule.
 To sell to government or large companies, register on the Central Supplier Database and prepare tax and B-BBEE documents.
-Done when: ten approaches a week are going out and every quote has a follow-up date.
+Done when: you meet ten businesses a week and every quote has a follow-up date.
 
 ## Step 10: Charge, collect and deliver the same way every time
 Prices: charge own-show sponsors per episode or package, and production clients per episode or as a monthly retainer. Give a lower price for longer commitments, not for asking.
@@ -208,4 +210,6 @@ CAPASSO, 2027 social investment call: https://www.capasso.co.za/capasso-opens-20
 BizPortal, company registration by CIPC: https://www.bizportal.gov.za/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -126,9 +126,10 @@ Done when: the six-week plan is on a calendar and every contact has a follow-up 
 ## Step 9: Find artists and business buyers
 Artists: go to open mics, church events, campus shows and producers' studios. Look for people who already post, rehearse and turn up. Offer a one-single agreement before a long one.
 What to say: "I would like to release one song with you. Here is the budget, here is the split, and you keep your other music. Take the paper to someone you trust."
-Buyers of licences: advertising agencies, film and series producers, event brands and games companies. Send three tracks, not thirty. State who controls the master and the song. A price is negotiated on use, time, countries and whether it is exclusive.
+Buyers of licences: advertising agencies, film and series producers, event brands and games companies. Offer three tracks, not thirty. State who controls the master and the song. A price is negotiated on use, time, countries and whether it is exclusive.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Associations: AIRCO represents independent record companies and holds workshops in the provinces. Ask what joining costs and what you get before you pay.
-Done when: you have twenty artists and twenty buyers with names, and contact five a week.
+Done when: you have twenty artists and twenty buyers with names, and meet five a week.
 
 ## Step 10: Account to your artists on time
 This is what keeps a label's name clean.
@@ -195,4 +196,6 @@ Music In Africa, SAMPRA Development Fund 2026 call: https://musicinafrica.net/ma
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

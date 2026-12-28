@@ -150,9 +150,10 @@ Done when: you have a five-page portfolio and one answered call.
 - Companies: Heritage Month in September, welcome events, year-end gifts and framed work for offices.
 - Local people: an evening of stories, a family craft morning. Locals fill the months when tourists stay home.
 - Decorators and architects: ten clear pictures with sizes and prices.
-Message: "I run a three-hour walk and beadwork morning in Mdantsane, led by a registered guide. It suits 6 to 12 guests. We start at 9 and return them by 12:30. May I host two of your staff on Thursday 14 January?"
+What to say: "I run a three-hour walk and beadwork morning in Mdantsane, led by a registered guide. It suits 6 to 12 guests. We start at 9 and return them by 12:30. May I host two of your staff on Thursday 14 January?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Describe people as they are today, not as if nothing has changed for a hundred years. Do not claim "authentic" for a dance made up for tourists.
-Done when: you contact ten buyers a week and know who sent each booking.
+Done when: you visit ten buyers a week and know who sent each booking.
 
 ## Step 11: Get paid and grow with care
 Private groups: half on booking and the rest a week before. Shows: half to hold the date, the balance before the performers start. Tour operators may ask for 30 days. Agree a limit until they have proved that they pay.
@@ -212,4 +213,6 @@ VANSA, open calls for visual artists: https://vansa.co.za/
 DALRO, rights in artworks: https://dalro.co.za/about
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

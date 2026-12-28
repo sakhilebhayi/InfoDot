@@ -124,9 +124,10 @@ Who to call, in this order:
 2. Property developers, colleges and events with a launch date.
 3. Media agencies, which plan for large brands. They want a location list, photographs, audience data and prompt invoices.
 4. Government, through the Central Supplier Database and tenders.
-Put a "your advert here" panel up from the first day. Say: "4,000 cars an hour pass this board before they reach your turn-off. Three months costs this much, including printing. Shall I send a picture with your name on it?" Use your own counted number.
+Put a "your advert here" panel up from the first day. Say: "4,000 cars an hour pass this board before they reach your turn-off. Three months costs this much, including printing. May I show you a picture with your name on it?" Use your own counted number.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Out of Home Media South Africa (OHMSA) represents media owners, says it mentors new entrants and offers guidance on by-laws and leases. OOH Central runs an industry directory. The Black Billboard Owners Alliance is another industry group.
-Done when: 40 named buyers have received a picture of their brand on your sign.
+Done when: 40 named buyers have seen a picture of their brand on your sign.
 
 ## Step 10: Contract, content and proof
 The advertiser's order should state the site, dates, price, who prints, who fits, what happens in a storm or a power failure, payment date and cancellation. Bill the first month and production before the picture goes up. If an agency books, find out whether the agency or the advertiser owes you. Agencies have commonly paid about 45 days from statement, while your landlord wants rent on the first, so keep a reserve.
@@ -184,4 +185,6 @@ Place My Ad, 2026 digital billboard prices (asking prices): https://www.placemya
 Leofive Media, taxi branding prices (asking prices): https://www.leofivemedia.co.za/taxi-branding-advertising-rates-costs-prices-mobile-taxi-billboard/
 RateWeb, guide to National Empowerment Fund products, 2026: https://www.rateweb.co.za/nef-funding-2026/
 eThekwini Municipality, Outdoor Advertising By-law, 2018: https://openbylaws.org.za/akn/za-eth/act/by-law/2018/outdoor-advertising/eng@2019-07-04
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

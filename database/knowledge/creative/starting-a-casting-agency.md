@@ -131,8 +131,9 @@ Done when: the sign-in sheet matches the payment list, and everyone is paid on t
 
 ## Step 11: Find clients, get paid and grow
 Your clients are easy to name: commercial production companies, series producers, line producers who serve foreign shoots, agencies with in-house studios, event companies and film schools. Start with film schools and small production companies. They need casting and have no regular person.
-What to say: "I cast [real tradespeople and older Zulu speakers] in Durban. Your next advert may need them. Send me one hard role and I will send three filmed options in 48 hours. My fee is on the attached page."
-Contact ten a week by name.
+What to say: "I cast [real tradespeople and older Zulu speakers] in Durban. Your next advert may need them. Send me one hard role and I will send three filmed options in 48 hours. My fee is on this page."
+Meet ten a week, by visit, at events or through an introduction.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Payment: half on confirmation and half on delivery of the final cast is a fair opening for new clients. If you pay extras yourself, get that money in your account before the day. Invoice from Dot.Finance the day the cast is approved.
 Other income: a paid monthly call for a brand's social videos, audition room hire, readers for self-tapes, and casting for corporate training. Never link a paid class to a role.
 Done when: five clients have used you and two have come back.
@@ -179,4 +180,6 @@ POPIA section 14, keeping records, Acts Online: https://www.acts.co.za/protectio
 POPIA section 18, telling people, Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/18__notification_to_data_subje.php
 POPIA section 35, children, Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/35__general_authorisation_conc.php
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.
