@@ -13,7 +13,7 @@ class LegalNameAndDisclaimerTest extends TestCase
 
     public function test_the_legal_pages_name_the_registered_company(): void
     {
-        foreach (['terms.show', 'policy.show'] as $page) {
+        foreach (['terms', 'policy'] as $page) {
             $this->get(route($page))->assertOk()
                 ->assertSee('BluePin Media, trading as BluPin Inc')
                 ->assertDontSee('BluePin Inc');
@@ -22,13 +22,13 @@ class LegalNameAndDisclaimerTest extends TestCase
 
     public function test_the_terms_say_that_this_is_guidance_and_not_advice(): void
     {
-        $this->get(route('terms.show'))->assertOk()
+        $this->get(route('terms'))->assertOk()
             ->assertSeeInOrder(['Please read this first', 'general information', 'not financial, investment, tax, legal, accounting', 'has not been tested in real businesses', 'registered professional', 'Consumer Protection Act']);
     }
 
     public function test_the_terms_give_existing_members_fourteen_days(): void
     {
-        $this->get(route('terms.show'))->assertOk()
+        $this->get(route('terms'))->assertOk()
             ->assertSeeInOrder(['If you were already a member before 29 December 2026', '14 days after we email you', 'the previous version applies to you']);
     }
 
