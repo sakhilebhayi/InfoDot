@@ -89,6 +89,30 @@ class ProcessTemplateTradeTest extends ProcessTemplateBatchTwoTest
         }
     }
 
+    /** POPIA section 69: selling by message or phone needs consent first, so a trade finds its customers by a visit or an introduction. */
+    public function test_nothing_tells_a_trade_to_message_people_who_did_not_agree(): void
+    {
+        $texts = [];
+        foreach (glob(database_path('processes/industry_trade_*.php')) ?: [] as $file) {
+            foreach (require $file as $slug => $process) {
+                foreach ($process['steps'] as $step) {
+                    $texts["{$slug}: {$step['title']}"] = $step['title'].' '.$step['instructions'];
+                }
+            }
+        }
+        $guides = glob(database_path('knowledge/trades/*.md')) ?: [];
+        foreach ($guides as $file) {
+            $texts[basename($file)] = $guide = (string) file_get_contents($file);
+            $this->assertStringContainsString('only to people who agreed or are already your customers', $guide, $file);
+            $this->assertStringContainsString('the date to register by is 31 January 2027', $guide, $file);
+        }
+        $this->assertCount(25, $guides);
+
+        foreach ($texts as $where => $text) {
+            $this->assertDoesNotMatchRegularExpression('/\bcontact (the |your )?(five|ten|forty|40)\b|before you phone or message strangers|\bfollow up once after\b|after December 2026/i', $text, $where);
+        }
+    }
+
     public function test_a_trade_process_has_no_journey_level_and_goes_to_a_department_only_once_adopted(): void
     {
         $this->load();

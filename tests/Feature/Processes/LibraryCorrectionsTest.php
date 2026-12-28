@@ -58,19 +58,21 @@ class LibraryCorrectionsTest extends TestCase
 
     public function test_every_listed_correction_points_at_a_text_the_library_has_since_changed(): void
     {
-        $library = [];
-        foreach (glob(database_path('processes/industry_creative_*.php')) ?: [] as $file) {
-            $library += require $file;
-        }
-        $corrections = require database_path('processes/corrections_outreach.php');
-        $this->assertCount(44, $corrections);
-
-        foreach ($corrections as $slug => $wanted) {
-            foreach ($wanted['fields'] ?? [] as $field => $old) {
-                $this->assertNotSame($old, LibraryCorrections::fingerprint($library[$slug][$field]), "{$slug} {$field}");
+        foreach (['creative' => ['corrections_outreach', 44], 'trade' => ['corrections_outreach_trades', 20]] as $kind => [$name, $count]) {
+            $library = [];
+            foreach (glob(database_path("processes/industry_{$kind}_*.php")) ?: [] as $file) {
+                $library += require $file;
             }
-            foreach ($wanted['steps'] ?? [] as $i => $old) {
-                $this->assertNotSame($old, LibraryCorrections::step($library[$slug]['steps'][$i]), "{$slug} step {$i}");
+            $corrections = require database_path("processes/{$name}.php");
+            $this->assertCount($count, $corrections);
+
+            foreach ($corrections as $slug => $wanted) {
+                foreach ($wanted['fields'] ?? [] as $field => $old) {
+                    $this->assertNotSame($old, LibraryCorrections::fingerprint($library[$slug][$field]), "{$slug} {$field}");
+                }
+                foreach ($wanted['steps'] ?? [] as $i => $old) {
+                    $this->assertNotSame($old, LibraryCorrections::step($library[$slug]['steps'][$i]), "{$slug} step {$i}");
+                }
             }
         }
     }
