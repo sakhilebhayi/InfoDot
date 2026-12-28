@@ -50,7 +50,6 @@ class CustomerResultsTest extends TestCase
             $user->forceFill(['current_team_id' => $this->team->id])->save();
         }
         $this->turn('find_customers', PlatformFeature::AVAILABLE);
-        $this->turn('customer_results', PlatformFeature::AVAILABLE);
     }
 
     private function turn(string $key, string $state): void
@@ -77,8 +76,9 @@ class CustomerResultsTest extends TestCase
         return $this->actingAs($as ?? $this->owner)->get(route('business.customer-results', [$this->team] + ($question === null ? [] : ['question' => $question])));
     }
 
-    public function test_it_is_off_until_it_is_switched_on_and_needs_find_your_customers(): void
+    public function test_it_is_on_from_the_start_can_be_switched_off_and_needs_find_your_customers(): void
     {
+        $this->assertSame('available', DB::table('platform_features')->where('key', 'customer_results')->value('state'));
         $this->tried(self::REFERRALS, ['customers' => 2]);
         $this->page()->assertOk();
         $this->actingAs($this->owner)->get(route('find-customers'))->assertOk()->assertSee('See what each way brought you');
@@ -87,11 +87,7 @@ class CustomerResultsTest extends TestCase
         $this->page()->assertNotFound();
 
         $this->turn('find_customers', PlatformFeature::AVAILABLE);
-        $path = ['--path' => 'database/migrations/2027_01_25_100000_add_the_results_side_by_side.php'];
-        $this->artisan('migrate:rollback', $path);
-        $this->artisan('migrate', $path);
-        $this->app->forgetScopedInstances();
-        $this->assertSame('development', DB::table('platform_features')->where('key', 'customer_results')->value('state'));
+        $this->turn('customer_results', PlatformFeature::DEVELOPMENT);
         $this->page()->assertNotFound();
         $this->actingAs($this->owner)->get(route('find-customers'))->assertOk()->assertDontSee('See what each way brought you');
     }
