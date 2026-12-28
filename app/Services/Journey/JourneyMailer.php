@@ -269,11 +269,11 @@ class JourneyMailer
 
         $desk = app(JourneyDesk::class)->for($business, $user);
         $step = $desk['next'];
-        $todo = JourneyDesk::nextToStart(collect($desk['items']));
+        $todo = JourneyDesk::queue($desk)->first();
 
         return match (true) {
             $step !== null => ['stage' => 'desk_step_'.$step->id, 'title' => $step->title.' ('.$step->run->process->name.')', 'why' => 'It is the next step in your business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
-            $todo !== null => ['stage' => 'desk_start_'.$todo['template']->slug, 'title' => 'start '.$todo['template']->title, 'why' => 'It is the next process at your level of the business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
+            $todo !== null => ['stage' => 'desk_start_'.$todo['template']->slug, 'title' => 'start '.$todo['template']->title, 'why' => $todo['goal'] !== null ? 'It helps with your goal “'.$todo['goal']->title.'”.' : 'It is the next process at your level of the business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
             default => null,
         };
     }

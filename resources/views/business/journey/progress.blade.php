@@ -125,7 +125,7 @@
                                         @else
                                             <ul>
                                                 @foreach ($level[$key] as $item)
-                                                    <li><a href="{{ $item['url'] }}">{{ $item['title'] }}</a>@isset($item['note'])<span>{{ $item['note'] }}</span>@endisset</li>
+                                                    <li><a href="{{ $item['url'] }}">{{ $item['title'] }}</a>@if (($item['note'] ?? '') !== '')<span>{{ $item['note'] }}</span>@endif</li>
                                                 @endforeach
                                             </ul>
                                         @endif
