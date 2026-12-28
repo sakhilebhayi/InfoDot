@@ -3,7 +3,8 @@
 # `mysqldump`, `pg_dump` and `crontab` are stubs (and `flock` a perl stand-in where the machine has none). Runs in CI
 # (Linux, real flock) and locally. Every output of the tool is collected and scanned for the fake secrets at the end.
 # shellcheck disable=SC2010
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 # Overwrite one byte so that it always differs from what was there. Writing a fixed 'X' left the file unchanged whenever
 # the byte already was 'X' (one run in 256), and the checksum test then failed at random.
 flip_byte() { # file offset

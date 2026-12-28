@@ -2,7 +2,8 @@
 # Fake-host test of tools/access-log-review-host.sh (the very script the workflow pipes to the host). No network, no
 # SSH: HOME is a temp dir holding synthetic raw logs, plain and gzipped. Proves the counts, the day filter, that the
 # review writes nothing, and that no IP address and no user-agent text can reach the output.
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TOOL="$ROOT/tools/access-log-review-host.sh"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
