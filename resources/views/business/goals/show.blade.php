@@ -12,7 +12,7 @@
                     <span class="ix-chip ix-chip--done">Reached</span>
                 @elseif ($goal->status === \App\Models\BusinessGoal::CLOSED)
                     <span class="ix-chip">Closed</span>
-                @elseif ($goal->due_on->isPast())
+                @elseif ($goal->due_on->lt(\App\Support\Processes\Rhythm::today()))
                     <span class="ix-chip ix-chip--open">Past its date</span>
                 @endif
             </p>
@@ -55,7 +55,7 @@
                             </div>
                             <div class="ix-field">
                                 <label class="ix-label" for="f-on">For the day</label>
-                                <input class="ix-input ix-input--narrow" id="f-on" name="recorded_on" type="date" required max="{{ now()->toDateString() }}" value="{{ old('recorded_on', now()->toDateString()) }}">
+                                <input class="ix-input ix-input--narrow" id="f-on" name="recorded_on" type="date" required max="{{ \App\Support\Processes\Rhythm::today()->toDateString() }}" value="{{ old('recorded_on', \App\Support\Processes\Rhythm::today()->toDateString()) }}">
                                 @error('recorded_on')<p class="ix-error">{{ $message }}</p>@enderror
                             </div>
                             <div class="ix-field">

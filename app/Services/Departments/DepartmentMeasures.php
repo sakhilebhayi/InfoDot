@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Workspace\Office;
 use App\Services\Workspace\PlatformActivityFeed;
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -98,7 +99,7 @@ class DepartmentMeasures
      */
     private function steps(Team $team, User $user, array $keys, int $daysBack): array
     {
-        $to = today()->subDays($daysBack);
+        $to = Rhythm::today()->subDays($daysBack);
         $steps = $this->privacy->steps(ProcessRunStep::query(), $user, $team)
             ->whereHas('run', fn (Builder $q) => $q->where('team_id', $team->id)->where('status', '!=', ProcessRun::CANCELLED)->whereHas('process', fn (Builder $p) => $p->whereIn('department', $keys)))
             ->where('due_on', '>=', $to->copy()->subDays(self::DAYS))->where('due_on', '<', $to)
@@ -137,7 +138,7 @@ class DepartmentMeasures
         $keeping = $measured->filter(function (BusinessGoal $g): bool {
             $set = $g->created_at->copy()->startOfDay();
             $days = max(1, (int) $set->diffInDays($g->due_on, true));
-            $gone = min($days, (int) $set->diffInDays(today(), true));
+            $gone = min($days, (int) $set->diffInDays(Rhythm::today(), true));
 
             return (int) $g->share() >= (int) floor($gone / $days * 100);
         })->count();

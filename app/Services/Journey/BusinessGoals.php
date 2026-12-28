@@ -15,6 +15,7 @@ use App\Services\Departments\DepartmentAccess;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Services\Results\Milestones;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -248,6 +249,6 @@ class BusinessGoals
     /** Today, for the date a figure is for by default. */
     public static function today(): Carbon
     {
-        return Carbon::today();
+        return Carbon::instance(Rhythm::today());
     }
 }

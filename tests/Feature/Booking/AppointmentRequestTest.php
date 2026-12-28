@@ -244,4 +244,12 @@ class AppointmentRequestTest extends TestCase
         $this->post(route('business.message.store', $this->team), ['subject' => 'Hello there', 'category' => 'appointment', 'body' => self::ABOUT])
             ->assertSessionHasErrors('category');
     }
+
+    public function test_just_after_midnight_yesterday_cannot_be_asked_for(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-21 00:49:00', 'Africa/Johannesburg'));
+
+        $this->actingAs($this->customer)->get(route('business.appointment-request', $this->team))->assertOk()->assertSee('min="2026-11-21"', false);
+        $this->post(route('business.appointment-request.store', $this->team), $this->form(['on' => '2026-11-20']))->assertSessionHasErrors('on');
+    }
 }

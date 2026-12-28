@@ -12,7 +12,7 @@
                             {{ $g->unit }}
                             @if ($g->status === \App\Models\BusinessGoal::ACHIEVED) <span class="ix-chip ix-chip--done">Reached</span>
                             @elseif ($g->status === \App\Models\BusinessGoal::CLOSED) <span class="ix-chip">Closed</span>
-                            @elseif ($g->due_on->isPast()) <span class="ix-chip ix-chip--open">Past its date</span>
+                            @elseif ($g->due_on->lt(\App\Support\Processes\Rhythm::today())) <span class="ix-chip ix-chip--open">Past its date</span>
                             @endif
                         </p>
                     </td>
