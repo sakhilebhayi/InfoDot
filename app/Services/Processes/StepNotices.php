@@ -8,6 +8,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\EcosystemHandoff;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
@@ -80,7 +81,7 @@ class StepNotices
     public function queueDue(): int
     {
         $queued = 0;
-        $tomorrow = today()->addDay();
+        $tomorrow = Rhythm::today()->addDay();
 
         ProcessRunStep::whereNull('done_at')->whereNotNull('due_on')->whereDate('due_on', '<=', $tomorrow)
             ->whereHas('run', fn ($q) => $q->where('status', ProcessRun::OPEN))
@@ -100,7 +101,7 @@ class StepNotices
                         continue;
                     }
 
-                    if ($step->due_on->lt(today())) {
+                    if ($step->due_on->lt(Rhythm::today())) {
                         $to = $step->assignee ?? $this->owner($step);
 
                         if ($to !== null) {

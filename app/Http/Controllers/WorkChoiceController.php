@@ -10,6 +10,7 @@ use App\Services\Journey\WorkChoices;
 use App\Services\Journey\WorkList;
 use App\Services\Journey\WorkListFeature;
 use App\Services\Processes\ProcessAccess;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -28,7 +29,7 @@ class WorkChoiceController extends Controller
         $data = $request->validate([
             'item' => ['required', 'string', 'max:191'],
             'choice' => ['required', Rule::in([WorkChoice::LATER, WorkChoice::FIRST, WorkChoice::NOT_FOR_US, self::IN_PLACE])],
-            'until' => ['nullable', 'required_if:choice,'.WorkChoice::LATER, 'date_format:Y-m-d', 'after:today', 'before_or_equal:'.today()->addYear()->toDateString()],
+            'until' => ['nullable', 'required_if:choice,'.WorkChoice::LATER, 'date_format:Y-m-d', 'after:'.Rhythm::today()->toDateString(), 'before_or_equal:'.Rhythm::today()->addYear()->toDateString()],
             'reason' => ['nullable', 'required_if:choice,'.WorkChoice::NOT_FOR_US, 'string', 'max:300'],
         ], [
             'until.*' => 'Choose a day after today and within a year.',

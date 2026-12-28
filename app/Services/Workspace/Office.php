@@ -6,6 +6,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Support\EcosystemHandoff;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -225,7 +226,7 @@ class Office
             'platform' => $item['platform'], 'name' => $item['name'], 'logo' => self::logo((string) $item['platform']),
             'title' => $item['title'], 'what' => $item['what'], 'url' => self::open((string) $item['platform'], (string) $item['url'], $team),
             'priority' => $item['priority'], 'label' => UserNotice::PRIORITIES[$item['priority']] ?? '',
-            'due' => $due, 'overdue' => $due !== null && $due->lt(now()->startOfDay()),
+            'due' => $due, 'overdue' => $due !== null && $due->lt(Rhythm::today()),
         ];
     }
 }

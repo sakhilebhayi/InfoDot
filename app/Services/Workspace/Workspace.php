@@ -16,6 +16,7 @@ use App\Services\Enquiries\SalesPipeline;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Week\UsualWeekFeature;
 use App\Support\PlatformCategories;
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -192,14 +193,14 @@ class Workspace
     {
         return $this->handledBy(Enquiry::query()->where('team_id', $team->id)->active(), $team, $user)
             ->when(! app(SalesPipeline::class)->available(), fn (Builder $q) => $q->received())
-            ->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', today())
+            ->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', Rhythm::today())
             ->orderBy('follow_up_on')->limit(self::LIMIT)->get()
             ->map(fn (Enquiry $e) => [
                 'kind' => 'follow_up',
                 'title' => 'Follow up: '.($e->subject ?: $e->categoryLabel()),
-                'why' => $e->follow_up_on->isToday() ? 'Follow-up due today' : 'Follow-up due since '.$e->follow_up_on->format('j M'),
+                'why' => $e->follow_up_on->isSameDay(Rhythm::today()) ? 'Follow-up due today' : 'Follow-up due since '.$e->follow_up_on->format('j M'),
                 'url' => route('business.inbox.show', [$team, $e]),
-                'urgent' => $e->follow_up_on->isPast() && ! $e->follow_up_on->isToday(),
+                'urgent' => $e->follow_up_on->lt(Rhythm::today()),
             ]);
     }
 
@@ -207,13 +208,13 @@ class Workspace
     private function stepsDue(Team $team, User $user): Collection
     {
         return ProcessRunStep::query()->whereNull('done_at')->where('assignee_id', $user->id)
-            ->whereNotNull('due_on')->whereDate('due_on', '<=', today()->addDay())
+            ->whereNotNull('due_on')->whereDate('due_on', '<=', Rhythm::today()->addDay())
             ->whereHas('run', fn (Builder $q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))
             ->with('run.process:id,name')->orderBy('due_on')->limit(self::LIMIT)->get()
             ->map(fn (ProcessRunStep $s) => [
                 'kind' => 'step',
                 'title' => (string) $s->title,
-                'why' => ($s->isOverdue() ? 'Overdue since '.$s->due_on->format('j M') : ($s->due_on->isToday() ? 'Due today' : 'Due tomorrow')).', in '.$s->run->process->name,
+                'why' => ($s->isOverdue() ? 'Overdue since '.$s->due_on->format('j M') : ($s->due_on->isSameDay(Rhythm::today()) ? 'Due today' : 'Due tomorrow')).', in '.$s->run->process->name,
                 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position,
                 'urgent' => $s->isOverdue(),
             ]);

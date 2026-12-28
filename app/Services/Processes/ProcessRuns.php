@@ -12,6 +12,7 @@ use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
 use App\Services\Results\Milestones;
 use App\Support\Processes\PlatformActions;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -107,7 +108,7 @@ final class ProcessRuns
             'responsible_role' => $s['role'] ?? null,
             'needs_approval' => $s['approval'],
             'assignee_id' => $assignee?->id,
-            'due_on' => isset($s['due_days']) ? today()->addDays($s['due_days']) : null,
+            'due_on' => isset($s['due_days']) ? Rhythm::today()->addDays($s['due_days']) : null,
         ];
     }
 

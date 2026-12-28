@@ -6,6 +6,7 @@ use App\Models\BookingSetting;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Platforms\CompanyCatalogue;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -26,18 +27,21 @@ class Yard
     /**
      * Monday to Sunday of this week, each with how many attention lines fall due that day, and how many were already overdue before Monday.
      *
+     * The day is South Africa's, as the greeting beside it: in universal time the week changed day two hours after midnight.
+     *
      * @param  list<array<string, mixed>>  $attention  Office::for()['attention']
      * @return array{from: Carbon, to: Carbon, before: int, days: list<array{date: Carbon, due: int, today: bool, past: bool}>}
      */
     public function week(array $attention): array
     {
-        $monday = now()->startOfWeek(Carbon::MONDAY)->startOfDay();
+        $today = Carbon::instance(Rhythm::today());
+        $monday = Carbon::instance(Rhythm::monday());
         $dues = collect($attention)->pluck('due')->filter(fn ($d) => $d instanceof Carbon);
 
         $days = [];
         for ($i = 0; $i < 7; $i++) {
             $day = $monday->copy()->addDays($i);
-            $days[] = ['date' => $day, 'due' => $dues->filter(fn (Carbon $d) => $d->isSameDay($day))->count(), 'today' => $day->isToday(), 'past' => $day->lt(now()->startOfDay())];
+            $days[] = ['date' => $day, 'due' => $dues->filter(fn (Carbon $d) => $d->isSameDay($day))->count(), 'today' => $day->isSameDay($today), 'past' => $day->lt($today)];
         }
 
         return ['from' => $monday, 'to' => $monday->copy()->addDays(6), 'before' => $dues->filter(fn (Carbon $d) => $d->lt($monday))->count(), 'days' => $days];

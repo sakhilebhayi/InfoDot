@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -140,6 +141,6 @@ class ProcessRunStep extends Model
 
     public function isOverdue(): bool
     {
-        return ! $this->isDone() && $this->due_on !== null && $this->due_on->lt(today());
+        return ! $this->isDone() && $this->due_on !== null && $this->due_on->lt(Rhythm::today());
     }
 }

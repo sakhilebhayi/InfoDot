@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
 use App\Services\Processes\ProcessService;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use LogicException;
@@ -100,7 +101,7 @@ class BusinessProcessTest extends TestCase
         $run = ProcessRun::firstOrFail();
         [$first, $second] = $run->steps->all();
         $this->assertSame($this->member->id, $first->assignee_id);
-        $this->assertTrue($first->due_on->isSameDay(today()->addDay()));
+        $this->assertTrue($first->due_on->isSameDay(Rhythm::today()->addDay()));
         $this->assertTrue(UserNotice::where(['user_id' => $this->member->id, 'kind' => UserNotice::PROCESS_STEP_ASSIGNED])->exists());
 
         $this->actingAs($this->member)->get(route('business.processes.mine', $this->team))->assertOk()->assertSee('Send the welcome letter');

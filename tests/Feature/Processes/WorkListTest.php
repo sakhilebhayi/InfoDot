@@ -18,6 +18,7 @@ use App\Services\Journey\WorkListFeature;
 use App\Services\Knowledge\LinkRecord;
 use App\Services\Processes\ProcessService;
 use App\Services\Workspace\WorkspaceFeature;
+use App\Support\Processes\Rhythm;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
@@ -285,9 +286,9 @@ class WorkListTest extends TestCase
         app(ProcessService::class)->submit($draft->draft, $this->manager);
         $key = 'draft:'.$draft->draft->id;
         $this->choose($this->owner, $key, 'not_for_us', ['reason' => 'No'])->assertForbidden();
-        $this->choose($this->owner, $key, 'later', ['until' => today()->addDay()->toDateString()])->assertSessionHasNoErrors();
+        $this->choose($this->owner, $key, 'later', ['until' => Rhythm::today()->addDay()->toDateString()])->assertSessionHasNoErrors();
         $this->assertNull($this->lines($this->owner)->firstWhere('key', $key));
-        $this->choose($this->member, $key, 'later', ['until' => today()->addDay()->toDateString()])->assertSessionHas('status', 'That line is no longer on your list.');
+        $this->choose($this->member, $key, 'later', ['until' => Rhythm::today()->addDay()->toDateString()])->assertSessionHas('status', 'That line is no longer on your list.');
     }
 
     public function test_one_business_never_sees_or_changes_the_choices_of_another(): void

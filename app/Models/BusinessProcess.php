@@ -162,6 +162,6 @@ class BusinessProcess extends Model
 
     public function reviewIsDue(): bool
     {
-        return $this->isApproved() && $this->next_review_on !== null && $this->next_review_on->lte(today());
+        return $this->isApproved() && $this->next_review_on !== null && $this->next_review_on->lte(Rhythm::today());
     }
 }

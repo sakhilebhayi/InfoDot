@@ -14,6 +14,7 @@ use App\Services\Journey\JourneySetup;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Support\CompanyEssentials;
+use App\Support\Processes\Rhythm;
 
 /**
  * Business workspace, W2: where the business stands. Built only from what the company has actually done or said: processes in place or
@@ -115,13 +116,13 @@ class Progress
     {
         $out = [];
 
-        $overdue = $this->departments->steps(ProcessRunStep::whereNull('done_at'), $user, $team)->whereNotNull('due_on')->whereDate('due_on', '<', today())
+        $overdue = $this->departments->steps(ProcessRunStep::whereNull('done_at'), $user, $team)->whereNotNull('due_on')->whereDate('due_on', '<', Rhythm::today())
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->count();
         if ($overdue > 0) {
             $out[] = ['title' => $overdue.' overdue '.str('step')->plural($overdue), 'why' => 'Steps past their due date in running processes', 'url' => route('business.processes', $team)];
         }
 
-        $this->departments->processes(BusinessProcess::where('team_id', $team->id), $user, $team)->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')->whereDate('next_review_on', '<=', today())
+        $this->departments->processes(BusinessProcess::where('team_id', $team->id), $user, $team)->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')->whereDate('next_review_on', '<=', Rhythm::today())
             ->orderBy('next_review_on')->limit(5)->get()
             ->each(function (BusinessProcess $p) use (&$out, $team) {
                 $out[] = ['title' => 'Review '.$p->name, 'why' => 'Review was due '.$p->next_review_on->format('j M Y'), 'url' => route('business.processes.show', [$team, $p])];

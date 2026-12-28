@@ -17,6 +17,7 @@ use App\Services\Processes\ProcessAccess;
 use App\Services\Processes\ProcessService;
 use App\Support\Departments;
 use App\Support\IndustryPacks;
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
@@ -124,7 +125,7 @@ class DepartmentPage
     {
         return $this->privacy->steps(ProcessRunStep::query()->whereNull('done_at'), $user, $team)
             ->whereHas('run', fn (Builder $q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN)->whereHas('process', fn (Builder $p) => $p->whereIn('department', $keys)))
-            ->where(fn (Builder $q) => $q->where('due_on', '<', today()->addDay())->orWhereIn('hold', array_keys(ProcessRunStep::HOLDS))->orWhereNotNull('sign_off_asked_at'));
+            ->where(fn (Builder $q) => $q->where('due_on', '<', Rhythm::today()->addDay())->orWhereIn('hold', array_keys(ProcessRunStep::HOLDS))->orWhereNotNull('sign_off_asked_at'));
     }
 
     /**
