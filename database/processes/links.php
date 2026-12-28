@@ -2081,4 +2081,54 @@ return [
             'reviewing-the-sales-pipeline-each-week' => ['why' => 'You now have several possible sales, so go through them every week.'],
         ],
     ],
+
+    // Customer acquisition C6, first batch.
+    'winning-customers-on-linkedin' => [
+        'next' => [
+            'networking-to-find-customers' => ['why' => 'You know some names now, so meet a few of them in person.'],
+            'writing-and-sending-a-quote' => ['why' => 'A talk ended with interest, so send the price you promised.'],
+        ],
+    ],
+    'advertising-on-google-search' => [
+        'next' => [
+            'answering-a-customer-enquiry' => ['why' => 'You paid for each of these calls, so answer them fast and well.'],
+            'earning-customer-reviews' => ['why' => 'People who compare you with others can read what your customers say.'],
+        ],
+    ],
+    'advertising-on-facebook-and-instagram' => [
+        'next' => [
+            'answering-a-customer-enquiry' => ['why' => 'People write because of the advert, so answer them the same day.'],
+            'keeping-customers-coming-back' => ['why' => 'You paid to win these customers, so look after them.'],
+        ],
+    ],
+    'selling-at-markets-and-pop-ups' => [
+        'next' => [
+            'keeping-customers-coming-back' => ['why' => 'Some people asked to hear from you, so tell them where you are next.'],
+            'setting-prices-that-cover-your-costs' => ['why' => 'You counted what the day left you, so check your prices.'],
+        ],
+    ],
+    'selling-on-an-online-marketplace' => [
+        'next' => [
+            'setting-prices-that-cover-your-costs' => ['why' => 'You know the real fees now, so check your prices again.'],
+            'setting-up-a-website-and-online-presence' => ['why' => 'A site of your own means you do not depend on one marketplace.'],
+        ],
+    ],
+    'subcontracting-for-larger-businesses' => [
+        'next' => [
+            'invoicing-and-following-up' => ['why' => 'The work is done, so make sure the money comes on the agreed day.'],
+            'getting-on-the-supplier-list-of-a-large-company' => ['why' => 'You have work to show and papers in order, so offer them to a larger buyer.'],
+        ],
+    ],
+    'getting-on-the-supplier-list-of-a-large-company' => [
+        'next' => [
+            'writing-and-sending-a-quote' => ['why' => 'A buyer asks for a price, so send a complete one.'],
+            'reviewing-the-sales-pipeline-each-week' => ['why' => 'These sales take months, so look at each of them every week.'],
+        ],
+    ],
+    'selling-more-to-customers-you-have' => [
+        'next' => [
+            'keeping-customers-coming-back' => ['why' => 'They bought again, so stay in touch in a way they like.'],
+            'asking-customers-for-introductions' => ['why' => 'A customer who came back is a good person to ask who else needs you.'],
+        ],
+    ],
 ];

@@ -29,6 +29,14 @@ class ProcessTemplateCustomerMethodsTest extends ProcessTemplateBatchTwoTest
         'visiting-businesses-to-sell',
         'asking-permission-to-send-marketing-messages',
         'phoning-people-who-agreed-to-a-call',
+        'winning-customers-on-linkedin',
+        'advertising-on-google-search',
+        'advertising-on-facebook-and-instagram',
+        'selling-at-markets-and-pop-ups',
+        'selling-on-an-online-marketplace',
+        'subcontracting-for-larger-businesses',
+        'getting-on-the-supplier-list-of-a-large-company',
+        'selling-more-to-customers-you-have',
     ];
 
     /** The kinds of business the owner chose to begin with (decision D7). */
@@ -116,6 +124,32 @@ class ProcessTemplateCustomerMethodsTest extends ProcessTemplateBatchTwoTest
 
         foreach (['asking-permission-to-send-marketing-messages', 'phoning-people-who-agreed-to-a-call', 'winning-customers-on-whatsapp', 'visiting-businesses-to-sell'] as $slug) {
             $this->assertStringContainsString('inforegulator.org.za', (string) ProcessTemplate::where('slug', $slug)->sole()->sources, $slug);
+        }
+    }
+
+    public function test_the_ways_of_the_second_batch_keep_to_the_law_and_state_no_price_of_another_company(): void
+    {
+        $this->load();
+        $words = fn (string $slug): string => (string) json_encode(ProcessTemplate::where('slug', $slug)->sole()->toArray(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        foreach ([
+            'winning-customers-on-linkedin' => ['asks for permission first, for a business too', 'No answer means no', 'does not allow it and can limit the account'],
+            'advertising-on-google-search' => ['forbids claims that mislead', 'end date'],
+            'advertising-on-facebook-and-instagram' => ['Do not upload a list of customers unless each of them agreed', 'permission from people in it', 'forbids misleading claims'],
+            'selling-at-markets-and-pop-ups' => ['certificate of acceptability', 'each has its own rules', 'within six months', 'Write down only those who say yes'],
+            'selling-on-an-online-marketplace' => ['within seven days of receiving them', 'The law makes exceptions', 'not a blog'],
+            'subcontracting-for-larger-businesses' => ['written contract', 'no later than 30 days after your statement', 'letter of good standing'],
+            'getting-on-the-supplier-list-of-a-large-company' => ['does not bring an order', 'sworn affidavit each year', 'a false statement is a crime', 'Never pay a person who promises you a place'],
+            'selling-more-to-customers-you-have' => ['products like the ones they bought', 'gave them a way to refuse', 'The law limits that'],
+        ] as $slug => $rules) {
+            foreach ($rules as $rule) {
+                $this->assertStringContainsString($rule, $words($slug), $slug);
+            }
+        }
+
+        // What Google, Meta, LinkedIn or a marketplace charges changes, so no amount in rand is ever stated for it.
+        foreach (['winning-customers-on-linkedin', 'advertising-on-google-search', 'advertising-on-facebook-and-instagram', 'selling-on-an-online-marketplace'] as $slug) {
+            $this->assertDoesNotMatchRegularExpression('/\bR ?\d/', $words($slug), $slug.' states an amount');
         }
     }
 }
