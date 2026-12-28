@@ -402,12 +402,20 @@ jobs:
           tools: composer:v2
           coverage: none
           extensions: pdo_mysql, sqlite3, pdo_sqlite, gd
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # six jobs download at once, which GitHub limits when nobody is named
+      - name: Cache Composer Dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: ${{ runner.os }}-composer-files-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-files-
       - name: Start MariaDB with the live server's version and defaults
         run: bash tools/ci-mariadb.sh testing
       - name: Prepare Environment
         run: cp .env.example .env
       - name: Install Dependencies
-        run: composer install --no-interaction --prefer-dist
+        run: for try in 1 2 3; do composer install --no-interaction --prefer-dist && exit 0; sleep $((try * 20)); done; exit 1
       - name: Generate Application Key
         run: php artisan key:generate
       - name: Run this part of the tests

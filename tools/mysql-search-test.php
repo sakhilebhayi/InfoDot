@@ -22,6 +22,9 @@ use Illuminate\Support\Str;
 
 require __DIR__.'/../vendor/autoload.php';
 
+// As a web request: a command has nobody behind it, so there the rule about who may see what is left out on purpose (HasKnowledgeVisibility).
+putenv('APP_RUNNING_IN_CONSOLE=false');
+
 $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 config(['search.fulltext' => true, 'scout.driver' => 'null', 'cache.default' => 'array']);
