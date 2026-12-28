@@ -196,17 +196,19 @@ return [
         // Dot.docs: a blank document, or one of its built-in templates named as Dot.docs names them (the template links use
         // the same names).
         'docs' => ['document', 'meeting-notes', 'board-memorandum', 'safety-incident-report', 'project-proposal',
-            'one-page-business-plan', 'standard-operating-procedure', 'company-policy-pack', 'job-description', 'customer-service-procedure', 'business-continuity-plan', 'company-profile', 'sales-proposal', 'business-letter', 'customer-terms-and-conditions'],
+            'one-page-business-plan', 'standard-operating-procedure', 'company-policy-pack', 'job-description', 'customer-service-procedure', 'business-continuity-plan', 'company-profile', 'sales-proposal', 'business-letter', 'customer-terms-and-conditions',
+            'marketing-permission-request', 'sales-call-guide', 'introduction-request', 'referral-partner-agreement'],
         // Dot.Sheet: a workbook made from the step, or one of its business blueprints named by key (the template links use
         // the same names). The household budget is left out (it is for a person) and so is the task tracker (Dot.Tasks does that).
         'sheet' => ['workbook', 'cash-flow', 'expense-tracker', 'sales-tracker', 'invoice-register', 'financial-summary', 'project-budget',
             'leave-tracker', 'attendance-register', 'incident-register', 'maintenance-schedule', 'stock-register',
             'production-log', 'equipment-hours',
-            'customer-register', 'supplier-register', 'procurement-tracker', 'performance-dashboard', 'risk-register', 'fixed-asset-register', 'start-up-costs', 'monthly-budget', 'employee-register'],
+            'customer-register', 'supplier-register', 'procurement-tracker', 'performance-dashboard', 'risk-register', 'fixed-asset-register', 'start-up-costs', 'monthly-budget', 'employee-register',
+            'lead-sheet', 'new-customer-cost-calculator'],
         // Dot.Forms: an empty form, or one of its built-in templates named by slug (the template links use the same names).
         'forms' => ['form', 'customer-complaint', 'returns-refund-request', 'customer-enquiry', 'quotation-request', 'client-satisfaction', 'event-registration', 'supplier-onboarding',
             'job-application', 'employee-onboarding', 'leave-application', 'exit-interview', 'training-evaluation', 'expense-claim',
-            'purchase-request', 'incident-report', 'site-inspection', 'maintenance-request', 'equipment-inspection'],
+            'purchase-request', 'incident-report', 'site-inspection', 'maintenance-request', 'equipment-inspection', 'marketing-permission'],
         // Dot.Projects: a project made from the step (its checklist as tasks), or one of its starter templates by key.
         'projects' => ['project', 'marketing-campaign', 'product-launch', 'client-engagement', 'lean-improvement', 'works-package',
             'scrum-release', 'equipment-installation', 'equipment-deployment', 'shutdown'],
@@ -240,6 +242,10 @@ return [
         'sales-proposal' => ['record' => 'a sales proposal', 'noun' => 'proposal', 'who' => 'the person who writes it', 'needs_person' => false],
         'business-letter' => ['record' => 'a business letter', 'noun' => 'letter', 'who' => 'the person who writes it', 'needs_person' => false],
         'customer-terms-and-conditions' => ['record' => 'customer terms and conditions', 'noun' => 'terms', 'who' => 'the person who writes it', 'needs_person' => false],
+        'marketing-permission-request' => ['record' => 'a marketing permission request', 'noun' => 'request', 'who' => 'the person who writes it', 'needs_person' => false],
+        'sales-call-guide' => ['record' => 'a sales call guide', 'noun' => 'guide', 'who' => 'the person who writes it', 'needs_person' => false],
+        'introduction-request' => ['record' => 'an introduction request', 'noun' => 'request', 'who' => 'the person who writes it', 'needs_person' => false],
+        'referral-partner-agreement' => ['record' => 'a referral partner agreement', 'noun' => 'agreement', 'who' => 'the person who writes it', 'needs_person' => false],
         // Dot.Sheet workbooks, like documents, need not be given to anyone.
         'workbook' => ['record' => 'a workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
         'cash-flow' => ['record' => 'a cash flow workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
@@ -264,6 +270,8 @@ return [
         'start-up-costs' => ['record' => 'a start-up costs and first budget workbook', 'noun' => 'workbook', 'who' => 'the person who keeps it', 'needs_person' => false],
         'monthly-budget' => ['record' => 'a monthly business budget', 'noun' => 'budget', 'who' => 'the person who keeps it', 'needs_person' => false],
         'employee-register' => ['record' => 'an employee register', 'noun' => 'register', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'lead-sheet' => ['record' => 'a lead sheet', 'noun' => 'sheet', 'who' => 'the person who keeps it', 'needs_person' => false],
+        'new-customer-cost-calculator' => ['record' => 'a new customer cost calculator', 'noun' => 'calculator', 'who' => 'the person who keeps it', 'needs_person' => false],
         // Dot.Forms forms, like documents and workbooks, need not be given to anyone.
         'form' => ['record' => 'a form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'customer-enquiry' => ['record' => 'a customer enquiry form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
@@ -284,6 +292,7 @@ return [
         'site-inspection' => ['record' => 'a site inspection checklist', 'noun' => 'checklist', 'who' => 'the person who builds it', 'needs_person' => false],
         'maintenance-request' => ['record' => 'a maintenance request form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         'equipment-inspection' => ['record' => 'an equipment inspection form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
+        'marketing-permission' => ['record' => 'a marketing permission form', 'noun' => 'form', 'who' => 'the person who builds it', 'needs_person' => false],
         // Dot.Projects projects: like the others made from a step, they need not be given to anyone; the one who started the run owns it.
         'project' => ['record' => 'a project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],
         'marketing-campaign' => ['record' => 'a marketing campaign project', 'noun' => 'project', 'who' => 'the person who runs it', 'needs_person' => false],

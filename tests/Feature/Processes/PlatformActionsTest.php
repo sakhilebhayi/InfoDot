@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Processes\ProcessService;
 use App\Support\EcosystemHandoff;
+use App\Support\Processes\CustomerMethods;
 use App\Support\Processes\PlatformActions;
 use App\Support\Processes\ProcessShape;
 use App\Support\Processes\TemplateDrafts;
@@ -36,7 +37,7 @@ class PlatformActionsTest extends PlatformTestCase
         $this->team = $this->company();
         $this->owner = $this->team->owner;
 
-        foreach ((array) glob(database_path('processes/templates_*.php')) as $file) {
+        foreach ([...(array) glob(database_path('processes/templates_*.php')), ...(array) glob(database_path(CustomerMethods::FILES))] as $file) {
             TemplateDrafts::load((string) $file);
         }
     }
@@ -81,8 +82,8 @@ class PlatformActionsTest extends PlatformTestCase
         $pages = ['docs' => '/documents?gallery=1&template=', 'sheet' => '/spreadsheets/create?template=', 'forms' => '/templates?template=', 'projects' => '/projects/create?template=starter:', 'design' => '/design/templates?template=', 'press' => '/dashboard?template=', 'files' => '/files?template='];
         $links = array_filter(PlatformActions::ACTIONS, fn (array $action) => str_contains($action['path'], 'template='));
 
-        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, the 2 Forms Priority 1 forms, the Design poster, the Press announcement deck and the Files records folder tree.
-        $this->assertCount(42, $links);
+        // W1's 18 links, T3's 10 Docs templates and 9 Sheet blueprints, the 2 Forms Priority 1 forms, the Design poster, the Press announcement deck, the Files records folder tree and C5's 7 for winning customers.
+        $this->assertCount(49, $links);
         foreach ($links as $key => $action) {
             $this->assertStringStartsWith($pages[$action['platform']], $action['path'], $key);
             $this->assertMatchesRegularExpression('/template=(starter:)?[a-z]+(-[a-z]+)*$/', $action['path'], $key);
@@ -314,6 +315,34 @@ class PlatformActionsTest extends PlatformTestCase
         foreach (['customer-complaint', 'returns-refund-request'] as $kind) {
             $this->assertContains($kind, config('connect.work_kinds.forms'));
             $this->assertSame('form', config("connect.work_kind_words.{$kind}.noun"));
+        }
+    }
+
+    public function test_the_customer_migration_links_the_scripts_and_worksheets_and_keeps_a_moderators_choice(): void
+    {
+        $permission = ProcessTemplate::where('slug', 'asking-permission-to-send-marketing-messages')->firstOrFail();
+        $steps = array_map(fn (array $step): array => array_diff_key($step, ['action' => null]), $permission->steps);
+        $steps[5]['action'] = 'sheet.customer_register';
+        DB::table('process_templates')->where('id', $permission->id)->update(['steps' => json_encode($steps)]);
+
+        $migration = require database_path('migrations/2027_01_24_100000_link_customer_steps_to_their_scripts.php');
+        $migration->up();
+        $migration->up();
+
+        $after = $permission->fresh()->steps;
+        $this->assertSame('docs.marketing_permission_request', $after[3]['action']);
+        $this->assertSame('sheet.customer_register', $after[5]['action']);
+        $this->assertSame('sheet.new_customer_cost_calculator', $after[9]['action']);
+        $this->assertSame('forms.marketing_permission', ProcessTemplate::where('slug', 'winning-customers-on-whatsapp')->firstOrFail()->steps[6]['action']);
+    }
+
+    public function test_the_customer_scripts_are_work_kinds_with_their_own_words(): void
+    {
+        foreach (['docs' => ['marketing-permission-request', 'sales-call-guide', 'introduction-request', 'referral-partner-agreement'], 'sheet' => ['lead-sheet', 'new-customer-cost-calculator'], 'forms' => ['marketing-permission']] as $platform => $kinds) {
+            foreach ($kinds as $kind) {
+                $this->assertContains($kind, config("connect.work_kinds.{$platform}"));
+                $this->assertNotEmpty(config("connect.work_kind_words.{$kind}.record"), $kind);
+            }
         }
     }
 
