@@ -347,7 +347,7 @@ class PublicPagesTest extends TestCase
 
     public function test_the_legal_pages_use_the_site_shell_with_a_contents_list_and_keep_their_words(): void
     {
-        foreach (['/policy' => ['Privacy Policy', 'Who we are', 'BluePin Inc'], '/terms' => ['Terms &amp; Conditions', 'Your account', 'BluePin'], '/cookies' => ['Cookie Policy', 'Cookies we set', 'infodot_session']] as $path => [$title, $heading, $text]) {
+        foreach (['/policy' => ['Privacy Policy', 'Who we are', 'BluePin Media'], '/terms' => ['Terms &amp; Conditions', 'Your account', 'BluPin'], '/cookies' => ['Cookie Policy', 'Cookies we set', 'infodot_session']] as $path => [$title, $heading, $text]) {
             $html = $this->get($path)->assertOk()->getContent();
 
             $this->assertStringContainsString('ix-header--public', $html, $path);

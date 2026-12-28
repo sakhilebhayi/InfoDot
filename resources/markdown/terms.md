@@ -1,6 +1,20 @@
-_Last updated: 6 August 2026_
+_Last updated: 29 December 2026_
 
-These Terms & Conditions ("Terms") govern your use of InfoDot and any connected Dot Ecosystem platform you sign in to through it. InfoDot is operated by **BluePin Inc** ("BluePin", "we", "us", "our"). By creating an account or using InfoDot, you agree to these Terms. If you don't agree to them, please don't use InfoDot.
+These Terms & Conditions ("Terms") govern your use of InfoDot and any connected Dot Ecosystem platform you sign in to through it. InfoDot is operated by **BluePin Media, trading as BluPin Inc** ("BluPin", "we", "us", "our"). By creating an account or using InfoDot, you agree to these Terms. If you don't agree to them, please don't use InfoDot.
+
+## Please read this first: InfoDot gives general guidance, not advice
+
+**InfoDot helps you find your way as you start, run and grow a business. Its guides, processes, questions, answers, examples, templates and suggestions are general information. They are not financial, investment, tax, legal, accounting or other professional advice, and they are not business advice written for your situation.**
+
+- **The guidance has not been tested in real businesses.** Unless a page says otherwise, we have not tried this content out in real businesses, and we do not claim that it is proven to work. When a member says that something worked for them, that is their own experience. It does not show that it will work for you.
+- **Who writes it.** We write some of the content ourselves, under InfoDot's name. Other content is written by members. We do not check everything that members post.
+- **No promises.** We do not promise that you will earn an income, find customers, get funding, be registered or licensed, or succeed. Prices, costs, times and earnings are examples only.
+- **Rules and facts change.** Laws, fees, forms and deadlines can change after we write about them, and we can make mistakes. Check the official source before you act.
+- **Ask a professional.** Before you sign a contract, borrow or invest money, deal with tax, employ someone, or do work that needs a licence or registration, speak to a registered professional who knows your situation. A guide is not permission to do licensed work.
+- **We are not your adviser.** Using InfoDot does not make us your financial adviser, attorney, accountant or consultant. We do not recommend financial products.
+- **You decide.** You are responsible for your decisions and for what happens in your business.
+
+As far as the law allows, we are not liable for loss or damage that comes from relying on this content. Nothing in these Terms takes away a right that the law says cannot be taken away, including your rights under the Consumer Protection Act, and nothing here excludes liability for our own gross negligence.
 
 ## 1. Your account
 
@@ -12,7 +26,7 @@ Your InfoDot account is also your identity across the Dot Ecosystem. Signing in 
 
 ## 3. Questions, Solutions, and other content you post
 
-InfoDot's Questions and Solutions hub, comments, and likes are public by design — anything you post there is visible to every InfoDot user, and to visitors browsing shared content. You keep ownership of what you write, but by posting it you grant BluePin a non-exclusive, worldwide, royalty-free licence to host, display, and distribute it as part of operating InfoDot (for example, showing your Solution to other members, or including it in search results).
+InfoDot's Questions and Solutions hub, comments, and likes are public by design — anything you post there is visible to every InfoDot user, and to visitors browsing shared content. You keep ownership of what you write, but by posting it you grant BluPin a non-exclusive, worldwide, royalty-free licence to host, display, and distribute it as part of operating InfoDot (for example, showing your Solution to other members, or including it in search results).
 
 You agree not to post content that:
 
@@ -41,7 +55,7 @@ We aim to keep InfoDot and the ecosystem sign-on it provides available and relia
 
 ## 7. Disclaimers and limitation of liability
 
-InfoDot is provided "as is." Questions and Solutions are written by members of the community, not by BluePin, and we don't guarantee their accuracy, completeness, or suitability for your situation — use your own judgement, especially for anything involving legal, financial, or safety decisions. To the fullest extent permitted by law, BluePin is not liable for indirect, incidental, or consequential loss arising from your use of InfoDot or any connected platform.
+InfoDot is provided "as is." Questions, Solutions and other guidance are written by us and by members of the community, and we don't guarantee their accuracy, completeness, or suitability for your situation — use your own judgement, especially for anything involving legal, financial, or safety decisions. To the fullest extent permitted by law, BluPin is not liable for indirect, incidental, or consequential loss arising from your use of InfoDot or any connected platform.
 
 ## 8. Termination
 
