@@ -1,7 +1,7 @@
 # InfoDot Deployment Guide
 
 > **Superseded (R-72, O-11, 2026-11-26).** This guide describes an early target stack (PostgreSQL, Redis, Octane, Supervisor,
-> S3, Meilisearch) that InfoDot does not run on. Production is Laravel on shared cPanel hosting with MySQL, the database queue
+> S3, Meilisearch) that InfoDot does not run on. Production is Laravel on shared cPanel hosting with MariaDB 11.4, the database queue
 > and cache, and cron, released only by `.github/workflows/deploy.yml`. Follow **`docs/programme/RUNBOOK.md`** for releases,
 > backups, rollback and incidents. The text below is kept for history only; do not follow it.
 

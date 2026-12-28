@@ -55,7 +55,7 @@ class PartnersAndSellTest extends TestCase
 
     private function paidLicence(Team $team, int $amount = 50000, string $type = PlatformPaymentConfirmation::PAID): LicenceBatch
     {
-        $batch = LicenceBatch::forceCreate(['uuid' => (string) Str::uuid(), 'team_id' => $team->id, 'quantity' => 2, 'interval' => 'monthly', 'unit_price_minor' => intdiv($amount, 2), 'total_minor' => $amount, 'currency' => 'ZAR', 'status' => LicenceBatch::PENDING]);
+        $batch = LicenceBatch::forceCreate(['uuid' => (string) Str::uuid(), 'team_id' => $team->id, 'quantity' => 2, 'interval' => LicenceBatch::MONTH, 'unit_price_minor' => intdiv($amount, 2), 'total_minor' => $amount, 'currency' => 'ZAR', 'status' => LicenceBatch::PENDING]);
         app(PartnerProgramme::class)->onLicenceEvent($type, $team, $batch, $amount, (string) Str::uuid());
 
         return $batch;

@@ -62,7 +62,7 @@ class ResourceRegistryTest extends TestCase
 
         $response = $this->register(['team_uuid' => $team->uuid, 'object_uuid' => $object])->assertCreated();
 
-        $this->assertMatchesRegularExpression('/^'.$team->code.'-F-000001$/', $response->json('reference'));
+        $this->assertMatchesRegularExpression('/^'.$team->code.sprintf('-F-%06d$/', Resource::sole()->id), $response->json('reference'));
         $this->assertSame(1, Resource::count());
 
         // Registering the same object again updates it instead of duplicating it.
@@ -145,7 +145,7 @@ class ResourceRegistryTest extends TestCase
 
         $response = $this->register(['team_uuid' => $team->uuid, 'object_uuid' => $object, 'type' => 'document'], 'docs-secret-for-tests', 'docs')->assertCreated();
 
-        $this->assertMatchesRegularExpression('/^'.$team->code.'-D-000001$/', $response->json('reference'));
+        $this->assertMatchesRegularExpression('/^'.$team->code.sprintf('-D-%06d$/', Resource::sole()->id), $response->json('reference'));
     }
 
     public function test_a_document_opens_in_docs_and_the_letter_must_match_what_it_is(): void

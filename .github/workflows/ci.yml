@@ -283,24 +283,13 @@ jobs:
         run: bash tools/test-backup-host.sh
 
   migrations-mysql:
-    # Production runs MySQL; the suite above runs SQLite, which accepts things MySQL refuses (the first deploy of the
-    # answers table failed on 2026-10-20 because SQLite did not check that a foreign key matched the INT UNSIGNED
-    # id it points at). This job runs every migration, and the seeders, on a real MySQL.
+    # Production runs MariaDB 11.4 (Laravel's `mysql` driver talks to it); the first suite runs SQLite, which accepts things MariaDB refuses (the
+    # first deploy of the answers table failed on 2026-10-20 because SQLite did not check that a foreign key matched the INT UNSIGNED id it
+    # points at). This job runs every migration, and the checks that need a real server, on the live server's version and defaults.
+    # The name says MySQL because branch protection requires a check with exactly this name: change both together, never this alone.
     name: migrations on MySQL
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: infodot_ci
-        ports: ["3306:3306"]
-        options: >-
-          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -310,13 +299,15 @@ jobs:
           coverage: none
           # gd draws the demonstration pictures; pdo_sqlite is the search index (TNTSearch) the demonstration content is written to.
           extensions: pdo_mysql, pdo_sqlite, gd
+      - name: Start MariaDB with the live server's version and defaults
+        run: bash tools/ci-mariadb.sh infodot_ci
       - name: Prepare Environment
         run: cp .env.example .env
       - name: Install Dependencies
         run: composer install --no-interaction --prefer-dist
       - name: Generate Application Key
         run: php artisan key:generate
-      - name: Run every migration on MySQL
+      - name: Run every migration on MariaDB
         env:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
@@ -327,8 +318,8 @@ jobs:
         run: php artisan migrate:fresh --force
 
       # SQLite (the test suite) ignores row locks, so the lockForUpdate() calls that guard seats, seminar capacity and answer
-      # acceptance are only proven here: several PHP processes race the same rows on this real MySQL and the invariants are checked.
-      - name: Concurrency invariants on MySQL (seats, capacity, accept)
+      # acceptance are only proven here: several PHP processes race the same rows on this real server and the invariants are checked.
+      - name: Concurrency invariants on MariaDB (seats, capacity, accept)
         env:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
@@ -340,7 +331,7 @@ jobs:
         run: php tools/mysql-concurrency-test.php
 
       # The live database ignores capitals, accents and some invisible characters in an email address; SQLite does not.
-      - name: Sign-in limit on MySQL (every spelling of an address is one account)
+      - name: Sign-in limit on MariaDB (every spelling of an address is one account)
         env:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
@@ -351,10 +342,22 @@ jobs:
           CACHE_DRIVER: file
         run: php tools/mysql-sign-in-limit-test.php
 
+      # Live, both search boxes ask the database's word index, which the test suite cannot (it never commits its rows).
+      - name: Search on MariaDB (the word index the live search uses)
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: infodot_ci
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          CACHE_DRIVER: array
+        run: php tools/mysql-search-test.php
+
       # The demonstration content (R-49) is installed on the live site and must come off it exactly. The suite proves that on SQLite; this proves
-      # it on MySQL with the real commands: refused without --force in production, installed, the two companies listed for a visitor, a second
+      # it on MariaDB with the real commands: refused without --force in production, installed, the two companies listed for a visitor, a second
       # install creates nothing, and after demo:remove every table's row count equals the count before. Files go to storage/ in the checkout.
-      - name: Demonstration content on MySQL (install, idempotent, remove restores every count)
+      - name: Demonstration content on MariaDB (install, idempotent, remove restores every count)
         env:
           APP_ENV: production
           APP_DEBUG: "false"
@@ -368,10 +371,10 @@ jobs:
           MAIL_MAILER: array
         run: php tools/mysql-demo-content-test.php
 
-      # Production was created with the old column names. The suite proves the rename on SQLite; this proves it on MySQL: the three tables are
+      # Production was created with the old column names. The suite proves the rename on SQLite; this proves it on MariaDB: the three tables are
       # rebuilt as they were first created, the migration runs twice, and values, the default and the unique indexes are checked. Last step on
       # purpose: it drops and recreates those three tables.
-      - name: Payment-column rename on MySQL (old schema, then the migration)
+      - name: Payment-column rename on MariaDB (old schema, then the migration)
         env:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
@@ -381,3 +384,41 @@ jobs:
           DB_PASSWORD: root
           CACHE_DRIVER: file
         run: php tools/payment-columns-rename-test.php --throwaway-database
+
+  tests-mariadb:
+    # The whole suite again, on the database the live site uses. In parts, because one run would take several times longer than the SQLite one.
+    name: tests on MariaDB (${{ matrix.part }} of 6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+          extensions: pdo_mysql, sqlite3, pdo_sqlite, gd
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # six jobs download at once, which GitHub limits when nobody is named
+      - name: Cache Composer Dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: ${{ runner.os }}-composer-files-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-files-
+      - name: Start MariaDB with the live server's version and defaults
+        run: bash tools/ci-mariadb.sh testing
+      - name: Prepare Environment
+        run: cp .env.example .env
+      - name: Install Dependencies
+        run: for try in 1 2 3; do composer install --no-interaction --prefer-dist && exit 0; sleep $((try * 20)); done; exit 1
+      - name: Generate Application Key
+        run: php artisan key:generate
+      - name: Run this part of the tests
+        run: |
+          php tools/ci-mariadb-phpunit.php ${{ matrix.part }} 6
+          vendor/bin/phpunit --configuration=phpunit.mariadb.xml --colors=never

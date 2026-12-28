@@ -136,10 +136,10 @@ HTML;
         $this->site();
         $user = $this->person();
 
-        $this->actingAs($user)->post(route('onboarding.business.website'), ['website' => 'dlaminifreight.co.za'])
-            ->assertRedirect(route('onboarding.business', ['import' => 1]));
+        $response = $this->actingAs($user)->post(route('onboarding.business.website'), ['website' => 'dlaminifreight.co.za']);
 
         $import = CompanyProfileImport::sole();
+        $response->assertRedirect(route('onboarding.business', ['import' => $import->id]));
         $this->assertSame(['website', 'draft', 'dlaminifreight.co.za'], [$import->source, $import->status, $import->source_ref]);
         $this->assertSame(0, Team::where('personal_team', false)->count(), 'nothing exists until the person confirms');
 

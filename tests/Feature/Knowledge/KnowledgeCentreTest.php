@@ -62,10 +62,11 @@ class KnowledgeCentreTest extends TestCase
             ->assertSee('How do I price my services?')
             ->assertSee('How do I open a second branch?')
             ->assertSee('Checked 15 Dec 2026')
-            ->assertDontSee('A community question, not researched')
             ->assertDontSee('A hidden library question')
             ->assertDontSee('A company-only library question')
             ->assertDontSee('Most read');
+        // The search box above the page suggests recent public questions of its own.
+        $this->assertStringNotContainsString('A community question, not researched', Str::after((string) $response->getContent(), '<main'));
 
         $centre = $response->viewData('centre');
         $this->assertSame(3, $centre['total']);
