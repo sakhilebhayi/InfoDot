@@ -24,7 +24,7 @@
             $step = null;
         }
         // A business that never said what it already does is asked that first, not told to start at the very beginning.
-        $ask = $unasked && ($lead === null || $lead['kind'] === 'journey');
+        $ask = $unasked && ($lead === null || in_array($lead['kind'], ['journey', 'asked'], true));
         $lead = $ask ? null : $lead;
         $rest = $lead === null ? $lines : $lines->reject(fn (array $l): bool => $l['key'] === $lead['key'])->values();
         // The way to the first paid job shows its own steps, so the list beside it does not repeat them.
@@ -50,7 +50,7 @@
                     @if ($people && $manages)
                         {{ $memberCount }} people{{ collect($staff)->whereNotNull('away')->isNotEmpty() ? ', '.collect($staff)->whereNotNull('away')->count().' on leave' : '' }}.
                     @elseif ($view === HomeStage::SKILL)
-                        The goal now is one customer who pays you for what you can do.
+                        The goal now is one customer who pays you.
                     @endif
                 </p>
             </div>

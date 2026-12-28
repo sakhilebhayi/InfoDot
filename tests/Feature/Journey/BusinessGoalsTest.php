@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Journey;
 
+use App\Actions\Jetstream\DeleteTeam;
+use App\Actions\Jetstream\DeleteUser;
 use App\Models\BusinessGoal;
 use App\Models\BusinessGoalEntry;
 use App\Models\ProcessTemplate;
@@ -13,6 +15,7 @@ use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Processes\ProcessService;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -275,5 +278,36 @@ class BusinessGoalsTest extends TestCase
             ->assertSee('data-progress-goals', false)
             ->assertSee('Increase monthly sales')->assertSee('50%')
             ->assertSee('Get paid faster')->assertSee('No figure yet');
+    }
+
+    public function test_the_migration_opens_goals_and_leaves_a_switch_an_administrator_moved(): void
+    {
+        $state = fn () => DB::table('platform_features')->where('platform_key', 'infodot')->where('key', 'journey_goals')->value('state');
+        $path = ['--path' => 'database/migrations/2027_01_22_100000_open_business_goals.php'];
+        $this->assertSame('available', $state());
+
+        Artisan::call('migrate:rollback', $path);
+        $this->assertSame('development', $state());
+
+        DB::table('platform_features')->where('key', 'journey_goals')->update(['state' => 'maintenance']);
+        Artisan::call('migrate', $path);
+        $this->assertSame('maintenance', $state());
+    }
+
+    public function test_the_privacy_policy_says_what_a_goal_keeps_and_it_is_true(): void
+    {
+        $this->get('/policy')->assertOk()->assertSee('When a business sets a goal, we keep the goal, its target and date, who is responsible for it')
+            ->assertSee('their name is taken off the goals and figures, and the goals stay with the business.');
+
+        $goal = $this->goal();
+        app(BusinessGoals::class)->record($goal, $this->manager, 120000, now()->toDateString(), 'A good month');
+        app(DeleteUser::class)->delete($this->manager);
+
+        $this->assertDatabaseHas('business_goals', ['id' => $goal->id, 'owner_id' => null]);
+        $this->assertDatabaseHas('business_goal_entries', ['goal_id' => $goal->id, 'note' => 'A good month', 'entered_by' => null]);
+
+        app(DeleteTeam::class)->delete($this->team);
+        $this->assertDatabaseMissing('business_goals', ['id' => $goal->id]);
+        $this->assertDatabaseMissing('business_goal_entries', ['goal_id' => $goal->id]);
     }
 }

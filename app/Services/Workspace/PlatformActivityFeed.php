@@ -10,6 +10,7 @@ use App\Models\UserNotice;
 use App\Services\Platforms\AccessDecision;
 use App\Services\Platforms\PlatformAccess;
 use App\Support\Input;
+use App\Support\Processes\Rhythm;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -199,7 +200,7 @@ class PlatformActivityFeed
     private function reported(Team $team, bool $approver): array
     {
         $summaries = DB::table('platform_activity_feeds')->where('team_id', $team->id)->pluck('summary', 'platform');
-        $before = DB::table('platform_figure_weeks')->where('team_id', $team->id)->where('week_of', now()->startOfWeek(Carbon::MONDAY)->subWeek()->toDateString())
+        $before = DB::table('platform_figure_weeks')->where('team_id', $team->id)->where('week_of', Rhythm::monday()->subWeek()->toDateString())
             ->get()->mapWithKeys(fn ($w) => [$w->platform.'|'.$w->label => (int) $w->count]);
 
         return array_map(function (array $feed) use ($summaries, $approver, $before) {
@@ -404,7 +405,8 @@ class PlatformActivityFeed
      */
     private function keepWeek(string $platform, Team $team, array $figures): void
     {
-        $week = now()->startOfWeek(Carbon::MONDAY)->toDateString();
+        // The week turns at midnight in South Africa, as it does on the platforms: by UTC, a new week's empty count would replace last week's.
+        $week = Rhythm::monday()->toDateString();
         $rows = array_map(fn (array $f) => ['team_id' => $team->id, 'platform' => $platform, 'label' => $f['label'], 'week_of' => $week, 'count' => $f['count'], 'created_at' => now(), 'updated_at' => now()], $figures);
 
         if ($rows !== []) {

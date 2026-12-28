@@ -54,6 +54,8 @@ When you close the short review of a week, we keep the date of that week, so the
 
 When someone sets a process to come round again, the business keeps how often it does. If it is set to start by itself, we also keep who chose that, because the work is started in their name. The business's history shows who changed it.
 
+When a business sets a goal, we keep the goal, its target and date, who is responsible for it, and each figure added on the way, with the date, any note and who added it. People in the business can see this. A goal of a private department is seen only by the people who may open that department. Goals are deleted with the business. If someone closes their account, their name is taken off the goals and figures, and the goals stay with the business.
+
 ## 7. Whether something worked
 
 When you finish a process, or come back to a guide you saved, we ask whether it worked. You do not have to answer.

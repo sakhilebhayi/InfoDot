@@ -21,8 +21,9 @@ use Illuminate\Support\Str;
 /**
  * Business navigation N4: the one list of work for a person in a business. It gathers what the existing pieces already find, removes repeats
  * and puts it in one order: someone is waiting or something is late; the step they were last busy with and the steps given to them; work
- * that comes round again; what follows what they just finished; then the next processes of the journey: the musts, what an open goal needs, then the rest. Every line says why it is here and nothing is made
- * up to fill it. A line can be moved to a date, put first or set aside, and returns only when a fact behind it changes, saying which.
+ * that comes round again; what follows what they just finished; then the next processes of the journey: the musts, what the
+ * business asked for help with, what an open goal needs, then the rest. Every line says why it is here and nothing is
+ * made up to fill it. A line can be moved to a date, put first or set aside, and returns only when a fact behind it changes, saying which.
  *
  * @phpstan-type Found array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string}
  * @phpstan-type Line array{kind: string, title: string, why: string, url: string, key: string, facts: array<string, scalar|null>, group: int, template?: ProcessTemplate, repeat?: BusinessProcess, stopped?: string, step: ProcessRunStep|null, back?: string, pinned?: bool, choice?: WorkChoice}
@@ -51,7 +52,7 @@ class WorkList
         'goal' => 'you have a goal it helps with',
     ];
 
-    public function __construct(private ProcessAccess $access, private NextSteps $steps, private NextProcesses $next, private JourneyDesk $desk) {}
+    public function __construct(private ProcessAccess $access, private NextSteps $steps, private NextProcesses $next, private JourneyDesk $desk, private ProcessRecommendations $recommendations) {}
 
     /**
      * @param  array<string, mixed>|null  $desk  the journey desk already worked out for this business and person, if any
@@ -116,7 +117,7 @@ class WorkList
      */
     public function forEveryone(array $line, Team $team, User $user): bool
     {
-        return in_array($line['kind'], ['follows', 'journey', 'profile'], true) && $this->access->approves($user, $team);
+        return in_array($line['kind'], ['follows', 'journey', 'asked', 'profile'], true) && $this->access->approves($user, $team);
     }
 
     /**
@@ -181,7 +182,7 @@ class WorkList
         $last = collect([
             $done === null ? null : ['at' => $done->done_at, 'step' => $done, 'did' => 'you finished “'.$done->title.'”'],
             $held === null ? null : ['at' => $held->held_at, 'step' => $held, 'did' => 'you put it on hold'],
-            $asked === null ? null : ['at' => $asked->created_at, 'step' => ProcessRunStep::find($asked->process_run_step_id), 'did' => 'you asked a question about it'],
+            $asked === null ? null : ['at' => $asked->created_at, 'step' => ProcessRunStep::find($asked->process_run_step_id), 'did' => (int) $asked->status === 1 ? 'the question you asked about it is solved' : 'you asked a question about it'],
             $started === null || $firstOpen === null ? null : ['at' => $started->created_at, 'step' => $firstOpen, 'did' => 'you started this process'],
         ])->filter(fn (?array $a) => $a !== null && $a['step'] !== null)->sortByDesc('at')->first();
 
@@ -257,7 +258,7 @@ class WorkList
             return collect();
         }
 
-        return JourneyDesk::queue($desk)
+        $lines = JourneyDesk::queue($desk)
             ->map(function (array $i) use ($team, $desk): array {
                 $label = $i['fit']['label'] ?? null;
                 $goal = $i['goal'];
@@ -272,6 +273,17 @@ class WorkList
 
                 return $this->processLine($team, $i['template'], 'journey', 5, $why, ['must' => $label === 'must' ?: null, 'goal' => $goal?->id]);
             });
+
+        // The owner said what they most need help with: it waits only for what the law requires. One line, and a must keeps its own reason.
+        $asked = $this->access->approves($user, $team) ? $this->recommendations->asked($team) : null;
+        if ($asked === null) {
+            return $lines;
+        }
+
+        [$musts, $rest] = $lines->partition(fn (array $l): bool => ($l['facts']['must'] ?? null) === true);
+        $goal = $rest->firstWhere('key', 'process:'.$asked['template']->slug)['facts']['goal'] ?? null;
+
+        return $musts->concat([$this->processLine($team, $asked['template'], 'asked', 5, $asked['reason'], ['goal' => $goal])])->concat($rest)->unique('key')->values();
     }
 
     /**
