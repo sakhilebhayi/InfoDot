@@ -18,6 +18,7 @@ use App\Http\Controllers\SeminarPayoutsController;
 use App\Http\Controllers\SeminarRoomController;
 use App\Http\Controllers\SeminarsController;
 use App\Http\Controllers\SupportEnquiriesController;
+use App\Http\Controllers\TermsNoticeController;
 use App\Http\Controllers\TopicAssignmentController;
 use App\Http\Middleware\ExplainFailedUpload;
 use Illuminate\Support\Facades\Route;
@@ -154,5 +155,6 @@ Route::get('/support/{enquiry}/files/{attachment}', [SupportEnquiriesController:
 Route::get('/notifications/settings', [NotificationPreferencesController::class, 'show'])->middleware('throttle:60,1,notices.settings')->name('notices.preferences');
 Route::post('/notifications/settings', [NotificationPreferencesController::class, 'update'])->middleware('throttle:20,1,notices.settings.update')->name('notices.preferences.update');
 Route::post('/digest/answer', [DigestConsentController::class, 'answer'])->middleware('throttle:20,1,digest.answer')->name('digest.answer');
+Route::post('/terms/notice/close', [TermsNoticeController::class, 'close'])->middleware('throttle:20,1,terms.notice')->name('terms.notice.close');
 Route::post('/notifications/read-all', [NoticesController::class, 'readAll'])->middleware('throttle:20,1,notices.read-all')->name('notices.read-all');
 Route::post('/notifications/preference', [NoticesController::class, 'preference'])->middleware('throttle:20,1,notices.preference')->name('notices.preference');
