@@ -123,7 +123,8 @@ Done when: ten acts have signed, and two could replace any one of them.
 
 ## Step 10: Find clients, and win December early
 Venues and planners send the best work. Visit ten venues on a weekday morning with a one-page sheet and a short video. Say: "If an act lets you down on a Saturday, phone me first. I answer until ten at night."
-Companies: write to office managers and human resources staff in July and August. "Your year-end function is probably on a Thursday or Friday. Here are three acts with fixed prices. I can hold a date for seven days."
+Companies: visit office managers and human resources staff in July and August. "Your year-end function is probably on a Thursday or Friday. Here are three acts with fixed prices. I can hold a date for seven days."
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Families: booking sites, a business profile on a map search, school newsletters and reviews. Read a site's commission and payment terms first.
 December plan: set prices by August, take deposits by October, allow two functions a day only if the gap is four hours or more, book drivers, and rest one day a week. Keep half of what December earns for January to March.
 After each event, send thanks the next morning and ask for a review with one question: "What did your guests say?"
@@ -173,4 +174,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 National Arts Council, 2026/27 call: https://www.nac.org.za/new-call-for-the-nac-annual-project-funding-applications-for-2026-2027/
 Music In Africa, SAMPRA Development Fund 2026: https://musicinafrica.net/magazine/open-call-sampra-development-fund-2026/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -130,9 +130,10 @@ Done when: every pupil owns a book and your folder holds no copied books.
 ## Step 9: Find the first 20 pupils
 1. Contact every past pupil, choir leader and parent you know. Say: "I am opening five afternoon places for beginner piano, ages 7 to 12, from 18 January. The first lesson is a 20-minute trial. Do you know a child who keeps asking to play?"
 2. Visit music shops, dance studios, tutors, churches and aftercare centres. Offer a 15-minute demonstration for their families.
-3. Write to primary schools: "I teach recorder and keyboard in small groups. I have my child safety clearances. May I run a 30-minute demonstration for Grade 3 at no cost to the school, and send you a one-page proposal?"
+3. Visit primary schools: "I teach recorder and keyboard in small groups. I have my child safety clearances. May I run a 30-minute demonstration for Grade 3 at no cost to the school, and leave you a one-page proposal?"
 4. Put your business on online maps with photos of the room, the prices and the hours.
 5. Hold a small pupils' concert each term and invite each family to bring one other family.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 A trial lesson is the sale. Let the child play a tune within 15 minutes, tell the parent what you noticed, and offer a day and time before they leave.
 Working on school grounds: the governing body decides how a public school's property is used, so get the days, the room, rent, insurance, keys and who collects fees in writing.
 Done when: 20 people have had a trial and at least 10 have signed.
@@ -208,4 +209,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

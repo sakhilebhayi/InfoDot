@@ -139,7 +139,8 @@ Done when: five community stations have agreed in writing to be in your package.
 Where they are: business chambers, franchise groups, college marketing offices, and small design or web agencies with no planner. Those agencies are often the quickest route.
 Say this: "I heard your advert twice on Tuesday between 9 and 10. Your customers work at that hour. May I show you, on one page, what the same money would do at 6 in the morning and on Saturday?"
 Offer a paid check of last year's adverts first, at a fixed price such as R3,500 (an example). It is easy to say yes to, and it shows how you think.
-Contact ten people a week. Follow up after five working days.
+Meet ten people a week, by visit, at events or through an introduction.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Payment terms: half of the plan fee before you start, the rest on delivery, and media money before the cancellation date.
 Growth: turn good campaigns into a yearly calendar with a retainer. Then add one planner, one province or one kind of media at a time. Apply for credit with one media owner, pay early for six months, then use that as a reference for the next.
 Done when: three clients have a yearly plan and no client is more than 40% of your income.
@@ -186,4 +187,6 @@ Red & Yellow, Media planning course: https://www.redandyellow.co.za/course/media
 BizPortal, company registration: https://www.bizportal.gov.za/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

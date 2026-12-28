@@ -12,7 +12,7 @@ A DJ business sells a full dance floor, a function that runs on time, and sound 
 What you will have at the end: one clear offer, a tested sound kit or a reliable hire supplier, the music licences sorted, a booking agreement, a price list, and your first paid functions with reviews.
 Who it suits: people who know music in more than one style, stay calm under pressure and can work late on weekends.
 Difficulty: easy to begin on hired equipment, harder to earn from every week of the year.
-Time: about six weeks to a first small paid function, and three months to a steady flow of enquiries if you contact venues and planners weekly.
+Time: about six weeks to a first small paid function, and three months to a steady flow of enquiries if you visit venues and planners weekly.
 
 ## The five ways DJs earn
 1. Wedding DJ. You sell: music for the ceremony, dinner and dancing, with microphones and often MC work, which means announcing and hosting. Customers: couples and wedding planners. Earns from: a package price. To start: sound for 80 to 150 people, a tidy appearance and broad music. Grows by: lighting, a second DJ and venue referrals.
@@ -133,10 +133,11 @@ Where they are:
 - Booking sites and wedding directories. Check the commission before you list.
 What to say to a venue: "I am a wedding DJ and MC based in Mbombela. I bring insured equipment and finish on your closing time. May I play 30 minutes at your next open day so that you can hear the sound?"
 What to say to a company: "I supply sound, microphones and music for year-end functions of up to 150 people. I can send a one-page quote today with VAT status, insurance and two references."
-For clubs: send one 30-minute mix that suits that room, with the crowd you can bring, to the person who books. Go in person on a quiet night first.
+For clubs: go in person on a quiet night first. Offer the person who books one 30-minute mix that suits that room, and say what crowd you can bring.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Record short videos of real dance floors, with permission. Reply to enquiries within two hours, because couples write to several DJs at once.
 Large companies and government want a supplier pack: registration, tax compliance PIN, B-BBEE affidavit, bank letter and proof of insurance. For government, register on the Central Supplier Database.
-Done when: you contact ten venues, planners or companies a week and each has a follow-up date.
+Done when: you visit ten venues, planners or companies a week and each has a follow-up date.
 
 ## Step 10: Get paid on time
 - Private clients: a deposit to hold the date, commonly between a quarter and a half, and the balance a week before the event. These are trade habits and not legal rules.
@@ -175,7 +176,7 @@ Done when: you have written down which of these fits you and the date you will c
 - Insurance quotes compared and equipment covered.
 - Booking agreement, rider and set-up checklist ready.
 - Backup music, cables, speaker and standby DJ arranged.
-- Ten venues or planners contacted each week for six weeks.
+- Ten venues or planners visited each week for six weeks.
 - First three functions played, paid in full and reviewed.
 
 ## Common mistakes and when to get help
@@ -199,4 +200,6 @@ Connection House, Medium sound system hire (an example of a hire price): https:/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 Music In Africa, SAMPRA Development Fund 2026 call: https://musicinafrica.net/magazine/open-call-sampra-development-fund-2026/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

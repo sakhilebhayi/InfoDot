@@ -150,6 +150,7 @@ Where they are:
 - Film offices and industry directories.
 What to say to a producer: "I am ten minutes from your location. I have two tested wireless kits and a spare. I deliver at 5:30 and answer the phone all day." Being near and reliable beats a discount.
 What to say to a camera assistant: "Come and test your build here on Thursday. The bench is yours for the morning."
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Offer packages with one price: interview kit, wedding kit, podcast kit. Show what is in the bag with a photograph.
 Follow up the day after every hire: "What was missing?"
 Done when: half your bookings come from people who have hired before.
@@ -208,4 +209,6 @@ Radio Frequency Spectrum Regulations, Annexure B (wireless microphones), Acts On
 National Credit Act 34 of 2005, section 1 (what a lease is), Acts Online: https://www.acts.co.za/national-credit-act-2005/1__definitions.php
 SEDFA, Asset Finance: https://www.sedfa.org.za/asset-finance
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

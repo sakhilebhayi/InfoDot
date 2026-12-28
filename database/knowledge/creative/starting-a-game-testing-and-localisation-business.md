@@ -140,8 +140,9 @@ Work or play? The law says nobody may require or permit a child under 15, or und
 Done when: you have a consent form for adults, one for parents, and a session guide on one page.
 
 ## Step 11: Find studios, collect payment and grow
-Where: LinkedIn searches for producers and testing leads (often called QA, for quality assurance) at small studios, developer forums and Discord servers that allow offers, game fairs, publishers that need several games checked, and localisation companies that have no African languages.
-What to say, in under 100 words: "I played your demo on three phones that cost under R2,000. It closed twice on one of them when a call came in. The report is attached. We are a testing group in Durban and can do your next build in four days for a fixed price." A real bug opens more doors than a brochure.
+Where: small studios that ask for testers or feedback, developer forums and Discord servers that allow offers, game fairs, publishers that need several games checked, and localisation companies that have no African languages.
+What to say, in under 100 words: "I played your demo on three phones that cost under R2,000. It closed twice on one of them when a call came in. I have the report here. We are a testing group in Durban and can do your next build in four days for a fixed price." A real bug opens more doors than a brochure.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Offer a small paid trial, such as eight hours, with a full report. Do not work for nothing for weeks.
 Then move clients to a monthly number of hours, booked in advance. Track three figures: bugs the client agreed were real, bugs found by players that you missed, and hours paid against hours worked.
 Hire testers by giving applicants a small broken game and one hour. Choose the best writer, not the best player. Never charge an applicant a fee. Fake "paid tester" adverts do that, so publish your hiring rules on your site.
@@ -195,4 +196,6 @@ POPIA, section 35 (children's information), Acts Online: https://www.acts.co.za/
 Basic Conditions of Employment Act, section 43 (work by children), Acts Online: https://www.acts.co.za/basic-conditions-of-employment-act-1997/bcoe97_43__prohibition_of_employment_of_children.php
 Department of Justice, National Register for Sex Offenders: https://www.justice.gov.za/vg/nrso.html
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -94,4 +94,34 @@ class ProcessTemplateCreativeTest extends ProcessTemplateBatchTwoTest
             $this->assertArrayNotHasKey($template->slug, ProcessShape::journeyLevelsBySlug());
         }
     }
+
+    /**
+     * POPIA section 69 (owner's go-ahead, 2026-12-28): selling by message or phone needs consent, also to a business, and a person may be
+     * asked for it once. No step or guide may send people out to message strangers every week or to chase those who did not answer.
+     */
+    public function test_nothing_tells_a_business_to_message_people_who_did_not_agree(): void
+    {
+        $texts = [];
+        foreach (glob(database_path('processes/'.self::BATCH.'*.php')) ?: [] as $file) {
+            foreach (require $file as $slug => $process) {
+                foreach ($process['steps'] as $step) {
+                    $texts["{$slug}: {$step['title']}"] = $step['title'].' '.$step['instructions'];
+                }
+            }
+        }
+        foreach (glob(database_path('knowledge/creative/*.md')) ?: [] as $file) {
+            $texts[basename($file)] = (string) file_get_contents($file);
+        }
+        $this->assertGreaterThan(500, count($texts));
+
+        foreach ($texts as $where => $text) {
+            $this->assertDoesNotMatchRegularExpression('/\bpersonal messages?\b|\b(send|contact|message|phone|telephone|email) (five|ten|twenty|thirty|forty)( \w+){0,3} (a|each|every) week\b|\bfollow up (once|twice|a week later|after a week)\b/i', str_replace('Follow up once, then leave it.', '', $this->withoutPressRule($text)), $where);
+        }
+    }
+
+    /** Pitching news to a reporter is not marketing, and the public relations guide says so itself. */
+    private function withoutPressRule(string $text): string
+    {
+        return str_contains($text, 'Pitching news to a reporter about their subject is not the same as marketing') ? str_replace("4. Follow up once.\n", '', $text) : $text;
+    }
 }

@@ -133,10 +133,12 @@ Where buyers are:
 - Studios that need extra hands. Join Animation South Africa for job notices and a listing. Yearly fees on its site: R150 for a listing, R100 for students, R600 for professionals and R1,800 for a studio.
 - FAME Week Africa in Cape Town, next on 14 to 16 September 2027, and Durban FilmMart, 22 to 26 July 2027.
 - The Cape Town International Animation Festival. In 2026 it ran beside Comic Con Cape Town from 30 April to 3 May. We found no 2027 date yet.
-What to say to a training manager: "Your induction video is nine minutes of talking. I made a 40-second sample of your lock-out rule, with no words. May I send it?"
+What to say to a training manager: "Your induction video is nine minutes of talking. I made a 40-second sample of your lock-out rule, with no words. May I show you?"
 What to say to a studio: "I do 2D rigging in Harmony. My reel is 45 seconds. I can take a paid test this week."
-Send ten a week. Refuse unpaid tests longer than a few hours.
-Done when: ten messages a week go out, each with a link to one relevant clip.
+Meet ten a week, by visit, at events or through an introduction.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+Refuse unpaid tests longer than a few hours.
+Done when: you meet ten buyers a week, each with one relevant clip ready.
 
 ## Step 10: Get paid in stages
 Animation takes weeks, so do not wait until the end for money.
@@ -201,4 +203,6 @@ Bizcommunity, 2026 animation festival dates: https://www.bizcommunity.com/articl
 NFVF, Funding Policy 2026: https://www.nfvf.co.za/wp-content/uploads/2026/09/NFVF-FUNDING-POLICY-2026.edited-1.pdf
 The Animation School, bursaries: https://theanimationschool.co.za/bursary
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

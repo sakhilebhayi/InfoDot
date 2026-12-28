@@ -132,14 +132,15 @@ Done when: the client writes "approved" and you have stored the project, the lic
 ## Step 10: Find clients every week
 Where they are:
 - Companies: the marketing, human resources or safety manager. Look for those hiring, opening branches or running events.
-- Agencies: small advertising and marketing firms that do not have a camera crew. Ask to be on their supplier list, and send one link.
+- Agencies: small advertising and marketing firms that do not have a camera crew. Visit and ask to be on their supplier list.
 - Weddings: planners, venues, photographers, make-up artists and DJs.
 - Artists: studios, labels and dance groups.
 - Government: tenders and quotes for coverage, through the Central Supplier Database.
 What to say: "I make two-minute training videos for farms. I watched your induction page and saw that it is all text. One video could show the three risks people miss. Here is one I made for [client]. May I send a price for yours?"
-Send ten of these a week, each with one real detail. Follow up twice, a week apart. After each job, ask for one introduction.
+Visit ten a week, or ask for an introduction, and have one real detail ready for each. After each job, ask for one introduction.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 For social video, offer three months, not a year. For adverts, offer to bid with a treatment, and ask how many others are bidding.
-Done when: ten approaches a week are recorded with a next date, for example in Dot.Tasks.
+Done when: ten meetings a week are recorded with a next date, for example in Dot.Tasks.
 
 ## Step 11: Charge, collect and grow
 Payment: half to book the date and half before final delivery works for small jobs. For larger jobs use three parts: booking, end of filming, delivery. For weddings, collect the full amount before the day. Agencies may pay 30 or 60 days later, so ask before you accept, and get your crew's costs up front.
@@ -196,4 +197,6 @@ SARS, content creators and income to declare: https://www.sars.gov.za/businesses
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 City of Cape Town, Filming By-law: https://capetown.gov.za/media/s5tbezkv/filming-by-law.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

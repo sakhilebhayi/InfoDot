@@ -129,13 +129,14 @@ Done when: a job from start to delivery has followed the same checklist twice.
 
 ## Step 10: Find clients and know what to say
 Where they are:
-- Online shops and small manufacturers with weak pictures. Write to the owner.
+- Online shops and small manufacturers with weak pictures. Ask for the owner.
 - Marketing and communications offices of schools, hospitals, builders and mines.
 - Advertising and design agencies. Ask for the art buyer or producer, the person who books photographers.
 - Event companies and venues, who are asked for a name every week.
 - Web designers and printers, whose clients always lack pictures.
-A message you can adapt: "Good morning Mr Naidoo. I photograph furniture for makers in Durban. I saw that your new oak range has only phone pictures on the website. I can shoot ten pieces at your workshop in one morning, finished in five working days. May I send you three examples and a price?"
-Send ten personal messages a week and phone three days later. For agencies, send a short email with one picture and a link every two months.
+What to say when you visit: "Good morning Mr Naidoo. I photograph furniture for makers in Durban. I saw that your new oak range has only phone pictures on the website. I can shoot ten pieces at your workshop in one morning, finished in five working days. May I show you three examples and a price?"
+Visit ten a week. Ask agencies whether you may send one picture and a link every two months.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 If a client finds you expensive, reduce the number of pictures or the use, not the rate.
 Done when: forty people have heard from you and three have asked for a quote.
 
@@ -202,4 +203,6 @@ National Arts Council, annual project funding: https://www.nac.org.za/new-call-f
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
 City of Cape Town, Filming By-law: https://capetown.gov.za/media/s5tbezkv/filming-by-law.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

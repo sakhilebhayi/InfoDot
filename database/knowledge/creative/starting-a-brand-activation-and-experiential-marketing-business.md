@@ -137,10 +137,11 @@ Where they are:
 - Local makers of sauces, snacks, hair products and paint who want shelf space.
 - Shopping centres that want activity in quiet weeks.
 - Government departments and municipalities. Register on the Central Supplier Database and watch the eTenders site.
-A message you can adapt: "Good day Ms Mokoena. I run weekend tastings in Thohoyandou. On Saturday I counted 420 people in an hour outside your biggest stockist, and no drink brand was there. I can run a two-day tasting with four trained promoters and give you a results page on Tuesday. May I send a one-page price?"
-Your own counts are your strongest sales tool. Send ten messages a week and visit two stores.
+What to say when you visit: "Good day Ms Mokoena. I run weekend tastings in Thohoyandou. On Saturday I counted 420 people in an hour outside your biggest stockist, and no drink brand was there. I can run a two-day tasting with four trained promoters and give you a results page on Tuesday. May I leave a one-page price?"
+Your own counts are your strongest sales tool. Meet ten people a week and visit two stores.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Offer a paid test in two stores before a big campaign. Compare sales with the same days in two similar stores that had no tasting.
-Done when: thirty prospects contacted, five meetings held and one paid test booked.
+Done when: thirty prospects met, five meetings held and one paid test booked.
 
 ## Payment terms, cash flow and growth
 Activations fail on cash more often than on ideas. You pay promoters on Saturday, and a large brand may pay in 60 days.
@@ -208,4 +209,6 @@ Consumer Protection Act, promotional competitions: https://www.acts.co.za/consum
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

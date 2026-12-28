@@ -136,14 +136,14 @@ Done when: a stranger can read the kit in one minute and say who follows you and
 If you sell videos for brands to post themselves, begin this step as soon as you have three samples. Do not wait for the 90 days. If you sell posts to your own audience, wait until your figures are steady.
 Where clients are: local businesses whose adverts you see, online shops, tourism offices, colleges, social media agencies, creator marketplaces such as TikTok One, and brands already working with creators near your size.
 1. List 60 buyers with a named contact.
-2. Send ten messages a week. Example: "I make one-pot meals for students. Your noodles appear in my followers' questions every week. I have an idea for a 30-second video you can use on your own page. May I send it with a price?"
-3. Follow up once after a week.
+2. Reach ten a week: visit local businesses, apply on creator marketplaces and ask for introductions. Example: "I make one-pot meals for students. Your noodles appear in my followers' questions every week. I have an idea for a 30-second video you can use on your own page. May I send it with a price?"
+3. Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 4. Offer a small first package, such as three videos, and take a deposit. Half is common, not a legal rule.
 5. Before you film, sign an agreement: number of videos, dates, rounds of changes, fee, payment date, ownership, use as adverts, exclusivity and cancellation. InfoDot's answer on what a brand deal contract should include explains each point. Large companies and agencies may pay after 30 to 60 days, so ask first.
 6. Label paid and gifted posts clearly, for example with #AD at the start. The Advertising Regulatory Board's Social Media Code requires paid content to be recognisable. Claim only what the brand can prove. See InfoDot's answer on what to disclose in sponsored posts.
 7. Send results within two weeks of posting, then suggest the next job.
 Refuse deals that ask you to pay first, hide the advert, or promote betting, loans or medicines without proof that the seller is licensed.
-Done when: ten messages go out each week and your first client has paid.
+Done when: you reach ten buyers each week and your first client has paid.
 
 ## Step 11: Grow into a small production or management business
 Add one step at a time.
@@ -196,4 +196,6 @@ Wise, receiving money with PayPal in South Africa: https://wise.com/za/blog/rece
 FNB, PayPal service: https://www.fnb.co.za/forex/payments/paypal.html
 Sprintlaw UK, influencer management agreements: https://sprintlaw.co.uk/articles/influencer-management-contracts/
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -122,8 +122,9 @@ Done when: 30 to 50 tracks are ready and each can be cleared within a day.
 ## Step 8: Find buyers and pitch well
 Who buys: advertising agency producers, brand managers, film and series producers, music supervisors (people who choose music for a production), editors, trailer makers and game studios.
 Where: credits of recent local work, MPASA's sync events, film markets, animation and game events, and production company websites.
-First message: "Hi Lerato, I saw your work on the bank campaign. We control 40 Sepedi and Setswana songs, both song and recording, and can clear them the same day. Three that fit warm family scenes are here. What are you working on next month?"
-Send three tracks, never thirty. Follow up once after a week.
+What to say when you meet: "Hi Lerato, I saw your work on the bank campaign. We control 40 Sepedi and Setswana songs, both song and recording, and can clear them the same day. I have three that fit warm family scenes. What are you working on next month?"
+Offer three tracks, never thirty.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 When a brief arrives, a brief being the buyer's description of what they need, ask:
 - What is the scene, the mood and the reference track?
 - Which media, countries and period?
@@ -215,4 +216,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

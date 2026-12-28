@@ -185,7 +185,7 @@ Done when: you have one date in your calendar and the documents in one folder.
 - Rights sheet, client agreement and voice agreement.
 - Confidentiality form and deletion dates.
 - Checking routine with a second person.
-- Forty buyers listed and five contacted a week.
+- Forty buyers listed and five met a week.
 - First paid job delivered with no corrections to meaning.
 
 ## Common mistakes and when to get help
@@ -213,4 +213,6 @@ Voices by INaudio, countries served: https://voicessupport.inaudio.com/en/articl
 National Library of South Africa, ISBN: https://www.nlsa.ac.za/isbn/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

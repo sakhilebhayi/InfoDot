@@ -114,6 +114,8 @@ Done when: goods are counted, checked and stored before the event week.
 Who decides: the manager for an artist, the producer for a play or film, the committee for a club, the creator personally online.
 Where to look: gig posters, festival line-ups, comedy clubs, theatre programmes, podcast charts, local leagues and matric dance organisers.
 What to say: "Hi Sipho, you play to 600 people in Soweto on 27 February. I would like to run a small stall: one shirt and one cap, 60 pieces in all. I pay for the stock, you approve the design, you get 15% of sales and a count sheet the same night. Here are two samples. May I bring them on Tuesday?"
+Say it in person, at the show or after an introduction.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Bring samples, a one-page costing and a blank settlement sheet. The sheet wins trust, because many artists have never seen a proper count.
 For a service client, take 50% before printing and the balance before delivery. For a licence, ask for the owner's papers first.
 For film and theatre, ask early. The producer must check that contracts with actors and artists allow goods with their faces.
@@ -219,4 +221,6 @@ T-shirts Printing, prices for short runs (one example): https://www.t-shirtsprin
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 Department of Sport, Arts and Culture, Mzansi Golden Economy call: https://www.gov.za/news/media-statements/sport-arts-and-culture-extends-open-call-mzansi-golden-economy-funding
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

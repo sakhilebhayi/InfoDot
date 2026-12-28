@@ -86,9 +86,10 @@ Who books: human resources and marketing staff, event planners, conference venue
 What they fear: a joke that ends in a complaint. So sell safety first and laughs second.
 Your pack needs a two-minute video with the audience heard, one paragraph, two photographs, two references, a technical sheet, and what you will not joke about.
 What to say: "I do 30 clean minutes for mixed-age staff functions. I phone you a week before to learn the names and the no-go subjects. Here are two minutes from last month. Is your date still open?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Questions for the briefing: who is in the room, recent bad news such as retrenchments, languages, alcohol, the order of the evening, sound and light, and where people will sit. Ask to go on before the band and after the main course, never during it.
 Booking agents: agree their commission, who invoices, and whether you may take your own work. If you later represent other performers, read InfoDot's guide to artist management and booking agencies first, because charging people for finding them work is regulated.
-Done when: 30 named bookers have your pack and you have phoned ten of them.
+Done when: you have met 30 bookers and ten of them asked for your pack.
 
 ## Step 7: Put every booking in writing
 One page is enough for a small date:
@@ -189,4 +190,6 @@ National Arts Council, project funding 2026/27: https://www.nac.org.za/new-call-
 Artsmart, National Arts Festival Fringe 2027: https://news.artsmart.co.za/2026/10/national-arts-festival-news.html
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

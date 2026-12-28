@@ -190,9 +190,11 @@ Where they are: funeral homes, church offices, hotels and conference venues, eve
 What to do:
 1. Stream one event for each of three partners at a stated discount, in return for a testimonial and permission to show clips.
 2. Make one page with a 60-second sample, three packages and your backup plan.
-3. Contact ten people a week. A funeral home needs one card with a number that is answered on Friday night.
-4. After each job, ask what relatives or delegates said. Then ask for one name.
+3. Visit ten people a week. A funeral home needs one card with a number that is answered on Friday night.
+4. After each job, ask what relatives or delegates said. Then ask for one introduction.
 5. Offer yearly terms: 48 church services, a school's home matches, four company meetings.
+
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 
 What to say to a venue: "When your client asks for a stream, I can be your supplier. I test your internet once, keep the settings, and bring a second line. May I run a test on a quiet morning?"
 
@@ -252,4 +254,6 @@ Acts Online, Electronic Communications Act section 1 (broadcasting): https://www
 ICASA discussion document, Government Gazette 55868, 7 December 2026 (part 6.1): https://mybroadband.co.za/news/wp-content/uploads/2026/12/55868-7-12-ICASA.pdf
 Acts Online, Consumer Protection Act section 17 (cancelling a booking): https://www.acts.co.za/consumer-protection-act-2008/17_consumer_s_right_to_cancel_advance_reservation_booking_or_order.php
 Acts Online, Copyright Act section 21 (who owns a recording): https://www.acts.co.za/copyright-act-1978/21_ownership_of_copyright.php
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

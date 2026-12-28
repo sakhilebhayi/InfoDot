@@ -115,8 +115,9 @@ Example only, for a one-day event with 64 players:
 - One main sponsor at R45,000, two at R15,000 and stands at R12,000 give R87,000.
 If only the two smaller sponsors sign, go online and cut the costs.
 This is a commercial budget, so choose a game whose licence allows it. Check sponsors against the publisher's rules too. Riot and EA both refuse gambling, alcohol and cryptocurrency sponsors. EA also refuses energy drinks and food high in fat, salt or sugar. EA does not allow a sponsor's name in the event title, and Riot's VALORANT rules say the same.
-What to say: "Good morning. In March, 64 students from nine colleges in Limpopo play in our final, with about 300 people watching. I would like to offer your college the welcome desk and the best-sportsmanship award. May I send one page with the price?"
+What to say: "Good morning. In March, 64 students from nine colleges in Limpopo play in our final, with about 300 people watching. I would like to offer your college the welcome desk and the best-sportsmanship award. May I leave one page with the price?"
 Say what you can prove. Never invent viewers.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Done when: sponsors who cover the full cost have signed, or you have chosen the smaller version.
 
 ## Step 9: Run the event and the stream
@@ -192,4 +193,6 @@ Basic Conditions of Employment Act, section 43 (children), Acts Online: https://
 NFVF, gaming studios programme: https://www.nfvf.co.za/nfvf-call-for-market-readiness-programme-for-south-african-gaming-studios/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.
