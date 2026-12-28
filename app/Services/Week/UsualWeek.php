@@ -37,12 +37,22 @@ class UsualWeek
 
     public function __construct(private ProcessAccess $access, private ProcessService $processes, private Repeats $repeats, private JourneyFacts $facts, private JourneyDesk $desk) {}
 
-    /** @return array{lists: array<string, UsualList>, groups: array<string, array{lists: list<string>, kinds: list<string>}>, works: array<string, list<string>>, always: list<string>, library: array<string, array<string, mixed>>} */
+    /** @return array{lists: array<string, UsualList>, groups: array<string, array{works: string, lists: list<string>, kinds: list<string>}>, works: array<string, list<string>>, always: list<string>, library: array<string, array<string, mixed>>} */
     public static function all(): array
     {
         static $all = null;
 
         return $all ??= require database_path('journey/usual_week.php');
+    }
+
+    /**
+     * How a business of this kind usually works, a key of HomeStage::WAYS. Null while it has not said what kind it is. Its main kind decides.
+     */
+    public static function usualWay(Team $team): ?string
+    {
+        $kind = array_key_first(BusinessKinds::of($team));
+
+        return $kind === null ? null : (array_find(self::all()['groups'], fn (array $g): bool => in_array($kind, $g['kinds'], true))['works'] ?? null);
     }
 
     /**

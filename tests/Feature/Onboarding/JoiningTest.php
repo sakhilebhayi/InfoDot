@@ -97,6 +97,18 @@ class JoiningTest extends TestCase
             ->assertSee('What you asked for help with')->assertSee('Planning and running a marketing campaign');
     }
 
+    public function test_a_skill_that_is_not_a_business_yet_starts_as_an_idea_and_can_say_otherwise(): void
+    {
+        $this->post(route('joining.situation.save'), ['situation' => 'skills']);
+        $this->post(route('joining.name.save'), ['no_name' => 1]);
+        $team = $this->business();
+        $this->assertSame('idea', $team->profile->stage);
+        $this->get(route('joining.now', $team))->assertOk()->assertSee('value="idea" checked', false);
+
+        $this->post(route('joining.now.save', $team), ['stage' => 'running']);
+        $this->assertSame('running', $team->profile()->value('stage'));
+    }
+
     public function test_words_that_are_not_in_the_list_are_kept(): void
     {
         $this->post(route('joining.situation.save'), ['situation' => 'start']);

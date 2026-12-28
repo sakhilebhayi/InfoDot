@@ -6,6 +6,8 @@ use App\Models\JourneySetting;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\JourneyFacts;
+use App\Services\Week\UsualWeek;
+use Illuminate\Support\Carbon;
 
 /**
  * Guided onboarding G6 (owner decision, 2026-12-27): which homepage a business gets. One page, three stages:
@@ -43,6 +45,9 @@ class HomeStage
         'projects' => ['label' => 'We work on client projects', 'eg' => 'Design, consulting, accounting, web'],
     ];
 
+    /** The day this homepage opened. A business made since then never had another one, so it is not told that its page changed. */
+    public const OPENED = '2026-12-28';
+
     public function __construct(private JourneyFacts $facts) {}
 
     /**
@@ -53,17 +58,21 @@ class HomeStage
     public function for(Team $team, int $people, bool $manages): array
     {
         $settings = JourneySetting::firstOrNew(['team_id' => $team->id]);
+        // What the business said comes first; its kind of business answers while it has not.
+        $works = $settings->works ?? UsualWeek::usualWay($team);
         $reached = $this->furthest($settings->home_stage, $this->measure($team, $people));
 
         if (! $manages) {
-            return ['view' => self::PEOPLE, 'stage' => $reached, 'chosen' => false, 'notice' => null, 'before' => null, 'works' => $settings->works];
+            return ['view' => self::PEOPLE, 'stage' => $reached, 'chosen' => false, 'notice' => null, 'before' => null, 'works' => $works];
         }
 
-        if ($settings->home_stage !== $reached) {
-            JourneySetting::updateOrCreate(['team_id' => $team->id], ['home_stage' => $reached]);
+        $told = $settings->home_told ?? ($team->created_at?->gte(Carbon::parse(self::OPENED)) ? $reached : null);
+
+        if ($settings->home_stage !== $reached || $settings->home_told !== $told) {
+            JourneySetting::updateOrCreate(['team_id' => $team->id], ['home_stage' => $reached, 'home_told' => $told]);
         }
 
-        $moved = $settings->home_told !== null && $settings->home_told !== $reached;
+        $moved = $told !== null && $told !== $reached;
         $chosen = $settings->home_view !== null && isset(self::VIEWS[$settings->home_view]) ? $settings->home_view : null;
 
         return [
@@ -71,12 +80,12 @@ class HomeStage
             'stage' => $reached,
             'chosen' => $chosen !== null,
             'notice' => match (true) {
-                $settings->home_told === null => 'new',
+                $told === null => 'new',
                 $moved => 'moved',
                 default => null,
             },
-            'before' => $settings->home_told,
-            'works' => $settings->works,
+            'before' => $told,
+            'works' => $works,
         ];
     }
 

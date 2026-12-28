@@ -5,6 +5,7 @@ namespace Tests\Feature\Workspace;
 use App\Models\AppointmentType;
 use App\Models\Booking;
 use App\Models\BookingProvider;
+use App\Models\BusinessKind;
 use App\Models\JourneyAnswer;
 use App\Models\JourneySetting;
 use App\Models\ProcessRun;
@@ -142,6 +143,7 @@ class HomeStageTest extends TestCase
 
     public function test_it_moves_forward_says_so_once_and_never_moves_back_by_itself(): void
     {
+        $this->team->forceFill(['created_at' => '2026-12-27 10:00:00'])->save();
         $this->says(['stage' => 'idea']);
         $this->home()->assertSee('data-home-notice="new"', false);
         $this->post(route('business.home.told', $this->team))->assertRedirect();
@@ -212,6 +214,26 @@ class HomeStageTest extends TestCase
         $step = $this->runOf('testing-a-business-idea', $this->owner)->steps()->orderBy('position')->first();
         $step->update(['due_on' => '2027-01-08']);
         $this->home()->assertSeeInOrder(['Do this today', $step->title, 'Overdue since 8 Jan', 'Your way to the first paid job']);
+    }
+
+    public function test_a_business_made_since_is_not_told_about_an_office_it_never_had_and_is_told_when_it_moves(): void
+    {
+        $this->says(['stage' => 'idea']);
+        $this->home()->assertSee('data-home-stage="skill"', false)->assertDontSee('data-home-notice', false);
+
+        $this->says(['stage' => 'running']);
+        $this->home()->assertSee('data-home-stage="next"', false)->assertSee('data-home-notice="moved"', false);
+    }
+
+    public function test_its_kind_of_business_answers_how_it_works_until_it_says_so_itself(): void
+    {
+        $this->says(['stage' => 'running']);
+        $this->home()->assertSee('How does Dube Gardens work?');
+        BusinessKind::choose($this->team, $this->owner, 'plumbing');
+        $this->home()->assertDontSee('How does Dube Gardens work?')->assertSee('data-home-week', false);
+
+        $this->post(route('business.home.works', $this->team), ['works' => 'projects']);
+        $this->home()->assertSee('data-home-weeks', false);
     }
 
     public function test_the_panel_follows_how_the_business_works(): void

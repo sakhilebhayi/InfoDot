@@ -112,11 +112,14 @@ class Joining
             BusinessKind::keepWords($team, $user, (string) $words);
         }
 
-        // Only a stage the person really named: "I am exploring an idea" is one, "I already have a business" is not.
-        $stages = self::SITUATIONS[$this->situation() ?? '']['stages'] ?? [];
+        // Only a stage the person really named: "I am exploring an idea" is one, "I already have a business" is not. A skill that is not a
+        // business yet starts as an idea, already chosen on the fourth screen, where it can be changed.
+        $situation = $this->situation() ?? '';
+        $stages = self::SITUATIONS[$situation]['stages'] ?? [];
+        $stage = count($stages) === 1 || $situation === 'skills' ? $stages[0] : null;
         $profile = $team->profileOrNew();
-        if (count($stages) === 1 && blank($profile->stage)) {
-            $profile->forceFill(['stage' => $stages[0]])->save();
+        if ($stage !== null && blank($profile->stage)) {
+            $profile->forceFill(['stage' => $stage])->save();
         }
 
         $this->session->put(self::KEY.'.team', $team->uuid);
