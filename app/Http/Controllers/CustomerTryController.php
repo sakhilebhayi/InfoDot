@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\CustomerTry;
 use App\Models\ProcessRun;
 use App\Models\Team;
+use App\Services\Journey\CustomerStops;
 use App\Services\Journey\CustomerTries;
 use App\Services\Processes\ProcessAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /** Customer acquisition C3: the plan for a way of finding customers, and what came of it. Behind the find_customers switch. */
 class CustomerTryController extends Controller
@@ -50,9 +52,20 @@ class CustomerTryController extends Controller
         return $this->back($team, $run, 'Saved.');
     }
 
+    /** C4: what the business says held it back, or nothing again. */
+    public function stopped(Request $request, Team $team, ProcessRun $run): RedirectResponse
+    {
+        $this->mustSee($request, $team, $run);
+        abort_unless($this->tries->mayCount($request->user(), $run), 403);
+        $data = $request->validate(['stopped_at' => ['nullable', Rule::in(array_keys(CustomerStops::all()))]], ['stopped_at.in' => 'Choose one from the list.']);
+        $this->tries->saveStop($run, $data['stopped_at'] ?? null);
+
+        return redirect()->to(route('business.processes.run', [$team, $run]).'#where-it-stopped')->with('status', 'Saved.');
+    }
+
     private function mustSee(Request $request, Team $team, ProcessRun $run): void
     {
-        abort_unless((int) $run->team_id === (int) $team->id && $this->access->canViewRun($request->user(), $run) && $this->tries->isWay($run->process), 404);
+        abort_unless((int) $run->team_id === (int) $team->id && $this->access->canViewRun($request->user(), $run) && app(CustomerTries::class)->isWay($run->process), 404);
     }
 
     private function back(Team $team, ProcessRun $run, string $status): RedirectResponse

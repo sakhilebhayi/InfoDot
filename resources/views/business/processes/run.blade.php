@@ -35,6 +35,10 @@
     @elseif ($worked && $worked['said'])
         <p class="ix-hint">{{ $worked['said']->words() }}, the business said on {{ $worked['said']->updated_at->format('j F Y') }}.</p>
     @endif
+
+    @if ($stopped)
+        @include('business.processes._try-stopped')
+    @endif
     @if ($run->status === 'done' && app(\App\Services\Week\WeekFeature::class)->available())
         @if ($process->repeats)
             <p class="ix-hint ix-u-mb-24">It comes round {{ \App\Support\Processes\Rhythm::LABELS[$process->repeats] }}. The next one is on {{ $process->repeats_next_on->format('j F Y') }}.</p>

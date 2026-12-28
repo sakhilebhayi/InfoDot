@@ -73,7 +73,7 @@
                                 <input class="ix-input" id="run-label" name="label" type="text" maxlength="120" value="{{ old('label') }}" placeholder="New client: Mokoena Builders">
                             </div>
                             @if ($isWay)
-                                <div class="fc-plan">@include('business.processes._try-plan', ['try' => null])</div>
+                                <div class="fc-plan">@include('business.processes._try-plan', ['try' => $before, 'again' => $before !== null])</div>
                             @endif
                             <p class="ix-hint">Give each step to someone now, or leave it and give it later. Everyone given a step is told.</p>
                             <div class="ix-procassign">

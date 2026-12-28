@@ -679,11 +679,17 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .fc-plan__who { grid-column: 1 / -1; }
 .fc-try { margin-block: 24px; }
 .fc-try p { margin: 0 0 12px; max-width: 65ch; }
-.fc-try a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fc-try a:not(.ix-btn) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .fc-try__figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 0 0 12px; }
 .fc-try__figures dt { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
 .fc-try__figures dd { margin: 2px 0 0; font-size: var(--dot-text-h4-size); font-weight: 600; font-variant-numeric: tabular-nums; }
 .fc-try__form { margin: 0 0 12px; }
+.fc-stop h3 { margin: 20px 0 4px; font-size: var(--dot-text-body-size); font-weight: 600; }
+.fc-stop ul { margin: 0 0 12px; padding: 0; max-width: 65ch; list-style: none; }
+.fc-stop li { padding: 8px 0; }
+.fc-stop li + li { border-top: 1px solid var(--ix-rule); }
+.fc-stop__ways span { display: block; color: var(--ix-text-2); }
+.fc-stop .fc-try__form { margin-top: 20px; }
 .fc-try__form form { margin: 16px 0 8px; }
 .fc-try__form .ix-actions { margin-top: 16px; }
 @media (max-width: 768px) {
