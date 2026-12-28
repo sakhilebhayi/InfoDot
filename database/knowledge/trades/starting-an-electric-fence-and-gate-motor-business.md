@@ -160,10 +160,10 @@ Where to check:
 Done when: no job starts without a signed quote, and a deposit that covers the materials.
 
 ## Find customers
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the contract or the delivery, whichever is later.
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the contract or the delivery, whichever is later.
 - Homes: finish a job neatly, then ask the customer to introduce you to two neighbours.
 - Estate agents and conveyancers: promise an inspection within a set number of days and a written fault list with photographs. Never promise that a fence will pass.
-- Managing agents: send one page with your registration, insurance, area, answer time and two references.
+- Managing agents: take them one page with your registration, insurance, area, answer time and two references.
 - Security companies: many respond to alarms but do not repair fences. Ask who does it for them.
 - Online: a business profile with your area, your registration and photographs of neat work. Never show a street number or the weak side of a property.
 Where to check:
@@ -279,5 +279,10 @@ Procompare, gate motor prices, 2026: https://www.procompare.co.za/prices/gates/m
 Kandua, electric fence prices, no date: https://kandua.com/-/cost/electric-fences
 Kandua, fence certificate prices, no date: https://kandua.com/cost-guides/electric-fence-coc-cost-in-south-africa-your-guide-to-legal-compliance-safe-security
 Kandua, gate motor prices, 2025: https://kandua.com/-/cost/gate-motor-installation/
+
+## Sources: finding customers and consent
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-27.

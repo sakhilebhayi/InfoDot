@@ -143,14 +143,14 @@ Your contract cannot remove everything. PSIRA's code and the Consumer Protection
 Done when: no job starts without a signed contract, for example written in Dot.docs, and a deposit that covers the materials.
 
 ## Finding customers
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later.
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later.
 Homes. Begin with people who already trust you. After each job, ask to leave a card with two neighbours. Offer a paid system check at a fixed price: clean, test, change weak passwords and report.
 Businesses. Visit at a quiet time and ask to show the owner one thing that could work better.
-Complexes. Send managing agents one page: registration number, insurance, area, response time and two references.
+Complexes. Take managing agents one page: registration number, insurance, area, response time and two references.
 Subcontracting. Larger security companies, electrical contractors and builders need installers. Show your PSIRA registration and ask for a written order for each site. Agree on who carries the warranty and when you are paid.
 Government. Register on the Central Supplier Database and watch eTenders. In September 2026 PSIRA warned buyers to check letters of good standing with PSIRA itself, because false ones were in use. Order yours early and keep it current.
 Online. A business profile with your area, photos of neat work and your registration number is enough at first. Never show a customer's address or camera positions.
-Done when: 40 people have been contacted and ten have had a site visit.
+Done when: you have spoken to 40 people, by a visit or an introduction, and ten have had a site visit.
 
 ## Doing the work and running the week
 On every site:
@@ -252,4 +252,10 @@ BizPortal: https://www.bizportal.gov.za/
 SARS, VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA: https://www.sedfa.org.za/
+
+## Sources: finding customers and consent
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
+
 Last reviewed: 2026-12-26.

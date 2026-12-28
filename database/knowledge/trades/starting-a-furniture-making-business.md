@@ -121,11 +121,11 @@ Done when: a customer can read your quote and know exactly what arrives, when, a
 - Photograph each piece in daylight: the whole piece, a joint, the finish and the piece in a room. Add size, wood, price or starting price, and lead time (the weeks from deposit to delivery).
 - Set up a Google Business Profile, one social page and a simple web page. Reply the same day.
 - Ask each happy customer for a review, a photo and one introduction.
-- Take a few pieces to a market, collect names and follow up within two days.
+- Take a few pieces to a market, collect the names of people who agree to hear from you, and contact them within two days.
 Publish an honest lead time. One Cape Town maker states 4 to 9 weeks for online orders, and about two weeks more for custom pieces.
 Online shops have extra rules under the Electronic Communications and Transactions Act. Show your legal name, street address and contact details, the full price with delivery, the delivery time and your returns policy. The buyer may cancel within seven days of receiving goods, paying only the cost of return. That right does not apply to goods made to the buyer's own specification. Deliver within 30 days unless you agreed on another time, so make your longer lead time part of the order.
 On a marketplace, read its fee table, size limits, packing rules and returns terms first. Put every fee into your cost sheet.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
 
 Done when: a stranger can find you, see a price, and place an order without phoning a friend of yours.
 
@@ -261,4 +261,10 @@ SEDFA term loan: https://www.sedfa.org.za/term-loan/
 SEDFA bridging loan: https://www.sedfa.org.za/bridging-loan/
 SEDFA Youth Challenge Fund: https://www.sedfa.org.za/media-releases/youth-challenge-fund-opens-applications-for-entrepreneurs-aged-18-35/
 Furntech: https://www.furntech.org.za/
+
+## Sources: finding customers and consent
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
+
 Last reviewed: 2026-12-26.

@@ -161,7 +161,7 @@ Renovators: give plumbers, tilers and bathroom builders one clear promise, for e
 Agents and insurers: offer a call-out fee, a response time and a photograph report for broken panes.
 Shops and builders: ask for drawings, the window schedule, payment dates, the money held back until the end, called retention, and who signs the glass.
 Government: register on the Central Supplier Database and with CIDB. Class SG covers glazing, curtain walls and shopfronts. CIDB grade 1 has no qualifying criteria and the fee is R450. CIDB says subcontractors do not yet need to register.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the agreement or the delivery, whichever is later. That is a real risk with made to order windows, so ask an attorney about your terms.
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may cancel in writing within five business days after the agreement or the delivery, whichever is later. That is a real risk with made to order windows, so ask an attorney about your terms.
 Done when: ten people have received a quote, and you know why each said yes or no.
 
 ## Do the work and run the week
@@ -296,5 +296,10 @@ SARS, registering for PAYE: https://www.sars.gov.za/types-of-tax/pay-as-you-earn
 Central Supplier Database: https://secure.csd.gov.za/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, bridging loan: https://www.sedfa.org.za/bridging-loan/
+
+## Sources: finding customers and consent
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-27.

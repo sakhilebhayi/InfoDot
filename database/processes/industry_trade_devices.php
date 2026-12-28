@@ -75,7 +75,7 @@ return [
             ],
             [
                 'title' => 'Open small and complete 20 recorded jobs',
-                'instructions' => 'Put up a sign with five repairs, prices, times and the warranty. List the business on an online map. Tell phone shops and internet cafes that do not repair what you offer them. Ask the National Consumer Commission how its registration for direct marketers applies before you phone or message strangers. Then do 20 jobs exactly by the book: form, photographs, approved estimate, part number, test before and after, signature, payment. Skip nothing for friends. Each Friday compare planned time with real time and part cost with your price sheet. Phone each customer after a week and ask if all is well. Correct your prices at once when a figure was wrong.',
+                'instructions' => 'Put up a sign with five repairs, prices, times and the warranty. List the business on an online map. Tell phone shops and internet cafes that do not repair what you offer them. Message or phone only people who agreed to it. Before you do, ask the National Consumer Commission whether you must register as a direct marketer. The date to register by is 31 January 2027. Then do 20 jobs exactly by the book: form, photographs, approved estimate, part number, test before and after, signature, payment. Skip nothing for friends. Each Friday compare planned time with real time and part cost with your price sheet. Phone each customer after a week and ask if all is well. Correct your prices at once when a figure was wrong.',
                 'needs' => 'Price sign, forms, stock for the first jobs and a job register.',
                 'role' => 'owner', 'due_days' => 60, 'approval' => false, 'level' => 'essential',
             ],

@@ -158,11 +158,11 @@ Done when: you have one quote form and one page of terms that a lawyer has read,
 ## Finding customers
 Homes: offer one clear result, "wifi tested with you before I leave". Ask each happy customer for one neighbour.
 Businesses: visit the 40 on your list. Say what you saw: "Your card machine and your guests use the same wifi. I can separate them in half a day." Look for shops that are moving and offices that are being renovated.
-Subcontracting: send IT support firms, electrical contractors and shopfitters your rate per point, your safety papers and two references. Before you accept, agree who supplies cable, who does the drawing, and when you are paid.
+Subcontracting: take IT support firms, electrical contractors and shopfitters your rate per point, your safety papers and two references. Before you accept, agree who supplies cable, who does the drawing, and when you are paid.
 Government and large institutions: register on the Central Supplier Database and watch eTenders. In late 2025 the CSIR, a state research body, asked cabling bidders for a Central Supplier Database report, tax status and a compensation fund certificate, but not for a CIDB grade. Public buyers can pay late, so do not fund a large job from your own pocket.
-Phoning, messaging or visiting strangers to sell is direct marketing. The National Consumer Commission opened registration for direct marketers on 15 September 2026 and says that staying unregistered after December 2026 may break the law. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
+Under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. Visiting strangers to sell is direct marketing as well. The National Consumer Commission opened registration for direct marketers on 15 September 2026, and the date to register by is 31 January 2027. Ask it how this applies to you. A consumer who buys because of direct marketing may also cancel in writing within five business days after the contract or the delivery of the goods, whichever is later. Read the Commission's statement of 7 October 2026: https://www.gov.za/news/media-statements/national-consumer-commission-launches-national-opt-out-registry-07-oct-2026
 
-Done when: 40 approaches are out, five visits are booked and each quote has a follow-up date.
+Done when: you have spoken to 40 businesses, five surveys are booked and each quote has a date on which you will ask for the decision.
 
 ## Doing the work and running the week
 On site: photograph what is there. Protect floors and desks. Check the walls for wires and pipes. Keep data cable apart from mains cable. Label both ends before you cut.
@@ -257,5 +257,10 @@ BizPortal: https://www.bizportal.gov.za/
 NYDA: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, township and rural programme: https://www.sedfa.org.za/trep
 MICT SETA: https://mict.org.za/
+
+## Sources: finding customers and consent
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
+National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
 
 Last reviewed: 2026-12-26.
