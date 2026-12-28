@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Fake-host test of tools/dot-cron-runner.sh and tools/dot-cron-host.sh. No network, no real crontab: HOME is a
 # temp dir, `crontab` and `php` are shims. Runs in CI (Linux, real flock and GNU xargs) and locally.
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 export HOME="$W/home"; SHIM="$W/shim"; mkdir -p "$HOME/bin" "$SHIM" "$W/apps"

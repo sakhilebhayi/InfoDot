@@ -115,9 +115,11 @@ Done when: you have a weekly cost for the studio, one worked quote and the numbe
 ## Step 6: Win the first paid work
 Build a portfolio page with three things: a 30-second video of play, a demo that opens in a browser, and two lines on what each project did for the player or client.
 
-For client games, approach people who own a problem: safety managers, training managers, brand managers, education officers at foundations, and agencies that pitch to all of them. A message that works: "I saw your new contractors do a two-hour induction by slide show. We made a five-minute phone game that tests the same seven rules. May I show you on your phone this week?"
+For client games, approach people who own a problem: safety managers, training managers, brand managers, education officers at foundations, and agencies that pitch to all of them. What to say: "I saw your new contractors do a two-hour induction by slide show. We made a five-minute phone game that tests the same seven rules. May I show you on your phone this week?" Say it at events, on a visit or after an introduction.
 
-For work from other studios, send three pieces in the style of their game, your weekly rate and your start date to the person who leads that skill.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+
+For studios that ask for outside help, send three pieces in the style of their game, your weekly rate and your start date to the person who leads that skill.
 
 Be seen at the Playtopia festival and Africa Games Week, both held in Cape Town in December 2026, at the Playtopia Foundation's monthly meet-ups there, and on the Make Games South Africa forum.
 
@@ -227,4 +229,6 @@ Business Day, South Africa's video game industry, 17 November 2026: https://www.
 National Film and Video Foundation, gaming studios programme: https://www.nfvf.co.za/nfvf-call-for-market-readiness-programme-for-south-african-gaming-studios/
 Playtopia Foundation, meet-ups and prototype support: https://theplaytopiafoundation.co.za/
 Make Games South Africa: https://makegamessa.com/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -127,10 +127,11 @@ Where they are:
 - Government: watch tenders for event management panels.
 - Venues: many keep a list of approved organisers. Ask to join it.
 - Agencies: offer to run activations for them.
-Message to send: "I run one-day conferences for health associations. I noticed your annual meeting is in September. May I show you a budget and a checklist from my last one? It takes 15 minutes."
-Send ten a week and follow up once. Bring a sample budget, not a brochure.
+What to say: "I run one-day conferences for health associations. I noticed your annual meeting is in September. May I show you a budget and a checklist from my last one? It takes 15 minutes."
+Meet ten a week, by visit or through an introduction. Bring a sample budget, not a brochure.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Industry bodies to meet people in: SAACI for conferences and business events, AAXO for exhibition organisers, EXSA for exhibition suppliers and venues, and the PCO Alliance Network. SACIA has a council for event professionals and an Event Safety Council, which is a good place to look for a qualified safety officer. The SA Events Council describes itself as a coalition of 14 associations. Confirm current membership fees with each one.
-Done when: ten approaches a week go out and each proposal has a follow-up date.
+Done when: you meet ten buyers a week and each proposal has a follow-up date.
 
 ## Step 11: Earn more and grow
 Add income slowly: delegate registration, sponsor sales for a commission, hybrid streaming, exhibitor stand building and yearly retainers.
@@ -180,4 +181,6 @@ Event Managers, planner fees guide: https://eventmanagers.co.za/event-planners/
 B&W Productions, 2026 corporate event cost guide: https://bwproductions.co.za/blog/corporate-event-cost-south-africa
 South Africa National Convention Bureau, bidding support: https://www.southafrica.net/gl/en/business/page/bidding-support
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -115,17 +115,17 @@ Broadcasters in South Africa mostly deal with production companies, so your firs
 - SABC: it publishes calls, and producers must be on the government's Central Supplier Database and the SABC vendor list. Its page says uninvited proposals are closed, but the page is old and still mentions Covid, so ask. To hear about calls, send your email address and cell number to commissioning@sabc.co.za.
 - We found no open 2026 drama brief from the SABC, kykNET or e.tv. Ask each one.
 How to approach a producer:
-1. Send a short email with a logline and a one-page synopsis. The Guild advises against sending the full script at first.
+1. Use the way the company asks for ideas. If it gives none, meet the producer at a market, festival or training day, or ask for an introduction. Have a logline and a one-page synopsis ready. The Guild advises against sending the full script at first.
 2. Say why them. "You made a daily drama in Setswana. I have a half-hour pilot set in Rustenburg, in the same language."
 3. Ask one question: "May I send the pilot?"
-4. Follow up once after two weeks.
+4. Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 5. Log every person, date and document sent in Dot.Sheet or Dot.Tasks.
 Never pay a person who promises to get your script on air.
 Done when: fifteen companies have your logline and you know who opened the door.
 
 ## Step 8: Win a place in a writers' room
 Rooms fill by recommendation and trial.
-1. Write to the head writer or script producer named in the credits. Offer a sample episode and your languages.
+1. Find the head writer or script producer named in the credits, and ask somebody in the trade to introduce you. Offer a sample episode and your languages.
 2. Ask for paid trial work: one episode of dialogue or one breakdown, which is the scene-by-scene plan.
 3. Know the chain. Storyliners plan the plot, breakdown writers divide it into scenes, dialogue writers write it, editors make it consistent.
 4. Deliver on the day. One late script can stop a set of sixty people.
@@ -213,4 +213,6 @@ Bizcommunity, Durban FilmMart 2027 calls: https://www.bizcommunity.com/article/d
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

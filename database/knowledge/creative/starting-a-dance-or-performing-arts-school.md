@@ -133,7 +133,7 @@ Done when: your website, posters and certificates have been checked line by line
 ## Step 9: Fill the classes
 What to do:
 1. Give each trial pupil a card for a friend. Ask parents at pick-up, when they have just seen the class.
-2. Offer one primary school a 20-minute demonstration at assembly. Message: "I teach hip hop and confidence to ages 7 to 12 at the community hall on Tuesdays. My safety checks are attached. May I show Grade 3 to 5 a short class, and leave a page for parents?"
+2. Offer one primary school a 20-minute demonstration at assembly. Visit and say: "I teach hip hop and confidence to ages 7 to 12 at the community hall on Tuesdays. I have my safety checks here. May I show Grade 3 to 5 a short class, and leave a page for parents?"
 3. Visit crèches, churches, aftercare centres, dancewear shops and paediatric physiotherapists.
 4. Put the timetable, fee, address and safety rules on online maps and your page. Post videos of the teacher or of adults, and of children only with written permission.
 5. Start two weeks before the school term and again in week three, when other activities lose children.

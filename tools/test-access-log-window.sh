@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Fake-host test of tools/access-log-window-host.sh: synthetic logs in a temp HOME. Proves the window and site filters,
 # that status/bytes/category are printed, that no address, path or user-agent text reaches the output, and that nothing is written.
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; TOOL="$ROOT/tools/access-log-window-host.sh"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 export HOME="$W/home"; mkdir -p "$HOME/access-logs"

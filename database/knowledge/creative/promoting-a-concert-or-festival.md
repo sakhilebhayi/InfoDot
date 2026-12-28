@@ -119,7 +119,8 @@ Buy early. Insurers may refuse weather cover close to the date.
 Done when: you have read the exclusions page yourself.
 
 ## Step 10: Find sponsors and vendors
-Sponsors: start with brands whose buyers are your crowd: phone shops, clothing, drinks, radio, banks, taxi and bus services. Send one page: who comes, how many, what the brand gets, the price. Message: "We expect 900 people aged 20 to 30 in Mbombela on 4 April. We have one phone partner place. May I send you the page?" Take half on signing. Do not count a sponsor until the money has cleared.
+Sponsors: start with brands whose buyers are your crowd: phone shops, clothing, drinks, radio, banks, taxi and bus services. Take one page along: who comes, how many, what the brand gets, the price. Say: "We expect 900 people aged 20 to 30 in Mbombela on 4 April. We have one phone partner place. May I leave you the page?" Take half on signing. Do not count a sponsor until the money has cleared.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 An alcohol sponsor limits who may attend and how you advertise. Ask before you open the show to families.
 Vendors: charge a flat stand fee, a share of sales, or both. Ask each food vendor for a certificate of acceptability and gas safety papers. Limit the number so that each earns. Ask experienced vendors how many people each stall needs, and tell them your true expected crowd.
 Done when: signed sponsors and vendors cover at least a quarter of the costs.
@@ -185,4 +186,6 @@ Sowetan, unpaid festival refunds, 29 April 2026: https://www.sowetan.co.za/news/
 The Big Event, event cancellation insurance, 7 September 2026: https://www.thebigevent.co.za/2026/09/07/event-cancellation-insurance-south-africa/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

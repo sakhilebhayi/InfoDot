@@ -137,7 +137,9 @@ Start with two channels.
 
 Your own sales. Take orders before you make the pieces, with a clear delivery date. That lets customers pay for production. Sell at two or three markets and record what people try on but do not buy, and why. Online, show measurements, the inside of the garment and the person's height and size.
 
-Boutiques. Visit as a customer first. Then send the owner a one-page line sheet with a picture, wholesale price, shop price, sizes, smallest order and delivery date. A message that works: "I make washable work dresses in sizes 34 to 46. Your shop stocks up to 40. May I bring three samples on Tuesday at 10?"
+Boutiques. Visit as a customer first. Then take the owner a one-page line sheet with a picture, wholesale price, shop price, sizes, smallest order and delivery date. What to say: "I make washable work dresses in sizes 34 to 46. Your shop stocks up to 40. May I bring three samples on Tuesday at 10?"
+
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 
 Consignment means the shop pays only for what it sells. Shops like it because you carry the risk. We could not confirm a standard commission, so ask each shop. Limit it to a few pieces for 60 days, with a signed list, a monthly report and payment date, and the shop responsible for theft and damage. Move to paid orders after that.
 
@@ -236,4 +238,6 @@ The dtic, clothing and textiles growth programme: https://www.thedtic.gov.za/fin
 SEDFA, Creative Biz Fund announcement: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 Allfashion Sourcing Cape Town: https://allfashionsourcing.za.messefrankfurt.com/capetown/en.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

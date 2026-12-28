@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Tests tools/r13-enable.sh against throwaway .env files. No secret may ever appear on screen.
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; S="$HERE/r13-enable.sh"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 FAILS=0; N=0

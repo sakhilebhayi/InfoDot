@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fixture test of tools/popia-inventory.py: a small fake Laravel app (and one nested like Dot.Charts), no network, no git needed.
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TOOL="$ROOT/tools/popia-inventory.py"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT

@@ -135,10 +135,11 @@ Done when: the dates are in Dot.Tasks and you have chosen where the film will be
 ## Step 10: Sell the film and find client work
 Broadcasters: read the commissioning pages of SABC, e.tv and M-Net. Showmax, once a large local buyer, closed on 30 April 2026. The SABC window for unasked proposals was closed on 25 December 2026. You can write to commissioning@sabc.co.za to ask about the next one.
 When a deal comes, compare: licence or full ownership, which countries, how many years, how many showings, whether you may still use festivals and schools, and when they pay. License for a short time and keep the footage if you can.
-Organisations: look for those with a new report, an anniversary or a funder to thank. Example message: "Your annual report says 400 mothers finished your programme. A seven-minute film about two of them could open your donor meeting in May. Here is a similar film, and a price range." Send ten a week.
+Organisations: look for those with a new report, an anniversary or a funder to thank. Example: "Your annual report says 400 mothers finished your programme. A seven-minute film about two of them could open your donor meeting in May. Here is a similar film, and a price range." Visit them, or ask for an introduction.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 In the client contract, fix who owns the film and unused footage, who approves, what the people filmed agreed to, and whether you may show it as a sample.
 Screenings: offer schools, universities and unions a licence for one showing with a discussion. Put the price on your site.
-Done when: ten approaches go out each week and one offer is in writing.
+Done when: you meet three organisations a week and one offer is in writing.
 
 ## Step 11: Run an impact campaign, then plan the next film
 Impact means a change you can name, such as a clinic that opens on Saturdays. The Impact Field Guide by Doc Society, at impactguide.org, is a detailed public handbook.
@@ -204,4 +205,6 @@ POPIA, section 7, Acts Online: https://www.acts.co.za/protection-of-personal-inf
 POPIA, section 11 (consent and withdrawing it), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/11__consent__justification_and.php
 IOL, SABC archive prices at the State Capture inquiry, 4 June 2019: https://iol.co.za/news/2019-06-04-sabc-gave-ann7-unsolicited-discount-for-archives-state-capture-inquiry-hears/
 Astral Studios, What a documentary costs in South Africa, 2026: https://www.astralstudios.co.za/how-much-does-a-documentary-cost-in-south-africa/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

@@ -122,7 +122,8 @@ Weekends fill first. Earn from the rest:
 - Offices: a staff social on a weekday afternoon.
 - Passes: ten hours paid for in advance. Under section 63 of the Consumer Protection Act a prepaid voucher stays valid until it is used up or for three years, so do not print a shorter expiry date.
 - Student hours: a lower price on weekday mornings.
-What to say to an office manager: "Good morning. I run a VR arcade in Westdene, ten minutes from you. We host staff afternoons for 8 to 20 people, with a host and scores on a screen. It costs R220 a person for 90 minutes. May I hold a Thursday for you to try with four colleagues?" The price is an example.
+What to say to an office manager: "Good morning. I run a VR arcade in Westdene, ten minutes from you. We host staff afternoons for 8 to 20 people, with a host and scores on a screen. It costs R220 a person for 90 minutes. May I hold a Thursday for you to try with four colleagues?" The price is an example. Say it when you visit.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Done when: you have spoken to 40 schools, offices and parent groups and taken five deposits.
 
 ## Step 10: Hire equipment and hosts out for events
@@ -187,4 +188,6 @@ The Park Cape Town, session prices (an example of a price list): https://thepark
 Virtual Reality Games, event prices (an example, not a recommendation): https://virtualrealitygames.co.za/rentals
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

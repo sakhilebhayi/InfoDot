@@ -124,7 +124,8 @@ Done when: your insurer, landlord or estate has answered in writing, and two age
 ## Step 10: Find clients, get paid and grow
 Your clients: commercial production companies, service companies for foreign shoots, stills agencies, series producers, music video directors, wedding and fashion photographers, and film schools.
 What to say: "I have twelve farm and small-town locations within an hour of Pietermaritzburg, with owners who have signed. Send me your brief tonight and you will have pictures by tomorrow at five."
-Contact ten a week. Join film office lists, visit film schools, and ask every owner for one more owner.
+Meet ten a week, by visit, at industry events or through an introduction. Join film office lists, visit film schools, and ask every owner to introduce one more owner.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Payment: scouting days within 7 to 14 days of invoice, half upfront for new clients. For bookings, the production pays the owner directly and pays you separately. Raise both papers from Dot.Finance.
 More income: unit supplies such as tables, gazebos, cones and mobile toilets, paid permit applications, photo libraries for tourism offices, and event bookings for the same places.
 Quality measures: enquiries answered within two hours, bookings per listing, damage claims, owners who list again, and money received on time.
@@ -173,4 +174,6 @@ Property Practitioners Act 22 of 2019, definitions, Acts Online: https://www.act
 Property Practitioners Act 22 of 2019, section 56, Acts Online: https://www.acts.co.za/property-practitioners-act-2019/56__property_practitioner_not_.php
 SARS, primary residence and capital gains tax: https://www.sars.gov.za/types-of-tax/capital-gains-tax/transactions-between-connected-persons/primary-residence/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

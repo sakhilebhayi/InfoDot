@@ -9,10 +9,10 @@ evidence: Based on the Performers' Protection Act, the Copyright Act and POPIA o
 ---
 A voice-over business sells spoken performance. Someone needs a voice for an advert, a training video, a phone menu, an audiobook or a dubbed series, and pays you to read or act it well and deliver clean sound on time. Many voice artists also present and work as MCs, because the skill is the same: making words easy to listen to.
 
-What you will have at the end: a quiet place to record, short demo reels that show what you do best, a price list that separates the recording from the use of the recording, a contract that protects your voice, and a list of buyers you contact every week.
+What you will have at the end: a quiet place to record, short demo reels that show what you do best, a price list that separates the recording from the use of the recording, a contract that protects your voice, and a list of buyers and a way to meet them every week.
 Who it suits: actors, radio presenters, teachers, praise poets, church readers, singers and anyone who reads aloud clearly. You do not need a deep voice. You need to take direction and sound natural.
 Difficulty: easy to start, slow to become steady. Expect to need other income in the first year.
-Time: about four weeks to a first demo, three months or more to a first paying client if you contact buyers weekly.
+Time: about four weeks to a first demo, three months or more to a first paying client if you look for buyers weekly.
 
 ## The ways to earn with your voice
 Start with one or two. Each has its own buyers.
@@ -120,13 +120,13 @@ Done when: the clause is in your template and you have checked the terms of each
 Where the buyers are: video production companies, radio station production departments, advertising agencies, e-learning companies, dubbing and animation studios, app and phone-system companies, publishers, museums, non-profits that make health and safety material, and event companies for MCs.
 What to do:
 1. Make a list of 60 with a named person at each.
-2. Send ten short messages a week. Example: "I am a Sesotho and English narrator based in Welkom. I record at home and deliver a corrected two-minute read within a day. May I send a 40-second sample of your own script?" Link to the demo. Do not attach large files.
-3. Follow up once after a week, then every three months with something new.
+2. Reach ten a week: answer casting calls, visit studios and ask for introductions. Example: "I am a Sesotho and English narrator based in Welkom. I record at home and deliver a corrected two-minute read within a day. May I send a 40-second sample of your own script?"
+3. Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 4. List yourself on one or two directories. Check the yearly cost and whether past members got work.
-5. Ask every happy client for a sentence you may quote and for one other name.
+5. Ask every happy client for a sentence you may quote and for one introduction.
 Agents: apply with a demo and a short note once you have some work to show. Ask what commission they take, on which jobs, for how long, whether you may find your own clients and how soon they pay you. Be careful of anyone who wants a large joining fee before finding work. SAGA's site lists the managers' association as an affiliate.
 Audiobooks: Audible's ACX marketplace was open only to people in the United States, Canada, the United Kingdom and Ireland, according to Reedsy. From here, approach local publishers, authors and producers directly.
-Done when: ten messages go out each week and each has a follow-up date.
+Done when: you reach ten buyers each week and each has a next date.
 
 ## Step 10: Record, deliver and get paid the same way each time
 1. Get the script, word count, pronunciation of names, style, deadline and use in writing. Then quote.
@@ -168,7 +168,7 @@ Done when: you have written down which one fits, its closing date and the docume
 - Price list with recording and usage apart.
 - Business form chosen, tax checked, bank account open.
 - Booking form and agreement with an AI clause.
-- Sixty buyers listed and ten contacted each week.
+- Sixty buyers listed and ten reached each week.
 - First job signed, recorded, delivered and paid.
 - Usage end dates in a calendar.
 
@@ -195,4 +195,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 SEDFA, Creative Biz Fund press release, 26 September 2026: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

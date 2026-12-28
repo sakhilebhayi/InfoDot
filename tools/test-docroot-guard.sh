@@ -3,7 +3,8 @@
 # the host), tools/probe-exposure.sh (retry timeline), tools/site-status.sh and tools/docroot-guard-summary.sh.
 # No network, no SSH: HOME is a temp dir and `curl` is a shim. Runs in CI (Linux) and locally (macOS bash 3.2 ok).
 # It cannot show how LiteSpeed applies the rule: that needs the host (see the PR / SECURITY_ASSESSMENT.md S-2d).
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 export HOME="$W/home"; mkdir -p "$HOME"

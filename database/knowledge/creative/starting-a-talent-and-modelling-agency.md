@@ -157,8 +157,8 @@ Done when: 15 people are signed, photographed and reachable within an hour.
 ## Step 10: Win the first bookings
 Where buyers are: casting directors, photographers, video companies, online shops, malls, event companies, PR firms, bridal shops, colleges and municipal events offices.
 What to do:
-1. Send ten personal messages a week with three faces and not thirty. Example: "You sell plus-size workwear online. I represent four women in sizes 38 to 46 in Gqeberha who have done shop shoots. May I send their digitals and a half-day price?"
-2. Telephone after two days.
+1. Meet ten buyers a week, by visit, at events or through an introduction, with three faces and not thirty. Example: "You sell plus-size workwear online. I represent four women in sizes 38 to 46 in Gqeberha who have done shop shoots. May I show you their digitals and a half-day price?"
+2. Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 3. Answer each brief within an hour with a short list, availability and price.
 4. Ask for the written brief, budget and usage before you give names out.
 5. After each job, ask the client one question: would you book them again?
@@ -220,4 +220,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 BizPortal, company registration by CIPC: https://www.bizportal.gov.za/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

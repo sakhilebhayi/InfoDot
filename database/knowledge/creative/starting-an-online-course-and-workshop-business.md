@@ -167,8 +167,11 @@ What to do:
 2. Build an email list with a useful sample lesson. Say what you will send and let people stop.
 3. Open bookings for ten days, twice a term, with a real limit and a real closing date.
 4. Partner with a materials shop. It supplies the venue or a discount on paint. You bring customers.
-5. Write to companies in September, when many plan year-end events.
-6. Ask each finished student for one name.
+5. Visit companies in September, when many plan year-end events.
+6. Ask each finished student to tell one friend.
+
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+
 
 What to say: "In four Tuesday evenings you will cost your own products and leave with a price list. Eight places. We start on 9 February 2027. Shall I hold one for you until Friday?"
 
@@ -241,4 +244,6 @@ Podia, pricing: https://www.podia.com/pricing
 LearnWorlds, pricing: https://www.learnworlds.com/pricing/
 SME South Africa, Payfast fees, October 2026: https://smesouthafrica.co.za/brands/payfast/
 National Youth Development Agency, grant programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

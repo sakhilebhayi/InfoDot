@@ -130,11 +130,12 @@ Local:
 - Advertising agencies that need ten versions of one advert.
 - Podcasters, churches, universities and conference organisers with hours of recordings.
 - Universities and film schools, where young directors need partners.
-Abroad: small agencies, video businesses and creators. Look on professional networks, in editors' groups and on freelance marketplaces such as Upwork and Fiverr. Read what a marketplace charges, and never move a client off it against its rules.
+Abroad: small agencies, video businesses and creators. Look on professional networks, in editors' groups and on freelance marketplaces such as Upwork and Fiverr. Answer businesses that advertise for editors. Read what a marketplace charges, and never move a client off it against its rules.
 What to say: "I edit interviews for training companies. Your last webinar runs 58 minutes and has no clips. I would cut it into six with captions in four days. Here is one I did. May I send a price?"
 For overseas clients, state your hours in their time, your turnaround, how you share files and how you are paid. South Africa's working day overlaps well with Europe's.
-Send ten approaches a week. When a job ends, ask: "Who else do you know with footage sitting on a drive?"
-Done when: you have ten new approaches a week and three clients who send work more than once.
+Meet ten people a week, by visit, at events or through an introduction. When a job ends, ask: "Who else do you know with footage sitting on a drive? Would you introduce us?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+Done when: you meet ten new people a week and have three clients who send work more than once.
 
 ## Step 10: Get paid before the files leave
 - New clients: half before you begin and half before the clean export. Send previews with a watermark, a mark across the picture.
@@ -173,7 +174,7 @@ Training: the software makers publish their own lessons. Before paying a college
 - Three copies of footage and one tested restore.
 - Job card with eight stages.
 - Technical document requested for each broadcast job.
-- Ten approaches a week recorded.
+- Ten new people met each week and recorded.
 - Deposit received before work starts.
 - Hours quoted and hours spent compared each month.
 
@@ -194,4 +195,6 @@ SARS, Interpretation Note 31, proof for zero-rating: https://www.sars.gov.za/leg
 NFVF, Funding Policy 2026: https://www.nfvf.co.za/wp-content/uploads/2026/09/NFVF-FUNDING-POLICY-2026.edited-1.pdf
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

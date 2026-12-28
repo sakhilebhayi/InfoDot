@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Tests of the off-host pull: tools/backup-pull-serve.sh (the forced command on the host: read-only rsync of ~/dot-backups,
 # nothing else) and tools/pull-dot-backups.sh (the Mac side). A shim rsync stands in for the real one; no network, no SSH.
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 FAIL=0; N=0

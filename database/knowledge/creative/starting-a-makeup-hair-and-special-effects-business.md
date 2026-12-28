@@ -150,13 +150,14 @@ Done when: a stranger could recreate the look from your notes.
 ## Step 10: Go where the bookings are
 - Weddings: photographers, planners, dress shops, venues and wedding fairs. Give venue coordinators a one-page price list they can pass on.
 - Matric dances: schools and dress hire shops from January onwards.
-- Film: crew booking services, heads of makeup, film schools and the crew lists of regional film offices. Heads of department choose their own assistants, so write to them and not only to producers.
+- Film: crew booking services, heads of makeup, film schools and the crew lists of regional film offices. Heads of department choose their own assistants, so get to know them and not only producers.
 - Theatre: production managers and dance schools before the season opens.
 - Effects: student films, haunted attractions, and companies that train first aiders with realistic wounds.
-Message to a head of makeup: "I am a makeup assistant in Durban. I have done 14 short films, I clean fast and I can match deep skin tones. I am available from 6 to 24 March. May I send four continuity pictures?"
-Message to a photographer: "I do bridal makeup on deep and mature skin in Polokwane. May I do one face for your next styled shoot so that you can see how it photographs?"
-Contact ten people a week and follow up once. Keep the list in Dot.Sheet.
-Done when: ten messages go out weekly and you know where each booking came from.
+What to say to a head of makeup: "I am a makeup assistant in Durban. I have done 14 short films, I clean fast and I can match deep skin tones. I am available from 6 to 24 March. May I send four continuity pictures?"
+What to say to a photographer: "I do bridal makeup on deep and mature skin in Polokwane. May I do one face for your next styled shoot so that you can see how it photographs?"
+Meet ten people a week, by visit, at events or through an introduction. Keep the list in Dot.Sheet.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
+Done when: you meet ten people a week and know where each booking came from.
 
 ## Step 11: Get paid and grow
 Bridal: take a booking fee, and the balance a few days before the date. Film: invoice on the last day. Ask who approves it and when payments run, because some companies take 30 days or more. Buy nothing for an effects job until the materials portion is paid.
@@ -212,4 +213,6 @@ NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Progr
 SEDFA, Creative Biz Fund press release: https://www.sedfa.org.za/media/mtyaodha/creative-biz-press-release.pdf
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

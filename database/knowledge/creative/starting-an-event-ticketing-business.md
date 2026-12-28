@@ -141,6 +141,7 @@ Done when: the organiser gets a door report by the next morning: sold, scanned, 
 ## Step 12: Win clients, get paid and grow
 Where clients are: school governing bodies, church offices, theatre managers, sports unions, conference organisers, festival offices, and venues that host other people's events.
 What to say: "I set up your ticket sales on an account in your own name, answer your buyers and scan them in. You see every sale daily and the money never passes through me. May I show you last month's door report?"
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Your payment terms: half the set-up fee on signing, and the rest with the door report. Do not deduct your fee from ticket money unless the organiser has agreed to it in writing.
 Growth: monthly contracts with venues, device hire, reserved seating, access for conferences, and reports on what sells. Train a second person to run a door without you before you take two events on one night. Track the time from first message to signed organiser, complaints per 1,000 tickets, and organisers who book again.
 Done when: three organisers have rebooked and one has recommended you.
@@ -188,4 +189,5 @@ Information Regulator, security compromises: https://inforegulator.org.za/2025/0
 Computicket, loading an event and fees: https://ctkcontactcentre.freshdesk.com/support/solutions/articles/43000777961-how-to-load-my-event-on-ctk
 TKKT, comparison of ticket platforms (written by a competitor): https://tkkt.co.za/best-ticket-platforms-south-africa
 Howler, payouts to organisers: https://help.howler.co.za/l/en/article/pv8ejwlnvz-getting-paid-payouts-invoices
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

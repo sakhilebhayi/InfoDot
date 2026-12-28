@@ -142,6 +142,7 @@ Example only, one month:
 
 What to say to an advertiser: "2,300 people in Mthatha open our Friday letter. Your clinic can be the only health sponsor in it for four weeks for R1,500. I will send you the opens and clicks each month."
 
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 Label paid content clearly, above the story, with words such as "Sponsored by". Never let an advertiser approve news. Ask for payment before the campaign starts from new clients.
 Done when: a one-page rate card exists and three sponsors have paid.
 
@@ -225,4 +226,6 @@ The Citizen, 2026 rate card: https://media.citizen.co.za/wp-content/uploads/2025
 Digital News Transformation Fund, questions and answers: https://dntfund.org.za/faqs/
 Association of Independent Publishers, February 2027 funding round: https://aip.org.za/2026/12/08/dntf-february-2027-funding-round-timeline-and-new-application-platform/
 Media Development and Diversity Agency, print and digital: https://www.mdda.org.za/print.html
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.

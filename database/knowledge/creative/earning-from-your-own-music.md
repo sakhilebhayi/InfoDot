@@ -113,7 +113,8 @@ Done when: the release is live, correct in every credit and registered with your
 Who books: wedding and event planners, restaurants, hotels, churches, schools, municipalities, company social committees, festivals and other artists who need an opening act.
 Prepare one page: photo, two lines about you, a live video link, set lengths, space and sound needs, price range and contact.
 What to say: "I sing Sesotho soul for functions of 50 to 200 people. Here is a two-minute video from a wedding in Welkom. I have 14 and 28 March open. May I hold one for you?"
-Send ten a week and follow up once.
+Visit ten a week.
+Messages and calls: under the Protection of Personal Information Act (POPIA) you may sell by email, SMS, WhatsApp or direct message only to people who agreed or are already your customers. This covers companies too, and the Information Regulator's guidance counts phone calls. You may ask anyone else once for permission, with no offer in the request. No answer means no, so do not follow up. InfoDot's answer on asking for consent to send marketing messages shows the wording.
 The booking agreement needs the date, times, fee, deposit, balance day, travel, sound, meals, overtime, cancellation, filming and who holds the music licence. Take the balance before you play.
 For a share-of-the-door deal, agree what is deducted first and count tickets together.
 At each show: collect contacts with permission, sell one item, note the songs you performed and thank the booker the next day.
@@ -194,4 +195,6 @@ CAPASSO, 2027 social investment call: https://www.capasso.co.za/capasso-opens-20
 Music In Africa, SAMPRA Development Fund 2026 call: https://musicinafrica.net/magazine/open-call-sampra-development-fund-2026/
 TimesLIVE, court reinstates the National Arts Council, 31 July 2026: https://www.timeslive.co.za/news/south-africa/2026-07-31-court-reinstates-national-arts-council-dissolved-by-mckenzie/
 National Arts Council, latest funding calls: https://www.nac.org.za/latest-funding-calls/
+Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
+Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 Last reviewed: 2026-12-25.
