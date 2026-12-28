@@ -59,10 +59,24 @@ for (const scheme of ['light', 'dark'] as const) {
             await page.locator('header.dh').getByRole('button', { name: 'Knowledge', exact: true }).click();   // R-52: the company menu is in the account menu; a nav group is the other menu
             found.push(...await scan(page, 'nav-group-open', scheme));
             await page.keyboard.press('Escape');
+            // The list changes while Files and Documents are looked in. Hold that answer back so both moments are scanned every time.
+            let answer = (): void => undefined;
+            const held = new Promise<void>((resolve) => { answer = resolve; });
+            await page.route('**/livewire/update', async (route) => {
+                if ((route.request().postData() ?? '').includes('loadExternal')) {
+                    await held;
+                }
+                await route.continue();
+            });
             await page.getByRole('combobox', { name: /Search questions and solutions/ }).fill('VAT');
-            await page.waitForLoadState('networkidle');
+            const looking = page.locator('#ix-search-input-list').getByText('Looking in Files and Documents');
+            await expect(looking).toBeVisible();
+            found.push(...await scan(page, 'search-looking', scheme));
+            answer();
+            await expect(looking).toHaveCount(0);
+            await page.unroute('**/livewire/update');
             found.push(...await scan(page, 'search-open', scheme));
-            scanned.push('/home (account menu, nav group and search open)');
+            scanned.push('/home (account menu, nav group, search looking and search open)');
 
             // The enquiry form, which only someone outside the business sees.
             await page.context().clearCookies();

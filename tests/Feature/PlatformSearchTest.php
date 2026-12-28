@@ -154,4 +154,20 @@ class PlatformSearchTest extends TestCase
         $search->set('highlightIndex', array_search('external', $kinds, true))->call('openHighlighted')
             ->assertRedirect(route('resources.open', ['resource' => $file->uuid]));
     }
+
+    public function test_the_list_of_suggestions_holds_no_announcement_and_the_looking_line_is_said_beside_it(): void
+    {
+        $search = Livewire::actingAs($this->owner())->test(Search::class);
+        $said = fn (string $html): string => trim((string) preg_replace('/^.*<p class="dsr-sr" role="status">(.*?)<\/p>.*$/s', '$1', $html));
+        $this->assertSame('', $said($search->html()));
+
+        $html = $search->set('query', 'cash-up')->html();
+        $this->assertSame('Looking in Files and Documents…', $said($html));
+        $list = Str::before(Str::after($html, 'role="listbox"'), 'role="status"');
+        $this->assertStringContainsString('Looking in Files and Documents', $list);
+        $this->assertStringNotContainsString('aria-live', $list);
+
+        Http::fake();
+        $this->assertSame('', $said($search->call('loadExternal')->html()));
+    }
 }
