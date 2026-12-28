@@ -1,0 +1,46 @@
+/* ===== The usual week (guided onboarding G7). Today's lists are sheets to tick off; what else fits is a register under them. Class prefix: ix-uw. ===== */
+.ix-uw-part { margin-top: 40px; }
+.ix-uw-sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.ix-uw-sheet { display: grid; gap: 12px; margin: 0; padding: 20px 24px; border-radius: 14px; background: var(--ix-panel); scroll-margin-top: 80px; }
+.ix-uw-sheet > .ix-btn { justify-self: start; }
+.ix-uw-sheet > .ix-hint { margin: 0; }
+.ix-uw-sheet__h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+.ix-uw-sheet h3, .ix-uw-rows h3 { margin: 0; font-size: var(--dot-text-h4-size); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
+.ix-uw-sheet__h p { margin: 0; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); font-variant-numeric: tabular-nums; }
+.ix-uw-sheet ul, .ix-uw-rows, .ix-uw-long { margin: 0; padding: 0; list-style: none; }
+.ix-uw-sheet li { border-bottom: 1px solid var(--ix-rule); }
+.ix-uw-sheet label { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; line-height: 1.45; cursor: pointer; }
+.ix-uw-sheet input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ix-check); }
+.ix-uw-sheet label:has(:disabled) { cursor: default; }
+.ix-uw-sheet label:has(:checked) span { color: var(--ix-text-2); }
+.ix-uw-sheet small { display: block; font-size: var(--dot-text-caption-size); color: var(--ix-text-2); }
+
+.ix-uw-rows > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 12px 48px; padding: 24px 0; border-top: 1px solid var(--ix-rule); }
+.ix-uw-rows > li:first-child { padding-top: 12px; border-top: 0; }
+.ix-uw-rows p { margin: 6px 0 0; max-width: 60ch; color: var(--ix-text-2); }
+.ix-uw-rows form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; }
+.ix-uw-rows form label { font-size: var(--dot-text-body-sm-size); font-weight: 600; }
+.ix-uw-rows form .ix-select { width: auto; }
+.ix-uw-rows > li > ul { margin: 0; padding: 0 0 0 20px; list-style: disc; }
+.ix-uw-rows > li > ul li { padding: 3px 0; line-height: 1.5; }
+.ix-uw-rows > li > ul li::marker { color: var(--ix-text-3); }
+
+.ix-uw-long li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2px 48px; padding: 12px 0; border-top: 1px solid var(--ix-rule); }
+.ix-uw-long li:first-child { border-top: 0; }
+.ix-uw-long a { justify-self: start; font-weight: 500; color: var(--ix-text); text-decoration: underline; text-underline-offset: 3px; }
+.ix-uw-long span { color: var(--ix-text-2); }
+
+.ix-uw-ask { margin-top: 24px; }
+.ix-uw-ask form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0 0; }
+.ix-uw-ask button { display: grid; gap: 2px; align-content: start; min-height: 60px; padding: 10px 14px; border: 1px solid var(--ix-rule-strong); border-radius: 8px; background: transparent; color: var(--ix-text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--ix-dur-fast) var(--ix-ease); }
+.ix-uw-ask button b { font-weight: 600; }
+.ix-uw-ask button span { font-size: var(--dot-text-caption-size); color: var(--ix-text-2); }
+.ix-uw-ask button:hover { background: var(--ix-sunken); }
+
+@media (max-width: 768px) {
+    .ix-uw-rows > li, .ix-uw-long li { grid-template-columns: minmax(0, 1fr); }
+    .ix-uw-sheet label { padding: 12px 0; }
+    .ix-uw-long a { padding-block: 10px; }
+}
+@media (max-width: 640px) { .ix-uw-sheet { padding: 18px 16px; } }
+@media (prefers-reduced-motion: reduce) { .ix-uw-ask button { transition: none; } }

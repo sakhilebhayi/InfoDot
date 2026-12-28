@@ -5,6 +5,7 @@ namespace App\Services\Workspace;
 use App\Models\Booking;
 use App\Models\BookingProvider;
 use App\Models\BookingSetting;
+use App\Models\BusinessProcess;
 use App\Models\JourneyAnswer;
 use App\Models\JourneySetting;
 use App\Models\ProcessRun;
@@ -13,6 +14,8 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\JourneyDesk;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Week\WeekFeature;
+use App\Support\Processes\Rhythm;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -197,7 +200,15 @@ class HomePanels
                 'at' => $day($f['on']), 'timed' => false, 'title' => $f['title'], 'why' => 'Follow up', 'url' => $f['url'], 'late' => $f['on']->toDateString() < $now->toDateString(),
             ]);
 
-        return $bookings->concat($steps)->concat($follow)->sortBy(fn (array $e): array => [$e['at']->toDateString(), $e['timed'] ? 0 : 1, $e['at']->format('H:i')])->values();
+        // What comes round on most days is on the usual week's page, and would only fill every day here.
+        $rounds = app(WeekFeature::class)->available() ? BusinessProcess::where('team_id', $team->id)->where('status', BusinessProcess::APPROVED)->whereNotNull('repeats')->whereNotIn('repeats', Rhythm::DAYS)
+            ->whereDate('repeats_next_on', '>=', $from->toDateString())->whereDate('repeats_next_on', '<=', $to->toDateString())->orderBy('repeats_next_on')->limit(50)->get()->toBase()
+            ->filter(fn (BusinessProcess $p): bool => $this->access->canStartRun($user, $p->setRelation('team', $team)))
+            ->map(fn (BusinessProcess $p): array => [
+                'at' => $day($p->repeats_next_on), 'timed' => false, 'title' => $p->name, 'why' => 'Comes round', 'url' => route('business.processes.show', [$team, $p]), 'late' => false,
+            ]) : collect();
+
+        return $bookings->concat($steps)->concat($follow)->concat($rounds)->sortBy(fn (array $e): array => [$e['at']->toDateString(), $e['timed'] ? 0 : 1, $e['at']->format('H:i')])->values();
     }
 
     /** @return Builder<ProcessRunStep> open steps of the business's open runs */

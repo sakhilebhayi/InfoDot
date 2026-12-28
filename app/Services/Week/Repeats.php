@@ -42,8 +42,14 @@ class Repeats
      */
     public static function suggestion(BusinessProcess $process): ?array
     {
+        return self::usually($process->sourceTemplate->slug ?? '');
+    }
+
+    /** @return array{rhythm: string, note: string}|null how often a library process usually comes round */
+    public static function usually(string $slug): ?array
+    {
         self::$suggestions ??= (array) require database_path('journey/rhythms.php');
-        $found = self::$suggestions[$process->sourceTemplate->slug ?? ''] ?? null;
+        $found = self::$suggestions[$slug] ?? null;
 
         return $found === null ? null : ['rhythm' => $found[0], 'note' => $found[1]];
     }
@@ -108,7 +114,8 @@ class Repeats
 
     /**
      * Starts what the business said may start by itself, in the name of the person who said so. One whose last run is still open, or that
-     * needs a person chosen first, is left to be offered instead.
+     * needs a person chosen first, is left to be offered instead. A list of the usual week (G7) is about its own day, so a new one takes the
+     * place of one that was not finished.
      */
     public function startDue(Team $team): int
     {
@@ -117,12 +124,19 @@ class Repeats
         foreach ($this->due($team)->where('repeats_start', true)->whereNotNull('repeats_by')->with('team')->limit(self::LIMIT)->get() as $process) {
             $by = User::find($process->repeats_by);
 
-            if ($by === null || ! $this->access->canStartRun($by, $process) || $process->runs()->where('status', ProcessRun::OPEN)->exists()) {
+            if ($by === null || ! $this->access->canStartRun($by, $process) || ($process->usual === null && $process->runs()->where('status', ProcessRun::OPEN)->exists())) {
                 continue;
             }
 
             try {
-                $started += $this->start($process, $by) === null ? 0 : 1;
+                $before = $process->usual === null ? collect() : $process->runs()->where('status', ProcessRun::OPEN)->get();
+                $run = $this->start($process, $by);
+
+                // Only once the new one is there, so a page opened twice at the same time never closes it.
+                if ($run !== null) {
+                    $before->each(fn (ProcessRun $old) => $this->processes->cancelRun($old, $by));
+                    $started++;
+                }
             } catch (ValidationException) {
                 continue;
             }
@@ -150,7 +164,7 @@ class Repeats
                     'kind' => 'repeat', 'title' => $p->name,
                     'why' => 'Comes round '.Rhythm::LABELS[$p->repeats].'. '.($on->isSameDay(Rhythm::today()) ? 'Due today.' : 'Due since '.$on->format('j M').'.')
                         .($open !== null ? ' The one started on '.$open->created_at->format('j M').' is still open.' : ($last?->completed_at !== null ? ' Last finished on '.$last->completed_at->format('j M').'.' : '')),
-                    'url' => route('business.processes.show', [$team, $p]),
+                    'url' => $this->listUrl($team, $p) ?? route('business.processes.show', [$team, $p]),
                     // The date is part of the key, so a choice about one month never hides the next.
                     'key' => 'repeat:'.$p->id.':'.$on->toDateString(), 'facts' => [], 'group' => 3, 'repeat' => $p,
                 ];
@@ -177,7 +191,13 @@ class Repeats
         }
 
         return ['kind' => 'step', 'title' => $step->title, 'why' => 'Next in '.$run->process->name.', which comes round '.Rhythm::LABELS[$run->process->repeats].'.',
-            'url' => route('business.processes.run', [$team, $run]).'#step-'.$step->position, 'key' => 'step:'.$step->id, 'facts' => NextSteps::facts($step), 'group' => 3];
+            'url' => $this->listUrl($team, $run->process) ?? route('business.processes.run', [$team, $run]).'#step-'.$step->position, 'key' => 'step:'.$step->id, 'facts' => NextSteps::facts($step), 'group' => 3];
+    }
+
+    /** Where a list of the usual week is ticked off, or null for any other process. */
+    private function listUrl(Team $team, BusinessProcess $process): ?string
+    {
+        return $process->usual !== null && app(UsualWeekFeature::class)->available() ? route('business.usual', $team).'#list-'.$process->uuid : null;
     }
 
     /** @return Builder<BusinessProcess> */

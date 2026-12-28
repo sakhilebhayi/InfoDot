@@ -44,7 +44,9 @@ class WeeklyReview
 
         $last = [self::startOf($monday->subWeek()), self::startOf($monday)->subSecond()];
         $done = $this->mine($this->departments->runs(ProcessRun::where('team_id', $team->id)->where('status', ProcessRun::DONE)->whereBetween('completed_at', $last), $user, $team), $user, $team)
-            ->with('process')->latest('completed_at')->get();
+            ->with('process')->latest('completed_at')->get()
+            // A list of the usual week is finished most days: one line, with how often.
+            ->groupBy(fn (ProcessRun $r): string => $r->process->usual === null ? 'run:'.$r->id : 'list:'.$r->process_id);
         $steps = ProcessRunStep::where('done_by', $user->id)->whereBetween('done_at', $last)->whereHas('run', fn ($q) => $q->where('team_id', $team->id))->count();
         $open = $this->open($team, $user, self::startOf($monday));
         $coming = $this->coming($team, $user, $monday);
@@ -55,7 +57,7 @@ class WeeklyReview
 
         return [
             'from' => $monday->subWeek(), 'to' => $monday->subDay(),
-            'finished' => $done->take(self::LIMIT)->map(fn (ProcessRun $r): array => ['title' => self::name($r), 'url' => route('business.processes.run', [$team, $r])])->values()->all(),
+            'finished' => $done->take(self::LIMIT)->map(fn (Collection $runs): array => ['title' => self::name($runs->first()).($runs->count() > 1 ? ', '.$runs->count().' times' : ''), 'url' => route('business.processes.run', [$team, $runs->first()])])->values()->all(),
             'finished_total' => $done->count(),
             'steps' => $steps,
             'open' => $open->take(self::LIMIT)->values()->all(),
@@ -77,7 +79,9 @@ class WeeklyReview
      */
     private function open(Team $team, User $user, CarbonImmutable $before): Collection
     {
-        return $this->mine($this->departments->runs(ProcessRun::where('team_id', $team->id)->where('status', ProcessRun::OPEN)->where('created_at', '<', $before), $user, $team), $user, $team)
+        return $this->mine($this->departments->runs(ProcessRun::where('team_id', $team->id)->where('status', ProcessRun::OPEN)->where('created_at', '<', $before)
+            // The next list takes its place, so an old one is not left over work.
+            ->whereHas('process', fn ($q) => $q->whereNull('usual')), $user, $team), $user, $team)
             ->with(['process', 'steps'])->latest('id')->get()->toBase()->map(function (ProcessRun $run) use ($team): array {
                 $late = $run->steps->filter(fn (ProcessRunStep $s) => $s->isOverdue())->count();
                 $held = $run->steps->filter(fn (ProcessRunStep $s) => $s->isHeld())->groupBy('hold')->map->count();
@@ -107,7 +111,8 @@ class WeeklyReview
             ->whereHas('run', fn ($q) => $q->where('team_id', $team->id)->where('status', ProcessRun::OPEN))->with('run.process')->orderBy('due_on')->limit(self::LIMIT)->get()->toBase()
             ->map(fn (ProcessRunStep $s): array => ['on' => $s->due_on->toDateString(), 'title' => $s->title, 'url' => route('business.processes.run', [$team, $s->run]).'#step-'.$s->position, 'note' => 'Due '.$s->due_on->format('l j M')]);
 
-        $repeats = $this->departments->processes(BusinessProcess::where('team_id', $team->id)->where('status', BusinessProcess::APPROVED)->whereNotNull('repeats'), $user, $team)
+        $repeats = $this->departments->processes(BusinessProcess::where('team_id', $team->id)->where('status', BusinessProcess::APPROVED)->whereNotNull('repeats')
+            ->where(fn ($q) => $q->whereNull('usual')->orWhereNotIn('repeats', Rhythm::DAYS)), $user, $team)
             ->whereDate('repeats_next_on', '>=', $days[0])->whereDate('repeats_next_on', '<=', $days[1])->orderBy('repeats_next_on')->limit(self::LIMIT)->get()->toBase()
             ->filter(fn (BusinessProcess $p) => $this->access->canStartRun($user, $p->setRelation('team', $team)))
             ->map(fn (BusinessProcess $p): array => ['on' => $p->repeats_next_on->toDateString(), 'title' => $p->name, 'url' => route('business.processes.show', [$team, $p]), 'note' => 'Comes round '.$p->repeats_next_on->format('l j M')]);

@@ -44,6 +44,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $repeats_next_on
  * @property bool $repeats_start
  * @property int|null $repeats_by
+ * @property string|null $usual the list of database/journey/usual_week.php it was made from
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read Team $team

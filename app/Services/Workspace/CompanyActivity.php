@@ -93,6 +93,9 @@ class CompanyActivity
     private function processEvents(Team $team, User $user, Carbon $since, Carbon $until): array
     {
         $events = BusinessProcessEvent::where('team_id', $team->id)->where('created_at', '>=', $since)->where('created_at', '<', $until)
+            // Every tick of a daily list would push the rest off the page: only that it was finished is news.
+            ->where(fn ($q) => $q->whereNotIn('action', ['run_started', 'step_done', 'step_reopened', 'run_cancelled'])
+                ->orWhereNotIn('process_id', BusinessProcess::select('id')->where('team_id', $team->id)->whereNotNull('usual')))
             ->with(['user:id,name', 'run:id,uuid,process_id,status'])->latest('id')->limit(200)->get();
         $processes = BusinessProcess::whereIn('id', $events->pluck('process_id')->unique())->get()->keyBy('id')
             ->filter(fn (BusinessProcess $p) => $this->access->canView($user, $p->setRelation('team', $team)));

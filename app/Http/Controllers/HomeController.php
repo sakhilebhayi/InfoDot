@@ -18,6 +18,8 @@ use App\Services\Knowledge\FieldQuestions;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Week\Repeats;
+use App\Services\Week\UsualWeek;
+use App\Services\Week\UsualWeekFeature;
 use App\Services\Week\WeekFeature;
 use App\Services\Week\WeeklyReview;
 use App\Services\Workspace\CompanyActivity;
@@ -195,6 +197,7 @@ class HomeController extends Controller
         $panels = app(HomePanels::class);
         $skill = $home['view'] === HomeStage::SKILL;
         $projects = ! $skill && $home['works'] === 'projects';
+        $usual = ! $skill && app(UsualWeekFeature::class)->available();
 
         return [
             'now' => $panels->now($team),
@@ -203,7 +206,9 @@ class HomeController extends Controller
             'days' => $skill || $projects ? [] : $panels->week($team, $user),
             'weeks' => $projects ? $panels->weeks($team, $user) : [],
             'crew' => $home['view'] === HomeStage::PEOPLE && $manages ? $panels->people($team, $user, $staff) : null,
-            'dailyList' => ! $skill && $manages && $home['works'] === 'counter' ? $panels->dailyList($team, $user) : null,
+            // Guided onboarding G7: the lists of the usual week take the place of the one shop list.
+            'usual' => $usual ? app(UsualWeek::class)->summary($team, $user) : null,
+            'dailyList' => ! $usual && ! $skill && $manages && $home['works'] === 'counter' ? $panels->dailyList($team, $user) : null,
         ];
     }
 
