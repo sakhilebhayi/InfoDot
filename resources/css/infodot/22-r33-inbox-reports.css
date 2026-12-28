@@ -41,8 +41,8 @@
 .ix-inrow__side { display: grid; justify-items: end; gap: 8px; padding-top: 1px; }
 .ix-inrow__side time { font-size: var(--dot-text-body-sm-size); color: var(--ix-text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ix-inrow__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 10px; }
-.ix-inrow__new { display: inline-flex; align-items: center; gap: 6px; font-size: var(--dot-text-body-sm-size); font-weight: 600; color: var(--ix-knowledge); }
-.ix-inrow__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ix-inrow__new { display: inline-flex; align-items: center; gap: 6px; font-size: var(--dot-text-body-sm-size); font-weight: 600; color: var(--ix-text); }
+.ix-inrow__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ix-knowledge); }
 .ix-inrow.is-unread .ix-inrow__subject { font-weight: 700; }
 .ix-inrow.is-unread .ix-inrow__preview { color: var(--ix-text-2); }
 .ix-inrow.is-unread .ix-inrow__side time { color: var(--ix-text); font-weight: 600; }

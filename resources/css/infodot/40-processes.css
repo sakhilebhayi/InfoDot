@@ -84,7 +84,8 @@
 .ix-deptpage .ix-procpage__main { max-width: none; }
 .ix-deptpage .ix-prochistory .ix-hint { margin: 0; }
 .ix-depts .ix-hint > a, .ix-depts .sub > a { text-decoration: underline; text-underline-offset: 3px; }
-.ix-measures .sub { overflow: visible; white-space: normal; text-wrap: pretty; }
+[data-department-library] li a { display: inline-block; padding-block: 4px; }
+.ix-measures .sub, [data-departments-off] .sub { overflow: visible; white-space: normal; text-wrap: pretty; }
 .ix-measures td { vertical-align: top; }
 .ix-measures td.num, .ix-measures th.num, .ix-measures td.muted { white-space: nowrap; }
 .ix-measures__amount { display: block; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
