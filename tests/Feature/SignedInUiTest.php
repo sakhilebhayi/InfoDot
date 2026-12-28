@@ -59,9 +59,9 @@ class SignedInUiTest extends TestCase
     public function test_signed_in_pages_carry_none_of_the_old_palette(): void
     {
         $user = $this->member();
-        $this->question($user);
+        $question = $this->question($user);
 
-        foreach (['/questions', '/questions/ask', '/question/view/1', '/solutions', '/solution/create', '/platforms'] as $url) {
+        foreach (['/questions', '/questions/ask', '/question/view/'.$question->id, '/solutions', '/solution/create', '/platforms'] as $url) {
             $html = $this->actingAs($user)->get($url)->assertOk()->getContent();
 
             foreach (['Manrope', 'Baloo', 'Nunito', 'Hanken', '#2962ff', '#b6c4ff', 'backdrop-filter', 'material-symbols-outlined', 'fa fa-'] as $old) {

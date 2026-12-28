@@ -38,7 +38,7 @@ foreach ($mine as $file) {
 }
 
 $php = $xpath->query('//php')->item(0);
-foreach (['DB_CONNECTION' => 'mysql', 'DB_DATABASE' => 'testing', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '3306', 'DB_USERNAME' => 'root', 'DB_PASSWORD' => 'root'] as $name => $value) {
+foreach (['DB_CONNECTION' => 'mysql', 'DB_DATABASE' => 'testing', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '3306', 'DB_USERNAME' => 'root', 'DB_PASSWORD' => 'root', 'SEARCH_FULLTEXT' => 'false'] as $name => $value) {
     $setting = $xpath->query("//php/server[@name='$name']")->item(0) ?? $php->appendChild($xml->createElement('server'));
     $setting->setAttribute('name', $name);
     $setting->setAttribute('value', $value);

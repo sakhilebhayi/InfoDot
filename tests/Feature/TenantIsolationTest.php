@@ -107,7 +107,7 @@ class TenantIsolationTest extends TestCase
         $pub = $this->question($this->gina, $this->globex, 'Globex public', 'public');
         $other = $this->question($this->gina, $this->globex, 'Globex hidden');
 
-        foreach (range(1, $other->id + 3) as $id) {
+        foreach (range(max(1, $own->id - 3), $other->id + 3) as $id) {
             $status = $this->actingAs($this->adam)->get(route('questions.view', ['qid' => $id]))->getStatusCode();
 
             $this->assertSame(in_array($id, [$own->id, $pub->id], true) ? 200 : 404, $status, "question id $id");

@@ -233,8 +233,8 @@ class SmallModelsAPinTest extends TestCase
         $hour = $hour->fresh();
 
         $this->assertSame(3, $hour->weekday);
-        $this->assertSame('09:00', $hour->starts_at);
-        $this->assertSame('17:00', $hour->ends_at);
+        $this->assertSame('09:00', substr($hour->starts_at, 0, 5), 'MariaDB gives the seconds as well');
+        $this->assertSame('17:00', substr($hour->ends_at, 0, 5));
         $this->assertInstanceOf(BelongsTo::class, $hour->team());
         $this->assertTrue($hour->team->is($team));
         $this->assertInstanceOf(BelongsTo::class, $hour->provider());

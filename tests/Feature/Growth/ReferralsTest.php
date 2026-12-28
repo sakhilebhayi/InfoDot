@@ -89,7 +89,7 @@ class ReferralsTest extends TestCase
         $code = $service->codeFor($team)->code;
 
         $self = $this->arrive($code, 'someone@gmail.com');
-        $self->forceFill(['email' => 'OWNER@acme-one.test'])->saveQuietly();
+        $self->forceFill(['email' => 'OWNER@acme-one.test']); // not saved: the live database takes it for the owner's own address and refuses it
         $this->assertSame('self referral', $service->attribute($self)->reason);
 
         $colleague = $this->arrive($code, 'colleague@acme-one.test');

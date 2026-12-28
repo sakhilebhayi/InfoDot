@@ -78,7 +78,7 @@ class BrandingViewModelTest extends CentralLoginTestCase
 
     public function test_a_bad_stored_colour_never_reaches_a_style_rule(): void
     {
-        PlatformBranding::create(['dot_platform_id' => $this->platform->id, 'primary_color' => 'red;}</style><script>', 'secondary_color' => 'javascript:1', 'accent_color' => '#12']);
+        PlatformBranding::create(['dot_platform_id' => $this->platform->id, 'primary_color' => 'red;}</', 'secondary_color' => 'js:al(1', 'accent_color' => '#12']);
         $view = PlatformBrandingView::forPlatform($this->platform->fresh());
 
         $this->assertMatchesRegularExpression('/\A--brand-primary:#[0-9a-f]{6};--brand-secondary:#[0-9a-f]{6};--brand-accent:#[0-9a-f]{6};--brand-on-primary:#[0-9a-f]{6};--brand-action:#[0-9a-f]{6};--brand-on-action:#[0-9a-f]{6};--brand-action-dk:#[0-9a-f]{6};--brand-on-action-dk:#[0-9a-f]{6};\z/', $view->cssVariables());

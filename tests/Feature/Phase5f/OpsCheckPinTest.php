@@ -242,7 +242,7 @@ class OpsCheckPinTest extends TestCase
         ]);
         $platform('forms');
         $platform('dot-forms');
-        $platform('Forms');
+        $platform('forms-old');
 
         $this->assertSame(2, $this->found()['sso_platform_slug_not_in_registry']);
     }

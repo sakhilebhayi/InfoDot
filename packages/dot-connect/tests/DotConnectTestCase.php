@@ -10,6 +10,7 @@ use Dot\Connect\DotConnectServiceProvider;
 use Dot\Connect\Tests\Support\FakeHub;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -37,6 +38,11 @@ abstract class DotConnectTestCase extends TestCase
         // The package's own table: created here when the host's migration run happened before the provider was registered.
         if (! Schema::hasTable('dotconnect_events')) {
             $this->artisan('migrate', ['--path' => dirname(__DIR__).'/database/migrations', '--realpath' => true, '--no-interaction' => true]);
+
+            // Making a table ends the open transaction on MySQL and MariaDB: open it again, or this test's rows would stay for the next one.
+            if (! DB::connection()->getPdo()->inTransaction()) {
+                DB::connection()->getPdo()->beginTransaction();
+            }
         }
 
         // The suite tests the package as a platform that has built nothing yet, whatever the host itself offers.

@@ -66,7 +66,7 @@ class DirectoryPagingTest extends TestCase
             DB::flushQueryLog();
             DB::enableQueryLog();
             $this->get($url)->assertOk()->assertSee('Firm 01');
-            $n = collect(DB::getQueryLog())->filter(fn (array $q) => str_contains(strtolower($q['query']), 'count(*) as aggregate from "teams"'))->count();
+            $n = collect(DB::getQueryLog())->filter(fn (array $q) => str_contains(str_replace('`', '"', strtolower($q['query'])), 'count(*) as aggregate from "teams"'))->count();
             DB::disableQueryLog();
 
             return $n;

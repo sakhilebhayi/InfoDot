@@ -342,6 +342,18 @@ jobs:
           CACHE_DRIVER: file
         run: php tools/mysql-sign-in-limit-test.php
 
+      # Live, both search boxes ask the database's word index, which the test suite cannot (it never commits its rows).
+      - name: Search on MariaDB (the word index the live search uses)
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: infodot_ci
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          CACHE_DRIVER: array
+        run: php tools/mysql-search-test.php
+
       # The demonstration content (R-49) is installed on the live site and must come off it exactly. The suite proves that on SQLite; this proves
       # it on MariaDB with the real commands: refused without --force in production, installed, the two companies listed for a visitor, a second
       # install creates nothing, and after demo:remove every table's row count equals the count before. Files go to storage/ in the checkout.

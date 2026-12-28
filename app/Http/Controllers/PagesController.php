@@ -121,7 +121,7 @@ class PagesController extends Controller
         $solutions = Solutions::query();
         $questions = Questions::query();
 
-        if ($textSearch && $driver === 'sqlite') {
+        if ($textSearch && ($driver === 'sqlite' || ($driver === 'mysql' && ! config('search.fulltext')))) {
             $solutions->where(function ($query) use ($search_term) {
                 $query->where('solution_title', 'like', "%{$search_term}%")
                     ->orWhere('solution_description', 'like', "%{$search_term}%")

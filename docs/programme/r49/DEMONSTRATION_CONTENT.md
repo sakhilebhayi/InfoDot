@@ -127,7 +127,7 @@ install and remove, every table holds the number of rows it held before, and bot
 - A real person's notice about demonstration content ("someone answered your question", where the answer was a
   demonstration account's) is removed with the content. A notice that points at a demonstration question itself
   stays and reads "no longer available".
-- Engines: the test suite runs on SQLite. On MySQL, the CI job "migrations on MySQL" runs
+- Engines: the test suite runs on SQLite. On MariaDB, which the live site runs, the CI job "migrations on MySQL" (the name is older) runs
   `tools/mysql-demo-content-test.php`: the real commands in production mode, the two companies listed for a
   visitor, a second install that creates nothing, and every table's row count restored after `demo:remove`.
 

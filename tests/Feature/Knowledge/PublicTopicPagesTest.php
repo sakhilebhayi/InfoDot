@@ -12,6 +12,7 @@ use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Tests\Feature\Knowledge\Concerns\MakesCommunity;
 use Tests\Feature\Knowledge\Concerns\MakesTopics;
 use Tests\TestCase;
@@ -97,8 +98,9 @@ class PublicTopicPagesTest extends TestCase
         }
 
         $first = $this->get('/topics/pricing')->assertOk()->getContent();
-        $this->assertStringContainsString('Pricing question 040', $first);
-        $this->assertStringNotContainsString('Pricing question 041', $first);
+        $list = Str::after($first, '<main'); // the search box above it suggests recent questions of its own
+        $this->assertStringContainsString('Pricing question 040', $list);
+        $this->assertStringNotContainsString('Pricing question 041', $list);
         $this->assertStringContainsString('<link rel="next" href="'.url('/topics/pricing').'?page=2">', $first);
 
         $second = $this->get('/topics/pricing?page=2')->assertOk()->getContent();
