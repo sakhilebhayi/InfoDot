@@ -39,7 +39,9 @@ class ProcessInsights
     public function for(Team $team, User $user): array
     {
         $processes = $this->departments->processes(BusinessProcess::where('team_id', $team->id), $user, $team)->whereNotNull('current_version_id')
-            ->where('status', '!=', BusinessProcess::RETIRED)->orderBy('name')->get();
+            ->where('status', '!=', BusinessProcess::RETIRED)
+            // A list of the usual week is replaced by the next one, finished or not: counted here it would read as work given up.
+            ->whereNull('usual')->orderBy('name')->get();
 
         return $processes->map(fn (BusinessProcess $p) => $this->process($p))
             ->sortByDesc(fn (array $i) => [$i['enough'] ? 1 : 0, count($i['suggestions']), $i['finished']])

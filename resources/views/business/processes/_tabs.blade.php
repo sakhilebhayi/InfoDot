@@ -9,6 +9,9 @@
     @if (app(\App\Services\Journey\JourneyDeskFeature::class)->available())
         <a class="ix-pill" href="{{ route('business.journey.setup', $team) }}">Where we stand</a>
     @endif
+    @if (app(\App\Services\Week\UsualWeekFeature::class)->available())
+        <a class="ix-pill" href="{{ route('business.usual', $team) }}">The usual week</a>
+    @endif
     @if (app(\App\Services\Decisions\DecisionsFeature::class)->available())
         <a class="ix-pill" href="{{ route('business.decisions', $team) }}">Decisions</a>
     @endif

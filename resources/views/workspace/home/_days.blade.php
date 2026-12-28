@@ -24,6 +24,7 @@
                 </li>
             @endforeach
         </ol>
+        @include('workspace.home._usual')
         @include('workspace.home._works')
     </section>
 @else
@@ -53,6 +54,7 @@
                 </li>
             @endforeach
         </ol>
+        @include('workspace.home._usual')
         @if ($dailyList)
             <p class="ix-hs-note">A shop runs on the same list every morning and evening. <a href="{{ $dailyList }}">Write your opening and closing list</a></p>
         @endif

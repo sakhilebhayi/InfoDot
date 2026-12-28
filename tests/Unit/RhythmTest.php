@@ -16,6 +16,8 @@ class RhythmTest extends TestCase
         return [
             'the next day, over a year end' => ['daily', '2026-12-01', '2026-12-31', '2027-01-01'],
             'a weekday after a Friday' => ['weekdays', '2027-01-01', '2027-01-01', '2027-01-04'],
+            'a Saturday, for six days' => ['six_days', '2027-01-01', '2027-01-01', '2027-01-02'],
+            'never a Sunday, for six days' => ['six_days', '2027-01-01', '2027-01-02', '2027-01-04'],
             'a week, over a year end' => ['weekly', '2026-12-28', '2026-12-28', '2027-01-04'],
             'a week, late by days' => ['weekly', '2027-01-04', '2027-01-13', '2027-01-18'],
             'missed weeks count once' => ['weekly', '2027-01-04', '2027-03-01', '2027-03-08'],

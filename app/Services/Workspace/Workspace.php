@@ -14,6 +14,7 @@ use App\Services\Departments\DepartmentAccess;
 use App\Services\Enquiries\CustomerSupport;
 use App\Services\Enquiries\SalesPipeline;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Week\UsualWeekFeature;
 use App\Support\PlatformCategories;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -82,7 +83,9 @@ class Workspace
      */
     public function processes(Team $team, User $user): array
     {
-        return app(DepartmentAccess::class)->runs(ProcessRun::query()->where('team_id', $team->id)->where('status', ProcessRun::OPEN), $user, $team)
+        return app(DepartmentAccess::class)->runs(ProcessRun::query()->where('team_id', $team->id)->where('status', ProcessRun::OPEN)
+            // The lists of the usual week have a page of their own, and a new one every day would push the real work out.
+            ->when(app(UsualWeekFeature::class)->available(), fn (Builder $q) => $q->whereHas('process', fn (Builder $p) => $p->whereNull('usual'))), $user, $team)
             ->with('process')
             ->withCount(['steps', 'steps as done_count' => fn (Builder $q) => $q->whereNotNull('done_at')])
             ->latest()->limit(self::LIMIT * 2)->get()

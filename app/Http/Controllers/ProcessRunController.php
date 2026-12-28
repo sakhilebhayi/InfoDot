@@ -74,8 +74,9 @@ class ProcessRunController extends Controller
             'enquiry' => app(EnquiryProcesses::class)->enquiryFor($run, $user),
             'roleNames' => BusinessProcessController::roles(),
             'next' => app(NextProcesses::class)->after($run),
-            // Guided onboarding G5: the business's answer to whether it worked, behind its own switch.
-            'worked' => app(DidItWorkFeature::class)->available() && $run->status === ProcessRun::DONE ? ['said' => app(Results::class)->aboutRun($run), 'may' => app(Results::class)->maySay($user, $run)] : null,
+            // Guided onboarding G5: the business's answer to whether it worked, behind its own switch. A list that
+            // comes round most days is not asked about.
+            'worked' => app(DidItWorkFeature::class)->available() && $run->status === ProcessRun::DONE && $run->process->usual === null ? ['said' => app(Results::class)->aboutRun($run), 'may' => app(Results::class)->maySay($user, $run)] : null,
         ]);
     }
 

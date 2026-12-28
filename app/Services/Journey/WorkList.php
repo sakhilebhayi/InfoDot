@@ -172,7 +172,9 @@ class WorkList
         $held = $mine('held_by', 'held_at');
 
         // Starting a process is an action too: the first open step of the run they started last.
-        $started = ProcessRun::where('team_id', $team->id)->where('status', ProcessRun::OPEN)->where('started_by', $user->id)->latest('id')->first();
+        $started = ProcessRun::where('team_id', $team->id)->where('status', ProcessRun::OPEN)->where('started_by', $user->id)
+            // One that starts by itself starts in this person's name, and they did nothing.
+            ->whereHas('process', fn ($q) => $q->where('repeats_start', false))->latest('id')->first();
         $firstOpen = $started?->steps()->whereNull('done_at')->orderBy('position')->first();
 
         $last = collect([
@@ -215,7 +217,7 @@ class WorkList
     /** @return Found */
     private function stepLine(Team $team, ProcessRunStep $step, string $why, string $kind): array
     {
-        return ['kind' => $kind, 'title' => $step->title, 'why' => $why, 'url' => route('business.processes.run', [$team, $step->run]).'#step-'.$step->position,
+        return ['kind' => $kind, 'title' => $step->title, 'why' => $why, 'url' => Repeats::listUrl($team, $step->run->process) ?? route('business.processes.run', [$team, $step->run]).'#step-'.$step->position,
             'key' => 'step:'.$step->id, 'facts' => NextSteps::facts($step), 'group' => 2];
     }
 

@@ -41,6 +41,7 @@ use App\Http\Controllers\ProcessInsightsController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\SalesPipelineController;
+use App\Http\Controllers\UsualWeekController;
 use App\Http\Controllers\VerificationDeskController;
 use App\Http\Controllers\WeekController;
 use App\Http\Controllers\WorkChoiceController;
@@ -136,6 +137,14 @@ Route::post('/business/{team:uuid}/work', [WorkChoiceController::class, 'store']
 Route::post('/business/{team:uuid}/work/{choice}/back', [WorkChoiceController::class, 'bringBack'])->whereNumber('choice')->middleware('throttle:60,1,business.work')->name('business.work.back');
 // Guided onboarding G4: the week's review, behind the week switch.
 Route::post('/business/{team:uuid}/week/close', [WeekController::class, 'closeReview'])->middleware('throttle:30,1,business.week')->name('business.week.close');
+
+// Guided onboarding G7: the lists that usually come round in this kind of business, behind their own switch.
+Route::prefix('/business/{team:uuid}/usual-week')->name('business.usual')->controller(UsualWeekController::class)->group(function () {
+    Route::get('/', 'show')->middleware('throttle:60,1,business.usual');
+    Route::post('/', 'take')->middleware('throttle:30,1,business.usual.write')->name('.take');
+    Route::post('/works', 'works')->middleware('throttle:30,1,business.usual.write')->name('.works');
+    Route::post('/runs/{run}', 'tick')->middleware('throttle:60,1,business.usual.tick')->name('.tick');
+});
 
 // Guided onboarding G6: the homepage by stage, behind its own switch.
 Route::prefix('/business/{team:uuid}/home')->name('business.home')->controller(HomeStageController::class)->middleware('throttle:30,1,business.home')->group(function () {

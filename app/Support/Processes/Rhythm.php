@@ -14,6 +14,7 @@ final class Rhythm
     /** How each rhythm reads after "comes round". */
     public const LABELS = [
         'daily' => 'every day',
+        'six_days' => 'every day except Sunday',
         'weekdays' => 'every weekday, Monday to Friday',
         'weekly' => 'every week',
         'monthly' => 'every month',
@@ -21,6 +22,9 @@ final class Rhythm
         'quarterly' => 'every three months',
         'yearly' => 'every year',
     ];
+
+    /** Rhythms that come round on most days of the week. */
+    public const DAYS = ['daily', 'six_days', 'weekdays'];
 
     private const MONTHS = ['monthly' => 1, 'two_monthly' => 2, 'quarterly' => 3, 'yearly' => 12];
 
@@ -35,12 +39,12 @@ final class Rhythm
         return self::today()->startOfWeek(CarbonInterface::MONDAY);
     }
 
-    /** The first date a process comes round, from the day chosen: a weekend day moves to Monday when it runs on weekdays only. */
+    /** The first date a process comes round, from the day chosen: a day it does not run on moves to Monday. */
     public static function first(string $rhythm, CarbonInterface $from): CarbonImmutable
     {
         $day = self::day($from);
 
-        return $rhythm === 'weekdays' && $day->isWeekend() ? $day->next(CarbonInterface::MONDAY) : $day;
+        return ($rhythm === 'weekdays' && $day->isWeekend()) || ($rhythm === 'six_days' && $day->isSunday()) ? $day->next(CarbonInterface::MONDAY) : $day;
     }
 
     /**
@@ -56,7 +60,7 @@ final class Rhythm
             return $from;
         }
 
-        if ($rhythm === 'daily' || $rhythm === 'weekdays') {
+        if (in_array($rhythm, self::DAYS, true)) {
             return self::first($rhythm, $after->addDay());
         }
 
