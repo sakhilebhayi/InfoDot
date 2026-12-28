@@ -27,6 +27,7 @@ use App\Http\Controllers\BusinessTrustDeskController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CapturePreviewController;
 use App\Http\Controllers\CompanyActivityController;
+use App\Http\Controllers\CustomerResultsController;
 use App\Http\Controllers\CustomerTryController;
 use App\Http\Controllers\DecisionsController;
 use App\Http\Controllers\DepartmentController;
@@ -177,6 +178,9 @@ Route::prefix('/business/{team:uuid}/customer-methods/{slug}')->name('business.c
     Route::post('/set-aside', 'setAside')->name('.set-aside');
     Route::post('/bring-back', 'bringBack')->name('.bring-back');
 });
+
+// Customer acquisition C7: what each way of finding customers brought in, behind the customer_results switch.
+Route::get('/business/{team:uuid}/customer-results', CustomerResultsController::class)->middleware('throttle:60,1,business.customer-results')->name('business.customer-results');
 
 // Business Operating System R5: what waits for this person's decision, behind the decisions switch.
 Route::get('/business/{team:uuid}/decisions', [DecisionsController::class, 'show'])->middleware('throttle:60,1,business.decisions')->name('business.decisions');

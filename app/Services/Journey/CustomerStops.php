@@ -24,7 +24,7 @@ use Illuminate\Support\Str;
 class CustomerStops
 {
     /** Below this many people reached, or below the target when that is lower, the figures are too small to say where it stopped. */
-    private const ENOUGH = 10;
+    public const ENOUGH = 10;
 
     /** The most other ways offered. */
     private const WAYS = 3;

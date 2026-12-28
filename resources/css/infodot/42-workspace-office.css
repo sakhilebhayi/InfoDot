@@ -730,3 +730,32 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .ix-yd-rev .ix-yd-rev__more { margin-top: 12px; }
 .ix-yd-rev form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
 .ix-yd-rev form span { color: var(--ix-top-ink-2); font-size: var(--dot-text-caption-size); }
+
+/* What each way of finding customers brought in (customer acquisition C7): one question, its answer, then every way. */
+.cr-totals { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 20px 0 0; padding: 12px 0; border-block: 1px solid var(--ix-rule-strong); list-style: none; }
+.cr-totals b { font-size: var(--dot-text-h4-size); font-variant-numeric: tabular-nums; }
+.cr-ask { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.cr-ask .ix-btn { height: auto; min-height: var(--ix-field-h); padding-block: 6px; }
+.cr-answer { margin: 0; padding: 16px; border-top: 2px solid var(--ix-text); background: var(--ix-panel); }
+.cr-ways { margin: 0; padding: 0; list-style: none; }
+.cr-ways > li { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 6px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ix-rule); }
+.cr-ways p { margin: 0; }
+.cr-ways > li > div > p, .cr-ways small { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.cr-ways small { display: block; font-weight: 400; }
+.cr-ways__name { color: var(--ix-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cr-bar { display: flex; align-items: center; gap: 12px; }
+.cr-bar__fill { flex: none; min-width: 3px; height: 24px; background: var(--ix-knowledge); }
+.cr-bar__n { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cr-bar__n.is-none { flex: 1; color: var(--ix-text-2); font-weight: 400; }
+.cr-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; }
+.cr-path > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 8px 10px; background: var(--ix-panel); }
+.cr-path > .is-stop { background: var(--ix-warn-wash); }
+.cr-path dt { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); }
+.cr-path dd { margin: 0; font-size: var(--dot-text-h4-size); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cr-path dd.is-none { color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); font-weight: 400; line-height: 1.9; }
+.cr-note { margin-top: 16px; max-width: 75ch; }
+@media (max-width: 768px) {
+    .cr-ways > li { grid-template-columns: minmax(0, 1fr); }
+    .cr-ways__name { display: inline-block; padding-block: 6px; }
+    .cr-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
