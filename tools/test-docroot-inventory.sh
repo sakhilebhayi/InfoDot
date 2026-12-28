@@ -6,7 +6,8 @@
 # the whole temp HOME (names, modes, mtimes, contents, link targets) before and after running every layout, and runs the
 # script once more on a HOME made read-only. It cannot show how the real host behaves (LiteSpeed, cPanel, real crontab).
 # shellcheck disable=SC2034
-set -uo pipefail
+# No pipefail: grep -q stops at the first match, the writer is then cut off, and pipefail would report a match as a miss.
+set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 W="$(mktemp -d)"
 trap 'chmod -R u+w "$W" 2>/dev/null; rm -rf "$W"' EXIT
@@ -78,6 +79,14 @@ lacks() { ! printf '%s\n' "$OUT" | grep -Fq -- "$1"; }
 verdict() { printf '%s\n' "$OUT" | grep -F -- "$1: verdict: " | head -1 | sed "s/^$1: verdict: //"; }
 v_is() { [ "$(verdict "$1")" = "$2" ]; }
 v_has() { case "$(verdict "$1")" in *"$2"*) return 0 ;; esac; return 1; }
+
+# ================= 0. The checks themselves: a match early in a long text is a match =================
+LONG="needle
+$(awk 'BEGIN { for (i = 0; i < 20000; i++) print "line " i " padding padding" }')"
+check "self-test: grep -q finds a match early in a long text" "printf '%s\n' \"\$LONG\" 2>/dev/null | grep -q needle"
+for t in "$ROOT"/tools/test-*.sh; do
+  if grep -Eq '[|] *grep -[a-zA-Z]*q' "$t"; then check "self-test: ${t##*/} pipes into grep -q, so it does not set pipefail" "! grep -Eq '^set .*pipefail' '$t'"; fi
+done
 
 # ================= 1. READ-ONLY, static: the script contains no write operation =================
 CODE="$(grep -v '^[[:space:]]*#' "$HOST")"
