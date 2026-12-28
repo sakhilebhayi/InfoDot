@@ -68,6 +68,17 @@ We delete answers older than 24 months the next time anyone saves an answer, so 
 
 We also keep the business's milestones, such as the first time it finished a process or a goal it reached, for as long as the business is on InfoDot.
 
+When a business tries a way of finding customers, it can write down a plan and what came of it: the kind of customer it is for, how many people to reach, by when and what to spend; then how many people it reached, how many answered, were interested and became customers, the hours and money spent, where it got stuck and what it will change next time. All of it is optional, and we ask for numbers and a kind of customer, never for people's names.
+
+- **Who sees it.** People in the business who can see that work, with the name of the person who last filled in the results. Only the owner and administrators see the income.
+- **Where a possible sale came from.** The business can note which way brought a possible sale. The people who can see that sale see it. Others see only the totals the business fills in.
+- **Ways set aside.** If the business says a way is not for it, we keep that choice and who made it.
+- **Who else.** Other businesses do not see any of this, and we do not make shared figures from it.
+
+We keep this for as long as the business is on InfoDot, and delete it with the business. If you close your account, it stays with the business without your name.
+
+If you answer the questions on "Find your customers" without signing in, your answers stay in the address of the page. We do not save them to an account.
+
 ## 8. When you ask a business for something
 
 When you send a business an enquiry through InfoDot, the business keeps the conversation in its inbox. It can also keep notes for itself that you do not see:

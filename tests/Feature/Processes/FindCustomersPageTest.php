@@ -49,6 +49,7 @@ class FindCustomersPageTest extends TestCase
     public function test_the_page_is_closed_and_nothing_points_to_it_until_it_is_switched_on(): void
     {
         $this->publish('getting-found-on-google-maps');
+        PlatformFeature::where('platform_key', 'infodot')->where('key', 'find_customers')->sole()->update(['state' => PlatformFeature::DEVELOPMENT]);
 
         $this->get(route('find-customers'))->assertNotFound();
         $this->get(route('process-library'))->assertOk()->assertDontSee(route('find-customers'));
