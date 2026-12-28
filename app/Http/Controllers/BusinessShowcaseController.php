@@ -15,6 +15,7 @@ use App\Support\Capture\Country;
 use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -249,6 +250,8 @@ class BusinessShowcaseController extends Controller
         ]);
         $this->limit($team->announcements()->showing()->count() < self::MAX_SHOWING_ANNOUNCEMENTS, 'Up to '.self::MAX_SHOWING_ANNOUNCEMENTS.' announcements show at once. Withdraw an older one first.');
 
+        // The day chosen starts at midnight in South Africa, not in universal time.
+        $data['ends_at'] = isset($data['ends_at']) ? Carbon::parse($data['ends_at'], (string) config('app.display_timezone'))->startOfDay()->utc() : null;
         $announcement = new BusinessAnnouncement($data + ['published_at' => now()]);
         $announcement->user_id = $request->user()->id;
         $team->announcements()->save($announcement);

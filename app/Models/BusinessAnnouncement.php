@@ -40,6 +40,18 @@ class BusinessAnnouncement extends Model
         return $this->published_at->lte(now()) && ($this->ends_at === null || $this->ends_at->gt(now()));
     }
 
+    /** The day it was published, in South Africa. */
+    public function publishedOn(): Carbon
+    {
+        return $this->published_at->copy()->timezone((string) config('app.display_timezone'));
+    }
+
+    /** The day it comes down, or came down, in South Africa. */
+    public function endsOn(): ?Carbon
+    {
+        return $this->ends_at?->copy()->timezone((string) config('app.display_timezone'));
+    }
+
     /** @return BelongsTo<Team, $this> */
     public function team(): BelongsTo
     {
