@@ -11,6 +11,8 @@
 .ix-hs-told p { flex: 1 1 360px; margin: 0; max-width: 75ch; font-size: var(--dot-text-body-sm-size); }
 .ix-hs-told div { display: flex; flex-wrap: wrap; gap: 8px; }
 .ix-hs-told form { margin: 0; }
+/* The home page spaces its own parts; the office does not, so the message keeps its distance there. */
+.ix-yd:not(.ix-hs) > .ix-hs-told { margin-bottom: 16px; }
 
 .ix-hs-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 4px 0; }
 .ix-hs-head > div { min-width: 0; }
