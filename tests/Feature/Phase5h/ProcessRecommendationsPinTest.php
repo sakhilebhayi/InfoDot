@@ -500,8 +500,8 @@ class ProcessRecommendationsPinTest extends TestCase
             ['handling-petty-cash', 'wait', 3],
         ], array_map(fn ($i) => [$i['template']->slug, $i['priority'], $i['level']], $result['items']));
         $this->assertSame([
+            ['challenges', 'testing a business idea before spending money, writing a one-page business plan, hiring and onboarding an employee and 6 more'],
             ['offering', 'monthly stock count, taking and fulfilling a customer order, writing and sending a quote and 3 more'],
-            ['challenges', 'forecasting cash flow each month, running the yearly compliance calendar, planning and running a marketing campaign and 2 more'],
             ['employees', 'monthly payroll and EMP201, approving and recording leave, drawing the first organisation chart and roles and 1 more'],
         ], array_map(fn ($q) => [$q['fact'], $q['for_words']], $result['questions']));
     }
