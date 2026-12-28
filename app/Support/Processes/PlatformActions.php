@@ -78,6 +78,14 @@ final class PlatformActions
         'sheet.start_up_costs' => ['platform' => 'sheet', 'label' => 'Start from the start-up costs and first budget template', 'path' => '/spreadsheets/create?template=start-up-costs'],
         'sheet.monthly_budget' => ['platform' => 'sheet', 'label' => 'Start from the monthly business budget template', 'path' => '/spreadsheets/create?template=monthly-budget'],
         'sheet.employee_register' => ['platform' => 'sheet', 'label' => 'Start from the employee register template', 'path' => '/spreadsheets/create?template=employee-register'],
+        // Customer acquisition C5: the words and pages for winning customers (December 2026).
+        'docs.marketing_permission_request' => ['platform' => 'docs', 'label' => 'Start from the marketing permission request template', 'path' => '/documents?gallery=1&template=marketing-permission-request'],
+        'docs.sales_call_guide' => ['platform' => 'docs', 'label' => 'Start from the sales call guide template', 'path' => '/documents?gallery=1&template=sales-call-guide'],
+        'docs.introduction_request' => ['platform' => 'docs', 'label' => 'Start from the introduction request template', 'path' => '/documents?gallery=1&template=introduction-request'],
+        'docs.referral_partner_agreement' => ['platform' => 'docs', 'label' => 'Start from the referral partner agreement template', 'path' => '/documents?gallery=1&template=referral-partner-agreement'],
+        'sheet.lead_sheet' => ['platform' => 'sheet', 'label' => 'Start from the lead sheet template', 'path' => '/spreadsheets/create?template=lead-sheet'],
+        'sheet.new_customer_cost_calculator' => ['platform' => 'sheet', 'label' => 'Start from the new customer cost calculator', 'path' => '/spreadsheets/create?template=new-customer-cost-calculator'],
+        'forms.marketing_permission' => ['platform' => 'forms', 'label' => 'Start from the marketing permission form', 'path' => '/templates?template=marketing-permission'],
     ];
 
     /**

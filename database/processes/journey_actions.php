@@ -114,4 +114,13 @@ return [
     'pricing-a-building-job-from-the-drawings' => [[3, 'Measure the quantities, trade by trade', 'sheet.new_spreadsheet']],
     'keeping-a-daily-site-diary' => [[0, 'Choose who writes the diary and what every page must show', 'forms.new_form']],
     'handling-changes-and-claiming-progress-payments' => [[7, 'Send the claim, invoice the approved amount and follow up', 'finance.new_invoice'], [8, 'Keep a change register and a claim register for each job', 'sheet.new_spreadsheet']],
+    // Customer acquisition C5: the scripts and worksheets for ways of finding customers.
+    'asking-customers-for-introductions' => [[1, 'Write the message a customer can pass on', 'docs.introduction_request'], [7, 'Record each introduction', 'sheet.lead_sheet']],
+    'working-with-referral-partners' => [[3, 'Agree on one page', 'docs.referral_partner_agreement'], [6, 'Record what goes both ways', 'sheet.lead_sheet']],
+    'networking-to-find-customers' => [[5, 'Ask before you take details', 'sheet.lead_sheet'], [7, 'Count and choose', 'sheet.new_customer_cost_calculator']],
+    'visiting-businesses-to-sell' => [[6, 'Write down each visit before the next one', 'sheet.lead_sheet'], [8, 'Look at the numbers each week', 'sheet.new_customer_cost_calculator']],
+    'asking-permission-to-send-marketing-messages' => [[3, 'Write the request', 'docs.marketing_permission_request'], [5, 'Record every answer', 'sheet.lead_sheet'], [9, 'Decide after fifty', 'sheet.new_customer_cost_calculator']],
+    'phoning-people-who-agreed-to-a-call' => [[2, 'Prepare one page for the call', 'docs.sales_call_guide'], [7, 'Write it down and send what you promised', 'sheet.lead_sheet']],
+    'getting-found-on-google-maps' => [[8, 'Compare it with your other ways', 'sheet.new_customer_cost_calculator']],
+    'winning-customers-on-whatsapp' => [[6, 'Ask before you send offers', 'forms.marketing_permission']],
 ];
