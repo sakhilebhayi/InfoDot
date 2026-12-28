@@ -252,7 +252,10 @@ BizPortal: https://www.bizportal.gov.za/
 SARS, VAT: https://www.sars.gov.za/types-of-tax/value-added-tax/
 NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
 SEDFA: https://www.sedfa.org.za/
+
+## Sources: finding customers and consent
 Protection of Personal Information Act, section 69 (consent for electronic marketing), Acts Online: https://www.acts.co.za/protection-of-personal-information-act-2013/69__direct_marketing_by_means_
 Information Regulator, Guidance Note on Direct Marketing (3 December 2024): https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf
 National Consumer Commission, closing date for direct marketer registration (14 December 2026): https://thencc.org.za/ncc-extends-closing-date-for-direct-marketer-registration/
+
 Last reviewed: 2026-12-26.
