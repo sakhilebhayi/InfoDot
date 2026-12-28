@@ -1,6 +1,8 @@
 @php
     $texts = array_map(fn ($s) => $s, $this->industry['searches']);
     $team = auth()->user()?->currentTeam;
+    // Files and Documents answer a moment after the rest.
+    $looking = mb_strlen(trim($query)) >= 3 && $externalFor !== trim($query);
 
     // The attributes InfoDot's search input has always had (Alpine's placeholder rotation, Livewire's model with the configured
     // debounce, the arrow-key and Enter handlers). A component tag cannot take an attribute whose NAME holds a Blade echo
@@ -68,8 +70,8 @@
                     <p class="dsr-foot">Nothing matches &ldquo;{{ $query }}&rdquo;. Try fewer words, or ask it as a question.</p>
                 @endif
                 {{-- Files and Documents answer a moment later; the key restarts the load for each new query. --}}
-                @if(mb_strlen(trim($query)) >= 3 && $externalFor !== trim($query))
-                    <div wire:key="ext-{{ trim($query) }}" wire:init="loadExternal" class="dsr-foot" aria-live="polite">Looking in Files and Documents&hellip;</div>
+                @if($looking)
+                    <div wire:key="ext-{{ trim($query) }}" wire:init="loadExternal" class="dsr-foot" aria-hidden="true">Looking in Files and Documents&hellip;</div>
                 @endif
                 @php($lastKind = null)
                 @foreach($this->items as $i => $item)
@@ -93,4 +95,6 @@
             @endif
         </x-slot:results>
     </x-dot.search>
+    {{-- Said to a screen reader from here: a list of suggestions may hold suggestions only, not an announcement. --}}
+    <p class="dsr-sr" role="status">{{ $looking ? 'Looking in Files and Documents…' : '' }}</p>
 </div>
