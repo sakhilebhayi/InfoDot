@@ -17,6 +17,7 @@ use App\Services\Week\Repeats;
 use App\Services\Week\UsualWeek;
 use App\Services\Week\WeeklyReview;
 use App\Services\Workspace\CompanyActivity;
+use App\Services\Workspace\HomeStage;
 use App\Services\Workspace\Workspace;
 use App\Support\BusinessKinds;
 use App\Support\Processes\TemplateDrafts;
@@ -411,6 +412,13 @@ class UsualWeekTest extends TestCase
             $this->page()->assertNotFound();
             $this->take('shop-open', 'daily')->assertNotFound();
             $this->switches([$switch], 'available');
+        }
+    }
+
+    public function test_every_group_says_how_such_a_business_usually_works(): void
+    {
+        foreach (UsualWeek::all()['groups'] as $name => $group) {
+            $this->assertArrayHasKey($group['works'], HomeStage::WAYS, $name);
         }
     }
 }

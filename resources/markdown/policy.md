@@ -1,4 +1,4 @@
-_Last updated: 27 December 2026_
+_Last updated: 28 December 2026_
 
 This Privacy Policy explains how **BluePin Inc** ("BluePin", "we", "us", "our"), the company responsible for InfoDot, collects, uses, stores, and shares personal information when you use InfoDot and any platform in the Dot Ecosystem that signs you in through InfoDot. It is written to align with South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
 
@@ -28,6 +28,7 @@ We process personal information to:
 - keep InfoDot secure, prevent abuse, and enforce our [Terms & Conditions](/terms);
 - send you the InfoDot Business Growth Digest (business answers, processes and news about InfoDot and the Dot platforms), by email or inside InfoDot, only if you chose to receive it;
 - answer the questions you ask the Business Guide, and learn which parts of InfoDot people find hard to use;
+- ask whether a guide or process worked, offer help when it did not, and learn which ones need improving;
 - respond when you contact us; and
 - meet our legal obligations.
 
@@ -49,15 +50,31 @@ When you move a line on your list to a later date, put it first or say it is not
 
 One kind is kept longer. What an owner or administrator says about a process of your business journey is saved with the business's journey answers, and stays there until someone changes it.
 
-## 7. Ecosystem single sign-on
+When you close the short review of a week, we keep the date of that week, so the review does not open again. We keep only the last one, and it is deleted with your account or the business.
+
+When someone sets a process to come round again, the business keeps how often it does. If it is set to start by itself, we also keep who chose that, because the work is started in their name. The business's history shows who changed it.
+
+## 7. Whether something worked
+
+When you finish a process, or come back to a guide you saved, we ask whether it worked. You do not have to answer.
+
+- **About a process.** Only the business's owner, administrators and managers can answer. The answer, what went wrong if you wrote it, who answered and the date are seen by people in the business who can see that work.
+- **About a guide.** Your answer, and what you wrote, is seen only by you. It is not shown on the guide's page and its author is not told. The separate button "I tried this and it works" does show your name on that page, and you choose whether to press it.
+- **What InfoDot's moderators see.** Only totals for each guide or process, and only once five different businesses have answered about it. They do not see names, businesses or anything you wrote.
+
+We delete answers older than 24 months the next time anyone saves an answer, so one can stay a little longer when InfoDot is quiet. Answers about a guide are deleted with your account. An answer about a business's process stays with the business, without your name.
+
+We also keep the business's milestones, such as the first time it finished a process or a goal it reached, for as long as the business is on InfoDot.
+
+## 8. Ecosystem single sign-on
 
 When you use InfoDot to sign in to another Dot Ecosystem platform, InfoDot issues that platform a short-lived, single-use authentication token (valid for a few minutes, scoped to a single permission, and deleted immediately after use). This token lets the connected platform confirm who you are without you re-entering a password — it does not hand your password to the connected platform, and every connected platform is itself a Dot Ecosystem product bound by this same Privacy Policy.
 
-## 8. Cookies
+## 9. Cookies
 
 InfoDot uses a small number of strictly necessary cookies to keep you signed in and to protect your account and forms from cross-site attacks, and one optional first-party cookie that remembers a referral code or campaign tag for up to 30 days when you arrive through a tagged link. See our [Cookie Policy](/cookies) for the full list and what each one does.
 
-## 9. How long we keep your information
+## 10. How long we keep your information
 
 We keep your account information for as long as your account is active. If you delete your account, we remove your personal account information; content you posted publicly (Questions, Solutions, comments) may be retained in de-identified or attributed-to-a-deleted-account form so that discussions other members relied on remain intact, unless you specifically ask us to remove individual posts as well.
 
@@ -65,11 +82,11 @@ We keep the record of your digest choices for as long as you have an account, an
 
 We keep questions asked of the Business Guide linked to your account for 30 days, then keep them without any link to you.
 
-## 10. How we protect your information
+## 11. How we protect your information
 
 Passwords are hashed, never stored in plain text. Ecosystem sign-on tokens are short-lived and single-use. We apply reasonable technical and organisational security measures appropriate to the information we hold, and we expect the same of every platform in the Dot Ecosystem. No system is completely secure, and we can't guarantee absolute security.
 
-## 11. Your rights under POPIA
+## 12. Your rights under POPIA
 
 As a data subject under POPIA, you have the right to:
 
@@ -82,14 +99,14 @@ As a data subject under POPIA, you have the right to:
 
 To exercise any of these rights, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
 
-## 12. Children
+## 13. Children
 
 InfoDot is not directed at children, and we do not knowingly collect personal information from children without the consent of a parent or guardian as required by POPIA. If you believe a child has provided us with personal information, please contact us and we will act promptly.
 
-## 13. Changes to this policy
+## 14. Changes to this policy
 
 We may update this Privacy Policy from time to time. We'll change the "Last updated" date above when we do, and for material changes we'll take reasonable steps to let you know before they take effect.
 
-## 14. Contact us
+## 15. Contact us
 
 Questions about this Privacy Policy or how we handle your personal information can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za), or via our [Contact page](/contact).
