@@ -83,6 +83,7 @@ class NavSection
         [['business.processes.templates'], 'Templates'],
         [['business.processes.template'], 'Template'],
         [['business.processes.run'], 'Run'],
+        [['business.step-help'], 'Help with a step'],
         [['business.processes.create'], 'New process'],
         [['business.processes.draft'], 'Draft'],
         [['business.processes.version'], 'Version'],

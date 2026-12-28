@@ -41,6 +41,7 @@ use App\Http\Controllers\ProcessInsightsController;
 use App\Http\Controllers\ProcessRunController;
 use App\Http\Controllers\ProcessTemplateController;
 use App\Http\Controllers\SalesPipelineController;
+use App\Http\Controllers\StepHelpController;
 use App\Http\Controllers\UsualWeekController;
 use App\Http\Controllers\VerificationDeskController;
 use App\Http\Controllers\WeekController;
@@ -200,6 +201,9 @@ Route::prefix('/business/{team:uuid}/goals')->name('business.goals')->controller
     Route::post('/{goal}/close', 'close')->middleware('throttle:20,1,business.goals.write')->name('.close');
     Route::post('/{goal}/reopen', 'reopen')->middleware('throttle:20,1,business.goals.write')->name('.reopen');
 });
+
+// Guided onboarding G8: help with one step, opened from the platform that holds its work. The step's id is all the platform knows.
+Route::get('/steps/{step:uuid}/help', StepHelpController::class)->whereUuid('step')->middleware('throttle:60,1,steps.help')->name('business.step-help');
 
 Route::prefix('/business/{team:uuid}/processes')->name('business.processes')->group(function () {
     Route::get('/', [BusinessProcessController::class, 'index']);

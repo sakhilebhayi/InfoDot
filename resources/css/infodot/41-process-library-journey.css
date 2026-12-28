@@ -177,3 +177,9 @@
 .ix-worked__help li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; gap: 8px; padding: 8px 0; border-top: 1px solid var(--ix-rule); }
 .ix-worked__help a { text-decoration: underline; text-underline-offset: 3px; }
 .ix-act__pages { margin-top: 16px; }
+
+/* Guided onboarding G8: help with one step, opened from the platform that holds its work. */
+.ix-stephelp { margin: 0; padding: 0; list-style: none; }
+.ix-stephelp li + li { margin-top: 12px; }
+.ix-stephelp__body p { margin: 0 0 12px; max-width: 72ch; }
+.ix-stephelp__body p:last-child { margin-bottom: 0; }

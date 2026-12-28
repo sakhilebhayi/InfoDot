@@ -11,6 +11,7 @@ use App\Models\WeekReview;
 use App\Services\Departments\DepartmentAccess;
 use App\Services\Journey\WorkList;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Workspace\PlatformActivityFeed;
 use App\Support\Processes\Rhythm;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,11 +29,14 @@ class WeeklyReview
 
     public const SUGGESTIONS = 2;
 
-    public function __construct(private ProcessAccess $access, private DepartmentAccess $departments) {}
+    /** The figures that say work was finished, by platform, and what the finished work is called. Others say what is open or waiting. */
+    private const FINISHED_ON = ['tasks' => ['Done this week', 'task'], 'projects' => ['Done this week', 'project task']];
+
+    public function __construct(private ProcessAccess $access, private DepartmentAccess $departments, private PlatformActivityFeed $platforms) {}
 
     /**
      * @param  Collection<int, covariant array<string, mixed>>  $lines  the person's list of work, so nothing it already shows first is suggested again
-     * @return array{from: CarbonImmutable, to: CarbonImmutable, finished: list<array{title: string, url: string}>, finished_total: int, steps: int, open: list<array{title: string, url: string, note: string, late: bool}>, open_total: int, coming: list<array{title: string, url: string, note: string}>, suggested: list<array{title: string, url: string}>}|null
+     * @return array{from: CarbonImmutable, to: CarbonImmutable, finished: list<array{title: string, url: string}>, finished_total: int, steps: int, elsewhere: list<string>, open: list<array{title: string, url: string, note: string, late: bool}>, open_total: int, coming: list<array{title: string, url: string, note: string}>, suggested: list<array{title: string, url: string}>}|null
      */
     public function for(Team $team, User $user, Collection $lines): ?array
     {
@@ -51,7 +55,9 @@ class WeeklyReview
         $open = $this->open($team, $user, self::startOf($monday));
         $coming = $this->coming($team, $user, $monday);
 
-        if ($done->isEmpty() && $steps === 0 && $open->isEmpty() && $coming->isEmpty()) {
+        $elsewhere = $this->elsewhere($team, $user);
+
+        if ($done->isEmpty() && $steps === 0 && $elsewhere === [] && $open->isEmpty() && $coming->isEmpty()) {
             return null;
         }
 
@@ -60,11 +66,34 @@ class WeeklyReview
             'finished' => $done->take(self::LIMIT)->map(fn (Collection $runs): array => ['title' => self::name($runs->first()).($runs->count() > 1 ? ', '.$runs->count().' times' : ''), 'url' => route('business.processes.run', [$team, $runs->first()])])->values()->all(),
             'finished_total' => $done->count(),
             'steps' => $steps,
+            'elsewhere' => $elsewhere,
             'open' => $open->take(self::LIMIT)->values()->all(),
             'open_total' => $open->count(),
             'coming' => $coming->take(self::LIMIT)->values()->all(),
             'suggested' => $lines->skip(WorkList::SHOWN)->whereIn('kind', ['follows', 'journey'])->take(self::SUGGESTIONS)->map(fn (array $l): array => ['title' => $l['template']->title, 'url' => $l['url']])->values()->all(),
         ];
+    }
+
+    /**
+     * Guided onboarding G8: what the business finished on its Dot platforms last week, from the totals they report. Only for a platform this
+     * person may use, and only a total: a platform never says who finished what.
+     *
+     * @return list<string>
+     */
+    private function elsewhere(Team $team, User $user): array
+    {
+        $lines = [];
+
+        foreach ($this->platforms->figuresFor($team, $user, $this->access->approves($user, $team)) as $key => $feed) {
+            [$label, $noun] = self::FINISHED_ON[$key] ?? [null, null];
+            $count = $label === null ? 0 : (int) (collect($feed['figures'])->firstWhere('label', $label)['last_week'] ?? 0);
+
+            if ($count > 0) {
+                $lines[] = $count.' '.Str::plural((string) $noun, $count).' in '.$feed['name'];
+            }
+        }
+
+        return $lines;
     }
 
     public function close(Team $team, User $user): void

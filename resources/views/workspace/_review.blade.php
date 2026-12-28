@@ -4,13 +4,14 @@
     <div class="ix-yd-rev__cols">
         <div>
             <h3>Finished</h3>
-            @if ($review['finished'] === [] && $review['steps'] === 0)
+            @if ($review['finished'] === [] && $review['steps'] === 0 && $review['elsewhere'] === [])
                 <p>Nothing was marked as finished.</p>
             @else
                 <ul>
                     @foreach ($review['finished'] as $r)<li><a href="{{ $r['url'] }}">{{ $r['title'] }}</a></li>@endforeach
                     @if ($review['finished_total'] > count($review['finished']))<li>and {{ $review['finished_total'] - count($review['finished']) }} more</li>@endif
                     @if ($review['steps'] > 0)<li>You finished {{ $review['steps'] }} {{ \Illuminate\Support\Str::plural('step', $review['steps']) }}.</li>@endif
+                    @if ($review['elsewhere'] !== [])<li>The business finished {{ \Illuminate\Support\Arr::join($review['elsewhere'], ', ', ' and ') }}.</li>@endif
                 </ul>
             @endif
         </div>
