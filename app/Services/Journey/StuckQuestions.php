@@ -2,6 +2,7 @@
 
 namespace App\Services\Journey;
 
+use App\Models\Answer;
 use App\Models\ProcessRunStep;
 use App\Models\Questions;
 use App\Models\User;
@@ -113,6 +114,19 @@ class StuckQuestions
     /** @return Collection<int, Questions> the questions asked from this step that this person may read */
     public function asked(ProcessRunStep $step): Collection
     {
-        return Questions::where('process_run_step_id', $step->id)->latest('id')->limit(5)->get(['id', 'question', 'status', 'visibility', 'team_id']);
+        return Questions::where('process_run_step_id', $step->id)->latest('id')->limit(5)
+            ->select(['id', 'question', 'status', 'visibility', 'team_id'])->withCount(['answers as answers_out' => fn ($q) => $q->where('answers.status', Answer::PUBLISHED)])->get();
+    }
+
+    /** Where a question asked from a step stands, in words. */
+    public static function standing(Questions $question): string
+    {
+        $answers = (int) $question->getAttribute('answers_out');
+
+        return match (true) {
+            (int) $question->status === 1 => 'Solved',
+            $answers > 0 => $answers.' '.Str::plural('answer', $answers).' to read',
+            default => 'No answer yet',
+        };
     }
 }

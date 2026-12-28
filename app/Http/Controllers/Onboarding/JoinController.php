@@ -159,7 +159,6 @@ class JoinController extends Controller
         $user = $this->owner($request, $team);
         $journey = $desk->for($team, $user);
         $item = JourneyDesk::queue($journey)->first();
-        $asked = ((array) ($team->profile()->first()->challenges ?? []))[0] ?? null;
         $this->joining->finish();
 
         return view('onboarding.join.first', [
@@ -167,7 +166,7 @@ class JoinController extends Controller
             'level' => $journey['levels'][$journey['current']] ?? null,
             'item' => $item,
             // What they said they most need help with is answered too, beside the step that comes first.
-            'helps' => $asked === null ? null : $recommendations->forChallenge($team, $asked, $item['template'] ?? null),
+            'helps' => $recommendations->asked($team, $item['template'] ?? null),
             'waiting' => $fit->waiting($team),
             'restricted' => array_any(BusinessKinds::of($team), fn (array $kind): bool => $kind['restricted'] !== null),
             'earlier' => $journey['earlier'],

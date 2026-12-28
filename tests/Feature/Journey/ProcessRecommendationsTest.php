@@ -68,7 +68,7 @@ class ProcessRecommendationsTest extends TestCase
     {
         $levels = require database_path('processes/journey_levels.php');
         $priorities = array_keys((array) config('process_recommendations.priorities'));
-        $conditions = ['industry', 'stage', 'offering', 'model', 'size', 'employees', 'challenges', 'objectives', 'lacks'];
+        $conditions = ['industry', 'stage', 'offering', 'model', 'size', 'employees', 'employs', 'challenges', 'objectives', 'lacks'];
 
         foreach ((array) config('process_recommendations.rules') as $rule) {
             $this->assertArrayHasKey($rule['process'], $levels, $rule['process'].' is not a library process.');

@@ -36,7 +36,7 @@ class HomePanels
      * @var array<string, array{name: string, about: string}>
      */
     public const FIRST_JOB = [
-        'defining-what-you-sell-and-to-whom' => ['name' => 'What you sell', 'about' => 'Your skill, said so a customer understands it'],
+        'defining-what-you-sell-and-to-whom' => ['name' => 'What you sell', 'about' => 'What you offer, said so a customer understands it'],
         'setting-prices-that-cover-your-costs' => ['name' => 'Your price', 'about' => 'The least you can charge and still earn'],
         'writing-and-sending-a-quote' => ['name' => 'Your quote', 'about' => 'The work, the price and the date in writing'],
         'finding-your-first-customers' => ['name' => 'Your first customer', 'about' => 'Who to ask first, and what to say'],

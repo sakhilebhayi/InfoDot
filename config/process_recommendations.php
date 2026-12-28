@@ -23,6 +23,7 @@
 |               model      => [keys of config('journey.business_models')]
 |               size       => [keys of config('onboarding.size_bands')]
 |               employees  => minimum number of employees (from the employee count, or none when the business says it employs nobody)
+|               employs    => [keys of JourneySetting::EMPLOYS]
 |               challenges => [keys of config('journey.challenges')], any one of them
 |               objectives => [keys of config('onboarding.objectives')], any one of them
 |               lacks      => [platform keys] the business does not hold
@@ -107,6 +108,14 @@ return [
             'reason' => ':company employs :employees. Pay and the monthly EMP201 return to SARS are due every month.'],
 
         // What it says it struggles with.
+        ['process' => 'testing-a-business-idea', 'priority' => 'first', 'when' => ['challenges' => ['idea']],
+            'reason' => 'You said finding a profitable idea is one of your biggest challenges. A small test shows whether people will pay before you spend much.'],
+        ['process' => 'writing-a-one-page-business-plan', 'priority' => 'first', 'when' => ['challenges' => ['start']],
+            'reason' => 'You said knowing how to start is one of your biggest challenges. One page puts the customer, the price and the costs side by side.'],
+        ['process' => 'registering-the-business', 'priority' => 'first', 'when' => ['challenges' => ['compliance'], 'stage' => ['idea', 'starting']],
+            'reason' => 'You said registration and compliance is one of your biggest challenges. This shows what to register, where, and in what order.'],
+        ['process' => 'hiring-and-onboarding-an-employee', 'priority' => 'first', 'when' => ['challenges' => ['employees'], 'employs' => ['none', 'planning']],
+            'reason' => 'You said managing employees is one of your biggest challenges. Starting the first person well, with the terms in writing, prevents most of it.'],
         ['process' => 'finding-your-first-customers', 'priority' => 'first', 'when' => ['challenges' => ['customers'], 'stage' => ['idea', 'starting']],
             'reason' => 'You said finding customers is one of your biggest challenges, and :company is :stage.'],
         ['process' => 'forecasting-cash-flow-each-month', 'priority' => 'first', 'when' => ['challenges' => ['finances']],
@@ -136,6 +145,8 @@ return [
             'reason' => ':company employs :employees. Writing down who does what, and who reports to whom, stops work falling between people.'],
         ['process' => 'planning-and-running-a-marketing-campaign', 'priority' => 'wait', 'when' => ['challenges' => ['marketing', 'customers']],
             'reason' => 'You said marketing or finding customers is one of your biggest challenges. A planned campaign is easier to measure than one-off posts.'],
+        ['process' => 'running-the-weekly-staff-meeting', 'priority' => 'wait', 'when' => ['challenges' => ['employees'], 'employs' => ['yes']],
+            'reason' => 'You said managing employees is one of your biggest challenges. A short weekly meeting tells everyone what matters and brings problems up early.'],
         ['process' => 'reviewing-the-sales-pipeline-each-week', 'priority' => 'wait', 'when' => ['challenges' => ['revenue']],
             'reason' => 'You said growing revenue is one of your biggest challenges. A weekly look at every open deal shows which ones need a push.'],
         ['process' => 'writing-standard-operating-procedures', 'priority' => 'wait', 'when' => ['challenges' => ['operations', 'productivity']],

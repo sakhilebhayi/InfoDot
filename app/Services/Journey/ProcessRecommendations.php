@@ -4,6 +4,7 @@ namespace App\Services\Journey;
 
 use App\Models\ProcessTemplate;
 use App\Models\Team;
+use App\Services\Onboarding\Joining;
 use App\Support\Industry;
 use App\Support\SentenceStart;
 use Illuminate\Support\Arr;
@@ -35,15 +36,30 @@ class ProcessRecommendations
     }
 
     /**
-     * The first recommendation that answers one challenge the business named, other than a process it is already shown; null when none does.
+     * What to start on for the help this business asked for: the first of its challenges, in the order it gave them, that a rule answers with
+     * a process it has nothing for yet. Null when it asked for nothing, or when what it asked for is under way or in place.
      *
-     * @return array{template: ProcessTemplate, level: int, priority: string, priority_label: string, reason: string, url: string}|null
+     * @param  ProcessTemplate|null  $besides  a process already shown to them, so another answer is looked for
+     * @return array{template: ProcessTemplate, reason: string}|null
      */
-    public function forChallenge(Team $team, string $challenge, ?ProcessTemplate $besides = null): ?array
+    public function asked(Team $team, ?ProcessTemplate $besides = null): ?array
     {
-        $answers = array_column(array_filter((array) config('process_recommendations.rules', []), fn (array $rule): bool => in_array($challenge, (array) ($rule['when']['challenges'] ?? []), true)), 'process');
+        $facts = $this->facts($team);
+        $rules = collect((array) config('process_recommendations.rules', []));
+        $answers = collect((array) ($facts['challenges'] ?? []))
+            ->flatMap(fn (string $challenge) => $rules->filter(fn (array $rule): bool => in_array($challenge, (array) ($rule['when']['challenges'] ?? []), true)))
+            ->filter(fn (array $rule): bool => $this->holds((array) $rule['when'], $facts) === true)
+            ->unique('process')->keyBy('process');
 
-        return array_find($this->for($team)['items'], fn (array $item): bool => in_array($item['template']->slug, $answers, true) && $item['template']->id !== $besides?->id);
+        if ($answers->isEmpty()) {
+            return null;
+        }
+
+        $order = array_flip($answers->keys()->all());
+        $templates = ProcessTemplate::published()->whereIn('slug', $answers->keys())->get()->sortBy(fn (ProcessTemplate $t): int => $order[$t->slug])->values()->toBase();
+        $template = $this->desk->stillToDo($team, $templates)->first(fn (ProcessTemplate $t): bool => $t->id !== $besides?->id);
+
+        return $template === null ? null : ['template' => $template, 'reason' => $this->sentence((string) $answers[$template->slug]['reason'], $team, $facts)];
     }
 
     /**
@@ -176,7 +192,7 @@ class ProcessRecommendations
     {
         $employees = (int) ($facts['employees'] ?? 0);
         $replace = [
-            ':company' => (string) $team->name,
+            ':company' => $team->name === Joining::NO_NAME ? 'your business' : (string) $team->name,
             ':industry' => mb_strtolower((string) (Industry::options()[$facts['industry'] ?? ''] ?? '')),
             ':stage' => self::STAGE_WORDS[$facts['stage'] ?? ''] ?? '',
             ':offering' => JourneyFacts::OFFERING_WORDS[$facts['offering'] ?? ''] ?? '',

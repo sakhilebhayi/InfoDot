@@ -71,7 +71,7 @@
                         @if ($asked->isNotEmpty())
                             <ul class="ix-jasked" aria-label="Questions asked about this step">
                                 @foreach ($asked as $q)
-                                    <li><a href="{{ route('questions.view', $q->id) }}">{{ $q->question }}</a></li>
+                                    <li><a href="{{ route('questions.view', $q->id) }}">{{ $q->question }}</a> <span class="ix-hint">{{ \App\Services\Journey\StuckQuestions::standing($q) }}</span></li>
                                 @endforeach
                             </ul>
                         @endif

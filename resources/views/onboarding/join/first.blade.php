@@ -31,7 +31,7 @@
     @if ($helps)
         <section class="ix-join__help" aria-labelledby="join-help-h">
             <h2 class="ix-label" id="join-help-h">What you asked for help with</h2>
-            <p><a href="{{ $helps['url'] }}">{{ $helps['template']->title }}</a><span class="ix-hint">{{ $helps['reason'] }}</span></p>
+            <p><a href="{{ route('business.processes.template', [$team, $helps['template']]) }}">{{ $helps['template']->title }}</a><span class="ix-hint">{{ $helps['reason'] }}</span></p>
         </section>
     @endif
     @if ($earlier > 0)
