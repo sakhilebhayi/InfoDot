@@ -400,11 +400,11 @@ return [
             ['label' => 'optional', 'when' => [], 'reason' => 'For when there are more people in the business.'],
         ],
         'training-employees-and-keeping-training-records' => [
-            ['label' => 'should', 'when' => ['employees' => 1], 'reason' => 'People do the work better when shown how, and a record proves they were.'],
+            ['label' => 'should', 'when' => ['employs' => ['yes']], 'reason' => 'People do the work better when shown how, and a record proves they were.'],
             ['label' => 'optional', 'when' => [], 'reason' => 'For when the business employs people.'],
         ],
         'reviewing-pay-once-a-year' => [
-            ['label' => 'should', 'when' => ['employees' => 1], 'reason' => 'One set time for pay is fairer than whoever asks first.'],
+            ['label' => 'should', 'when' => ['employs' => ['yes']], 'reason' => 'One set time for pay is fairer than whoever asks first.'],
             ['label' => 'optional', 'when' => [], 'reason' => 'For when the business employs people.'],
         ],
         'reviewing-the-monthly-management-accounts' => [
