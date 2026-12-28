@@ -640,6 +640,28 @@ a.pl-list__title:focus-visible { outline: 2px solid var(--ix-text); outline-offs
 .sk-page .sk-industry .pl-list li { margin: 0; }
 .sk-page .sk-industry .pl-list li:last-child { border-bottom: 0; }
 .sk-empty { margin-top: 32px; }
+
+/* Find your customers (customer acquisition C1): the skills page's two columns, with where to begin first. */
+.ix-prose.fc-page ul { padding: 0; list-style: none; }
+.ix-prose.fc-page .fc-starts { margin: 20px 0 0; border-top: 2px solid var(--ix-text); }
+.fc-starts > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 48px; margin: 0; padding: 18px 0; border-bottom: 1px solid var(--ix-rule); }
+.fc-page .fc-starts h3 { margin: 0; font-size: var(--dot-text-body-size); line-height: 1.4; }
+.fc-page .fc-starts p { margin: 4px 0 0; color: var(--ix-text-2); }
+.ix-prose.fc-page .fc-starts ul { margin: -5px 0 0; }
+.fc-page .fc-starts li li { margin: 0; padding: 0; }
+.fc-page .fc-starts li li a { display: inline-block; padding: 5px 0; text-decoration: underline; text-underline-offset: 3px; }
+.fc-group > div > p { margin: 6px 0 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.fc-group .pl-list li { grid-template-columns: minmax(0, 1fr) 190px; align-items: start; }
+.fc-group .pl-list li p { margin: 4px 0 0; }
+.fc-page .fc-takes { margin: 0; color: var(--ix-text-2); font-size: var(--dot-text-body-sm-size); line-height: 1.5; }
+.fc-takes strong { display: block; color: var(--ix-warn); font-weight: 600; }
+@media (max-width: 768px) {
+    .fc-starts > li,
+    .fc-group .pl-list li { grid-template-columns: minmax(0, 1fr); }
+    .fc-page .fc-starts li li a { padding: 10px 0; }
+    .fc-page .fc-takes { margin-top: 6px; }
+    .fc-group > div > p { margin-bottom: 12px; }
+}
 @media (max-width: 900px) {
     .sk-page .sk-biz { grid-template-columns: minmax(0, 1fr); padding: 24px 0 28px; }
     .sk-industry { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }

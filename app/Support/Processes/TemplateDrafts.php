@@ -145,6 +145,10 @@ final class TemplateDrafts
         foreach (['prerequisites', 'required_information', 'approvers', 'duration', 'common_mistakes', 'completion_criteria'] as $field) {
             $row[$field] = $t[$field] ?? null;
         }
+        // A way of finding customers has four more, named only where one is written: older migrations load drafts before those columns exist.
+        foreach (array_intersect(ProcessShape::EXTRA_SECTIONS, array_keys($t)) as $field) {
+            $row[$field] = $t[$field];
+        }
         $row['platforms'] = ($p = ProcessShape::platforms($t['platforms'] ?? [])) !== [] ? json_encode($p) : null;
         $row['indicators'] = ($i = ProcessShape::indicators($t['indicators'] ?? [])) !== [] ? json_encode($i) : null;
 

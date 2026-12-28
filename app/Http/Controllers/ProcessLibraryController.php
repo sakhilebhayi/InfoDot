@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ProcessTemplate;
 use App\Models\Team;
+use App\Services\Journey\FindCustomersFeature;
 use App\Services\Skills\SkillFinder;
 use App\Support\Knowledge\LinkedContent;
 use App\Support\Processes\IndustryLibrary;
@@ -40,6 +41,7 @@ class ProcessLibraryController extends Controller
             'collections' => IndustryLibrary::group($byIndustry),
             'total' => $templates->count(),
             'bySkill' => $byIndustry->isNotEmpty() && $skills->open()->isNotEmpty(),
+            'findCustomers' => app(FindCustomersFeature::class)->available(),
             'team' => $this->team(),
         ]);
     }
