@@ -18,7 +18,7 @@
             <meta property="og:title" content="{{ $title }}">
             <meta property="og:description" content="{{ $excerpt !== '' ? $excerpt : $title }}">
             <meta property="og:url" content="{{ $url }}">
-            <meta name="twitter:card" content="summary">
+            @include('partials.share-image')
             @if ($markup)
                 <script type="application/ld+json">{!! $markup !!}</script>
             @endif
