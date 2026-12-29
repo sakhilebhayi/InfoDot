@@ -14,6 +14,7 @@ use App\Services\Departments\DepartmentsFeature;
 use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
 use App\Support\Departments;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -77,7 +78,7 @@ class BusinessGoalController extends Controller
             'unit' => ['required', 'string', 'min:1', 'max:40'],
             'start_value' => ['required', 'numeric', 'between:-'.self::MAX.','.self::MAX],
             'target_value' => ['required', 'numeric', 'between:-'.self::MAX.','.self::MAX],
-            'due_on' => ['required', 'date_format:Y-m-d', 'after:today', 'before:+11 years'],
+            'due_on' => ['required', 'date_format:Y-m-d', 'after:'.Rhythm::today()->toDateString(), 'before:+11 years'],
             'owner_id' => ['nullable', 'integer'],
             'department' => ['nullable', 'string', Rule::in(array_keys($this->placeable($team)))],
             'templates' => ['nullable', 'array', 'max:20'],
@@ -145,7 +146,7 @@ class BusinessGoalController extends Controller
         abort_unless($this->goals->canRecord($user, $team), 403);
         $data = $request->validate([
             'value' => ['required', 'numeric', 'between:-'.self::MAX.','.self::MAX],
-            'recorded_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today', 'after_or_equal:'.$goal->created_at->copy()->subYear()->toDateString()],
+            'recorded_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.Rhythm::today()->toDateString(), 'after_or_equal:'.$goal->created_at->copy()->subYear()->toDateString()],
             'note' => ['nullable', 'string', 'max:500'],
         ], [
             'value.required' => 'Enter the figure.',

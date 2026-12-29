@@ -13,6 +13,7 @@ use App\Services\Journey\BusinessGoals;
 use App\Services\Journey\GoalsFeature;
 use App\Services\Journey\JourneyDeskFeature;
 use App\Services\Processes\ProcessService;
+use App\Support\Processes\Rhythm;
 use App\Support\Processes\TemplateDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
@@ -193,7 +194,7 @@ class BusinessGoalsTest extends TestCase
         $this->open();
         $goal = $this->goal();
 
-        $this->actingAs($this->owner)->post(route('business.goals.record', [$this->team, $goal]), ['value' => '120000', 'recorded_on' => now()->addDay()->toDateString()])->assertSessionHasErrors('recorded_on');
+        $this->actingAs($this->owner)->post(route('business.goals.record', [$this->team, $goal]), ['value' => '120000', 'recorded_on' => Rhythm::today()->addDay()->toDateString()])->assertSessionHasErrors('recorded_on');
         $this->actingAs($this->owner)->post(route('business.goals.record', [$this->team, $goal]), ['value' => '', 'recorded_on' => now()->toDateString()])->assertSessionHasErrors('value');
 
         $this->actingAs($this->owner)->post(route('business.goals.close', [$this->team, $goal]), ['outcome' => 'achieved', 'note' => 'Reached in November'])->assertRedirect();
@@ -309,5 +310,34 @@ class BusinessGoalsTest extends TestCase
         app(DeleteTeam::class)->delete($this->team);
         $this->assertDatabaseMissing('business_goals', ['id' => $goal->id]);
         $this->assertDatabaseMissing('business_goal_entries', ['goal_id' => $goal->id]);
+    }
+
+    /** 28 December, 22:49 in universal time, is already 29 December in South Africa. */
+    public function test_just_after_midnight_a_goal_is_dated_by_the_day_in_south_africa(): void
+    {
+        $this->open();
+        $this->travelTo('2026-12-28 22:49:00');
+        $goal = $this->goal(['due_on' => '2026-12-28']);
+        $page = fn () => $this->actingAs($this->owner)->get(route('business.goals.show', [$this->team, $goal->fresh()]))->assertOk();
+
+        $page()->assertSee('Past its date')->assertSee('max="2026-12-29"', false);
+        $goal->update(['due_on' => '2026-12-29']);
+        $page()->assertDontSee('Past its date');
+        $this->get(route('business.goals', $this->team))->assertOk()->assertDontSee('Past its date');
+
+        $record = fn (string $day) => $this->post(route('business.goals.record', [$this->team, $goal]), ['value' => '110000', 'recorded_on' => $day]);
+        $record('2026-12-30')->assertSessionHasErrors('recorded_on');
+        $record('2026-12-29')->assertSessionHasNoErrors();
+    }
+
+    public function test_a_goal_is_not_past_its_date_on_the_day_itself(): void
+    {
+        $this->open();
+        $this->travelTo('2026-12-29 12:00:00');
+        $goal = $this->goal(['due_on' => '2026-12-29']);
+
+        $this->actingAs($this->owner)->get(route('business.goals.show', [$this->team, $goal]))->assertOk()->assertDontSee('Past its date');
+        $this->travelTo('2026-12-29 22:01:00');
+        $this->get(route('business.goals.show', [$this->team, $goal]))->assertOk()->assertSee('Past its date');
     }
 }

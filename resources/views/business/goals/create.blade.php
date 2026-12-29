@@ -40,7 +40,7 @@
                     </div>
                     <div class="ix-field">
                         <label class="ix-label" for="g-due">By</label>
-                        <input class="ix-input ix-input--narrow" id="g-due" name="due_on" type="date" required min="{{ now()->addDay()->toDateString() }}" value="{{ old('due_on') }}">
+                        <input class="ix-input ix-input--narrow" id="g-due" name="due_on" type="date" required min="{{ \App\Support\Processes\Rhythm::today()->addDay()->toDateString() }}" value="{{ old('due_on') }}">
                         @error('due_on')<p class="ix-error">{{ $message }}</p>@enderror
                     </div>
                     <div class="ix-field">

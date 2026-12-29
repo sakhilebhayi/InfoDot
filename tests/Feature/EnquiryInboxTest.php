@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Enquiries\EnquiryService;
 use App\Services\Knowledge\InAppNotices;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -249,7 +250,7 @@ class EnquiryInboxTest extends TestCase
         $this->assertSame(1, $stats['last_30_days']);
 
         // A follow-up date reminds the handlers once, on the day.
-        $this->actingAs($this->owner)->post($this->inbox('/'.$e->uuid), ['follow_up_on' => now()->addDay()->toDateString()])->assertRedirect();
+        $this->actingAs($this->owner)->post($this->inbox('/'.$e->uuid), ['follow_up_on' => Rhythm::today()->addDay()->toDateString()])->assertRedirect();
         $this->artisan('business:enquiry-follow-ups')->assertSuccessful();
         $this->assertSame(0, UserNotice::where('kind', UserNotice::ENQUIRY_FOLLOW_UP)->count());
         $this->travel(1)->days();
@@ -323,5 +324,15 @@ class EnquiryInboxTest extends TestCase
 
         $orphan = UserNotice::create(['user_id' => $this->owner->id, 'kind' => UserNotice::ENQUIRY_REPLY, 'subject_type' => 'enquiry', 'subject_id' => $e->id + 999, 'ref' => 'en:gone', 'created_at' => now()]);
         $this->assertTrue($notices->describe($orphan)['gone'] ?? false);
+    }
+
+    public function test_just_after_midnight_a_follow_up_is_dated_by_the_day_in_south_africa(): void
+    {
+        $e = $this->enquiry();
+        $this->travelTo('2027-01-04 22:49:00'); // Tuesday 5 January, 00:49, in South Africa
+
+        $this->actingAs($this->owner)->get($this->inbox('/'.$e->uuid))->assertOk()->assertSee('min="2027-01-05"', false)->assertDontSee('min="2027-01-04"', false);
+        $this->post($this->inbox('/'.$e->uuid), ['follow_up_on' => '2027-01-04'])->assertSessionHasErrors('follow_up_on');
+        $this->post($this->inbox('/'.$e->uuid), ['follow_up_on' => '2027-01-05'])->assertSessionHasNoErrors();
     }
 }

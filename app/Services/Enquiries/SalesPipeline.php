@@ -7,6 +7,7 @@ use App\Models\Enquiry;
 use App\Models\EnquiryMessage;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -185,11 +186,11 @@ final class SalesPipeline
     public static function months(?Carbon $has = null): array
     {
         $months = [];
-        if ($has !== null && $has->lt(now()->startOfMonth())) {
+        if ($has !== null && $has->lt(Rhythm::today()->startOfMonth())) {
             $months[$has->format('Y-m')] = $has->format('F Y');
         }
         for ($i = 0; $i < 18; $i++) {
-            $m = now()->startOfMonth()->addMonths($i);
+            $m = Rhythm::today()->startOfMonth()->addMonths($i);
             $months[$m->format('Y-m')] = $m->format('F Y');
         }
 

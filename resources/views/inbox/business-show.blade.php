@@ -59,7 +59,7 @@
                         <input type="hidden" name="decision" value="accept">
                         <div class="ix-field">
                             <label class="ix-label" for="appt_on">Date</label>
-                            <input class="ix-input" type="date" id="appt_on" name="on" required min="{{ now()->toDateString() }}" value="{{ old('on', $enquiry->requested_on?->isPast() && ! $enquiry->requested_on?->isToday() ? null : $enquiry->requested_on?->toDateString()) }}">
+                            <input class="ix-input" type="date" id="appt_on" name="on" required min="{{ \App\Support\Processes\Rhythm::today()->toDateString() }}" value="{{ old('on', $enquiry->requested_on?->lt(\App\Support\Processes\Rhythm::today()) ? null : $enquiry->requested_on?->toDateString()) }}">
                         </div>
                         <div class="ix-field">
                             <label class="ix-label" for="appt_at">Time</label>
@@ -127,7 +127,7 @@
                     @endif
                     <div class="ix-field">
                         <label class="ix-label" for="follow_up_on">Follow up on</label>
-                        <input class="ix-input" type="date" id="follow_up_on" name="follow_up_on" min="{{ now()->toDateString() }}" value="{{ $enquiry->follow_up_on?->toDateString() }}">
+                        <input class="ix-input" type="date" id="follow_up_on" name="follow_up_on" min="{{ \App\Support\Processes\Rhythm::today()->toDateString() }}" value="{{ $enquiry->follow_up_on?->toDateString() }}">
                         @if ($enquiry->follow_up_on)<label class="ix-choice__chk"><input type="checkbox" name="clear_follow_up" value="1"> Clear the date</label>@endif
                         <p class="ix-hint">On that morning, whoever has it gets a reminder.</p>
                     </div>

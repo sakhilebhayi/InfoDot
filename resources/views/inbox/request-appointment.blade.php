@@ -20,7 +20,7 @@
             @csrf
             <div class="ix-form__row">
                 <label class="ix-label" for="on">Preferred date</label>
-                <input class="ix-input" type="date" id="on" name="on" required min="{{ now()->toDateString() }}" max="{{ now()->addYear()->toDateString() }}" value="{{ old('on') }}">
+                <input class="ix-input" type="date" id="on" name="on" required min="{{ \App\Support\Processes\Rhythm::today()->toDateString() }}" max="{{ \App\Support\Processes\Rhythm::today()->addYear()->toDateString() }}" value="{{ old('on') }}">
             </div>
             <div class="ix-form__row">
                 <label class="ix-label" for="part_of_day">Preferred time</label>

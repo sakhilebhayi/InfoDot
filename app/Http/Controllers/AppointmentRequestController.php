@@ -7,6 +7,7 @@ use App\Models\Enquiry;
 use App\Models\Team;
 use App\Services\Enquiries\AppointmentRequests;
 use App\Support\ActingCompany;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -38,7 +39,7 @@ class AppointmentRequestController extends Controller
         abort_unless($team->isVisibleTo($request->user()), 404);
 
         $data = $request->validate([
-            'on' => ['required', 'date_format:Y-m-d', 'after_or_equal:today', 'before_or_equal:'.now()->addYear()->toDateString()],
+            'on' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.Rhythm::today()->toDateString(), 'before_or_equal:'.Rhythm::today()->addYear()->toDateString()],
             'part_of_day' => ['required', Rule::in(array_merge(array_keys(Enquiry::PARTS_OF_DAY), ['set']))],
             'set_time' => ['nullable', 'required_if:part_of_day,set', 'date_format:H:i'],
             'minutes' => ['required', 'integer', Rule::in(Enquiry::LENGTHS)],
@@ -71,7 +72,7 @@ class AppointmentRequestController extends Controller
 
         $data = $request->validate([
             'decision' => ['required', 'in:accept,decline'],
-            'on' => ['exclude_unless:decision,accept', 'required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'on' => ['exclude_unless:decision,accept', 'required', 'date_format:Y-m-d', 'after_or_equal:'.Rhythm::today()->toDateString()],
             'at' => ['exclude_unless:decision,accept', 'required', 'date_format:H:i'],
             'minutes' => ['exclude_unless:decision,accept', 'required', 'integer', Rule::in(Enquiry::LENGTHS)],
             'note' => ['exclude_unless:decision,accept', 'nullable', 'string', 'max:1000'],

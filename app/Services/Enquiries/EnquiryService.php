@@ -13,6 +13,7 @@ use App\Models\UserNotice;
 use App\Services\Attachments\AttachmentService;
 use App\Services\Knowledge\InAppNotices;
 use App\Services\Notifications\NotificationPreferences;
+use App\Support\Processes\Rhythm;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
@@ -422,7 +423,7 @@ final class EnquiryService
         $sent = 0;
 
         // While the sales list is switched off, nobody can open a lead added by hand, so nobody is reminded of one.
-        Enquiry::query()->active()->when(! $this->sales->available(), fn ($q) => $q->received())->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', now()->toDateString())
+        Enquiry::query()->active()->when(! $this->sales->available(), fn ($q) => $q->received())->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', Rhythm::today()->toDateString())
             ->whereNull('follow_up_notified_at')->with(['team', 'assignee'])->chunkById(100, function ($due) use (&$sent) {
                 foreach ($due as $enquiry) {
                     if ($enquiry->team === null) {

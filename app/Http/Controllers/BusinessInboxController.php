@@ -14,6 +14,7 @@ use App\Services\Enquiries\EnquiryService;
 use App\Services\Enquiries\SalesPipeline;
 use App\Services\Journey\CustomerTries;
 use App\Services\Processes\ProcessAccess;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -131,7 +132,7 @@ class BusinessInboxController extends Controller
         $data = $request->validate([
             'status' => ['nullable', Rule::in(array_keys(Enquiry::STATUSES))],
             'assigned_to' => ['nullable', 'integer'],
-            'follow_up_on' => ['nullable', 'date', 'after_or_equal:today'],
+            'follow_up_on' => ['nullable', 'date', 'after_or_equal:'.Rhythm::today()->toDateString()],
             'clear_follow_up' => ['nullable', 'boolean'],
             'priority' => ['nullable', Rule::in(array_keys(Enquiry::PRIORITIES))],
             'support_request' => ['nullable', 'boolean'],

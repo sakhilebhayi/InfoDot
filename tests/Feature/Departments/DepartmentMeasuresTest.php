@@ -62,8 +62,8 @@ class DepartmentMeasuresTest extends TestCase
     /** One step in a run of the department's process, due and done on these days (days from today). */
     private function step(ProcessRun $run, int $due, ?int $done, ?string $outcome = null): void
     {
-        ProcessRunStep::create(['run_id' => $run->id, 'position' => 50 + ProcessRunStep::count(), 'title' => 'Extra', 'due_on' => today()->addDays($due)->toDateString(),
-            'done_at' => $done === null ? null : today()->addDays($done)->setTime(23, 30), 'outcome' => $outcome]);
+        ProcessRunStep::create(['run_id' => $run->id, 'position' => 50 + ProcessRunStep::count(), 'title' => 'Extra', 'due_on' => Rhythm::today()->addDays($due)->toDateString(),
+            'done_at' => $done === null ? null : Rhythm::today()->addDays($done)->setTime(23, 30), 'outcome' => $outcome]);
     }
 
     public function test_steps_done_on_time_counts_only_steps_that_were_due_in_the_period(): void
