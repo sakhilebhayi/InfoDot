@@ -385,4 +385,50 @@ runout bk run extra
 check "MYSQL_* settings win over an empty DB_PASSWORD (the dump gets the dedicated user and password)" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q 'extra: ok' && grep -q 'user=\"right_user\"' '$STUB_LOG/cnf.copy' && grep -q 'password=\"FAKEMYSQLKEYPW\"' '$STUB_LOG/cnf.copy' && tail -n 1 '$STUB_LOG/mysqldump.args' | grep -q right_db"
 cat "$BKR/manifest.log" >> "$ALL"
 
+# ---- 20. an app with a second database (the public library of Dot.Analytics) --------------------------------------
+KLIB="INTEL_DB_PASS""WORD"
+A="$H/analytics.$D/analytics"; mkapp "$A"; mk_sqlite "$A/database/database.sqlite" 5; AK="$BKR/analytics"
+{ ev "$KAPP" "base64:FAKEKEY-LIB="; echo DB_CONNECTION=sqlite; } > "$A/.env"
+newest() { ls "$AK"/*.enc | tail -n 1; }
+# an archive made before the library was included still passes
+runout bk run analytics; runout bk verify analytics
+check "an app without a library is backed up as before, and its archive says nothing about one" "[ $RC = 0 ] && ! echo \"\$OUT\" | grep -q library"
+OLD="$(newest)"
+mkdir -p "$A/storage/intelligence"
+runout bk run analytics
+check "a library folder without its database fails the app, loudly, and keeps the earlier archive" "[ $RC -ne 0 ] && echo \"\$OUT\" | grep -q 'FAILED (library_database_missing)' && [ \"\$(newest)\" = '$OLD' ]"
+runout bk inventory; check "the inventory flags the missing library" "echo \"\$OUT\" | grep '^analytics' | grep -q LIBRARY-DB-MISSING"
+L="$A/storage/intelligence/intelligence.sqlite"; mk_sqlite "$L" 40 wal; LSUM="$(cksum < "$L")"
+runout bk run analytics
+check "the library is backed up without any setting for it, as on the live site" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q 'analytics: ok sqlite db=.* library=' && tail -n 1 '$BKR/manifest.log' | grep -q 'library_bytes=[1-9]'"
+check "the live library file was not changed" "[ \"\$(cksum < '$L')\" = '$LSUM' ]"
+runout bk verify analytics
+check "verify reads the library too: both databases sound, own rows counted (7 and 42)" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q ' integrity=ok tables=2 rows=7 ' && echo \"\$OUT\" | grep -q 'library_integrity=ok library_tables=2 library_rows=42'"
+runout bk restore analytics "$(newest)" "$W/lib-restore"
+check "a restore gives both databases back" "[ $RC = 0 ] && [ -s '$W/lib-restore/database.sqlite' ] && [ -s '$W/lib-restore/library.sqlite' ]"
+runout bk inventory; check "the inventory shows both sizes and no flag" "echo \"\$OUT\" | grep '^analytics' | grep -q 'K+' && ! echo \"\$OUT\" | grep '^analytics' | grep -q LIBRARY"
+# a damaged library inside a sound archive
+BADP="$W/bad-payload"; cp -R "$W/lib-restore" "$BADP"; head -c 3000 "$W/lib-restore/library.sqlite" > "$BADP/library.sqlite"; sleep 1
+BADA="$AK/analytics-$(date -u +%Y%m%d-%H%M%S).tar.gz.enc"
+tar -C "$BADP" -cf - . | gzip | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -salt -pass "file:$PF" -out "$BADA"
+runout bk verify analytics; check "verify fails when only the library is damaged" "[ $RC -ne 0 ] && echo \"\$OUT\" | grep -q 'FAILED (content check)' && echo \"\$OUT\" | grep -q 'library_integrity=FAILED'"
+rm -f "$BADA"
+# both on MariaDB, quoted as the move writes them; the library shares host, user and password
+{ ev "$KAPP" "base64:FAKEKEY-LIB="; printf "%s='%s'\n" DB_CONNECTION mysql DB_HOST 127.0.0.1 DB_PORT 3306 DB_DATABASE own_db DB_USERNAME shared_user "$KPW" FAKELIBPW1 INTEL_DB_DRIVER mysql INTEL_DB_DATABASE library_db; } > "$A/.env"
+sleep 1; runout bk run analytics
+check "both MariaDB databases are dumped, with the same user" "[ $RC = 0 ] && tail -n 2 '$STUB_LOG/mysqldump.args' | head -n 1 | grep -q 'own_db\$' && tail -n 1 '$STUB_LOG/mysqldump.args' | grep -q 'library_db\$' && grep -q 'user=\"shared_user\"' '$STUB_LOG/cnf.copy'"
+runout bk verify analytics; check "verify looks for the end of both dumps" "[ $RC = 0 ] && echo \"\$OUT\" | grep -q ' dump_footer=ok' && echo \"\$OUT\" | grep -q 'library_dump_footer=ok'"
+printf "%s='%s'\n" INTEL_DB_USERNAME library_user "$KLIB" FAKELIBPW2 >> "$A/.env"; sleep 1; runout bk run analytics
+check "the library's own user and password win when they are given" "[ $RC = 0 ] && grep -q 'user=\"library_user\"' '$STUB_LOG/cnf.copy' && grep -q 'FAKELIBPW2' '$STUB_LOG/cnf.copy'"
+# only the library's dump fails: no archive that looks whole
+mv "$SHIM/mysqldump" "$SHIM/mysqldump.real"
+printf '#!/bin/sh\ncase "$*" in *library_db) echo "Access denied pw=FAKELIBPW2" >&2; exit 2;; esac\nexec "%s" "$@"\n' "$SHIM/mysqldump.real" > "$SHIM/mysqldump"; chmod +x "$SHIM/mysqldump"
+BEFORE="$(newest)"; sleep 1; runout bk run analytics
+check "a failed library dump fails the app and keeps no half archive" "[ $RC -ne 0 ] && echo \"\$OUT\" | grep -q 'FAILED (library_mysqldump_failed)' && [ \"\$(newest)\" = '$BEFORE' ]"
+mv "$SHIM/mysqldump.real" "$SHIM/mysqldump"
+echo "INTEL_DB_DRIVER=oracle" >> "$A/.env"; runout bk run analytics
+check "a kind of library the tool cannot copy fails the app" "[ $RC -ne 0 ] && echo \"\$OUT\" | grep -q library_unsupported_driver"
+cat "$BKR/manifest.log" >> "$ALL"
+check "no library password appears in any output or in manifest.log" "! grep -q 'FAKELIBPW' '$ALL'"
+
 [ $FAIL -eq 0 ] && echo "ALL PASSED" || { echo "SOME FAILED"; exit 1; }

@@ -53,6 +53,7 @@ A docroot with more than one `artisan` is reported as AMBIGUOUS and not guessed;
 | SQLite database | yes | the SQLite online-backup API: `sqlite3 .backup`, else PHP `SQLite3::backup` (or `VACUUM INTO` where PHP has no `backup()`). If neither tool exists the app is **refused**; the live file is never copied with `cp`. Safe while the app writes (WAL included). |
 | MySQL / MariaDB database (InfoDot, Mines) | yes | `mysqldump --single-transaction --quick`, credentials only through a temporary mode-600 defaults file that is removed afterwards. Consistent for InnoDB; MyISAM tables are not snapshot-consistent. |
 | PostgreSQL database (Projects) | yes | `pg_dump` (plain SQL) with a temporary mode-600 password file in `PGPASSFILE`; no password on any command line. |
+| A second database of the same app (the public library of Dot.Analytics) | yes, since 2026-12-29 | the same way as the first, from `INTEL_DB_*` or `storage/intelligence/intelligence.sqlite`, into the same archive as `library.sqlite` or `library.sql`. If the app has the folder or a setting for it but the database is not there, or its copy fails, the whole app **fails**: no archive that looks whole without it. Another app with a second database needs its own lines in `resolve_library`. |
 | `.env` | yes | a plain copy inside the encrypted archive (it holds `APP_KEY` and every secret, which is why the archive is encrypted). |
 | User uploads: `storage/app` | yes, when the app has any file there | top-level entries of `storage/app` except `backups`, `cache`, `framework`, `logs`, `tmp`; capped at `DOT_BACKUP_UPLOADS_MAX_MB` (default 200). Over the cap the uploads are skipped, the app is still backed up, and the manifest line and the inventory carry `uploads_over_cap`. |
 | Application code, `vendor`, `node_modules` | no | they come from git and the deploy pipeline. |
@@ -93,7 +94,7 @@ A manifest line looks like this (counts only):
 
 The archive (`tar`, then `gzip`, then `openssl enc`) holds: `meta.txt` (key, driver, UTC time, source folder, what the
 database file is called, whether uploads are included), `database.sqlite` or `database.sql` (or nothing for an app with
-no database, flagged `no_database`), `env`, and `uploads.tar` when there are uploads.
+no database, flagged `no_database`), `library.sqlite` or `library.sql` for an app with a library, `env`, and `uploads.tar` when there are uploads.
 
 ## Encryption and key handling
 
@@ -191,6 +192,8 @@ part. Use a scratch restore (A) to confirm the archive holds what you expect bef
    * SQLite: restore with step A into a scratch directory, then replace the live file with the restored
      `database.sqlite` (`mv` the old one aside, copy the restored one in, same owner and mode, **remove any stale
      `database.sqlite-wal` and `-shm`** of the old file).
+   * The library of Dot.Analytics (`library.sqlite` or `library.sql`): put it back the same way, into
+     `storage/intelligence/intelligence.sqlite` or the database that `INTEL_DB_DATABASE` names, together with the first.
    * MySQL: load `database.sql` into a scratch database first (`mysql --defaults-extra-file=<mode 600 file> -e 'CREATE
      DATABASE restore_check'`, then import), check it, then import into the real database (drop or empty the damaged
      tables first). Never put the password on the command line.

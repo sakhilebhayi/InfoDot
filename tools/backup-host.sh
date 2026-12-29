@@ -234,6 +234,33 @@ sqlite_path() { # APPDIR -> the SQLite file the app uses
 # ---------------------------------------------------------------------------------------------------- sqlite
 # The only ways this tool reads a live SQLite file: the online-backup API (sqlite3 .backup, or PHP's
 # SQLite3::backup, or VACUUM INTO where PHP lacks backup()). If none exists it refuses; it never `cp`s a live file.
+# A second database of the same app: the public library of Dot.Analytics (INTEL_DB_*), kept apart from the companies' data. Call after
+# resolve_db: the library takes host, user and password from the app's own settings unless INTEL_DB_* say otherwise, as config/database.php does.
+# Leaves L_KIND=none for every other app. An app that has the folder or a setting for it, but no database there, is an error, never silence.
+L_KIND=none; L_FILE=""
+resolve_library() { # APPDIR -> L_KIND none|sqlite|mysql|missing|unsupported, L_FILE for sqlite, D_* for mysql
+  local app="$1" env="$1/.env" drv name v
+  L_KIND=none; L_FILE=""
+  drv="$(envget INTEL_DB_DRIVER "$env")" || drv=""
+  name="$(envget INTEL_DB_DATABASE "$env")" || name=""
+  [ -n "$drv$name" ] || [ -d "$app/storage/intelligence" ] || return 0
+  case "${drv:-sqlite}" in
+    sqlite)
+      case "$name" in '') L_FILE="$app/storage/intelligence/intelligence.sqlite" ;; /*) L_FILE="$name" ;; *) L_FILE="$app/$name" ;; esac
+      if [ -f "$L_FILE" ]; then L_KIND=sqlite; else L_KIND=missing; fi ;;
+    mysql|mariadb)
+      [ -n "$name" ] || { L_KIND=missing; return 0; }
+      if [ "$D_DRIVER" != mysql ]; then D_PORT=3306; D_SOCK=""; fi
+      L_KIND=mysql; D_NAME="$name"
+      v="$(envget INTEL_DB_HOST "$env")" && [ -n "$v" ] && { D_HOST="$v"; D_SOCK=""; }
+      v="$(envget INTEL_DB_PORT "$env")" && [ -n "$v" ] && D_PORT="$v"
+      v="$(envget INTEL_DB_USERNAME "$env")" && [ -n "$v" ] && D_USER="$v"
+      v="$(envget INTEL_DB_PASSWORD "$env")" && [ -n "$v" ] && D_PASS="$v" ;;
+    *) L_KIND=unsupported ;;
+  esac
+  return 0
+}
+
 REASON=""
 sqlite_snapshot() { # src dst   (needs $W for scratch files)
   local src="$1" dst="$2" tool="${DOT_BACKUP_SQLITE_TOOL:-auto}"
@@ -369,24 +396,25 @@ uploads_kb() { # appdir listfile
 }
 
 # ---------------------------------------------------------------------------------------------------- one app
-B_KEY=""; B_DRV=""; B_DBB=0; B_AB=0; B_OUT=""; B_WARN=""; B_T0=0; DETAIL=""; W=""
+B_KEY=""; B_DRV=""; B_DBB=0; B_AB=0; B_LB=""; B_OUT=""; B_WARN=""; B_T0=0; DETAIL=""; W=""
 fin() { # status [reason]
   local secs line
   secs=$(( ( $(now_ms) - B_T0 ) / 1000 ))
   line="$(date -u +%Y-%m-%dT%H:%M:%SZ) key=$B_KEY driver=${B_DRV:-unknown} db_bytes=$B_DBB archive_bytes=$B_AB seconds=$secs status=$1"
+  [ -n "$B_LB" ] && line="$line library_bytes=$B_LB"
   [ -n "${2:-}" ] && line="$line reason=$2"
   [ -n "$B_WARN" ] && line="$line warn=$B_WARN"
   printf '%s\n' "$line" >> "$MANIFEST"
   printf '%s|%s\n' "$1" "$B_OUT" > "${DOT_BACKUP_RES:-/dev/null}/$B_KEY"
   case "$1" in
-    ok) say "$B_KEY: ok ${B_DRV} db=$(hsize "$B_DBB") archive=$(hsize "$B_AB") ${secs}s${B_WARN:+ (warning: $B_WARN)}" ;;
+    ok) say "$B_KEY: ok ${B_DRV} db=$(hsize "$B_DBB")${B_LB:+ library=$(hsize "$B_LB")} archive=$(hsize "$B_AB") ${secs}s${B_WARN:+ (warning: $B_WARN)}" ;;
     skipped) say "$B_KEY: skipped ($2)" ;;
     *) say "$B_KEY: FAILED ($2)"; [ -n "$DETAIL" ] && say "  tool said: $(redact "$DETAIL")" ;;
   esac
 }
 
 backup_one() { # key appdir   (runs as its own process: _one)
-  local key="$1" dir="$2" env="$2/.env" src dbfile="" stamp out up_state=none up_kb=0 db_kb=0 avail rc
+  local key="$1" dir="$2" env="$2/.env" src dbfile="" libfile="" stamp out up_state=none up_kb=0 db_kb=0 avail rc
   B_KEY="$key"; B_T0="$(now_ms)"; tstart
   W="$ROOT/.stage/$key.$$"; local PAY="$W/payload"
   rm -rf "$W"; mkdir -p "$PAY" || { fin failed stage_dir_unwritable; return 0; }
@@ -403,6 +431,14 @@ backup_one() { # key appdir   (runs as its own process: _one)
       [ -f "$src" ] || { fin failed sqlite_file_missing; return 0; }
       db_kb=$(( $(file_bytes "$src") / 1024 )) ;;
   esac
+  # Looked at before anything is copied; D_* belong to the app's own database again until its copy is made.
+  resolve_library "$dir"
+  case "$L_KIND" in
+    missing) fin failed library_database_missing; return 0 ;;
+    unsupported) fin failed library_unsupported_driver; return 0 ;;
+    sqlite) db_kb=$(( db_kb + $(file_bytes "$L_FILE") / 1024 )) ;;
+  esac
+  resolve_db "$dir"
   if uploads_list "$dir" "$W/uploads.list" && uploads_have_files "$dir" "$W/uploads.list"; then
     up_kb="$(uploads_kb "$dir" "$W/uploads.list")"
     if [ "$up_kb" -gt $(( UPLOADS_MAX_MB * 1024 )) ]; then up_state=skipped_over_cap; B_WARN="uploads_over_cap"; else up_state=included; fi
@@ -427,6 +463,14 @@ backup_one() { # key appdir   (runs as its own process: _one)
     *) fin failed unsupported_driver; return 0 ;;
   esac
   [ -z "$dbfile" ] || B_DBB="$(file_bytes "$PAY/$dbfile")"
+  resolve_library "$dir"
+  case "$L_KIND" in
+    none) ;;
+    sqlite) sqlite_snapshot "$L_FILE" "$PAY/library.sqlite" || { fin failed "library_$REASON"; return 0; }; libfile=library.sqlite ;;
+    mysql) mysql_dump "$PAY/library.sql" || { fin failed "library_$REASON"; return 0; }; libfile=library.sql ;;
+    *) fin failed library_database_missing; return 0 ;;
+  esac
+  [ -z "$libfile" ] || B_LB="$(file_bytes "$PAY/$libfile")"
   tstep snapshot "$key"
 
   if ! cp "$env" "$PAY/env"; then fin failed env_copy_failed; return 0; fi
@@ -439,6 +483,7 @@ backup_one() { # key appdir   (runs as its own process: _one)
   {
     echo "format=1"; echo "key=$key"; echo "driver=$B_DRV"; echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "source=${dir#"$HOME"/}"; echo "db_file=${dbfile:-none}"; echo "uploads=$up_state"
+    [ -z "$libfile" ] || echo "library_file=$libfile"
   } > "$PAY/meta.txt"
   tstep uploads+meta "$key"
 
@@ -536,7 +581,7 @@ unpack() { # key archive destdir  (destdir exists and is empty; scratch dir for 
 }
 SHA_STATE=""; INSPECT=""
 inspect_payload() { # destdir -> INSPECT summary (counts only); returns 1 on a failed check
-  local d="$1" dbf drv up res ec=0
+  local d="$1" dbf drv up lib res ec=0
   dbf="$(sed -n 's/^db_file=//p' "$d/meta.txt" | head -n 1)"; drv="$(sed -n 's/^driver=//p' "$d/meta.txt" | head -n 1)"
   up="$(sed -n 's/^uploads=//p' "$d/meta.txt" | head -n 1)"
   INSPECT="driver=$drv"
@@ -549,6 +594,18 @@ inspect_payload() { # destdir -> INSPECT summary (counts only); returns 1 on a f
       if dump_footer_ok "$d/database.sql"; then INSPECT="$INSPECT dump_footer=ok"
       else INSPECT="$INSPECT dump_footer=MISSING"; ec=1; fi ;;
     *) INSPECT="$INSPECT db=none" ;;
+  esac
+  lib="$(sed -n 's/^library_file=//p' "$d/meta.txt" | head -n 1)"
+  case "$lib" in
+    '') ;;   # an app without a library, or an archive from before 2026-12-29
+    library.sqlite)
+      res="$(sqlite_check "$d/library.sqlite")" || ec=1
+      INSPECT="$INSPECT library_bytes=$(file_bytes "$d/library.sqlite") library_${res// / library_}" ;;
+    library.sql)
+      INSPECT="$INSPECT library_bytes=$(file_bytes "$d/library.sql")"
+      if dump_footer_ok "$d/library.sql"; then INSPECT="$INSPECT library_dump_footer=ok"
+      else INSPECT="$INSPECT library_dump_footer=MISSING"; ec=1; fi ;;
+    *) INSPECT="$INSPECT library=UNKNOWN"; ec=1 ;;
   esac
   if [ -s "$d/env" ]; then INSPECT="$INSPECT env=yes"; else INSPECT="$INSPECT env=NO"; ec=1; fi
   if [ -f "$d/uploads.tar" ]; then INSPECT="$INSPECT uploads_entries=$(tar -tf "$d/uploads.tar" 2>/dev/null | wc -l | tr -d ' ')"; else INSPECT="$INSPECT uploads=$up"; fi
@@ -609,6 +666,14 @@ cmd_inventory() {
       none) flags="$flags NO-DB" ;;
       noenv) drv="-" ;;
       *) flags="$flags UNSUPPORTED-DRIVER" ;;
+    esac
+    resolve_library "$dir"
+    case "$L_KIND" in
+      none) ;;
+      sqlite) dbb="$dbb+$(hsize "$(file_bytes "$L_FILE")")" ;;
+      mysql) dbb="$dbb+live" ;;
+      missing) flags="$flags LIBRARY-DB-MISSING" ;;
+      *) flags="$flags LIBRARY-UNSUPPORTED-DRIVER" ;;
     esac
     upk="-"
     if uploads_list "$dir" "$up_list" 2>/dev/null && uploads_have_files "$dir" "$up_list"; then
