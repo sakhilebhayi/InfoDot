@@ -77,6 +77,38 @@ class LibraryCorrectionsTest extends TestCase
         }
     }
 
+    public function test_registering_the_business_says_a_company_can_start_without_a_name(): void
+    {
+        $library = (require database_path('processes/templates_batch1_a.php'))['registering-the-business'];
+        TemplateDrafts::load(database_path('processes/templates_batch1_a.php'));
+        $template = ProcessTemplate::query()->where('slug', 'registering-the-business')->firstOrFail();
+        $new = $template->steps[0];
+        $this->assertStringContainsString('You can register without a name', $new['instructions']);
+
+        // As it stands on the live site before the correction.
+        $old = [...$new,
+            'instructions' => 'A sole proprietor does not register with CIPC and can skip to the SARS step. For a private company, register on BizPortal (bizportal.gov.za) or CIPC e-Services. As at October 2026 a company registration cost R125 plus R50 for a name reservation: check the current fee on BizPortal before paying. BizPortal can also start a business bank account with one of the big four banks during registration.',
+            'needs' => 'Identity documents for directors, the proposed name and payment for the fee.',
+        ];
+        $oldSources = substr($library['sources'], strpos($library['sources'], "\n") + 1);
+        $template->forceFill(['steps' => [$old, ...array_slice($template->steps, 1)], 'sources' => $oldSources, 'status' => ProcessTemplate::PUBLISHED])->save();
+        $template = $template->fresh();
+
+        $run = fn (): int => LibraryCorrections::apply(database_path('processes/corrections_no_name.php'), database_path('processes/templates_batch1_*.php'));
+        $this->assertSame(1, $run());
+        $fresh = $template->fresh();
+        $this->assertSame($new, $fresh->steps[0]);
+        $this->assertSame(array_slice($template->steps, 1), array_slice($fresh->steps, 1));
+        $this->assertSame($library['sources'], $fresh->sources);
+        $this->assertSame(ProcessTemplate::PUBLISHED, $fresh->status);
+        $this->assertSame(0, $run(), 'a second run changes nothing');
+
+        $fresh->forceFill(['steps' => [[...$old, 'needs' => 'A reviewer wrote this.'], ...array_slice($fresh->steps, 1)]])->save();
+        $run();
+        $this->assertSame('A reviewer wrote this.', $template->fresh()->steps[0]['needs']);
+        $this->assertSame($new['instructions'], $template->fresh()->steps[0]['instructions']);
+    }
+
     /** @return array<string, mixed> */
     private function library(): array
     {

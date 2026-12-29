@@ -16,7 +16,7 @@ Owners register a company, open the doors, and assume the paperwork is done. The
 A sole proprietor does not register with CIPC at all (SARS taxes the profits in your personal capacity), but the SARS, employer, licence and POPIA duties below still apply to you. A private company (Pty Ltd) follows the whole chain. Any employer, whatever the structure, carries the employer registrations.
 
 ## Step 1: Register the company with CIPC
-Register on BizPortal (bizportal.gov.za, run by CIPC) or CIPC e-Services. As at October 2026 a company registration costs R125 plus R50 for a name reservation (R175 with a name). BizPortal can also start the business bank account with one of the big four banks during registration.
+Register on BizPortal (bizportal.gov.za, run by CIPC) or CIPC e-Services. As at October 2026 a company registration costs R125 plus R50 for a name reservation (R175 with a name). You can register without a name: the registration number becomes the company name, and you can reserve a name and change it later. If you want a name from the start, put forward up to four in order of preference, because CIPC refuses a name that is too close to an existing one. BizPortal can also start the business bank account with one of the big four banks during registration.
 
 ## Step 2: File beneficial ownership within 10 business days
 File the company's beneficial-ownership declaration with CIPC within 10 business days of incorporation (anyone holding more than 5% is declarable), and update it within 10 business days of any change. CIPC will not accept your annual return until this is on file.
@@ -65,6 +65,7 @@ Compensation Fund: obligations of the employer: Department of Employment and Lab
 How to register with the UIF: Department of Employment and Labour: https://www.labour.gov.za/DocumentCenter/Pages/UIF_How_ToRegister-with-the-UIF.aspx (last modified 2014; confirm the current channel).
 Beneficial ownership and annual returns: CIPC: https://www.cipc.co.za/?page_id=16055 and https://annualreturns.cipc.co.za/ (seen 30/10/2026).
 FAQ (Information Officer registration): Information Regulator: https://inforegulator.org.za/faq/ (seen 30/10/2026).
-BizPortal: CIPC: https://www.bizportal.gov.za/ (seen 30/10/2026).
+BizPortal: CIPC: https://www.bizportal.gov.za/ (seen 29/12/2026).
+Company name reservation, with or without a name: CIPC: https://www.cipc.co.za/?page_id=10102 (seen 29/12/2026).
 Budget 2026 Frequently Asked Questions: SARS: https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ (updated 12 August 2026).
 Last reviewed: 2026-12-14.

@@ -15,7 +15,7 @@ final class LibraryCorrections
     /** Returns how many templates were corrected. */
     public static function apply(string $correctionsFile, string $batchPattern): int
     {
-        /** @var array<string, array{fields?: array<string, string>, steps?: array<int, string>}> $corrections */
+        /** @var array<string, array{fields?: array<string, string>, steps?: array<int, string>, needs?: array<int, string>}> $corrections */
         $corrections = require $correctionsFile;
         $library = [];
         foreach (glob($batchPattern) ?: [] as $file) {
@@ -36,7 +36,7 @@ final class LibraryCorrections
 
     /**
      * @param  array<string, mixed>  $row
-     * @param  array{fields?: array<string, string>, steps?: array<int, string>}  $wanted
+     * @param  array{fields?: array<string, string>, steps?: array<int, string>, needs?: array<int, string>}  $wanted
      * @param  array<string, mixed>  $source
      * @return array<string, mixed>
      */
@@ -55,6 +55,12 @@ final class LibraryCorrections
         foreach ($wanted['steps'] ?? [] as $i => $old) {
             if (isset($steps[$i], $source['steps'][$i]) && self::step($steps[$i]) === $old) {
                 $steps[$i] = [...$steps[$i], 'title' => $source['steps'][$i]['title'], 'instructions' => $source['steps'][$i]['instructions']];
+            }
+        }
+
+        foreach ($wanted['needs'] ?? [] as $i => $old) {
+            if (isset($steps[$i]['needs'], $source['steps'][$i]['needs']) && self::fingerprint($steps[$i]['needs']) === $old) {
+                $steps[$i]['needs'] = $source['steps'][$i]['needs'];
             }
         }
 
