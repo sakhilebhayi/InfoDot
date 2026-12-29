@@ -229,4 +229,31 @@ class BusinessShowcaseTest extends TestCase
         $post('2026-12-30')->assertSessionHasNoErrors();
         $this->assertSame('2026-12-29', Rhythm::today()->toDateString());
     }
+
+    public function test_an_announcement_comes_down_at_midnight_in_south_africa_on_the_day_chosen(): void
+    {
+        $this->travelTo('2026-12-28 22:49:00'); // 29 December, 00:49, in South Africa
+        $this->actingAs($this->owner)->post($this->url('/announcements'), ['title' => 'Closed for stocktake', 'body' => 'We are back the day after.', 'ends_at' => '2026-12-31'])->assertSessionHasNoErrors();
+        $announcement = BusinessAnnouncement::sole();
+        $this->assertSame('2026-12-30 22:00:00', $announcement->ends_at->format('Y-m-d H:i:s'));
+
+        // Both pages give the days as they are in South Africa.
+        $this->get($this->url())->assertOk()->assertSee('29 Dec 2026')->assertSee('until 31 Dec 2026')->assertDontSee('28 Dec 2026');
+        $this->get($this->url('/edit'))->assertOk()->assertSee('29 Dec 2026: showing until 31 Dec 2026');
+
+        $this->travelTo('2026-12-30 21:59:00');
+        $this->assertTrue($announcement->isShowing());
+        $this->get($this->url())->assertOk()->assertSee('Closed for stocktake');
+        $this->travelTo('2026-12-30 22:00:00');
+        $this->assertFalse($announcement->isShowing());
+        $this->get($this->url())->assertOk()->assertDontSee('Closed for stocktake');
+    }
+
+    public function test_an_announcement_without_an_end_stays_up(): void
+    {
+        $this->actingAs($this->owner)->post($this->url('/announcements'), ['title' => 'New branch', 'body' => 'We are in Witbank now.', 'ends_at' => ''])->assertSessionHasNoErrors();
+        $this->assertNull(BusinessAnnouncement::sole()->ends_at);
+        $this->travel(2)->years();
+        $this->assertTrue(BusinessAnnouncement::sole()->isShowing());
+    }
 }

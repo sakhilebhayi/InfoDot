@@ -5,7 +5,7 @@
                             @foreach ($announcements as $a)
                                 <li>
                                     <h3>{{ $a->title }}</h3>
-                                    <p class="ix-news__when"><time datetime="{{ $a->published_at->toDateString() }}">{{ $a->published_at->format('j M Y') }}</time>@if ($a->ends_at), until {{ $a->ends_at->format('j M Y') }}@endif</p>
+                                    <p class="ix-news__when"><time datetime="{{ $a->publishedOn()->toDateString() }}">{{ $a->publishedOn()->format('j M Y') }}</time>@if ($a->ends_at), until {{ $a->endsOn()->format('j M Y') }}@endif</p>
                                     <p class="ix-biz__prose">{{ $a->body }}</p>
                                 </li>
                             @endforeach
