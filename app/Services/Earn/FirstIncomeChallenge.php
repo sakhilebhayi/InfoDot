@@ -4,6 +4,7 @@ namespace App\Services\Earn;
 
 use App\Models\ChallengeEnrolment;
 use App\Models\User;
+use App\Support\Processes\Rhythm;
 
 /**
  * The 30-day first-income challenge (R-76 P5). One task a day; a day opens on its date and stays open, so a missed day can be done later. The
@@ -19,12 +20,12 @@ class FirstIncomeChallenge
 
     public function start(User $user, bool $contentConsent): ChallengeEnrolment
     {
-        return $this->for($user) ?? ChallengeEnrolment::create(['user_id' => $user->getKey(), 'started_on' => now()->toDateString(), 'done' => [], 'content_consent' => $contentConsent]);
+        return $this->for($user) ?? ChallengeEnrolment::create(['user_id' => $user->getKey(), 'started_on' => Rhythm::today()->toDateString(), 'done' => [], 'content_consent' => $contentConsent]);
     }
 
     public function today(ChallengeEnrolment $e): int
     {
-        return min(30, (int) $e->started_on->startOfDay()->diffInDays(now()->startOfDay()) + 1);
+        return min(30, (int) $e->started_on->startOfDay()->diffInDays(Rhythm::today()) + 1);
     }
 
     /** @return list<array{day: int, title: string, body: string, open: bool, done: bool}> */

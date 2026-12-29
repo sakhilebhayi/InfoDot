@@ -15,6 +15,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\Gigs\GigBoard;
 use App\Services\Gigs\GigRefused;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Http;
@@ -392,5 +393,18 @@ class GigBoardRulesTest extends TestCase
         $this->event('charge.paid', $gig->fresh(), $gig->fresh()->totalCents());
 
         return $gig->fresh();
+    }
+
+    public function test_a_gig_takes_applications_until_its_day_ends_in_south_africa(): void
+    {
+        $this->travelTo('2026-12-28 12:00:00');
+        $gig = $this->postGig(Rhythm::today()->toDateString());
+        $this->earnerReady($this->earner);
+        $this->assertTrue(Gig::query()->openForApplications()->whereKey($gig->id)->exists());
+
+        $this->travelTo('2026-12-28 22:49:00');
+        $this->assertFalse(Gig::query()->openForApplications()->whereKey($gig->id)->exists());
+        $this->expectException(GigRefused::class);
+        $this->board->apply($this->earner, $gig->fresh(), 'I design price lists every week.');
     }
 }

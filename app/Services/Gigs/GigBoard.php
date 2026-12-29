@@ -11,6 +11,7 @@ use App\Models\GigRating;
 use App\Models\GigReport;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -100,7 +101,7 @@ class GigBoard
             throw new GigRefused($why);
         }
 
-        if ($gig->status !== Gig::OPEN || $gig->due_on->isPast() && ! $gig->due_on->isToday()) {
+        if ($gig->status !== Gig::OPEN || $gig->due_on->lt(Rhythm::today())) {
             throw new GigRefused('This gig is no longer taking applications.');
         }
 

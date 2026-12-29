@@ -25,6 +25,7 @@ use App\Services\Insights\BusinessInsights;
 use App\Support\Capture\Capture;
 use App\Support\Capture\Country;
 use App\Support\Industry;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -256,7 +257,7 @@ class BusinessProfileController extends Controller
             'registration_country' => Capture::country($onRecord?->registration_country),
             'billing_country' => Capture::country($onRecord?->billing_country),
             'vat_number' => Capture::rule($vat, 30, $onRecord?->vat_number),
-            'established_on' => ['nullable', 'date', 'before_or_equal:today'],
+            'established_on' => ['nullable', 'date', 'before_or_equal:'.Rhythm::today()->toDateString()],
             // An older free-text size may be kept as it is; any change is to one of the bands.
             'size' => ['nullable', 'string', 'max:40', Rule::in(array_filter([...TeamProfile::SIZE_BANDS, $team->profile?->size]))],
             'links' => ['nullable', 'array'],

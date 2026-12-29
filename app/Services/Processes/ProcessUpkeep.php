@@ -7,6 +7,7 @@ use App\Models\BusinessProcessEvent;
 use App\Models\User;
 use App\Models\UserNotice;
 use App\Services\Knowledge\InAppNotices;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -62,7 +63,7 @@ final class ProcessUpkeep
                 'category' => $category,
                 'review_months' => $reviewMonths,
                 'next_review_on' => $reviewMonths === null ? null
-                    : ($changedMonths || $process->next_review_on === null ? today()->addMonthsNoOverflow($reviewMonths) : $process->next_review_on),
+                    : ($changedMonths || $process->next_review_on === null ? Rhythm::today()->addMonthsNoOverflow($reviewMonths) : $process->next_review_on),
             ]);
 
             BusinessProcessEvent::record($process, $user, 'settings_saved', ['owner' => $owner?->id, 'review_months' => $reviewMonths]);
@@ -79,7 +80,7 @@ final class ProcessUpkeep
                 return;
             }
 
-            $process->update(['next_review_on' => today()->addMonthsNoOverflow($process->review_months)]);
+            $process->update(['next_review_on' => Rhythm::today()->addMonthsNoOverflow($process->review_months)]);
             BusinessProcessEvent::record($process, $user, 'reviewed');
         });
     }
@@ -93,7 +94,7 @@ final class ProcessUpkeep
         $sent = 0;
 
         BusinessProcess::with('team')->where('status', BusinessProcess::APPROVED)->whereNotNull('next_review_on')
-            ->whereDate('next_review_on', '<=', today())
+            ->whereDate('next_review_on', '<=', Rhythm::today())
             ->chunkById(200, function ($processes) use (&$sent) {
                 foreach ($processes as $process) {
                     $owner = $process->owner_id ? User::find($process->owner_id) : null;

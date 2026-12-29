@@ -9,7 +9,9 @@ use App\Models\ChallengeEnrolment;
 use App\Models\PlatformFeature;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Earn\FirstIncomeChallenge;
 use App\Support\BusinessTools;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -198,7 +200,7 @@ class CopyAndChallengeTest extends TestCase
             ->assertSee('<b>2</b> tasks', false)
             ->assertSee('Catch up from day 2')
             ->assertSee('Mark day 4 done')
-            ->assertSee('Opens on '.now()->addDay()->format('D j M'))
+            ->assertSee('Opens on '.Rhythm::today()->addDay()->format('D j M'))
             ->assertSee('Not yet')
             ->assertDontSee('Tell three people. Use the first-customer script', false)
             ->getContent();
@@ -233,5 +235,17 @@ class CopyAndChallengeTest extends TestCase
         $this->get(route('earn.models'))->assertNotFound();
         $this->get(route('earn.challenge'))->assertNotFound();
         $this->assertNotContains('earn', array_column(BusinessTools::journey(), 'key'));
+    }
+
+    public function test_the_challenge_moves_to_the_next_day_at_midnight_in_south_africa(): void
+    {
+        $challenge = app(FirstIncomeChallenge::class);
+        $this->travelTo('2026-12-28 21:30:00');
+        $enrolment = $challenge->start(User::factory()->create(), false);
+        $this->assertSame([1, '2026-12-28'], [$challenge->today($enrolment), $enrolment->fresh()->started_on->toDateString()]);
+
+        $this->travelTo('2026-12-28 22:49:00');
+        $this->assertSame(2, $challenge->today($enrolment->fresh()));
+        $this->assertSame('2026-12-29', Rhythm::today()->toDateString());
     }
 }

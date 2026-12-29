@@ -6,6 +6,7 @@ use App\Models\BusinessProcess;
 use App\Models\PilotBusiness;
 use App\Models\ProcessRun;
 use App\Models\ProcessTemplate;
+use App\Support\Processes\Rhythm;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 
@@ -55,7 +56,7 @@ class PilotProgress
                         'done' => $steps->whereNotNull('done_at')->count(),
                         'total' => $steps->count(),
                         'at' => $next === null ? null : 'Step '.$next->position.': '.$next->title,
-                        'overdue' => $next !== null && $next->due_on !== null && $next->due_on < now()->toDateString(),
+                        'overdue' => $next !== null && $next->due_on !== null && $next->due_on < Rhythm::today()->toDateString(),
                         'last' => $lastDone !== null ? now()->parse($lastDone) : $run->updated_at,
                     ]);
                 }

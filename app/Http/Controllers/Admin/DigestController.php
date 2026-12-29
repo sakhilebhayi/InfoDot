@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\DigestMail;
 use App\Models\DigestEdition;
+use App\Support\Processes\Rhythm;
 use App\Support\Toast;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,7 +25,7 @@ class DigestController extends Controller
     {
         $data = $request->validate([
             'theme' => ['required', Rule::in(array_keys((array) config('digest.themes')))],
-            'date' => ['required', 'date', 'after_or_equal:today'],
+            'date' => ['required', 'date', 'after_or_equal:'.Rhythm::today()->toDateString()],
             'title' => ['required', 'string', 'max:160'],
         ]);
 

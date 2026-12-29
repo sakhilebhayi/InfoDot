@@ -11,6 +11,7 @@ use App\Models\PlatformPlan;
 use App\Models\Team;
 use App\Services\Platforms\Entitlements;
 use App\Support\EcosystemHandoff;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -91,7 +92,7 @@ class CompaniesController extends Controller
         $data = $request->validate([
             'platform' => ['required', 'string', 'max:40', Rule::exists('platform_catalogue', 'key')],
             'reason' => self::REASON,
-            'until' => ['nullable', 'date', 'after:today', 'before:'.now()->addYears(5)->toDateString()],
+            'until' => ['nullable', 'date', 'after:'.Rhythm::today()->toDateString(), 'before:'.now()->addYears(5)->toDateString()],
             'days' => ['nullable', 'integer', 'min:1', 'max:'.(int) config('platform_subscriptions.max_trial_days')],
             'plan' => ['nullable', 'integer'],
             'mode' => [Rule::requiredIf($action === 'access'), 'nullable', Rule::in([PlatformEntitlement::EVERYONE, PlatformEntitlement::SELECTED])],

@@ -12,6 +12,7 @@ use App\Models\Team;
 use App\Services\Attachments\TeamMediaService;
 use App\Support\Capture\Capture;
 use App\Support\Capture\Country;
+use App\Support\Processes\Rhythm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -244,7 +245,7 @@ class BusinessShowcaseController extends Controller
         $data = $request->validate([
             'title' => ['required', 'string', 'min:3', 'max:140'],
             'body' => ['required', 'string', 'min:10', 'max:1500'],
-            'ends_at' => ['nullable', 'date', 'after:today'],
+            'ends_at' => ['nullable', 'date', 'after:'.Rhythm::today()->toDateString()],
         ]);
         $this->limit($team->announcements()->showing()->count() < self::MAX_SHOWING_ANNOUNCEMENTS, 'Up to '.self::MAX_SHOWING_ANNOUNCEMENTS.' announcements show at once. Withdraw an older one first.');
 

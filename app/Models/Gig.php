@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Processes\Rhythm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -140,7 +141,7 @@ class Gig extends Model
     /** @param Builder<Gig> $query */
     public function scopeOpenForApplications(Builder $query): void
     {
-        $query->where('status', self::OPEN)->whereDate('due_on', '>=', now()->toDateString());
+        $query->where('status', self::OPEN)->whereDate('due_on', '>=', Rhythm::today()->toDateString());
     }
 
     public function totalCents(): int

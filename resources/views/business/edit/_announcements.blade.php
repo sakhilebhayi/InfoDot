@@ -23,7 +23,7 @@
                     @csrf
                     <div class="ix-form__row"><label class="ix-label" for="a_title">Headline</label><input class="ix-input" id="a_title" name="title" minlength="3" maxlength="140" required></div>
                     <div class="ix-form__row"><label class="ix-label" for="a_body">The news</label><textarea class="ix-textarea" id="a_body" name="body" rows="3" minlength="10" maxlength="1500" required></textarea></div>
-                    <div class="ix-form__row"><label class="ix-label" for="a_ends">Take it down on <span class="ix-hint">optional</span></label><input class="ix-input" type="date" id="a_ends" name="ends_at" min="{{ now()->addDay()->toDateString() }}"></div>
+                    <div class="ix-form__row"><label class="ix-label" for="a_ends">Take it down on <span class="ix-hint">optional</span></label><input class="ix-input" type="date" id="a_ends" name="ends_at" min="{{ \App\Support\Processes\Rhythm::today()->addDay()->toDateString() }}"></div>
                     <button type="submit" class="ix-btn">Publish</button>
                 </form>
             </section>
