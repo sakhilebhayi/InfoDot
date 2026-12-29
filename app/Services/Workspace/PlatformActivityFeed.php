@@ -224,7 +224,7 @@ class PlatformActivityFeed
      */
     public function attention(Team $team, User $user, bool $approver, int $limit = 8): array
     {
-        $today = now()->startOfDay();
+        $today = Rhythm::today();
 
         return array_slice(array_values(array_filter(
             $this->open($team, $user, $approver),
@@ -352,7 +352,7 @@ class PlatformActivityFeed
      */
     public function awayIn(Team $team): array
     {
-        $today = now()->toDateString();
+        $today = Rhythm::today()->toDateString();
         $out = [];
 
         foreach (DB::table('platform_activity_feeds')->where('team_id', $team->id)->whereIn('platform', array_keys(self::AWAY_FROM))->whereIn('platform', $this->held($team))->get(['platform', 'away']) as $feed) {

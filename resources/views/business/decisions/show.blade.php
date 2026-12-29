@@ -25,8 +25,8 @@
                                         <td class="muted" data-label="Asked">{{ $row['since']?->format('j M Y') ?? 'Its turn has come' }}</td>
                                         <td data-label="Date">
                                             @if ($row['by'] === null)<span class="muted">None</span>
-                                            @elseif ($row['by']->lt(today()))<span class="ix-chip ix-chip--open">{{ $row['by']->format('j M Y') }}, passed</span>
-                                            @elseif ($row['by']->isToday())<span class="ix-chip ix-chip--info">Today</span>
+                                            @elseif ($row['by']->lt(\App\Support\Processes\Rhythm::today()))<span class="ix-chip ix-chip--open">{{ $row['by']->format('j M Y') }}, passed</span>
+                                            @elseif ($row['by']->isSameDay(\App\Support\Processes\Rhythm::today()))<span class="ix-chip ix-chip--info">Today</span>
                                             @else{{ $row['by']->format('j M Y') }}@endif
                                         </td>
                                     </tr>

@@ -11,6 +11,7 @@ use App\Models\ProcessRunStep;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Processes\StepWork;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Http;
@@ -102,7 +103,7 @@ class StepWorkTest extends TestCase
             return $r->url() === 'https://tasks.example.test/api/connect/v1/work'
                 && $r['source'] === 'infodot:process-step:'.$first->uuid
                 && $r['assignee'] === (string) $this->member->uuid
-                && $r['due_on'] === today()->addDays(2)->format('Y-m-d')
+                && $r['due_on'] === Rhythm::today()->addDays(2)->format('Y-m-d')
                 && $r['checklist'] === ['Have ready: The signed quote']
                 && str_starts_with($r->header('Authorization')[0], 'Bearer ');
         });

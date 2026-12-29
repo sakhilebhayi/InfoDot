@@ -45,7 +45,7 @@
                                         <td class="muted" data-label="With">{{ $s->assignee_id === $me->id ? 'You' : ($s->assignee?->name ?? 'Nobody yet') }}</td>
                                         <td>
                                             @if ($s->isOverdue())<span class="ix-chip ix-chip--open">Overdue since {{ $s->due_on->format('j M') }}</span>
-                                            @elseif ($s->due_on?->isToday())<span class="ix-chip ix-chip--info">Due today</span>@endif
+                                            @elseif ($s->due_on?->isSameDay(\App\Support\Processes\Rhythm::today()))<span class="ix-chip ix-chip--info">Due today</span>@endif
                                             @if ($s->isHeld())<span class="ix-chip">{{ \App\Models\ProcessRunStep::HOLDS[$s->hold] }}</span>
                                             @elseif ($s->sign_off_asked_at)<span class="ix-chip">Waiting for sign-off</span>@endif
                                         </td>

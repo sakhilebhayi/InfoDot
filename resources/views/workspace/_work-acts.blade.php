@@ -48,7 +48,7 @@
             <input type="hidden" name="item" value="{{ $line['key'] }}">
             <input type="hidden" name="choice" value="later">
             <label for="{{ $id }}-until">Show it again on
-                <input class="ix-input" id="{{ $id }}-until" type="date" name="until" required value="{{ today()->addWeek()->toDateString() }}" min="{{ today()->addDay()->toDateString() }}" max="{{ today()->addYear()->toDateString() }}">
+                <input class="ix-input" id="{{ $id }}-until" type="date" name="until" required value="{{ \App\Support\Processes\Rhythm::today()->addWeek()->toDateString() }}" min="{{ \App\Support\Processes\Rhythm::today()->addDay()->toDateString() }}" max="{{ \App\Support\Processes\Rhythm::today()->addYear()->toDateString() }}">
             </label>
             <button type="submit" class="ix-yd-go ix-yd-go--line">Move it</button>
         </form>

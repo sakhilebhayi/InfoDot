@@ -14,6 +14,7 @@ use App\Services\Processes\ProcessAccess;
 use App\Services\Week\Repeats;
 use App\Services\Week\WeekFeature;
 use App\Support\CompanyEssentials;
+use App\Support\Processes\Rhythm;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -334,7 +335,7 @@ class WorkList
             }
         }
 
-        return $choice->choice === WorkChoice::LATER && $choice->until !== null && $choice->until->lte(today())
+        return $choice->choice === WorkChoice::LATER && $choice->until !== null && $choice->until->lte(Rhythm::today())
             ? 'You moved this to '.$choice->until->format('j M').'.' : null;
     }
 }

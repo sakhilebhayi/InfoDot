@@ -9,6 +9,7 @@ use App\Services\Departments\DepartmentPage;
 use App\Services\Departments\DepartmentService;
 use App\Services\Processes\ProcessService;
 use App\Support\Departments;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -120,12 +121,12 @@ class DepartmentPageTest extends TestCase
     public function test_what_needs_attention_is_late_due_today_held_up_or_waiting_for_a_decision(): void
     {
         $this->buildPrivateDepartment();
-        ProcessRunStep::query()->update(['due_on' => today()->addWeek()]);
+        ProcessRunStep::query()->update(['due_on' => Rhythm::today()->addWeek()]);
         $steps = ProcessRunStep::orderBy('id')->get();
         $this->assertSame(0, $this->page($this->owner)['stepsTotal']);
 
-        $steps[0]->update(['due_on' => today()->subDay()]);
-        $steps[1]->update(['due_on' => today()]);
+        $steps[0]->update(['due_on' => Rhythm::today()->subDay()]);
+        $steps[1]->update(['due_on' => Rhythm::today()]);
         $steps[2]->update(['hold' => ProcessRunStep::BLOCKED]);
         $steps[3]->update(['sign_off_asked_at' => now()]);
         $this->assertSame(4, $this->page($this->owner)['stepsTotal']);

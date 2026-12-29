@@ -16,6 +16,7 @@ use App\Services\Departments\DepartmentService;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Workspace\PlatformActivityFeed;
 use App\Support\Departments;
+use App\Support\Processes\Rhythm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -125,7 +126,7 @@ class DepartmentMeasuresTest extends TestCase
     {
         $this->buildPrivateDepartment(private: false);
         $this->assertSame('0 of 1', $this->measures($this->owner)['Processes reviewed on time']['now']);
-        $this->process->update(['next_review_on' => today()->addDay()]);
+        $this->process->update(['next_review_on' => Rhythm::today()->addDay()]);
         $this->assertSame('1 of 1', $this->measures($this->owner)['Processes reviewed on time']['now']);
         $this->process->update(['next_review_on' => null]);
         $this->assertSame('None has a review date', $this->measures($this->owner)['Processes reviewed on time']['missing']);
