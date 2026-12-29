@@ -27,6 +27,7 @@
             <p class="ix-alert" role="status">{{ session('status') }}</p>
         @endif
 
+        @include('workspace._terms-notice')
         @if ($home && $home['notice'])
             @include('workspace.home._notice')
         @endif

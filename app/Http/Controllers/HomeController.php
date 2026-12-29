@@ -17,6 +17,7 @@ use App\Services\Journey\WorkListFeature;
 use App\Services\Knowledge\FieldQuestions;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
+use App\Services\Terms\TermsNotices;
 use App\Services\Week\Repeats;
 use App\Services\Week\UsualWeek;
 use App\Services\Week\UsualWeekFeature;
@@ -173,6 +174,8 @@ class HomeController extends Controller
             'field' => app(FieldQuestions::class)->field($team),
             // Business Growth Digest D2 (owner, 2026-12-15): asked once, inside InfoDot, never by email.
             'digestInvite' => app(DigestConsent::class)->shouldInvite($user),
+            // New terms (owner, 2026-12-29): after the email, until the person closes it.
+            'termsNotice' => app(TermsNotices::class)->open($user),
             // The way back from the office, for whoever has a homepage by stage to go back to.
             'stages' => $home !== null && $home['view'] !== HomeStage::OFFICE,
         ];
