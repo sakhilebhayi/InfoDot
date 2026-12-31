@@ -423,9 +423,10 @@ jobs:
           # refresh the repo-owned ones, or edits to them never reach the browser (robots.txt
           # sat at its June copy until R-17). index.php is deliberately untouched — on this
           # host it carries the docroot-to-app path bootstrap. The tab and home-screen icons (R-49)
-          # are here because browsers ask for them at fixed root addresses; every other image,
+          # are here because browsers ask for them at fixed root addresses, and the share image because
+          # chats keep the address they fetched it from; every other image,
           # font, script and stylesheet goes through the Vite build.
-          for F in robots.txt .well-known/security.txt favicon.ico apple-touch-icon.png icon-192.png icon-512.png; do
+          for F in robots.txt .well-known/security.txt favicon.ico apple-touch-icon.png icon-192.png icon-512.png infodot-share.jpg; do
             if [ -f "public/$F" ] && [ ! -L "$DOCROOT/$F" ]; then
               mkdir -p "$(dirname "$DOCROOT/$F")"
               cp -f "public/$F" "$DOCROOT/$F"

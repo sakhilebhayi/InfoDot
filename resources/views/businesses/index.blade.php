@@ -10,6 +10,12 @@
     @push('meta')
         <meta name="description" content="Find businesses on InfoDot by what they do, where they work and what they offer.">
         <link rel="canonical" href="{{ route('businesses.index') }}">
+        <meta property="og:site_name" content="InfoDot">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Business Network · InfoDot">
+        <meta property="og:description" content="Find businesses on InfoDot by what they do, where they work and what they offer.">
+        <meta property="og:url" content="{{ route('businesses.index') }}">
+        @include('partials.share-image')
         <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('has-motion'); window.__motionFailsafe = window.setTimeout(function () { document.documentElement.classList.add('motion-failsafe'); }, 1200); }</script>
         {!! \App\Support\OptionalVite::tags('resources/js/pages.js') !!}
     @endpush

@@ -19,7 +19,7 @@
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
-    <meta name="twitter:card" content="summary">
+    @include('partials.share-image')
     @stack('meta')
     @include('partials.head-icons')
     @include('partials.head-dot-ui', ['part' => 'css', 'preload' => ! $landing])

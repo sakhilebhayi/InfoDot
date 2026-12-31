@@ -56,7 +56,9 @@ class BusinessPageShareTest extends TestCase
             ->assertSee('href="'.route('register').'"', false)
             ->assertSee('<meta property="og:title" content="Dlamini Freight">', false)
             ->assertSee('<meta property="og:description" content="We move freight across Mpumalanga.">', false)
-            ->assertSee('<meta property="og:url" content="'.$this->page().'">', false);
+            ->assertSee('<meta property="og:url" content="'.$this->page().'">', false)
+            // A business page is the business's own: never InfoDot's picture.
+            ->assertDontSee('infodot-share.jpg', false);
     }
 
     public function test_the_owner_is_given_words_for_customers_and_no_made_on_line(): void

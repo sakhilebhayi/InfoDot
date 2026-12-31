@@ -34,7 +34,9 @@ class BrandedPagesTest extends CentralLoginTestCase
             ->assertSee(self::POWERED)
             ->assertSee('class="ix-powered"', false)
             ->assertSee('noindex, nofollow', false)
-            ->assertSee('--brand-primary:', false);
+            ->assertSee('--brand-primary:', false)
+            // InfoDot's share picture is not shown under another platform's name.
+            ->assertDontSee('infodot-share.jpg', false);
 
         $this->get('/register?f='.$f)->assertOk()
             ->assertSee('Get started with Dot.Central', false)

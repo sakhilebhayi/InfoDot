@@ -8,6 +8,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @if (($platformBranding ?? null))<meta name="robots" content="noindex, nofollow">@endif
     <title>{{ $title ? $title.' · InfoDot' : 'InfoDot' }}</title>
+    {{-- Links to sign in or create an account are passed on too. No og:url: a reset or invitation address carries a token.
+         A page wearing another platform's brand (R-54) does not show InfoDot's picture. --}}
+    @unless ($platformBranding ?? null)
+        <meta property="og:site_name" content="InfoDot">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ $title ? $title.' · InfoDot' : 'InfoDot' }}">
+        @include('partials.share-image')
+    @endunless
     @include('partials.head-dot-ui', ['part' => 'css'])
     @include('partials.head-fonts', ['fonts' => ['icons']])
     @livewireStyles

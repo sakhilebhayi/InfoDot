@@ -130,6 +130,7 @@ class KnowledgePreviewTest extends TestCase
             ->assertSee('<link rel="canonical" href="'.$url.'">', false)
             ->assertSee('<meta name="description" content="'.e($excerpt).'">', false)
             ->assertSee('<meta property="og:title" content="Quote a geyser replacement">', false)
+            ->assertSee('<meta property="og:image" content="'.url('infodot-share.jpg').'">', false)
             ->assertDontSee('noindex', false)
             // Nothing past the excerpt: not the rest of the text, the steps, the comments or who wrote them.
             ->assertDontSee('THE-PART-ONLY-MEMBERS-READ')
