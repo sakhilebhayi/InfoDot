@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DigestController;
 use App\Http\Controllers\Admin\GrowthCentreController;
 use App\Http\Controllers\Admin\HomepageController;
+use App\Http\Controllers\Admin\ManageController;
 use App\Http\Controllers\Admin\Platforms\BrandingController;
 use App\Http\Controllers\Admin\Platforms\BundlesController;
 use App\Http\Controllers\Admin\Platforms\CatalogueController;
@@ -86,6 +87,12 @@ Route::middleware(['web', 'auth:sanctum', 'verified'])->prefix('/admin/homepage'
     Route::get('/', [HomepageController::class, 'show'])->middleware('throttle:60,1,admin.homepage')->name('admin.homepage');
     Route::post('/', [HomepageController::class, 'update'])->middleware('throttle:30,1,admin.homepage.act')->name('admin.homepage.update');
     Route::get('/{version}', [HomepageController::class, 'preview'])->where('version', '[a-z]+')->middleware('throttle:60,1,admin.homepage')->name('admin.homepage.preview');
+});
+
+// The page for managing InfoDot itself (owner brief, 2027-01-01): the official account alone, checked again in the controller.
+Route::middleware(['web', 'auth:sanctum', 'verified', 'platform.admin'])->prefix('/admin/manage')->controller(ManageController::class)->group(function () {
+    Route::get('/', 'show')->middleware('throttle:60,1,admin.manage')->name('admin.manage');
+    Route::post('/people/{user}', 'decide')->whereNumber('user')->middleware('throttle:60,1,admin.manage.act')->name('admin.manage.decide');
 });
 
 // R-59 Phase 1D: the Growth Centre (platform administrators only).

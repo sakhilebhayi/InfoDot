@@ -25,20 +25,24 @@ class GrowthMetrics
     /** @return array{accounts: int, new_accounts: int, verified: int, businesses: int, new_businesses: int, platform_openers: int} */
     public function overview(?CarbonInterface $from, ?CarbonInterface $to): array
     {
-        $users = fn () => User::query()
+        // Members only: the official account and its own businesses say nothing about how InfoDot is doing.
+        $official = User::officialAccountId();
+        $members = fn () => User::query()->when($official, fn ($q) => $q->whereKeyNot($official));
+        $teams = fn () => DB::table('teams')->where('personal_team', false)->when($official, fn ($q) => $q->where('user_id', '!=', $official));
+        $users = fn () => $members()
             ->when($from, fn ($q) => $q->where('created_at', '>=', $from))
             ->when($to, fn ($q) => $q->where('created_at', '<=', $to));
-        $businesses = fn () => DB::table('teams')->where('personal_team', false)
+        $businesses = fn () => $teams()
             ->when($from, fn ($q) => $q->where('created_at', '>=', $from))
             ->when($to, fn ($q) => $q->where('created_at', '<=', $to));
 
         return [
-            'accounts' => User::count(),
+            'accounts' => $members()->count(),
             'new_accounts' => $users()->count(),
-            'verified' => User::whereNotNull('email_verified_at')->count(),
-            'businesses' => DB::table('teams')->where('personal_team', false)->count(),
+            'verified' => $members()->whereNotNull('email_verified_at')->count(),
+            'businesses' => $teams()->count(),
             'new_businesses' => $businesses()->count(),
-            'platform_openers' => User::whereNotNull('platform_opened_at')->count(),
+            'platform_openers' => $members()->whereNotNull('platform_opened_at')->count(),
         ];
     }
 

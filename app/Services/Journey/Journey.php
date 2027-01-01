@@ -171,10 +171,13 @@ final class Journey
         return self::missingEssentials($business) === [];
     }
 
-    /** @return list<string> what the business's page still needs, in words that finish "Still to add:" */
-    public static function missingEssentials(Team $business): array
+    /**
+     * @param  TeamProfile|null  $profile  when a list of businesses has read it already
+     * @return list<string> what the business's page still needs, in words that finish "Still to add:"
+     */
+    public static function missingEssentials(Team $business, ?TeamProfile $profile = null): array
     {
-        $profile = $business->profile()->first();
+        $profile ??= $business->profile()->first();
 
         return array_keys(array_filter([
             'a description' => blank($profile?->description),

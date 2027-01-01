@@ -183,6 +183,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $email !== '' && strcasecmp((string) $this->email, $email) === 0;
     }
 
+    /** The id of the official account, for counts that are about members only. */
+    public static function officialAccountId(): ?int
+    {
+        $id = self::query()->where('email', (string) config('knowledge.official.email'))->value('id');
+
+        return $id === null ? null : (int) $id;
+    }
+
     public function toSearchableArray(): array
     {
         return [

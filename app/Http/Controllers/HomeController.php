@@ -15,6 +15,7 @@ use App\Services\Journey\NextSteps;
 use App\Services\Journey\WorkList;
 use App\Services\Journey\WorkListFeature;
 use App\Services\Knowledge\FieldQuestions;
+use App\Services\Manage\ManageFeature;
 use App\Services\Platforms\CompanyCatalogue;
 use App\Services\Processes\ProcessAccess;
 use App\Services\Terms\TermsNotices;
@@ -49,9 +50,16 @@ class HomeController extends Controller
         $this->middleware(['auth', 'verified']);
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $user = auth()->user();
+
+        // The official account opens on the page for managing InfoDot itself; its own business desk is one link away (owner, 2027-01-01).
+        if ($request->query('view') === null && app(ManageFeature::class)->opensFor($user)) {
+            $request->session()->reflash();
+
+            return redirect()->route('admin.manage');
+        }
         $team = $user->currentTeam;
 
         if ($team instanceof Team && ! $team->personal_team && app(WorkspaceFeature::class)->available() && app(ProcessAccess::class)->isMember($user, $team)) {

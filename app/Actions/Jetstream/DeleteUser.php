@@ -76,6 +76,8 @@ class DeleteUser implements DeletesUsers
             $user->deleteProfilePhoto();
             $user->tokens->each->delete();
             $user->delete();
+            // How many accounts close, and when: a date and nothing about whose it was (owner brief, 2027-01-01).
+            DB::table('account_closures')->insert(['closed_on' => now()->toDateString()]);
         });
 
         app(AccountMail::class)->accountClosed($address, $name);

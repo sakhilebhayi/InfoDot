@@ -16,6 +16,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
@@ -94,6 +95,60 @@ class JourneyMailer
             if ($due !== null) {
                 return $due;
             }
+        }
+
+        return null;
+    }
+
+    /**
+     * When the next of the fixed emails (confirm your address, business profile) goes to this person, for the page that lists who to follow
+     * up; in the past when it goes with the next run, null when none is coming. It follows the rules of nextDue() and the tests hold the two
+     * together. What was sent and whether the address is blocked are given, so a list of people does not ask for them one by one.
+     *
+     * @param  Collection<int, \stdClass>  $sent  the emails sent to this person, oldest first
+     */
+    public function nextFixedEmail(User $user, ?Team $business, Collection $sent, bool $blocked): ?CarbonInterface
+    {
+        $key = $user->email_verified_at === null ? 'verify' : 'profile';
+        $sequence = config('journey_mail.sequences.'.$key);
+        $anchor = $key === 'verify' ? $user->created_at : $user->email_verified_at;
+
+        if (! config('journey_mail.enabled') || $user->isSuspended() || ! $this->mayReceive($user, $key, $sequence) || $blocked) {
+            return null;
+        }
+
+        $times = $sent->mapWithKeys(fn ($row) => [$row->sequence.':'.$row->step => Carbon::parse($row->sent_at)]);
+        $hoursBefore = 0;
+        $before = null;
+
+        foreach ($sequence['steps'] as $step => $builtIn) {
+            if (isset($builtIn['needs_business']) && $builtIn['needs_business'] !== ($business !== null)) {
+                continue;
+            }
+            $copy = JourneyMailSettings::step($key, $step, $builtIn);
+            $step = $builtIn['records_as'] ?? $step;
+            if ($copy === null) {
+                continue;
+            }
+
+            $between = (int) $copy['after_hours'] - $hoursBefore;
+            $previous = $before === null ? null : $times->get($key.':'.$before);
+            $hoursBefore = (int) $copy['after_hours'];
+            $before = $step;
+
+            if ($times->has($key.':'.$step)) {
+                continue;
+            }
+
+            $recent = $times->filter(fn (Carbon $at) => $at->gt(now()->subDays(7)))->sort()->values();
+            $at = collect([
+                $anchor->copy()->addHours((int) $copy['after_hours']),
+                $previous?->copy()->addHours(max(0, $between)),
+                $recent->last()?->copy()->addHours((int) config('journey_mail.min_gap_hours')),
+                $recent->count() >= (int) config('journey_mail.max_per_week') ? $recent->get($recent->count() - (int) config('journey_mail.max_per_week'))->copy()->addDays(7) : null,
+            ])->filter()->sortBy(fn (CarbonInterface $t) => $t->getTimestamp())->last();
+
+            return $anchor->lt($at->copy()->subDays((int) config('journey_mail.max_age_days'))) ? null : $at;
         }
 
         return null;
