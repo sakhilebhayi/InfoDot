@@ -67,6 +67,12 @@
             <div class="ix-preview__topics">@include('topics._chips', ['item' => $item])</div>
         @endif
 
+        @if ($full)
+            @include('partials.join-here', $isSolution
+                ? ['from' => 'guides', 'say' => 'Doing this in your own business? With an account you can turn these steps into a process and keep track of what is done.']
+                : ['from' => 'answers', 'say' => 'Is this about your own business? With an account InfoDot shows you what to do next, step by step.'])
+        @endif
+
         @if ($full && $steps->isNotEmpty())
             <section class="ix-proc" aria-labelledby="readsteps-h">
                 <h2 id="readsteps-h" class="ix-answers__title">The steps</h2>
@@ -131,7 +137,7 @@
                 <p>@if ($holds){{ $holds }} @endif Reading it in full needs an InfoDot account.</p>
             @endif
             <p class="ix-actions">
-                <a class="ix-btn ix-btn--primary" href="{{ route('register') }}">Create account</a>
+                <a class="ix-btn ix-btn--primary" href="{{ route('register', ['from' => $isSolution ? 'guides' : 'answers']) }}">Create account</a>
                 <a class="ix-btn" href="{{ route('login') }}">Sign in</a>
             </p>
         </section>
