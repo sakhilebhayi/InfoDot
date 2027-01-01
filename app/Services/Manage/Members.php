@@ -140,7 +140,7 @@ class Members
             $user->isSuspended() => 'This account is suspended. Leave it alone.',
             $reminder !== null && $reminder->lte(now()) => 'Wait: an email goes out today',
             $reminder !== null => 'Wait: reminder due '.$reminder->copy()->setTimezone((string) config('app.display_timezone', 'Africa/Johannesburg'))->format('j M'),
-            $stage === 'confirm' => 'Ask if they still want the account. InfoDot will not remind them again.',
+            $stage === 'confirm' => 'Nothing to do. They never confirmed their address, so we do not write to them.',
             $user->journey_emails_off_at !== null => 'They stopped the guidance emails. Wait until they write to you.',
             $stage !== 'going' && $writeFrom !== null => 'Wait: you can write from '.$writeFrom->copy()->setTimezone((string) config('app.display_timezone', 'Africa/Johannesburg'))->format('j M'),
             $stage === 'business' => 'Ask what stopped them from adding a business',

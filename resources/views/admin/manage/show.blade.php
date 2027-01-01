@@ -85,7 +85,7 @@
                                         <input type="hidden" name="show" value="{{ $show }}"><input type="hidden" name="page" value="{{ $people->currentPage() }}">
                                         <select class="ix-select" name="status" aria-label="Status for {{ $m['name'] }}">
                                             @foreach (MemberFollowUp::STATUSES as $value => $label)
-                                                <option value="{{ $value }}" @selected($m['status'] === $value)>{{ $value === MemberFollowUp::TO_DO && $m['reminder'] !== null ? 'Email coming' : $label }}</option>
+                                                <option value="{{ $value }}" @selected($m['status'] === $value)>{{ match (true) { $value !== MemberFollowUp::TO_DO => $label, $m['reminder'] !== null => 'Email coming', $m['stage'] === 'confirm' => 'Nothing to do', default => $label } }}</option>
                                             @endforeach
                                         </select>
                                         <button class="ix-btn" aria-label="Save the status for {{ $m['name'] }}">Save</button>
