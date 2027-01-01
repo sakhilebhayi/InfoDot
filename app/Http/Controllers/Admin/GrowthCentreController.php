@@ -108,7 +108,12 @@ class GrowthCentreController extends Controller
             foreach (array_keys((array) $sequence['steps']) as $step) {
                 $in = (array) $request->input("steps.$key.$step", []);
                 $copy = $sequence['steps'][$step];
-                $clean = fn (?string $v, mixed $built) => (filled($v) && trim(strip_tags($v)) !== trim((string) $built)) ? trim(strip_tags($v)) : null;
+                // A browser sends line breaks as CR LF; without this, text nobody touched would be kept as staff's own words.
+                $clean = function (?string $v, mixed $built): ?string {
+                    $v = str_replace("\r\n", "\n", trim(strip_tags((string) $v)));
+
+                    return $v !== '' && $v !== trim((string) $built) ? $v : null;
+                };
 
                 DB::table('journey_mail_settings')->updateOrInsert(['sequence' => $key, 'step' => $step], [
                     'enabled' => (bool) ($in['enabled'] ?? false),

@@ -146,6 +146,16 @@ class FirstStepEmailsTest extends TestCase
         $this->assertNull($this->due($user));
     }
 
+    public function test_somebody_who_confirmed_long_ago_also_waits_four_days_for_the_second_profile_email(): void
+    {
+        $user = $this->person(['email_verified_at' => now()->subDays(60), 'created_at' => now()->subDays(60)]);
+        $this->assertSame('profile_24h', app(JourneyMailer::class)->run()[0]['step']);
+        Carbon::setTestNow(now()->addHours(95));
+        $this->assertNull($this->due($user));
+        Carbon::setTestNow(now()->addHours(1));
+        $this->assertSame('profile_120h', $this->due($user)['step']);
+    }
+
     public function test_an_unnamed_business_is_called_your_business(): void
     {
         $user = $this->person([], Joining::NO_NAME);
@@ -255,6 +265,33 @@ class FirstStepEmailsTest extends TestCase
         $user = $this->person(['created_at' => now()->subDays(300)]);
 
         $this->assertSame([$user->id], array_column(app(JourneyMailer::class)->run(), 'user'));
+    }
+
+    public function test_saving_the_settings_page_unchanged_keeps_the_built_in_words(): void
+    {
+        $admin = User::factory()->create(['is_platform_admin' => true, 'two_factor_secret' => encrypt('x'), 'two_factor_confirmed_at' => now(), 'email_verified_at' => now()]);
+        $copy = config('journey_mail.sequences.verify.steps.verify_24h');
+        // A browser sends the line breaks of a text box as CR LF.
+        $this->actingAs($admin)->post(route('admin.growth.emails'), ['sequences' => ['verify' => ['enabled' => '1']], 'steps' => ['verify' => ['verify_24h' => ['enabled' => '1', 'after_hours' => '24', 'subject' => $copy['subject'], 'heading' => '', 'body' => implode("\r\n\r\n", $copy['lines'])]]]])->assertRedirect();
+
+        $this->assertNull(DB::table('journey_mail_settings')->where('step', 'verify_24h')->value('body'));
+    }
+
+    public function test_settings_saved_before_the_approved_words_do_not_bring_the_old_ones_back(): void
+    {
+        $old = "Your InfoDot account is waiting for you to confirm your email address. It keeps your account safe and lets us reach you about your business.\r\n\r\nSign in and choose \"Resend verification email\" if you cannot find the first message. Check your spam folder too.";
+        foreach ([['verify', '*', null], ['team', '*', null], ['verify', 'verify_24h', $old], ['verify', 'verify_72h', 'Words staff wrote.']] as [$sequence, $step, $body]) {
+            DB::table('journey_mail_settings')->insert(['sequence' => $sequence, 'step' => $step, 'enabled' => true, 'body' => $body, 'created_at' => now(), 'updated_at' => now()]);
+        }
+
+        (require database_path('migrations/2027_01_29_100000_settle_the_saved_journey_email_settings.php'))->up();
+        JourneyMailSettings::flush();
+
+        $this->assertFalse(JourneyMailSettings::sequenceEnabled('team'));
+        $this->assertTrue(JourneyMailSettings::sequenceEnabled('verify'));
+        $words = fn (string $step) => JourneyMailSettings::step('verify', $step, config('journey_mail.sequences.verify.steps.'.$step))['lines'];
+        $this->assertStringContainsString('Send the link again', $words('verify_24h')[1]);
+        $this->assertSame(['Words staff wrote.'], $words('verify_72h'));
     }
 
     public function test_no_step_of_the_journey_speaks_of_cost(): void

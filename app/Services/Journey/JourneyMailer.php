@@ -180,6 +180,8 @@ class JourneyMailer
         }
 
         $business = $journey['business'];
+        $hoursBefore = 0;
+        $before = null;
 
         foreach ($sequence['steps'] as $step => $builtIn) {
             if (isset($builtIn['needs_business']) && $builtIn['needs_business'] !== ($business !== null)) {
@@ -187,8 +189,18 @@ class JourneyMailer
             }
             $copy = JourneyMailSettings::step($key, $step, $builtIn);
             $step = $builtIn['records_as'] ?? $step;
+            if ($copy === null) {
+                continue;
+            }
 
-            if ($copy !== null && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
+            // Somebody the emails reach long after the moment they count from still gets the same days between one and the next.
+            $between = (int) $copy['after_hours'] - $hoursBefore;
+            $early = $before !== null && JourneyEmail::query()->where(['user_id' => $user->id, 'sequence' => $key, 'step' => $before, 'status' => 'sent'])
+                ->where('sent_at', '>', $now->copy()->subHours(max(0, $between)))->exists();
+            $hoursBefore = (int) $copy['after_hours'];
+            $before = $step;
+
+            if (! $early && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
                 return ['sequence' => $key, 'step' => $step, 'copy' => self::fill($copy, $business), 'url' => $this->urlFor($key, $journey), 'extra' => []];
             }
         }
