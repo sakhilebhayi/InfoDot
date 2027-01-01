@@ -65,6 +65,8 @@
             @endif
         @endif
 
+        @include('partials.join-here', ['from' => 'customers', 'say' => 'With an account you can put a way to work in your business and write down what it brings.'])
+
         @if ($order !== null)
             @include('_find-customers-order')
         @endif

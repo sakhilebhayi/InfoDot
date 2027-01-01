@@ -11,6 +11,8 @@
         <x-dot.search :page="true" id="sk-q" name="q" :action="route('skills')" label="What you know how to do" :value="$words" placeholder="I know how to…"
                       maxlength="120" required :root-attributes="['class' => 'sk-search']" />
 
+        @include('partials.join-here', ['from' => 'skills', 'say' => 'With an account InfoDot takes you through building the business you choose, one step at a time.'])
+
         @if ($words !== '')
             <section class="pl-stage" aria-labelledby="found-h">
                 @if ($found->isNotEmpty())

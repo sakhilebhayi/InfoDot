@@ -632,6 +632,9 @@
 .ix-preview { max-width: 72ch; }
 .ix-preview__kind { background: #1b2124; color: var(--ix-stencil); }
 .ix-preview__by { margin: 12px 0 0; font-size: var(--dot-text-body-sm-size); color: var(--ix-text-2); }
+/* The short way in before the long read: one sentence and one button, side by side where there is room. */
+.ix-joinhere { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px 0 0; max-width: 72ch; }
+.ix-joinhere p { flex: 1 1 30ch; margin: 0; color: var(--ix-text); }
 .ix-joinread { margin: 32px 0 0; padding: 20px 0 0; border-top: 2px solid var(--area); }
 .ix-joinread h2 { margin: 0 0 8px; font-size: var(--dot-text-h3-size); }
 .ix-joinread p { margin: 0 0 14px; color: var(--ix-text-2); }
