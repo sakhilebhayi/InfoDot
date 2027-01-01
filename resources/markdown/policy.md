@@ -1,4 +1,4 @@
-_Last updated: 29 December 2026_
+_Last updated: 1 January 2027_
 
 This Privacy Policy explains how **BluePin Media, trading as BluPin Inc** ("BluPin", "we", "us", "our"), the company responsible for InfoDot, collects, uses, stores, and shares personal information when you use InfoDot and any platform in the Dot Ecosystem that signs you in through InfoDot. It is written to align with South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
 
@@ -27,6 +27,7 @@ We process personal information to:
 - operate the Questions, Solutions, comments, likes, Associates, and Teams features you choose to use;
 - keep InfoDot secure, prevent abuse, and enforce our [Terms & Conditions](/terms);
 - send you the InfoDot Business Growth Digest (business answers, processes and news about InfoDot and the Dot platforms), by email or inside InfoDot, only if you chose to receive it;
+- email you about the next step for your business, until you tell us to stop;
 - answer the questions you ask the Business Guide, and learn which parts of InfoDot people find hard to use;
 - ask whether a guide or process worked, offer help when it did not, and learn which ones need improving;
 - respond when you contact us; and
@@ -40,11 +41,21 @@ To send it we use your name and your email address. We keep a record of when and
 
 Every digest email has a link that stops it at once. You can also stop it, or choose email or in-app only, in your notification settings. Stopping the digest does not affect account, security or other emails you need.
 
-## 5. The Business Guide
+## 5. Emails about your next step
+
+We email you when something you started on InfoDot is not finished: confirming your email address, completing your business's page, or the next step on your list.
+
+To do this we use your name, your email address, your business's name, what is still open on InfoDot and when you last used InfoDot or signed in to another Dot platform. The emails are written from fixed rules, not by a person reading your work.
+
+We send at most two of these in any seven days. Each one has a link that stops them at once, and you can also turn them off in your notification settings. The reminder to confirm your email address has no such link. It is sent at most twice.
+
+We keep a record of which of these emails we sent you and when, so that you do not get the same one twice. We do not record whether you opened one or pressed a link in it.
+
+## 6. The Business Guide
 
 When you ask the Business Guide a question, we keep the question and the page you asked it on. For 30 days it is also linked to your account. After 30 days we remove that link and keep only the question and the page. We use them to see where people get stuck and to improve InfoDot, and our reports on them never name you or your business. The guide answers from InfoDot's own pages and help, and does not send your question to any other company.
 
-## 6. Your list of next steps
+## 7. Your list of next steps
 
 When you move a line on your list to a later date, put it first or say it is not for you, we keep that choice, the reason you typed and the date, so the list stays the way you left it. Only you see your own choices. When an owner or administrator says something is not for the business, everyone in the business can see that choice, the reason and who made it. We remove choices after 12 months without a change, and your own choices are deleted with your account.
 
@@ -56,7 +67,7 @@ When someone sets a process to come round again, the business keeps how often it
 
 When a business sets a goal, we keep the goal, its target and date, who is responsible for it, and each figure added on the way, with the date, any note and who added it. People in the business can see this. A goal of a private department is seen only by the people who may open that department. Goals are deleted with the business. If someone closes their account, their name is taken off the goals and figures, and the goals stay with the business.
 
-## 7. Whether something worked
+## 8. Whether something worked
 
 When you finish a process, or come back to a guide you saved, we ask whether it worked. You do not have to answer.
 
@@ -79,7 +90,7 @@ We keep this for as long as the business is on InfoDot, and delete it with the b
 
 If you answer the questions on "Find your customers" without signing in, your answers stay in the address of the page. We do not save them to an account.
 
-## 8. When you ask a business for something
+## 9. When you ask a business for something
 
 When you send a business an enquiry through InfoDot, the business keeps the conversation in its inbox. It can also keep notes for itself that you do not see:
 
@@ -90,27 +101,29 @@ The business's owner and administrators see these notes, and so does the person 
 
 When you ask a business about buying something by phone, in person or another way, that business may record your name, how to reach you and what you asked for in its InfoDot sales list, so that it can answer you. Only its owner, its administrators and the person handling your request can see it. InfoDot does not contact you or use these details for anything else. They are removed when the business removes them, or 24 months after the last change. To have them removed sooner, ask the business, or contact us.
 
-## 9. Ecosystem single sign-on
+## 10. Ecosystem single sign-on
 
 When you use InfoDot to sign in to another Dot Ecosystem platform, InfoDot issues that platform a short-lived, single-use authentication token (valid for a few minutes, scoped to a single permission, and deleted immediately after use). This token lets the connected platform confirm who you are without you re-entering a password — it does not hand your password to the connected platform, and every connected platform is itself a Dot Ecosystem product bound by this same Privacy Policy.
 
-## 10. Cookies
+## 11. Cookies
 
 InfoDot uses a small number of strictly necessary cookies to keep you signed in and to protect your account and forms from cross-site attacks, and one optional first-party cookie that remembers a referral code or campaign tag for up to 30 days when you arrive through a tagged link. See our [Cookie Policy](/cookies) for the full list and what each one does.
 
-## 11. How long we keep your information
+## 12. How long we keep your information
 
 We keep your account information for as long as your account is active. If you delete your account, we remove your personal account information; content you posted publicly (Questions, Solutions, comments) may be retained in de-identified or attributed-to-a-deleted-account form so that discussions other members relied on remain intact, unless you specifically ask us to remove individual posts as well.
 
 We keep the record of your digest choices for as long as you have an account, and for one year after you stop the digest or close your account, so we can show that we had your consent.
 
+We keep the record of next-step emails for as long as you have an account. If an address sends our email back, or its owner asks us never to write to it, we keep that address on a list so that we do not email it again. It stays on the list after the account is closed.
+
 We keep questions asked of the Business Guide linked to your account for 30 days, then keep them without any link to you.
 
-## 12. How we protect your information
+## 13. How we protect your information
 
 Passwords are hashed, never stored in plain text. Ecosystem sign-on tokens are short-lived and single-use. We apply reasonable technical and organisational security measures appropriate to the information we hold, and we expect the same of every platform in the Dot Ecosystem. No system is completely secure, and we can't guarantee absolute security.
 
-## 13. Your rights under POPIA
+## 14. Your rights under POPIA
 
 As a data subject under POPIA, you have the right to:
 
@@ -123,14 +136,14 @@ As a data subject under POPIA, you have the right to:
 
 To exercise any of these rights, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
 
-## 14. Children
+## 15. Children
 
 InfoDot is not directed at children, and we do not knowingly collect personal information from children without the consent of a parent or guardian as required by POPIA. If you believe a child has provided us with personal information, please contact us and we will act promptly.
 
-## 15. Changes to this policy
+## 16. Changes to this policy
 
 We may update this Privacy Policy from time to time. We'll change the "Last updated" date above when we do, and for material changes we'll take reasonable steps to let you know before they take effect.
 
-## 16. Contact us
+## 17. Contact us
 
 Questions about this Privacy Policy or how we handle your personal information can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za), or via our [Contact page](/contact).
