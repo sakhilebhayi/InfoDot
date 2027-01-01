@@ -29,7 +29,7 @@ jobs:
           extensions: sqlite3, pdo_sqlite
 
       - name: Cache Composer Dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.composer/cache/files
           key: ${{ runner.os }}-php-${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -405,7 +405,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }} # six jobs download at once, which GitHub limits when nobody is named
       - name: Cache Composer Dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/composer/files
           key: ${{ runner.os }}-composer-files-${{ hashFiles('composer.lock') }}
