@@ -138,14 +138,14 @@ class Attention
     }
 
     /**
-     * Members the owner has to act on: still to do, not suspended, not somebody who stopped the guidance emails, no email on the way and room for one more within the limit.
+     * Members the owner has to act on: still to do, a confirmed address (nobody writes to any other), not suspended, not somebody who stopped the guidance emails, no email on the way and room for one more within the limit.
      *
      * @param  Collection<int, covariant Member>  $members
      * @return Collection<int, covariant Member>
      */
     public function forYou(Collection $members): Collection
     {
-        return $members->filter(fn (array $m) => $m['stage'] !== 'going' && $m['status'] === MemberFollowUp::TO_DO && $m['reminder'] === null && $m['write_from'] === null && ! $m['leave']);
+        return $members->filter(fn (array $m) => ! in_array($m['stage'], ['confirm', 'going'], true) && $m['status'] === MemberFollowUp::TO_DO && $m['reminder'] === null && $m['write_from'] === null && ! $m['leave']);
     }
 
     /** @param Collection<int, covariant Member> $members */

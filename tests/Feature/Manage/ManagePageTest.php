@@ -262,6 +262,33 @@ class ManagePageTest extends TestCase
         $this->assertSame(now()->addDays(8)->toDateTimeString(), $this->row($user)['write_from']->toDateTimeString());
     }
 
+    public function test_nobody_is_asked_to_write_to_an_address_that_was_never_confirmed(): void
+    {
+        Mail::fake();
+        $official = $this->official();
+        $user = $this->member(['email_verified_at' => null, 'created_at' => now()->subDays(20)]);
+        $waiting = fn () => app(Attention::class)->forYou(app(Members::class)->all())->count();
+
+        $this->actingAs($official)->get('/admin/manage')->assertSee('Email coming')->assertDontSee('Nothing to do');
+        app(JourneyMailer::class)->run();
+        $this->travel(3)->days();
+        app(JourneyMailer::class)->run();
+
+        $this->assertSame(2, JourneyEmail::where('user_id', $user->id)->where('sequence', 'verify')->count());
+        $this->assertSame(0, $waiting());
+        $page = $this->actingAs($official)->get('/admin/manage?show=confirm')->assertOk()
+            ->assertSee('Nothing to do. They never confirmed their address, so we do not write to them.')
+            ->assertDontSee('Email coming')->assertSee('Nobody is waiting for you today.');
+        $this->assertMatchesRegularExpression('~<option value="to_do"\s+selected[^>]*>Nothing to do</option>~', (string) $page->getContent());
+
+        // Confirming later moves them on. The emails of the next step come first; without any, they are the owner's to help.
+        $user->forceFill(['email_verified_at' => now()])->save();
+        $this->assertSame('business', $this->row($user)['stage']);
+        config(['journey_mail.enabled' => false]);
+        $this->travel(10)->days();
+        $this->assertSame(1, $waiting());
+    }
+
     public function test_the_saved_message_stands_in_a_notice_box(): void
     {
         $user = $this->member(['name' => 'Saved Person']);
