@@ -16,7 +16,7 @@
     $libraryCount = $library->count() < 6 ? $library->count()
         : \App\Models\Solutions::withoutGlobalScopes()->whereNotNull('seed_key')->where('visibility', \App\Models\Solutions::VISIBILITY_PUBLIC)->whereNull('hidden_at')->count();
 @endphp
-<x-public-layout landing title="InfoDot" description="Search practical business solutions from people who have done it, or ask your own question. InfoDot is where the Dot.Eco-system keeps what it knows about running a business.">
+<x-public-layout landing title="InfoDot" description="Search practical, researched business solutions, or ask your own question. InfoDot is where the Dot.Eco-system keeps what it knows about running a business.">
     {{-- Marks which homepage this is, so its own rules in 47-home-versions.css apply to it only. --}}
     <span data-home="search" hidden></span>
     {{-- Who publishes this site, for search engines (R-17 §13.3). Facts only: name, address, contact page. --}}
@@ -32,7 +32,7 @@
         <div class="lp-hero__veil" aria-hidden="true"></div>
         <div class="lp-hero__inner">
             <h1 id="hero-title" class="lp-hero__title" data-hero>{{ $first ? 'Welcome back, '.$first.'.' : 'Find practical business solutions.' }}</h1>
-            <p class="lp-hero__sub" data-hero>{{ $first ? 'What do you want to solve today?' : 'InfoDot is where people who run a business ask each other questions and write down what worked. Search it, or ask your own.' }}</p>
+            <p class="lp-hero__sub" data-hero>{{ $first ? 'What do you want to solve today?' : 'InfoDot answers common business questions, step by step. Search it, or ask your own.' }}</p>
 
             <x-dot.search :page="true" id="lp-q" name="search" :action="route('solution_search_results')" label="Search practical business solutions"
                           placeholder="How do I register a business?" :data-examples="json_encode($examples)" :root-attributes="['data-hero' => '']" />
@@ -60,7 +60,7 @@
             <ul class="ix-intents" data-reveal>
                 <li><a href="{{ route('solution_search_results', ['topic' => 'getting-started']) }}" class="ix-intent"><span><strong>I want to start a business</strong><span>Read the first steps others wrote down.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>
                 <li><a href="{{ route('seek') }}" class="ix-intent"><span><strong>I have a problem to solve</strong><span>Ask in plain words. You accept the answer that worked.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>
-                <li><a href="{{ route('solution_search_results') }}" class="ix-intent"><span><strong>I want to learn from people who have done it</strong><span>Search the public questions and solutions before you ask.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>
+                <li><a href="{{ route('solution_search_results') }}" class="ix-intent"><span><strong>I want to read the answers first</strong><span>Search the public questions and solutions before you ask.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>
                 <li><a href="{{ route('solutions') }}" class="ix-intent"><span><strong>I need a procedure I can follow</strong><span>Solutions are numbered steps, and a moderator marks the ones they have checked.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>
                 <li><a href="{{ route('register') }}" class="ix-intent"><span><strong>I want to share what I know</strong><span>Your name stays on your answer, and the person who asked decides if it helped.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>
                 <li><a href="{{ route('login') }}" class="ix-intent"><span><strong>I want one place to open my business tools</strong><span>Sign in once and open any live Dot platform without signing in again.</span></span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a></li>

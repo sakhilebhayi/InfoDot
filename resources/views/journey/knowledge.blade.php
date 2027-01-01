@@ -2,7 +2,7 @@
     <div class="ix-pagehead">
         <div>
             <h1 class="ix-h1">Business knowledge</h1>
-            <p class="ix-lede">Practical guides from InfoDot and from other businesses, in the order that suits where you are. This is general information, not professional advice.</p>
+            <p class="ix-lede">Practical guides, in the order that suits where you are. This is general information, not professional advice.</p>
         </div>
     </div>
 

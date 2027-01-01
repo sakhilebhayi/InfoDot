@@ -9,7 +9,7 @@
             'alt' => 'A woman at a table in a Cape Town cafe, among the plants by the window',
             'title' => 'A better, more connected way to build your business.',
             'points' => [
-                ['Your knowledge', "Your company's questions and solutions, and everything other businesses have shared."],
+                ['Your knowledge', "Your company's questions and solutions, and the public answers and solutions on InfoDot."],
                 ['Your business', 'Your business page, your colleagues, and the messages and appointments in your inbox.'],
                 ['Your tools', 'Every Dot tool your business uses, opened with this one sign-in.'],
             ],
@@ -20,7 +20,7 @@
             'alt' => 'A sign reading "Please start here" hanging over the counter of a Cape Town coffee shop',
             'title' => 'Your first step to a better-equipped business.',
             'points' => [
-                ['Stop figuring it out alone', 'Ask questions, see what other businesses learned and follow researched solutions.'],
+                ['Stop figuring it out alone', 'Ask questions, read researched answers and follow step-by-step solutions.'],
                 ['Be easy to find', 'Give your business a page in the directory, and receive messages and appointment requests.'],
                 ['Bring your colleagues and tools together', 'Add the people who work with you, and open the Dot tools your business uses with one account.'],
             ],

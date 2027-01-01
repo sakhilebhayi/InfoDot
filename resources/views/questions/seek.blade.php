@@ -33,7 +33,7 @@
             <input type="hidden" name="step" value="{{ $stuckStep->id }}">
             <div class="ix-jstuck" role="note">
                 <p><strong>Asking other businesses about step {{ $stuckStep->position }} of {{ $stuckStep->run->process->name }}.</strong></p>
-                <p>What you see below is exactly what will be posted, and you can change all of it. Your company's name is not added. Answers come from other businesses' experience, not professional advice.</p>
+                <p>What you see below is exactly what will be posted, and you can change all of it. Your company's name is not added. Answers are general guidance, not professional advice.</p>
             </div>
         @endif
         <div class="ix-field">
