@@ -237,6 +237,12 @@ class PlatformContext
         return is_array($parts) && ($parts['path'] ?? null) === '/oauth/authorize';
     }
 
+    /** The platform a given authorize address belongs to, by the same judgement as a pending one. Nothing is remembered. */
+    public function platformFor(string $url): ?DotPlatform
+    {
+        return $this->judge($url);
+    }
+
     private function judge(string $url): ?DotPlatform
     {
         $parts = parse_url($url);

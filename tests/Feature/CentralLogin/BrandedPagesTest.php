@@ -35,7 +35,9 @@ class BrandedPagesTest extends CentralLoginTestCase
             ->assertSee('class="ix-powered"', false)
             ->assertSee('noindex, nofollow', false)
             ->assertSee('--brand-primary:', false)
-            // InfoDot's share picture is not shown under another platform's name.
+            // The platform's own share picture, never InfoDot's under another platform's name.
+            ->assertSee('<meta property="og:image" content="https://central.infodot.co.za/images/share-central.png">', false)
+            ->assertSee('<meta property="og:title" content="Sign in · Dot.Central">', false)
             ->assertDontSee('infodot-share.jpg', false);
 
         $this->get('/register?f='.$f)->assertOk()
@@ -109,6 +111,10 @@ class BrandedPagesTest extends CentralLoginTestCase
         $this->assertMatchesRegularExpression('#<img class="ix-auth__hero"[^>]*width="1600"[^>]*height="1000"[^>]*loading="lazy"#s', $html);
         $this->assertStringContainsString('aria-hidden="true"', $html);
         $this->assertStringContainsString('logo-on-dark.png', $html, 'a dark platform shows its original dark-ground logo');
+        // The share picture's address is for chats to read; the browser never loads it. That one tag is set aside, nothing else.
+        $share = '<meta property="og:image" content="https://mines.infodot.co.za/images/share-mines.png">';
+        $this->assertSame(1, substr_count($html, $share));
+        $html = str_replace($share, '', $html);
         $this->assertStringNotContainsString('https://', str_replace(['https://mines.test', 'http://localhost'], '', preg_replace('#https://(www\.)?w3\.org[^"\']*#', '', $html)), 'no image or script from another host');
     }
 

@@ -11,6 +11,7 @@ use App\Http\Middleware\EndSuspendedSession;
 use App\Http\Middleware\EnsureModerator;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\EnterSignInFlow;
+use App\Http\Middleware\Oidc\AnswerLinkPreview;
 use App\Http\Middleware\Oidc\EnforceOidcRules;
 use App\Http\Middleware\Oidc\EnforcePlatformEntitlement;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
@@ -75,7 +76,7 @@ class Kernel extends HttpKernel
     ];
 
     /**
-     * Laravel's own priority list with two additions (R-54). `Authenticate` is on that list, so it always runs ahead of
+     * Laravel's own priority list with three additions (R-54, and the link preview a chat asks for). `Authenticate` is on that list, so it always runs ahead of
      * middleware that is not, whatever order a route names them in. The authorize endpoint's house rules and the step that
      * remembers a valid pending request must see a signed-out visitor BEFORE the redirect to sign-in, or a bad request would
      * be parked as "where to go after sign-in" and a good one would never be remembered.
@@ -89,6 +90,7 @@ class Kernel extends HttpKernel
         StartSession::class,
         ShareErrorsFromSession::class,
         EnforceOidcRules::class,
+        AnswerLinkPreview::class,
         RememberPendingAuthorize::class,
         AuthenticatesRequests::class,
         ThrottleRequests::class,
@@ -141,6 +143,7 @@ class Kernel extends HttpKernel
         'knowledge.signed' => VerifyKnowledgeSignature::class,
         'moderator' => EnsureModerator::class,
         'platform.admin' => EnsurePlatformAdmin::class,
+        'sso.preview' => AnswerLinkPreview::class,
         'sso.pending' => RememberPendingAuthorize::class,
         'platform.entitled' => EnforcePlatformEntitlement::class,
         'not-demo' => RefuseDemonstrationAccount::class,
