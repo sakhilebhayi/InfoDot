@@ -9,13 +9,15 @@
     @if (($platformBranding ?? null))<meta name="robots" content="noindex, nofollow">@endif
     <title>{{ $title ? $title.' · InfoDot' : 'InfoDot' }}</title>
     {{-- Links to sign in or create an account are passed on too. No og:url: a reset or invitation address carries a token.
-         A page wearing another platform's brand (R-54) does not show InfoDot's picture. --}}
-    @unless ($platformBranding ?? null)
+         A page wearing another platform's brand (R-54) shows that platform's name and picture, never InfoDot's. --}}
+    @if ($platformBranding ?? null)
+        @include('partials.share-platform', ['brand' => $platformBranding])
+    @else
         <meta property="og:site_name" content="InfoDot">
         <meta property="og:type" content="website">
         <meta property="og:title" content="{{ $title ? $title.' · InfoDot' : 'InfoDot' }}">
         @include('partials.share-image')
-    @endunless
+    @endif
     @include('partials.head-dot-ui', ['part' => 'css'])
     @include('partials.head-fonts', ['fonts' => ['icons']])
     @livewireStyles
