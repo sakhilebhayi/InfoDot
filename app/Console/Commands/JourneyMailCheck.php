@@ -99,8 +99,8 @@ class JourneyMailCheck extends Command
             return false;
         }
         $user = User::where('email', $to)->first() ?? new User(['name' => 'there', 'email' => $to]);
-        $step = config('journey_mail.sequences.profile.steps.profile_24h');
-        $copy = ['subject' => '[Test] '.$step['subject'], 'heading' => $step['heading'], 'lines' => $step['lines'], 'action' => $step['action']];
+        $copy = JourneyMailer::fill(config('journey_mail.sequences.profile.steps.profile_24h_new'), null);
+        $copy['subject'] = '[Test] '.$copy['subject'];
         $unsub = $user->exists ? URL::signedRoute('journey.unsubscribe', ['user' => $user->id]) : null;
 
         try {

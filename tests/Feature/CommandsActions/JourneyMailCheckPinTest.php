@@ -209,12 +209,9 @@ class JourneyMailCheckPinTest extends TestCase
             return $mail->hasTo('owner@infodot.co.za')
                 && $mail->recipient->exists === false
                 && $mail->recipient->name === 'there'
-                && $mail->copy === [
-                    'subject' => '[Test] Your business deserves a place to grow',
-                    'heading' => 'Give your business a home on InfoDot',
-                    'lines' => ['A business profile is how customers, partners and InfoDot know who you are. A name and a sentence about what you do is enough to start.'],
-                    'action' => 'Continue setting up',
-                ]
+                && $mail->copy['subject'] === '[Test] Add your business to InfoDot'
+                && $mail->copy['lines'][0] === 'Your account is open, and the next step is to add your business. A name and one sentence about what you do is enough to start.'
+                && $mail->copy['action'] === 'Add my business'
                 && $mail->url === route('dashboard')
                 && $mail->unsubscribeUrl === null;
         });

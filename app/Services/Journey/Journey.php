@@ -150,7 +150,7 @@ final class Journey
             $stage === 'profile' && $needsCompany => ['stage' => $stage, 'title' => 'Create your company profile', 'why' => 'Your company is what you manage on InfoDot: its page, its people and its platforms. A name and a sentence is enough to start.', 'url' => route('onboarding.business'), 'action' => 'Create your company'],
             $stage === 'profile' => ['stage' => $stage, 'title' => 'Finish your business profile', 'why' => 'A complete profile shows customers and partners who you are, and helps InfoDot suggest what fits.', 'url' => route('business.edit', $business), 'action' => 'Complete the profile'],
             $stage === 'discovery' => ['stage' => $stage, 'title' => 'Tell us where your business is', 'why' => 'A few questions (about two minutes) let InfoDot suggest the right knowledge and tools. You can skip any you are not sure about and change them later.', 'url' => route('journey.discovery'), 'action' => 'Answer a few questions'],
-            $stage === 'planning' => ['stage' => $stage, 'title' => 'Start planning your business', 'why' => 'Write the plan and work out the numbers in Dot.Docs, Dot.Sheet or Dot.Projects. Switching one on costs nothing and can be switched off again.', 'url' => route('onboarding.recommendations'), 'action' => 'Choose a planning tool'],
+            $stage === 'planning' => ['stage' => $stage, 'title' => 'Start planning your business', 'why' => 'Write the plan and work out the numbers in Dot.Docs, Dot.Sheet or Dot.Projects. You can switch one off again at any time.', 'url' => route('onboarding.recommendations'), 'action' => 'Choose a planning tool'],
             $stage === 'tools' => ['stage' => $stage, 'title' => 'Switch on your first tools', 'why' => 'Pick the platforms that fit what you told us. Each one is explained before you switch it on.', 'url' => route('onboarding.recommendations'), 'action' => 'See the suggestions'],
             $stage === 'account' => ['stage' => $stage, 'title' => 'Confirm your email address', 'why' => 'It keeps your account safe and lets us reach you about your business.', 'url' => route('verification.notice'), 'action' => 'Confirm my email'],
             $stage === 'customers' => ['stage' => $stage, 'title' => 'Help customers find you', 'why' => 'A published business page that accepts enquiries is how customers write to you. Check that yours says what you offer.', 'url' => route('business.edit', $business), 'action' => 'Review the business page'],
@@ -168,10 +168,18 @@ final class Journey
 
     private static function essentialsComplete(Team $business): bool
     {
+        return self::missingEssentials($business) === [];
+    }
+
+    /** @return list<string> what the business's page still needs, in words that finish "Still to add:" */
+    public static function missingEssentials(Team $business): array
+    {
         $profile = $business->profile()->first();
 
-        return filled($profile?->description)
-            && filled($business->industry) && $business->industry !== 'general'
-            && (filled($profile->website) || filled($profile->contact_email) || filled($profile->contact_phone));
+        return array_keys(array_filter([
+            'a description' => blank($profile?->description),
+            'your industry' => blank($business->industry) || $business->industry === 'general',
+            'a way to contact you' => blank($profile?->website) && blank($profile?->contact_email) && blank($profile?->contact_phone),
+        ]));
     }
 }

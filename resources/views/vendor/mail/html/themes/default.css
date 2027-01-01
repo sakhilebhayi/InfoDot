@@ -157,7 +157,7 @@ img {
 }
 
 .inner-body a {
-    word-break: break-all;
+    word-break: break-word;
 }
 
 /* Subcopy */
@@ -283,10 +283,10 @@ img {
     line-height: 1.5em;
     margin: 0 0 8px;
     text-align: center;
-    word-break: break-all;
 }
 
 .button-fallback a {
+    word-break: break-all;
     color: #525d68;
 }
 

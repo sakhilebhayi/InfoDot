@@ -6,14 +6,21 @@
  *
  * `after_hours` counts from the anchor named by the sequence. `transactional` emails help finish something the person started (confirming an
  * address); every other sequence is guidance, can be switched off by the person, and carries a one-click unsubscribe.
+ *
+ * Progress emails E0 (owner, 2027-01-01): only verify, profile and stalled are on as built, in the words the owner approved. A sequence with
+ * `enabled` false waits for its own approval; the admin page can switch it on. In the words, `:business` and `:missing` are filled in for each
+ * person (`:Business` at the start of a sentence); `after` comes below the button. `needs_business` says who a version is for, and
+ * `records_as` makes two versions of one email count as the same email.
  */
 return [
     'enabled' => (bool) env('JOURNEY_MAIL_ENABLED', false),
 
     // Nobody whose anchor is older than this is chased (the "gone quiet" emails use their own days). Keeps a first run from reaching back years.
-    'max_age_days' => (int) env('JOURNEY_MAIL_MAX_AGE_DAYS', 30),
+    'max_age_days' => (int) env('JOURNEY_MAIL_MAX_AGE_DAYS', 90),
     // At most one journey email to a person in this many hours, whichever sequences are due.
-    'min_gap_hours' => (int) env('JOURNEY_MAIL_MIN_GAP_HOURS', 72),
+    'min_gap_hours' => (int) env('JOURNEY_MAIL_MIN_GAP_HOURS', 48),
+    // And never more than this many in any seven days. The Privacy Policy says two: change both together.
+    'max_per_week' => 2,
     // At most this many emails in one run, so a slow host is never flooded.
     'per_run' => (int) env('JOURNEY_MAIL_PER_RUN', 60),
     'max_attempts' => 3,
@@ -24,11 +31,12 @@ return [
             'label' => 'Confirm your email address',
             'transactional' => true,
             'steps' => [
-                'verify_24h' => ['after_hours' => 24, 'subject' => 'Please confirm your email address', 'heading' => 'One step left to open your account',
-                    'lines' => ['Your InfoDot account is waiting for you to confirm your email address. It keeps your account safe and lets us reach you about your business.', 'Sign in and choose "Resend verification email" if you cannot find the first message. Check your spam folder too.'],
-                    'action' => 'Confirm my email'],
-                'verify_72h' => ['after_hours' => 72, 'subject' => 'Your InfoDot account still needs confirming', 'heading' => 'We will keep your place for now',
-                    'lines' => ['This is our last reminder about confirming your email address. Until you do, you cannot use the rest of InfoDot.', 'If the link does not work, or you did not create this account, write to support@infodot.co.za and we will help.'],
+                'verify_24h' => ['after_hours' => 24, 'subject' => 'Please confirm your email address',
+                    'lines' => ['Your InfoDot account is almost ready. We only need to know that this email address is yours.', 'Press the button and sign in. Then choose “Send the link again”, and open the link we email you. If it does not arrive in a few minutes, look in your spam folder.'],
+                    'action' => 'Confirm my email',
+                    'after' => ['Did you not create this account? Then you can ignore this email.']],
+                'verify_72h' => ['after_hours' => 72, 'subject' => 'Your InfoDot account still needs confirming',
+                    'lines' => ['This is our last reminder. Your account stays closed until you confirm your email address.', 'Press the button, sign in and choose “Send the link again”. If the link does not work, write to support@infodot.co.za and we will help you.'],
                     'action' => 'Confirm my email'],
             ],
         ],
@@ -36,20 +44,27 @@ return [
             'label' => 'Business profile',
             'transactional' => false,
             'steps' => [
-                'profile_24h' => ['after_hours' => 24, 'subject' => 'Your business deserves a place to grow', 'heading' => 'Give your business a home on InfoDot',
-                    'lines' => ['A business profile is how customers, partners and InfoDot know who you are. A name and a sentence about what you do is enough to start.'],
-                    'action' => 'Continue setting up'],
-                'profile_120h' => ['after_hours' => 120, 'subject' => 'Finish your business profile', 'heading' => 'You are close to a complete profile',
-                    'lines' => ['A complete profile shows customers who you are and helps InfoDot suggest knowledge and tools that fit. It takes a few minutes and you can change anything later.'],
-                    'action' => 'Finish my profile'],
+                'profile_24h' => ['after_hours' => 24, 'needs_business' => true, 'subject' => 'What :business’s page still needs',
+                    'lines' => [':Business is on InfoDot, and its page is not finished. Still to add: :missing.', 'Customers use the page to see what you do and how to reach you. InfoDot uses it to suggest work that fits your kind of business, so the suggestions get better once it is filled in.', 'You can change anything later.'],
+                    'action' => 'Finish the page'],
+                'profile_24h_new' => ['after_hours' => 24, 'needs_business' => false, 'records_as' => 'profile_24h', 'subject' => 'Add your business to InfoDot',
+                    'lines' => ['Your account is open, and the next step is to add your business. A name and one sentence about what you do is enough to start.', 'Still only an idea? Add it anyway. InfoDot has steps for testing an idea before you spend money on it.'],
+                    'action' => 'Add my business'],
+                'profile_120h' => ['after_hours' => 120, 'needs_business' => true, 'subject' => 'Is something stopping you?',
+                    'lines' => ['Your business page is still waiting to be finished. If you got stuck, or were not sure what to write, tell us at support@infodot.co.za. A person will answer.', 'If you are ready, it is where you left it.'],
+                    'action' => 'Carry on'],
+                'profile_120h_new' => ['after_hours' => 120, 'needs_business' => false, 'records_as' => 'profile_120h', 'subject' => 'Is something stopping you?',
+                    'lines' => ['Your business is still waiting to be added. If you got stuck, or were not sure what to write, tell us at support@infodot.co.za. A person will answer.', 'If you are ready, it is where you left it.'],
+                    'action' => 'Carry on'],
             ],
         ],
         'platforms' => [
             'label' => 'First platforms',
+            'enabled' => false,
             'transactional' => false,
             'steps' => [
                 'platforms_72h' => ['after_hours' => 72, 'subject' => 'Which tools could help your business first?', 'heading' => 'InfoDot is the start; the platforms are the tools',
-                    'lines' => ['The Dot platforms each handle one part of running a business, such as tasks, documents, forms or finances. You do not need all of them.', 'We suggest the few that fit what you told us. Switching one on costs nothing today and can be switched off again.'],
+                    'lines' => ['The Dot platforms each handle one part of running a business, such as tasks, documents, forms or finances. You do not need all of them.', 'We suggest the few that fit what you told us. You can switch one off again at any time.'],
                     'action' => 'See the suggestions'],
                 'platforms_240h' => ['after_hours' => 240, 'subject' => 'Pick one tool and start small', 'heading' => 'One platform is enough to begin',
                     'lines' => ['Choose the single task that costs you the most time and switch on the platform for it. Add others later if you need them.'],
@@ -58,6 +73,7 @@ return [
         ],
         'team' => [
             'label' => 'Invite your colleagues',
+            'enabled' => false,
             'transactional' => false,
             'steps' => [
                 'team_168h' => ['after_hours' => 168, 'subject' => 'Build your business together', 'heading' => 'You do not have to do everything alone',
@@ -68,17 +84,23 @@ return [
         'stalled' => [
             'label' => 'Journey stalled',
             'transactional' => false,
-            'steps' => [],  // one email per stage, built from the person's actual next step
+            'steps' => [],  // one email per next step, built from the first line of the person's own list of work
+            'copy' => ['subject' => 'The next step for :business',
+                'lines' => ['This is first on your list for :business:'],
+                'more' => ['You do not have to finish it in one go. InfoDot keeps your place.', 'Not the right step? Open your list and move it to later, or say it is not for you.'],
+                'action' => 'Open my list'],
             'after_idle_days' => 7,
         ],
         'education' => [
             'label' => 'Business knowledge',
+            'enabled' => false,
             'transactional' => false,
             'steps' => [],  // one email per knowledge category, chosen from what the person said they need
             'after_days' => 10,
         ],
         'inactive' => [
             'label' => 'Gone quiet',
+            'enabled' => false,
             'transactional' => false,
             'steps' => [
                 'inactive_30d' => ['after_days' => 30, 'subject' => 'Welcome back to InfoDot whenever you are ready', 'heading' => 'Your business is where you left it',

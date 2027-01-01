@@ -14,6 +14,7 @@ use App\Services\Journey\JourneyKnowledge;
 use App\Services\Journey\JourneyMailer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -98,13 +99,16 @@ class JourneyPersonasTest extends TestCase
             JourneyEmail::create(['user_id' => $u->id, 'sequence' => 'profile', 'step' => $step, 'status' => 'sent', 'sent_at' => now()->subDays(20)]);
         }
 
+        // The next step is the first line of the one list of work, so the list is open, as on the live site.
+        DB::table('platform_features')->where('platform_key', 'infodot')->whereIn('key', ['journey_desk', 'work_list', 'continue'])->update(['state' => 'available']);
         $sent = collect(app(JourneyMailer::class)->run())->where('user', $u->id)->first();
         $this->assertSame('stalled_profile', $sent['step']);
-        Mail::assertSent(JourneyMail::class, fn (JourneyMail $m) => str_contains(implode(' ', $m->copy['lines']), 'Create your company profile') || str_contains(implode(' ', $m->copy['lines']), 'Finish your business profile'));
+        Mail::assertSent(JourneyMail::class, fn (JourneyMail $m) => $m->copy['item']['title'] === 'Finish the company page');
     }
 
     public function test_an_inactive_user_is_welcomed_back_once_and_not_chased_before_30_days(): void
     {
+        config(['journey_mail.sequences.inactive.enabled' => true]);
         [$quiet] = $this->person(['email_verified_at' => now()->subDays(120), 'created_at' => now()->subDays(120), 'last_active_at' => now()->subDays(40)], ['visibility' => 'private']);
         [$recent] = $this->person(['email_verified_at' => now()->subDays(120), 'created_at' => now()->subDays(120), 'last_active_at' => now()->subDays(20)], ['visibility' => 'private']);
 

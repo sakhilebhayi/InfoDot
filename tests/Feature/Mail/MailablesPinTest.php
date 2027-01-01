@@ -78,11 +78,11 @@ class MailablesPinTest extends TestCase
         $this->assertStringContainsString('It takes about five minutes.', $html);
         $this->assertStringContainsString('Open my business page', $html);
         $this->assertStringContainsString('https://example.org/step', $html);
-        $this->assertStringContainsString('You get these emails to help you move your business forward.', $html);
+        $this->assertStringContainsString('You get this because you have an InfoDot account.', $html);
         $this->assertStringContainsString('https://example.org/unsub/abc', $html);
         $this->assertStringContainsString('Stop these emails', $html);
         $this->assertStringContainsString(route('notices.preferences'), $html);
-        $this->assertStringContainsString('Account protection emails are not affected.', $html);
+        $this->assertStringContainsString('Emails that protect your account still reach you.', $html);
         $this->assertStringNotContainsString('is not confirmed yet', $html);
     }
 
@@ -94,7 +94,8 @@ class MailablesPinTest extends TestCase
         $this->assertSame([], $mail->headers()->text);
 
         $html = $mail->render();
-        $this->assertStringContainsString('You get this because your InfoDot account is not confirmed yet. Once you confirm it, these reminders stop.', $html);
+        $this->assertStringContainsString('The InfoDot team', $html);
+        $this->assertStringNotContainsString('You get this because', $html);
         $this->assertStringNotContainsString('Stop these emails', $html);
     }
 

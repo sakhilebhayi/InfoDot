@@ -6,9 +6,16 @@ use App\Mail\JourneyMail;
 use App\Models\EmailSuppression;
 use App\Models\JourneyEmail;
 use App\Models\SavedSolution;
+use App\Models\SsoPlatformSession;
+use App\Models\Team;
 use App\Models\User;
+use App\Services\Onboarding\Joining;
 use App\Support\GettingStarted;
+use App\Support\MailText;
 use Carbon\CarbonInterface;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
@@ -16,7 +23,7 @@ use Illuminate\Support\Str;
 /**
  * Decides who is due which journey email, and sends it. Event-driven: every run re-reads the person's real situation (Journey facts), so an
  * email whose purpose is already met is never sent. Written once per person, sequence and step; a failed send is retried a few times; one
- * email per person per `min_gap_hours`; guidance emails respect the person's opt-out and any suppressed address.
+ * email per person per `min_gap_hours` and `max_per_week` in seven days; guidance emails respect the person's opt-out and any suppressed address.
  */
 class JourneyMailer
 {
@@ -32,10 +39,12 @@ class JourneyMailer
         $now ??= now();
         $limit = (int) config('journey_mail.per_run');
         $done = [];
+        $since = $now->copy()->subDays((int) config('journey_mail.max_age_days'));
 
         $candidates = User::query()
             ->whereNull('suspended_at')
-            ->where(fn ($q) => $q->where('created_at', '>=', $now->copy()->subDays((int) config('journey_mail.max_age_days')))
+            ->where(fn ($q) => $q->where('created_at', '>=', $since)
+                ->orWhere('email_verified_at', '>=', $since)
                 ->orWhere('last_active_at', '<=', $now->copy()->subDays(7)))
             ->orderBy('id')
             ->lazyById(200);
@@ -45,19 +54,17 @@ class JourneyMailer
                 break;
             }
 
-            $due = $this->nextDue($user, $now);
-
-            if ($due === null) {
-                continue;
-            }
-
-            if ($dryRun) {
-                $done[] = ['user' => $user->id, 'sequence' => $due['sequence'], 'step' => $due['step']];
+            try {
+                $due = $this->nextDue($user, $now);
+                $counts = $due !== null && ($dryRun || $this->send($user, $due, $now));
+            } catch (\Throwable $e) {
+                // One person whose situation cannot be read must not keep the others from their email.
+                report($e);
 
                 continue;
             }
 
-            if ($this->send($user, $due, $now)) {
+            if ($counts) {
                 $done[] = ['user' => $user->id, 'sequence' => $due['sequence'], 'step' => $due['step']];
             }
         }
@@ -117,7 +124,7 @@ class JourneyMailer
     private function dueIn(string $key, array $sequence, User $user, array $journey, CarbonInterface $now): ?array
     {
         return match ($key) {
-            'stalled' => $this->unsent($user, $this->stalled($user, $journey, $now, (int) $sequence['after_idle_days'])),
+            'stalled' => $this->unsent($user, $this->stalled($user, $sequence, $now)),
             'education' => $this->unsent($user, $this->education($user, $now, (int) $sequence['after_days'])),
             'inactive' => $this->inactive($user, $sequence, $now),
             default => $this->anchored($key, $sequence, $user, $journey, $now),
@@ -141,7 +148,7 @@ class JourneyMailer
      */
     private function inactive(User $user, array $sequence, CarbonInterface $now): ?array
     {
-        $active = $user->last_active_at;
+        $active = $this->lastSeen($user);
         if ($active === null || $user->email_verified_at === null) {
             return null;
         }
@@ -172,11 +179,29 @@ class JourneyMailer
             return null;
         }
 
-        foreach ($sequence['steps'] as $step => $builtIn) {
-            $copy = JourneyMailSettings::step($key, $step, $builtIn);
+        $business = $journey['business'];
+        $hoursBefore = 0;
+        $before = null;
 
-            if ($copy !== null && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
-                return ['sequence' => $key, 'step' => $step, 'copy' => $copy, 'url' => $this->urlFor($key, $journey), 'extra' => []];
+        foreach ($sequence['steps'] as $step => $builtIn) {
+            if (isset($builtIn['needs_business']) && $builtIn['needs_business'] !== ($business !== null)) {
+                continue;
+            }
+            $copy = JourneyMailSettings::step($key, $step, $builtIn);
+            $step = $builtIn['records_as'] ?? $step;
+            if ($copy === null) {
+                continue;
+            }
+
+            // Somebody the emails reach long after the moment they count from still gets the same days between one and the next.
+            $between = (int) $copy['after_hours'] - $hoursBefore;
+            $early = $before !== null && JourneyEmail::query()->where(['user_id' => $user->id, 'sequence' => $key, 'step' => $before, 'status' => 'sent'])
+                ->where('sent_at', '>', $now->copy()->subHours(max(0, $between)))->exists();
+            $hoursBefore = (int) $copy['after_hours'];
+            $before = $step;
+
+            if (! $early && $anchor->copy()->addHours((int) $copy['after_hours'])->lte($now) && ! $this->already($user, $key, $step)) {
+                return ['sequence' => $key, 'step' => $step, 'copy' => self::fill($copy, $business), 'url' => $this->urlFor($key, $journey), 'extra' => []];
             }
         }
 
@@ -199,35 +224,72 @@ class JourneyMailer
         };
     }
 
-    /** @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null */
-    private function stalled(User $user, array $journey, CarbonInterface $now, int $idleDays): ?array
+    /**
+     * The next step on the person's own list, once they have been quiet for a week. Only for the business in view, because the button opens
+     * the list of that one. Somebody who moved or set aside everything on the list has decided, and is not reminded of something else instead.
+     *
+     * @param  array<string, mixed>  $sequence
+     * @return array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}|null
+     */
+    private function stalled(User $user, array $sequence, CarbonInterface $now): ?array
     {
-        // Guided onboarding G3: with the one list of work on, the email says what the list says. Somebody who moved or set aside everything on
-        // it has decided, and is not reminded of something else instead.
-        $listed = $this->listed($user);
-        $next = $listed === null ? $this->deskNext($user) ?? $journey['next'] : ($listed['next'] ?? null);
-        $active = $user->last_active_at;
+        $active = $this->lastSeen($user);
 
-        if ($next === null || $active === null || $user->email_verified_at === null) {
+        // Quiet for a week or more, but not so long that the "gone quiet" emails already speak for it.
+        if ($active === null || $user->email_verified_at === null
+            || $active->gt($now->copy()->subDays((int) $sequence['after_idle_days'])) || $active->lte($now->copy()->subDays(30))) {
             return null;
         }
-        // Idle for a week or more, but not so long that the "gone quiet" emails already speak for it.
-        if ($active->gt($now->copy()->subDays($idleDays)) || $active->lte($now->copy()->subDays(30))) {
+
+        $business = GettingStarted::managedBusiness($user);
+        $next = $this->listed($user)['next'] ?? null;
+
+        if ($next === null || $business?->id !== $user->current_team_id) {
             return null;
         }
 
         return [
             'sequence' => 'stalled',
-            'step' => 'stalled_'.$next['stage'],
-            'copy' => [
-                'subject' => "You're closer than you think",
-                'heading' => 'Your next step is ready when you are',
-                'lines' => ['Here is exactly what is left: '.$next['title'].'.', $next['why']],
-                'action' => $next['action'],
-            ],
+            'step' => self::stepName($next['stage']),
+            'copy' => self::fill($sequence['copy'], $business) + ['item' => ['title' => $next['title'], 'why' => $next['why']]],
             'url' => $next['url'],
             'extra' => [],
         ];
+    }
+
+    /** The name a next step is recorded under. The column holds 40 characters and a process name can be longer, so a long one ends in a hash. */
+    public static function stepName(string $stage): string
+    {
+        $name = 'stalled_'.$stage;
+
+        return strlen($name) <= 40 ? $name : substr($name, 0, 27).'_'.substr(sha1($name), 0, 12);
+    }
+
+    /**
+     * The words with this business's name and what its page still needs filled in.
+     *
+     * @param  array<string, mixed>  $copy
+     * @return array<string, mixed>
+     */
+    public static function fill(array $copy, ?Team $business): array
+    {
+        // An apostrophe in a name becomes the curly one, which survives the cleaning.
+        $name = $business === null || $business->name === Joining::NO_NAME ? 'your business' : MailText::safe(str_replace("'", '’', (string) $business->name), 'your business');
+        $words = [':business' => $name, ':Business' => Str::ucfirst($name), ':missing' => $business === null ? '' : Arr::join(Journey::missingEssentials($business), ', ', ' and ')];
+
+        return array_map(fn ($value) => match (true) {
+            is_string($value) => strtr($value, $words),
+            is_array($value) => array_map(fn ($line) => strtr((string) $line, $words), $value),
+            default => $value,
+        }, $copy);
+    }
+
+    /** When the person last used InfoDot or signed in to another Dot platform through it: somebody at work in Dot.Tasks is not quiet. */
+    private function lastSeen(User $user): ?CarbonInterface
+    {
+        $signedIn = SsoPlatformSession::where('user_id', $user->id)->max('last_issued_at');
+
+        return collect([$user->last_active_at, $signedIn === null ? null : Carbon::parse($signedIn)])->filter()->sort()->last();
     }
 
     /**
@@ -246,36 +308,10 @@ class JourneyMailer
 
         $line = app(WorkList::class)->for($business, $user)['lines']->first();
 
-        // The same names as before the list, so nobody is reminded twice of one thing.
         return $line === null ? [] : ['next' => [
             'stage' => str_replace(['step:', 'process:', ':'], ['desk_step_', 'desk_start_', '_'], $line['key']),
-            'title' => lcfirst($line['title']), 'why' => Str::finish($line['why'], '.'), 'action' => 'Open your business desk', 'url' => route('dashboard'),
+            'title' => $line['title'], 'why' => Str::finish($line['why'], '.'), 'action' => 'Open my list', 'url' => route('dashboard').'#work',
         ]];
-    }
-
-    /**
-     * Phase C5: while the journey desk is open, the stalled reminder names the business journey's next move (the step up next, or the
-     * first process of the current level not yet started) and opens the desk, instead of the earlier journey's stage.
-     *
-     * @return array{stage: string, title: string, why: string, action: string, url: string}|null
-     */
-    private function deskNext(User $user): ?array
-    {
-        $business = GettingStarted::managedBusiness($user);
-
-        if ($business === null || ! app(JourneyDeskFeature::class)->available()) {
-            return null;
-        }
-
-        $desk = app(JourneyDesk::class)->for($business, $user);
-        $step = $desk['next'];
-        $todo = JourneyDesk::queue($desk)->first();
-
-        return match (true) {
-            $step !== null => ['stage' => 'desk_step_'.$step->id, 'title' => $step->title.' ('.$step->run->process->name.')', 'why' => 'It is the next step in your business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
-            $todo !== null => ['stage' => 'desk_start_'.$todo['template']->slug, 'title' => 'start '.$todo['template']->title, 'why' => $todo['goal'] !== null ? 'It helps with your goal “'.$todo['goal']->title.'”.' : 'It is the next process at your level of the business journey.', 'action' => 'Open your business desk', 'url' => route('dashboard')],
-            default => null,
-        };
     }
 
     /**
@@ -287,7 +323,7 @@ class JourneyMailer
     private function education(User $user, CarbonInterface $now, int $afterDays): ?array
     {
         $verified = $user->email_verified_at;
-        $active = $user->last_active_at;
+        $active = $this->lastSeen($user);
 
         if ($verified === null || $active === null || $verified->gt($now->copy()->subDays($afterDays)) || $verified->lt($now->copy()->subDays((int) config('journey_mail.max_age_days')))) {
             return null;
@@ -323,10 +359,13 @@ class JourneyMailer
         };
     }
 
+    /** Too soon after the last email, or already as many in seven days as anybody gets. Every kind counts, the confirmation reminder too. */
     private function inGap(User $user, CarbonInterface $now): bool
     {
-        return JourneyEmail::query()->where('user_id', $user->id)->where('status', 'sent')
-            ->where('sent_at', '>', $now->copy()->subHours((int) config('journey_mail.min_gap_hours')))->exists();
+        $sent = JourneyEmail::query()->where('user_id', $user->id)->where('status', 'sent')->where('sent_at', '>', $now->copy()->subDays(7))->pluck('sent_at');
+
+        return $sent->count() >= (int) config('journey_mail.max_per_week')
+            || $sent->contains(fn ($at) => $at->gt($now->copy()->subHours((int) config('journey_mail.min_gap_hours'))));
     }
 
     /** Sent already, or failed too often to try again, or failed too recently to retry yet. */
@@ -349,18 +388,46 @@ class JourneyMailer
     {
         $transactional = (bool) config('journey_mail.sequences.'.$due['sequence'].'.transactional');
         $unsubscribe = $transactional ? null : URL::signedRoute('journey.unsubscribe', ['user' => $user->id]);
-        $row = JourneyEmail::firstOrNew(['user_id' => $user->id, 'sequence' => $due['sequence'], 'step' => $due['step']]);
+        $row = $this->claim($user, $due, $now);
+
+        if ($row === null) {
+            return false;
+        }
 
         try {
             Mail::to($user->email)->send(new JourneyMail($user, $due['copy'], $due['url'], $unsubscribe));
-            $row->forceFill(['status' => 'sent', 'sent_at' => $now, 'attempts' => ($row->exists ? $row->attempts + 1 : 1), 'failure' => null])->save();
 
             return true;
         } catch (\Throwable $e) {
-            $row->forceFill(['status' => 'failed', 'attempts' => ($row->exists ? $row->attempts + 1 : 1), 'failure' => mb_substr($e::class, 0, 120)])->save();
+            $row->forceFill(['status' => 'failed', 'sent_at' => null, 'failure' => mb_substr($e::class, 0, 120)])->save();
             report($e);
 
             return false;
         }
+    }
+
+    /**
+     * Puts the email on record as sent before it leaves, and only for one run: a run that stops halfway leaves somebody without an email
+     * rather than with the same one twice. Null when another run has it.
+     *
+     * @param  array{sequence: string, step: string, copy: array<string, mixed>, url: string, extra: list<string>}  $due
+     */
+    private function claim(User $user, array $due, CarbonInterface $now): ?JourneyEmail
+    {
+        $key = ['user_id' => $user->id, 'sequence' => $due['sequence'], 'step' => $due['step']];
+        $row = JourneyEmail::query()->where($key)->first();
+
+        if ($row === null) {
+            try {
+                return JourneyEmail::create($key + ['status' => 'sent', 'sent_at' => $now, 'attempts' => 1]);
+            } catch (UniqueConstraintViolationException) {
+                return null;
+            }
+        }
+
+        $taken = JourneyEmail::query()->whereKey($row->id)->where('status', 'failed')->where('attempts', $row->attempts)
+            ->update(['status' => 'sent', 'sent_at' => $now, 'attempts' => $row->attempts + 1, 'failure' => null]);
+
+        return $taken === 1 ? $row->refresh() : null;
     }
 }

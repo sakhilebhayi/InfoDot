@@ -22,7 +22,7 @@ class JourneyMailNextDueGapsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['journey_mail.enabled' => true]);
+        config(['journey_mail.enabled' => true, 'journey_mail.sequences.inactive.enabled' => true]);
         Carbon::setTestNow('2026-12-10 10:00:00');
         Mail::fake();
     }
@@ -66,7 +66,7 @@ class JourneyMailNextDueGapsTest extends TestCase
 
     public function test_an_unconfirmed_account_older_than_the_limit_is_not_chased(): void
     {
-        $this->assertNull($this->due($this->person(['email_verified_at' => null, 'created_at' => now()->subDays(31)])));
+        $this->assertNull($this->due($this->person(['email_verified_at' => null, 'created_at' => now()->subDays(91)])));
     }
 
     public function test_a_confirmed_person_without_a_profile_gets_the_profile_email_once_its_hours_have_passed(): void
@@ -89,7 +89,7 @@ class JourneyMailNextDueGapsTest extends TestCase
 
     public function test_someone_idle_for_less_than_a_week_gets_no_stalled_email(): void
     {
-        $this->assertNull($this->due($this->person(['email_verified_at' => now()->subDays(40), 'created_at' => now()->subDays(40), 'last_active_at' => now()->subDays(3)])));
+        $this->assertNull($this->due($this->person(['email_verified_at' => now()->subDays(100), 'created_at' => now()->subDays(100), 'last_active_at' => now()->subDays(3)])));
     }
 
     public function test_after_90_quiet_days_the_first_gone_quiet_step_still_comes_first(): void

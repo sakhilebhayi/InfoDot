@@ -131,7 +131,7 @@ class JourneyKnowledgeTest extends TestCase
     {
         Carbon::setTestNow('2026-12-20 10:00:00');
         Mail::fake();
-        config(['journey_mail.enabled' => true]);
+        config(['journey_mail.enabled' => true, 'journey_mail.sequences.education.enabled' => true]);
 
         $user = $this->owner(['stage' => 'running', 'offering' => 'services', 'challenges' => ['finances']]);
         $user->forceFill(['email_verified_at' => now()->subDays(12), 'created_at' => now()->subDays(12), 'last_active_at' => now()->subDays(2)])->save();
@@ -151,7 +151,7 @@ class JourneyKnowledgeTest extends TestCase
     {
         Carbon::setTestNow('2026-12-20 10:00:00');
         Mail::fake();
-        config(['journey_mail.enabled' => true]);
+        config(['journey_mail.enabled' => true, 'journey_mail.sequences.education.enabled' => true]);
 
         $user = $this->owner(['stage' => 'running', 'offering' => 'services', 'challenges' => ['finances']]);
         $user->forceFill(['email_verified_at' => now()->subDays(12), 'created_at' => now()->subDays(12), 'last_active_at' => now()->subDays(2)])->save();

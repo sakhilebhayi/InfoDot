@@ -6,7 +6,6 @@ use App\Models\ProcessTemplate;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\Journey\JourneyDeskFeature;
-use App\Services\Journey\JourneyMailer;
 use App\Services\Journey\NextSteps;
 use App\Services\Processes\ProcessService;
 use App\Support\Processes\TemplateDrafts;
@@ -15,8 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
- * Business journey, Phase C5: "Your next steps" (at most five, from approvals, steps given to the person and the journey), and the
- * stalled reminder email following the desk while it is open.
+ * Business journey, Phase C5: "Your next steps" (at most five, from approvals, steps given to the person and the journey).
  */
 class NextStepsTest extends TestCase
 {
@@ -87,18 +85,5 @@ class NextStepsTest extends TestCase
 
         $this->openDesk();
         $this->actingAs($this->owner)->get(route('dashboard'))->assertOk()->assertSee('Your next steps')->assertSee('Approve '.$draft->name);
-    }
-
-    public function test_the_stalled_reminder_follows_the_desk_only_while_it_is_open(): void
-    {
-        $mailer = app(JourneyMailer::class);
-        $deskNext = new \ReflectionMethod($mailer, 'deskNext');
-        $this->assertNull($deskNext->invoke($mailer, $this->owner->fresh()));
-
-        $this->openDesk();
-        $next = $deskNext->invoke($mailer, $this->owner->fresh());
-        $this->assertNotNull($next);
-        $this->assertStringStartsWith('desk_start_', $next['stage']);
-        $this->assertSame(route('dashboard'), $next['url']);
     }
 }

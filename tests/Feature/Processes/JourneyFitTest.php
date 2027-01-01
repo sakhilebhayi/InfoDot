@@ -279,8 +279,8 @@ class JourneyFitTest extends TestCase
         $this->is('consulting', ['stage' => 'running', 'business_type' => 'company'], JourneySetting::NONE);
         $next = JourneyDesk::queue(app(JourneyDesk::class)->for($this->team, $this->owner))->first();
         $this->assertSame(JourneyFit::MUST, $next['fit']['label'] ?? null);
-        $email = (new \ReflectionMethod(JourneyMailer::class, 'deskNext'))->invoke(app(JourneyMailer::class), $this->owner->refresh());
-        $this->assertSame('desk_start_'.$next['template']->slug, $email['stage']);
+        $email = fn (): ?array => (new \ReflectionMethod(JourneyMailer::class, 'listed'))->invoke(app(JourneyMailer::class), $this->owner->refresh());
+        $this->assertSame('desk_start_'.$next['template']->slug, $email()['next']['stage'] ?? null);
         $this->actingAs($this->owner)->get('/home')->assertOk()->assertSee('Start '.$next['template']->title);
 
         // A chosen level with nothing left but offers has no next process, rather than an optional one.
@@ -293,7 +293,7 @@ class JourneyFitTest extends TestCase
         $desk = app(JourneyDesk::class)->for($this->team->refresh(), $this->owner);
         $this->assertNotEmpty(collect($desk['items'])->filter(JourneyDesk::isOffer(...)));
         $this->assertNull(JourneyDesk::queue($desk)->first());
-        $this->assertNull((new \ReflectionMethod(JourneyMailer::class, 'deskNext'))->invoke(app(JourneyMailer::class), $this->owner));
+        $this->assertStringStartsNotWith('desk_start_', $email()['next']['stage'] ?? '');
     }
 
     /** @return array<string, mixed> */

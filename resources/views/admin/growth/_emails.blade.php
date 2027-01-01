@@ -24,7 +24,7 @@
             @csrf
             <div class="ix-panel__head"><h2>Change the emails</h2></div>
             <div class="ix-panel__body">
-                <p class="ix-hint">Switch a sequence or one email off, change how many hours after its trigger it is due, or change the words. Plain text only, and no links: the button carries the one link. Leave a field as it is to keep the built-in wording. Changes apply from the next hourly run.</p>
+                <p class="ix-hint">Switch a sequence or one email off, change how many hours after its trigger it is due, or change the words. Plain text only, and no links: the button carries the one link. Write :business for the business’s name and :missing for what its page still needs. A name that ends in _new is the version for people who have no business yet. Leave a field as it is to keep the built-in wording. Changes apply from the next hourly run.</p>
                 @foreach ($mailForms as $seq)
                     <fieldset class="ix-choice">
                         <legend class="ix-label">{{ $seq['label'] }}{{ $seq['transactional'] ? ' (reminders to confirm an address; people cannot opt out of these)' : '' }}</legend>
