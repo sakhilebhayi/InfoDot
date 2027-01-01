@@ -25,7 +25,7 @@ final class AcquisitionGuide
         return [
             ['key' => 'understand', 'title' => 'Understand your customers', 'intro' => 'Know who you are for before you spend time or money reaching them.', 'items' => [
                 ['title' => 'Say who your customers are', 'detail' => 'Name the industries or kinds of customer you serve on your business page.', 'done' => null, 'url' => $edit, 'action' => 'Edit the business page'],
-                ['title' => 'Read about understanding customers', 'detail' => 'Guides from InfoDot and from other businesses on needs, problems and how people decide to buy.', 'done' => null, 'url' => $read('understanding-customers'), 'action' => 'Open the topic'],
+                ['title' => 'Read about understanding customers', 'detail' => 'Guides on needs, problems and how people decide to buy.', 'done' => null, 'url' => $read('understanding-customers'), 'action' => 'Open the topic'],
             ]],
             ['key' => 'offer', 'title' => 'Shape your offer', 'intro' => 'Make it easy to see what you sell and why it is worth the price.', 'items' => [
                 ['title' => 'Describe your products and services', 'detail' => 'People cannot ask for what they cannot see.', 'done' => $f['products'], 'url' => $edit, 'action' => 'Add products and services'],

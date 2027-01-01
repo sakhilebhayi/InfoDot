@@ -106,7 +106,7 @@ return [
             // R-75 add-on: how this stage should feel, one sentence under the line.
             'feel' => "You don't need everything figured out before you begin.",
             'infodot' => [
-                ['title' => 'Ask in plain words', 'body' => 'Describe what you are stuck on and hear from people who have been there. The answer that solved it is stamped, so the next person sees it first.', 'route' => 'solution_search_results'],
+                ['title' => 'Ask in plain words', 'body' => 'Search the answers first, or describe what you are stuck on and ask. The answer that solved it is stamped, so the next person sees it first.', 'route' => 'solution_search_results'],
                 ['title' => 'Follow researched steps', 'body' => 'Solutions written as numbered steps, from sources that are named and dated: registering, tax, pricing, hiring your first person.', 'route' => 'solution_search_results'],
             ],
             'lead' => [

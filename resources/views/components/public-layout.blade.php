@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="color-scheme" content="light dark">
     @php($fullTitle = $title === 'InfoDot' ? 'InfoDot: business answers, processes and connected platforms' : $title.' · InfoDot')
-    @php($metaDescription = $description ?? 'InfoDot brings together practical business knowledge, people who share what works, and digital tools that help you start, manage and grow your business.')
+    @php($metaDescription = $description ?? 'InfoDot brings together practical, researched business knowledge and digital tools that help you start, manage and grow your business.')
     <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     {{-- One address per page (R-17 §13): the canonical strips query strings so filters and trackers never split the page's identity.

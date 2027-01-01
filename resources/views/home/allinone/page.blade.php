@@ -31,7 +31,7 @@
     $libraryCount = $library->count() < 6 ? $library->count()
         : \App\Models\Solutions::withoutGlobalScopes()->whereNotNull('seed_key')->where('visibility', \App\Models\Solutions::VISIBILITY_PUBLIC)->whereNull('hidden_at')->count();
 @endphp
-<x-public-layout landing title="InfoDot" description="InfoDot brings together practical business knowledge, people who share what works, and digital tools that help you start, manage and grow your business.">
+<x-public-layout landing title="InfoDot" description="InfoDot brings together practical, researched business knowledge and digital tools that help you start, manage and grow your business.">
     {{-- Marks which homepage this is, so its own rules in 47-home-versions.css apply to it only. --}}
     <span data-home="allinone" hidden></span>
     {{-- Who publishes this site, for search engines (R-17 §13.3). Facts only: name, address, contact page. --}}
@@ -62,7 +62,7 @@
                     <ul class="lp-checks hp-pillar__list">
                         <li>Ask business-related questions.</li>
                         <li>Find answers to common business challenges.</li>
-                        <li>Learn from other businesses' experiences.</li>
+                        <li>Read researched answers, with their sources.</li>
                         <li>Discover practical guides and solutions.</li>
                         <li>Share knowledge and contribute solutions.</li>
                     </ul>
@@ -102,11 +102,11 @@
             <article class="hp-pillar hp-pillar--grow" id="grow" data-pillar aria-labelledby="grow-title">
                 <h3 id="grow-title" class="hp-pillar__plate hv-pillar--grow"><span class="hp-pillar__word">Grow</span><span class="hp-pillar__tag">Build your future</span></h3>
                 <div class="hp-pillar__body">
-                    <p class="hp-pillar__lede" data-reveal>Use knowledge, connected tools and shared experiences to improve how you work, make better decisions and discover opportunities to grow.</p>
+                    <p class="hp-pillar__lede" data-reveal>Use knowledge and connected tools to improve how you work, make better decisions and discover opportunities to grow.</p>
                     <ul class="lp-checks hp-pillar__list">
                         <li>Track business progress where supported.</li>
                         <li>Improve business processes.</li>
-                        <li>Learn from other businesses.</li>
+                        <li>Ask other businesses.</li>
                         <li>Identify operational challenges.</li>
                         <li>Discover additional tools as your business needs evolve.</li>
                     </ul>
@@ -170,7 +170,7 @@
             <h2 id="alone-title" data-reveal>You don't have to figure it all out yourself.</h2>
             <p class="lp-lede" data-reveal>Every business faces challenges. InfoDot helps you find practical answers, learn from the experiences of others and contribute solutions that can help businesses facing similar situations.</p>
             <dl class="hp-know__list">
-                <div data-reveal><dt>Questions and answers</dt><dd>Ask in plain words. People who have been there reply.</dd></div>
+                <div data-reveal><dt>Questions and answers</dt><dd>Ask in plain words, or read the answers already there.</dd></div>
                 <div data-reveal><dt>Accepted solutions</dt><dd>You choose the answer that solved it.</dd></div>
                 <div data-reveal><dt>Verified business knowledge</dt><dd>A moderator who did not write a solution can mark the steps they have checked as verified.</dd></div>
                 <div data-reveal><dt>Community contributions</dt><dd>Your name stays on what you share, and people are told when it helps.</dd></div>
@@ -250,7 +250,7 @@
             <p class="lp-lede" data-reveal>You don't need a company, a plan or any experience to join. Start with where you are.</p>
             <ol class="hp-who__list" role="list" data-journey data-vertical>
                 <li data-stage><a href="{{ route('solution_search_results', ['topic' => 'getting-started']) }}"><strong>You have a business idea and don't know where to start</strong><span>Read the first steps other people wrote down.</span></a></li>
-                <li data-stage><a href="{{ $search('register') }}"><strong>You're starting your first business</strong><span>Registration, pricing and your first customers, in the words of people who did it.</span></a></li>
+                <li data-stage><a href="{{ $search('register') }}"><strong>You're starting your first business</strong><span>Registration, pricing and your first customers, step by step.</span></a></li>
                 <li data-stage><a href="#tools"><strong>You run a small business and want an affordable way to manage it</strong><span>Money, people, work and files in tools that connect.</span></a></li>
                 <li data-stage><a href="#tools"><strong>Your business is growing and needs better tools and processes</strong><span>Add tools as your needs change, without starting again.</span></a></li>
                 <li data-stage><a href="{{ route('about') }}"><strong>You lead an established organisation</strong><span>One sign-in across connected tools, and knowledge your people keep.</span></a></li>
@@ -266,7 +266,7 @@
             <div data-reveal><dt>Company first, public by choice</dt><dd>A question is visible to your company by default. It becomes public only when someone explicitly chooses that, and another company can never open it.</dd></div>
             <div data-reveal><dt>Every answer shows how it earned its place</dt><dd>Accepted by the person who asked, or verified by a moderator who did not write it. Nobody approves their own work.</dd></div>
             <div data-reveal><dt>Your name stays on what you write</dt><dd>The people who help are credited for it.</dd></div>
-            <div data-reveal><dt>One place to look</dt><dd>Find what other businesses learned here, instead of searching the open internet and hoping.</dd></div>
+            <div data-reveal><dt>One place to look</dt><dd>Find researched answers here, instead of searching the open internet and hoping.</dd></div>
             <div data-reveal><dt>Guidance, not advice</dt><dd>Legal, tax and financial questions get answers from people's experience. Check them with a professional before you rely on them.</dd></div>
         </dl>
         <ul class="hp-trust__links" data-reveal>

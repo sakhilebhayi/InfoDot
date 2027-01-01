@@ -162,7 +162,7 @@ class PublicPagesTest extends TestCase
     {
         $layout = (string) file_get_contents(resource_path('views/components/public-layout.blade.php'));
 
-        $this->assertStringContainsString('InfoDot brings together practical business knowledge, people who share what works', $layout);
+        $this->assertStringContainsString('InfoDot brings together practical, researched business knowledge and digital tools', $layout);
         $this->assertStringNotContainsString('follow verified solutions, and open every Dot platform', $layout);
     }
 

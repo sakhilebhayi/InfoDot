@@ -179,8 +179,8 @@
             <li class="hs-solve__row hv-tone--knowledge" data-reveal>
                 <p class="hs-solve__want">2am, wide awake, doing the sums again. Who do you talk to?</p>
                 <div class="hs-solve__does">
-                    <h3>Ask people who have done it</h3>
-                    <p>Describe what you are stuck on in plain words and hear from people who have been there. The answer that solved it is marked, so the next person sees it first.</p>
+                    <h3>Ask your question</h3>
+                    <p>Describe what you are stuck on in plain words, or search the answers first. The answer that solved it is marked, so the next person sees it first.</p>
                     <a class="hp-textlink" href="{{ route('solution_search_results') }}">Browse public answers</a>
                 </div>
             </li>

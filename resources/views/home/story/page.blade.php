@@ -44,7 +44,7 @@
             <h3 class="hp-dream__sub" data-reveal>Wherever you're starting from, there's a next step.</h3>
             <ol class="hp-who__list" role="list" data-journey data-vertical>
                 <li data-stage><a href="{{ route('solution_search_results', ['topic' => 'starting-a-business']) }}"><strong>You have a business idea and don't know where to start</strong><span>Read the first steps other people wrote down.</span></a></li>
-                <li data-stage><a href="{{ $search('register') }}"><strong>You're starting your first business</strong><span>Registration, pricing and your first customers, in the words of people who did it.</span></a></li>
+                <li data-stage><a href="{{ $search('register') }}"><strong>You're starting your first business</strong><span>Registration, pricing and your first customers, step by step.</span></a></li>
                 <li data-stage><a href="#ecosystem"><strong>You run a small business and want an affordable way to manage it</strong><span>Money, people, work and files in tools that connect.</span></a></li>
                 <li data-stage><a href="#ecosystem"><strong>Your business is growing and needs better tools and processes</strong><span>Add tools as your needs change, without starting again.</span></a></li>
                 <li data-stage><a href="{{ $tools }}"><strong>You lead an established organisation</strong><span>One sign-in across connected tools, and knowledge your people keep.</span></a></li>
@@ -93,7 +93,7 @@
         </div>
         <div class="hp-support__body">
         <ul class="hp-support__list" role="list">
-            <li class="hp-support__item hv-tone--knowledge" data-reveal><h3>Knowledge you can act on</h3><p>Questions answered by people who have been there, and researched solutions with their sources named.</p></li>
+            <li class="hp-support__item hv-tone--knowledge" data-reveal><h3>Knowledge you can act on</h3><p>Researched answers and step-by-step solutions, with their sources named.</p></li>
             <li class="hp-support__item hv-tone--platforms" data-reveal><h3>Tools for the work itself</h3><p>Money, people, projects, documents and files, each in a tool built for the job.</p></li>
             <li class="hp-support__item hv-tone--people" data-reveal><h3>Other businesses within reach</h3><p>The Business Network to find suppliers, partners and customers, and a page of your own so they can find you.</p></li>
             <li class="hp-support__item hv-tone--documents" data-reveal><h3>Resources ready to use</h3><p>Step-by-step solutions, a researched library and the experience of businesses like yours.</p></li>
@@ -325,7 +325,7 @@
             <div class="hp-cta__opens">
                 <h3>What opens when you join</h3>
                 <dl class="hp-cta__list">
-                    <div data-reveal><dt>Answers when you need them</dt><dd>Ask questions, search what other businesses learned and follow researched solutions.</dd></div>
+                    <div data-reveal><dt>Answers when you need them</dt><dd>Ask questions, read the answers and follow researched solutions.</dd></div>
                     <div data-reveal><dt>Your business, easy to find</dt><dd>A business page with your logo, photographs and what you offer, listed in the Business Network.</dd></div>
                     <div data-reveal><dt>Your people in one place</dt><dd>Bring in the people who work with you, each with a login of their own.</dd></div>
                     <div data-reveal><dt>A way to reach other businesses</dt><dd>Message businesses, book or request appointments, and keep every reply in your inbox.</dd></div>

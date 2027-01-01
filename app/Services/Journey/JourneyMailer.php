@@ -430,7 +430,7 @@ class JourneyMailer
             'copy' => [
                 'subject' => 'A place to start reading: '.mb_strtolower($pick['name']),
                 'heading' => $pick['name'],
-                'lines' => [$pick['about'].' InfoDot has '.$pick['solutions'].' '.($pick['solutions'] === 1 ? 'solution' : 'solutions').' on this, from InfoDot and from other businesses.', 'This is general information, not professional advice. Save the ones you want to come back to.'],
+                'lines' => [$pick['about'].' InfoDot has '.$pick['solutions'].' '.($pick['solutions'] === 1 ? 'solution' : 'solutions').' on this.', 'This is general information, not professional advice. Save the ones you want to come back to.'],
                 'action' => 'Read about '.mb_strtolower($pick['name']),
             ],
             'url' => route('topics.show', $pick['topic']),
