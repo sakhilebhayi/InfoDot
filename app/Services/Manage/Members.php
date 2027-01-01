@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
  * business and what its page still needs come from the same rules the next-step emails use, so the page and the emails cannot disagree.
  * What is not on record is null ("Not known"), never a guess.
  *
- * @phpstan-type Member array{id: int, name: string, business: ?Team, joined: CarbonInterface, last_seen: ?CarbonInterface, came_back: ?bool, stage: string, missing: list<string>, leave: bool, emailed_at: ?CarbonInterface, reminder: ?CarbonInterface, back_after_email: bool, status: string, next: string}
+ * @phpstan-type Member array{id: int, name: string, business: ?Team, joined: CarbonInterface, last_seen: ?CarbonInterface, came_back: ?bool, stage: string, missing: list<string>, leave: bool, emailed_at: ?CarbonInterface, reminder: ?CarbonInterface, write_from: ?CarbonInterface, back_after_email: bool, status: string, next: string}
  */
 class Members
 {
@@ -54,17 +54,20 @@ class Members
             $seen = $this->lastSeen($user, $days[$user->id] ?? null, $platforms[$user->id] ?? null);
             $sent = $emails->get($user->id, collect());
             $emailed = $sent->isEmpty() ? null : Carbon::parse($sent->last()->sent_at);
-            $reminder = in_array($stage, ['confirm', 'business', 'page'], true) ? $this->mailer->nextFixedEmail($user, $business, $sent, $blocked->has(mb_strtolower(trim((string) $user->email)))) : null;
+            $isBlocked = $blocked->has(mb_strtolower(trim((string) $user->email)));
+            $reminder = in_array($stage, ['confirm', 'business', 'page'], true) ? $this->mailer->nextFixedEmail($user, $business, $sent, $isBlocked) : null;
+            // Nobody writes to an address that was never confirmed (owner, 2027-01-01), so there is no day for it.
+            $writeFrom = $stage === 'confirm' ? null : $this->mailer->roomToWriteFrom($user, $business, $sent, $isBlocked || ! in_array($stage, ['business', 'page'], true));
             $decision = $decisions->get($user->id);
 
             return [
                 'id' => $user->id, 'name' => (string) $user->name, 'business' => $business, 'joined' => $user->created_at ?? now(), 'last_seen' => $seen,
                 // Nobody can come back on the day they joined, so that day is not held against them.
                 'came_back' => $seen === null || $user->created_at->isToday() ? null : $seen->toDateString() > $user->created_at->toDateString(),
-                'stage' => $stage, 'missing' => $missing, 'leave' => $user->isSuspended() || ($stage !== 'confirm' && $user->journey_emails_off_at !== null), 'emailed_at' => $emailed, 'reminder' => $reminder,
+                'stage' => $stage, 'missing' => $missing, 'leave' => $user->isSuspended() || ($stage !== 'confirm' && $user->journey_emails_off_at !== null), 'emailed_at' => $emailed, 'reminder' => $reminder, 'write_from' => $writeFrom,
                 'back_after_email' => $emailed !== null && $seen !== null && $seen->gt($emailed),
                 'status' => $decision !== null && ($decision->stage === $stage || $decision->status === MemberFollowUp::LEAVE_ALONE) ? $decision->status : MemberFollowUp::TO_DO,
-                'next' => $this->next($user, $stage, $missing, $reminder),
+                'next' => $this->next($user, $stage, $missing, $reminder, $writeFrom),
             ];
         });
     }
@@ -131,7 +134,7 @@ class Members
     }
 
     /** @param list<string> $missing */
-    private function next(User $user, string $stage, array $missing, ?CarbonInterface $reminder): string
+    private function next(User $user, string $stage, array $missing, ?CarbonInterface $reminder, ?CarbonInterface $writeFrom): string
     {
         return match (true) {
             $user->isSuspended() => 'This account is suspended. Leave it alone.',
@@ -139,6 +142,7 @@ class Members
             $reminder !== null => 'Wait: reminder due '.$reminder->copy()->setTimezone((string) config('app.display_timezone', 'Africa/Johannesburg'))->format('j M'),
             $stage === 'confirm' => 'Ask if they still want the account. InfoDot will not remind them again.',
             $user->journey_emails_off_at !== null => 'They stopped the guidance emails. Wait until they write to you.',
+            $stage !== 'going' && $writeFrom !== null => 'Wait: you can write from '.$writeFrom->copy()->setTimezone((string) config('app.display_timezone', 'Africa/Johannesburg'))->format('j M'),
             $stage === 'business' => 'Ask what stopped them from adding a business',
             $stage === 'page' => 'Help them finish the page',
             $stage === 'start' => 'Suggest a first process',

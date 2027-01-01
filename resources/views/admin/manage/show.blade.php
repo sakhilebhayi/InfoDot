@@ -16,7 +16,7 @@
     </nav>
 
     @if (session('status'))
-        <div class="ix-note" role="status"><p>{{ session('status') }}</p></div>
+        <p class="ix-alert" role="status">{{ session('status') }}</p>
     @endif
 
     <section class="ix-mg-sum" aria-label="Today">
