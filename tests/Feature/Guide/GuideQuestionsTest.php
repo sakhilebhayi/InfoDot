@@ -100,7 +100,7 @@ class GuideQuestionsTest extends TestCase
         $text = html_entity_decode(strip_tags((string) $this->followingRedirects()->get('/policy')->assertOk()->getContent()), ENT_QUOTES | ENT_HTML5);
 
         $this->assertStringContainsString('answer the questions you ask the Business Guide', $text);
-        $this->assertStringContainsString('5. The Business Guide', $text);
+        $this->assertStringContainsString('6. The Business Guide', $text);
         $this->assertStringContainsString('For 30 days it is also linked to your account.', $text);
         $this->assertStringContainsString('does not send your question to any other company', $text);
         $this->assertStringContainsString('linked to your account for 30 days, then keep them without any link to you', $text);
