@@ -49,7 +49,7 @@
         <section class="ix-panel" aria-labelledby="journey-mail-h">
             <div class="ix-panel__body">
                 <h2 class="ix-h2" id="journey-mail-h">Guidance for your business</h2>
-                <x-form.switch name="journey_emails" id="journey-emails" label="Email me helpful next steps for my business" :checked="$journeyEmails" hint="A few emails a month at most, each about something you have not finished yet. Reminders to confirm your email address, and account protection emails, are not affected." />
+                <x-form.switch name="journey_emails" id="journey-emails" label="Email me helpful next steps for my business" :checked="$journeyEmails" hint="At most two in any seven days, each about something you have not finished yet. Reminders to confirm your email address, and account protection emails, are not affected." />
             </div>
         </section>
 

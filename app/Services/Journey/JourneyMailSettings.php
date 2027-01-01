@@ -38,7 +38,7 @@ final class JourneyMailSettings
     {
         $row = self::rows()->get($sequence.'|*');
 
-        return $row === null || (bool) $row->enabled;
+        return (bool) ($row->enabled ?? config("journey_mail.sequences.$sequence.enabled", true));
     }
 
     /**

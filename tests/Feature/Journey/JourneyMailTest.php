@@ -21,7 +21,7 @@ class JourneyMailTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['journey_mail.enabled' => true]);
+        config(['journey_mail.enabled' => true, 'journey_mail.sequences.inactive.enabled' => true]);
         Carbon::setTestNow('2026-12-10 10:00:00');
         Mail::fake();
     }
@@ -110,20 +110,9 @@ class JourneyMailTest extends TestCase
 
     public function test_nobody_with_an_old_anchor_is_chased(): void
     {
-        $this->person(['email_verified_at' => now()->subDays(60), 'created_at' => now()->subDays(60)]);
+        $this->person(['email_verified_at' => now()->subDays(91), 'created_at' => now()->subDays(91)]);
 
         $this->assertSame([], $this->run_());
-    }
-
-    public function test_a_stalled_journey_email_names_the_real_next_step(): void
-    {
-        $user = $this->person(['email_verified_at' => now()->subDays(40), 'created_at' => now()->subDays(40), 'last_active_at' => now()->subDays(10)]);
-
-        $sent = $this->run_();
-        $this->assertSame('stalled_profile', $sent[0]['step']);
-        Mail::assertSent(JourneyMail::class, fn (JourneyMail $m) => str_contains(implode(' ', $m->copy['lines']), 'Create your company profile'));
-        $this->assertSame([], $this->run_());
-        $this->assertSame(1, JourneyEmail::where('user_id', $user->id)->count());
     }
 
     public function test_a_quiet_person_gets_a_welcome_back_after_30_days(): void

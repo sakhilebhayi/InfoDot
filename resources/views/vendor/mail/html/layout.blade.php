@@ -31,6 +31,7 @@ body, .wrapper, .body { background-color: #111517 !important; }
 h1, h2, h3, .content-cell strong { color: #f1f3f3 !important; }
 .subcopy { border-top-color: #2b3438 !important; }
 .subcopy p, .footer p, .footer a, .button-fallback, .button-fallback a { color: #8d989d !important; }
+.subcopy a { color: #f0bc2e !important; }
 .panel-content { background-color: #20272a !important; color: #d4dadd !important; }
 .panel-content p { color: #d4dadd !important; }
 .header { background-color: #0b0e0f !important; }
