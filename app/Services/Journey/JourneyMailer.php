@@ -109,6 +109,38 @@ class JourneyMailer
      */
     public function nextFixedEmail(User $user, ?Team $business, Collection $sent, bool $blocked): ?CarbonInterface
     {
+        return $this->nextFixed($user, $business, $sent, $blocked)['at'] ?? null;
+    }
+
+    /**
+     * From when somebody at InfoDot may write to this person without going over the limits these emails keep: after the fixed emails still to
+     * come, and with every email already sent counted. Null when the limits leave room now.
+     *
+     * @param  Collection<int, \stdClass>  $sent  the emails sent to this person, oldest first
+     */
+    public function roomToWriteFrom(User $user, ?Team $business, Collection $sent, bool $blocked): ?CarbonInterface
+    {
+        $all = $sent->values();
+        while (($next = $this->nextFixed($user, $business, $all, $blocked)) !== null) {
+            $all = $all->concat([(object) ['sequence' => $next['sequence'], 'step' => $next['step'], 'sent_at' => $next['at']->max(now())]]);
+        }
+
+        $times = $all->map(fn ($row) => Carbon::parse($row->sent_at))->sortBy(fn (Carbon $at) => $at->getTimestamp())->values();
+        $most = (int) config('journey_mail.max_per_week');
+        $from = collect([
+            $times->last()?->copy()->addHours((int) config('journey_mail.min_gap_hours')),
+            $times->count() >= $most ? $times->get($times->count() - $most)->copy()->addDays(7) : null,
+        ])->filter()->sortBy(fn (Carbon $at) => $at->getTimestamp())->last();
+
+        return $from?->isFuture() ? $from : null;
+    }
+
+    /**
+     * @param  Collection<int, \stdClass>  $sent
+     * @return array{sequence: string, step: string, at: CarbonInterface}|null
+     */
+    private function nextFixed(User $user, ?Team $business, Collection $sent, bool $blocked): ?array
+    {
         $key = $user->email_verified_at === null ? 'verify' : 'profile';
         $sequence = config('journey_mail.sequences.'.$key);
         $anchor = $key === 'verify' ? $user->created_at : $user->email_verified_at;
@@ -148,7 +180,7 @@ class JourneyMailer
                 $recent->count() >= (int) config('journey_mail.max_per_week') ? $recent->get($recent->count() - (int) config('journey_mail.max_per_week'))->copy()->addDays(7) : null,
             ])->filter()->sortBy(fn (CarbonInterface $t) => $t->getTimestamp())->last();
 
-            return $anchor->lt($at->copy()->subDays((int) config('journey_mail.max_age_days'))) ? null : $at;
+            return $anchor->lt($at->copy()->subDays((int) config('journey_mail.max_age_days'))) ? null : ['sequence' => $key, 'step' => (string) $step, 'at' => $at];
         }
 
         return null;

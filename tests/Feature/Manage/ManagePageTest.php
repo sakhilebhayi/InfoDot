@@ -227,6 +227,48 @@ class ManagePageTest extends TestCase
         $this->actingAs($this->official())->get('/admin/manage?show=away')->assertOk()->assertSee('Absent Person')->assertDontSee('Unknown Person')->assertSee('Email coming');
     }
 
+    public function test_the_day_to_write_keeps_the_limit_of_the_emails(): void
+    {
+        Mail::fake();
+        $official = $this->official();
+        $this->travelTo(now()->parse('2027-01-01 11:00:00'));
+        $people = collect(range(1, 3))->map(fn () => $this->member(['created_at' => now()->subDays(20), 'email_verified_at' => now()->subDays(20), 'last_active_at' => now()->subDays(20)]));
+        $unconfirmed = $this->member(['email_verified_at' => null]);
+        app(JourneyMailer::class)->run();
+
+        $do = fn () => collect(app(Attention::class)->for(app(Members::class)->all()))->firstWhere('key', 'away')['do'];
+        $this->assertStringContainsString('From 8 January, 13:00, write to those', $do(), 'the reminder of 5 January is counted before it is sent');
+        $this->assertNull($this->row($unconfirmed)['write_from']);
+
+        // The last reminder is out: the day stays the same, and nobody is handed to the owner too early.
+        $this->travelTo(now()->parse('2027-01-05 11:00:00'));
+        app(JourneyMailer::class)->run();
+        $this->assertSame(2, JourneyEmail::where('user_id', $people[0]->id)->count());
+        $this->travelTo(now()->parse('2027-01-06 09:00:00'));
+        $this->assertStringContainsString('From 8 January, 13:00, write to those', $do());
+        $this->assertSame('Wait: you can write from 8 Jan', $this->row($people[0])['next']);
+        $this->assertNotContains($people[0]->id, app(Attention::class)->forYou(app(Members::class)->all())->pluck('id'));
+
+        $this->travelTo(now()->parse('2027-01-08 11:00:01'));
+        $this->assertStringContainsString('Write one by one', $do());
+        $this->assertContains($people[0]->id, app(Attention::class)->forYou(app(Members::class)->all())->pluck('id'));
+        $this->actingAs($official)->get('/admin/manage')->assertOk();
+    }
+
+    public function test_both_emails_still_to_come_are_counted_for_somebody_new(): void
+    {
+        $user = $this->member(['created_at' => now(), 'email_verified_at' => now(), 'last_active_at' => now()]);
+        // One after a day, one after five days: the first of the two falls out of the seven days on the eighth day.
+        $this->assertSame(now()->addDays(8)->toDateTimeString(), $this->row($user)['write_from']->toDateTimeString());
+    }
+
+    public function test_the_saved_message_stands_in_a_notice_box(): void
+    {
+        $user = $this->member(['name' => 'Saved Person']);
+        $this->actingAs($this->official())->followingRedirects()->post('/admin/manage/people/'.$user->id, ['status' => 'done'])
+            ->assertOk()->assertSee('<p class="ix-alert" role="status">Saved Person is set to', false);
+    }
+
     public function test_closing_an_account_counts_a_date_and_nothing_else(): void
     {
         $user = $this->member();

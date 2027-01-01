@@ -66,9 +66,14 @@ class Attention
             return null;
         }
 
-        $last = $away->pluck('reminder')->filter()->max();
-        $do = $last === null ? 'Write to them one by one and ask what they were looking for.'
-            : 'Give the emails until '.$this->day($last->copy()->addDay()).', then write to anyone who has not returned.';
+        // Only people who may be written to, and not before the limit of the emails leaves room for it.
+        $open = $away->filter(fn (array $m) => $m['stage'] !== 'confirm' && ! $m['leave']);
+        $from = $open->pluck('write_from')->filter()->max();
+        $do = match (true) {
+            $open->isEmpty() => 'Look at what a new member sees first. None of these people can be written to: they have not confirmed their address, or they stopped the emails.',
+            $from === null => 'Write one by one to those who confirmed their address, and ask what they were looking for.',
+            default => 'Give the emails time. From '.$this->moment($from).', write to those who confirmed their address and have not returned.',
+        };
 
         return $this->advice('away', 'Most people do not come back after the first day', 'InfoDot can only help a business that returns to it.',
             $n.' of the '.$known->count().' people whose visits are on record', 'They may not see what to do next.', $do,
@@ -133,14 +138,14 @@ class Attention
     }
 
     /**
-     * Members the owner has to act on: still to do, not suspended, not somebody who stopped the guidance emails, and no email on the way.
+     * Members the owner has to act on: still to do, not suspended, not somebody who stopped the guidance emails, no email on the way and room for one more within the limit.
      *
      * @param  Collection<int, covariant Member>  $members
      * @return Collection<int, covariant Member>
      */
     public function forYou(Collection $members): Collection
     {
-        return $members->filter(fn (array $m) => $m['stage'] !== 'going' && $m['status'] === MemberFollowUp::TO_DO && $m['reminder'] === null && ! $m['leave']);
+        return $members->filter(fn (array $m) => $m['stage'] !== 'going' && $m['status'] === MemberFollowUp::TO_DO && $m['reminder'] === null && $m['write_from'] === null && ! $m['leave']);
     }
 
     /** @param Collection<int, covariant Member> $members */
@@ -168,8 +173,9 @@ class Attention
         return $n.' '.($n === 1 ? $one : ($many ?? $one.'s'));
     }
 
-    private function day(CarbonInterface $at): string
+    /** The day and the first full hour that is not too early. */
+    private function moment(CarbonInterface $at): string
     {
-        return $at->copy()->setTimezone((string) config('app.display_timezone', 'Africa/Johannesburg'))->format('j F');
+        return $at->copy()->ceilHour()->setTimezone((string) config('app.display_timezone', 'Africa/Johannesburg'))->format('j F, H:i');
     }
 }
