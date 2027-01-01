@@ -11,4 +11,4 @@ People who came back:
 
 @endforeach
 
-Questions and answers count members only, not the official InfoDot account. The same numbers are in the Growth Centre: {{ route('admin.growth') }}
+Members only: the official InfoDot account and its own businesses are not counted, except in bookings. The same numbers are in the Growth Centre: {{ route('admin.growth') }}

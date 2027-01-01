@@ -27,7 +27,7 @@ class WeeklyNumbers
         $local = CarbonImmutable::instance($now ?? now())->setTimezone($zone);
         $from = $local->startOfWeek(CarbonInterface::MONDAY)->subWeek();
         $to = $from->addWeek()->subSecond();
-        $official = User::query()->where('email', (string) config('knowledge.official.email'))->value('id');
+        $official = User::officialAccountId();
 
         $rows = [];
         foreach ($this->measures($official) as $key => [$label, $count]) {
@@ -52,18 +52,22 @@ class WeeklyNumbers
             ->whereNotNull($column);
         $notOfficial = fn (Builder $q): Builder => $official === null ? $q : $q->where('user_id', '!=', $official);
 
+        $people = fn (Builder $q): Builder => $official === null ? $q : $q->where('id', '!=', $official);
+        // A business's own work: not the businesses of the official account.
+        $theirs = fn (Builder $q): Builder => $official === null ? $q : $q->whereNotIn('team_id', DB::table('teams')->where('user_id', $official)->select('id'));
+
         return [
-            'accounts' => ['New accounts', fn ($f, $t) => $between('users', 'created_at')($f, $t)->count()],
-            'verified' => ['Email confirmed', fn ($f, $t) => $between('users', 'email_verified_at')($f, $t)->count()],
-            'signed_in' => ['People who signed in', fn ($f, $t) => DB::table('user_login_days')
+            'accounts' => ['New accounts', fn ($f, $t) => $people($between('users', 'created_at')($f, $t))->count()],
+            'verified' => ['Email confirmed', fn ($f, $t) => $people($between('users', 'email_verified_at')($f, $t))->count()],
+            'signed_in' => ['People who signed in', fn ($f, $t) => $notOfficial(DB::table('user_login_days'))
                 ->when($f, fn (Builder $q) => $q->where('day', '>=', $f->toDateString()))
                 ->when($t, fn (Builder $q) => $q->where('day', '<=', $t->toDateString()))
                 ->distinct()->count('user_id')],
-            'businesses' => ['Businesses added', fn ($f, $t) => $between('teams', 'created_at')($f, $t)->where('personal_team', false)->count()],
-            'described' => ['Businesses described', fn ($f, $t) => $between('onboarding_events', 'occurred_at')($f, $t)->where('step', 'profile_established')->distinct()->count('team_id')],
-            'adopted' => ['Processes adopted', fn ($f, $t) => $between('business_processes', 'created_at')($f, $t)->count()],
-            'runs_started' => ['Process runs started', fn ($f, $t) => $between('process_runs', 'created_at')($f, $t)->count()],
-            'runs_finished' => ['Process runs finished', fn ($f, $t) => $between('process_runs', 'completed_at')($f, $t)->count()],
+            'businesses' => ['Businesses added', fn ($f, $t) => $notOfficial($between('teams', 'created_at')($f, $t))->where('personal_team', false)->count()],
+            'described' => ['Businesses described', fn ($f, $t) => $notOfficial($between('onboarding_events', 'occurred_at')($f, $t))->where('step', 'profile_established')->distinct()->count('team_id')],
+            'adopted' => ['Processes adopted', fn ($f, $t) => $theirs($between('business_processes', 'created_at')($f, $t))->count()],
+            'runs_started' => ['Process runs started', fn ($f, $t) => $theirs($between('process_runs', 'created_at')($f, $t))->count()],
+            'runs_finished' => ['Process runs finished', fn ($f, $t) => $theirs($between('process_runs', 'completed_at')($f, $t))->count()],
             'questions' => ['Questions from members', fn ($f, $t) => $notOfficial($between('questions', 'created_at')($f, $t))->count()],
             'answers' => ['Answers from members', fn ($f, $t) => $notOfficial($between('answers', 'created_at')($f, $t))->count()],
             'bookings' => ['Bookings made', fn ($f, $t) => $between('bookings', 'created_at')($f, $t)->count()],

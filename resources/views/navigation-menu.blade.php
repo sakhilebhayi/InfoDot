@@ -39,6 +39,7 @@
     ];
 
     $staff = array_values(array_filter([
+        $user->isOfficialAccount() && app(\App\Services\Manage\ManageFeature::class)->opensFor($user) ? ['label' => 'Managing InfoDot', 'href' => route('admin.manage'), 'current' => $routeIs('admin.manage*')] : null,
         $user->isModerator() ? ['label' => 'Moderation', 'href' => route('moderation'), 'current' => $routeIs('moderation*')] : null,
         Gate::allows('administer-platforms') ? ['label' => 'Platform admin', 'href' => route('admin.platforms'), 'current' => $routeIs('admin.platforms*')] : null,
     ]));
