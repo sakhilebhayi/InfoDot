@@ -9,7 +9,10 @@ name: Site Visits
 #
 # Fixed command on purpose: this must never become a general remote shell. The host side is tools/site-visits-host.sh, tested by
 # tools/test-site-visits.sh. Secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS.
+# Twice a day, because the host keeps only about a day of logs: for each day, read the run with the larger count.
 on:
+  schedule:
+    - cron: '17 9,21 * * *'
   workflow_dispatch:
     inputs:
       since:
@@ -60,4 +63,4 @@ jobs:
         with:
           name: site-visits
           path: visits.cms
-          retention-days: 14
+          retention-days: 90
